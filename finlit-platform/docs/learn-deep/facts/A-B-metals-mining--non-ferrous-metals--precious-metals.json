@@ -1,0 +1,3233 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--precious-metals",
+ "industry": "Non - Ferrous Metals",
+ "path": null,
+ "as_of": "2026-12-23",
+ "fetched_at": "2026-12-23T08:53:29+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Precious Metals",
+  "column": "basic_industry",
+  "value": "Precious Metals",
+  "industry": "Non - Ferrous Metals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/ops/industry/precious-metals",
+  "reader": "ops-generic-1",
+  "measures": [
+   {
+    "key": "ops_utilisation",
+    "label": "Capacity utilisation"
+   },
+   {
+    "key": "ops_capacity",
+    "label": "Installed capacity"
+   },
+   {
+    "key": "ops_production",
+    "label": "Production"
+   },
+   {
+    "key": "ops_sales_volume",
+    "label": "Sales volume"
+   }
+  ],
+  "companies": [],
+  "rule": "Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit), in the unit it was printed in; companies count capacity and volumes their own way, so read each against its own past."
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Precious Metals",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "500014",
+    "name": "Utique Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.05,
+      "to": 0.05,
+      "change": 0.0
+     },
+     "public": {
+      "from": 93.99,
+      "to": 93.99,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "543522",
+    "name": "Nanavati Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543804",
+    "name": "Amanaya Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.31,
+      "to": 49.59,
+      "change": 1.28
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 51.69,
+      "to": 50.41,
+      "change": -1.28
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "AUGMONT",
+    "name": "Augmont Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 81.91,
+      "to": 81.91,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.9,
+      "to": 1.79,
+      "change": -0.11
+     },
+     "dii": {
+      "from": 3.8,
+      "to": 2.92,
+      "change": -0.88
+     },
+     "public": {
+      "from": 12.39,
+      "to": 13.38,
+      "change": 0.99
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DECNGOLD",
+    "name": "Deccan Gold Mines Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 3,
+    "rose": 1,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 3,
+    "rose": 0,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 3,
+    "rose": 0,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 3,
+    "rose": 1,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 0,
+    "ofWithFigures": 2,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-23 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 81.71,
+    "to": 81.71,
+    "change": 0.0,
+    "companies": 2
+   },
+   "fii": {
+    "from": 1.9,
+    "to": 1.79,
+    "change": -0.11,
+    "companies": 2
+   },
+   "dii": {
+    "from": 3.79,
+    "to": 2.91,
+    "change": -0.88,
+    "companies": 2
+   },
+   "public": {
+    "from": 12.58,
+    "to": 13.57,
+    "change": 0.99,
+    "companies": 2
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Metals & Mining": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -1241.0,
+      "equityHoldingsCr": 251675.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -4446.0,
+      "equityHoldingsCr": 261584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 267.0,
+      "equityHoldingsCr": 275253.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -904.0,
+      "equityHoldingsCr": 256759.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -3693.0,
+      "equityHoldingsCr": 263323.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -2322.0,
+      "equityHoldingsCr": 283742.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -12339.0,
+    "netCrSumText": "−12,339",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 251675.0,
+    "holdingsChangeCr": -32067.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Metals & Mining sector, of which Precious Metals is a part; never quote them as Precious Metals's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   },
+   "aluminium_m": {
+    "label": "Aluminium, monthly",
+    "unit": "US$/t",
+    "source": "World Bank",
+    "source_url": "https://www.worldbank.org/en/research/commodity-markets",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 3093.0
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 2819.0
+    },
+    "change_pct": 9.7,
+    "why": "output: aluminium producers sell at its price"
+   },
+   "copper_m": {
+    "label": "Copper, monthly",
+    "unit": "US$/t",
+    "source": "World Bank",
+    "source_url": "https://www.worldbank.org/en/research/commodity-markets",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 13109.0
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 10812.0
+    },
+    "change_pct": 21.2,
+    "why": "output: copper producers sell at its price"
+   }
+  },
+  "inputs": [
+   "aluminium_m",
+   "copper_m"
+  ],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "results_not_stored": [],
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--non-ferrous-metals--precious-metals",
+  "checked_on": "2026-12-23",
+  "companies": [
+   {
+    "key": "mpipl",
+    "name": "MMTC-PAMP India Private Limited",
+    "cin": null,
+    "basic_industry": "Precious Metals",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "PAMP Ventures SA (MKS PAMP Group), 72.65%; MMTC Limited, 26.00%",
+    "what": "Refines gold and silver and mints coins and bars at its refinery in Haryana, the largest gold refiner in India and the only one with LBMA 'Good Delivery' accreditation for gold and silver, and sells bullion, minted products and digital gold.",
+    "aliases": [
+     "MMTC-PAMP",
+     "MMTC - Pamp India Private Limited",
+     "MPIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "sml",
+    "name": "Sovereign Metals Limited",
+    "cin": null,
+    "basic_industry": "Precious Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Refines and trades gold and silver at its refinery at Naroda, Ahmedabad; promoted by the Shreeji Group with the Lakhi and Mehta families, which took it over from the Edelweiss Group in October 2017.",
+    "aliases": [
+     "Sovereign Metals",
+     "SML"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "mpipl",
+    "measure": "revenue",
+    "label": "MMTC-PAMP operating income, consolidated, audited (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 80237.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "Operating income 37,870.1 37,365.8 80,231.6 37,868.4 37,358.5 80,237.6"
+   },
+   {
+    "company": "mpipl",
+    "measure": "revenue_fy25",
+    "label": "MMTC-PAMP operating income, consolidated, audited, a year earlier (read 23 Dec 2026 14:37 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 37358.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "Operating income 37,870.1 37,365.8 80,231.6 37,868.4 37,358.5 80,237.6"
+   },
+   {
+    "company": "mpipl",
+    "measure": "net_profit",
+    "label": "MMTC-PAMP profit after tax, consolidated, audited (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 667.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "PAT 476.8 65.8 674.3 464.4 107.2 667.6"
+   },
+   {
+    "company": "mpipl",
+    "measure": "net_profit_fy25",
+    "label": "MMTC-PAMP profit after tax, consolidated, audited, a year earlier (read 23 Dec 2026 14:37 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 107.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "PAT 476.8 65.8 674.3 464.4 107.2 667.6"
+   },
+   {
+    "company": "mpipl",
+    "measure": "op_margin",
+    "label": "MMTC-PAMP operating margin (OPBDIT over operating income), consolidated (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "rose to 1.2% in FY2026 from 0.8% in FY2025, supported by better operating efficiencies and effective cost-"
+   },
+   {
+    "company": "mpipl",
+    "measure": "op_margin_fy25",
+    "label": "MMTC-PAMP operating margin (OPBDIT over operating income), consolidated, a year earlier (read 23 Dec 2026 14:37 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 0.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "rose to 1.2% in FY2026 from 0.8% in FY2025, supported by better operating efficiencies and effective cost-"
+   },
+   {
+    "company": "mpipl",
+    "measure": "tol_tnw",
+    "label": "MMTC-PAMP total outside liabilities to tangible net worth, consolidated (times) (read 23 Dec 2026 14:37 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.5,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "Total outside liabilities/Tangible net worth (times) 2.8 6.6 6.5 2.9 6.5 6.5"
+   },
+   {
+    "company": "mpipl",
+    "measure": "interest_cover",
+    "label": "MMTC-PAMP interest coverage, consolidated (times) (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 5.2,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "Interest coverage (times) 8.4 2.3 5.2 8.5 2.2 5.2"
+   },
+   {
+    "company": "mpipl",
+    "measure": "gold_refining_capacity",
+    "label": "MMTC-PAMP gold refining capacity (tonnes a year) (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 300,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 2,
+    "quote": "with a sizeable refining capacity of 300 tonnes per annum (TPA) of gold, 600 TPA of silver and minting 25 lakh coins per year."
+   },
+   {
+    "company": "mpipl",
+    "measure": "silver_refining_capacity",
+    "label": "MMTC-PAMP silver refining capacity (tonnes a year) (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 600,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 2,
+    "quote": "with a sizeable refining capacity of 300 tonnes per annum (TPA) of gold, 600 TPA of silver and minting 25 lakh coins per year."
+   },
+   {
+    "company": "mpipl",
+    "measure": "coin_minting_capacity",
+    "label": "MMTC-PAMP coin minting capacity (lakh coins a year) (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 25,
+    "unit": "lakh coins a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 2,
+    "quote": "with a sizeable refining capacity of 300 tonnes per annum (TPA) of gold, 600 TPA of silver and minting 25 lakh coins per year."
+   },
+   {
+    "company": "mpipl",
+    "measure": "gold_output",
+    "label": "MMTC-PAMP gold refining output (more than, tonnes a year) (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 80,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 2,
+    "quote": "It is the largest gold refiner in India with a volume output of more than 80 TPA in FY2026, accounting for around 10% of total"
+   },
+   {
+    "company": "mpipl",
+    "measure": "share_of_gold_imports",
+    "label": "MMTC-PAMP output as a share of India's gold imports (around) (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 10,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 2,
+    "quote": "It is the largest gold refiner in India with a volume output of more than 80 TPA in FY2026, accounting for around 10% of total"
+   },
+   {
+    "company": "mpipl",
+    "measure": "gold_volume_growth",
+    "label": "MMTC-PAMP growth in gold sales volume on the year before (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 40,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "steep rise in the prices of precious metals in FY2026, sales volume of gold and silver increased by 40% and 73%, respectively,"
+   },
+   {
+    "company": "mpipl",
+    "measure": "silver_volume_growth",
+    "label": "MMTC-PAMP growth in silver sales volume on the year before (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 73,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "steep rise in the prices of precious metals in FY2026, sales volume of gold and silver increased by 40% and 73%, respectively,"
+   },
+   {
+    "company": "mpipl",
+    "measure": "revenue_growth",
+    "label": "MMTC-PAMP revenue growth on the year before (around) (read 23 Dec 2026 14:37 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 115,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "Consequently, the company’s revenue grew by around 115% in FY2026 over the previous fiscal."
+   },
+   {
+    "company": "mpipl",
+    "measure": "bullion_share",
+    "label": "MMTC-PAMP bullion business share of revenue (around; over 90% a few years earlier) (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "business, with its contribution to revenues declining to around 80% from over 90% over the last few years, aiding margin"
+   },
+   {
+    "company": "mpipl",
+    "measure": "cash_liquid",
+    "label": "MMTC-PAMP unencumbered cash, bank balance and liquid investments (around) (read 23 Dec 2026 14:37 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1521,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 3,
+    "quote": "MPIPL had sizeable, unencumbered cash/bank balance and liquid investments of around Rs. 1,521 crore as on March 31, 2026."
+   },
+   {
+    "company": "mpipl",
+    "measure": "duty_differential",
+    "label": "Duty differential between imported refined gold and gold dore (basis points) (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 65,
+    "unit": "basis points",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 3,
+    "quote": "MPIPL is the duty differential between import of refined gold and gold dore (currently at 65 basis points). This exposes the"
+   },
+   {
+    "company": "mpipl",
+    "measure": "mmtc_stake",
+    "label": "MMTC Limited's stake in MMTC-PAMP (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 26.0,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "MMTC – Pamp India Private Limited (MPIPL) is a joint venture between MMTC Limited (owning a 26.00% stake; a mini-ratna"
+   },
+   {
+    "company": "mpipl",
+    "measure": "pamp_stake",
+    "label": "PAMP Ventures SA's stake in MMTC-PAMP (read 23 Dec 2026 14:37 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 72.65,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 4,
+    "quote": "PSU) and PAMP Ventures SA (holding a 72.65% stake; a part of the MKS PAMP Group). The company is the largest refiner of"
+   },
+   {
+    "company": "mpipl",
+    "measure": "rated_facilities",
+    "label": "MMTC-PAMP bank facilities rated by ICRA (read 23 Dec 2026 14:37 IST)",
+    "period": "28 Jul 2026",
+    "period_end": "2026-07-28",
+    "value": 6007.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567",
+    "page": 1,
+    "quote": "Total 4,007.00 6,007.00"
+   },
+   {
+    "company": "sml",
+    "measure": "revenue",
+    "label": "Sovereign Metals operating income, standalone, audited (read 23 Dec 2026 14:38 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4496.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "Operating income 4,984.5 4,496.7 15,331.7"
+   },
+   {
+    "company": "sml",
+    "measure": "revenue_fy24",
+    "label": "Sovereign Metals operating income, standalone, audited, a year earlier (read 23 Dec 2026 14:38 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4984.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "Operating income 4,984.5 4,496.7 15,331.7"
+   },
+   {
+    "company": "sml",
+    "measure": "revenue_h1fy26",
+    "label": "Sovereign Metals operating income, standalone, provisional (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 15331.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "Operating income 4,984.5 4,496.7 15,331.7"
+   },
+   {
+    "company": "sml",
+    "measure": "net_profit",
+    "label": "Sovereign Metals profit after tax, standalone, audited (read 23 Dec 2026 14:38 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "PAT 12.8 13.8 39.4"
+   },
+   {
+    "company": "sml",
+    "measure": "net_profit_fy24",
+    "label": "Sovereign Metals profit after tax, standalone, audited, a year earlier (read 23 Dec 2026 14:38 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 12.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "PAT 12.8 13.8 39.4"
+   },
+   {
+    "company": "sml",
+    "measure": "net_profit_h1fy26",
+    "label": "Sovereign Metals profit after tax, standalone, provisional (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 39.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "PAT 12.8 13.8 39.4"
+   },
+   {
+    "company": "sml",
+    "measure": "op_margin",
+    "label": "Sovereign Metals operating margin (OPBDITA over operating income) (read 23 Dec 2026 14:38 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 0.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "OPBDITA/OI (%) 0.5% 0.6% 0.3%"
+   },
+   {
+    "company": "sml",
+    "measure": "op_margin_fy24",
+    "label": "Sovereign Metals operating margin (OPBDITA over operating income), a year earlier (read 23 Dec 2026 14:38 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 0.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "OPBDITA/OI (%) 0.5% 0.6% 0.3%"
+   },
+   {
+    "company": "sml",
+    "measure": "op_margin_h1fy26",
+    "label": "Sovereign Metals operating margin (OPBDITA over operating income), provisional (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 0.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "OPBDITA/OI (%) 0.5% 0.6% 0.3%"
+   },
+   {
+    "company": "sml",
+    "measure": "tol_tnw",
+    "label": "Sovereign Metals total outside liabilities to tangible net worth (times), provisional (read 23 Dec 2026 14:38 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 7.6,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "Total outside liabilities/Tangible net worth (times) 1.1 2.2 7.6"
+   },
+   {
+    "company": "sml",
+    "measure": "interest_cover",
+    "label": "Sovereign Metals interest coverage (times), provisional (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 7.5,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "Interest coverage (times) 4.0 4.7 7.5"
+   },
+   {
+    "company": "sml",
+    "measure": "gold_refining_capacity",
+    "label": "Sovereign Metals gold refining capacity (tonnes) (read 23 Dec 2026 14:38 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-22",
+    "value": 100,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "refinery unit is at Naroda, Ahmedabad (Gujarat), and has a refining capacity of 100 MT of gold and 250 MT of silver. It is an ISO 9001 and ISO 14001"
+   },
+   {
+    "company": "sml",
+    "measure": "silver_refining_capacity",
+    "label": "Sovereign Metals silver refining capacity (tonnes) (read 23 Dec 2026 14:38 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-22",
+    "value": 250,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "refinery unit is at Naroda, Ahmedabad (Gujarat), and has a refining capacity of 100 MT of gold and 250 MT of silver. It is an ISO 9001 and ISO 14001"
+   },
+   {
+    "company": "sml",
+    "measure": "gold_volume_h1",
+    "label": "Sovereign Metals gold refining volume (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 16,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 2,
+    "quote": "sharp improvement in its scale in H1 FY2026, driven by a significant surge in refining volumes — gold volumes increased to 16"
+   },
+   {
+    "company": "sml",
+    "measure": "silver_volume_h1",
+    "label": "Sovereign Metals silver refining volume (read 23 Dec 2026 14:38 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 36,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 2,
+    "quote": "MT and silver to 36 MT, far exceeding the previous-year levels. The ramp-up has been supported by assured dore availability"
+   },
+   {
+    "company": "sml",
+    "measure": "duty_differential",
+    "label": "Duty differential available to domestic gold refiners (read 23 Dec 2026 14:38 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-22",
+    "value": 0.65,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 1,
+    "quote": "refiners in terms of capacity. The company derives significant comfort from the favourable duty differential of 0.65% available"
+   },
+   {
+    "company": "sml",
+    "measure": "nwc_intensity",
+    "label": "Sovereign Metals net working capital intensity (read 23 Dec 2026 14:38 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 0.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 2,
+    "quote": "net working capital intensity stood at 0.9% as on September 30, 2025."
+   },
+   {
+    "company": "sml",
+    "measure": "established_margin",
+    "label": "Operating margins of established gold refiners (less than) (read 23 Dec 2026 14:38 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-22",
+    "value": 1,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 2,
+    "quote": "The operating margins of established players in the refining business are less than 1%, which imply that SML’s build-up in scale would remain"
+   },
+   {
+    "company": "sml",
+    "measure": "cash_liquid",
+    "label": "Sovereign Metals cash and liquid investments (read 23 Dec 2026 14:38 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 50.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 3,
+    "quote": "in cash and liquid investments of Rs. 50.3 crore as on September 30, 2025. With an improvement in the scale, the working"
+   },
+   {
+    "company": "sml",
+    "measure": "rated_facilities",
+    "label": "Sovereign Metals bank facilities rated by ICRA (read 23 Dec 2026 14:38 IST)",
+    "period": "22 Jan 2026",
+    "period_end": "2026-01-22",
+    "value": 350.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421",
+    "page": 1,
+    "quote": "Total 350.00 350.00"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "china_mine_share",
+    "label": "China's share of world gold mine production (about); Russia 10%, Australia 9% (read 23 Dec 2026 14:47 IST)",
+    "period": "2021",
+    "value": 10,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 9,
+    "quote": "China contributed about 10% to the world's total mine production of gold followed by Russia (10% ), Australia (9%)"
+   },
+   {
+    "measure": "australia_mine_share",
+    "label": "Australia's share of world gold mine production (read 23 Dec 2026 14:47 IST)",
+    "period": "2021",
+    "value": 9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 9,
+    "quote": "China contributed about 10% to the world's total mine production of gold followed by Russia (10% ), Australia (9%)"
+   },
+   {
+    "measure": "geomysore_lease",
+    "label": "Geomysore Services' gold mining lease area at Jonnagiri, Kurnool (hectares) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 597.82,
+    "unit": "hectares",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 6,
+    "quote": "Geomysore Services (India) Pvt. Ltd has been granted a mining lease over an area of 597.82 ha for gold mining in"
+   },
+   {
+    "measure": "hutti_plant",
+    "label": "Hutti ore processing plant capacity (tonnes a day) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 2000,
+    "unit": "tonnes a day",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 6,
+    "quote": "with a capacity of 2,000 TPD has been operational at Hutti underground gold mine since 2010."
+   },
+   {
+    "measure": "hcl_gold_plant",
+    "label": "Hindustan Copper's by-product gold recovery plant at ICC (kg a year; no production reported since 2007-08) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 698,
+    "unit": "kg a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 8,
+    "quote": "has an installed capacity of 698 kg per annum gold recovery plant. This plant, however, did not reported production since 2007-08."
+   },
+   {
+    "measure": "gold_ore_production",
+    "label": "India's gold ore production (thousand tonnes) (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 491,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The production of gold ore at 491 thousand tonnes during 2021-22 increased by 12% as compared to that in the previous year."
+   },
+   {
+    "measure": "gold_ore_growth",
+    "label": "Growth of gold ore production on the year before (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The production of gold ore at 491 thousand tonnes during 2021-22 increased by 12% as compared to that in the previous year."
+   },
+   {
+    "measure": "primary_gold",
+    "label": "India's primary gold production (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 1251,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "Production of primary gold in 2021-22 at 1,251 kg increased by 11% as compared to that in the previous year."
+   },
+   {
+    "measure": "primary_gold_growth",
+    "label": "Growth of primary gold production on the year before (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 11,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "Production of primary gold in 2021-22 at 1,251 kg increased by 11% as compared to that in the previous year."
+   },
+   {
+    "measure": "karnataka_share",
+    "label": "Karnataka's share of India's gold production (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 99,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "Karnataka was the leading producer of gold accounting for 99% of the total production."
+   },
+   {
+    "measure": "gold_bullion",
+    "label": "India's gold bullion production (primary and secondary, with gold recovered from imported copper concentrates) (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 9931,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 6,
+    "quote": "Total production of gold bullion during 2021-22 at 9931 kg increased by 34% as compared to 7387 kg in the previous year."
+   },
+   {
+    "measure": "gold_bullion_fy21",
+    "label": "India's gold bullion production, a year earlier (read 23 Dec 2026 14:47 IST)",
+    "period": "FY21",
+    "value": 7387,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 6,
+    "quote": "Total production of gold bullion during 2021-22 at 9931 kg increased by 34% as compared to 7387 kg in the previous year."
+   },
+   {
+    "measure": "gold_bullion_growth",
+    "label": "Growth of gold bullion production on the year before (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 34,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 6,
+    "quote": "Total production of gold bullion during 2021-22 at 9931 kg increased by 34% as compared to 7387 kg in the previous year."
+   },
+   {
+    "measure": "gold_ore_resources",
+    "label": "Gold ore reserves and resources (million tonnes) (read 23 Dec 2026 14:47 IST)",
+    "period": "1 Apr 2020",
+    "value": 518.23,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "the total reserves/resources of gold ore in the country have been estimated at 518.23 million tonnes."
+   },
+   {
+    "measure": "gold_metal_resources",
+    "label": "Gold (primary) reserves and resources in metal (read 23 Dec 2026 14:47 IST)",
+    "period": "1 Apr 2020",
+    "value": 607.26,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The total reserves/resources of gold (primary), in terms of metal stood at 607.26 tonnes. Out of these, 92.76 tonnes were placed under Reserves category"
+   },
+   {
+    "measure": "gold_metal_reserves",
+    "label": "Gold (primary) in the reserves category, in metal (read 23 Dec 2026 14:47 IST)",
+    "period": "1 Apr 2020",
+    "value": 92.76,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The total reserves/resources of gold (primary), in terms of metal stood at 607.26 tonnes. Out of these, 92.76 tonnes were placed under Reserves category"
+   },
+   {
+    "measure": "gold_imports",
+    "label": "India's imports of gold, monetary and non-monetary (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 879010,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of total gold (Monetary and Non-monetary) increased substantially by 35% to 879010 kg in 2021-22 from 651238 kg in 2020-21."
+   },
+   {
+    "measure": "gold_imports_fy21",
+    "label": "India's imports of gold, monetary and non-monetary, a year earlier (read 23 Dec 2026 14:47 IST)",
+    "period": "FY21",
+    "value": 651238,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of total gold (Monetary and Non-monetary) increased substantially by 35% to 879010 kg in 2021-22 from 651238 kg in 2020-21."
+   },
+   {
+    "measure": "gold_imports_growth",
+    "label": "Growth of India's gold imports on the year before (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 35,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of total gold (Monetary and Non-monetary) increased substantially by 35% to 879010 kg in 2021-22 from 651238 kg in 2020-21."
+   },
+   {
+    "measure": "imports_switzerland",
+    "label": "Switzerland's share of India's gold imports (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 41,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of gold (Non-monetary & Monetary: total) were mainly from Switzerland (41%), UAE (11%), Guinea (7%), South Africa (6%), and Peru (5%)"
+   },
+   {
+    "measure": "imports_uae",
+    "label": "UAE's share of India's gold imports (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 11,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of gold (Non-monetary & Monetary: total) were mainly from Switzerland (41%), UAE (11%), Guinea (7%), South Africa (6%), and Peru (5%)"
+   },
+   {
+    "measure": "gold_ore_conc_imports",
+    "label": "India's imports of gold ores and concentrates (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 799178,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "Imports of gold ores & concentrates increased manifolds to 799178 kg during 2021-22 from 10742 kg, in the preceding year."
+   },
+   {
+    "measure": "gold_exports_fy21",
+    "label": "India's exports of gold (non-monetary), a year earlier (read 23 Dec 2026 14:47 IST)",
+    "period": "FY21",
+    "value": 4191,
+    "unit": "kg",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 11,
+    "quote": "The exports of gold (Non-monetary) decreased by 126 kg in 2021-22 from 4191 kg in 202021."
+   },
+   {
+    "measure": "world_mine_production",
+    "label": "World mine production of gold (read 23 Dec 2026 14:47 IST)",
+    "period": "2021",
+    "value": 3282,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 9,
+    "quote": "The world mine production of gold was estimated at 3,282 tonnes in 2021 as compared to the 3,188 tonnes in the preceding year."
+   },
+   {
+    "measure": "world_reserves",
+    "label": "World reserves of gold (about, metal content) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 52000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 9,
+    "quote": "The estimated world reserves of gold were about 52,000 tonnes of metal content."
+   },
+   {
+    "measure": "hindalco_gold_recovery",
+    "label": "Hindalco's Dahej gold recovery capacity from imported copper concentrate (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 15,
+    "unit": "tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 8,
+    "quote": "has an installed capacity of 15 tpy for gold recovery from imported copper concentrates."
+   },
+   {
+    "measure": "gold_mine_labour",
+    "label": "Average daily employment of labour in gold mining (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 3086,
+    "unit": "people",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The average daily employment of labour in 2021-22 was 3,086 as against 3,247 in the previous year."
+   },
+   {
+    "measure": "gold_ore_grade",
+    "label": "Average grade of gold ore produced (grams a tonne) (read 23 Dec 2026 14:47 IST)",
+    "period": "FY22",
+    "value": 3.2,
+    "unit": "grams a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 2,
+    "quote": "The average grade of gold ore produced in india during 2021-22 was 3.20 G/T as against 3.16 G/T in previous year"
+   },
+   {
+    "measure": "dgml_explored",
+    "label": "Area Deccan Gold Mines has explored in Karnataka, Andhra Pradesh and Kerala (sq km) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 6574,
+    "unit": "sq km",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 8,
+    "quote": "DGML has explored several regions spanning 6,574 sq. km. in Dharwar-Shimoga Greenstone belt, Hutti-Maski Greenstone Belt, Mangalur Schist Belt and"
+   },
+   {
+    "measure": "fdi_mining",
+    "label": "FDI allowed in the mining sector (up to) (read 23 Dec 2026 14:47 IST)",
+    "period": "IMYB 2022",
+    "value": 100,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf",
+    "page": 9,
+    "quote": "Foreign Direct Investment (FDI) up to 100% in Mining Sector has been allowed."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 10669,
+  "total_value_text": "10,669",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 22.3,
+  "median_pb": 7.3,
+  "median_roe": -3.3,
+  "median_roce": -10.0,
+  "median_operating_margin": -350.2,
+  "median_sales_cagr": 64.8,
+  "median_profit_cagr": 87.3,
+  "median_return_1y": null,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 0,
+  "with_return_1y": 0,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "standalone_basis": [
+   "543522",
+   "500014"
+  ],
+  "standalone_basis_rule": "These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a consolidated figure from a filing.",
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    33.8,
+    5.6,
+    -1.8,
+    5.5,
+    15.6
+   ],
+   "net_profit": [
+    -17.1,
+    -15.3,
+    5.1,
+    -4.3,
+    1.7
+   ],
+   "revenue_text": [
+    "34",
+    "6",
+    "−2",
+    "6",
+    "16"
+   ],
+   "net_profit_text": [
+    "−17",
+    "−15",
+    "5",
+    "−4",
+    "2"
+   ],
+   "revenue_yoy_pct": -53.8,
+   "revenue_qoq_pct": 183.6,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    -38.2,
+    -217.9,
+    583.3,
+    -227.3,
+    -76.9
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "AUGMONT",
+   "isin": "INE16W401027",
+   "name": "Augmont Enterprises Ltd",
+   "market_cap": 7765.84,
+   "pe": 22.29,
+   "pb": 8.33,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 44.41,
+   "profit_cagr": 99.77,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -1.17,
+   "ret_6m": null,
+   "pct_from_high": 39.14,
+   "sector": "Metals & Mining",
+   "market_cap_text": "7,766",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Precious Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 72.8
+  },
+  {
+   "symbol": "DECNGOLD",
+   "isin": "INE945F01025",
+   "name": "Deccan Gold Mines Ltd",
+   "market_cap": 2851.38,
+   "pe": null,
+   "pb": 6.25,
+   "roe": -3.27,
+   "roce": -10.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 85.14,
+   "profit_cagr": 74.89,
+   "operating_margin": -350.17,
+   "return_1y": null,
+   "ret_3m": -31.65,
+   "ret_6m": -30.91,
+   "pct_from_high": 42.75,
+   "sector": "Metals & Mining",
+   "market_cap_text": "2,851",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Precious Metals",
+   "ttm_net_profit": -15.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 26.7
+  },
+  {
+   "symbol": "543522",
+   "isin": "INE0E5R01017",
+   "name": "Nanavati Ventures Ltd",
+   "market_cap": 33.44,
+   "pe": 446.88,
+   "pb": 1.5,
+   "roe": 0.33,
+   "roce": 0.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -0.08,
+   "profit_cagr": 62.66,
+   "operating_margin": 6.31,
+   "return_1y": -28.5,
+   "ret_3m": -14.78,
+   "ret_6m": -35.53,
+   "pct_from_high": 43.98,
+   "sector": "Metals & Mining",
+   "market_cap_text": "33",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Precious Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "500014",
+   "isin": "INE096A01010",
+   "name": "Utique Enterprises Ltd",
+   "market_cap": 18.54,
+   "pe": 6.24,
+   "pb": 0.24,
+   "roe": 4.01,
+   "roce": 5.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 94.37,
+   "profit_cagr": -5.1,
+   "operating_margin": 14.29,
+   "return_1y": -30.06,
+   "ret_3m": -10.43,
+   "ret_6m": -22.63,
+   "pct_from_high": 42.09,
+   "sector": "Precious Metals",
+   "market_cap_text": "19",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Non - Ferrous Metals",
+   "nse_industry": "Non - Ferrous Metals",
+   "basic_industry": "Precious Metals",
+   "ttm_net_profit": 2.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.24,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 0.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "AUGMONT",
+   "name": "Augmont Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18945.6,
+    15835.5
+   ],
+   "operating_profit": [
+    53.1,
+    164.3
+   ],
+   "net_profit": [
+    57.7,
+    118.4
+   ],
+   "other_income": [
+    31.0,
+    16.5
+   ],
+   "total_income": [
+    18976.6,
+    15852.0
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31307,
+    34949,
+    66252,
+    94282
+   ],
+   "net_profit_yearly": [
+    44,
+    76,
+    227,
+    348
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "total_equity": [
+       285.2,
+       187.2,
+       414.7,
+       932.8
+      ],
+      "total_liabilities": [
+       466.0,
+       573.1,
+       1442.6,
+       324.2
+      ],
+      "total_assets": [
+       751.2,
+       760.3,
+       1857.3,
+       1257.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -55.0,
+       96.7,
+       105.5,
+       -42.2
+      ],
+      "investing": [
+       -13.1,
+       168.4,
+       -61.0,
+       -51.3
+      ],
+      "financing": [
+       180.3,
+       -159.9,
+       -47.0,
+       6.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -125.9,
+      127.3,
+      46.4,
+      -12.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "DECNGOLD",
+   "name": "Deccan Gold Mines Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.6,
+    0.2,
+    0.0
+   ],
+   "operating_profit": [
+    -12.3,
+    -11.5,
+    -10.0,
+    -12.1,
+    -11.4
+   ],
+   "net_profit": [
+    -16.6,
+    -18.9,
+    7.6,
+    -6.6,
+    2.2
+   ],
+   "other_income": [
+    3.0,
+    1.4,
+    8.7,
+    0.4,
+    2.4
+   ],
+   "total_income": [
+    3.1,
+    1.4,
+    9.3,
+    0.6,
+    2.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -100.0,
+   "revenue_qoq_pct": -100.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -30725.0,
+    -28675.0,
+    -1701.7,
+    -6694.4,
+    null
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−17",
+    "−19",
+    "8",
+    "−7",
+    "2"
+   ],
+   "other_income_text": [
+    "3",
+    "1",
+    "9",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "3",
+    "1",
+    "9",
+    "1",
+    "2"
+   ],
+   "total_income_yoy_pct": -20.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    3,
+    4,
+    1
+   ],
+   "net_profit_yearly": [
+    -3,
+    -3,
+    -64,
+    -33,
+    -53
+   ],
+   "operating_profit_yearly": [
+    -3,
+    -3,
+    -16,
+    -63,
+    -58
+   ],
+   "op_margin_yearly_pct": [
+    -3375.0,
+    -885.3,
+    -480.5,
+    -1638.0,
+    -6682.8
+   ],
+   "revenue_cagr_4y_pct": 81.6,
+   "ttm_net_profit": -15.75,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       9.3,
+       12.7,
+       14.7,
+       15.7,
+       19.8
+      ],
+      "reserves": [
+       32.8,
+       142.3,
+       196.7,
+       225.2,
+       476.1
+      ],
+      "total_equity": [
+       42.1,
+       155.0,
+       211.4,
+       240.9,
+       495.9
+      ],
+      "borrowings": [
+       0.4,
+       3.4,
+       99.5,
+       147.9,
+       51.0
+      ],
+      "other_liabilities": [
+       2.6,
+       7.5,
+       14.2,
+       12.4,
+       15.9
+      ],
+      "total_liabilities": [
+       3.0,
+       10.8,
+       113.7,
+       160.3,
+       66.9
+      ],
+      "total_assets": [
+       45.1,
+       165.8,
+       325.1,
+       401.2,
+       562.8
+      ],
+      "fixed_assets": [
+       0.1,
+       0.1,
+       9.5,
+       8.4,
+       32.4
+      ],
+      "cwip": [
+       35.0,
+       35.1,
+       35.2,
+       5.2,
+       72.8
+      ],
+      "investments": [
+       0.0,
+       115.7,
+       65.4,
+       123.6,
+       191.8
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       41.6,
+       48.5,
+       52.2
+      ],
+      "receivables": [
+       0.0,
+       4.3,
+       0.0,
+       0.2,
+       0.3
+      ],
+      "cash": [
+       0.1,
+       0.7,
+       7.6,
+       16.7,
+       10.5
+      ],
+      "current_assets": [
+       3.8,
+       8.9,
+       69.7,
+       91.1,
+       105.6
+      ],
+      "current_liabilities": [
+       2.7,
+       10.6,
+       113.1,
+       62.4,
+       66.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.3,
+       -1.9,
+       -57.1,
+       -50.7,
+       -52.3
+      ],
+      "investing": [
+       -1.1,
+       115.5,
+       -147.2,
+       -10.8,
+       -103.9
+      ],
+      "financing": [
+       -0.0,
+       -113.0,
+       211.7,
+       70.6,
+       150.1
+      ],
+      "net_cash_flow": [
+       -1.5,
+       0.6,
+       7.4,
+       9.1,
+       -6.2
+      ],
+      "capex": [
+       -0.5,
+       0.0,
+       null,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       -0.9,
+       -1.9,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      9.8,
+      14.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      625.0,
+      0.0,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      0.3,
+      2.7,
+      91.9,
+      131.2,
+      40.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      0,
+      19,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex 145.3 is larger than the year-end fixed assets plus capital work in progress 44.7: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex 145.3 is larger than the year-end fixed assets plus capital work in progress 44.7: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 25.5 is larger than the year-end fixed assets plus capital work in progress 13.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 25.5 is larger than the year-end fixed assets plus capital work in progress 13.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 157.4 is larger than the year-end fixed assets plus capital work in progress 105.2: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 157.4 is larger than the year-end fixed assets plus capital work in progress 105.2: not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY23",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY26",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY23",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY24",
+      "reason": "the balance 41.6 is more than ten years of the year's revenue 3.4: not trade working capital, days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY25",
+      "reason": "the balance 48.5 is more than ten years of the year's revenue 3.8: not trade working capital, days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY26",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543522",
+   "name": "Nanavati Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19,
+    16,
+    26,
+    9,
+    19
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -0.2,
+    1.4,
+    -0.1,
+    1.2,
+    1.0
+   ],
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       1.2,
+       1.6,
+       4.7,
+       4.7,
+       4.7
+      ],
+      "reserves": [
+       5.0,
+       6.8,
+       17.6,
+       17.8,
+       17.9
+      ],
+      "total_equity": [
+       6.2,
+       8.5,
+       22.2,
+       22.5,
+       22.5
+      ],
+      "other_liabilities": [
+       11.5,
+       0.1,
+       0.1,
+       5.9,
+       17.1
+      ],
+      "total_liabilities": [
+       11.5,
+       0.1,
+       0.1,
+       5.9,
+       17.1
+      ],
+      "total_assets": [
+       17.7,
+       8.6,
+       22.4,
+       28.4,
+       39.6
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.2,
+       0.2,
+       0.2
+      ],
+      "inventories": [
+       2.8,
+       7.0,
+       15.8,
+       16.2,
+       16.6
+      ],
+      "receivables": [
+       13.7,
+       0.3,
+       0.0,
+       5.9,
+       17.7
+      ],
+      "cash": [
+       0.2,
+       0.1,
+       0.1,
+       0.0,
+       0.0
+      ],
+      "current_assets": [
+       17.7,
+       8.6,
+       22.1,
+       28.1,
+       39.4
+      ],
+      "current_liabilities": [
+       11.5,
+       0.1,
+       0.1,
+       5.9,
+       17.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       -2.2,
+       -13.4,
+       -0.1,
+       -0.0
+      ],
+      "investing": [
+       -0.0,
+       0.0,
+       -0.2,
+       -0.0,
+       0.0
+      ],
+      "financing": [
+       0.0,
+       2.2,
+       13.6,
+       0.0,
+       0.0
+      ],
+      "net_cash_flow": [
+       0.1,
+       -0.0,
+       -0.0,
+       -0.1,
+       -0.0
+      ],
+      "capex": [
+       -0.0,
+       0.0,
+       -0.2,
+       -0.0,
+       0.0
+      ],
+      "free_cash_flow": [
+       0.1,
+       -2.2,
+       -13.6,
+       -0.1,
+       -0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      1000.0,
+      -2444.4,
+      -6700.0,
+      -43.5,
+      -0.0
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      50.0,
+      25.0,
+      25.9,
+      25.8,
+      56.2
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      267,
+      7,
+      0,
+      248,
+      346
+     ],
+     "inventory_days": [
+      55,
+      160,
+      223,
+      681,
+      324
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "500014",
+   "name": "Utique Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33.8,
+    5.6,
+    -2.4,
+    5.3,
+    15.6
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.7,
+    -0.5,
+    -0.4,
+    -0.6
+   ],
+   "net_profit": [
+    -0.5,
+    3.6,
+    -2.5,
+    2.3,
+    -0.5
+   ],
+   "other_income": [
+    -0.0,
+    5.6,
+    -2.4,
+    3.2,
+    0.1
+   ],
+   "total_income": [
+    33.8,
+    5.6,
+    -2.4,
+    8.6,
+    15.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -53.8,
+   "revenue_qoq_pct": 193.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.6,
+    -12.9,
+    null,
+    -7.9,
+    -3.8
+   ],
+   "revenue_text": [
+    "34",
+    "6",
+    "−2",
+    "5",
+    "16"
+   ],
+   "net_profit_text": [
+    "−1",
+    "4",
+    "−2",
+    "2",
+    "−1"
+   ],
+   "other_income_text": [
+    "−0",
+    "6",
+    "−2",
+    "3",
+    "0"
+   ],
+   "total_income_text": [
+    "34",
+    "6",
+    "−2",
+    "9",
+    "16"
+   ],
+   "total_income_yoy_pct": -53.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    21,
+    60,
+    68,
+    102,
+    53
+   ],
+   "net_profit_yearly": [
+    12,
+    1,
+    0,
+    0,
+    2
+   ],
+   "operating_profit_yearly": [
+    -5,
+    -2,
+    -1,
+    0,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -25.8,
+    -2.7,
+    -1.7,
+    -0.4,
+    -4.5
+   ],
+   "revenue_cagr_4y_pct": 26.6,
+   "ttm_net_profit": 2.97,
+   "pe_ttm": 6.24,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       55.7,
+       55.7,
+       55.7,
+       55.7,
+       55.7
+      ],
+      "reserves": [
+       -10.1,
+       12.7,
+       14.1,
+       14.3,
+       16.2
+      ],
+      "total_equity": [
+       45.6,
+       68.4,
+       69.7,
+       69.9,
+       71.9
+      ],
+      "other_liabilities": [
+       1.3,
+       1.7,
+       2.3,
+       1.3,
+       2.1
+      ],
+      "total_liabilities": [
+       1.3,
+       1.7,
+       2.3,
+       1.3,
+       2.1
+      ],
+      "total_assets": [
+       46.9,
+       70.1,
+       72.0,
+       71.2,
+       74.1
+      ],
+      "fixed_assets": [
+       0.5,
+       0.8,
+       1.4,
+       1.0,
+       1.0
+      ],
+      "investments": [
+       0.8,
+       14.1,
+       15.2,
+       26.9,
+       59.7
+      ],
+      "inventories": [
+       15.3,
+       17.0,
+       16.7,
+       19.4,
+       0.0
+      ],
+      "receivables": [
+       5.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       3.6,
+       3.4,
+       8.3,
+       11.4,
+       0.9
+      ],
+      "current_assets": [
+       45.7,
+       50.9,
+       51.8,
+       55.0,
+       69.9
+      ],
+      "current_liabilities": [
+       1.3,
+       1.3,
+       1.3,
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -49.8,
+       20.5,
+       -2.1,
+       -1.9,
+       19.2
+      ],
+      "investing": [
+       25.2,
+       -18.0,
+       7.3,
+       5.3,
+       -29.4
+      ],
+      "financing": [
+       0.0,
+       0.0,
+       -0.2,
+       -0.3,
+       -0.3
+      ],
+      "net_cash_flow": [
+       -24.6,
+       2.4,
+       4.9,
+       3.0,
+       -10.5
+      ],
+      "capex": [
+       0.0,
+       null,
+       -0.0,
+       -12.0,
+       -28.4
+      ],
+      "free_cash_flow": [
+       -49.8,
+       null,
+       -2.1,
+       -14.0,
+       -9.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -404.2,
+      3306.5,
+      -724.1,
+      -387.8,
+      1021.3
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      2.1,
+      34.7,
+      75.2,
+      83.5,
+      32.6
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      null,
+      0.0,
+      11.8,
+      53.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      90,
+      0,
+      0,
+      0,
+      0
+     ],
+     "inventory_days": [
+      271,
+      103,
+      90,
+      70,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 18.0: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 18.0: not stated, never zero"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Augmont's profit rose 7% to ₹120 Cr in Jul–Sep 2026 though revenue fell 27% as high prices cut volumes; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 3 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Augmont Enterprises Gold and silver platform Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Augmont's revenue fell 27% to ₹15,836 Cr as high gold and silver prices cut volumes, but operating profit rose 16% and profit 7%.",
+     "text": "4 Nov Augmont Enterprises : revenue ₹15,836 Cr (−27%); operating profit ₹181 Cr (+16%); profit ₹120 Cr (+7%); scrap gold i 24.5% of supply against about 3%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that buy, refine and sell gold and silver: bullion trading, refining, digital gold and gold-backed products.",
+     "text": "Augmont is an integrated gold and silver platform: refining, bullion trading, digital gold, jewellery making and gold-backed financial services. It is an NSE partner for Electronic Gold Receipts. Deccan Gold Mines, also in this group, explores for gold. Revenue is huge but margins are around 1%, so the mix of products and how gold is sourced decide profit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 3 precious metal companies; FinLit keeps them without a sub-industry and has no quarterly figures for them. Augmont, the largest, is checked against its reported results.",
+     "text": "Largest listed precious metals company, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Augmont Enterprises ₹15,836 Cr, −27% ₹120 Cr, +7% Gold and silver platform 4 Nov Source: Augmont results, 4 Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Augmont said higher gold and silver prices cut the volumes it could fund; it raised scrap gold to 24.5% of supply.",
+     "text": "Measure Latest Period What it tells you Augmont revenue ₹15,836 Cr (−27%) Jul–Sep 2026 Lower volumes Augmont operating profit ₹181 Cr (+16%) Jul–Sep 2026 Better mix Scrap gold i share of supply 24.5% Jul–Sep 2026 About 3% a year earlier Retail inflation (CPI) 6.09% Oct 2026 Gold as a hedge Sources: Augmont; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Bullion firms earn a thin spread on each kilo traded; refining, scrap gold i sourcing and consumer products earn more per gram.",
+     "text": "Bullion spread. Under 1% on large volumes. Refining. Fees for purifying gold and silver. Consumer products. Digital gold and coins earn more. Working capital. High prices tie up more cash."
+    },
+    {
+     "key": "read",
+     "title": "How to read a precious metals company",
+     "lead": "Revenue moves with prices, so look at volumes, margin, sourcing mix and working capital instead.",
+     "text": "Check What it tells you Volumes Tonnes traded Margin Mix Sourcing Scrap vs imports Working capital Cash tied up Regulation Duties and rules"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Augmont keep raising margins as volumes fall? Operating profit rose 16% while revenue fell 27%.",
+     "text": "Supporting Pressuring Scrap gold 24.5% Lower volumes Consumer products High metal prices Electronic Gold Receipts Import duty changes What would answer it: volumes and margins in Oct–Dec, the festival quarter."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 7% on lower revenue: metal prices, scrap sourcing, product mix and capital drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Metal prices Gold and silver Cut volumes Scrap gold i Recycled supply 24.5% share Product mix Consumer and digital Margins Capital Working capital Volume limit"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Augmont says margins vary by quarter with prices and mix, and expects scrap supply to stay high.",
+     "text": "Company What management said When Augmont Enterprises Scrap gold expected to stay a large share of supply; margins vary with prices and mix. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Import duties on gold, SEBI's gold receipt rules and RBI policy shape this group.",
+     "text": "Rule What it does Source Trade Gold import duties. Ministry of Commerce Markets Electronic Gold Receipts. SEBI Monetary Gold and forex rules. RBI Standards Hallmarking. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price swings, duty changes and working capital limits would show first.",
+     "text": "Risk The number that would show it early Price swings Volumes Import duties Sourcing Working capital Growth Thin margins Profit"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, including the festival season, by 14 Feb 2027; the Union Budget, with gold duties, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Augmont do in Jul–Sep 2026? Revenue −27% to ₹15,836 Cr; profit +7% to ₹120 Cr. Why did revenue fall? High gold and silver prices cut the volumes it could fund. What is scrap gold? Old gold sold back by households and refined."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "SEBI BIS Augmont Enterprises results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

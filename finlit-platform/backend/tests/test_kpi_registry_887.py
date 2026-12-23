@@ -336,4 +336,4 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert rd[__import__("finlit.kpireg.insurance_results", fromlist=["READER"]).READER]["values"]["rows"] == 0
         assert (await out.get("/api/kpi-registry/industry/textiles-apparels")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
-        assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
+        assert (await out.get("/api/kpi-registry/company/ZZNOTCLASSIFIED")).json()["industry"] is None           # no NSE industry kept
