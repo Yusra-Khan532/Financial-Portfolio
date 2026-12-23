@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import webmem          # imported with the website's start, so its clock (webUpMin) starts with the process
+from . import memtrim         # 23 Dec 2026: the heap's free pages given back every few minutes (finlit/memtrim.py)
 
 log = logging.getLogger("finlit.hostwatch")
 
@@ -149,6 +150,7 @@ class HostSampler:
                 s.update(webmem.process())
             except Exception:   # noqa: BLE001
                 pass
+            s.update(memtrim.fields())
         return s
 
 
@@ -203,10 +205,19 @@ async def run(redis: Any, sampler: Optional[HostSampler] = None, interval: float
     minute and never ends the watch."""
     sampler = sampler or HostSampler()
     sampler.sample()                       # the first reading only sets the base for the rates
+    trim_every = memtrim.every_s()
+    trim_n = max(1, round(trim_every / interval)) if trim_every and interval > 0 else 0
     n = 0
     while True:
         await asyncio.sleep(interval)
         n += 1
+        if trim_n and n % trim_n == 0:     # the heap's free pages back to the server, in a worker thread (finlit/memtrim.py)
+            try:
+                await asyncio.to_thread(memtrim.trim)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:   # noqa: BLE001
+                log.warning("host watch: trim skipped: %s", type(exc).__name__)
         try:
             s = sampler.sample()
             await redis.lpush(REDIS_KEY, json.dumps(s, separators=(",", ":")))
