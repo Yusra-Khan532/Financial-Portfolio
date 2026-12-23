@@ -98,6 +98,8 @@ class _Conn:
 
     async def fetchrow(self, sql, *a):
         self.seen.append(sql)
+        if "company_classification" in sql:
+            return None                                                  # no classification: read by pl.read
         return {"link": "https://x/lt.pdf", "filed": date(2026, 10, 30)} if a[0] == "LT" else None
 
     async def fetchval(self, sql, *a):

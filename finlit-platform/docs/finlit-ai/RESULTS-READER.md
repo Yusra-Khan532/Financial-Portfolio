@@ -302,6 +302,8 @@ each difference is one of: `match`, `rounding` (within half the printed unit or 
 `missing-in-xbrl`, `missing-in-pdf`, `disagree`. XBRL tags not in the map are listed with their counts, never guessed. It writes nothing; its
 only queries are SELECTs on document_pages.
 
+Both read-only commands (`results-reader-check` and `results-reader-xbrl-compare`) read each filing the way the job does: `store.tables_for` (A13's dispatch, #2461) by the company's NSE industry in company_classification, a bank's by the bank reader, a lender's by Division III, any other's (and a company with no classification) by pl.read. Each filing in their output names its reader (`store.reader_for`). Lenders' XBRL uses SEBI's banking taxonomy, which the tag map does not hold yet, so their tags show as unmapped.
+
 The tag map follows the names of SEBI's Ind AS results taxonomy and is unconfirmed (`TAGMAP_CONFIRMED = False`) until the probe shows the tags
 that real filings carry. A bank, an NBFC or an insurer is A13's: the reader declining one, with its reason, is the expected answer.
 
