@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2005,6 +2005,116 @@ async def doc_read(gw: Any, ask: Dict[str, Any], question: str) -> List[str]:
     return doc_lines(ask, got, narrowed)
 
 
+# OWN-AI B15 (the coordinator's queue, 23 Dec 2026): world drivers and the brief with no model. "How will the monsoon affect food inflation and
+# rural demand?" (CMD-17), "What does the new US tariff announcement mean for Indian exporters?" (NEW-08) and "What moved global markets
+# overnight?" (NEW-02) were "not held", though the Global Desk keeps a reviewed driver library (each driver's channel rules: "When <driver> ...,
+# companies in <industry> tend to ...", with why, strength and sources) and builds the pre-open brief and evening wrap from FinLit's own
+# figures. They are read from the desk's own routes and described: an exposure map, never a forecast or a call on how India opens.
+WORLD_DRIVERS: Tuple[Tuple[str, str], ...] = (     # (pattern, driver code), the first match wins
+    (r"\bmonsoon\b|\brainfall\b|\bimd\b", "monsoon"), (r"\bcbam\b", "eu-cbam"), (r"\bopec\b", "opec"),
+    (r"\b(?:us|u\.s\.|american|trump'?s?|united states)\b[^.?]{0,40}\btariffs?\b|\btariffs?\b[^.?]{0,40}\b(?:us|u\.s\.|america|united states)\b", "us-tariffs"),
+    (r"\bcrude\b|\boil prices?\b|\bbrent\b", "crude-oil"), (r"\b(?:us )?fed\b|\bfederal reserve\b|\bfomc\b", "us-fed"),
+    (r"\b(?:us|treasury) (?:bond )?yields?\b", "us-yields"), (r"\bdollar index\b|\bdxy\b|\bstrong dollar\b|\bthe dollar\b", "broad-dollar"),
+    (r"\brupee\b", "rupee"), (r"\bfpi\b|\bfii\b|\bforeign (?:portfolio )?(?:investor )?flows\b", "fpi-flows"),
+    (r"\brbi (?:policy|repo|rate)\b|\brepo rate\b", "rbi-policy"), (r"\bunion budget\b", "union-budget"),
+    (r"\bred sea\b|\bhormuz\b|\bshipping (?:routes?|disruption)\b", "shipping-chokepoints"), (r"\busfda\b", "usfda"),
+    (r"\bchina(?:'s)? steel\b|\bsteel dumping\b", "china-steel"), (r"\bpalm oil\b|\bedible oils?\b", "palm-oil"),
+    (r"\blng\b|\bnatural gas\b", "gas-lng"), (r"\bcopper\b|\baluminium\b|\baluminum\b|\bbase metals?\b", "base-metals"),
+    (r"\bgold prices?\b|\bprice of gold\b", "gold"), (r"\bai capex\b", "ai-capex"),
+)
+_WORLD_IMPACT = re.compile(r"\baffect\w*\b|\bimpact\w*\b|\bmeans? for\b|\bhit\b|\bhurt\w*\b|\bhelp\w*\b|\bbenefit\w*\b|\bexpos\w*\b|"
+                           r"\bwhich (?:sectors|industries|companies)\b|\bwho (?:gains|loses)\b", re.I)
+# a sized move ("a $10 rise in crude", "a 25% tariff") asks for a sum the library does not do
+_WORLD_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bif\b|\bwould\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bhow much\b|"
+                        r"[$₹]\s?\d|\d\s?%|\bper ?cent\b", re.I)
+_BRIEF_ASK = re.compile(r"\bovernight\b|\bpre-?open\b|\bglobal cues\b|\bevening wrap\b|\bwhat moved (?:the )?(?:global |world )?markets?\b|"
+                        r"\bhow did (?:india|the (?:indian )?market|the nifty(?: 50)?) close\b", re.I)
+WORLD_RULES_SHOWN = 8
+
+
+def world_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "driver", "code"} for how one world driver reaches Indian companies, or {"kind": "brief", "edition"} for the pre-open brief or
+    evening wrap; None for two drivers, no impact asked, advice, a hypothetical or a forecast. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _WORLD_NOT.search(q):
+        return None
+    if _BRIEF_ASK.search(q):
+        evening = bool(re.search(r"\bevening\b|\bwrap\b|\bclose\b|\bclosed\b", q, re.I))
+        return {"kind": "brief", "edition": "evening" if evening else "morning"}
+    hits = [(m.start(), c) for rx, c in WORLD_DRIVERS for m in [re.search(rx, q, re.I)] if m]
+    codes = list(dict.fromkeys(c for _, c in hits))
+    verb = _WORLD_IMPACT.search(q)
+    which = bool(verb and verb.group(0).lower().startswith(("which", "who")))     # "Which sectors does a strong dollar hurt?": no order
+    if len(codes) != 1 or not verb or (not which and min(at for at, _ in hits) > verb.start()):
+        return None                                      # the driver is what acts ("the monsoon affect ..."), not what is acted on ("affect the rupee")
+    return {"kind": "driver", "code": codes[0], "words": [w for w in re.findall(r"[a-z]{4,}", q.lower())
+                                                          if w not in ("will", "what", "does", "affect", "impact", "mean", "with", "from",
+                                                                       "that", "this", "indian", "india", "companies", "sectors")]}
+
+
+def world_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """One driver's card (what it is, its reading, its channel rules: the ones the question's words name first, strong links before indirect
+    ones) or the brief's headlines, each with its source; the desk closed, nothing stored or a failed read said so. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world)"]
+    if data is None:
+        return ["- FinLit could not read its Global Desk right now, so nothing is given; nothing is guessed. Ask again in a few minutes."]
+    if ask["kind"] == "brief":
+        heads = [h for h in data.get("headlines") or [] if isinstance(h, dict) and h.get("text")]
+        if data.get("empty") or not heads:
+            return [f"- FinLit's Global Desk holds no {('evening wrap' if ask['edition'] == 'evening' else 'pre-open brief')} yet; nothing is "
+                    "guessed (finlitventures.com/world/brief)."]
+        name = data.get("editionName") or ("Evening wrap" if data.get("edition") == "evening" else "Pre-open brief")
+        out = [f"- FinLit's {name} for {data.get('day')}, built from FinLit's own figures ({data.get('label') or 'automated'}); it describes what "
+               "happened, not how India will open or trade (finlitventures.com/world/brief):"]
+        for h in heads[:10]:
+            src = f" ({h['source']})" if h.get("source") else ""
+            out.append(f"- {h.get('title')}: {str(h['text']).rstrip('.')}.{src}" if h.get("title") else f"- {str(h['text']).rstrip('.')}.{src}")
+        return out
+    d = data.get("driver") if isinstance(data.get("driver"), dict) else None
+    if not d:
+        return [f"- FinLit's driver library holds no driver \"{ask['code']}\"; nothing is guessed (finlitventures.com/world/drivers)."]
+    rules = []
+    for ch in d.get("channels") or []:
+        for r in ch.get("rules") or []:
+            if isinstance(r, dict) and r.get("line"):
+                rules.append((ch.get("name") or "", r))
+    words = ask.get("words") or []
+
+    def named(r: Dict[str, Any]) -> bool:
+        text = " ".join(str(r.get(k) or "") for k in ("name", "sector", "industry", "macroSector")).lower()
+        return any(w in text for w in words)
+    rules.sort(key=lambda cr: (not named(cr[1]), {"strong": 0, "moderate": 1, "weak": 2}.get(str(cr[1].get("strength")), 3)))
+    when = f", reviewed by {d['reviewedBy']} on {str(d.get('reviewedAt') or '')[:10]}" if d.get("reviewedBy") else ""
+    out = [f"- How {d.get('name')} reaches Indian companies, from FinLit's driver library{when}: channel rules, an exposure map, not a forecast "
+           f"(finlitventures.com/world/drivers/{d.get('code')}):"]
+    if d.get("what"):
+        out.append(f"- What it is: {str(d['what']).rstrip('.')}.")
+    rd = d.get("reading") if isinstance(d.get("reading"), dict) else None
+    if rd and isinstance(rd.get("latest"), (int, float)):
+        out.append(f"- Latest reading: {rd['latest']:,g} {rd.get('unit') or ''}".rstrip() + (f" ({rd['source']})" if rd.get("source") else "") + ".")
+    for ch, r in rules[:WORLD_RULES_SHOWN]:
+        tag = ", ".join(x for x in (r.get("effectLabel"), r.get("strengthLabel")) if x)
+        out.append(f"- {str(r['line']).rstrip('.')}" + (f" ({tag}; {ch})" if tag else "") + (f": {str(r['why']).rstrip('.')}" if r.get("why") else "") + ".")
+    if d.get("note"):
+        out.append(f"- Note from the library: {str(d['note']).rstrip('.')}.")
+    srcs = [f"{x.get('title')} ({x.get('publisher')})" for x in d.get("sources") or [] if isinstance(x, dict) and x.get("title")][:3]
+    if srcs:
+        out.append("- Sources: " + "; ".join(srcs) + ".")
+    return out
+
+
+async def world_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The desk route for world_ask's answer, then world_lines; the desk closed is said as the desk says it, a failed read is never guessed."""
+    path, params = (("/api/world/brief", {"edition": ask["edition"]}) if ask["kind"] == "brief" else (f"/api/world/drivers/{ask['code']}", None))
+    try:
+        data = await gw.json(path, params, subject="The Global Desk")
+    except Exception as e:                                   # a 403 "desk closed" comes as the gateway's error, in the desk's words
+        return world_lines(ask, None, str(e))
+    return world_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2067,6 +2177,15 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    worldy = world_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def world_job() -> Dict[str, Any]:
+        lines = await world_read(gw, worldy)                  # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_world_driver" if worldy["kind"] == "driver" else "get_world_brief",   # type: ignore[index]
+                                    "data": {"lines": lines}}), "error": False}
+    if worldy:
+        name_ = "get_world_driver" if worldy["kind"] == "driver" else "get_world_brief"
+        jobs.insert(0, (name_, {"code": worldy["code"]} if worldy["kind"] == "driver" else {"edition": worldy["edition"]}, world_job()))
     docy = doc_ask(question, named) if hasattr(gw, "json") else None
 
     async def doc_job() -> Dict[str, Any]:
