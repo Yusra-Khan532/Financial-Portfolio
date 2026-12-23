@@ -1824,13 +1824,16 @@ ETF_KINDS: Tuple[Tuple[str, str, str, str], ...] = (      # (pattern, category, 
     (r"\bgold\b", "gold", "", "Gold"), (r"\bsilver\b", "silver", "", "Silver"), (r"\bliquid\b", "liquid", "", "Liquid / overnight"),
     (r"\bgilt\b|\bg-?sec\b", "gsec", "", "G-Sec / gilt"), (r"\bnifty it\b|\bit etfs?\b", "it", "", "IT"),
     (r"\bpharma\b|\bhealthcare\b", "health", "", "Healthcare and pharma"), (r"\bcpse\b|\bpsu etfs?\b", "psu", "", "PSU / PSE"),
-    (r"\bnasdaq(?: 100)?\b", "intl", "nasdaq", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
+    (r"\bnasdaq(?:[- ]?100)?\b", "intl", "nasdaq 100", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
     (r"\bhang seng\b", "intl", "hang seng", "Hang Seng"), (r"\binternational\b|\bglobal\b|\bus stocks?\b|\bforeign\b", "intl", "", "International"),
 )
 _ETF_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|cheapest|most|list|rank\w*|give exposure|track(?:s|ing)? the|follow)\b", re.I)
 _ETF_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bthis etf\b|\bcompare\b|\bversus\b|\bvs\b|\bdifference\b|"
                       r"\bwhat (?:is|are) (?:an? )?\w*\s?etfs?\b|\bhow (?:does|do|can|is|are)\b|\bsovereign\b|\btaxed\b|\bbitcoin\b|\bin the world\b", re.I)
 ETFS_SHOWN = 8
+# ETF-10 (the coordinator, 23 Dec 2026): what each overseas ETF tracks, by its symbol, for a display name that leaves the index out
+# ("MOTILAL OS N100 ETF"); and the Nasdaq Q-50 (MONQ50), a different index from the Nasdaq 100 (Learn B58), said and left out of that list.
+ETF_TRACKS = {"MON100": "nasdaq 100", "MONQ50": "nasdaq q-50", "MAFANG": "nyse fang+", "MASPTOP50": "s&p 500 top 50", "HNGSNGBEES": "hang seng"}
 
 
 def etf_ask(question: str) -> Optional[Dict[str, Any]]:
@@ -1875,16 +1878,30 @@ def etf_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
     if data is None:
         return ["- FinLit could not read its ETF data right now, so no ETF is listed; nothing is guessed. Ask again in a few minutes."]
     rows = [e for e in data.get("items") or [] if isinstance(e, dict) and e.get("symbol")]
-    if ask.get("q"):                                         # words within international: each ETF's own name must carry them
+    if not rows:                                             # this read gave no ETF at all: never said as "no such ETF" (ETF-10)
+        return ["- FinLit's ETF list holds no ETFs in this read (the list may still be loading), so none is listed here; nothing is guessed. "
+                "The full list is at finlitventures.com/etfs."]
+    aside: List[str] = []
+    if ask.get("q"):                                         # words within international: each ETF's name, symbol or tracked index must carry them
         words = [w for w in re.findall(r"[a-z0-9]+", ask["q"].lower().replace("&", " ")) if w not in ("s", "p")] or ["500"]
-        rows = [e for e in rows if all(w in str(e.get("name") or "").lower() for w in words)]
-    if not rows:
-        return [f"- FinLit's ETF list holds no {ask['label']} ETF with this figure; nothing is guessed (finlitventures.com/etfs)."]
+
+        def says(e: Dict[str, Any]) -> str:
+            return f"{e.get('name') or ''} {e.get('symbol')} {ETF_TRACKS.get(str(e.get('symbol')), '')}".lower()
+        gave = len(rows)
+        if "nasdaq" in words:                                # the Nasdaq Q-50 is another index (Learn B58): said, not listed
+            aside = [f"- {e.get('name')} ({e['symbol']}) tracks the Nasdaq Q-50, a different index from the Nasdaq 100; it is left out."
+                     for e in rows if re.search(r"\bq[- ]?50\b", says(e)) or e.get("symbol") == "MONQ50"]
+            rows = [e for e in rows if not (re.search(r"\bq[- ]?50\b", says(e)) or e.get("symbol") == "MONQ50")]
+        rows = [e for e in rows if all(w in says(e) for w in words)]
+        if not rows:
+            return [f"- FinLit's ETF list holds no ETF named for the {ask['label']} among the {gave} it gave in this group (names and symbols "
+                    "checked); nothing is guessed (finlitventures.com/etfs)."] + aside
     by = {"ter": "lowest expense ratio first", "turnover": "most traded first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
     out = [f"- {ask['label']} ETFs listed in India, {by}, from FinLit's ETF data (exchange prices, AMFI NAVs and expense ratios"
            + (f", as of {data['asOf']}" if data.get("asOf") else "") + "). Past returns do not say what an ETF will do; this is a list, not a "
            "recommendation (finlitventures.com/etfs):"]
     out += [_etf_line(e) for e in rows[:ETFS_SHOWN]]
+    out += aside
     if ask.get("tracking"):
         out.append(f"- Tracking error against the index is worked out on each ETF's own page (for example finlitventures.com/etfs/{rows[0]['symbol']}) "
                    "and at finlitventures.com/etfs/compare-index-funds; it is not worked out here, and nothing is guessed.")
