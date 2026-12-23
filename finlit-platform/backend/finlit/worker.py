@@ -22,7 +22,7 @@ import logging
 import os
 import time
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Collection, Dict, Iterable, List, Optional, Tuple
 
 from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
@@ -405,22 +405,32 @@ async def warm_peers_of(store: Store, sections: dict, n: int = 5) -> int:
     return len(todo[:n])
 
 
+STEPPED_ASIDE = {"seconds": 0.0, "times": 0}   # 23 Dec 2026 (for #899): the bulk loader's waits for visitors, for each chunk's log line
+
+
 async def _step_aside(store: Store, patience: float = 240.0) -> None:
     """The bulk loader waits while a visitor is waiting on a report: on a small free server, the two would share one slow CPU and the one
-    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared."""
+    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared. Each wait is counted
+    (STEPPED_ASIDE) so ingest-all's log says how long its companies stood aside (23 Dec 2026: 90 companies in 77 minutes, unexplained)."""
     waited = 0.0
-    while waited < patience:
-        try:
-            if not await store.redis.exists(store.READER_FLAG):
+    try:
+        while waited < patience:
+            try:
+                if not await store.redis.exists(store.READER_FLAG):
+                    return
+            except Exception:
                 return
-        except Exception:
-            return
-        await asyncio.sleep(2.0)
-        waited += 2.0
+            await asyncio.sleep(2.0)
+            waited += 2.0
+    finally:
+        if waited:
+            STEPPED_ASIDE["seconds"] += waited
+            STEPPED_ASIDE["times"] += 1
 
 
 async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple[str, str]], parallel: int = 2, yield_to_readers: bool = False,
-                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None) -> List[dict]:
+                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None,
+                      long_for: Optional[Collection[str]] = None, long_timeout_s: Optional[float] = None) -> List[dict]:
     # Each stock already fans out ~21 requests; a couple of stocks at a time keeps us inside rate limits.
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
@@ -432,13 +442,27 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
                 return {"symbol": symbol, "status": "skipped"}
             if yield_to_readers:
                 await _step_aside(store)
-            if company_timeout_s is None:
-                return await ingest_one(client, store, symbol, statement, slim=slim)
+            return await _one(symbol, statement)
+
+    async def _one(symbol, statement):
+        if company_timeout_s is None:
+            return await ingest_one(client, store, symbol, statement, slim=slim)
+        cap = long_timeout_s if long_for and long_timeout_s and symbol in long_for else company_timeout_s   # last run cut at the cap: the long one
+        calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
+        try:
+            return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
+        except asyncio.TimeoutError:
+            # 23 Dec 2026 (for #899): ingest_one was cancelled before it wrote its ingest_runs row, so a run cut at the cap left no row at all
+            # and the company looked untried since its last one (VINATIORGA's 19 Dec build took 130.6 s against this 150 s cap). The cap writes it.
+            reason = f"timed out after {cap:g} s"
+            log.warning("%s: no answer within %g s, tried again next run", symbol, cap)
+            errors = {"error": reason}
             try:
-                return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), company_timeout_s)
-            except asyncio.TimeoutError:
-                log.warning("%s: no answer within %.0f s, tried again next run", symbol, company_timeout_s)
-                return {"symbol": symbol, "status": "failed", "error": f"timed out after {company_timeout_s:.0f} s"}
+                await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
+                                    errors)
+            except Exception:   # the run's row is a record; never a reason to stop the batch
+                log.exception("ingest %s: the timed-out run's row was not written", symbol)
+            return {"symbol": symbol, "status": "failed", "error": reason, "errors": errors}
 
     return await asyncio.gather(*(run(s, st) for s, st in items))
 
@@ -900,6 +924,10 @@ def failure_text(exc: BaseException) -> str:
 
 
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
+# 23 Dec 2026 (for #899): a company whose last run was cut at the cap above (its row says "timed out after ...", Store.timed_out) gets this on its
+# next try. Measured: VINATIORGA's build is 65 provider calls, and the 04:29Z run's client made one call every 3.1 s while throttled: 65 x 3.1 s
+# is about 200 s; 240 s leaves a fifth more, and the run's own deadline still bounds it.
+INGEST_COMPANY_TIMEOUT_LONG_S = 240.0
 
 
 async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "consolidated", hours: int = 24, limit: Optional[int] = None,
@@ -918,6 +946,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     if first:
         log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    STEPPED_ASIDE.update(seconds=0.0, times=0)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -931,6 +960,11 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         batch = pending[i:i + chunk]
         skipped = 0
         kw = {"deadline": deadline, "company_timeout_s": INGEST_COMPANY_TIMEOUT_S} if deadline is not None else {}
+        if kw:
+            try:
+                kw.update(long_for=await store.timed_out(statement, batch), long_timeout_s=INGEST_COMPANY_TIMEOUT_LONG_S)
+            except Exception:   # noqa: BLE001 - the long cap is a help, never a reason to stop the run
+                log.warning("ingest-all: the companies last cut at the cap were not read", exc_info=True)
         for r in await ingest_many(client, store, [(s, statement) for s in batch], parallel=parallel, yield_to_readers=True, **kw):
             if r["status"] == "skipped":
                 skipped += 1
@@ -938,11 +972,14 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
         tried += len(batch) - skipped
-        log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
+        log.info("ingest-all: %d / %d  %s  (%d upstream calls, %d throttled, pace %.1f s, stood aside for visitors %.0f s in %d waits)",
+                 tried, len(pending), done, client.calls, getattr(client, "throttled", 0), getattr(client, "pace", 0.0) or 0.0,
+                 STEPPED_ASIDE["seconds"], STEPPED_ASIDE["times"])
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
     fin_after = await _count(store, "financials_missing", statement, limit)
-    out = {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
+    out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
+           "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)

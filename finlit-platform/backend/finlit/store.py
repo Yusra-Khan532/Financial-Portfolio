@@ -985,11 +985,24 @@ class Store:
             row = await conn.fetchrow("SELECT * FROM companies WHERE symbol = $1", symbol.upper())
         return dict(row) if row else None
 
+    async def timed_out(self, statement: str, symbols: Sequence[str]) -> set:
+        """23 Dec 2026 (for #899): of `symbols`, those whose LAST ingest run was cut at ingest-all's per-company cap (errors.error "timed out
+        after ..."): the next run gives them worker.INGEST_COMPANY_TIMEOUT_LONG_S."""
+        if not symbols:
+            return set()
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT s.symbol FROM unnest($2::text[]) AS s(symbol) CROSS JOIN LATERAL (SELECT errors FROM ingest_runs x WHERE x.symbol = s.symbol "
+                "AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) la WHERE la.errors ->> 'error' LIKE 'timed out after %'",
+                statement, [x.upper() for x in symbols])
+        return {r["symbol"] for r in rows}
+
     async def log_run(self, symbol: str, statement: str, status: str, calls: int, duration_ms: int, errors: dict):
         async with self.pool.acquire() as conn:
             await conn.execute(
-                """INSERT INTO ingest_runs(symbol, statement, status, calls, duration_ms, errors, finished_at)
-                   VALUES($1, $2, $3, $4, $5, $6::jsonb, now())""",
+                # 23 Dec 2026 (for #899): started_at is the run's start (finished_at less its duration), not the moment the row is written
+                """INSERT INTO ingest_runs(symbol, statement, status, calls, duration_ms, errors, started_at, finished_at)
+                   VALUES($1, $2, $3, $4, $5, $6::jsonb, now() - make_interval(secs => $5::int / 1000.0), now())""",
                 symbol.upper(), statement, status, calls, duration_ms, json.dumps(errors))
 
     # ------------------------------------------------------------ queue
@@ -1366,8 +1379,9 @@ class Store:
     PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
-        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
-        "report". Never raises for the report part (logged; the other two still hold)."""
+        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results",
+        "report", "cited" (23 Dec 2026: a live deep report links it) or "no-copy". Never raises for the report or cited parts (logged; the others
+        still hold)."""
         if not symbols:
             return {}
         mcap = self.PRUNE_KEEP_MCAP_CR if keep_mcap_cr is None else keep_mcap_cr
@@ -1397,6 +1411,18 @@ class Store:
                         kept.setdefault(sym, "report")
             except Exception:
                 log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            # 23 Dec 2026 (for #899; the coordinator: NEOGEN, RANEHOLDIN, MANIPALHOS and VINATIORGA built "ok" and then gone): a company a live deep
+            # report cites (learn/cited.py) is kept too; the rebuild order takes it first (pending_symbols first=), so dropping it undid that work
+            try:
+                from .learn import cited
+                links = set(await cited.live_cited(conn, timeout=timeout or 30))
+                for sym in rest:
+                    if sym in links:
+                        kept.setdefault(sym, "cited")
+            except Exception:
+                log.exception("prune guard: the companies the deep reports cite could not be read; the other reasons still hold")
         rest = [s for s in symbols if s not in kept]
         if rest:
             # 22 Dec 2026 (for #899, the owner's rule "no delete without a verified copy", the coordinator after the 21 Dec prune): a company's stored
