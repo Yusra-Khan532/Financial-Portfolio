@@ -37,7 +37,7 @@ from urllib.parse import urlparse
 from .. import aspects as aspects_mod
 from .. import checks, figures, measures
 from ...kpireg import report as kpi_report
-from .handles import Registry, quarter_label, short_name
+from .handles import Registry, inr, quarter_label, short_name
 
 # key, title (the group's word goes in {w}), short, access, least words of prose (STANDARD.md "Sections"; scripts/deep_report_audit.py)
 SECTIONS: Tuple[Tuple[str, str, str, str, int], ...] = (
@@ -422,7 +422,9 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                               aspects=("working_capital", "capex")))]
     ev: Dict[str, str] = {}
     if L:
-        fy = next((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")) if f.get("results_top") else None
+        # a fact file built before yearly results were stored (pig iron, insurance distributors: results_top without "years") has no
+        # year to name: the table says "last year" instead of stopping the whole report (StopIteration, found 22 Dec 2026)
+        fy = next(((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")), None)
         rows = []
         for x in L:
             s = x["symbol"]
@@ -437,6 +439,9 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         cap = f"Balance sheets and returns of the {len(L)} largest, FinLit data, {reg.day}"
         blocks.append(Block(html=table(cap, head, rows, wide=True)))
         ev["debt"] = cap
+    sb, sev = _statement_blocks(f, lender)        # the companies' own cash flow, capex and working capital (#2084's statements)
+    blocks += sb
+    ev.update(sev)
     k = f.get("kpis") or {}
     kb, kev = _kpi_blocks(f, w)
     if kb:
@@ -460,6 +465,63 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
             cap = f"The {w}'s own measures (KPIs), from the companies' filings"
             blocks.append(Block(html=table(cap, ["Company", "Measure", "Figure", "Period", "Document"], rows[:40], wide=True)))
             ev["kpis"] = cap
+    return blocks, ev
+
+
+def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dict[str, str]]:
+    """The companies' own cash flow, capital spending and working capital, their latest fiscal year, from the statements the fact builder carries
+    (results_top[*].statements: FinLit's stored balance sheet and cash flow, #2084) and the figures it worked out from them only. Every figure
+    is the fact file's own (the audit traces each); a blank says why. Nothing when no company has its statements in the fact file."""
+    rows_cf, rows_wc = [], []
+    year = None
+
+    def last(xs: Any) -> Optional[float]:
+        return xs[-1] if isinstance(xs, list) and xs and isinstance(xs[-1], (int, float)) else None
+
+    def cell(v: Optional[float], unit: str = "") -> str:
+        if v is None:
+            return dash("not in the company's stored statements for that year, or withheld (see the fact file's reason)")
+        return esc(f"{inr(v)}{unit}") if unit != "%" else esc(f"{v:.1f}%")
+
+    for r in f.get("results_top") or []:
+        st = r.get("statements") or {}
+        cf, bs, wk = st.get("cash_flow") or {}, st.get("balance_sheet") or {}, st.get("worked_out") or {}
+        if not cf.get("years"):
+            continue
+        y = cf["years"][-1]
+        changed = next((p_ for p_ in st.get("periods") or [] if p_.get("year") == y and p_.get("changed")), None)
+        ylabel = esc(f"{y} (period to {changed['end']}, not a full year)") if changed else esc(y)
+        year = year or y
+        name = link(r["symbol"], short_name(r.get("name") or r["symbol"]))
+        cr = cf.get("rows") or {}
+        row = [name, ylabel, cell(last(cr.get("operating"))), cell(last(cr.get("capex"))), cell(last(cr.get("free_cash_flow"))),
+               cell(last(wk.get("capex_to_revenue_pct")), "%")]
+        if not lender:
+            row.append(cell(last(wk.get("cash_conversion_pct")), "%"))
+        rows_cf.append(row)
+        if not lender and bs.get("years"):
+            br = bs.get("rows") or {}
+            rows_wc.append([name, ylabel, cell(last(wk.get("receivable_days")), " days"), cell(last(wk.get("inventory_days")), " days"),
+                            cell(last(wk.get("net_debt_cash_only"))), cell(last(br.get("borrowings")))])
+    if not rows_cf:
+        return [], {}
+    blocks, ev = [], {}
+    cap = f"Cash flow and capital spending of the largest companies, latest fiscal year ({year}), FinLit's stored statements, ₹ Cr"
+    head = ["Company", "Year", "Cash from operations", "Capital spending", "Free cash flow", "Capex / revenue"] + ([] if lender else ["Cash conversion"])
+    blocks.append(Block(html=table(cap, head, rows_cf, wide=True)))
+    ev["capex"] = cap
+    if rows_wc:
+        cap2 = f"Working capital and debt of the largest companies, latest fiscal year ({year}), FinLit's stored statements, ₹ Cr"
+        blocks.append(Block(html=table(cap2, ["Company", "Year", "Receivable days", "Inventory days", "Net debt (cash only)", "Borrowings"], rows_wc, wide=True)))
+        ev["working_capital"] = cap2
+    blocks.append(Block(html=("<p>Capital spending is shown as the cash flow statement prints it (spending is negative); capex over revenue is "
+                              "worked out from the company's own stored statements only. A bank's cash flow moves with its deposits and loans, so no "
+                              "conversion ratio or working capital is shown for it.</p>") if lender else
+                        ("<p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash "
+                         "from operations over net profit; receivable and inventory days are the year-end balance over the year's revenue, times "
+                         "365; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments. Each is worked out from the "
+                         "company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as "
+                         "not the company's own).</p>")))
     return blocks, ev
 
 
@@ -752,6 +814,50 @@ BUILD = {"key": None, "overview": None, "demand": None, "money": _money, "quarte
          "drivers": _drivers, "policy": _policy, "val": _val, "risk": _risk, "watch": _watch, "cos": _cos, "faq": _faq, "gloss": _gloss}
 
 
+def _aspect_spec(aid: str) -> Tuple[str, str]:
+    """(title, what) of an aspect, from the standard's list (task #871's aspect data included)."""
+    from ..aspect_meta import NEW_ASPECTS
+    spec = aspects_mod.ASPECTS.get(aid) or NEW_ASPECTS.get(aid) or next((lv[aid] for lv in aspects_mod.LEVEL_ASPECTS.values() if aid in lv), None)
+    return (spec[1], spec[2]) if spec else (aid, aid)
+
+
+NO_FIGURE = ("business", "value_chain", "technology")       # aspects a description covers without a figure (aspects.check)
+
+
+def one_per_aspect(blocks: List[Block]) -> List[Block]:
+    """UPGRADE-PLAN L3 (task #862 step c/f): one writer slot per aspect, so each aspect is written, checked, held and recorded on its own and a
+    new aspect is a new slot, never a rewrite. Numbered siblings (drivers.1-4, risk.1-5) take one aspect each; any other slot that carried
+    several keeps its id, its fallback and the first aspect, and the rest become slots of their own right after it ('<section>.<aspect>'): the
+    least words shared out, so the section's floor stays the same, and each slot's most the old slot's most, so a section can only grow."""
+    out: List[Block] = []
+    numbered = [b.slot for b in blocks if b.slot and re.fullmatch(r"[a-z]+\.\d+", b.slot.id)]
+    for b in blocks:
+        sl = b.slot
+        if sl is None or len(sl.aspects) <= 1:
+            out.append(b)
+            continue
+        if sl in numbered and len(numbered) >= len(sl.aspects):
+            for x, aid in zip(numbered, sl.aspects):           # one aspect each to the numbered siblings, in order
+                x.aspects = (aid,)
+            out.append(b)
+            continue
+        first, rest = sl.aspects[0], sl.aspects[1:]
+        n = len(sl.aspects)
+        # the least is shared out (the section's floor stays the same); the most is NOT divided: each aspect may run to the old slot's most, so
+        # splitting only ever adds room (the owner, 21 Dec 2026: 5,000 words is a floor, never a cap; depth from more real facts, never padding)
+        lo, hi = max(40, sl.words[0] // n), sl.words[1]
+        sec = sl.id.split(".")[0]
+        t0, w0 = _aspect_spec(first)
+        sl.aspects, sl.words = (first,), (lo, hi)
+        sl.brief = f"{sl.brief} This paragraph is the part on {t0.lower()}: {w0}; {lo} to {hi} words."
+        out.append(b)
+        for aid in rest:
+            t, what = _aspect_spec(aid)
+            out.append(Block(slot=Slot(f"{sec}.{aid}", f"{t}: {what}. {lo} to {hi} words, every figure with its period, from the handles offered.",
+                                       (lo, hi), sl.handles, aspects=(aid,))))
+    return out
+
+
 def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted: Sequence[str], facts: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
     """Every applicable aspect that neither a code-filled block covers nor a slot is the place for: no data, with the reason; plus the family's
     not-applicable aspects, with theirs. {aspect: (title, reason)}."""
@@ -809,6 +915,7 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
                 covered[a_], ev_text[a_] = key, e
             elif a_ not in covered:
                 covered[a_], ev_text[a_] = key, e
+    built = {k: one_per_aspect(v) for k, v in built.items()}       # L3: one writer slot per aspect
     slotted = sorted({a_ for bl in built.values() for b in bl if b.slot for a_ in b.slot.aspects})
     owed = _owed(level, industry, covered, slotted, facts)
     built["meth"], _ = _meth(facts, reg, c, w, owed)
@@ -830,6 +937,53 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ assembling
+def _evidence(rendered: str, aid: str) -> Optional[str]:
+    """The evidence phrase of a written slot's aspect: the opening of its first sentence with a figure (any sentence for an aspect a description
+    covers), as the audit reads the section (aspects._text), so it is found there word for word."""
+    t = aspects_mod._text(rendered)
+    for sent in re.split(r"(?<=[.!?])\s+", t):
+        if len(sent) >= 12 and (aid in NO_FIGURE or re.search(r"\d", sent)):
+            return sent[:80].strip()
+    return None
+
+
+def _slot_aspects(rep: Report, sections: List[Dict[str, Any]], written: Dict[str, str], held: Dict[str, List[str]]) -> Dict[str, Dict[str, str]]:
+    """The report's aspects once the slots are written (L3): each slot's aspect covered by its own text when it passed, with that text's
+    evidence; owed when the slot was held, with the reason, which the method's 'Not covered here, and why' list then names word for word."""
+    asp = dict(rep.aspects)
+    owed: List[Tuple[str, str]] = []
+    for s in rep.sections:
+        for b in [Block(slot=s.lead)] + list(s.blocks):
+            if b.slot is None or not b.slot.aspects:
+                continue
+            for aid in b.slot.aspects:
+                if aid in asp and asp[aid].get("status") == "covered":
+                    continue                     # a code-filled block already covers it
+                ev = _evidence(written[b.slot.id], aid) if b.slot.id in written else None
+                if ev:
+                    asp[aid] = {"status": "covered", "section": s.key, "evidence": ev}
+                    continue
+                why = ("not written yet" if held.get(b.slot.id) == ["not written yet"] else
+                       f"held by the checks ({'; '.join(held.get(b.slot.id) or ['no sentence with a figure'])[:160]})")
+                reason = f"the writer's text for this part is {why}; the section's code-filled tables and figures stand."
+                asp[aid] = {"status": "no_data", "reason": reason}
+                owed.append((_aspect_spec(aid)[0], reason))
+    if owed:
+        meth = next((x for x in sections if x["key"] == "meth"), None)
+        if meth is not None:
+            items = "".join(f"<li><b>{esc(t)}</b> {esc(why)}</li>" for t, why in owed)
+            h = meth["body_html"]
+            if "<h4>Not covered here, and why</h4><ul>" in h:
+                i = h.index("<h4>Not covered here, and why</h4><ul>") + len("<h4>Not covered here, and why</h4><ul>")
+                meth["body_html"] = h[:i] + items + h[i:]
+            else:
+                j = h.rfind(f"<p>{esc(DISCLAIMER)}</p>")
+                block = f"<h4>Not covered here, and why</h4><ul>{items}</ul>"
+                meth["body_html"] = (h[:j] + block + h[j:]) if j >= 0 else h + block
+    return asp
+
+
+
 def _rows_html(reg: Registry, text: str, head: Sequence[str], caption: str) -> str:
     rows = []
     for line in (text or "").splitlines():
@@ -869,6 +1023,7 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
     brief's own checks (brief.server_check: only the slot's handles, each company's figure in a sentence about it, the direction words)."""
     prose = prose or {}
     held: Dict[str, List[str]] = {}
+    written: Dict[str, str] = {}                 # slot id -> its rendered writer text (the evidence of its aspect)
 
     def one(slot: Slot, split: bool = True) -> str:
         text = prose.get(slot.id)
@@ -877,7 +1032,8 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
         else:
             why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
-                return render_slot(reg, slot, text, split)
+                written[slot.id] = render_slot(reg, slot, text, split)
+                return written[slot.id]
             held[slot.id] = why
         fb = slot.fallback
         if fb and not reg.check(fb) and all(reg.has(m.group(1)) for m in re.finditer(r"\{\{\s*([^}|\s]+)", fb)):
@@ -893,9 +1049,10 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
         sections.append({"no": s.no, "key": s.key, "title": s.title, "short": s.short, "access": s.access, "layer": "quarterly",
                          "lead": lead_html, "body_html": body, "blocks": [], "lenses": list(LENSES[s.key]),
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
+    asp = _slot_aspects(rep, sections, written, held)
     doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
-           "standard": STANDARD, "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
+           "standard": STANDARD, "aspects": asp, "writer": {"by": "a3-auto", "held": sorted(held)},
            # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
            "data_period": {"prices": rep.as_of, "quarter": quarter_label((rep.quarters or [None])[-1]) if rep.quarters else None},
            "written": date.today().isoformat()}

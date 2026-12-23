@@ -23,6 +23,7 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import re
@@ -261,6 +262,41 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
+    own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
+    order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
+    rows = [p for p in pieces if isinstance(p, dict)]
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    if not words:
+        return rows
+    need = (len(words) + 1) // 2
+
+    def hits(p: Dict[str, Any]) -> int:
+        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
+        return sum(1 for w in words if w in body)
+
+    def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
+        return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
+    anchors = anchors_of(question)
+    single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+_ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
+_PLURAL_ACRONYM = re.compile(r"[A-Z][A-Z&]{1,6}s")       # an acronym of capitals with a small plural "s": NBFCs, REITs, FIIs, PSUs
+
+
+def anchors_of(question: str) -> set:
+    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos" and "omo"), lower case; the first word of the question is not taken
+    for a name, nor a common word that opens a later sentence ("What"). Pure: tested."""
+    found = set(_ANCHOR.findall((question or "").strip()))
+    plural = {a[:-1] for a in found if _PLURAL_ACRONYM.fullmatch(a)}     # "NBFCs" also anchors "NBFC" (a title says "NBFC"), never "Banks"
+    return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
@@ -272,6 +308,18 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def plain_pieces(pieces: Any) -> List[Any]:
+    """Learn pieces with their text as a reader sees it: some are stored HTML-escaped ("F&amp;O", "Oil &amp; Natural Gas"), which a member saw
+    as written in the no-model answer (83 of 1,081 drilled answers, OWN-AI, 22 Dec 2026) and which hid "F&O" from the relevance gate and the
+    on-topic guard (SEBI's F&O finding, TRD-20, read as off its subject). Unescaped once, here, before either reads them. Pure: tested."""
+    out: List[Any] = []
+    for p in pieces or []:
+        if isinstance(p, dict):
+            p = {k: (html.unescape(v) if isinstance(v, str) and k != "link" else v) for k, v in p.items()}
+        out.append(p)
     return out
 
 
@@ -293,7 +341,9 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
         elif name == "search_documents" and isinstance(data.get("learn"), list):
-            got = piece_lines(data["learn"], question or str((args or {}).get("query") or ""))
+            # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
+            # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
+            got = piece_lines(relevant(plain_pieces(data["learn"]), question), question or str((args or {}).get("query") or ""))
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))
@@ -339,7 +389,20 @@ def describe_only(lines: List[str]) -> List[str]:
     return [x for x in lines if not x.strip() or not reads_like_advice(x)]
 
 
-def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, str]]]:
+def asked_about(question: str) -> str:
+    """OWN-AI: what was asked about, named in "what FinLit has" (the question itself, trimmed), so the reply says what it has no figure for
+    and never reads as an answer on another subject. Pure: tested."""
+    q = " ".join((question or "").split())
+    if not q:
+        return ""
+    return f' on "{q[:157] + "…" if len(q) > 160 else q}"'
+
+
+HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period."
+HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answers from the figures it holds."
+
+
+def have_text(question: str, named: Sequence[str], written: bool = True) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
     from . import site_pages
@@ -352,19 +415,30 @@ def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, 
             links.append({"to": to, "label": p.title})
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
-    lines = [f"{HAVE_INTRO}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. "
+    lines = [f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
-    lines.append("Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period.")
+    # OWN-AI: "a full written answer in a few minutes" only when one can come (an engine failed for now); with no model (no key, local
+    # mode, a plan without written answers) it never would, so the reply does not promise it
+    lines.append(HAVE_AGAIN if written else HAVE_NARROW)
     return "\n".join(lines), links
+
+
+# A central bank, a development bank or a monetary authority is not the Banks industry (AI-CONTENT's #2188, 22 Dec 2026: "where do central banks
+# think the neutral rate is" (h2h CBK-10) read the Banks doc): their names are taken out before the industry is looked for, so "the RBI's hike and
+# bank margins" still reads the Banks doc.
+_CENTRAL_BANK = re.compile(r"\b(?:central\s+banks?|reserve\s+bank(?:\s+of\s+\w+)?|federal\s+reserve|world\s+bank|people'?s\s+bank\s+of\s+china|"
+                           r"bank\s+of\s+(?:england|japan|canada|korea|russia|international\s+settlements)|european\s+central\s+bank|"
+                           r"(?:asian|african|new)\s+development\s+bank|rbi|fed|fomc|ecb|boj|boe|pboc|mpc|imf)\b", re.I)
 
 
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
-    industry, or two, or no doc published). Pure: tested."""
+    industry, or two, or no doc published). A central bank's name does not name the Banks industry. Pure: tested."""
     from . import ownreports
     from ..learn import tree
-    hit = ownreports.any_industry_of(question)
+    hit = ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
     if not hit:
         return None
     d = tree.by_id().get(hit[0])
@@ -463,5 +537,5 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
-    text, links = have_text(question, who)
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}

@@ -13,7 +13,8 @@ import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbac
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
-import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
+import { AskChart } from "./AskChart";
+import { ProviderPageNote } from "./ProviderMark";   // task #923   // task #779 (D17): charts from the figures the answer read
 import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
 import { AskActionCard, AskClarifyChips } from "./AskActionCard";   // task #775 (D16): actions from chat and asking back
 import { isChatCommand, safeAction, safeClarify, type AskAction, type AskClarify } from "../lib/askActions";
@@ -30,6 +31,7 @@ import {
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
 import { writtenAnswersInPlan } from "../lib/askPlan";
+import { aiQuestionsText } from "../lib/planLimits";   // task #875: the enforced figures, one source
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
 import { AskChatItem } from "./AskChatMenu";
 import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
@@ -269,13 +271,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const qc = useQueryClient();
   const quota = useAskQuota(open);
   const qd = quota.data;
-  const aiOn = !!qd?.enabled;                                   // written answers are switched on (ANTHROPIC_API_KEY on the server)
+  // OWN-AI PR0 (22 Dec 2026): FinLit answers a typed question with or without an outside key ("answers"; with none, from its own data), so the
+  // question is sent either way; only an older server that says neither keeps the listed questions
+  const aiOn = !!(qd?.enabled || qd?.answers);
   const aiPlan = aiOn && (!user || quota.data?.limit === 0);           // a visitor or a Basic member: written answers are part of Silver and Gold
   // Task #621 (rework): a member whose plan has written answers (landing/goliveData.js) is never put in the Free listed-questions mode only because
   // the month's count is still loading or could not be read (a slow or restarting server): their own question goes to the server, which answers an
   // advice question with the fixed reply (never counted) and, with the month used up, says so with the day it renews. Only a count that says
   // written answers are switched off keeps the listed questions.
-  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && qd?.enabled !== false;
+  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && (qd?.enabled !== false || !!qd?.answers);
   const aiReady = (aiOn && !!user && (quota.data?.left ?? 0) > 0) || (aiPaid && !(qd && qd.left !== undefined && qd.left <= 0));   // questions left (or not yet known)
   const aiSend = aiReady || aiPaid;                                     // a typed question not listed goes to the server
   // task #827 (FinLit AI E1): with the Console switch on, a visitor's or Free member's own question gets an answer card (no model) before the listed
@@ -470,7 +474,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
-      setMsgs((m) => [...m, { role: "assistant", content: "Written answers to your own questions are part of the combined plan (60 a month), Gold (100 a month) and Platinum (300 a month). The listed questions answer at once on every plan." + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
+      setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of the combined plan (${aiQuestionsText("combined")} a month), Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
       return;
     }
     if (!found) {
@@ -788,6 +792,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
                 {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
+                {!!m.charts?.length && <ProviderPageNote />}{/* task #923: charts read stored company figures */}
                 {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
