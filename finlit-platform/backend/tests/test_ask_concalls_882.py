@@ -106,8 +106,10 @@ def test_the_route_gives_a_stored_summary_only_to_a_plan_that_opens_it():
 
 def test_the_tool_is_listed_after_the_filing_history_reads_only_and_describes():
     names = [d["name"] for d in T.definitions(False)]
-    # with the company tools: after the filing history and the unlisted-company tool (task #806), which came in first
-    assert names.index("search_company_filings") + 2 == names.index("get_unlisted_company") + 1 == names.index("get_earnings_calls") and len(names) == len(set(names))
+    # with the company tools: after the filing history, the unlisted-company tool (task #806) and #842's insider-trades and official-data
+    # tools, which came in first (23 Dec 2026, merged over main)
+    i = names.index("search_company_filings")
+    assert names[i + 1:i + 5] == ["get_unlisted_company", "get_insider_trades", "get_official_monthly_data", "get_earnings_calls"] and len(names) == len(set(names))
     t = T.BY_NAME["get_earnings_calls"]
     lst = t.listing()
     assert lst["annotations"]["readOnlyHint"] is True and lst["annotations"]["destructiveHint"] is False and lst["inputSchema"]["required"] == ["symbol"]
