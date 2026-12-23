@@ -17,9 +17,9 @@ afterEach(() => { cleanup(); document.documentElement.classList.remove("lp-vph")
 
 describe("S6 (task #666): the tour's poster", () => {
   it("is the recording's webp still, the dark recording on the light page and the light one on the dark (the pack's rule)", () => {
-    expect(tourFor("light")).toEqual({ src: "/landing/finlit-tour-dark-720p.mp4?v=849c", poster: "/landing/finlit-tour-dark-poster.webp" });
+    expect(tourFor("light")).toEqual({ src: "/landing/finlit-tour-dark-720p.mp4?v=849b", poster: "/landing/finlit-tour-dark-poster.webp" });
     expect(tourFor(undefined)).toBe(TOURS.light);
-    expect(tourFor("dark")).toEqual({ src: "/landing/finlit-tour-light-720p.mp4?v=849c", poster: "/landing/finlit-tour-light-poster.webp" });
+    expect(tourFor("dark")).toEqual({ src: "/landing/finlit-tour-light-720p.mp4?v=849b", poster: "/landing/finlit-tour-light-poster.webp" });
     for (const t of Object.values(TOURS)) {
       const size = statSync(join(PUB, t.poster)).size;
       expect(size).toBeGreaterThan(20_000);   // a real picture
