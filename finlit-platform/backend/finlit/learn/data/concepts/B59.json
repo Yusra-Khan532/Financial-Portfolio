@@ -110,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about the market's best and worst days.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What happens to returns if you miss the 10 best days in the market?</summary><div><p>In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.</p></div></details><details class=\"kd-dd\"><summary>Are the best and worst days in the market close together?</summary><div><p>Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What happens to returns if you miss the 10 best days in the market?</summary><div><p>What happens to returns if you miss the 10 best days in the market is a sharp fall. In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.</p></div></details><details class=\"kd-dd\"><summary>Are the best and worst days in the market close together?</summary><div><p>Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 158
+   "words": 176
   },
   {
    "no": 6,

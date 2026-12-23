@@ -104,11 +104,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on European and US share valuations.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Why are European stocks cheaper than US stocks?</summary><div><p>The ECB's November 2026 Financial Stability Review gives two reasons the gap appears: euro area markets hold less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, while US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit holds no index P/E for either market and gives no view on either.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why are European stocks cheaper than US stocks?</summary><div><p>European stocks are cheaper than US stocks partly because of the companies their markets hold. The ECB's November 2026 Financial Stability Review gives two reasons the gap appears: euro area markets hold less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, while US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit holds no index P/E for either market and gives no view on either.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 137
+   "words": 152
   },
   {
    "no": 6,

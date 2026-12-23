@@ -104,11 +104,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how often the market falls.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>Often, in the last five years: the market, by the Nifty 50 (22 Dec 2021 to 22 Dec 2026), fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 90
+   "words": 93
   },
   {
    "no": 6,
