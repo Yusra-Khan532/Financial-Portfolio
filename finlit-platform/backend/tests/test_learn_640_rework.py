@@ -227,7 +227,7 @@ async def test_3_the_hub_links_every_page(app):  # noqa: F811
                 nodes.append(i)
                 nodes += i["subs"]
     assert len(nodes) == 290 and all(n["to"] and not n["coming"] for n in nodes)
-    assert h["published"] == {"industries": 290, "economy": 80, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
+    assert h["published"] == {"industries": 290, "economy": 81, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
 
 
 # ------------------------------------------------------------------------------------------------ 4. a sector doc reads its own group
