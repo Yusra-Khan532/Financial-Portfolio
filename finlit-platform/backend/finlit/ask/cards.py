@@ -36,7 +36,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from ..report_format import day_text, fmt_unit, time_ist
@@ -466,11 +466,15 @@ TOPICS: List[Tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in (
     ("pol", r"\b(?:government )?(?:polic(?:y|ies)|regulations?|rules?|regulators?)\b(?: and (?:polic(?:y|ies)|regulations?|rules?))?"),
     ("changed", r"\bwhat(?:'s| has| have)? changed\b|\b(?:recent|latest) changes\b"),
     ("demand", r"\bmarket size\b|\bhow big is\b|\bsize of (?:the )?market\b"),
-    ("cal", r"\bdates ahead\b|\bupcoming (?:events|dates)\b|\bevent calendar\b"),
-    ("ind", r"\bindicators? to watch\b|\bkey indicators\b|\bwhat to watch\b"),
+    ("cal", r"\bdates ahead\b|\bupcoming (?:events|dates)\b|\bevent calendar\b|\b(?:key |important |upcoming )?dates\b|\bcalendar\b|"
+            r"\b(?:data |economic )?releases?(?: dates?)?\b|\bwhat(?:'s| is) due\b|\bdue dates?\b"),
+    ("ind", r"\bindicators? to watch\b|\bkey indicators\b|\bwhat to watch\b|\bwatch\b"),
     ("gloss", r"\b(?:key |the )?terms used\b|\bjargon\b"),
     ("cos", r"\b(?:which|what) companies\b|\b(?:key|major|main|biggest|largest|top) (?:companies|players)\b|\bwho are the (?:players|companies)\b"),
 )]
+# The words around what to watch and when, removed with the topic (M6-29: "What should an investor watch in the next three months ...").
+WATCH_WORDS = re.compile(r"\b(?:should |must |can )?(?:an? |the )?investors?\b|\bshould\b|\b(?:in |over )?(?:the )?(?:next|coming) (?:few |one |two |three |"
+                         r"four |six |\d+ )?(?:days|weeks|months|quarters?)\b|\bdata\b|\bmatters?\b", re.I)
 SECTION_LEAD = re.compile(r"^(?:what|which|who|how)\b|^(?:explain|list|describe|summari[sz]e|tell me about|give me)\b", re.I)
 
 
@@ -481,10 +485,14 @@ def section_ask(question: str, lib: Library) -> Optional[Tuple[str, Doc]]:
         return None
     found = [(k, rx.search(q)) for k, rx in TOPICS]
     found = [(k, m) for k, m in found if m]
+    if [k for k, _ in found] == ["cal", "ind"]:          # M6-29: what to watch and its dates: the dates ahead (B3, 23 Dec 2026)
+        found = found[:1]
     if len(found) != 1:
         return None
     key, rx = found[0][0], dict(TOPICS)[found[0][0]]
     rest = rx.sub(" ", q)
+    if key in ("cal", "ind"):
+        rest = dict(TOPICS)["ind"].sub(" ", WATCH_WORDS.sub(" ", rest))
     words = content(rest)
     doc = one_doc(words, lib)
     if doc is None:
@@ -1231,12 +1239,37 @@ def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
         net = f": the count rose by a net {t['a200'] - p['a200']:,}." if p and isinstance(p.get("a200"), int) and t["a200"] >= p["a200"] else \
             (f": the count fell by a net {p['a200'] - t['a200']:,}." if p and isinstance(p.get("a200"), int) else ".")
         lines.append("- FinLit's breadth counts do not name the stocks, so which ones crossed above the 200-day average is not held" + net)
+        # B3 (23 Dec 2026, TRD-03): where the stocks above a 200-day average are listed now, and that it is another average, never the crossers
+        lines.append("- The Stock screener lists the stocks now above their 200-day exponential average (its \"Price against 200-day average\" "
+                     "filter above 0), a different average from the simple one counted above; it keeps no record of the day each stock crossed. "
+                     "[FinLit Stock screener]")
     return lines
 
 
 async def breadth_card(gw: Any, crossed: bool) -> Optional[Dict[str, Any]]:
     b = await gw.json("/api/sectors/breadth", subject="Market breadth")
     lines = breadth_lines(b or {}, crossed)
+    if not lines:
+        return None
+    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
+            "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+
+
+async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Optional[Dict[str, Any]]:
+    """The breadth card read from the breadth job's store (breadth.payload), as Sector Pulse's header and Today card read it whatever the old
+    page's p2_breadth switch says, behind Sector Pulse's plan gate (sector_api.opens_sectors): the gate's answer for a plan without it, and no
+    card before the first count (B3, 23 Dec 2026, the coordinator; B7's dry run 2: a "not counted yet" card grades a fail, the honest not-held
+    reply a gap)."""
+    from .. import breadth as BR
+    from ..sector_api import PLAN_REQUIRED
+    if not sector_ok:
+        return {"kind": "breadth_gate", "text": "Market breadth (how many stocks closed above their 200-day average) is part of Sector Pulse. "
+                f"{PLAN_REQUIRED['detail']} [FinLit plans]", "pages": [{"to": "/plans", "label": "See the plans"}], "sources": [], "shared": False,
+                "subject": {"kind": "market", "id": "breadth"}}
+    b = await BR.payload(store)
+    if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
+        return None
+    lines = breadth_lines({**b, "available": True}, crossed)
     if not lines:
         return None
     return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
@@ -1337,6 +1370,9 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     own = await sums_card(conn, question, levels)
     if own is not None:
         return passes_guard(own)
+    cyc = await cyclical_card(conn, question)          # M6-21: the industries' profit swings over the quarters FinLit holds
+    if cyc is not None:
+        return passes_guard(cyc)
     lib = await library(conn)
     p = faq_match(question, lib, levels)
     if p is not None:
@@ -1347,7 +1383,7 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     return None
 
 
-async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+async def live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare)."""
     keys = economy_ask(question)
     if keys:
@@ -1363,6 +1399,8 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         return passes_guard(await index_trend_card(gw, it))
     br = breadth_ask(question)
     if br:
+        if store is not None and sector_ok is not None:      # B3 (23 Dec 2026): the counts from the store, behind Sector Pulse's plan gate
+            return passes_guard(await breadth_card_gated(store, br["crossed"], sector_ok))
         return passes_guard(await breadth_card(gw, br["crossed"]))
     names, symbols = await C.load(gw)
     ask = figures_ask(question, names, symbols)
@@ -1375,9 +1413,73 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+# "the bank's", "its", "this company's": the page's company (B3's launch pass, 23 Dec 2026: "What is the bank's debt to equity?" asked on a bank's
+# page got no card, where the same question naming the bank gets the lender line).
+PAGE_POINT = re.compile(r"\b(?:its|(?:the|this) (?:company|bank|stock|business|lender|firm|nbfc)(?:'s|s'|')?)(?=[\s?,.!]|$)", re.I)
+
+
+async def page_figures_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The figures card for the page's company when the question points at it ("What is its ROE?") and names no other company, the member, a
+    regulator, a related company or another period; the same card, lender lines and all, as the question naming the company gets."""
+    from . import pagecards as PG
+    q = (question or "").replace("\u2019", "'")
+    if not page_symbol or not PAGE_POINT.search(q) or PG.OTHER_NAME.search(q) or PG.wrong_subject(q):
+        return None
+    names, symbols = await C.load(gw)
+    sym = page_symbol.upper()
+    if sym not in symbols or C.find(q, names, symbols, limit=1):
+        return None
+    ask = figures_ask(PAGE_POINT.sub(f" {sym} ", q), names, symbols)
+    if ask is None or ask.symbols != [sym]:
+        return None
+    rows = [await company_figures(gw, sym, ask.metrics)]
+    settled = settle(ask, rows)
+    return passes_guard(figures_card(rows, settled)) if settled is not None else None
+
+
+async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """Institutions' holding of ONE named company, asked with no page or on another company's page (B3, 23 Dec 2026, the coordinator after #2113):
+    the page holders card's own lines (pagecards.holder_lines) from the company's shareholding pattern; None for no company or two."""
+    from . import pagecards as PG
+    if not PG.asks_holders(question):
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        found = C.find(question, names, symbols, limit=2)
+        if len(found) != 1:
+            return None
+        sym = found[0]
+        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        if not lines:
+            return None
+        try:
+            name = ((await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}") or {}).get("profile") or {}).get("name") or sym
+        except Exception:            # the name only: the lines stand without it
+            name = sym
+    except Exception as e:           # the pattern not read: the ladder goes on
+        log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
+        return None
+    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+                         "subject": {"kind": "company", "id": sym}})
+
+
+async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """CMD-10: a commodity against an index over the span FinLit holds both (ask/versuscards.py); never kept (prices move)."""
+    from . import versuscards as VC
+    if VC.versus_ask(question) is None:
+        return None
+    try:
+        return passes_guard(await VC.versus_card(gw, question))
+    except Exception as e:       # a history not read: the ladder goes on
+        log.warning("ask cards: the versus card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
-    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
+    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead; named
+    companies with no ranking word get it side by side, each on its own basis (M6-04), when the registry holds two filed figures."""
     from . import kpicards as KC
     from . import kpitable as KT
     table = KT.asks_table(question)
@@ -1385,7 +1487,21 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
     try:
         names, symbols = await C.load(gw)
-        n = len(C.find(question, names, symbols, limit=3))
+        found = C.find(question, names, symbols, limit=3)
+        n = len(found)
+        if n >= 2 and conn is not None and not KC.RANK.search(KC.norm(question)):
+            try:                                       # S2 (23 Dec 2026): counted only the companies with the KPI asked, so one bank's own NIM
+                n = len(await KC.with_kpi(conn, question, found, names))        # over time is never taken for a cross-company ask
+            except Exception as e:                     # not read: counted as named, as before
+                log.warning("ask cards: the companies' industries were not read (%s)", type(e).__name__)
+        if table and KC.not_comparable(question) and KT.side_by_side_ok(question, n, KT.group_of(question) is not None):
+            try:                                       # M6-04 (23 Dec 2026): named companies, each on its own basis, side by side, never ranked
+                t = await KT.kpi_table_card(conn, question, names, symbols)
+            except Exception as e:                     # not read: the card saying why it is not ranked, as before
+                log.warning("ask cards: the side-by-side KPI table was not read (%s)", type(e).__name__)
+                t = None
+            if t is not None:
+                return passes_guard(t)
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
@@ -1401,16 +1517,41 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
 
 
-async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+async def profile_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
     filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
     from . import profilecards as PC
     if PC.asks_profile(question) is None:
         return None
     try:
-        return passes_guard(await PC.profile_card(gw, question))
+        return passes_guard(await PC.profile_card(gw, question, page_symbol))
     except Exception as e:       # a route that does not answer: the ladder goes on
         log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
+        return None
+
+
+def with_meaning(card: Dict[str, Any], gloss: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The company's own card with the Glossary's meaning as its last line ("- What a contingent liability is: ..."), or the card as it was when
+    the Glossary has no entry. Pure: tested."""
+    first = ((gloss or {}).get("text") or "").split("\n", 1)[0]
+    term, _, meaning = first.partition(": ")
+    if not term or not meaning:
+        return card
+    shown = term[0].lower() + term[1:] if term[1:2].islower() else term
+    article = "an" if shown[0].lower() in "aeiou" else "a"
+    return dict(card, text=card["text"] + f"\n- What {article} {shown} is: {meaning}",
+                pages=(card.get("pages") or []) + [p for p in (gloss or {}).get("pages") or [] if p not in (card.get("pages") or [])])
+
+
+async def ipo_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """M6-25: the IPOs of one sector that listed in a year, from FinLit's IPO records (ask/ipocards.py); never kept (prices move)."""
+    from . import ipocards as IC
+    if not IC.IPO.search(IC.norm(question)):
+        return None
+    try:
+        return passes_guard(await IC.ipo_card(gw, conn, question))
+    except Exception as e:       # the records or the classification not read: the ladder goes on
+        log.warning("ask cards: the IPO card was not read (%s)", type(e).__name__)
         return None
 
 
@@ -1467,7 +1608,8 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Opti
         return None
 
 
-async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
+                   sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
     figures (India's economy, FII and DII flows, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
@@ -1482,12 +1624,31 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     fresh = card is None
     if card is None:
         card = passes_guard(_calc_card(question))
+    from . import pagecards as PG
+    if card is None and page_symbol and PG.doc_first(question):    # B3 (23 Dec 2026): "What are the contingent liabilities?" on a page
+        card = await page_card(gw, question, page_symbol, store)
+        if card is not None:
+            words = (PG.doc_ask(question) or ("", (), ""))[2]
+            card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
+    if card is None:                          # B3 (23 Dec 2026, PFT-17): old against new tax regime, the formula and the steps (ask/taxcards.py)
+        from .taxcards import regime_card
+        card = passes_guard(regime_card(question))
     if card is None:
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
+    if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
+        card = await holders_card(gw, question)
     if card is None:
-        card = await live_card(gw, question)
+        card = await live_card(gw, question, store, sector_ok)
+    if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
+        try:
+            card = await page_figures_card(gw, question, page_symbol)
+        except Exception as e:       # a route that does not answer: the ladder goes on
+            log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
+            card = None
+    if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
+        card = await versus_card(gw, question)
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
@@ -1496,7 +1657,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
             if card is None:
-                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
+                card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
+            if card is None:
+                card = await ipo_card(gw, conn, question)        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
@@ -1616,3 +1779,84 @@ async def has_work(store: Any) -> Optional[bool]:
         return True
     return datetime.now(timezone.utc) - at > timedelta(hours=20)
 
+
+
+# M6-21 (h2h run 6, an honest gap): "Which industries are most cyclical, and how did their profits behave in the last downturn?" FinLit's nightly
+# industry facts (learn/nightfacts.py, table doc_facts) hold five quarters of each industry's combined profit, from its largest companies'
+# results; not a full cycle, and nothing from the last downturn. The card says exactly that: the industries whose combined profit (continuing
+# operations, one-offs out) swung most over the quarters held, each with its low and high quarter, and a plain line that the last downturn is
+# not held. Never called "the most cyclical": five quarters cannot show a cycle.
+_CYCLICAL = re.compile(r"\bcyclical(?:s|ity)?\b|\b(?:last|previous|recent|past)\s+downturns?\b|\bbusiness cycles?\b|\bboom and bust\b", re.I)
+_CYC_GROUP = re.compile(r"\b(?:industr(?:y|ies)|sectors?)\b", re.I)
+CYC_MIN_CR = 500.0          # an industry's combined profit must average this much a quarter (Rs Cr): smaller sums swing on one company
+CYC_TOP = 5
+
+
+def cyclical_ask(question: str) -> bool:
+    """A question about which industries or sectors are cyclical, or how they fared in a downturn. Pure: tested."""
+    q = " ".join((question or "").split())
+    return bool(q) and len(q) <= 200 and bool(_CYCLICAL.search(q)) and bool(_CYC_GROUP.search(q))
+
+
+def _swing(row: Dict[str, Any]) -> Optional[Tuple[float, int, int]]:
+    """(swing as a share of the average, index of the low quarter, index of the high quarter) of one industry's combined profit, or None."""
+    qs = row.get("quarter_sums") or {}
+    p = qs.get("net_profit_continuing") or qs.get("net_profit")
+    quarters = qs.get("quarters") or []
+    if not isinstance(p, list) or len(p) < 4 or len(p) != len(quarters) or any(not isinstance(x, (int, float)) for x in p):
+        return None
+    avg = sum(p) / len(p)
+    if avg < CYC_MIN_CR:
+        return None
+    lo, hi = min(range(len(p)), key=lambda i: p[i]), max(range(len(p)), key=lambda i: p[i])
+    return (p[hi] - p[lo]) / avg, lo, hi
+
+
+def _cr(v: float) -> str:
+    from ..learn.figures import inr
+    return ("−" if v < 0 else "") + f"₹{inr(v)} Cr"
+
+
+def cyclical_lines(rows: Sequence[Dict[str, Any]], top: int = CYC_TOP) -> Optional[List[str]]:
+    """The card's lines from the industries' nightly facts ([{name, as_of, quarter_sums}]), or None when fewer than three can be read. Pure: tested."""
+    from ..learn.figures import inr
+    got = []
+    for r in rows:
+        s = _swing(r)
+        if s is not None:
+            got.append((s, r))
+    if len(got) < 3:
+        return None
+    got.sort(key=lambda x: (-x[0][0], str(x[1].get("name") or "")))
+    quarters = (got[0][1]["quarter_sums"]).get("quarters") or []
+    span = f"{quarters[0]} to {quarters[-1]}" if quarters else "the quarters held"
+    as_of = max(str(r.get("as_of") or "") for _, r in got)
+    out = [f"FinLit's industry figures hold {len(quarters)} quarters of each industry's combined profit ({span}), not a full business cycle, so "
+           f"they cannot say which industries are cyclical. Among the {len(got)} industries whose largest companies earned ₹{inr(CYC_MIN_CR)} Cr "
+           f"or more a quarter, these had the widest swing in combined net profit (continuing operations) over those quarters:"]
+    for (sw, lo, hi), r in got[:top]:
+        qs = r["quarter_sums"]
+        p = qs.get("net_profit_continuing") or qs.get("net_profit")
+        q = qs.get("quarters")
+        src = f"FinLit Learn: {r.get('name')}, nightly industry figures" + (f", {day_text(date.fromisoformat(str(r['as_of'])))}" if r.get("as_of") else "")
+        out.append(f"- {r.get('name')}: from {_cr(p[lo])} in {q[lo]} to {_cr(p[hi])} in {q[hi]}, a swing of {sw * 100:.0f}% of its "
+                   f"quarterly average ({qs.get('companies')} largest companies) [{src}]")
+    out.append("FinLit does not hold industry profits through the last downturn (2020–21), so how these industries' profits behaved then is not "
+               "answered here." + (f" Figures as of {day_text(date.fromisoformat(as_of))}." if as_of else ""))
+    return out
+
+
+async def cyclical_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """M6-21's card from the industries' nightly facts (doc_facts, industry level), or None."""
+    if not cyclical_ask(question):
+        return None
+    rows = await conn.fetch(
+        "SELECT f.as_of, f.facts -> 'quarter_sums' AS qs, d.name, d.slug FROM doc_facts f JOIN doc d ON d.doc_id = f.doc_id "
+        "WHERE f.level = 'industry' AND d.status = 'live'")
+    data = [{"name": r["name"], "slug": r["slug"], "as_of": r["as_of"].isoformat() if r["as_of"] else None,
+             "quarter_sums": (json.loads(r["qs"]) if isinstance(r["qs"], str) else r["qs"]) or {}} for r in rows]
+    lines = cyclical_lines(data)
+    if not lines:
+        return None
+    return {"kind": "cyclical", "text": "\n".join(lines), "pages": [{"to": "/learn/sectors", "label": "Learn: industries"}],
+            "sources": ["read_finlit_page"], "shared": True, "subject": {"kind": "market", "id": "industry-profit-swings"}}

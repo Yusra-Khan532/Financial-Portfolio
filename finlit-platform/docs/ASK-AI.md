@@ -1221,6 +1221,20 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   newest finished head-to-head run, the job's or a Console one: each prompt's verdict and score next to FinLit's 6 Dec grade, the change, the totals,
   whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
+- **Like with like (task #873, 23 Dec 2026):** run 6 (22 Dec) was asked on FinLit's own no-model path (`finlit-own`) and graded by code, yet its
+  "28 worse" was read against the 20 Dec grades, which were answers a model wrote on the live site, graded by a person. That is two changes at once.
+  `totals.comparison` now says what a run is compared with. An own-path run with an earlier own-path run of the set is compared with that run
+  (`kind: own`, `againstRun`), both graded again by today's code (`irischeck.regrade`, so a grader fix such as #2314's citations applies to both
+  sides), the question bank included (`totals.bank.baseline`). The first own-path run keeps the 20 Dec grades, labelled `cross-engine` (not like
+  for like). A model's run is compared with them as `model`. Run 6 is the own path's first baseline. The grader also counts the own path's Learn
+  citations, "(FinLit Learn: … , finlitventures.com/…)", as a named source (#2314). Tests: `tests/test_ask_873_engines.py`, `tests/test_ask_873_cite.py`.
+- **Learn read as the check's member (task #873, 23 Dec 2026; OWN-AI's finding on dev):** `irisjob.private_app` answered `secure_ctx` and `user_ctx`
+  with the check's member, but FinLit Learn's routes (`/api/learn/doc`, `/pieces`, `/ai`) read the member with `auth.service.current()`, which
+  knew only the session cookie the private app never sends. So every Learn read in a check ran as a signed-out visitor, with free sections only,
+  and run 6 measured the Gold admin's answers without a single paid Learn section. The private app now gives every request its member as
+  `request.state.ctx` (`irisjob._AsMember`, a plain ASGI wrapper), so a Gold check reads the paid sections and a Free one doesn't, as those
+  members' own requests would. The drill, smoke and own-writer runs that build the same private app read Learn as their member too. Tests:
+  `tests/test_ask_873_learn_ctx.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
@@ -1469,6 +1483,13 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
   and page alone.
 
+- **The reading order, measured** (22 Dec 2026, B3; `ask/owncheck.py`, applied by the check run after the fixed checks): when FinLit holds what a question asks, its own industry report
+  (the Learn doc ownreports reads first) or filed KPI registry values for the company asked about (a page company in the answer check, filed cells
+  only), an answer that uses neither loses 15 points per thing missed (at most two) in the answer check's code checks (`bankcheck.fixed`,
+  `check.fixed_score`), with the reason named ("FinLit's own report on Textiles & Apparels was not used"; "FinLit's filed Gross NPA for
+  CENTRALBK (2.39%, Q2 FY27) was not used"). Used means the report cited (FinLit Learn) or one of the KPI's last filed values in the text. A
+  fixed reply (guard, advice, no estimates) is never marked down for what it did not read; a store that cannot be read costs nothing.
+
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
 With no model key at all, `POST /api/ask` kind "summary" writes the FinLit Prism summary from the card by rules (`finlit/ask/prism_local.py`):
@@ -1554,6 +1575,10 @@ Until now every FinLit AI tool only read. A member can now ask the chat to do th
 - **Recorded**: every proposal and what the member did (`done`, `cancelled`, `failed` with the route's code, `undone`) is a row of `ask_actions`
   (migration 274, the member's own, 180 days, deleted with the account; POST /api/ask/actions/<id>); administrators read the totals by kind and
   outcome at GET /api/ask/actions/summary. Daily counts in `ask:served:<day>` as `action` and `clarify`.
+- **On the scorecard** (task #775, plan D16's open item): Console > FinLit AI has an "Actions and asking back" row for the last 7 days:
+  requests read as an action and questions asked back (`ask:served` "action", "clarify"), each proposal's outcome by kind from `ask_actions`
+  (done, undone, cancelled, failed, waiting for the member's press), and the share of confirmed actions carried out. Met when no confirmed action
+  failed; not measured when nothing was asked. `scorecard.actions_row`; tests: `backend/tests/test_ai_scorecard_actions_775.py`.
 
 **Asking back** (`ask/clarify.py`): before anything is counted and without the model, on a plan with written answers, only the first question of a
 chat, never a test question, never again once answered (`clarified`):
