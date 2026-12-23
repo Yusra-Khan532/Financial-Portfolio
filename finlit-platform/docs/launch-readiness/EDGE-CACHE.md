@@ -140,3 +140,48 @@ What it does not say: that the rule's "Use cache-control header if present, bypa
    If any of them shows another `max-age` (14400 is the site-wide setting), the rule's Browser TTL is no longer "Respect origin": tell the owner.
 2. With `-H 'Cookie: __Host-fl_session=made-up'`: `private, no-cache`, never `HIT`, `STALE` or `UPDATING`. The same for `/login` and `/about?x=1` without the cookie.
 3. At the next deploy, one kept page asked for every 10 s: only `HIT`, `UPDATING` or `STALE`.
+
+## The figures behind a page: public /api answers for one minute (task #720, 23 Dec 2026)
+
+**State: built, nothing is kept yet.** It needs a second cache rule from the owner, and only after the live check above has shown that Cloudflare reads our header.
+
+Cloudflare keeps the page's HTML, but each visitor's browser then asks about 19 `/api` addresses for a company page. Ten of them are the same for everyone; nine of those (not the price) may be kept for one minute, and nothing older:
+
+`Cloudflare-CDN-Cache-Control: public, max-age=60, stale-if-error=0`
+
+| Kept for a minute | What it holds |
+|---|---|
+| `/api/stocks/<symbol>/` `answers`, `financials`, `trading`, `leadership`, `milestones`, `ownership-insights` | text and filed figures, surveillance and lot size (daily), weekly label, history, shareholding |
+| `/api/stocks/search-index` | the list the search box reads |
+| `/api/taxonomy/company/<symbol>` | its place in NSE's sectors |
+| `/api/batch/stocks/<symbol>/sections?names=events,ownership` | dividends and events, shareholding |
+| `/api/mf/<code>`, and its `/facts`, `/portfolio`, `/aum-watch`, `/ai-swot` | a fund's page (NAV once a day) |
+
+- **Never kept:** anything that follows the person or the plan (summary, price chart, peers, ratios, `search/quotes`, scores, forum, `auth/me`), and every request with any cookie, an `Authorization` or an `Origin` header. `/api/search/live` (the price) is the same for everyone but is left out: an idea for January, at its own 15 seconds and with its trade time shown.
+- **One list decides:** `API_ROUTES` in `backend/finlit/edgecache.py`. Every other `/api` answer says `no-store` in the same header, also those that say `public` to browsers, so a rule that reached too far would still keep nothing.
+- **Leadership** is on the list only while its switch is on for everyone. While it is off the route looks for an administrator and answers `private`, and is refused.
+- **The code changes nothing by itself.** Cloudflare "does not cache HTML or JSON by default" ([Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/), read 23 Dec 2026), no rule covers `/api`, and the header is not passed on to browsers. Status, body and all other headers are as before (tested). Files under `/api` with a dot in the address (logos) are left alone. So the rule can be switched off without a deploy, and the code taken out without touching the rule.
+- **What is counted less while an answer is kept:** the per-address request limit, the crawler and model guards, and the openings of a fund that choose the nightly list of busy funds.
+- **Tests:** `backend/tests/test_edge_api_720.py`. Each listed address is called with the member lookup and the cookies set to fail; a route that starts to read either breaks the build.
+
+**The owner's prompt (only after the check above passed and this change is live):**
+
+```
+In Cloudflare open finlitventures.com > Caching > Cache Rules. Create one new rule and change nothing else: not the existing rule, no other setting, no purge. Show me the whole rule and wait for my "yes" before you save. If a label is missing or Cloudflare refuses the expression, stop and tell me.
+
+Name: Public figures 1 minute (task 720)
+When incoming requests match: Custom filter expression > Edit expression, this one line:
+API EXPRESSION:
+(http.host eq "finlitventures.com" and http.cookie eq "" and not any(http.request.headers.names[*] == "authorization") and not any(http.request.headers.names[*] == "Authorization") and not any(http.request.headers.names[*] == "origin") and not any(http.request.headers.names[*] == "Origin") and not http.request.uri.path contains "." and ((http.request.uri.query eq "" and (http.request.uri.path eq "/api/stocks/search-index" or starts_with(http.request.uri.path, "/api/taxonomy/company/") or starts_with(http.request.uri.path, "/api/mf/") or (starts_with(http.request.uri.path, "/api/stocks/") and (ends_with(http.request.uri.path, "/answers") or ends_with(http.request.uri.path, "/financials") or ends_with(http.request.uri.path, "/trading") or ends_with(http.request.uri.path, "/leadership") or ends_with(http.request.uri.path, "/milestones") or ends_with(http.request.uri.path, "/ownership-insights"))))) or (http.request.uri.query eq "names=events,ownership" and starts_with(http.request.uri.path, "/api/batch/stocks/") and ends_with(http.request.uri.path, "/sections"))))
+Cache eligibility: Eligible for cache
+Edge TTL: "Use cache-control header if present, bypass cache if not"
+Browser TTL: "Respect origin"
+Add no other setting (no cache key, no serve stale, no status code TTL).
+
+After saving, wait 30 seconds. On https://finlitventures.com, signed in, run this in the browser console:
+for (const p of ["/api/stocks/TCS/financials","/api/taxonomy/company/TCS","/api/mf/120586","/api/mf/filters","/api/mf/120586/score","/api/auth/me","/api/stocks/TCS","/api/search/live?symbols=TCS"]) for (const c of ["omit","omit","include"]) { const r = await fetch(p, {credentials: c, cache: "no-store"}); console.log(p, c, r.status, r.headers.get("cf-cache-status"), r.headers.get("cache-control")); }
+Expected: the first three: MISS, then HIT with "omit"; never HIT with "include". The other five: never HIT, with either.
+If any of the other five, or any "include", says HIT: switch this rule off at once and tell me.
+
+UNDO: switch the rule "Public figures 1 minute (task 720)" off. It works at once.
+```
