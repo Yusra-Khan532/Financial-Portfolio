@@ -30,7 +30,7 @@ def _got(key, text, filed=F):
 
 # ---------------------------------------------------------------------------------------------------- the registry
 def test_the_six_are_in_the_registry_at_their_nse_level_with_one_vocabulary():
-    assert len(R.INDUSTRIES) == 31 and len({i.key for i in R.INDUSTRIES}) == 31
+    assert len(R.INDUSTRIES) == 36 and len({i.key for i in R.INDUSTRIES}) == 36          # and minerals and five more (_minerals, _five)
     want = {"construction": ("industry", "Construction"), "capmarkets": ("industry", "Capital Markets"),
             "fertilizers": ("industry", "Fertilizers & Agrochemicals"), "logistics": ("basic_industry", "Logistics Solution Provider"),
             "cinemas": ("basic_industry", "Film Production, Distribution & Exhibition"), "restaurants": ("basic_industry", "Restaurants")}
@@ -43,7 +43,7 @@ def test_the_six_are_in_the_registry_at_their_nse_level_with_one_vocabulary():
     assert R.for_classification("Transport Services", "Airline") is R.AIRLINES                     # the airline stays the airline reader's
     assert R.for_classification("Leisure Services", "Hotels & Resorts") is R.HOTELS
     assert R.for_classification("Leisure Services", "Restaurants") is R.RESTAURANTS
-    assert R.for_classification("Transport Services", "Shipping") is None and R.for_classification("Leisure Services", "Wellness") is None
+    assert R.for_classification("Transport Services", "Shipping") is R.SHIPPING and R.for_classification("Leisure Services", "Wellness") is None   # shipping: _five
     assert R.for_classification("Construction", "Civil Construction") is R.CONSTRUCTION
     assert K.key_of("Transport Services", "Logistics Solution Provider") == "logistics" and K.key_of("Construction", None) == "construction"
 
