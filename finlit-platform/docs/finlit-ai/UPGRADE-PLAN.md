@@ -154,7 +154,7 @@ smaller base beat it, and what is being missed? Measured answer:
   22 Dec (A14): charts per report, measured offline on the 210 reports (207 measurable): 3 before (187 reports), 5 or more after the
   company-by-company charts (195 reports; revenue growth, operating margin, P/E, one-year return), plus valuation and KPI trends live.
   Filing marks when served (#2178): 579 of 2,706 sections, 699 marks, from 0.
-- [ ] L5 audit checks (#872)
+- [x] L5 audit checks (#872): every fault of the 20 Dec member run is a check (PR #1945, 21 Dec), plus the bare-count warning (#1980). Measured 21 Dec: the audit passes on all 397 report views (test_learn_777)
 - [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893); #867 points 1-7 plus #1979 and #1984 merged (21 Dec); the owner's check of 22 Dec passed all but point 5: fixes #2062 (point 5, the 10x clash and the basis), #2064 (since block, broad subjects), #2065 (portfolio risk), #2074 (date notes, stance, sources), #2092 (watchlist page: BSE code), #2096 (no answer contradicts its own figures). #868 done and live-checked 22 Dec (B3): KPI-row cards from the registry, filed values only (PR #1955), the card's filing link and the industry doc first for 26 industries (PR #1989), NIM/PCR/credit cost never ranked across companies (PR #2000); the owner's signed-in readings passed
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027

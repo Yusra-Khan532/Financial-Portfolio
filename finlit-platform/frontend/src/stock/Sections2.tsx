@@ -182,7 +182,11 @@ export function SegmentCard({ seg }: { seg?: Segments }) {
           <div className={"seg-note " + (conc >= 70 ? "warn" : "")}>{conc >= 70 ? `${top.name} brings in ${nf(conc, 0)}% of revenue, so the business depends mostly on one segment.` : "Revenue is spread across several segments, which spreads the risk."}</div>
           <SegmentHistory seg={seg} />
         </>
-      ) : <p className="muted">{seg ? "Segment history is not available for this company." : "This company does not report revenue by segment."}</p>}
+      ) : (
+        // 23 Dec 2026 (for #899): 59 of the top 60 companies' stored segments were empty (the data provider's answer had none), and the card said
+        // "This company does not report revenue by segment" of companies that do. It names the source of the gap instead.
+        <p className="muted">{seg ? "Our data provider has no revenue-by-segment figures for this company." : "Revenue by segment is not available for this company yet."}</p>
+      )}
     </div>
   );
 }

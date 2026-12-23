@@ -1,0 +1,512 @@
+{
+ "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-metals",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "jssl",
+   "name": "Jindal Stainless Steelway Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jindal Stainless Limited (100%)",
+   "what": "A wholly owned subsidiary of the listed Jindal Stainless that buys, cuts, slits and sells stainless steel to manufacturers and traders and processes steel on job work for its parent; its results are inside Jindal Stainless's consolidated results.",
+   "aliases": [
+    "Jindal Stainless Steelway",
+    "JSSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "raunaq",
+   "name": "Raunaq Steels Trading Private Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Chennai-based trader of flat and long steel products, an authorised distributor of domestic steelmakers' products, with warehouses in Chennai and Visakhapatnam.",
+   "aliases": [
+    "Raunaq Steels Trading",
+    "RSTPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tipl",
+   "name": "Trafigura India Private Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Trafigura Group Pte Ltd (100%)",
+   "what": "The Trafigura group's only operating trading company in India, buying and selling refined nickel, nickel concentrates, coking coal and coke.",
+   "aliases": [
+    "Trafigura India",
+    "TIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "samrat",
+   "name": "Samrat Irons Private Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-owned steel trader in Andhra Pradesh and Telangana, the sole distributor there of Tata Steel's TMT bars and several of its other products.",
+   "aliases": [
+    "Samrat Irons",
+    "SIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ganga",
+   "name": "Ganga Iron & Steel Trading Company Ltd",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Nagpur trader, incorporated in 2008 from a 1991 proprietorship, of TMT bars, angles, beams, channels, wire rods, coils, sheets, plates and other steel products, an authorised distributor of SAIL, RINL, Jindal Steel & Power, JSW Steel and Essar Steel (Infomerics, 26 Nov 2026).",
+   "aliases": [
+    "Ganga Iron & Steel Trading",
+    "GISTCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "safi",
+   "name": "Safi Steel Traders Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A steel trader, a partnership from 1998 that became a company in November 2021, selling coils, TMT bars, pipes, sheets, plates and structural steel wholesale and retail, and cement of several brands, through branches (Infomerics, 12 Jun 2025 and 5 Aug 2026).",
+   "aliases": [
+    "Safi Steel Traders",
+    "Safi Traders"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jssl",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, March 31, 2024 (A)) (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3026.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,621.20 3,026.09 1,528.28"
+  },
+  {
+   "company": "jssl",
+   "measure": "net_profit",
+   "label": "PAT (Brief Financials, March 31, 2024 (A)) (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 81.79,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 75.31 81.79 56.45"
+  },
+  {
+   "company": "jssl",
+   "measure": "capacity",
+   "label": "Installed steel processing capacity (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "as of 30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 742200,
+   "unit": "tonnes per annum",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "The company has installed capacity of 7,42,200 MTPA of steel processing"
+  },
+  {
+   "company": "raunaq",
+   "measure": "revenue",
+   "label": "Operating income (FY2025 provisional) (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1235.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 1,
+   "quote": "RSTPL’s revenues increased to Rs. 1,235.6 crore in FY2025 from Rs. 575.6 crore in FY2021"
+  },
+  {
+   "company": "raunaq",
+   "measure": "net_profit",
+   "label": "PAT (FY2025 provisional) (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 3,
+   "quote": "PAT 19.8 15.0"
+  },
+  {
+   "company": "raunaq",
+   "measure": "sales_volume",
+   "label": "Sales volume (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 202699,
+   "unit": "tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+   "page": 1,
+   "quote": "The sales volumes grew to 202,699 MT in FY2025 from 117,156 MT in FY2021"
+  },
+  {
+   "company": "tipl",
+   "measure": "revenue",
+   "label": "Revenue (operating income), standalone (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3460,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+   "page": null,
+   "quote": "Revenue stood at Rs 3,460 crore in fiscal 2024"
+  },
+  {
+   "company": "tipl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators table, column 2024) (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -88,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs.Crore -88 10"
+  },
+  {
+   "company": "samrat",
+   "measure": "revenue",
+   "label": "Operating income (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1573.57,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
+   "page": null,
+   "quote": "Operating income Rs crore 1,573.57 1,515.38"
+  },
+  {
+   "company": "samrat",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (as checked in FinLit's Metals & Minerals Trading file)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 8.51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 8.51 6.27"
+  },
+  {
+   "company": "ganga",
+   "measure": "revenue",
+   "label": "Total operating income (audited) (read 22 Dec 2026 04:36 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 563.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "Total Operating Income 558.75 563.70"
+  },
+  {
+   "company": "ganga",
+   "measure": "revenue",
+   "label": "Total operating income (audited) (read 22 Dec 2026 04:36 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 558.75,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "Total Operating Income 558.75 563.70"
+  },
+  {
+   "company": "ganga",
+   "measure": "net_profit",
+   "label": "PAT (audited) (read 22 Dec 2026 04:36 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 6.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "PAT 7.32 6.80"
+  },
+  {
+   "company": "ganga",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin (read 22 Dec 2026 04:36 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2.09,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "EBITDA Margin (%) 1.90 2.09"
+  },
+  {
+   "company": "ganga",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin (read 22 Dec 2026 04:36 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1.9,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "EBITDA Margin (%) 1.90 2.09"
+  },
+  {
+   "company": "ganga",
+   "measure": "total_debt",
+   "label": "Total debt (read 22 Dec 2026 04:36 IST)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 88.46,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+   "page": 4,
+   "quote": "Total Debt 59.66 88.46"
+  },
+  {
+   "company": "safi",
+   "measure": "revenue",
+   "label": "Total operating income (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1126.44,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+   "page": 5,
+   "quote": "Total Operating Income 1151.82 1126.44"
+  },
+  {
+   "company": "safi",
+   "measure": "revenue",
+   "label": "Total operating income (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 1151.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+   "page": 5,
+   "quote": "Total Operating Income 1151.82 1126.44"
+  },
+  {
+   "company": "safi",
+   "measure": "net_profit",
+   "label": "PAT (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 15.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+   "page": 5,
+   "quote": "PAT 13.59 15.35"
+  },
+  {
+   "company": "safi",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3.31,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+   "page": 5,
+   "quote": "EBIDTA Margin (%) 2.80 3.31"
+  },
+  {
+   "company": "safi",
+   "measure": "total_debt",
+   "label": "Total debt (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 209.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+   "page": 5,
+   "quote": "Total Debt 161.52 209.56"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "steel_import_aprdec25",
+   "label": "India finished steel imports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 4.649,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "During April-December 2025, the overall import of finished steel was 4.649 million tonnes (MT), down by 37.4% as compared to the corresponding period last year. The total value of these imports was Rs. 42,837.4 crores.",
+   "page": 8
+  },
+  {
+   "measure": "steel_import_value_aprdec25",
+   "label": "Value of India finished steel imports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 42837.4,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "During April-December 2025, the overall import of finished steel was 4.649 million tonnes (MT), down by 37.4% as compared to the corresponding period last year. The total value of these imports was Rs. 42,837.4 crores.",
+   "page": 8
+  },
+  {
+   "measure": "steel_export_value_aprdec25",
+   "label": "Value of India finished steel exports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 35676.2,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "India’s finished steel export for the period April-December, 2025 was 4.8 million tonnes, up by 33.3% from the corresponding period last year. The total value of exports was Rs. 35,676.2 crores.",
+   "page": 8
+  },
+  {
+   "measure": "steel_export_qty_aprdec25",
+   "label": "India finished steel exports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 4.799,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Export of Finished Steel stood at 4.799 MT showing a growth of 33.3% over the CPLY. • Import of Finished Steel was at 4.649 MT, down by 37.4% over the CPLY. • India was a net exporter of Finished Steel. • Consumption of Finished Steel was 119.574 MT showing a growth of 7% over the CPLY.",
+   "page": 7
+  },
+  {
+   "measure": "steel_trade_deficit_aprdec25",
+   "label": "India finished steel trade deficit in value, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 7161.2,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "India was a net exporter of finished steel in quantity terms, but recorded an overall trade deficit of Rs. 7,161.2 crores during April-December, 2025.",
+   "page": 8
+  },
+  {
+   "measure": "steel_consumption_aprdec25",
+   "label": "India finished steel consumption, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 119.574,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Export of Finished Steel stood at 4.799 MT showing a growth of 33.3% over the CPLY. • Import of Finished Steel was at 4.649 MT, down by 37.4% over the CPLY. • India was a net exporter of Finished Steel. • Consumption of Finished Steel was 119.574 MT showing a growth of 7% over the CPLY.",
+   "page": 7
+  },
+  {
+   "measure": "steel_consumption_fy25",
+   "label": "India finished steel consumption, FY25 against FY22 (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 152.129,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Domestic consumption of Finished Steel (alloy + non-alloy) was at 152.129 MT in 2024-25 as against 105.752 MT in 2021-22.",
+   "page": 23
+  },
+  {
+   "measure": "steel_trade_fy25",
+   "label": "India finished steel exports and imports, FY25 against FY22 (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9.551,
+   "unit": "million tonnes (imports)",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Export of Finished Steel (alloy + non-alloy) during 2024-25 stood at 4.858 MT as compared to 13.494 MT in 2021-22; import of Finished Steel (alloy + non-alloy) during the same year stood at 9.551 MT as compared to 4.669 MT in 2021-22.",
+   "page": 23
+  },
+  {
+   "measure": "pli_specialty_steel_outlay",
+   "label": "Financial outlay of the PLI scheme for specialty steel, approved by the Union Cabinet in July 2021 (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+   "period": "July 2021",
+   "period_end": "2021-07-31",
+   "value": 6322,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Production-Linked Incentive (PLI) Scheme for Specialty Steel was approved by the Union Cabinet with a financial outlay of `6,322 crore in July 2021.",
+   "page": 9
+  },
+  {
+   "measure": "pli_specialty_steel_committed",
+   "label": "Investment committed under the PLI scheme for specialty steel, and investment made in its first two rounds (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+   "period": "To the report date",
+   "period_end": "2026-03-31",
+   "value": 43874,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "So far, the PLI Scheme has attracted a committed investment of `43,874 crore, with over `22,000 crore already invested and over 13,000 jobs created under the first two rounds.",
+   "page": 10
+  },
+  {
+   "measure": "steel_qco_suspended",
+   "label": "Standards whose Quality Control Order enforcement the Ministry of Steel suspended under the Steel and Steel Products (Quality Control) Amendment Order, 2025 (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+   "period": "2025",
+   "period_end": "2025-12-31",
+   "value": 55,
+   "unit": "standards",
+   "source_kind": "regulator_table",
+   "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+   "quote": "Ministry of Steel has adopted a calibrated approach and suspended QCO enforcement for 55 standards — 42 standards for three years and 13 standards relating to Specialty Steel under PLI 1.2 for one year.",
+   "page": 10
+  }
+ ]
+}
