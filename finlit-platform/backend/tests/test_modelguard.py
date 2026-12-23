@@ -1,20 +1,35 @@
 """The model guard: distinct-company budgets, the per-minute crawl limit, trap addresses, and stepping aside when Redis fails."""
 import httpx
+import pytest
 from fastapi import FastAPI
 
 from finlit import modelguard
 from finlit.modelguard import ModelGuardMiddleware
 
 
+@pytest.fixture(autouse=True)
+def room(monkeypatch):
+    """The switch guard_visitor_room as last read: off, as it ships, unless a test turns it on."""
+    state = {"at": float("inf"), "on": False, "task": None}
+    monkeypatch.setattr(modelguard, "_room", state)
+    return state
+
+
 class FakeRedis:
     def __init__(self):
-        self.sets, self.nums, self.keys = {}, {}, {}
+        self.sets, self.nums, self.keys, self.left, self.counts, self.seen = {}, {}, {}, {}, {}, {}
+
+    async def get(self, k):
+        return self.keys.get(k)
+
+    async def ttl(self, k):
+        return self.left.get(k, -2)
 
     async def exists(self, k):
         return int(k in self.keys)
 
     async def set(self, k, v, ex=None):
-        self.keys[k] = v
+        self.keys[k], self.left[k] = v, ex
 
     async def srem(self, k, v):
         self.sets.get(k, set()).discard(v)
@@ -44,6 +59,12 @@ class Pipe:
             self.r.nums[k] = self.r.nums.get(k, 0) + 1
             return self.r.nums[k]
         self.ops.append(f)
+
+    def hincrby(self, k, f, n):
+        self.ops.append(lambda: self.r.counts.update({f: self.r.counts.get(f, 0) + n}))
+
+    def pfadd(self, k, who):
+        self.ops.append(lambda: self.r.seen.setdefault(k.rsplit(":", 1)[1], set()).add(who))
 
     def expire(self, k, s):
         self.ops.append(lambda: 1)
@@ -121,3 +142,132 @@ async def test_the_guard_steps_aside_when_redis_fails():
             raise RuntimeError("down")
 
     assert (await make(Broken()).get("/api/stocks/A")).status_code == 200
+
+
+# ---------------------------------------------------------------------------------------------------- the switch guard_visitor_room (task #720)
+
+V4, V6, MEMBER = "49.36.10.20", "2409:4000:1:2::9", {"cookie": "fl_session=made-up"}
+
+
+def at_address(redis, ip):
+    c = make(redis)
+    c._transport = httpx.ASGITransport(app=c._transport.app, client=(ip, 1))
+    return c
+
+
+async def allowed(redis, ip, n, headers=None):
+    """How many different companies out of n open, with the per-minute limit out of the way."""
+    c, ok = at_address(redis, ip), 0
+    for i in range(n):
+        redis.nums.clear()
+        ok += (await c.get(f"/api/stocks/S{i}", headers=headers)).status_code == 200
+    return ok
+
+
+async def in_a_minute(ip, n):
+    r = FakeRedis()
+    c = at_address(r, ip)
+    return sum([(await c.get(f"/api/stocks/S{i}")).status_code == 200 for i in range(n)])
+
+
+def test_the_numbers():
+    assert modelguard.BUDGET == {"visitor": (300, 40), "member": (1500, 90), "flagged": (30, 4)} and modelguard.FLAG_SECONDS == 7 * 86400
+    assert modelguard.ROOM_VISITOR == (1000, 120) and modelguard.ROOM_FLAG_SECONDS == 86400
+
+
+async def test_only_a_visitor_s_ipv4_address_gets_more_and_only_while_the_switch_is_on(room):
+    for on, visitor in ((False, 300), (True, 1000), (False, 300)):
+        room["on"] = on
+        assert await allowed(FakeRedis(), V4, 1010) == visitor
+        assert await allowed(FakeRedis(), V6, 1010) == 300
+        assert await allowed(FakeRedis(), V4, 1510, MEMBER) == 1500
+
+
+async def test_new_companies_a_minute(room):
+    for on, v4 in ((False, 40), (True, 120)):
+        room["on"] = on
+        # the minute may turn while the calls run: then a second allowance starts
+        assert await in_a_minute(V4, 130) in (v4, min(130, 2 * v4)) and await in_a_minute(V6, 130) in (40, 80)
+
+
+async def test_a_trap_holds_a_shared_address_for_a_day_while_the_switch_is_on_and_a_week_otherwise(room):
+    for on, ip, seconds in ((False, V4, 7 * 86400), (True, V4, 86400), (True, V6, 7 * 86400)):
+        room["on"], r = on, FakeRedis()
+        await at_address(r, ip).get("/api/stocks/_all")
+        assert list(r.left.values()) == [seconds], (on, ip)
+        assert await allowed(r, ip, 40) == 30, (on, ip)               # and it is held at once
+
+
+async def test_a_mark_from_before_the_switch_holds_a_shared_address_on_its_first_day_only(room):
+    r = FakeRedis()
+    await at_address(r, V4).get("/api/stocks/_all")
+    key = next(iter(r.left))
+    room["on"] = True
+    r.left[key] = 7 * 86400 - 3600                                      # set an hour ago
+    assert await allowed(r, V4, 40) == 30
+    r.sets.clear()
+    r.left[key] = 5 * 86400                                             # set two days ago
+    assert await allowed(r, V4, 40) == 40
+    room["on"] = False                                                  # switched off again: what is left of it counts again
+    r.sets.clear()
+    assert await allowed(r, V4, 40) == 30
+
+
+class Pool:
+    """A store whose switch answers `value`; None: the database cannot be read."""
+    def __init__(self, value):
+        self.value, self.reads, self.pool = value, 0, self
+
+    def acquire(self, timeout=None):
+        return self
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *a):
+        return False
+
+    async def fetchval(self, sql, name):
+        self.reads += 1
+        assert name == "guard_visitor_room"
+        if self.value is None:
+            raise RuntimeError("down")
+        return self.value
+
+
+async def test_the_switch_is_read_in_the_background_and_a_failed_read_keeps_the_last_answer(room):
+    room["at"], store = float("-inf"), Pool(True)
+    assert modelguard.room_on(store) is False and store.reads == 0       # the first request does not wait
+    await room["task"]
+    assert modelguard.room_on(store) is True and store.reads == 1        # and is not asked again for 20 seconds
+    store.value = None
+    modelguard.reset_room()
+    modelguard.room_on(store)
+    await room["task"]
+    assert store.reads == 2 and modelguard.room_on(store) is True
+
+
+async def test_every_refusal_is_counted_by_reader_and_reason_and_no_address_is_kept():
+    saved = dict(modelguard.BUDGET)
+    try:
+        modelguard.BUDGET.update({"visitor": (2, 50), "member": (50, 1), "flagged": (0, 50)})
+        r = FakeRedis()
+        assert await allowed(r, V4, 5) == 2 and await allowed(r, "49.36.10.21", 3) == 2 and await allowed(r, V6, 3) == 2
+        assert await allowed(r, "49.36.10.22", 3, {"user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"}) == 2
+        c = at_address(r, "49.36.10.23")
+        r.nums.clear()
+        assert [(await c.get(f"/api/stocks/S{i}", headers=MEMBER)).status_code for i in range(2)] in ([200, 429], [200, 200])   # 200 twice only if the minute turned
+        r.counts.pop("member|minute", None)
+        await at_address(r, "49.36.10.24").get("/api/stocks/_all")
+        assert await allowed(r, "49.36.10.24", 1) == 0
+        assert r.counts == {"visitor4|day": 4, "visitor6|day": 1, "bot|day": 1, "flagged|day": 1}
+        assert len(r.seen["visitor4"]) == 2 and not any(ip in str(r.seen) for ip in ("49.36", "2409"))
+    finally:
+        modelguard.BUDGET.update(saved)
+
+
+async def test_a_count_that_fails_changes_nothing_for_the_reader(monkeypatch):
+    c = make(FakeRedis())
+    monkeypatch.setitem(modelguard.BUDGET, "visitor", (1, 50))
+    monkeypatch.setattr(Pipe, "hincrby", lambda self, *a: self.ops.append(lambda: 1 / 0))
+    assert [(await c.get(f"/api/stocks/{s}")).status_code for s in ("A", "B")] == [200, 429]

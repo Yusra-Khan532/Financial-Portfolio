@@ -1366,6 +1366,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import crawlers
     app.include_router(errortrack.admin)   # /api/admin/errors (task #672): errors today, server and browser, by fingerprint (Console > Monitoring)
     app.include_router(crawlers.admin)     # /api/admin/crawlers (task #678): crawler visits per bot per day
+    from . import guardcount
+    app.include_router(guardcount.admin)   # /api/admin/model-guard (task #720): how often the model guard turned a reader away
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
     app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
     app.include_router(__import__("finlit.rotation_sets", fromlist=["router"]).router)   # GET /api/rotation?show=size|list (Phase 2 pack 02, flag p2_rotation_sets): before sector_api; every other show is handed to sector_api.rotation_map unchanged
