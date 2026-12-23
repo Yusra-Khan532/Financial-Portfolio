@@ -184,6 +184,106 @@ Otherwise its figures are dropped with the reason "a row whose label the PDF los
 - The floor (the coordinator, 22 Dec 2026): from 27 Dec 2026, every quarter still from the provider copy (not filled, and not replaced whole, by a filing) is listed in `summary.dataQuality.filingQuarters.providerQuarters`, with `providerNote` "provider figures as of 26 Dec 2026" and `providerAsOf` 2026-12-26. Provider figures are never shown as fresh. This applies also to a company with no filing quarter at all (`store.provider_mark`).
 - A company's report picks up its filing quarters at its next build: the results-day refresh, the routine refresh, or anyone opening it. After 26 Dec the build reads the provider copy (frozen) and the filing quarters together, with no outside call.
 
+## Balance sheet: `backend/finlit/resultsread/bs.py` (step 5)
+
+The Statement of Assets and Liabilities a filing prints at the half year and the year, read by the same contract as the P&L: one table per
+basis, two columns (the half year's end and the last year end), FinEdge's field names in rupees, every figure kept only when a total bears it out.
+
+- **Ties.** Each group (non-current assets, current assets, equity, non-current liabilities, current liabilities) must add up to its printed
+  total; the two group totals of assets (with any line printed between them and the grand total, such as assets held for sale) to total
+  assets; total equity and the two liability totals (with any line printed between, such as a suspense account) to total equity and
+  liabilities, which must equal total assets. A line is kept only when its group ties; a group total only when its group ties and it enters
+  a grand total that ties. A printed "Total liabilities" is checked against the two liability totals.
+- **Subtotals without the word total** ("Equity attributable to owners of the Company" after share capital and other equity) are recognised
+  by arithmetic: a line equal to the sum of the lines before it stands for them, tried only after the plain sum fails.
+- **Group totals printed without a label** (Tata Consumer) are named by their place only under the label-inferred rule (b): they enter two
+  ties, their group's and the grand total's, and both must hold. They are counted as labelInferred.
+- **Columns the text layer gives apart.** Reliance and Sun Pharma's text gives every label as one block, then each column's figures as a
+  block; Tata Consumer gives the first column beside the labels and the second as a block. They are put back only when a block's length is
+  exactly the number of lines that carry a figure (group headings such as "Financial assets" carry none; "Trade receivables" or "Trade
+  payables" is a heading only when its parts follow). A wrong pairing cannot pass, since every group still has to tie.
+- **Fields stored:** propertyPlantAndEquipment, capitalWorkInProgress, noncurrentInvestments, currentInvestments, inventories,
+  tradeReceivablesCurrent / Noncurrent (billed and unbilled added), cashAndCashEquivalents, equityCapital, reserves (other equity),
+  equityAttributableToOwnersOfParent, nonControllingInterest, borrowingsCurrent / Noncurrent, leaseLiabilitiesCurrent / Noncurrent, the five group totals (noncurrentAssets,
+  currentAssets, totalEquity, noncurrentLiabilities, currentLiabilities), liabilities (the two liability totals), assets and
+  equityAndLiabilities. These feed `normalize/statements.BS_FIELDS` unchanged.
+
+Measured on 22 Dec 2026 (tests/test_results_bs_923.py, fixtures from ril.com, techmahindra.com and tataconsumer.com):
+
+| Company | Kept | Dropped | Against the store's FY26 |
+|---|---|---|---|
+| Reliance consolidated | 44 | 0 | 16 of 16 lines the same |
+| Tech Mahindra consolidated | 44 | 0 | 13 of 16 the same; the 3 differ by the provider's convention: lease liabilities counted as borrowings (borrowings with leases: 2,186.2 crore, the store's figure exactly), the suspense account as a liability |
+| Tech Mahindra standalone | 36 | 0 | (the store holds consolidated) |
+| Tata Consumer standalone | 38 | 0 | (the store holds consolidated) |
+| Adani Enterprises consolidated | 6 | 18 | 1 of 3 the same: the March column is restated (note 9 below); scan damage elsewhere |
+| Airtel consolidated | 0 | 20 | scan damage; XBRL list |
+
+The reader stores what the filing says (the coordinator, 22 Dec 2026), and two things keep a change of definition from reading as a real change:
+
+- **Leases apart, one basis per series.** Lease liabilities are read as their own fields, and each column carries `borrowingsInclLeases`
+  (borrowings plus lease liabilities, the provider's basis; Tech Mahindra FY26: 2,186.2 crore, the store's figure exactly). Every table carries
+  `definitions`: borrowings "from 26 Dec 2026: the filing's borrowings; lease liabilities shown separately". Where a series switches from the
+  provider's figures to the filing's, the store hook shows that definition, and net debt and debt to equity use one basis across all periods
+  (the provider's periods with leases, the filing's periods with `borrowingsInclLeases`), so Tech Mahindra never shows a fall from 2,186.2 to
+  69.6 crore that is only a change of definition.
+- **Restated comparatives are marked.** When the notes after a statement say its comparative figures were restated, the table carries that
+  sentence and the earlier column is marked `restated`; it is never taken for the year's figures as first reported. Adani Enterprises,
+  Sep 2026: note 9, "the comparative figures have been restated to give effect to the Composite Scheme from the beginning of the previous year
+  i.e. 1st April, 2025" (Ind AS 103, an amalgamation of group companies with appointed date 1 April 2026). That is the 1,361 crore by which its
+  March 2026 reserves exceed the store's FY26. No Adani figure is stored from that column as FY26.
+
+## Cash flow: `backend/finlit/resultsread/cf.py` (step 5)
+
+The cash flow statement a filing prints at the half year (kind "H1") and the year ("FY"), by the same contract.
+
+- **Grand ties.** Operating + investing + financing = the net change in cash; the net change + cash at the beginning + any line printed
+  between (the effect of exchange rates, cash of a subsidiary acquired), wherever it is printed, = cash at the end. The three section totals
+  and the net change are kept only when both hold.
+- **Section ties.** A section's lines, with those whose label the PDF lost, add up to its total ("-" counts as nil inside a section, never
+  in a grand tie; subtotals without the word total are recognised by arithmetic). A named line is kept only when its section ties too:
+  purchase of property, plant and equipment (purchaseOfPPEClassifiedAsInvesting, or purchaseOfFixed&IntangibleAssets when the line also
+  covers intangible assets, the name `normalize/statements._capex` reads) and dividends paid (dividendsPaidClassifiedAsFinancing). The
+  operating section rarely ties line by line (adjustments, working capital and taxes print their own subtotals), so its total rests on the
+  grand ties alone, which is what the site reads.
+- **Scan marks.** A nil printed as a lone dot is read as "-"; a run of dashes after the two columns is a rule mark, not a third figure.
+  "Net change in short-term borrowings" is a financing line, never the change in cash (the change must name cash).
+- **Definitions** travel with each table: capex is the filing's purchase of property, plant and equipment, with intangible assets where the
+  filing prints them in one line.
+
+Measured on 22 Dec 2026 (tests/test_results_cf_923.py, fixtures from techmahindra.com and ultratechcement.com):
+
+| Company | Kept | Dropped | Why dropped |
+|---|---|---|---|
+| Tech Mahindra consolidated | 12 | 0 | |
+| Tech Mahindra standalone | 12 | 0 | |
+| Tata Steel consolidated | 10 | 0 | |
+| UltraTech standalone | 10 | 2 | the dividend: financing holds a figure whose other column the scan lost |
+| Tata Steel standalone | 8 | 2 | lines inside sections do not tie |
+
+The September filings give half-year cash flows; the store holds yearly ones, so the comparison with stored history comes with the March
+filings (FY columns).
+
+## Balance sheet and cash flow in the store: `backend/finlit/resultsread/statements.py` (step 5)
+
+- **Kept.** The job `results-reader` reads each filing with all three readers (the version recorded per document is
+  `results-pl-…+results-bs-1+results-cf-1`, so a new version of any one reads the kept filings again). Every balance sheet and cash flow
+  column is a row of `filing_statement_rows` with statement `bs` or `cf` and role current (the filing's own period), comparative, or
+  restated (a comparative the filing's notes say was restated). Migration 333 allows these (widened before it was first applied). A held
+  current row is never displaced by a comparative or restated one, a comparative never by an older filing's; rows are never updated in place.
+- **Merged** at every report build, after the quarters (`worker._build_sections`): into the yearly tables (`bs_annual`, `cf_annual`), only
+  31 March columns (cash flows only of kind FY: a half year's cash flow is kept, never shown as a year). A year the provider lacks, or shows
+  blank as a copy of another year (#907), is filled whole; a year the provider holds is never changed; a restated column never fills a year.
+- **One basis per series** (the coordinator, 22 Dec 2026). Before a filed year joins the provider's years, the provider's borrowings are
+  compared, on a year both hold, with the filing's own borrowings and with borrowings plus lease liabilities. The filled years then use that
+  basis: with leases (`borrowingsFiling` keeps the filing's own figure beside), the filing's own, or, when no year settles it and the filing
+  has leases, borrowings left blank. Net debt and debt to equity therefore never move because a definition changed. The summary's
+  `dataQuality.filingYears` names, per statement, the years filled or replaced, the basis and its definition in words, and after 26 Dec the
+  years still from the provider ("provider figures as of 26 Dec 2026").
+- Measured on 22 Dec 2026 (tests/test_results_statements_923.py): Tech Mahindra's FY26 copy replaced from its September filing shows
+  borrowings of 2,186.2 crore (the series' basis, with leases), the filing's own 69.6 crore beside; Adani's restated March column fills
+  nothing. The job reads 120 filings in 12.6 s at a peak of 72.7 MB (65.1 MB for the worker's imports).
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.

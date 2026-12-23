@@ -144,6 +144,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     # a quarter it holds changes only in the fields logged as the filing's own figures (never raises)
     from .resultsread import store as filing_rows
     await filing_rows.supplement(store, symbol, bundle)
+    # and the years of the balance sheet and cash flow it read (a year the provider lacks or shows blank as a copy; borrowings on one basis)
+    from .resultsread import statements as filing_years
+    await filing_years.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
                                 "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
