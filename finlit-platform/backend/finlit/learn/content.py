@@ -285,5 +285,6 @@ def content_hash() -> str:
             h.update(p.name.encode())
             h.update(p.read_bytes())
     h.update(b"v3")                    # v3: task #723, every doc from the Learn pack v44 (the code that shapes the stored sections changed)
+    h.update(b"v4")                    # v4: a glossary term's suffix or comma stays on the word in the stored pieces (sanitize.glue), so they are written again
     h.update(pack.overlay_digest().encode())   # task #862: the published pipeline reports laid over the seed (empty: the hash is unchanged)
     return h.hexdigest()[:16]
