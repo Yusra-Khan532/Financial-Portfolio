@@ -132,7 +132,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "apps", title: "Apps & add-ons", line: "FinLit in your browser and in your AI assistant", short: "Apps", icon: "spark", items: [
     i("/browser-extension", "Browser extension", "Look up terms and scores on any web page", "spark"),
-    i("/mcp", "Connect AI assistants", "Free, read-only data for Claude, ChatGPT and Cursor", "spark"),
+    // 21 Dec 2026 (the owner): Connect AI assistants (/mcp) is for administrators only until its plan is decided, so it is off the menu
   ] },
 ];
 const G = (id: string) => MENU.find((g) => g.id === id)!;
@@ -143,7 +143,6 @@ export const ALIASES: Record<string, string[]> = {
   "/documents": ["documents", "annual report", "presentation"],
   "/news": ["news sentiments", "company timeline", "timeline", "sentiment", "tone", "announcements", "exchange filings", "corporate announcements"],   // task #752: News sentiments merged here (its words find it)
   "/advanced-score-screener": ["advanced", "prism screener", "advanced screener"],
-  "/mcp": ["mcp", "claude", "chatgpt"],
   "/query-builder": ["my baskets", "saved queries"],   // founder, 25 Nov 2026: My baskets is on the Query builder page ("baskets" is already in its line)
 };
 export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolean {
@@ -237,3 +236,8 @@ export const SECTION_BAR_MIN = 4;
 /** Task #502 (dev pack 44): the company report's own route, /stocks/{symbol} (the only route under /stocks). The shell adds the class
  *  "co-report" there, which scopes the report's surface, edge and contrast rules (styles/task502a.css). */
 export const isCompanyReport = (pathname: string) => /^\/stocks\/[^/]+\/?$/.test(pathname);
+
+/** S6 (task #666): the pages that run past a phone's screen for every visitor, signed in or not, so their loading screen holds a screen's height and
+ *  nothing under it is pushed off when they arrive (components/LogoLoader PageLoading). Each was measured; add one only after the phone check. */
+export const isLongPage = (pathname: string) => isCompanyReport(pathname)
+  || /^\/(funds\/\d+|screener|glossary(\/[^/]+)?|learn\/(sectors|economy|indices|tools)\/.+|ipo\/\d+|superinvestors\/(name\/)?[^/]+|sip-calculator)\/?$/.test(pathname);

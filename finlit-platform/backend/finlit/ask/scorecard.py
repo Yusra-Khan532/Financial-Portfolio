@@ -203,6 +203,7 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
     now = (pub.get("totals") or {}).get("now") or {}
     bank = (pub.get("totals") or {}).get("bank") or {}
     m6 = (pub.get("totals") or {}).get("m6") or {}
+    gaps = (pub.get("totals") or {}).get("gaps") or {}       # honest "FinLit does not hold..." replies (22 Dec 2026): counted apart, never a pass
     # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the 6 Dec Iris prompts (task #873: and not the
     # 20 Dec industry prompts, counted on their own line)
     asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0) - int(m6.get("n") or 0))
@@ -211,17 +212,35 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
              f"The other AI on {baseline.get('date')}: {other.get('pass')} pass, {other.get('partial')} partial, {other.get('fail')} fail of {total}.",
              f"FinLit on {baseline.get('date')}: {(baseline.get('finlit') or {}).get('pass')} pass of {total}."]
+    if gaps.get("now"):
+        lines.insert(1, f"{gaps['now']} more said FinLit does not hold the figure: an honest gap, counted apart and never a pass.")
     if in_set < total:
         lines.append(f"{total - in_set} of the {total} prompts are not in FinLit's set yet (the team's file is not in the repository), so the whole "
                      "comparison is not measured.")
     if bank.get("n"):
         bn = bank.get("now") or {}
         lines.append(f"With them, {bank['n']} question-bank prompts (no Iris answer; same pass rule): {bn.get('pass', 0)} pass, "
-                     f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail.")
+                     f"{bn.get('partial', 0)} partial, {bn.get('fail', 0)} fail"
+                     + (f" and {gaps['bank']} honest gap{'' if gaps['bank'] == 1 else 's'}." if gaps.get("bank") else "."))
     if m6.get("n"):
         mn, mb = m6.get("now") or {}, m6.get("baseline") or {}
+        m6_gaps = f", {gaps['m6']} honest gap{'' if gaps['m6'] == 1 else 's'}" if gaps.get("m6") else ""
         lines.append(f"The 20 Dec industry prompts (task #873), {m6['n']} asked: {mn.get('pass', 0)} pass, {mn.get('partial', 0)} partial, "
-                     f"{mn.get('fail', 0)} fail (FinLit on 20 Dec: {mb.get('pass', 0)}, {mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+                     f"{mn.get('fail', 0)} fail{m6_gaps} (FinLit on 20 Dec: {mb.get('pass', 0)}, "
+                     f"{mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+    cardn = (pub.get("totals") or {}).get("cards") or {}         # the own path tries the card first, as a member's question does (22 Dec 2026)
+    if sum(int(cardn.get(k) or 0) for k in ("now", "bank", "m6")):
+        lines.append(f"{sum(int(cardn.get(k) or 0) for k in ('now', 'bank', 'm6'))} of the answers were given by an answer card (FinLit's documents "
+                     "and data, no model), as a member gets them.")
+    hand = (pub.get("totals") or {}).get("handRead") or {}       # the hand-read check (22 Dec 2026): how far a person agrees with the grader
+    if hand.get("sample"):
+        if not hand.get("read"):
+            lines.append(f"Hand-read check: none of the {len(hand['sample'])} sampled answers read yet, so the grader's agreement is not measured "
+                         "for this run.")
+        else:
+            lines.append(f"Hand-read check: the grader agrees with a person on {hand.get('agree', 0)} of {hand['read']} sampled answers "
+                         f"({hand.get('rate')}%)" + (f"; {hand['local']} of the reads are local (a test database before the live run)." if hand.get("local")
+                                                     else "."))
     lines += member_run_lines(runs)
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:
@@ -687,7 +706,15 @@ async def build(app) -> Dict[str, Any]:
             except Exception:   # noqa: BLE001  the 5c count is one line of the row: a fault leaves it out, never the row
                 log.warning("scorecard: the documents live and fresh count could not be read", exc_info=True)
                 docs = None
-            return coverage_row(*await _coverage(conn), aspects=deep_aspects(), docs=docs)
+            r = coverage_row(*await _coverage(conn), aspects=deep_aspects(), docs=docs)
+        try:                                    # task #806 (A12b): the unlisted companies counted on the same row; never hides the row
+            from ..unlisted.store import coverage as unlisted_coverage, coverage_lines
+            u = await unlisted_coverage(store.pool)
+            r["lines"] = r["lines"] + coverage_lines(u)
+            r["numbers"]["unlisted"] = {k: u[k] for k in ("companies", "figures", "companies_with_figures", "documents", "newest_period_end")}
+        except Exception:
+            log.warning("ai scorecard: the unlisted companies could not be counted", exc_info=True)
+        return r
 
     costs: Dict[str, Any] = {}
 

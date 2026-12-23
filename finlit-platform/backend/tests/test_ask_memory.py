@@ -20,6 +20,7 @@ from finlit.auth.service import VIEW_AS_HEADER, Ctx
 from test_ask import FakeClient, ask, enable, store_prism, summary
 from test_auth import PW, anon, app, make_admin, new_client, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
+from waits import settled
 
 MIGRATION = Path(memory.__file__).resolve().parent.parent / "migrations" / "135_ai_question_memory.sql"
 
@@ -418,3 +419,25 @@ async def test_the_same_question_gets_the_same_request_and_the_same_answer_with_
     assert (await history(on))["count"] == 1 and (await history(off))["count"] == 0
     row = (await rows_of(app, await uid_of(on)))[0]
     assert row["topic_key"] == "company:RELIANCE:results" and "RELIANCE" in json.loads(row["figures"]).get("companies", {})
+
+
+async def test_drain_lets_go_of_a_write_whose_event_loop_has_ended():
+    """A write left by an ended event loop (an earlier test's, the launch smoke set's private app) can never finish: drain must not spin on it."""
+    import asyncio as aio
+    import threading
+
+    box = {}
+
+    def other_loop():
+        lp = aio.new_event_loop()
+
+        async def start():
+            box["task"] = lp.create_task(aio.sleep(3600))
+        lp.run_until_complete(start())
+        lp.close()                                  # the loop ends with its task still pending
+    th = threading.Thread(target=other_loop)
+    th.start()
+    th.join()
+    memory._pending.add(box["task"])
+    await settled(memory.drain())                    # returns at once instead of spinning (spinning would hang)
+    assert box["task"] not in memory._pending

@@ -1,0 +1,3118 @@
+{
+ "doc_id": "A-I-construction-materials--other-construction-materials",
+ "industry": "Other Construction Materials",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T07:42:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Other Construction Materials",
+  "column": "industry",
+  "value": "Other Construction Materials",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-construction-materials--other-construction-materials",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "ual",
+    "name": "UAL Industries Limited",
+    "cin": null,
+    "basic_industry": "Other Construction Materials",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes fibre-cement (ACC) roofing sheets used in low-cost housing, warehouses and factories, and AAC blocks, under the Konark and Koncrete brands; owned by AK Saraf and his family (CareEdge, 29 Dec 2025).",
+    "aliases": [
+     "UAL Industries",
+     "Utkal Asbestos"
+    ],
+    "site": null
+   },
+   {
+    "key": "goldplus",
+    "name": "Gold Plus Glass Industry Limited",
+    "cin": null,
+    "basic_industry": "Other Construction Materials",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes clear float glass at Roorkee and, through its subsidiary Gold Plus Float Glass Private Limited, float and solar glass in Karnataka; ICRA calls it the second-largest float glass maker in India (ICRA, 23 Dec 2025).",
+    "aliases": [
+     "Gold Plus",
+     "Gold Plus Float Glass"
+    ],
+    "site": null
+   },
+   {
+    "key": "fuso",
+    "name": "Fuso Glass India Private Limited",
+    "cin": null,
+    "basic_industry": "Other Construction Materials",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Processes float glass for architectural and industrial uses at three units in Chennai, Hyderabad and Mumbai (CareEdge, 23 Mar 2026).",
+    "aliases": [
+     "Fuso Glass"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ual",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 623.05,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, UAL witnessed y-o-y growth of ~3% in TOI to ₹623.05 crore against ₹602.14 crore in FY24"
+   },
+   {
+    "company": "ual",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 602.14,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, UAL witnessed y-o-y growth of ~3% in TOI to ₹623.05 crore against ₹602.14 crore in FY24"
+   },
+   {
+    "company": "ual",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials, column March 31, 2025 (A))",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 74.78,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 105.41 74.78 NA"
+   },
+   {
+    "company": "ual",
+    "measure": "operating_margin",
+    "label": "PBILDT margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7.96,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "PBILDT margin continues to remain modest at 7.96% in FY25 (8.38% in FY24)"
+   },
+   {
+    "company": "ual",
+    "measure": "sales_volume",
+    "label": "Sales volume of ACC (fibre-cement) sheets",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 445778,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "sales volume of ACC sheets from 4,16,399 MT in FY24 to 4,45,778 MT in FY25"
+   },
+   {
+    "company": "ual",
+    "measure": "capacity",
+    "label": "Fibre-cement roofing sheet capacity",
+    "period": "as of 29 Dec 2025",
+    "period_end": "2025-12-29",
+    "value": 650000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 4,
+    "quote": "ACC Sheet/ fibre cement roofing sheets (capacity 650,000 MTPA)"
+   },
+   {
+    "company": "ual",
+    "measure": "revenue",
+    "label": "Total operating income, unaudited",
+    "period": "H1 FY26 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 307.41,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121231_UAL_Industries_Limited.pdf",
+    "page": 2,
+    "quote": "In H1FY26, the company reported PBILDT of ₹30.21 crore on TOI of ₹307.41 crore."
+   },
+   {
+    "company": "goldplus",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2502.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "Operating income 1,789.2 2,502.6"
+   },
+   {
+    "company": "goldplus",
+    "measure": "revenue",
+    "label": "Operating income, consolidated",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1789.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "Operating income 1,789.2 2,502.6"
+   },
+   {
+    "company": "goldplus",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (provisional)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -187.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "PAT 28.3 (187.9)"
+   },
+   {
+    "company": "goldplus",
+    "measure": "operating_margin",
+    "label": "OPBDIT/OI",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11.3,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "OPBDIT/OI 15.4% 11.3%"
+   },
+   {
+    "company": "goldplus",
+    "measure": "revenue",
+    "label": "Revenue, eight months (approximate)",
+    "period": "8M FY26 (Apr-Nov 2025)",
+    "period_end": "2025-11-30",
+    "value": 2075,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 1,
+    "quote": "In 8M FY2026, the company reported revenues of around Rs. 2,075 crore and an OPBITDA margin of 13.6%"
+   },
+   {
+    "company": "goldplus",
+    "measure": "capacity",
+    "label": "Float glass capacity",
+    "period": "as of 23 Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 2850,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL"
+   },
+   {
+    "company": "goldplus",
+    "measure": "capacity",
+    "label": "Solar glass capacity",
+    "period": "as of 23 Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 300,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL"
+   },
+   {
+    "company": "goldplus",
+    "measure": "debt",
+    "label": "Consolidated external debt",
+    "period": "as of 31 Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 2005.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "external debt stood at Rs. 2,005.6 crore as of October 31, 2025"
+   },
+   {
+    "company": "fuso",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 218.91,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 226.90 218.91 246.98"
+   },
+   {
+    "company": "fuso",
+    "measure": "revenue",
+    "label": "Total operating income, unaudited, eleven months",
+    "period": "11M FY26 (Apr 2025-Feb 2026)",
+    "period_end": "2026-02-28",
+    "value": 246.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 226.90 218.91 246.98"
+   },
+   {
+    "company": "fuso",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2.45,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.21 2.45 NA"
+   },
+   {
+    "company": "fuso",
+    "measure": "operating_margin",
+    "label": "PBILDT margin",
+    "period": "11M FY26 (Apr 2025-Feb 2026)",
+    "period_end": "2026-02-28",
+    "value": 11.68,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+    "page": 1,
+    "quote": "PBILDT) margin improving to 11.68% in 11MFY26, compared to 9.96% in FY25"
+   },
+   {
+    "company": "fuso",
+    "measure": "operating_margin",
+    "label": "PBILDT margin",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 9.96,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120309_Fuso_Glass_India_Private_Limited.pdf",
+    "page": 1,
+    "quote": "PBILDT) margin improving to 11.68% in 11MFY26, compared to 9.96% in FY25"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 26,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 13643,
+  "total_value_text": "13,643",
+  "top5_share_pct": 79.0,
+  "top10_share_pct": 94.7,
+  "median_pe": 24.9,
+  "median_pb": 4.1,
+  "median_roe": 7.3,
+  "median_roce": 8.9,
+  "median_operating_margin": 11.1,
+  "median_sales_cagr": 8.2,
+  "median_profit_cagr": 36.5,
+  "median_return_1y": -5.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 23.2,
+  "with_pe_ttm": 3,
+  "rose_1y": 4,
+  "fell_1y": 5,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 10,
+  "pe_stored_differs": [
+   {
+    "symbol": "ARIS",
+    "pe_stored": 23.83,
+    "pe_ttm": 23.16,
+    "differs_pct": 2.9
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 10,
+   "revenue": [
+    1762.4,
+    1824.8,
+    2219.9,
+    2553.5,
+    1997.0
+   ],
+   "net_profit": [
+    -8.3,
+    33.1,
+    34.6,
+    214.9,
+    11.8
+   ],
+   "revenue_text": [
+    "1,762",
+    "1,825",
+    "2,220",
+    "2,554",
+    "1,997"
+   ],
+   "net_profit_text": [
+    "−8",
+    "33",
+    "35",
+    "215",
+    "12"
+   ],
+   "revenue_yoy_pct": 13.3,
+   "revenue_qoq_pct": -21.8,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -94.5,
+   "op_margin_pct": [
+    3.2,
+    2.4,
+    2.6,
+    10.0,
+    6.0
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "526570",
+   "isin": "INE519N01022",
+   "name": "Midwest Energy Ltd",
+   "market_cap": 3502.5,
+   "pe": null,
+   "pb": 8.43,
+   "roe": -3.32,
+   "roce": -1.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.87,
+   "sales_cagr": 1010.26,
+   "profit_cagr": null,
+   "operating_margin": -29.61,
+   "return_1y": -93.58,
+   "ret_3m": -26.24,
+   "ret_6m": -93.26,
+   "pct_from_high": 35.65,
+   "sector": "Construction Materials",
+   "market_cap_text": "3,502",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": -13.25,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 25.7
+  },
+  {
+   "symbol": "RAMCOIND",
+   "isin": "INE614A01028",
+   "name": "Ramco Industries Ltd",
+   "market_cap": 2554.88,
+   "pe": 7.57,
+   "pb": 0.55,
+   "roe": 7.26,
+   "roce": 6.14,
+   "dividend_yield": 0.43,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.19,
+   "profit_cagr": 1.9,
+   "operating_margin": 13.91,
+   "return_1y": -5.87,
+   "ret_3m": -11.41,
+   "ret_6m": 0.43,
+   "pct_from_high": 25.67,
+   "sector": "Other Construction Materials",
+   "market_cap_text": "2,555",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 336.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.58,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.7
+  },
+  {
+   "symbol": "GLASSWALL",
+   "isin": "INE644Q01039",
+   "name": "Glass Wall Systems (India) Ltd",
+   "market_cap": 2171.13,
+   "pe": 25.92,
+   "pb": 8.35,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 23.27,
+   "profit_cagr": 103.42,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -8.39,
+   "ret_6m": null,
+   "pct_from_high": 22.36,
+   "sector": "Construction Materials",
+   "market_cap_text": "2,171",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.9
+  },
+  {
+   "symbol": "ARIS",
+   "isin": "INE0H9P01028",
+   "name": "Arisinfra Solutions Ltd",
+   "market_cap": 1686.67,
+   "pe": 23.83,
+   "pb": 2.41,
+   "roe": 10.1,
+   "roce": 16.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 39.05,
+   "profit_cagr": 2458.25,
+   "operating_margin": 11.09,
+   "return_1y": 66.71,
+   "ret_3m": 59.23,
+   "ret_6m": 78.06,
+   "pct_from_high": 6.73,
+   "sector": "Construction Materials",
+   "market_cap_text": "1,687",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 72.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.16,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 12.4
+  },
+  {
+   "symbol": "BIRLANU",
+   "isin": "INE557A01011",
+   "name": "Birlanu Ltd",
+   "market_cap": 867.81,
+   "pe": null,
+   "pb": 0.83,
+   "roe": -11.71,
+   "roce": -1.81,
+   "dividend_yield": 1.3,
+   "debt_to_equity": 0.85,
+   "sales_cagr": 4.15,
+   "profit_cagr": null,
+   "operating_margin": -1.78,
+   "return_1y": -24.3,
+   "ret_3m": -16.29,
+   "ret_6m": -19.99,
+   "pct_from_high": 38.2,
+   "sector": "Furniture, Home Furnishing",
+   "market_cap_text": "868",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": null,
+   "ttm_net_profit": -123.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.4
+  },
+  {
+   "symbol": "EVERESTIND",
+   "isin": "INE295A01018",
+   "name": "Everest Industries Ltd",
+   "market_cap": 575.4,
+   "pe": 30.1,
+   "pb": 0.95,
+   "roe": 3.17,
+   "roce": 8.86,
+   "dividend_yield": 0.28,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 3.07,
+   "profit_cagr": null,
+   "operating_margin": -0.54,
+   "return_1y": -27.32,
+   "ret_3m": -12.52,
+   "ret_6m": -5.75,
+   "pct_from_high": 34.96,
+   "sector": "Other Construction Materials",
+   "market_cap_text": "575",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 19.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.27,
+   "pe_stored_vs_ttm_pct": -0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2
+  },
+  {
+   "symbol": "TEAMTECH",
+   "isin": "INE2OL601013",
+   "name": "Teamtech Formwork Solutions Ltd",
+   "market_cap": 554.11,
+   "pe": 47.81,
+   "pb": 16.68,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 39.31,
+   "profit_cagr": 57.79,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 47.12,
+   "ret_6m": 131.35,
+   "pct_from_high": 7.53,
+   "sector": "Construction Materials",
+   "market_cap_text": "554",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.1
+  },
+  {
+   "symbol": "531281",
+   "isin": "INE807H01023",
+   "name": "Marble City India Ltd",
+   "market_cap": 402.56,
+   "pe": 55.43,
+   "pb": 4.84,
+   "roe": 8.74,
+   "roce": 15.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.43,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 26.23,
+   "return_1y": 3.72,
+   "ret_3m": -11.83,
+   "ret_6m": 62.26,
+   "pct_from_high": 16.41,
+   "sector": "Construction Materials",
+   "market_cap_text": "403",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.0
+  },
+  {
+   "symbol": "SAHYADRI",
+   "isin": "INE280H01015",
+   "name": "Sahyadri Industries Ltd",
+   "market_cap": 318.6,
+   "pe": 5.9,
+   "pb": 0.73,
+   "roe": 12.35,
+   "roce": 16.81,
+   "dividend_yield": 1.38,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 7.6,
+   "profit_cagr": -14.01,
+   "operating_margin": 10.06,
+   "return_1y": 14.9,
+   "ret_3m": -18.45,
+   "ret_6m": 7.71,
+   "pct_from_high": 28.16,
+   "sector": "Other Construction Materials",
+   "market_cap_text": "319",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "544922",
+   "isin": "INE2D0Q01027",
+   "name": "Om Galaxy Ltd",
+   "market_cap": 284.61,
+   "pe": 18.4,
+   "pb": 3.42,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 7.41,
+   "profit_cagr": 15.31,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 9.67,
+   "sector": "Construction Materials",
+   "market_cap_text": "285",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "512103",
+   "isin": "INE276H01013",
+   "name": "Nidhi Granites Ltd",
+   "market_cap": 215.84,
+   "pe": 22.91,
+   "pb": 7.74,
+   "roe": 33.79,
+   "roce": 46.47,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 42.44,
+   "profit_cagr": 124.94,
+   "operating_margin": 20.02,
+   "return_1y": -30.64,
+   "ret_3m": 17.82,
+   "ret_6m": -34.49,
+   "pct_from_high": 38.81,
+   "sector": "Construction Materials",
+   "market_cap_text": "216",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "513528",
+   "isin": "INE741B01027",
+   "name": "Glittek Granites Ltd",
+   "market_cap": 190.39,
+   "pe": 1196.5,
+   "pb": 16.73,
+   "roe": 1.29,
+   "roce": 2.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -96.78,
+   "profit_cagr": -93.38,
+   "operating_margin": 22.24,
+   "return_1y": 490.98,
+   "ret_3m": 2.72,
+   "ret_6m": 73.87,
+   "pct_from_high": 15.32,
+   "sector": "Construction Materials",
+   "market_cap_text": "190",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "526315",
+   "isin": "INE410G01010",
+   "name": "Divyashakti Ltd",
+   "market_cap": 67.65,
+   "pe": 143.22,
+   "pb": 0.34,
+   "roe": 0.24,
+   "roce": 0.29,
+   "dividend_yield": 1.52,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -9.3,
+   "profit_cagr": -30.12,
+   "operating_margin": 1.82,
+   "return_1y": 22.09,
+   "ret_3m": -1.69,
+   "ret_6m": 35.44,
+   "pct_from_high": 24.07,
+   "sector": "Construction Materials",
+   "market_cap_text": "68",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 0.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 147.07,
+   "pe_stored_vs_ttm_pct": -2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "531168",
+   "isin": "INE771E01010",
+   "name": "Associated Ceramics Ltd",
+   "market_cap": 32.36,
+   "pe": 608.0,
+   "pb": 1.19,
+   "roe": 0.19,
+   "roce": 0.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 7.28,
+   "profit_cagr": -14.57,
+   "operating_margin": 0.21,
+   "return_1y": -33.32,
+   "ret_3m": -9.31,
+   "ret_6m": -10.77,
+   "pct_from_high": 32.66,
+   "sector": "Construction Materials",
+   "market_cap_text": "32",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 0.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 647.2,
+   "pe_stored_vs_ttm_pct": -6.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "523467",
+   "isin": "INE250C01027",
+   "name": "Jai Mata Glass Ltd",
+   "market_cap": 29.0,
+   "pe": null,
+   "pb": 15.44,
+   "roe": -12.51,
+   "roce": -12.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.46,
+   "profit_cagr": null,
+   "operating_margin": -134.55,
+   "return_1y": 69.51,
+   "ret_3m": 3.73,
+   "ret_6m": 60.69,
+   "pct_from_high": 20.33,
+   "sector": "Construction Materials",
+   "market_cap_text": "29",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "531049",
+   "isin": "INE741D01015",
+   "name": "Neelkanth Rockminerals Ltd",
+   "market_cap": 28.52,
+   "pe": 84.27,
+   "pb": 3.03,
+   "roe": 3.57,
+   "roce": 4.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -24.51,
+   "profit_cagr": -31.73,
+   "operating_margin": 50.53,
+   "return_1y": 207.48,
+   "ret_3m": -17.83,
+   "ret_6m": 132.45,
+   "pct_from_high": 22.18,
+   "sector": "Construction Materials",
+   "market_cap_text": "29",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "502250",
+   "isin": "INE347D01011",
+   "name": "Lerthai Finance Ltd",
+   "market_cap": 28.42,
+   "pe": null,
+   "pb": 2.96,
+   "roe": -4.68,
+   "roce": -4.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -4.76,
+   "profit_cagr": -7.27,
+   "operating_margin": -121.65,
+   "return_1y": -11.22,
+   "ret_3m": -9.98,
+   "ret_6m": -21.8,
+   "pct_from_high": 44.76,
+   "sector": "Other Construction Materials",
+   "market_cap_text": "28",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "540072",
+   "isin": "INE191V01015",
+   "name": "Shiva Granito Export Ltd",
+   "market_cap": 27.47,
+   "pe": null,
+   "pb": 0.93,
+   "roe": -2.64,
+   "roce": 0.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": -4.12,
+   "profit_cagr": -18.46,
+   "operating_margin": 0.0,
+   "return_1y": 90.58,
+   "ret_3m": null,
+   "ret_6m": 21.41,
+   "pct_from_high": 2.39,
+   "sector": "Construction Materials",
+   "market_cap_text": "27",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MCON",
+   "isin": "INE0O4M01019",
+   "name": "Mcon Rasayan India Ltd",
+   "market_cap": 26.66,
+   "pe": 8.5,
+   "pb": 0.78,
+   "roe": 9.16,
+   "roce": 16.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.56,
+   "sales_cagr": 44.95,
+   "profit_cagr": 63.3,
+   "operating_margin": 9.11,
+   "return_1y": -48.1,
+   "ret_3m": -21.11,
+   "ret_6m": -10.9,
+   "pct_from_high": 54.25,
+   "sector": "Construction Materials",
+   "market_cap_text": "27",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "531129",
+   "isin": "INE635D01027",
+   "name": "Inani Marbles & Industries Ltd",
+   "market_cap": 23.99,
+   "pe": null,
+   "pb": 0.46,
+   "roe": -1.79,
+   "roce": 1.14,
+   "dividend_yield": 0.31,
+   "debt_to_equity": 0.45,
+   "sales_cagr": -5.04,
+   "profit_cagr": -34.55,
+   "operating_margin": 1.62,
+   "return_1y": -31.34,
+   "ret_3m": 22.64,
+   "ret_6m": 14.75,
+   "pct_from_high": 38.57,
+   "sector": "Construction Materials",
+   "market_cap_text": "24",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": -0.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "502281",
+   "isin": "INE094C01011",
+   "name": "Triveni Glass Ltd",
+   "market_cap": 11.36,
+   "pe": 6.77,
+   "pb": null,
+   "roe": null,
+   "roce": -12.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -16.13,
+   "profit_cagr": null,
+   "operating_margin": 52.04,
+   "return_1y": -7.02,
+   "ret_3m": 39.97,
+   "ret_6m": 38.04,
+   "pct_from_high": 34.55,
+   "sector": "Other Construction Materials",
+   "market_cap_text": "11",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 1.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.76,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "513699",
+   "isin": "INE584G01012",
+   "name": "Solid Stone Company Ltd",
+   "market_cap": 9.55,
+   "pe": 21.55,
+   "pb": 0.42,
+   "roe": 1.97,
+   "roce": 9.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.76,
+   "sales_cagr": 8.36,
+   "profit_cagr": null,
+   "operating_margin": 11.21,
+   "return_1y": -34.39,
+   "ret_3m": -30.61,
+   "ret_6m": -28.13,
+   "pct_from_high": 48.7,
+   "sector": "Construction Materials",
+   "market_cap_text": "10",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531338",
+   "isin": "INE151H01018",
+   "name": "Milestone Global Ltd",
+   "market_cap": 9.07,
+   "pe": 8.14,
+   "pb": 0.85,
+   "roe": 10.48,
+   "roce": 11.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 1.17,
+   "profit_cagr": null,
+   "operating_margin": 7.31,
+   "return_1y": -34.01,
+   "ret_3m": -6.9,
+   "ret_6m": 5.06,
+   "pct_from_high": 34.01,
+   "sector": "Construction Materials",
+   "market_cap_text": "9",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": 1.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.17,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "506313",
+   "isin": "INE789D01014",
+   "name": "Sashwat Technocrats Ltd",
+   "market_cap": 8.9,
+   "pe": 1263.26,
+   "pb": 6.85,
+   "roe": 0.54,
+   "roce": 0.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -24.21,
+   "profit_cagr": null,
+   "operating_margin": 3.54,
+   "return_1y": null,
+   "ret_3m": -9.39,
+   "ret_6m": null,
+   "pct_from_high": 18.21,
+   "sector": "Construction Materials",
+   "market_cap_text": "9",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531221",
+   "isin": "INE262W01012",
+   "name": "Mayur Floorings Ltd",
+   "market_cap": 8.2,
+   "pe": 30.63,
+   "pb": 2.03,
+   "roe": 6.64,
+   "roce": 7.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.84,
+   "sales_cagr": 13.61,
+   "profit_cagr": null,
+   "operating_margin": 5.62,
+   "return_1y": -20.11,
+   "ret_3m": -19.14,
+   "ret_6m": -21.26,
+   "pct_from_high": 23.0,
+   "sector": "Construction Materials",
+   "market_cap_text": "8",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "539119",
+   "isin": "INE780Q01015",
+   "name": "Jain Marmo Industries Ltd",
+   "market_cap": 7.2,
+   "pe": null,
+   "pb": 1.89,
+   "roe": -4.97,
+   "roce": -3.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 5.33,
+   "profit_cagr": null,
+   "operating_margin": -8.2,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": 14.54,
+   "pct_from_high": 0.0,
+   "sector": "Construction Materials",
+   "market_cap_text": "7",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Construction Materials",
+   "nse_industry": "Other Construction Materials",
+   "basic_industry": "Other Construction Materials",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "526570",
+   "name": "Midwest Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.2,
+    1.2,
+    5.8,
+    6.2,
+    13.8
+   ],
+   "operating_profit": [
+    -2.0,
+    -2.0,
+    -3.2,
+    -0.5,
+    -3.5
+   ],
+   "net_profit": [
+    -3.5,
+    -2.9,
+    -3.5,
+    -1.0,
+    -5.9
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    1.1,
+    1.7,
+    1.3
+   ],
+   "total_income": [
+    1.4,
+    1.4,
+    6.9,
+    7.9,
+    15.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1050.8,
+   "revenue_qoq_pct": 121.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -170.0,
+    -168.3,
+    -55.9,
+    -7.4,
+    -25.0
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "6",
+    "6",
+    "14"
+   ],
+   "net_profit_text": [
+    "−4",
+    "−3",
+    "−3",
+    "−1",
+    "−6"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "7",
+    "8",
+    "15"
+   ],
+   "total_income_yoy_pct": 973.8,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    9
+   ],
+   "net_profit_yearly": [
+    -6,
+    -14
+   ],
+   "operating_profit_yearly": [
+    -4,
+    -10
+   ],
+   "op_margin_yearly_pct": [
+    -546.2,
+    -115.5
+   ],
+   "ttm_net_profit": -13.25,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RAMCOIND",
+   "name": "Ramco Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    365.5,
+    388.6,
+    501.8,
+    613.8,
+    437.3
+   ],
+   "operating_profit": [
+    52.4,
+    46.9,
+    64.8,
+    105.2,
+    76.9
+   ],
+   "net_profit": [
+    40.9,
+    112.1,
+    87.6,
+    86.6,
+    50.7
+   ],
+   "other_income": [
+    3.5,
+    3.5,
+    5.0,
+    4.1,
+    4.2
+   ],
+   "total_income": [
+    369.0,
+    392.1,
+    506.8,
+    617.9,
+    441.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.6,
+   "revenue_qoq_pct": -28.8,
+   "net_profit_yoy_pct": 23.8,
+   "op_margin_pct": [
+    14.3,
+    12.1,
+    12.9,
+    17.1,
+    17.6
+   ],
+   "revenue_text": [
+    "365",
+    "389",
+    "502",
+    "614",
+    "437"
+   ],
+   "net_profit_text": [
+    "41",
+    "112",
+    "88",
+    "87",
+    "51"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "5",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "369",
+    "392",
+    "507",
+    "618",
+    "442"
+   ],
+   "total_income_yoy_pct": 19.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1457,
+    1458,
+    1501,
+    1659,
+    1792
+   ],
+   "net_profit_yearly": [
+    303,
+    123,
+    106,
+    181,
+    306
+   ],
+   "operating_profit_yearly": [
+    222,
+    152,
+    156,
+    179,
+    232
+   ],
+   "op_margin_yearly_pct": [
+    15.3,
+    10.4,
+    10.4,
+    10.8,
+    12.9
+   ],
+   "revenue_cagr_4y_pct": 5.3,
+   "ttm_net_profit": 336.95,
+   "pe_ttm": 7.58
+  },
+  {
+   "symbol": "GLASSWALL",
+   "name": "Glass Wall Systems (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    107.5,
+    131.5
+   ],
+   "operating_profit": [
+    22.9,
+    37.5
+   ],
+   "net_profit": [
+    17.3,
+    28.6
+   ],
+   "other_income": [
+    2.5,
+    2.4
+   ],
+   "total_income": [
+    109.9,
+    133.9
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    310,
+    288,
+    471
+   ],
+   "net_profit_yearly": [
+    20,
+    58,
+    84
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ARIS",
+   "name": "Arisinfra Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    241.2,
+    270.8,
+    343.4,
+    290.8,
+    307.7
+   ],
+   "operating_profit": [
+    22.5,
+    29.5,
+    30.5,
+    30.6,
+    35.6
+   ],
+   "net_profit": [
+    14.3,
+    15.3,
+    19.8,
+    16.9,
+    20.8
+   ],
+   "other_income": [
+    1.3,
+    1.6,
+    6.1,
+    4.4,
+    4.6
+   ],
+   "total_income": [
+    242.4,
+    272.5,
+    349.4,
+    295.2,
+    312.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.6,
+   "revenue_qoq_pct": 5.8,
+   "net_profit_yoy_pct": 45.8,
+   "op_margin_pct": [
+    9.3,
+    10.9,
+    8.9,
+    10.5,
+    11.6
+   ],
+   "revenue_text": [
+    "241",
+    "271",
+    "343",
+    "291",
+    "308"
+   ],
+   "net_profit_text": [
+    "14",
+    "15",
+    "20",
+    "17",
+    "21"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "6",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "242",
+    "272",
+    "349",
+    "295",
+    "312"
+   ],
+   "total_income_yoy_pct": 28.8,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    768,
+    1067
+   ],
+   "net_profit_yearly": [
+    2,
+    53
+   ],
+   "operating_profit_yearly": [
+    50,
+    101
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    9.4
+   ],
+   "ttm_net_profit": 72.84,
+   "pe_ttm": 23.16
+  },
+  {
+   "symbol": "BIRLANU",
+   "name": "Birlanu Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    810.1,
+    857.8,
+    1010.1,
+    1174.0,
+    884.5
+   ],
+   "operating_profit": [
+    -9.7,
+    -12.8,
+    -7.7,
+    73.0,
+    -10.0
+   ],
+   "net_profit": [
+    -42.9,
+    -53.0,
+    -22.4,
+    9.4,
+    -57.4
+   ],
+   "other_income": [
+    13.6,
+    11.9,
+    9.8,
+    7.1,
+    11.6
+   ],
+   "total_income": [
+    823.8,
+    869.8,
+    1019.9,
+    1181.1,
+    896.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.2,
+   "revenue_qoq_pct": -24.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1.2,
+    -1.5,
+    -0.8,
+    6.2,
+    -1.1
+   ],
+   "revenue_text": [
+    "810",
+    "858",
+    "1,010",
+    "1,174",
+    "885"
+   ],
+   "net_profit_text": [
+    "−43",
+    "−53",
+    "−22",
+    "9",
+    "−57"
+   ],
+   "other_income_text": [
+    "14",
+    "12",
+    "10",
+    "7",
+    "12"
+   ],
+   "total_income_text": [
+    "824",
+    "870",
+    "1,020",
+    "1,181",
+    "896"
+   ],
+   "total_income_yoy_pct": 8.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3520,
+    3479,
+    3375,
+    3615,
+    3730
+   ],
+   "net_profit_yearly": [
+    210,
+    97,
+    35,
+    -33,
+    -120
+   ],
+   "operating_profit_yearly": [
+    391,
+    223,
+    124,
+    59,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    11.1,
+    6.4,
+    3.7,
+    1.6,
+    0.3
+   ],
+   "revenue_cagr_4y_pct": 1.5,
+   "ttm_net_profit": -123.35,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EVERESTIND",
+   "name": "Everest Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    306.2,
+    282.9,
+    327.2,
+    435.9,
+    318.6
+   ],
+   "operating_profit": [
+    -9.0,
+    -19.4,
+    -26.1,
+    44.1,
+    20.8
+   ],
+   "net_profit": [
+    -18.2,
+    -38.0,
+    -47.2,
+    102.1,
+    2.1
+   ],
+   "other_income": [
+    1.6,
+    1.8,
+    4.6,
+    2.8,
+    4.3
+   ],
+   "total_income": [
+    307.8,
+    284.8,
+    331.8,
+    438.7,
+    322.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.1,
+   "revenue_qoq_pct": -26.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -2.9,
+    -6.8,
+    -8.0,
+    10.1,
+    6.5
+   ],
+   "revenue_text": [
+    "306",
+    "283",
+    "327",
+    "436",
+    "319"
+   ],
+   "net_profit_text": [
+    "−18",
+    "−38",
+    "−47",
+    "102",
+    "2"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "5",
+    "3",
+    "4"
+   ],
+   "total_income_text": [
+    "308",
+    "285",
+    "332",
+    "439",
+    "323"
+   ],
+   "total_income_yoy_pct": 4.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1365,
+    1648,
+    1575,
+    1723,
+    1417
+   ],
+   "net_profit_yearly": [
+    44,
+    42,
+    18,
+    -4,
+    -102
+   ],
+   "operating_profit_yearly": [
+    69,
+    68,
+    41,
+    30,
+    -38
+   ],
+   "op_margin_yearly_pct": [
+    5.1,
+    4.1,
+    2.6,
+    1.7,
+    -2.7
+   ],
+   "revenue_cagr_4y_pct": 0.9,
+   "ttm_net_profit": 19.01,
+   "pe_ttm": 30.27
+  },
+  {
+   "symbol": "TEAMTECH",
+   "name": "Teamtech Formwork Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531281",
+   "name": "Marble City India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SAHYADRI",
+   "name": "Sahyadri Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544922",
+   "name": "Om Galaxy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "512103",
+   "name": "Nidhi Granites Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513528",
+   "name": "Glittek Granites Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526315",
+   "name": "Divyashakti Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6.7,
+    4.5,
+    8.7,
+    8.0,
+    6.1
+   ],
+   "operating_profit": [
+    -0.8,
+    0.1,
+    -1.4,
+    0.6,
+    -1.1
+   ],
+   "net_profit": [
+    -0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.1
+   ],
+   "other_income": [
+    1.4,
+    0.6,
+    2.1,
+    0.2,
+    1.8
+   ],
+   "total_income": [
+    8.1,
+    5.1,
+    10.9,
+    8.1,
+    7.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.9,
+   "revenue_qoq_pct": -22.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -11.9,
+    1.1,
+    -16.1,
+    7.5,
+    -17.8
+   ],
+   "revenue_text": [
+    "7",
+    "4",
+    "9",
+    "8",
+    "6"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "8",
+    "5",
+    "11",
+    "8",
+    "8"
+   ],
+   "total_income_yoy_pct": -2.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    64,
+    76,
+    70,
+    64,
+    35
+   ],
+   "net_profit_yearly": [
+    7,
+    8,
+    2,
+    3,
+    1
+   ],
+   "operating_profit_yearly": [
+    8,
+    6,
+    3,
+    1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    13.2,
+    7.5,
+    4.2,
+    2.3,
+    -1.5
+   ],
+   "revenue_cagr_4y_pct": -14.0,
+   "ttm_net_profit": 0.46,
+   "pe_ttm": 147.07
+  },
+  {
+   "symbol": "531168",
+   "name": "Associated Ceramics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.1,
+    7.3,
+    9.2,
+    9.1,
+    8.8
+   ],
+   "operating_profit": [
+    2.8,
+    0.8,
+    0.1,
+    1.2,
+    0.4
+   ],
+   "net_profit": [
+    1.6,
+    -0.1,
+    -0.2,
+    0.4,
+    -0.1
+   ],
+   "other_income": [
+    0.2,
+    0.0,
+    0.2,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    15.2,
+    7.3,
+    9.4,
+    9.1,
+    8.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -41.6,
+   "revenue_qoq_pct": -2.8,
+   "net_profit_yoy_pct": -107.6,
+   "op_margin_pct": [
+    18.8,
+    10.6,
+    0.6,
+    13.8,
+    4.9
+   ],
+   "revenue_text": [
+    "15",
+    "7",
+    "9",
+    "9",
+    "9"
+   ],
+   "net_profit_text": [
+    "2",
+    "−0",
+    "−0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "15",
+    "7",
+    "9",
+    "9",
+    "9"
+   ],
+   "total_income_yoy_pct": -41.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    38,
+    56,
+    41,
+    42,
+    44
+   ],
+   "net_profit_yearly": [
+    4,
+    5,
+    1,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    6,
+    7,
+    5,
+    6,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    15.8,
+    13.4,
+    12.1,
+    13.5,
+    12.0
+   ],
+   "revenue_cagr_4y_pct": 3.7,
+   "ttm_net_profit": 0.05,
+   "pe_ttm": 647.2
+  },
+  {
+   "symbol": "523467",
+   "name": "Jai Mata Glass Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531049",
+   "name": "Neelkanth Rockminerals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "502250",
+   "name": "Lerthai Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540072",
+   "name": "Shiva Granito Export Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MCON",
+   "name": "Mcon Rasayan India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531129",
+   "name": "Inani Marbles & Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.7,
+    8.6,
+    10.5,
+    10.5,
+    11.0
+   ],
+   "operating_profit": [
+    0.8,
+    0.5,
+    1.2,
+    0.9,
+    -0.4
+   ],
+   "net_profit": [
+    -0.1,
+    -0.3,
+    0.4,
+    0.1,
+    -1.2
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    12.8,
+    8.8,
+    10.7,
+    10.8,
+    11.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -13.6,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    6.7,
+    6.2,
+    11.5,
+    8.2,
+    -3.7
+   ],
+   "revenue_text": [
+    "13",
+    "9",
+    "10",
+    "10",
+    "11"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "0",
+    "0",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "13",
+    "9",
+    "11",
+    "11",
+    "11"
+   ],
+   "total_income_yoy_pct": -11.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    82,
+    72,
+    56,
+    43,
+    47
+   ],
+   "net_profit_yearly": [
+    3,
+    1,
+    2,
+    1,
+    0
+   ],
+   "operating_profit_yearly": [
+    7,
+    5,
+    5,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    8.5,
+    6.8,
+    8.9,
+    10.3,
+    8.0
+   ],
+   "revenue_cagr_4y_pct": -13.0,
+   "ttm_net_profit": -0.94,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "502281",
+   "name": "Triveni Glass Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.1,
+    0.1,
+    0.6,
+    2.5
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.2,
+    -0.4,
+    -0.4,
+    -0.5
+   ],
+   "net_profit": [
+    -0.2,
+    -0.2,
+    -0.3,
+    0.2,
+    2.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.6,
+    2.5
+   ],
+   "total_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.6,
+    2.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2962.5,
+   "revenue_qoq_pct": 301.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -387.5,
+    -328.6,
+    -360.0,
+    -72.1,
+    -19.6
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "2"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "0",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "2"
+   ],
+   "total_income_yoy_pct": 2962.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    4,
+    5,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    -39,
+    2,
+    3,
+    0,
+    -1
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -3,
+    -1,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -228.6,
+    -61.5,
+    -32.0,
+    -87.0,
+    -279.5
+   ],
+   "revenue_cagr_4y_pct": -20.6,
+   "ttm_net_profit": 1.68,
+   "pe_ttm": 6.76
+  },
+  {
+   "symbol": "513699",
+   "name": "Solid Stone Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531338",
+   "name": "Milestone Global Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.6,
+    3.0,
+    3.1,
+    4.6,
+    6.7
+   ],
+   "operating_profit": [
+    -0.1,
+    0.2,
+    0.5,
+    0.0,
+    0.8
+   ],
+   "net_profit": [
+    -0.1,
+    0.1,
+    0.3,
+    -0.0,
+    0.7
+   ],
+   "other_income": [
+    0.1,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    3.8,
+    3.0,
+    3.2,
+    4.6,
+    6.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 83.3,
+   "revenue_qoq_pct": 46.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -3.6,
+    6.0,
+    16.0,
+    0.4,
+    11.7
+   ],
+   "revenue_text": [
+    "4",
+    "3",
+    "3",
+    "5",
+    "7"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "−0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "3",
+    "3",
+    "5",
+    "7"
+   ],
+   "total_income_yoy_pct": 78.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19,
+    16,
+    16,
+    12,
+    14
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    4.5,
+    4.3,
+    6.7,
+    2.8,
+    5.9
+   ],
+   "revenue_cagr_4y_pct": -6.9,
+   "ttm_net_profit": 1.11,
+   "pe_ttm": 8.17
+  },
+  {
+   "symbol": "506313",
+   "name": "Sashwat Technocrats Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531221",
+   "name": "Mayur Floorings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "26 listed companies, worth ₹0.09 lakh Cr. Revenue rose 13% in Jul–Sep 2026 and profit +44.6%; the median stock trades at 22.0× earnings and is up 2% in a year.",
+     "text": "Companies 26 6 with full data, 100% of value Total market value ₹8,568 Cr Largest 5 hold 96% · 11 Dec 2026 Net profit, Jul–Sep 2026 +44.6% 3 companies, on a year earlier Median P/E i 22.0× Companies with a profit Median 1-year move +1.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "A small group: Ramco Industries and Arisinfra grew profit.",
+     "text": "Jul–Sep Ramco Industries profit +23.8%; Arisinfra +45.8%; Everest revenue +4.1% (FinLit). 20 Nov Cement output +15.4% in October, a sign of building activity. Office of the Economic Adviser via AIR"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make roofing sheets, boards, facades and other building materials apart from cement.",
+     "text": "Ramco Industries and Everest make fibre-cement i roofing and boards; Birlanu (formerly HIL) makes roofing and pipes; Glass Wall Systems makes facades; Arisinfra supplies materials to builders. Who does what Company What it does Ramco Industries Fibre-cement roofing and boards Glass Wall Systems (India) Glass facades Arisinfra Solutions Building-material supply (Arisinfra) Birlanu Roofing and pipes (formerly HIL) Everest Industries Roofing and boards"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 96% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Roofing and boards Ramco Industries , Birlanu , Everest Industries ₹0.04 lakh Cr +10.7% Loss ₹5 Cr +23.8% Facades and supply Glass Wall Systems (India) , Arisinfra Solutions ₹0.04 lakh Cr +27.6% ₹21 Cr +45.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Other Construction Materials 25 6 ₹8,568 Cr +13.4% +44.6% 22.0× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Building activity is strong: cement output rose 15.4% in October.",
+     "text": "Measure Latest Period What it tells you Cement output +15.4% Oct 2026 Building activity IIP infrastructure goods +10.2% Oct 2026 Construction Sources: Office of the Economic Adviser; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn on rural and urban building demand over cement and fibre costs.",
+     "text": "Rural housing. Roofing demand. Input costs. Cement, fibre. Projects. Facades for buildings."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read volumes and margins; demand follows rural housing, and cement output rose 15.4% in October.",
+     "text": "Check What it tells you Volumes Demand Margins Input costs Rural share Monsoon link Median P/E here is 22.0×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 6 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 22.7% below its high and moved −14.0% in three months.",
+     "text": "Above 50-day average i 2 of 6 11 Dec 2026 Within 10% of 52-week high 1 of 6 11 Dec 2026 Median from 52-week high −22.7% Latest price Median 3-month move −14.0% Weekly closes Value-weighted 3 months +8.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will strong construction lift these makers? Cement output rose 15.4%, but results were mixed.",
+     "text": "Supporting Pressuring Construction strong Input costs Rural housing schemes Competition from steel roofing Low valuations Small companies What would answer it: Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 5 companies that reported, revenue rose 13.4% and net profit rose 44.6%. Profit grew at 3 of 5; the median company's sales grew 17.5%.",
+     "text": "Companies reported 5 of 6 Jul–Sep 2026 Revenue +13.4% ₹2,095 Cr combined Net profit +44.6% ₹84 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Ramco Industries ₹437 Cr +19.6% – 17.6% ₹51 Cr +23.8% Arisinfra Solutions ₹308 Cr +27.6% – 11.6% ₹21 Cr +45.8% Birlanu ₹885 Cr +9.2% – -1.1% ₹−57 Cr Loss Everest Industries ₹319 Cr +4.1% – 6.5% ₹2 Cr From a loss Sahyadri Industries ₹147 Cr +17.5% – 14.1% ₹12 Cr +353.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Ramco Industries is the largest at ₹2,671 Cr, 31% of the group's value; the top five hold 96%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Ramco Industries Fibre-cement roofing and boards 2,671 7.9× 7.3% +19.6% +1.6% Glass Wall Systems (India) Glass facades 2,395 28.6× – – – Arisinfra Solutions Building-material supply (Arisinfra) 1,685 22.0× 10.1% +27.6% +55.3% Birlanu Roofing and pipes (formerly HIL) 905 – -11.7% +9.2% −23.1% Everest Industries Roofing and boards 572 30.3× 3.2% +4.1% −26.9% Sahyadri Industries None 341 6.3× 12.3% +17.5% +26.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 3.0% (+0.42 pts in a year) and domestic institutions 1.8% (−0.82 pts); promoters hold 49.1%.",
+     "text": "Foreign institutions 3.0% +0.42 pts in a year Domestic institutions 1.8% −0.82 pts in a year Promoters 49.1% +0.49 pts in a year Over the year, foreign investors added most at Arisinfra Solutions (+2.17 pts); cut most at Ramco Industries (−0.58 pts). Company Promoter Change Foreign Change Domestic Change Ramco Industries 54.83% +0.04 pts 0.69% −0.58 pts 3.34% −0.17 pts Glass Wall Systems (India) 53.22% – 3.02% – 29.46% – Arisinfra Solutions 39.68% +1.75 pts 4.75% +2.17 pts 1.06% −2.69 pts Birlanu 40.57% 0.00 pts 2.96% +0.73 pts 0.08% −0.07 pts Everest Industries 50.22% 0.00 pts 10.01% −0.36 pts 0.03% −0.04 pts Sahyadri Industries 71.12% 0.00 pts 0.06% +0.06 pts 0.03% +0.02 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 5 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "PM Awas Yojana funds rural and urban homes; BIS standards cover boards and sheets.",
+     "text": "Rule What it does Source PM Awas Yojana Rural and urban housing. Ministry of Rural Development Product standards BIS standards for boards and sheets. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weaker rural housing demand and higher cement and fibre costs are the main risks.",
+     "text": "Risk The number that would show it early Rural demand Roofing Costs Margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 26 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "1 short answers, each taken from a section above.",
+     "text": "What is in this group? Roofing, boards, facades and building-supply companies."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI, IIP FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +13.4%, profit +44.6%. Source: FinLit. Ramco. Profit +23.8%. Source: FinLit. Valuation. Median P/E 22.0×; median one-year return +1.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +13.4%, net profit +44.6% on a year earlier, across 5 companies.",
+     "text": "Revenue ₹2,095 Cr +13.4% YoY Net profit ₹84 Cr +44.6% YoY Profit grew at 3 of 5 Year on year In a loss 1 of 5 Jul–Sep 2026 FinLit quarterly results data. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 companies side by side. ROE runs from -11.7% to 12.3%, median 7.3%; median P/E 22.0×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Ramco Industries 2,671 7.9× 0.57× 8.3× 7.3% 6.1% 0.00 12.9% 8.2% +1.6% Glass Wall Systems (India) 2,395 28.6× 9.21× – – – – – – – Arisinfra Solutions 1,685 22.0× 2.22× 11.5× 10.1% 17.0% 0.31 9.4% – +55.3% Birlanu 905 – 0.86× 14.0× -11.7% -1.8% 0.85 0.3% 4.2% −23.1% Everest Industries 572 30.3× 0.96× 5.9× 3.2% 8.9% 0.18 -2.7% 3.1% −26.9% Sahyadri Industries 341 6.3× 0.77× 3.6× 12.3% 16.8% 0.03 9.0% 7.6% +26.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 95% of the group's ₹9,157 Cr of annual revenue, against 96% of its market value. Birlanu sells the most (41%).",
+     "text": "Ramco Industries, Everest and Birlanu lead fibre-cement roofing. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Birlanu 3,730 40.7% −120 -3.2% -1.8% 4.2% Ramco Industries 1,792 19.6% 306 17.1% 6.1% 8.2% Everest Industries 1,417 15.5% −102 -7.2% 8.9% 3.1% Arisinfra Solutions 1,067 11.7% 53 4.9% 17.0% – Sahyadri Industries 679 7.4% 29 4.3% 16.8% 7.6% Glass Wall Systems (India) 471 5.1% 84 17.8% – – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 4 companies with a figure hold more cash than debt; median debt is 0.18× equity. Most stretched: Birlanu, with net debt 84.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Ramco Industries 0.00× 0.2× 6.1% 7.3% Arisinfra Solutions 0.31× Net cash 17.0% 10.1% Birlanu 0.85× 84.0× -1.8% -11.7% Everest Industries 0.18× – 8.9% 3.2% Sahyadri Industries 0.03× 0.2× 16.8% 12.3% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Cement output rose 15.4%: construction and rural housing drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Construction Demand Cement +15.4% Rural housing Roofing Schemes"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Ramco Industries' profit rose +23.8% (FinLit).",
+     "text": "Company What management said When Ramco Industries Revenue +19.6%, profit +23.8% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 22.0×, median P/B 0.91×, median EV/EBITDA 8.3×. Lowest P/B: Ramco Industries (0.57×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Ramco Industries 7.9× 0.57× 8.3× 0.41% Glass Wall Systems (India) 28.6× 9.21× – 0.00% Arisinfra Solutions 22.0× 2.22× 11.5× 0.00% Birlanu – 0.86× 14.0× 1.25% Everest Industries 30.3× 0.96× 5.9× 0.28% Sahyadri Industries 6.3× 0.77× 3.6× 1.29% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 3.0% (+0.42 pts in a year) and domestic institutions 1.8% (−0.82 pts); promoters hold 49.1%.",
+     "text": "Over the year, foreign investors added most at Arisinfra Solutions (+2.17 pts); cut most at Ramco Industries (−0.58 pts). Company Promoter Change Foreign Change Domestic Change Ramco Industries 54.83% +0.04 pts 0.69% −0.58 pts 3.34% −0.17 pts Glass Wall Systems (India) 53.22% – 3.02% – 29.46% – Arisinfra Solutions 39.68% +1.75 pts 4.75% +2.17 pts 1.06% −2.69 pts Birlanu 40.57% 0.00 pts 2.96% +0.73 pts 0.08% −0.07 pts Everest Industries 50.22% 0.00 pts 10.01% −0.36 pts 0.03% −0.04 pts Sahyadri Industries 71.12% 0.00 pts 0.06% +0.06 pts 0.03% +0.02 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 96% of the group's ₹8,568 Cr; Ramco Industries alone holds 31%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Ramco Industries 2,671 31.2% ₹1,792 Cr Glass Wall Systems (India) 2,395 28.0% ₹471 Cr Arisinfra Solutions 1,685 19.7% ₹1,067 Cr Birlanu 905 10.6% ₹3,730 Cr Everest Industries 572 6.7% ₹1,417 Cr Sahyadri Industries 341 4.0% ₹679 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −14.0%; over a year +1.6%, against +11.4% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Ramco Industries −2.5% −2.8% +1.6% −22.3% Glass Wall Systems (India) +2.1% – – −14.3% Arisinfra Solutions +36.2% +53.7% +55.3% −2.9% Birlanu −4.6% −16.6% −23.1% −35.6% Everest Industries −17.4% −14.0% −26.9% −35.3% Sahyadri Industries −6.6% −19.9% +26.5% −23.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Ramco Industries ₹2,671 Cr Fibre-cement roofing and boards Jul–Sep 2026: revenue ₹437 Cr ( +19.6% ), operating profit ₹77 Cr (–), net profit ₹51 Cr ( +23.8% ). P/E 7.9×, ROE 7.3%, debt/equity 0.00, 1 year +1.6% . Open the company report Glass Wall Systems (India) ₹2,395 Cr Glass facades P/E 28.6×, ROE –, debt/equity –, 1 year –. Open the company report Arisinfra Solutions ₹1,685 Cr Building-material supply (Arisinfra) Jul–Sep 2026: revenue ₹308 Cr ( +27.6% ), operating profit ₹36 Cr (–), net profit ₹21 Cr ( +45.8% ). P/E 22.0×, ROE 10.1%, debt/equity 0.31, 1 year +55.3% . Open the company report Birlanu ₹905 Cr Roofing and pipes (formerly HIL) Jul–Sep 2026: revenue ₹885 Cr ( +9.2% ), operating profit ₹−10 Cr (–), net profit ₹−57 Cr. P/E –, ROE -11.7%, debt/equity 0.85, 1 year −23.1% . Open the company report Everest Industries ₹572 Cr Roofing and boards Jul–Sep 2026: revenue ₹319 Cr ( +4.1% ), operating profit ₹21 Cr (–), net profit ₹2 Cr. P/E 30.3×, ROE 3.2%, debt/equity 0.18, 1 year −26.9% . Open the company report Sahyadri Industries ₹341 Cr . Jul–Sep 2026: revenue ₹147 Cr ( +17.5% ), operating profit ₹21 Cr (–), net profit ₹12 Cr ( +353.1% ). P/E 6.3×, ROE 12.3%, debt/equity 0.03, 1 year +26.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weaker rural housing demand and higher cement and fibre costs are the main risks.",
+     "text": "Risk Most exposed Why Rural demand Companies here Roofing Costs Companies here Margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand follows construction, with cement output up 15.4% in October.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Roofing Rural housing Steel roofing Volumes Facades Commercial buildings Projects Orders Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "1 short answers, each taken from this page.",
+     "text": "What is in this group? Roofing, boards, facades and building-supply companies."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "fibre-cement Sheets and boards made of cement reinforced with fibre; cheap roofing for rural homes and sheds."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources MoSPI, IIP FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

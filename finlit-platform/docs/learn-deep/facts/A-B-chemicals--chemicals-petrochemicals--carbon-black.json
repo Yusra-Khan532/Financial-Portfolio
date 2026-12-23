@@ -1,0 +1,1022 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--carbon-black",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T18:13:34+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Carbon Black",
+  "column": "basic_industry",
+  "value": "Carbon Black",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Carbon%20Black answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "PCBL",
+   "name": "PCBL Chemical Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-chemicals--chemicals-petrochemicals--carbon-black",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "bcipl",
+    "name": "Birla Carbon India Private Limited",
+    "cin": null,
+    "basic_industry": "Carbon Black",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "SKI Carbon Black (Mauritius) Limited, a wholly owned subsidiary of SKI Investments Pte Limited; an Aditya Birla Group company",
+    "what": "Makes carbon black, mainly for tyre makers, at plants in Renukoot (Uttar Pradesh), Gummidipoondi (Tamil Nadu) and Patalganga (Maharashtra); it took over Aditya Birla Nuvo's carbon black business in April 2013.",
+    "aliases": [
+     "Birla Carbon India",
+     "BCIPL",
+     "Birla Carbon"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "bcipl",
+    "measure": "revenue",
+    "label": "Operating income, consolidated with Birla Carbon AP, audited (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4329.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "revenue_fy24",
+    "label": "Operating income, consolidated, audited, a year earlier (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4269.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, audited (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 341.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "net_profit_fy24",
+    "label": "Profit after tax, consolidated, audited, a year earlier (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 446.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "operating_margin",
+    "label": "OPBDIT/OI (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "operating_margin_fy24",
+    "label": "OPBDIT/OI, a year earlier (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 13.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "Operating income 4269.1 4329.8 PAT 446.4 341.6 OPBDIT/OI 13.9% 10.4%"
+   },
+   {
+    "company": "bcipl",
+    "measure": "operating_margin_h1",
+    "label": "Operating margin (about), H1 FY26 (read 21 Dec 2026 23:48 IST)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 7.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 1,
+    "quote": "decline in the operating margin to ~7.6% in H1 FY2026 from ~10.3% in FY2025"
+   },
+   {
+    "company": "bcipl",
+    "measure": "capacity",
+    "label": "Production capacity (tonnes a year) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 382200,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "with a production capacity of 3,82,200 metric tonnes per annum (MTPA) and sales of 3,47,582 MT in FY2025 (1,80,705 MT in"
+   },
+   {
+    "company": "bcipl",
+    "measure": "sales_volume",
+    "label": "Sales volume (tonnes) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 347582,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "with a production capacity of 3,82,200 metric tonnes per annum (MTPA) and sales of 3,47,582 MT in FY2025 (1,80,705 MT in"
+   },
+   {
+    "company": "bcipl",
+    "measure": "sales_volume_h1",
+    "label": "Sales volume (tonnes), H1 FY26 (read 21 Dec 2026 23:48 IST)",
+    "period": "H1 FY26",
+    "period_end": "2025-09-30",
+    "value": 180705,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "with a production capacity of 3,82,200 metric tonnes per annum (MTPA) and sales of 3,47,582 MT in FY2025 (1,80,705 MT in"
+   },
+   {
+    "company": "bcipl",
+    "measure": "market_share",
+    "label": "Share of the domestic carbon black industry (about) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 30,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "It has a healthy market share of ~30% in the domestic carbon black industry."
+   },
+   {
+    "company": "bcipl",
+    "measure": "auto_share",
+    "label": "Share of revenue from the automobile industry (low end of 90-95%) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 90,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "The company derives 90-95% of its revenues from the automobile industry as carbon black is a critical raw material for tyres."
+   },
+   {
+    "company": "bcipl",
+    "measure": "top5_share",
+    "label": "Share of revenue from its top five customers (about) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 68,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "The company derives ~68% of its revenues from its top five customers - MRF, Apollo, JK Tyres, Ceat and Bridgestone."
+   },
+   {
+    "company": "bcipl",
+    "measure": "capex",
+    "label": "Capital spending under Birla Carbon AP (about) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 1500,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "capacity and is expected to entail a total outlay of ~Rs. 1,500 crore."
+   },
+   {
+    "company": "bcipl",
+    "measure": "capex_capacity",
+    "label": "Capacity the new capex is likely to add (around, thousand tonnes) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 120,
+    "unit": "thousand tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "The new capex is likely to add around 120-KT"
+   },
+   {
+    "company": "bcipl",
+    "measure": "group_advances",
+    "label": "Loans and advances to group companies (about) (read 21 Dec 2026 23:48 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 1682,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 2,
+    "quote": "The advances stood at ~Rs. 1,682 crore as on September 30, 2025."
+   },
+   {
+    "company": "bcipl",
+    "measure": "power_mw",
+    "label": "Co-generation power plants' capacity (MW) (read 21 Dec 2026 23:48 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 73.7,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141496",
+    "page": 3,
+    "quote": "generation power plants with a capacity to generate 73.7 MW units per annum."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "capacity",
+    "label": "Installed capacity of carbon black, large and medium plants reporting to DCPC (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 772.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "capacity_fy24",
+    "label": "Installed capacity of carbon black, a year earlier (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY24",
+    "value": 771.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "production",
+    "label": "Production of carbon black, large and medium plants reporting to DCPC (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 548.5,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "production_fy24",
+    "label": "Production of carbon black (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY24",
+    "value": 484.4,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "production_fy18",
+    "label": "Production of carbon black (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY18",
+    "value": 530.4,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "production_fy21",
+    "label": "Production of carbon black (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY21",
+    "value": 384.8,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "utilisation",
+    "label": "Capacity utilisation of carbon black, column headed 2023-24 (%) (read 22 Dec 2026 00:23 IST)",
+    "period": "Column headed 2023-24",
+    "value": 71.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 151,
+    "quote": "CARBON BLACK 696.0 771.0 772.0 530.4 546.4 500.1 384.8 456.5 447.0 484.4 548.5 0.5 71.0"
+   },
+   {
+    "measure": "consumption",
+    "label": "Consumption of carbon black: production plus imports less exports (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 301.4,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 155,
+    "quote": "CARBON BLACK 594.3 702.1 553.6 436.5 408.9 349.2 321.9 301.4"
+   },
+   {
+    "measure": "consumption_fy18",
+    "label": "Consumption of carbon black (thousand tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY18",
+    "value": 594.3,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 155,
+    "quote": "CARBON BLACK 594.3 702.1 553.6 436.5 408.9 349.2 321.9 301.4"
+   },
+   {
+    "measure": "exports_qty",
+    "label": "Exports of carbon black (tonnes, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 400034,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 174,
+    "quote": "CARBON BLACK 122287 72959 122832 103643 144017 103457 138724 85640 203936 218180 224439 273212 319171 342226 400034 424980"
+   },
+   {
+    "measure": "exports_val",
+    "label": "Exports of carbon black (₹ lakh, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 424980,
+    "unit": "rupees lakh",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 174,
+    "quote": "CARBON BLACK 122287 72959 122832 103643 144017 103457 138724 85640 203936 218180 224439 273212 319171 342226 400034 424980"
+   },
+   {
+    "measure": "exports_qty_fy18",
+    "label": "Exports of carbon black (tonnes, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY18",
+    "value": 122287,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 174,
+    "quote": "CARBON BLACK 122287 72959 122832 103643 144017 103457 138724 85640 203936 218180 224439 273212 319171 342226 400034 424980"
+   },
+   {
+    "measure": "imports_qty",
+    "label": "Imports of carbon black (tonnes, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 152897,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 177,
+    "quote": "CARBON BLACK 186224 143618 278531 249368 197491 153367 190469 127583 156331 155878 126675 165212 156731 170990 152897 171754"
+   },
+   {
+    "measure": "imports_val",
+    "label": "Imports of carbon black (₹ lakh, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 171754,
+    "unit": "rupees lakh",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 177,
+    "quote": "CARBON BLACK 186224 143618 278531 249368 197491 153367 190469 127583 156331 155878 126675 165212 156731 170990 152897 171754"
+   },
+   {
+    "measure": "imports_qty_fy19",
+    "label": "Imports of carbon black (tonnes, DGCIS) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY19",
+    "value": 278531,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 177,
+    "quote": "CARBON BLACK 186224 143618 278531 249368 197491 153367 190469 127583 156331 155878 126675 165212 156731 170990 152897 171754"
+   },
+   {
+    "measure": "net_imports_qty",
+    "label": "Net imports of carbon black, negative = net exports (tonnes) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": -247137,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 179,
+    "quote": "CARBON BLACK 63937 70659 155699 145725 53474 49910 51745 41943 -47605 -62302 -97764 -108000 -162440 -171236 -247137 -253226"
+   },
+   {
+    "measure": "export_rs_cr",
+    "label": "Exports of carbon black (₹ crore, DCPC's list of products exported above ₹1,000 Cr) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 4250,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "Carbon Black 4250 Paraxylene 1716"
+   },
+   {
+    "measure": "import_rs_cr",
+    "label": "Imports of carbon black (₹ crore, DCPC's list of products imported above ₹1,000 Cr) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 1718,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 34,
+    "quote": "Carbon Black 1718 Poly Vinyl Chloride 4558"
+   },
+   {
+    "measure": "net_export_rs_cr",
+    "label": "Net exports of carbon black (₹ crore, DCPC's list) (read 22 Dec 2026 00:23 IST)",
+    "period": "FY25",
+    "value": 2532,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 36,
+    "quote": "Carbon Black 2532"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 2,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 37999,
+  "total_value_text": "37,999",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 34.6,
+  "median_pb": 4.0,
+  "median_roe": 11.7,
+  "median_roce": 16.0,
+  "median_operating_margin": 14.9,
+  "median_sales_cagr": 23.9,
+  "median_profit_cagr": 32.5,
+  "median_return_1y": -1.4,
+  "median_dividend_yield": 1.0,
+  "median_debt_to_equity": 0.7,
+  "median_pe_ttm": 32.9,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    1071.0,
+    1183.6,
+    1287.8,
+    1431.9,
+    1691.4
+   ],
+   "net_profit": [
+    176.7,
+    192.2,
+    200.8,
+    229.5,
+    232.3
+   ],
+   "revenue_text": [
+    "1,071",
+    "1,184",
+    "1,288",
+    "1,432",
+    "1,691"
+   ],
+   "net_profit_text": [
+    "177",
+    "192",
+    "201",
+    "230",
+    "232"
+   ],
+   "revenue_yoy_pct": 57.9,
+   "revenue_qoq_pct": 18.1,
+   "net_profit_yoy_pct": 31.5,
+   "net_profit_qoq_pct": 1.2,
+   "op_margin_pct": [
+    21.7,
+    20.5,
+    18.8,
+    20.1,
+    18.6
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "HSCL",
+   "isin": "INE019C01026",
+   "name": "Himadri Speciality Chemical Ltd",
+   "market_cap": 28145.15,
+   "pe": 32.92,
+   "pb": 5.48,
+   "roe": 16.65,
+   "roce": 22.03,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 22.65,
+   "profit_cagr": 73.73,
+   "operating_margin": 20.94,
+   "return_1y": 16.61,
+   "ret_3m": -17.54,
+   "ret_6m": -16.88,
+   "pct_from_high": 31.93,
+   "sector": "Carbon Black",
+   "market_cap_text": "28,145",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Carbon Black",
+   "ttm_net_profit": 854.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.92,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 74.1
+  },
+  {
+   "symbol": "PCBL",
+   "isin": "INE602A01031",
+   "name": "PCBL Chemical Ltd",
+   "market_cap": 9854.27,
+   "pe": 36.3,
+   "pb": 2.43,
+   "roe": 6.69,
+   "roce": 10.0,
+   "dividend_yield": 1.8,
+   "debt_to_equity": 1.21,
+   "sales_cagr": 25.22,
+   "profit_cagr": -8.8,
+   "operating_margin": 8.9,
+   "return_1y": -19.42,
+   "ret_3m": -25.88,
+   "ret_6m": -18.51,
+   "pct_from_high": 33.09,
+   "sector": "Carbon Black",
+   "market_cap_text": "9,854",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Carbon Black",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 25.9
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HSCL",
+   "name": "Himadri Speciality Chemical Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1071.0,
+    1183.6,
+    1287.8,
+    1431.9,
+    1691.4
+   ],
+   "operating_profit": [
+    232.8,
+    242.6,
+    241.7,
+    287.9,
+    315.0
+   ],
+   "net_profit": [
+    176.7,
+    192.2,
+    200.8,
+    229.5,
+    232.3
+   ],
+   "other_income": [
+    35.9,
+    46.6,
+    62.1,
+    56.3,
+    41.8
+   ],
+   "total_income": [
+    1107.0,
+    1230.2,
+    1349.8,
+    1488.2,
+    1733.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 57.9,
+   "revenue_qoq_pct": 18.1,
+   "net_profit_yoy_pct": 31.5,
+   "op_margin_pct": [
+    21.7,
+    20.5,
+    18.8,
+    20.1,
+    18.6
+   ],
+   "revenue_text": [
+    "1,071",
+    "1,184",
+    "1,288",
+    "1,432",
+    "1,691"
+   ],
+   "net_profit_text": [
+    "177",
+    "192",
+    "201",
+    "230",
+    "232"
+   ],
+   "other_income_text": [
+    "36",
+    "47",
+    "62",
+    "56",
+    "42"
+   ],
+   "total_income_text": [
+    "1,107",
+    "1,230",
+    "1,350",
+    "1,488",
+    "1,733"
+   ],
+   "total_income_yoy_pct": 56.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2791,
+    4172,
+    4185,
+    4613,
+    4661
+   ],
+   "net_profit_yearly": [
+    41,
+    216,
+    411,
+    556,
+    751
+   ],
+   "operating_profit_yearly": [
+    156,
+    399,
+    645,
+    854,
+    962
+   ],
+   "op_margin_yearly_pct": [
+    5.6,
+    9.6,
+    15.4,
+    18.5,
+    20.6
+   ],
+   "revenue_cagr_4y_pct": 13.7,
+   "ttm_net_profit": 854.83,
+   "pe_ttm": 32.92
+  },
+  {
+   "symbol": "PCBL",
+   "name": "PCBL Chemical Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "2 listed companies; FinLit covers 1, worth ₹0.30 lakh Cr. Himadri Speciality Chemical's revenue rose 58% and profit 31% in Jul–Sep 2026, helped by battery materials. The median stock trades at 33.3× earnings and is up 35% in a year.",
+     "text": "Companies 2 1 with full data Total market value ₹30,199 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +31.5% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 33.3× Companies with a profit Median 1-year move +34.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 31.5% on revenue up 58%: Himadri grew carbon materials and its newer battery materials business.",
+     "text": "16 Oct Himadri Speciality Chemical : revenue ₹1,691 Cr (+57.9%); profit ₹232 Cr (+31.5%); Apr–Sep profit ₹460 Cr (+29%). 16 Oct Its standalone revenue rose 44% to ₹1,543 Cr; subsidiaries added the rest of the growth. 20 Nov Core industries output rose 10.9% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make carbon black i and related carbon chemicals from coal tar and heavy oils.",
+     "text": "Himadri makes carbon black i , coal-tar pitch for aluminium smelters and materials for batteries. It is the only company here with FinLit data. PCBL Chemical, India's largest carbon black maker, has no sub-industry in FinLit. Tyre production drives most carbon black demand. Who does what Company What it does Himadri Speciality Chemical Carbon black, pitch, battery materials"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Himadri is the only company here with FinLit data, so the table below sets out its quarter, with PCBL, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Carbon materials and battery materials Himadri Speciality Chemical ₹0.30 lakh Cr +57.9% ₹232 Cr +31.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Himadri Speciality Chemical, Jul–Sep 2026, and PCBL Measure or company Jul–Sep 2026 Change Notes Reported Revenue (consolidated) ₹1,691 Cr +57.9% ₹1,071 Cr a year earlier 16 Oct Revenue (standalone) ₹1,543 Cr +44% Excludes subsidiaries 16 Oct Profit ₹232 Cr +31.5% ₹177 Cr a year earlier 16 Oct Profit, Apr–Sep ₹460 Cr +29% Revenue ₹3,123 Cr, +43% 16 Oct PCBL Chemical Revenue +14.4% (FinLit) ₹74 Cr, +20.5% (FinLit) Carbon black for tyres and plastics; no sub-industry in FinLit FinLit Sources: Himadri Speciality Chemical results, 16 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Core industries output rose 10.9% and capital goods 22.5% in October 2026; Himadri's revenue rose 58% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Core industries +10.9% Oct 2026 Industrial activity Capital goods output (IIP) +22.5% Oct 2026 Machinery and vehicles Himadri revenue ₹1,691 Cr (+57.9%) Jul–Sep 2026 Volumes and new products Himadri profit ₹232 Cr (+31.5%) Jul–Sep 2026 Margins lower than revenue growth Himadri profit, Apr–Sep ₹460 Cr (+29%) Apr–Sep 2026 Half-year Sources: Office of the Economic Adviser (AIR) ; MoSPI ; Himadri Speciality Chemical."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Carbon black i makers earn a margin per tonne over oil-based feedstock; specialty grades and new materials earn more. Operating margin was 18.6% against 21.7%.",
+     "text": "Per tonne. Prices follow feedstock oil costs with a lag. Tyre makers. The largest buyers. Specialty grades. For plastics, inks and coatings; higher margins. Battery materials. Newer products for electric vehicle batteries."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a carbon black company",
+     "lead": "Read volumes, margin per tonne and new-product share first.",
+     "text": "Check What it tells you Volumes Demand EBITDA per tonne Pricing Specialty share Mix New capacity Growth Feedstock cost Margins Median P/E here is 33.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 27.0% below its high and moved −7.0% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −27.0% Latest price Median 3-month move −7.0% Weekly closes Value-weighted 3 months −7.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will battery materials keep growing? Himadri's revenue rose 58% in Jul–Sep 2026, but profit rose 31.5%.",
+     "text": "Supporting Pressuring Revenue +58% Profit growing slower Battery materials Early-stage business Tyre demand Feedstock oil prices What would answer it: Himadri's margins and new-product sales in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 57.9% and net profit rose 31.5%. Profit grew at 1 of 1; the median company's sales grew 57.9%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +57.9% ₹1,691 Cr combined Operating profit +35.3% Margin 18.6% (was 21.7%) Net profit +31.5% ₹232 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Himadri Speciality Chemical ₹1,691 Cr +57.9% +35.3% 18.6% ₹232 Cr +31.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Himadri Speciality Chemical is the largest at ₹30,199 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Himadri Speciality Chemical Carbon black, pitch, battery materials 30,199 33.3× 16.6% +57.9% +34.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.3% (+1.58 pts in a year) and domestic institutions 2.9% (−0.37 pts); promoters hold 52.5%.",
+     "text": "Foreign institutions 7.3% +1.58 pts in a year Domestic institutions 2.9% −0.37 pts in a year Promoters 52.5% +0.92 pts in a year Company Promoter Change Foreign Change Domestic Change Himadri Speciality Chemical 52.49% +0.92 pts 7.32% +1.58 pts 2.85% −0.37 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Pollution rules, tyre demand and trade duties shape carbon black.",
+     "text": "Rule What it does Source Industrial output Core industries. Office of the Economic Adviser (AIR) Standards Product standards. BIS Trade Anti-dumping duties on imports. Ministry of Commerce Industrial output Monthly IIP. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Feedstock prices, tyre demand and new-product delays would show first.",
+     "text": "Risk The number that would show it early Feedstock oil Margins Tyre demand Volumes Battery materials Execution Imports Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 2 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Himadri do in Jul–Sep 2026? Revenue +57.9% to ₹1,691 Cr; profit +31.5% to ₹232 Cr. What is carbon black used for? Mostly to strengthen tyres and rubber; also in plastics, inks and coatings. Is PCBL here? No: FinLit lists PCBL Chemical without a sub-industry."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 MoSPI Himadri Speciality Chemical, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +57.9%, profit +31.5%. Source: FinLit. Himadri. Revenue +57.9%. Source: Himadri. Profit. +31.5% to ₹232 Cr. Source: Himadri. Industry. Core industries +10.9% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 33.3×; median one-year return +34.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +57.9%, operating profit +35.3%, net profit +31.5% on a year earlier, across 1 companies; operating margin 18.6% against 21.7%.",
+     "text": "Revenue ₹1,691 Cr +57.9% YoY Operating profit ₹315 Cr +35.3% YoY Operating margin 18.6% was 21.7% Net profit ₹232 Cr +31.5% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +18.1% and operating profit +9.4%. FinLit quarterly results data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 33.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Himadri Speciality Chemical 30,199 33.3× 5.54× 23.8× 16.6% 22.0% 0.23 20.6% 22.6% +34.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹4,661 Cr of annual revenue. Himadri Speciality Chemical sells the most (100%).",
+     "text": "Himadri competes with PCBL, Birla Carbon and Continental Carbon in carbon black, and with importers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Himadri Speciality Chemical 4,661 100.0% 751 16.1% 22.0% 22.6% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 31.5%: tyre demand, feedstock costs, specialty grades and battery materials drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Tyres Carbon black Main demand Feedstock Oil prices Margins Specialty Plastics, inks Mix Batteries New materials Growing"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Himadri gave no numeric guidance; its revenue rose 57.9% and profit 31.5% in Jul–Sep 2026.",
+     "text": "Company What management said When Himadri Speciality Chemical Revenue +57.9%; profit +31.5%; no numeric guidance. Results, 16 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 33.3×, median P/B 5.54×, median EV/EBITDA 23.8×. Lowest P/B: Himadri Speciality Chemical (5.54×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Himadri Speciality Chemical 33.3× 5.54× 23.8× 0.14% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.3% (+1.58 pts in a year) and domestic institutions 2.9% (−0.37 pts); promoters hold 52.5%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Himadri Speciality Chemical 52.49% +0.92 pts 7.32% +1.58 pts 2.85% −0.37 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Himadri Speciality Chemical holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Himadri Speciality Chemical 30,199 100.0% ₹4,661 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.0%; over a year +34.9%, against +34.9% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Himadri Speciality Chemical +8.2% −7.0% +34.9% −27.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Himadri Speciality Chemical ₹30,199 Cr Carbon black, pitch, battery materials Jul–Sep 2026: revenue ₹1,691 Cr ( +57.9% ), operating profit ₹315 Cr ( +35.3% ), net profit ₹232 Cr ( +31.5% ). P/E 33.3×, ROE 16.6%, debt/equity 0.23, 1 year +34.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Feedstock prices, tyre demand and new-product delays would show first.",
+     "text": "Risk Most exposed Why Feedstock oil Companies here Margins Tyre demand Companies here Volumes Battery materials Companies here Execution Imports Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand follows tyres; growth comes from specialty and battery materials.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Carbon black Tyres Feedstock Volumes Coal-tar pitch Aluminium Prices Margins Battery materials Electric vehicles Execution Sales Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement, coal. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Himadri do in Jul–Sep 2026? Revenue +57.9% to ₹1,691 Cr; profit +31.5% to ₹232 Cr. What is carbon black used for? Mostly to strengthen tyres and rubber; also in plastics, inks and coatings. Is PCBL here? No: FinLit lists PCBL Chemical without a sub-industry."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Carbon black A fine black powder made from heavy oils that strengthens rubber; most of it goes into tyres."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 2 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 MoSPI Himadri Speciality Chemical, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

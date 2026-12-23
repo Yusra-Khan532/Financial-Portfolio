@@ -55,6 +55,7 @@ WB_COLUMNS = {"copper_m": ("Copper", "mt"), "aluminium_m": ("Aluminum", "mt"), "
 WB_LICENCE = "World Bank Commodity Price Data (the Pink Sheet), monthly averages; licence CC BY 4.0 (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets)."
 USER_AGENT = "FinLit-data/1.0 (+https://finlitventures.com)"
 PAUSE = 0.25                                  # seconds between two MoSPI requests
+RETRY_WAIT_S = 2.0                            # after a failed MoSPI request: wait RETRY_WAIT_S x the attempt (2, 4, 6 s), three tries in all
 KEY = "macro:v2"          # v2: task #311 wording (a cached v1 body is never served again)
 CACHE = "public, max-age=600, stale-while-revalidate=3600"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -167,7 +168,7 @@ class Sources:
             except (httpx.TransportError, ValueError) as exc:
                 if attempt == 2:
                     raise RuntimeError(f"MoSPI {path}: {type(exc).__name__}") from exc
-            await asyncio.sleep(2 * (attempt + 1))
+            await asyncio.sleep(RETRY_WAIT_S * (attempt + 1))
         raise RuntimeError(f"MoSPI {path} kept failing")
 
     async def pages(self, path: str, limit: int, **params) -> List[dict]:

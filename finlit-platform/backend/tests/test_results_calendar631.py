@@ -41,10 +41,11 @@ def test_a_three_month_calendar_is_worked_out_quickly():
     # five years of quarters held, 3,000 companies each (the old way: about 7,500 in range x 60,000 held, several seconds)
     decls = _decls(3000, tuple(f"{y}-{m:02d}" for y in range(2022, 2027) for m in (3, 6, 9, 12) if (y, m) <= (2026, 9)))
     lo, hi = date(2026, 9, 11), date(2026, 12, 11)
-    t = time.perf_counter()
+    t = time.thread_time()              # (was time.perf_counter(): another clock than the end's, so `took` was negative and never failed)
     wanted = set(day_quarters(decls, lo, hi).values())
     calendar_days(decls, {}, lo, hi, date(2026, 12, 10))
-    took = time.perf_counter() - t
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    took = time.thread_time() - t
     days = {x for by in decls.values() for x in (v.date for v in by.values()) if lo <= x <= hi}
     assert wanted == {majority_quarter(decls, x, x) for x in days}
     assert took < 0.5, f"{took:.2f} s"

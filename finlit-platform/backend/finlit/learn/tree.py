@@ -27,7 +27,8 @@ EXPECTED = {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
 RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "search"}
 
 # Task #640 Phase 1 published 15 economy docs and a 10-sub-industry pilot; since task #723 every doc the pack has written is published.
-EXPECTED_FAMILIES = {"A": 290, "B": 41, "C": 7, "D": 45}
+# Concept docs (data/concept_docs.csv, pack.CONCEPTS): economy docs B42 onwards written in the repo for what FinLit AI is asked and the pack holds.
+EXPECTED_FAMILIES = {"A": 290, "B": 47, "C": 7, "D": 45}
 
 # Rule O (spec section 4, templates.json order_driven_industries): the order-driven industries among NSE's 59.
 ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "Industrial Manufacturing", "Transport Infrastructure"}
@@ -94,9 +95,12 @@ def counts(docs: List[Dict[str, Any]]) -> Dict[str, int]:
     return c
 
 
-def non_tree(path: Path = DATA / "doc_list_non_tree.csv") -> List[Dict[str, Any]]:
-    with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+def non_tree(path: Path = DATA / "doc_list_non_tree.csv", concepts: Optional[Path] = DATA / "concept_docs.csv") -> List[Dict[str, Any]]:
+    rows: List[Dict[str, str]] = []
+    for p in (path, concepts):
+        if p is not None and p.exists():
+            with open(p, newline="", encoding="utf-8") as f:
+                rows += list(csv.DictReader(f))
     out = []
     for r in rows:
         words = [x.strip() for x in (r.get("synonyms") or "").split(";") if x.strip()]
@@ -109,6 +113,12 @@ def non_tree(path: Path = DATA / "doc_list_non_tree.csv") -> List[Dict[str, Any]
                     "group": words[0] if r["family"] == "D" and words else None,
                     "synonyms": words})
     return out
+
+
+# Written docs kept unpublished on purpose (phase 2, as a draft: no page, no hub link, no search, no sitemap), each with its reason.
+UNPUBLISHED = {
+    "D45": "21 Dec 2026, the owner: Connect AI assistants (/mcp) is for administrators only until its plan is decided",
+}
 
 
 @lru_cache(maxsize=1)
@@ -126,7 +136,7 @@ def doc_list() -> Tuple[Dict[str, Any], ...]:
         d["group"] = None
     out = tree + non_tree()
     for d in out:
-        d["phase"] = 1 if pack.has(d["doc_id"], "quick") else 2
+        d["phase"] = 1 if pack.has(d["doc_id"], "quick") and d["doc_id"] not in UNPUBLISHED else 2
     slugs = [d["slug"] for d in out]
     dup = sorted({s for s in slugs if slugs.count(s) > 1})
     if dup:

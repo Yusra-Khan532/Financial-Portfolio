@@ -21,9 +21,11 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import datastory, seo_pages
+from . import datastory, seo_md, seo_pages
+from .learn import crawlhtml
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -86,7 +88,7 @@ PUBLIC: Dict[str, Page] = {
                      "Discover", "Companies grouped by what they are building: the theme their newest investor presentation talks about most, the stage their own words show, recent exchange filings, NSE sectors and industries, Sector Rotation and Sector Pulse. A keyword mention by itself is not proof of a material business. Information only, not investment advice.", "Discover"),
     "superinvestors": Page("Superinvestor Portfolios: Named Investors' Stocks | FinLit", "See what named investors own in listed Indian companies: every stake of 1% or more from company filings, its value today, sector split and the year's changes.",
                            "Superinvestor portfolios", "What named investors own, from the companies' own shareholding filings: every public shareholder named with 1% or more in at least two listed companies, with the value of each stake today and what changed over the year. Information only, not investment advice.", "Superinvestor portfolios"),
-    "screener": Page("Stock Screener India: Filter Stocks by Ratio | FinLit", "Screen listed Indian stocks by more than 170 ratios and scores, save your screens and see why each company passes. Free to start.", "Stock screener for Indian stocks", "Filter every listed Indian company by ratios, growth, size and score.", "Stock screener"),
+    "screener": Page("Stock Screener India: Filter Stocks by Ratio | FinLit", "Screen listed Indian stocks with {} filters in {} groups, save your screens and see why each company passes. Free to start.".format(*visitor_count()), "Stock screener for Indian stocks", "Filter every listed Indian company by ratios, growth, size and score.", "Stock screener"),
     "compare": Page("Compare Stocks India: Side-by-Side Analysis | FinLit", "Compare listed Indian companies side by side on financials, ratios, growth and FinLit scores to see how they differ.", "Compare stocks", "Put two or more listed Indian companies side by side.", "Compare stocks"),
     "prism": Page("FinLit Prism: Financial Health Rating for Stocks | FinLit", "FinLit Prism rates a company's financial health in four parts from its filings, with the working shown. Information only, not advice.", "FinLit Prism", "A four-part financial health rating for listed companies, from their filings.", "FinLit Prism"),
     "sip-calculator": Page("SIP Calculator: Plan SIP Returns and Step-Up SIPs | FinLit", "Work out what a monthly SIP could grow to, with step-ups, a goal and inflation. A free calculator with clear working. Not a forecast.", "SIP calculator", "Estimate what a monthly SIP could grow to under the rate and years you enter.", "SIP calculator"),
@@ -170,8 +172,6 @@ PUBLIC: Dict[str, Page] = {
     "why-we-exist": Page("Why FinLit Exists: Financial Research in Plain English", "Why FinLit Ventures was started: to make company filings and prices readable for everyone, with the working shown.", "Why we exist", "Why FinLit was started.", "Why we exist"),
     "contact": Page("Contact FinLit Ventures: Questions and Support", "Contact the FinLit Ventures team with questions about the site, the data, your account or the portfolio review and planning services.", "Contact us", "Reach the FinLit team.", "Contact"),
     # task #665: the page has its own crawler text (render_mcp), the same words people see on it
-    "mcp": Page("Connect AI Assistants to FinLit Data: MCP Server | FinLit", "A free, read-only MCP server for Claude, ChatGPT, Cursor and Claude Code: Indian stock, fund and market data, with how to connect and what each tool returns.",
-                "Connect AI assistants to FinLit data", "A free, read-only connection that lets AI assistants look up FinLit's Indian market data.", "AI assistants"),
     "browser-extension": Page("FinLit Browser Extension: Select Any Term or Company", "Select a financial term or a listed company on any web page to see its meaning or FinLit Prism score in a small card. Free for Chrome and Edge.", "Browser extension", "Select a financial term or company on any page and see what it means.", "Browser extension"),
     "methodology/mf-score": Page("What the Mutual Fund Score Means | FinLit", "What Mutual Fund Score describes, which parts it has and how to read it. Information only, not a recommendation.", "Mutual Fund Score: how to read it", "What Mutual Fund Score describes and how to read it.", "Fund score method"),
     "leadership-label": Page("What the FinLit Leadership Labels Mean | FinLit", "What each leadership label on a company page means and how to read it. Describes price strength; not a recommendation.", "What the leadership labels mean", "The meaning of each label.", "Leadership labels"),
@@ -181,6 +181,8 @@ PUBLIC: Dict[str, Page] = {
     # task #640: FinLit Learn, the hub of the sector, industry and economy docs; each doc is /learn/sectors/... or /learn/economy/... (render_learn_doc)
     "learn": Page("FinLit Learn: Sector, Industry and Economy Docs | FinLit", "Living docs on India's sectors, industries and economy: what each business is, the numbers that move it, what changed and its sources, each dated.",
                   "FinLit Learn", "Docs on Indian sectors, industries and the economy, each section opening with a one-line answer and every number with its date and source. Information only, not investment advice.", "Learn"),
+    "learn/paths": Page("Learning Paths: Investing Terms in Order | FinLit", "Five ordered reading lists through the FinLit glossary: market basics, financial statements, ratios, valuation and mutual funds, one term at a time.",
+                        "Learning paths", "Five ordered reading lists through the FinLit glossary.", "Learning paths"),   # task #786 (seo.render_paths_hub)
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
     "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
@@ -196,6 +198,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
+           "mcp",             # 21 Dec 2026 (the owner): Connect AI assistants is for administrators only until its plan is decided; no crawler text, never indexed
            "brief",           # FinLit AI D10 (task #831): the member's own morning brief, built from their holdings and watchlists; members only, never indexed
            "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
            "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
@@ -261,6 +264,9 @@ REDIRECTS: Dict[str, str] = {
 # Addresses that moved for good and keep their query string: the old page's parameters still mean the same thing at the new address.
 # Task #329 (developer file 29, 23 Nov 2026): All IPOs (/ipo/all) is the second view of the one IPOs page; its filters carry over.
 KEEP_QUERY: Dict[str, str] = {
+    # task #876 (seen 20 Dec 2026): /ai showed "Page not found". It opens the home page with FinLit AI's panel open, as the header's "Ask FinLit AI"
+    # button does, for a signed-out visitor too (frontend AssistantLauncher reads ask=1); ?q= carries a question for the panel to ask
+    "ai": "/?ask=1",
     "ipo/all": "/ipo?view=all",
     "deals": "/markets/block-bulk-deals",    # Bulk & Block Deals (27 Nov 2026), on News & filings (task #727, 14 Dec 2026), then its own Markets page (task #751 E1); its filters carry over
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
@@ -268,6 +274,7 @@ KEEP_QUERY: Dict[str, str] = {
     "discover/themes": "/discover",
     # task #665 part 5 (search plan Phase 2): the DCF calculator's address says what it is; /dcf, its links and its ?sym= copies open /dcf-calculator
     "dcf": "/dcf-calculator",
+    "index.html": "/",        # the app's shell by its file name: the home page without its head, so a copy with no canonical (task #915's survey)
 }
 
 
@@ -318,6 +325,8 @@ def is_known(path: str) -> Optional[bool]:
     head, _, value = p.rpartition("/")
     if head == "learn/fno-academy":     # task #662: the Academy's lessons and tools are fixed (data/fno_academy.json)
         return fno_item(value) is not None
+    if head == "learn/paths":           # task #786: the learning paths are fixed (data/learning_paths.json)
+        return learning_path(value) is not None
     if head in ("funds", "legal"):       # a fund is a number (above); the three legal documents are pages of their own (PUBLIC)
         return False
     if head == "blog" and blog_article(value):
@@ -373,6 +382,9 @@ def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dic
     if index:
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
+        copy = (path or "index") + ".md"
+        if seo_md.copied(path) and seo_md.page_of(copy) == path:   # task #913: the page names its Markdown copy (task #678), so an AI agent finds it from the page
+            tags.append(f'<link rel="alternate" type="text/markdown" title="Markdown copy of this page" href="{_e(base + "/" + copy)}">')
         img = base + image
         alt = OG_IMAGE_ALT if image == OG_IMAGE else title   # a page's own share picture (the blog's) shows its title
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
@@ -469,6 +481,16 @@ def _links_in(fragment: str) -> List[Tuple[str, str]]:
     return parser.found
 
 
+class Heading(str):
+    """Task #913: a line in a page's list of sentences that is a sub-heading (H2), so a page of stored figures (a fund, an ETF, an IPO) is read in
+    named parts, not as one run of sentences."""
+
+
+def _parts(lines: List[str]) -> List[str]:
+    """The lines without a heading that has nothing under it (a part whose figures are all missing)."""
+    return [x for i, x in enumerate(lines) if x and not (isinstance(x, Heading) and (i + 1 == len(lines) or isinstance(lines[i + 1], Heading)))]
+
+
 def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current: str = "", extra: str = "", lead: str = "", lead_links: Tuple[str, ...] = ()) -> str:
     """`lead` is the page's own content (search growth, Phase 1): it comes straight after the opening text, before the site's shared links. `lead_links` are the addresses
     and link texts it already uses, so the shared blocks do not repeat them."""
@@ -480,7 +502,8 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
     nav = "".join(f'<li><a href="{_e(u)}">{_e(n)}</a></li>' for n, u in links if u not in taken and n.lower() not in taken and not taken.update((u, n.lower())))
     for href, text in _links_in(lead + extra):   # task #665: the shared block repeats no address or link text the page already has
         taken.update((href, text.lower()))
-    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>" + "".join(f"<p>{_e(p)}</p>" for p in paragraphs)
+    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>"
+            + "".join(f"<h2>{_e(p)}</h2>" if isinstance(p, Heading) else f"<p>{_e(p)}</p>" for p in paragraphs)
             + lead + f'<nav aria-label="Main pages"><ul>{nav}</ul></nav>' + extra + _explore(current, taken) + "</main>")
 
 
@@ -501,14 +524,23 @@ def web_application(base: str, p: str) -> Dict[str, Any]:
     return out
 
 
-def render_static(base: str, path: str) -> Rendered:
+def web_page(base: str, p: str) -> Dict[str, Any]:
+    """Task #913: what a fixed page is and whose it is (its own H1 and description, both on the page), so every page ties back to FinLit's one
+    identity (organization()). No date is given: a fixed page stores none."""
+    pg = PUBLIC[p]
+    return {"@context": "https://schema.org", "@type": "WebPage", "name": pg.h1, "url": f"{base}/{p}", "description": pg.description, "inLanguage": "en-IN",
+            "isPartOf": {"@type": "WebSite", "name": BRAND, "url": base + "/"}, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}}
+
+
+def render_static(base: str, path: str, listed: str = "") -> Rendered:
+    """`listed`: a hub's own list as HTML (task #921, seo_lists.of), after the page's own words and before the site's shared links."""
     p = clean(path)
     if p == "blog":
         return render_blog_home(base)
-    if p == "mcp":
-        return render_mcp(base)
+    if p == "learn/paths":
+        return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
-    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + ([web_application(base, p)] if p in CALCULATORS else [])
+    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + [web_application(base, p) if p in CALCULATORS else web_page(base, p)]
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
@@ -516,90 +548,7 @@ def render_static(base: str, path: str) -> Rendered:
     if own is None:
         return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
     lead, used = seo_pages.lead_html(own)
-    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
-
-
-# Task #665: the "Connect AI assistants" page (/mcp) for crawlers, in the words people see on it (frontend/src/pages/ConnectAI.tsx and frontend/src/lib/mcpTools.ts).
-# tests/test_mcp_crawler_page_665.py keeps every tool, step and line here equal to those files; tests/test_mcp_page.py keeps those equal to the server's tools.
-MCP_TOOLS: Tuple[Tuple[str, str, str], ...] = (
-    ("search_stocks", "Find a company by name or symbol", "Stocks"),
-    ("get_stock_quote", "Price, day change, day and 52-week range, volume, market cap", "Stocks"),
-    ("get_batch_quotes", "Prices for up to 20 companies at once", "Stocks"),
-    ("get_company_profile", "Sector, industry, website, employees, business description", "Stocks"),
-    ("get_financials", "Profit and loss, balance sheet and cash flow, quarterly or annual", "Stocks"),
-    ("get_ratios", "Margins, returns and the other ratios the site shows, with history", "Stocks"),
-    ("get_shareholding", "Promoter, FII, DII, government and public holding by quarter", "Stocks"),
-    ("get_price_history", "Daily or weekly prices, up to five years", "Stocks"),
-    ("get_finlit_score", "Says that the company score, FinLit Prism, needs a plan that has it", "Stocks"),
-    ("get_quarter_results", "Who announced results for a quarter or a date", "Stocks"),
-    ("get_results_calendar", "Who is due to announce results in the next days", "Stocks"),
-    ("screen_stocks", "Filter companies on the free screener metrics", "Stocks"),
-    ("get_market_overview", "Index levels and India economy headline figures", "Markets"),
-    ("get_fii_dii_flows", "Daily FII and DII cash-market flows", "Markets"),
-    ("get_ipo_calendar", "Upcoming, open, closed and listed issues", "Markets"),
-    ("get_bulk_block_deals", "NSE's bulk, block and short-selling deals, each trade once", "Markets"),
-    ("search_funds", "Find mutual fund schemes by name", "Mutual funds & ETFs"),
-    ("get_fund_details", "One scheme: NAV, returns, fees, size", "Mutual funds & ETFs"),
-    ("list_etfs", "Exchange-traded funds with price, NAV and returns", "Mutual funds & ETFs"),
-    ("get_etf", "One ETF in full", "Mutual funds & ETFs"),
-    ("get_data_freshness", "How recent each dataset is", "System"),
-)
-MCP_GROUPS = ("Stocks", "Markets", "Mutual funds & ETFs", "System")
-MCP_ABOUT = ("It speaks MCP over HTTP (Streamable HTTP, no sessions). It is free, needs no sign-in and no key, and only reads data: there is nothing in it that can change an account, "
-             "a watchlist or a portfolio. It gives an assistant exactly what a visitor without an account sees on this site, so figures that sit behind a paid plan stay behind it.")
-MCP_NO_OAUTH = ("No sign-in (OAuth) yet. This public server is unauthenticated. An assistant or app that insists on OAuth for every remote server cannot connect to it; "
-                "use a client that supports plain remote MCP servers, such as the ones below.")
-MCP_SETUP: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
-    ("Claude (claude.ai and Claude Desktop)", ("Open Settings, then Connectors.", "Choose Add custom connector.",
-                                               "Name it FinLit, paste the address above, and add it. Leave any sign-in fields empty.",
-                                               "In a chat, switch the FinLit connector on from the tools menu.")),
-    ("ChatGPT", ("Open Settings, then Apps (turn on Developer mode under advanced settings if you do not see it).",
-                 "Choose Create app, name it FinLit, and paste the address above as the MCP server URL.",
-                 "Set authentication to No authentication, create it, then enable it in a new chat.")),
-)
-MCP_CHATGPT_NOTE = "Availability of developer mode depends on your ChatGPT plan and changes from time to time."
-MCP_TRY = "Paste this into a chat with FinLit switched on. A correct answer shows dates beside the figures and says where something is missing."
-MCP_TEST_PROMPT = ("Using the FinLit tools, give me Reliance Industries' latest price with its date, and its revenue and net profit for the last four quarters. "
-                   "Say where any figure is missing.")
-MCP_TOOLS_NOTE = "Every tool is read-only. Every answer carries its source, an as-of date and a short disclaimer."
-MCP_LIMIT_LINES = ("Lists are cut when an answer would be very large, and the answer says so. Ask a narrower question to see the rest.",
-                   'Company reports are prepared on first request: a company FinLit has not prepared yet answers "being prepared, try again in a few seconds".')
-MCP_FRESH_LINES = ("Prices and index levels can be delayed and are the last close when the market is shut. The time of each price is in the answer.",
-                   "Company figures come from filings, so they are as recent as the latest quarter or year the company has published. Each answer names the period.",
-                   "Fund NAVs follow the official AMFI files; institutional flows follow NSDL and exchange reports, which are provisional until confirmed.",
-                   "A missing figure is returned as missing (null) with a note. It is never filled with zero or an estimate. "
-                   "Ask the get_data_freshness tool for the newest date of each dataset.")
-# The opening answer (40 to 60 words): what the page is and what an assistant can look up through it
-MCP_LEAD = ("FinLit's MCP server is a free, read-only connection for AI assistants such as Claude, ChatGPT, Cursor and Claude Code. Through its {n} tools an assistant "
-            "can look up listed Indian companies' prices, financial statements, ratios and shareholding, results dates, IPOs, FII and DII flows, mutual funds and ETFs. "
-            "It needs no sign-in or key.")
-
-
-def render_mcp(base: str) -> Rendered:
-    """Task #665: /mcp for crawlers: the opening answer, then the page's own sections (address, setup, the test prompt, the tools, limits, freshness),
-    the same words people see. The limits and the disclaimer are the server's own."""
-    from .mcp.server import DISCLAIMER, limits    # here, not at the top: the MCP server brings in the sign-in code, which the rest of this module does not need
-    pg, url = PUBLIC["mcp"], f"{base}/mcp"
-    lim = limits()
-    steps = "".join(f"<h3>{_e(name)}</h3><ol>" + "".join(f"<li>{_e(s)}</li>" for s in lines) + "</ol>" + (f"<p>{_e(MCP_CHATGPT_NOTE)}</p>" if name == "ChatGPT" else "")
-                    for name, lines in MCP_SETUP)
-    cursor = json.dumps({"mcpServers": {"finlit": {"url": url}}}, indent=2)
-    tools = "".join(f"<h3>{_e(g)}</h3><ul>" + "".join(f"<li><code>{_e(n)}</code>: {_e(w)}</li>" for n, w, gg in MCP_TOOLS if gg == g) + "</ul>" for g in MCP_GROUPS)
-    per_day = f"{lim['daily']:,}"
-    lead = (f"<h2>Your connection address</h2><p><code>{_e(url)}</code></p><p>{_e(MCP_ABOUT)}</p><p>{_e(MCP_NO_OAUTH)}</p>"
-            f"<h2>Set it up</h2>{steps}"
-            f"<h3>Cursor</h3><p>Add this to .cursor/mcp.json in your project, or to ~/.cursor/mcp.json for all projects:</p><pre>{_e(cursor)}</pre>"
-            f"<h3>Claude Code</h3><p>Run this once in a terminal:</p><pre>{_e(f'claude mcp add --transport http finlit {url}')}</pre>"
-            f"<h2>Try it</h2><p>{_e(MCP_TRY)}</p><blockquote>{_e(MCP_TEST_PROMPT)}</blockquote>"
-            f"<h2>The tools ({len(MCP_TOOLS)})</h2><p>{_e(MCP_TOOLS_NOTE)}</p>{tools}"
-            f"<h2>Limits</h2><ul><li>About {lim['per_minute']} requests a minute and {per_day} tool calls a day for each internet address. These are the current defaults and may change.</li>"
-            + "".join(f"<li>{_e(x)}</li>" for x in MCP_LIMIT_LINES) + "</ul>"
-            f"<h2>How fresh the data is</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in MCP_FRESH_LINES) + "</ul>"
-            f'<p>{_e(DISCLAIMER)} Data may be delayed. Past performance does not indicate future results. See the <a href="/legal/disclosures">research disclosures</a>. '
-            f'Questions: <a href="/contact">contact us</a>.</p>')
-    ld = [_crumbs(base, [(pg.crumb, "/mcp")])]
-    return Rendered(200, _head(base, "mcp", pg.title, pg.description, True, ld),
-                    _body(pg.h1, [MCP_LEAD.format(n=len(MCP_TOOLS)), pg.intro], NAV, "mcp", lead=lead, lead_links=("/legal/disclosures", "/contact")), "index", pg.title)
+    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + listed + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
@@ -618,6 +567,8 @@ def render_generic(base: str, path: str) -> Rendered:
         return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
     if p.startswith("learn/fno-academy/") and fno_item(p.rsplit("/", 1)[1]):
         return render_fno(base, p.rsplit("/", 1)[1])  # type: ignore[return-value]
+    if p.startswith("learn/paths/") and learning_path(p.rsplit("/", 1)[1]):
+        return render_learning_path(base, p.rsplit("/", 1)[1])  # type: ignore[return-value]
     known = is_known(p)
     if known is False:            # task #662: not an address of the site (web.py answers these with not_found before asking here)
         return not_found(base)
@@ -745,6 +696,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     out = [f"{name} is {'an' if short[:1].lower() in 'aeiou' else 'a'} {short} scheme from {amc}" + (f" ({plan} plan)." if plan else ".")]
     kind = SCHEME_TYPES.get(str(row.get("scheme_type") or ""), f"a scheme of type {row['scheme_type']}" if row.get("scheme_type") else "a scheme")
     out.append(f"AMFI lists it as {kind} in the category {cat}" + (f", ISIN {row['isin']}" if row.get("isin") else "") + f", scheme code {code}.")
+    out.append(Heading("NAV"))
     if nav and nav_day:
         out.append(f"Latest NAV Rs {nav:,.4f} on {day_text(nav_day)}.")
         prev, prev_day = _num(row.get("prev_nav")), row.get("prev_date")
@@ -756,6 +708,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
         out.append("The latest NAV is not available yet.")
     if isinstance(row.get("hist_from"), date):
         out.append(f"The daily NAV history FinLit stores for this scheme starts on {day_text(row['hist_from'])}.")
+    out.append(Heading("Past returns"))
     why = _no_returns(row)          # before held returns are left out: a held figure is not "no history"
     held = _fund_held(row)
     rets = [f"{lbl} {_pct(row.get(k))}" for lbl, k in FUND_RETURNS if k not in held and _pct(row.get(k))]
@@ -770,6 +723,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     if why:
         first = f" The first NAV on file is dated {day_text(row['hist_from'])}." if why == "short" and isinstance(row.get("hist_from"), date) else ""
         out.append(NO_RETURNS[why] + first)
+    out.append(Heading("Ups and downs"))
     vols = [f"{_pct(row.get(k))} over {n}" for k, n in (("vol1y", "1 year"), ("vol3y", "3 years")) if _pct(row.get(k))]
     if vols:
         out.append("Volatility, the yearly spread of daily NAV changes: " + " and ".join(vols) + ".")
@@ -778,6 +732,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
         out.append(f"Largest fall from a NAV high to a later low{since}: {_pct(row.get('mdd'))}.")
     if _pct(row.get("mdd3y_m")):
         out.append(f"Largest fall between month-end NAVs over the last 3 years: {_pct(row.get('mdd3y_m'))}.")
+    out.append(Heading("Fund size and expense ratio"))
     aum = _num(row.get("aum_lakh"))
     if aum is not None and aum >= 0:
         asof = row.get("aum_asof")
@@ -814,7 +769,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     if terms:
         own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
         used += [f"/glossary/{t}" for t in terms]
-    return out, own, tuple(used)
+    return _parts(out), own, tuple(used)
 
 
 def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
@@ -1015,6 +970,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     asof = say_day(_day(f.get("priceAsOf")))
     basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
     fy = f.get("fundamentalsAsOf") or ""
+    ratios_day = say_day(_day(f.get("ratiosAsOf")))
     parts = []
     if "debt_to_equity" in m and not f.get("isBank"):
         parts.append(f"a debt to equity ratio of {m['debt_to_equity']['v']:.2f}")
@@ -1026,7 +982,9 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
         parts.append(f"an operating margin of {m['operating_margin']['v']:.1f}%")
     answer = []
     if parts:
-        answer.append(f"Over the last twelve months {short} reported " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f" ({basis} figures to {fy}).".replace(" to )", ")"))
+        # task #663: figures from the score row (seofacts.from_score) say the day they were worked out: the row does not name each ratio's period
+        said = f"In FinLit's figures of {ratios_day}, {short} had " if ratios_day else f"Over the last twelve months {short} reported "
+        answer.append(said + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f" ({basis} figures to {fy}).".replace(" to )", ")"))
     if "sales_cagr" in m and "profit_cagr" in m:
         answer.append(f"Over five years its sales grew {m['sales_cagr']['v']:.1f}% a year and its net profit {m['profit_cagr']['v']:.1f}% a year.")
     if answer:
@@ -1036,13 +994,13 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     qa = []
     if "debt_to_equity" in m and not f.get("isBank"):
         de = m["debt_to_equity"]["v"]
-        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
+        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} " + (f"in FinLit's figures of {ratios_day}" if ratios_day else "over the last twelve months") + ": " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
     if "dividend_yield" in m:
         dv = f.get("dividend") or {}
         tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
-        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
+        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {ratios_day or asof} share price.{tail}"))
     if "pe" in m:
-        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
+        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} {'on the earnings of the last twelve months' if m['pe']['p'] == 'TTM' else 'as of ' + _period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
@@ -1103,7 +1061,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if nxt:
         links.append("/results")
     if qs or nxt:
-        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings.") if qs else ""
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
         h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
@@ -1163,6 +1121,9 @@ DESC_MAX_COMPANY = 155
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
+    missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
+    if missing:
+        f = {}
     short = short_name(name)
     m = f.get("metrics") or {}
     # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
@@ -1192,7 +1153,16 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         nums.append(f"ROE {m['roe']['v']:.1f}%")
     if "debt_to_equity" in m and not f.get("isBank"):
         nums.append(f"debt to equity {m['debt_to_equity']['v']:.2f}")
-    if nums:
+    if nums and f.get("ratiosAsOf"):
+        # task #663: the score row's figures have two days (the listing's price, the day the ratios were worked out): each group names its own
+        cap = nums[:1] if "market_cap" in m and m["market_cap"]["p"] == "Today" else []
+        groups = [(cap, price_day), (nums[len(cap):], _day(f["ratiosAsOf"]))]
+        while True:
+            desc = f"{short} ({own}): " + ", ".join(", ".join(g) + f" ({say_day(d)})" for g, d in groups if g) + ". Key figures from its filings, each dated."
+            if len(desc) <= DESC_MAX_COMPANY or not groups[1][0]:
+                break
+            groups[1][0].pop()
+    elif nums:
         nse = own
         desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, five-year growth, owners and peers, described from filings."
         while len(desc) > DESC_MAX_COMPANY and len(nums) > 1:   # the last figure goes first
@@ -1219,11 +1189,26 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     ld = [_crumbs(base, [("Research", "/research"), (short, f"/stocks/{sym}")]), page]
     lead, _, links = _company_lead(name, sym, f, group) if f else ("", [], [])
     intro = f"{f.get('legal') or name} ({codes}) is a listed Indian company{where}" + (f", part of {f['macro']}" if f.get("macro") and f.get("macro") != ind else "") + "."
-    intro += f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices." if lead else \
+    intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
+              f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
+    if missing:
+        intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
+
+
+NEAR_TERMS = 6
+
+
+def _near_terms(term_id: str) -> List[str]:
+    """Task #913: the next terms of the same glossary topic, A to Z and round to the start, so every term's page is linked from other terms' pages
+    (before, most term pages were linked from no other page's crawler text: only the sitemap named them)."""
+    topic = TERMS[term_id].get("topic")
+    ring = sorted((k for k, x in TERMS.items() if x.get("topic") == topic), key=lambda k: (TERMS[k]["term"].lower(), k))
+    at = ring.index(term_id)
+    return [k for k in (ring[at + 1:] + ring[:at])[:NEAR_TERMS]]
 
 
 def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
@@ -1239,16 +1224,21 @@ def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = No
     ld = [_crumbs(base, [("Glossary", "/glossary"), (t["term"], f"/glossary/{term_id}")]),
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
            "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "FinLit Glossary", "url": base + "/glossary"}}]
-    paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
-    paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
+    # task #913: the term is named in its own first sentence, so the definition reads whole when an answer quotes it alone; the card's parts
+    # (Glossary.tsx: Why it matters, How to use it, Formula, How FinLit measures it) are headings, as on the card
+    paras = [meaning if meaning.lower().startswith(t["term"].lower()) else f"{t['term']}: {meaning}"]
+    for label, key in (("Why it matters", "why"), ("How to use it", "how"), ("Formula", "formula"), ("How FinLit measures it", "finlit")):
+        if t.get(key):                                             # task #665: the parts the term's card shows people, for crawlers too
+            paras += [Heading(label), t[key]]
     lead, used = _term_parts(t)
     shown, co_links = term_examples(examples)
     lead += shown
-    used = used + co_links
-    if lead:   # the note still ends the term's own text (task #687)
-        lead += f"<p>{_e(TERM_NOTE)}</p>"
+    near = _near_terms(term_id)
+    lead += f"<h2>More glossary terms: {_e(t['topic'])}</h2><ul>" + "".join(f'<li><a href="/glossary/{_e(n)}">{_e(TERMS[n]["term"])}</a></li>' for n in near) + "</ul>" if near else ""
+    used = used + co_links + tuple(f"/glossary/{n}" for n in near)
+    lead += f"<p>{_e(TERM_NOTE)}</p>"   # the note still ends the term's own text (task #687)
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
-                    _body(t["term"], paras + ([] if lead else [TERM_NOTE]), [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
 
 
 TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
@@ -1271,6 +1261,11 @@ def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
     if t.get("example"):
         out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
                 f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
+    hit = path_of(t["id"])   # task #786: the learning path this term is a step of, as the term page says it (Glossary.tsx, pathOf)
+    if hit:
+        x, k, n = hit
+        out += f'<p>Learning path: <a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>, step {k} of {n}.</p>'
+        used.append(f"/learn/paths/{x['slug']}")
     return out, tuple(used)
 
 
@@ -1345,6 +1340,19 @@ def _plain(html: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
 
 
+def _learn_meta(meta: str) -> str:
+    """A Learn doc's own release line ("Latest: October 2026, released 12 Nov 2026 · Next release ... · Source: MoSPI"), its parts set apart by a dot."""
+    return _plain(re.sub(r"</span>\s*<span[^>]*>", " · ", meta)).replace(" ,", ",").strip(" ·")
+
+
+def _learn_access(page: Dict[str, Any]) -> Dict[str, Any]:
+    """What the Article data says about access, as the page shows it: free, or free with the parts in the page's locked list (LearnDoc.tsx,
+    section.lk-lockgrp) kept for a plan. Those parts' text is never in this HTML."""
+    if not any(s.get("locked") for s in page["sections"]):
+        return {"isAccessibleForFree": True}
+    return {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".lk-lockgrp"}}
+
+
 def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     """A published Learn doc as a signed-out visitor receives it (finlit.learn.api.doc_payload): the free sections in full, each opening with its one-line
     answer; a paid section's text is never in this HTML (spec 3: paid sections are not sent to crawlers). "Questions people ask" carries FAQPage data."""
@@ -1354,11 +1362,12 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     if len(title) > 75:
         title = f"{name} | FinLit Learn"
     first = next((s for s in page["sections"] if not s.get("locked") and s.get("lead")), None)
-    desc = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    answer = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    desc = answer
     desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "..."
     trail = [(c["name"], c["to"]) for c in page.get("breadcrumb") or [] if c.get("to")] + [(name, "/" + path)]
     ld: List[Dict[str, Any]] = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "Article", "headline": name[:110], "description": desc,
-                                                        "url": f"{base}/{path}", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
+                                                        "url": f"{base}/{path}", **_learn_access(page), "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
                                                         **({"dateModified": page["as_of"]} if page.get("as_of") else {})}]
     faq = next((s for s in page["sections"] if s["key"] == "faq" and not s.get("locked") and s.get("body_html")), None)
     if faq:
@@ -1370,12 +1379,18 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     for s in page["sections"]:
         if s.get("locked") or s.get("held") or s.get("writing"):
             continue
-        lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(_plain(s.get('lead')))}</b></p>" if s.get("lead") else "")
-        text = _plain(s.get("body_html") or "")
-        if text:
-            lead += f"<p>{_e(text[:1500])}</p>"
+        text = crawlhtml.simple(s.get("body_html") or "")   # task #913: tables, lists, questions and links kept, nothing cut
+        own = "" if s is first else _plain(s.get("lead") or "")   # the first section's answer opens the page already
+        if own or text:
+            lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(own)}</b></p>" if own else "") + text
+    near = [r for r in page.get("related") or [] if r.get("to") and r.get("name")]
+    if near:   # the page's own "Related docs" list, open to every visitor
+        lead += "<h2>Related docs</h2><ul>" + "".join(f'<li><a href="{_e(r["to"])}">{_e(r["name"])}</a></li>' for r in near) + "</ul>"
     lead += f'<p><a href="/learn">FinLit Learn</a></p><p>{_e(page.get("disclaimer") or "Information only, not investment advice.")}</p>'
-    body = _body(name, [page.get("eb") or "", desc], NAV[:5], path, lead=lead, lead_links=("/learn", "finlit learn"))
+    # the answer first, then what the page is and its date, as its header says them (a pack doc's own release line, else "Data as of")
+    dated = _learn_meta(page.get("meta") or "") or (f"Data as of {say_day(_day(page['as_of']))}" if page.get("as_of") else "")
+    body = _body(name, [answer, " · ".join(x for x in (page.get("eb") or "", dated) if x)], NAV[:5], path, lead=lead,
+                 lead_links=("/learn", "finlit learn"))
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
 
 
@@ -1477,7 +1492,7 @@ def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date)
     lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
     lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
     lead += ("<h2>Download and reuse</h2>"
-             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv" rel="nofollow">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
              f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
              "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
              "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
@@ -1500,9 +1515,9 @@ def render_data_stories(base: str, days: Dict[str, date]) -> Rendered:
            "hasPart": [{"@type": "Article", "headline": s.title, "url": f"{base}/{s.path}"} for s in items]}]
     lead = "<h2>The stories</h2><ul>" + "".join(
         f'<li><a href="/{_e(s.path)}">{_e(s.title)}</a>: {_e(s.dek)}' + (f" Figures read on {_e(datastory.day_text(days[s.slug]))}." if s.slug in days else "") + "</li>"
-        for s in items) + "</ul>" + f"<p>{_e(datastory.DISCLAIMER)}</p>"
-    body = _body("FinLit data stories", ["Original figures on listed Indian companies, worked out from FinLit's own stored filings once a month. Each story "
-                                         "gives its method, its sources and its table as a CSV file. They describe; they never advise."],
+        for s in items) + "</ul>"
+    lead += f"<h2>{_e(datastory.HOW_HEADING)}</h2>" + "".join(f"<p>{_e(x)}</p>" for x in datastory.HOW) + f"<p>{_e(datastory.DISCLAIMER)}</p>"
+    body = _body("FinLit data stories", [datastory.OPENING],
                  NAV[:5], path, lead=lead, lead_links=tuple("/" + s.path for s in items))
     return Rendered(200, _head(base, path, title, desc, True, ld), body, "index", title)
 
@@ -1636,6 +1651,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     group = etf.GROUPS.get(str(r.get("asset_class") or ""))
     if group:
         out.append(f"Asset class: {group.lower() if group != 'International' else 'international'}.")
+    out.append(Heading("Price and past changes"))
     price, day = _num(v.get("price")), _day(v.get("priceDate"))
     prev = _num(v.get("previousClose"))
     if price and day and prev and prev > 0:
@@ -1659,6 +1675,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         out.append(f"52-week range of the closing price: {_rs(lo)} to {_rs(hi)}" + (f", from {say_day(frm)}" if frm else "") + "."
                    + (f" The last close is {abs(v['from52']):.2f}% below the 52-week high." if _num(v.get("from52")) is not None and v["from52"] < -0.005 else
                       " The last close is the 52-week high." if _num(v.get("from52")) is not None else ""))
+    out.append(Heading("Ups and downs"))
     if _pct(v.get("vol1y")):
         out.append(f"Volatility over 1 year, the yearly spread of daily price changes: {_pct(v.get('vol1y'))}.")
     for key, span in ETF_FALLS:
@@ -1667,6 +1684,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
             pt = extra.get(f"mdd_{key}") or {}
             pk, tr = _day(pt.get("peak")), _day(pt.get("trough"))
             out.append(f"Largest fall from a closing high to a later low over {span}: {val}" + (f", from {say_day(pk)} to {say_day(tr)}" if pk and tr else "") + ".")
+    out.append(Heading("NAV, cost and trading"))
     nav, nav_day = _num(v.get("nav")), _day(v.get("navDate"))
     if nav and nav_day:
         line = f"AMFI's NAV was ₹{inr(nav, 4)} on {say_day(nav_day)}."
@@ -1702,7 +1720,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
                          "drawdown" if any(_pct(v.get(f"mdd{k}")) for k, _ in ETF_FALLS) else "", "expense-ratio" if ter is not None else "") if t and t in TERMS]
     terms = list(dict.fromkeys(terms))
     own = ("<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>") if terms else ""
-    return out, own, tuple(f"/glossary/{t}" for t in terms)
+    return _parts(out), own, tuple(f"/glossary/{t}" for t in terms)
 
 
 SECTOR_ETFS = {"bank", "psu_bank", "pvt_bank", "financial", "ev", "auto", "health", "it", "internet", "fmcg", "consumption", "metal", "commodities", "energy", "power", "infra", "psu",
@@ -1769,9 +1787,11 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     lot, least = _num(r.get("lotSize")), _num(r.get("minAmount"))
     if lot:
         out.append(f"Shares are bid for in lots of {inr(lot)}" + (f"; the smallest application comes to {_rs(least)}" if least else "") + ".")
+    out.append(Heading("Subscription"))
     cats = [(lbl, _num(r.get(k)), term) for k, lbl, term in IPO_CATS if _num(r.get(k)) is not None]
     if cats:
         out.append("Subscription by investor category: " + "; ".join(f"{lbl} {v:.2f} times" for lbl, v, _ in cats) + ".")
+    out.append(Heading("Listing and trading"))
     d1 = r.get("day1") or {}
     if st == "listed" and listing:
         lp, pct_open = _num(r.get("listingPrice")), _num(r.get("listingPct"))
@@ -1791,6 +1811,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         out.append("It trades " + " and ".join(x for x in (f"on the NSE as {nse}" if nse else "", f"on the BSE as {bse}" if bse else "") if x) + ".")
     more = r.get("more") or {}
     iss, tt, ppl, co = more.get("issue") or {}, more.get("timetable") or {}, more.get("people") or {}, more.get("company") or {}
+    out.append(Heading("From the offer document"))
     if co.get("fullName") or co.get("city"):
         out.append(f"{co.get('fullName') or r.get('name')}" + (f" is based in {co['city']}." if co.get("city") else " is the company behind the issue."))
     steps = [(f"anchor bids on {say_day(_day(tt.get('anchorBid')))}" if _day(tt.get("anchorBid")) else ""),
@@ -1834,7 +1855,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
     sym = r.get("symbol")
     if r.get("companyPage") and sym:
-        u = f"/stocks/{quote(str(sym), safe='')}"
+        u = f"/stocks/{quote(str(sym), safe='&')}"      # M&M: the "&" as the company's own address, the sitemap and the other links write it
         own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
         used.append(u)
     board = "sme-ipo" if str(r.get("board") or "").lower() == "sme" else "mainboard-ipo"
@@ -1846,7 +1867,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     if terms:
         own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
         used += [f"/glossary/{t}" for t in terms]
-    return out, own, tuple(used)
+    return _parts(out), own, tuple(used)
 
 
 def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
@@ -1863,11 +1884,18 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
     facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
                          f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
-    what = f"{name} IPO: {'an' if board == 'SME' else 'a'} {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
     desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
                  + "Timetable, subscription by category, listing and offer documents.")
     more, own, used = ipo_facts(r)
-    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + more + [
+    # task #913: the first paragraph answers "what is this IPO, when, at what price?" in full sentences (it was the name and the board alone)
+    first = f"{name} IPO is {'an' if board == 'SME' else 'a'} {board} share issue" + (f" in {r['sector']}" if r.get("sector") else "")
+    first += (f", with bidding from {opened} to {closed}" if opened and closed else "")
+    first += (f", at {band.replace('price band', 'a price band of').replace('issue price', 'an issue price of')} a share." if band else ".")
+    said = [first] + ([f"The issue size is ₹{inr(size, 2 if size < 100 else 0)} crore."] if size else []) + ([f"It was subscribed {sub:.2f} times."] if sub else [])
+    said += [f"It listed on {listed_on} at {_rs(lp)}."] if lp and listed_on else []
+    if more and IPO_STATUS.get(str(r.get("status") or "")) and not isinstance(more[0], Heading):   # where the issue stands (ipo_facts says it first)
+        said.append(more.pop(0))
+    paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
@@ -2087,6 +2115,86 @@ def render_fno(base: str, slug: str) -> Optional[Rendered]:
                     _body(x["title"], [p for p in paras if p], NAV, path, lead=lead, lead_links=tuple(f"/learn/fno-academy/{l['id']}" for _, l in near)), "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- learning paths (task #786)
+PATHS_NOTE = "Explains investing words and methods in order; not a recommendation. Information only, not investment advice."
+
+
+def learning_paths() -> List[Dict[str, Any]]:
+    """The learning paths in order (data/learning_paths.json; the React pages read a byte-for-byte copy, frontend/src/learnpaths/learningPaths.json)."""
+    return list(_data_file("learning_paths.json").get("paths") or [])
+
+
+def learning_path(slug: str) -> Optional[Dict[str, Any]]:
+    return next((x for x in learning_paths() if x["slug"] == slug), None)
+
+
+def path_of(term_id: str) -> Optional[Tuple[Dict[str, Any], int, int]]:
+    """Task #786: the first learning path a term is a step of, its step number and the path's number of steps; None when it is on none."""
+    for x in learning_paths():
+        urls = [u for _, u, _, _ in path_steps(x)]
+        if f"/glossary/{term_id}" in urls:
+            return x, urls.index(f"/glossary/{term_id}") + 1, len(urls)
+    return None
+
+
+def path_steps(x: Dict[str, Any]) -> List[Tuple[str, str, str, str]]:
+    """A path's steps as (name, address, its meaning, why it comes here); a glossary term adds its own meaning, a page only why it comes here."""
+    out = []
+    for st in x["steps"]:
+        if st.get("term"):
+            t = TERMS.get(st["term"])
+            if t:
+                out.append((t["term"], f"/glossary/{st['term']}", t["meaning"].strip(), st["why"]))
+        else:
+            out.append((st["title"], st["page"], "", st["why"]))   # a page says only why it comes here (the React page shows the same)
+    return out
+
+
+def render_paths_hub(base: str) -> Rendered:
+    """/learn/paths: the five paths, each with its line, its number of steps and its first steps."""
+    hub, paths = _data_file("learning_paths.json").get("hub") or {}, learning_paths()
+    pg = PUBLIC["learn/paths"]
+    lead = "<h2>The paths, in order</h2><ol>"
+    for x in paths:
+        steps = path_steps(x)
+        lead += (f'<li><a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>: {_e(x["short"])} {len(steps)} steps, starting with '
+                 + ", ".join(_e(n) for n, _, _, _ in steps[:3]) + ".</li>")
+    lead += f'</ol><p>{_e(hub.get("line", ""))}</p><p><a href="/glossary">All glossary terms, A to Z</a></p><p>{_e(PATHS_NOTE)}</p>'
+    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]), web_page(base, "learn/paths"),     # task #913's WebPage data, as every fixed page
+          {"@context": "https://schema.org", "@type": "ItemList", "name": "FinLit learning paths", "url": f"{base}/learn/paths",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": f"{base}/learn/paths/{x['slug']}"} for i, x in enumerate(paths)]}]
+    return Rendered(200, _head(base, "learn/paths", pg.title, pg.description, True, ld),
+                    _body(pg.h1, [hub.get("intro", pg.intro), pg.description], NAV, "learn/paths", lead=lead,
+                          lead_links=tuple(f"/learn/paths/{x['slug']}" for x in paths) + ("/glossary",)), "index", pg.title)
+
+
+def render_learning_path(base: str, slug: str) -> Optional[Rendered]:
+    """/learn/paths/<slug>: the path's own title, description and H1, its intro, its steps in order (each a link with its meaning and why it comes there),
+    the path before and after it, and Course and ItemList data. None for an address that is not a path."""
+    x = learning_path(slug)
+    if x is None:
+        return None
+    paths = learning_paths()
+    i = next(j for j, y in enumerate(paths) if y["slug"] == slug)
+    path = f"learn/paths/{slug}"
+    steps = path_steps(x)
+    title = _title(f"{x['title']}: Learning Path in {len(steps)} Steps | {BRAND}", f"{x['title']}: Learning Path | {BRAND}")
+    desc = _fit(f"{x['title']}, a FinLit learning path. {x['short']}", f"{len(steps)} glossary terms and pages in order, each in plain words.", "Free.")
+    lead = "<h2>The steps, in order</h2><ol>" + "".join(
+        f'<li><a href="{_e(u)}">{_e(n)}</a>: {_e(" ".join(x for x in (w, m) if x))}</li>' for n, u, m, w in steps) + "</ol>"
+    near = [(w, paths[j]) for w, j in (("Before this path", i - 1), ("Next path", i + 1)) if 0 <= j < len(paths)]
+    lead += "".join(f'<p>{w}: <a href="/learn/paths/{_e(y["slug"])}">{_e(y["title"])}</a></p>' for w, y in near)
+    lead += f'<p><a href="/learn/paths">All learning paths</a> · <a href="/glossary">All glossary terms</a></p><p>{_e(PATHS_NOTE)}</p>'
+    trail = [("Learn", "/learn"), ("Learning paths", "/learn/paths"), (x["title"], "/" + path)]
+    ld = [_crumbs(base, trail),
+          {"@context": "https://schema.org", "@type": "Course", "name": f"{x['title']} (FinLit learning path)", "description": x["intro"], "url": f"{base}/{path}",
+           "inLanguage": "en-IN", "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT},
+           "hasPart": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                       "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "url": base + u} for k, (n, u, _, _) in enumerate(steps)]}}]
+    used = tuple(u for _, u, _, _ in steps) + tuple(f"/learn/paths/{y['slug']}" for _, y in near) + ("/learn/paths", "/glossary")
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(x["title"], [x["intro"]], NAV, path, lead=lead, lead_links=used), "index", title)
+
+
 def render_cms_post(base: str, slug: str, c: Dict[str, Any]) -> Rendered:
     """A post the team published from the admin's content screen (/blog/<slug>, from the site backend's /api/content/<slug>)."""
     name = " ".join(str(c.get("title") or slug.replace("-", " ").capitalize()).split())
@@ -2127,13 +2235,32 @@ def inject(index_html: str, r: Rendered) -> str:
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
-# F&O Academy, so a copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v2"
+# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v3"
+SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
 
 
-def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
-                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
-                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None) -> str:
+def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (),
+                funds: Tuple[Tuple[int, Optional[date]], ...] = (), journal: Tuple[Tuple[str, Optional[date]], ...] = (),
+                learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
+                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
+                written: Optional[Dict[str, Optional[date]]] = None) -> str:
+    """Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
+    allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
+    `lastmod`. `written`: the day each repository-written page (glossary terms, F&O lessons, tracked investors) last changed (content_dates.dated);
+    without it, the recorded days only."""
+    from . import content_dates
+    from .blog_articles import ARTICLES as BLOG
+    written = content_dates.dated() if written is None else written
+
+    def own(prefix: str) -> List[Optional[date]]:   # one page of the list changed on a day not known: then so did the hub, and it has no day either
+        days = [d for p, d in written.items() if p.startswith(prefix)]
+        return [] if None in days else days
+
+    # a hub that is a list of dated pages changed when the newest of them did; every other public page's day is not known, so it has none
+    hubs = {"news/journal": [d for _, d in journal], "learn": [d for _, d in learn], "blog": [_day(a["date"]) for a in BLOG],
+            "glossary": own("glossary/"), "learn/fno-academy": own("learn/fno-academy/")}
+    hub_day = {p: max((d for d in days if d and d <= today), default=None) for p, days in hubs.items()}
     seen = set()
     rows: List[str] = []
 
@@ -2141,53 +2268,70 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
         if path in seen:
             return
         seen.add(path)
-        rows.append(f"<url><loc>{_e(base + ('/' + path if path else '/'))}</loc><lastmod>{(lastmod or today).isoformat()}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+        when = f"<lastmod>{lastmod.isoformat()}</lastmod>" if lastmod and lastmod <= today else ""
+        rows.append(f"<url><loc>{_e(base + ('/' + path if path else '/'))}</loc>{when}<changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
 
     for p in PUBLIC:
         if p == "pricing":
             continue                                  # the same page as /plans, which is the one listed
-        add(p, today, "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+        add(p, hub_day.get(p), "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
     for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
         if JOURNAL_POST.match(f"news/journal/{slug}"):
             add(f"news/journal/{slug}", changed, "monthly", "0.6")
-    for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
+    for slug, changed in learn:                             # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
         if LEARN_DOC.match(clean(slug)):
-            add(clean(slug), today, "weekly", "0.7")
+            add(clean(slug), changed, "weekly", "0.7")   # #664: the day its open text last changed (learn/site.py)
     if stories is not None:                           # task #787: the data stories, each dated by the day its figures were read
         add(DATA_STORIES, max(stories.values(), default=None), "monthly", "0.6")
         for st in datastory.STORIES:
             add(st.path, stories.get(st.slug), "monthly", "0.7")
-    from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
-    for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools
-        add(f"learn/fno-academy/{slug}", None, "monthly", "0.6")
-    for key in tracked_keys():                        # task #662: the investors FinLit's editors track
-        add(f"superinvestors/{key}", today, "monthly", "0.5")
+    for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools, dated by their own text (#664)
+        add(f"learn/fno-academy/{slug}", written.get(f"learn/fno-academy/{slug}"), "monthly", "0.6")
+    for x in learning_paths():                        # task #786: each learning path (the hub is in PUBLIC); its day is not recorded, so no date (#664)
+        add(f"learn/paths/{x['slug']}", None, "monthly", "0.7")
+    for key in tracked_keys():                        # task #662: the investors FinLit's editors track, dated by their own entry (#664)
+        add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
         if SYMBOL.match(sym):
             add(f"etfs/{sym}", day, "weekly", "0.6")
     for ig_id, day in ipos:                           # task #662: each IPO record, dated by its listing (or bidding) day
         add(f"ipo/{ig_id}", day, "monthly", "0.5")
-    for code in funds:
-        add(f"funds/{code}", today, "weekly", "0.5")
-    for lt in letters:
-        add(f"companies/{lt}", today, "weekly", "0.6")
+    for code, day in funds:                           # #664: the fund's own dated facts (month-end net assets, expense ratio), not its daily NAV
+        add(f"funds/{code}", day, "weekly", "0.5")
+    for lt in letters:                                # #664: when a letter's list of companies last changed is not recorded, so no date
+        add(f"companies/{lt}", None, "weekly", "0.6")
     for tid in TERMS:
         if f"glossary/{tid}" not in REDIRECTS:
-            add(f"glossary/{tid}", None, "yearly", "0.5")
-    for sym, updated in companies:
+            add(f"glossary/{tid}", written.get(f"glossary/{tid}"), "yearly", "0.5")   # #664: the day the term's own text last changed
+    for sym, changed in companies:                    # #664: the day its own figures last changed (seofacts), else its latest results day
         if SYMBOL.match(sym):
-            add(f"stocks/{sym}", updated, "weekly", "0.6")
+            add(f"stocks/{sym}", changed, "weekly", "0.6")
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows[:49000]) + "\n</urlset>\n"
 
 
+# What the crawler pages keep in this process, oldest first. Task #920: past PAGE_LIMIT the entries whose time is over go first, then the oldest,
+# down to nine tenths of it. Before, everything went at once, so one crawl of the 5,849 companies kept emptying it, the company list with it.
+# PINNED entries (the one company list) are never dropped to make room and do not count; like every entry, they still end with their own time.
+PAGE_LIMIT = 4000
+PINNED = ("dir:all",)
 _cache: Dict[str, Tuple[float, Optional[Tuple[str, Optional[str]]]]] = {}
 
 
+def _make_room() -> None:
+    now, keep = time.monotonic(), PAGE_LIMIT * 9 // 10
+    for k in [k for k, (until, _) in _cache.items() if until <= now]:
+        del _cache[k]
+    loose = [k for k in _cache if k not in PINNED]
+    for k in loose[:max(0, len(loose) - keep)]:
+        del _cache[k]
+
+
 def remember(symbol: str, value: Optional[Tuple[str, Optional[str]]], ttl: float = 600.0) -> None:
-    if len(_cache) > 4000:
-        _cache.clear()
+    _cache.pop(symbol, None)        # kept again: it moves to the young end
+    if symbol not in PINNED and len(_cache) - sum(k in _cache for k in PINNED) >= PAGE_LIMIT:
+        _make_room()
     _cache[symbol] = (time.monotonic() + ttl, value)
 
 

@@ -21,9 +21,12 @@ from . import risk as R   # task #563: index and USD/INR series, portfolio risk
 from . import passages as DP     # task #615: every kept company document searched by keywords and meaning (search_documents)
 from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
 from . import world as W         # Global Desk Part 20 (task #649): the desk's tools, offered only while the desk is open to the member
+from . import unlisted as U      # task #806 (FinLit AI A12b): unlisted companies and their reported figures (get_unlisted_company)
 from . import briefs as BR       # task #883 (A8 gap): the company brief, the About section, with its sources
 from . import companies as C     # task #867: names for the codes a member saved
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
+from . import insider as IT      # task #842 (FinLit AI A10): insider and SAST trades as filed (get_insider_trades)
+from . import altdata as AD      # task #842 (FinLit AI A9): official monthly data, GST, vehicles, fund flows (get_official_monthly_data)
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -238,7 +241,10 @@ MINE = [
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
+TOOLS.insert(TOOLS.index(F.TOOL) + 1, U.TOOL)         # task #806: unlisted companies, with the company tools (after the filing history)
 TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["tool"]).tool())   # task #825 (plan A6): central government schemes from official releases
+TOOLS.insert(TOOLS.index(U.TOOL) + 1, IT.TOOL)        # task #842: insider and SAST trades, with the company tools (after the unlisted companies)
+TOOLS.insert(TOOLS.index(IT.TOOL) + 1, AD.TOOL)       # task #842: official monthly data (GST, vehicles, fund flows), after them
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -251,7 +257,7 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_past_chats": "Searching your past chats", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
          "get_company_section": "Reading the company page", "get_company_brief": "Reading the company brief", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
-         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", **W.DOING}   # task #560; Part 20: the Global Desk's tools
+         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", **W.DOING, **U.DOING, **IT.DOING, **AD.DOING}   # task #560; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;

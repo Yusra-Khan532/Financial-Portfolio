@@ -41,6 +41,12 @@ def lead_html(t: PageText) -> Tuple[str, Tuple[str, ...]]:
     return "".join(out), tuple(href for _, href in t.examples) + tuple(href for _, items in t.lists for _, href, _ in items)
 
 
+# Task #786: the learning paths (data/learning_paths.json), linked from /glossary: (title, address, its one line)
+PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
+    (x["title"], f"/learn/paths/{x['slug']}", x["short"])
+    for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
+
+
 TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
@@ -64,11 +70,11 @@ TEXT: Dict[str, PageText] = {
     "research": PageText(
         "Company report on FinLit is where a visitor starts reading about one listed Indian company. It offers a search for any company or ticker, short lists of companies to open, such as the largest companies and the day's biggest gainers and decliners, and links to the screener, Compare companies and FinLit Prism.",
         (
-            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies and FinLit Prism.",)),
+            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies, FinLit Prism and Data stories.",)),
             ("Start exploring", ("Twelve company cards under the tabs Largest companies (shown first), Top gainers today and Top decliners today.", "Each card shows the company's symbol and name, its last price in ₹ and the day's change, and opens its report; Open the screener sits below.", "The Highest FinLit Prism tab carries a lock: ranking by FinLit Prism comes with a plan that has FinLit Prism.",)),
             ("Questions about this page", ("Questions on the Company report, such as How do I open a company's report?, What is in a report? and What is the difference between Consolidated and Standalone?",)),
         ),
-        (("Reliance Industries", "/stocks/RELIANCE"), ("TCS", "/stocks/TCS"), ("HDFC Bank", "/stocks/HDFCBANK"),)),
+        (("Reliance Industries", "/stocks/RELIANCE"), ("HDFC Bank", "/stocks/HDFCBANK"), ("Data stories", "/research/data"),)),
     "discover": PageText(
         "Discover on FinLit places each listed Indian company in a theme, taken from what its latest investor presentation and earnings calls say it is building. A visitor browses theme cards, recent filings by kind, NSE sectors and industries, a table of every placed company and what management said on calls, then opens a theme or a single company.",
         (
@@ -83,7 +89,7 @@ TEXT: Dict[str, PageText] = {
         "Superinvestor portfolios on FinLit shows which named investors own 1% or more of listed Indian companies, as the companies' own filings report it. A signed-out visitor can search the open list of every name filed, with its companies, the value of its stakes in ₹ crore and the year's changes; the Tracked investors view needs the Gold plan.",
         (
             ("Superinvestor portfolios", ("The header line says the page shows what well-known investors own and changed, from company filings of stakes of 1% or more, with links to Company report, Stock screener and Plans.",)),
-            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.",)),
+            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.", "Under the card, every tracked investor is named, A to Z, with a link to their page.",)),
             ("All named holders", ("Open to everyone: every name filed with 1% or more in two or more companies, as the filings write it, so insiders and family members appear too.", "Find an investor or a company searches the list; the tabs People and Companies and funds split it.", "Each row gives the companies named, the year's changes (newly named, up, down, no longer named), the largest stakes and their value today.",)),
             ("Source.", ("A closing note gives the source, the companies covered, the latest quarter and the price date, and who is listed.",)),
         ),
@@ -309,7 +315,7 @@ TEXT: Dict[str, PageText] = {
             ("Questions", ("Answers cover whether it is free, why it asks to run on all websites, what it sends to FinLit, how to remove it and whether it is advice.",)),
             ("Privacy of the FinLit browser extension", ("It reads only the words you select and never sends them; for a recognised company it asks finlitventures.com for that one company by its stock symbol.", "It stores a few items on your device only and has no tracking, analytics or advertising.",)),
         ),
-        (("Glossary", "/glossary"), ("Connect AI assistants", "/mcp"),)),
+        (("Glossary", "/glossary"),)),   # 21 Dec 2026: Connect AI assistants (/mcp) is for administrators only
     "funds": PageText(
         "The Mutual funds page on FinLit is a table of mutual fund schemes from AMFI's NAV files. Each row shows the scheme's category, latest NAV, 1 year return, 3 and 5 year returns as yearly rates, fund size, expense ratio and a five-check checklist. Readers can search, filter, sort, choose columns and tick funds to compare.",
         (
@@ -434,13 +440,14 @@ TEXT: Dict[str, PageText] = {
     "glossary": PageText(
         "The FinLit Glossary is a searchable A to Z list of investing and finance terms written in plain words. Each term opens into a card: its meaning, How to use it, Why it matters and, where they apply, a formula and How FinLit measures it. Readers can browse by letter or topic, or see FinLit's own words together.",
         (
-            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs and a Company report.",)),
+            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs, Learning paths and a Company report.",)),
             ("Views", ("Three buttons switch the list: Browse A to Z (by letter or topic), FinLit words (the terms behind the scores and labels) and New and updated.",)),
             ("Topic", ("A list on the left filters by topic, from All topics to groups such as Company statements, Valuation and FinLit words, each with its number of terms.",)),
             ("Letters", ("Letter buttons show one letter's terms; each row gives the term, its topic and its meaning.", "Opening a row adds Why it matters, How to use it, the Formula where there is one, How FinLit measures it, and a link to the term's own page.", "Show more loads further terms; Other letters jumps to another letter.",)),
             ("Questions about this page", ("The glossary's own questions, such as how to find a term and what FinLit words are.", "A closing note says definitions are for education only and FinLit Ventures is not registered with SEBI as an investment adviser or research analyst.",)),
         ),
-        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),)),
+        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),),
+        (("Learning paths", PATH_LINKS),)),   # task #786: the five ordered paths through the glossary, as the page's Learning paths strip lists them
     "faq": PageText(
         "FinLit's FAQ page gathers the questions and answers that sit at the bottom of each tool page into one list. Visitors can search every question at once or jump to a section such as Find stocks, Investment calculators or Mutual funds & ETFs, then open any answer. Each set names its page and links back to it.",
         (
@@ -560,8 +567,8 @@ TEXT: Dict[str, PageText] = {
             ("Counting visits", ("Page opens are counted on FinLit's own server without cookies or anything that identifies you; your internet address is used for about a minute and not kept, and administrator and automated visits are not counted.",)),
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
-            ("AI assistant", ("A FinLit AI question, with what it needs from your account to answer it, goes to the AI service that writes the answer: Anthropic (Claude), OpenAI (ChatGPT) or Perplexity, chosen by the FinLit team, with Groq also used for Global Desk questions; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, Anthropic, OpenAI, Perplexity and Groq for the AI chat, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
+            ("AI assistant", ("FinLit AI's answers, and Global Desk answers, are built from FinLit's own data, filings and reports, with sources; a question, with what it needs from your account to answer it, is handled on FinLit's own server; the notice asks you not to type personal details or account numbers.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
             ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
@@ -571,7 +578,7 @@ TEXT: Dict[str, PageText] = {
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
             ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.",)),
-            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are written by a generative AI model from Anthropic, OpenAI or Perplexity and can also make mistakes.",)),
+            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes.",)),
             ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),

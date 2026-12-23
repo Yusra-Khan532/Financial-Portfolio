@@ -13,7 +13,20 @@
 .lkc-bars li.is-other .lkc-fill { background: var(--muted); opacity: .55; }
 .lkc-bars li.is-other .lkc-name { color: var(--muted); }
 .lkc-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+/* the ranked company charts (kind "rank"): bars from a middle line when a value is below zero; the group's figure under the list */
+.lkc-rank.has-neg .lkc-track { background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--border-strong) calc(50% - 0.5px), var(--border-strong) calc(50% + 0.5px), transparent calc(50% + 0.5px)), color-mix(in srgb, var(--border) 55%, transparent); }
+.lkc-rank li.is-neg .lkc-fill { background: var(--ui-achart-2); }
+.lkc-rank .lkc-fill { border-radius: 0; }
+.lkc-ref { margin: 12px 0 0; font-size: var(--fs-12); color: var(--muted); }
+.lkc-ref b { color: var(--text); font-variant-numeric: tabular-nums; }
+.achart-table tr.is-ref th, .achart-table tr.is-ref td { font-weight: 600; }
 .lkc-why { margin: 0; padding: 8px 10px; border-left: 3px solid var(--border-strong); font-size: var(--fs-12); color: var(--muted); background: var(--s1); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
 @media (max-width: 560px) {
   .lkc-bars li { grid-template-columns: minmax(84px, 40%) 1fr 48px; gap: 6px; }
 }
+/* the KPI trend's filing links under the chart (task #890, KPI trends) */
+.lkc-links { margin: 6px 0 0; padding: 6px 12px 8px; font-size: var(--fs-12); color: var(--muted); }
+.lkc .lkc-links-h, .lkc-ask .lkc-links-h { margin: 0 0 2px; font-weight: 600; }
+.lkc-links ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.lkc-links a { color: var(--text); font-weight: 600; }
+.lkc-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

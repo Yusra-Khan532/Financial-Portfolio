@@ -129,9 +129,9 @@ def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
     assert "--exclude-table-data=finedge_raw" in backup
 
 
-def _client(handler):
+def _client(handler, **kw):
     st = make_settings(finedge_api_key=KEY, finedge_mode="live")
-    return FinEdgeClient(st, transport=httpx.MockTransport(handler))
+    return FinEdgeClient(st, transport=httpx.MockTransport(handler), **kw)
 
 
 def _symbols_and_fixtures(extra=None):
@@ -372,7 +372,7 @@ async def test_status_endpoints(store):  # noqa: F811
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
         assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "fromYear", "notFinEdgeHost"}   # each run's throttles, public
-        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
+        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt", "progress"} <= set(pub)   # progress: #899
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
 
@@ -483,9 +483,18 @@ async def test_five_throttles_in_five_minutes_still_pause_ten_minutes(store):  #
         seen["n"] += 1
         return httpx.Response(429, json={"message": "slow down"}) if seen["n"] <= fc.THROTTLE_BURST else None
     handler, _ = _symbols_and_fixtures(extra)
-    async with _client(handler) as client:
+    # The client's own pacing after the five throttles (up to the 2 s cap the capture sets) is recorded too, on its own clock, instead of waited out
+    # in real time: about 116 s of real sleeping before (CI speed, 21 Dec 2026). The capture's pause logic and everything asserted are unchanged.
+    client_clock, paced = {"t": 1000.0}, []
+
+    async def client_sleep(s):
+        paced.append(s)
+        client_clock["t"] += s
+        await asyncio.sleep(0)
+    async with _client(handler, sleep=client_sleep, clock=lambda: client_clock["t"]) as client:
         res = await fc.run(store, client, max_minutes=20.0, today=TODAY, interval=0, disk=lambda: 40.0, sleep=fake_sleep, inflight=1)   # room for the pause
     assert res["run"]["pauses"] == 1 and fc.THROTTLE_PAUSE_S in slept and res["run"]["throttled"] == fc.THROTTLE_BURST
+    assert paced and max(paced) <= 2.0 + 1e-9                                 # the client did slow down, never past the capture's 2 s cap
     async with store.pool.acquire() as conn:                                  # the throttled requests wait 15 minutes, uncounted
         later = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending' AND attempts = 0 AND next_try_at > now() + interval '10 minutes'")   # 15 minutes from when each was throttled
     assert later == fc.THROTTLE_BURST
@@ -1085,8 +1094,9 @@ async def test_the_nifty_500_verification_set_is_asked_first_and_nothing_is_drop
             order.append((c["req_key"], c["tier"]))
             await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", c["req_key"])
         assert {k for k, _t in order[:len(keys0)]} == keys0                                 # the whole set before anything else
-        rest = [t for _k, t in order[len(keys0):]]
-        assert rest == sorted(rest)                                                         # then the tiers in their own order
+        lanes = {r["req_key"]: r["lane"] for r in await conn.fetch("SELECT req_key, lane FROM finedge_plan")}
+        rest = [(lanes[k], t) for k, t in order[len(keys0):]]
+        assert rest == sorted(rest)                     # then the NIFTY 500 and followed companies (lane 1), then the rest; each in the tiers' order
         assert len(order) == planned and await conn.fetchval("SELECT count(*) FROM finedge_plan") == planned   # nothing dropped
         assert (await fc.report(conn))["verification"]["ok"] == len(keys0)
         await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
@@ -1270,7 +1280,7 @@ async def test_the_final_refresh_of_the_prices_goes_first_after_the_last_close(s
         assert (await fc._claim(conn))["req_key"] == p["req_key"]                     # from then: the prices first
         await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false WHERE req_key = $1", p["req_key"])
         await fc.mark_verification(conn, fc.FINAL_PRICES_FROM)
-        assert await conn.fetchval("SELECT lane FROM finedge_plan WHERE req_key = $1", p["req_key"]) == 1   # refreshed: back in its lane
+        assert await conn.fetchval("SELECT lane FROM finedge_plan WHERE req_key = $1", p["req_key"]) == 2   # refreshed: back in its lane (2: A is neither in NIFTY 500 nor followed, #899)
 
 
 @pytest.mark.integration
@@ -1384,3 +1394,56 @@ async def test_completeness_names_every_endpoint_and_why_and_turns_complete_only
         got = {(r["endpoint"], json.loads(r["params"])["value"]) for r in await conn.fetch("SELECT endpoint, params FROM finedge_plan WHERE path = '/stock-search'")}
         assert got == {("stock-search:sector", "Banks"), ("stock-search:industry", "Private Banks")}
         assert await fc.plan_classifications(conn, TODAY) == 0                                         # weekly
+
+
+async def test_nifty_500_and_followed_companies_go_before_the_rest_statements_first(store):  # noqa: F811
+    """22 Dec 2026 (for #899, the coordinator): so whatever is not captured by 26 Dec 23:59 IST is the least valuable, the NIFTY 500 and every
+    company a member follows or has opened (user_companies) go before the rest (lane 1, after the verification set), each by tier (statements and
+    quarters first), then by size. Nothing is skipped."""
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTY500'")
+        await conn.execute("INSERT INTO index_members (index_code, symbol) VALUES ('NIFTY500', 'BIGCO') ON CONFLICT DO NOTHING")
+        uid = await conn.fetchval("SELECT id FROM users WHERE email = 'lane@example.com'") or \
+            await conn.fetchval("INSERT INTO users (email, password_hash) VALUES ('lane@example.com', 'x') RETURNING id")
+        await conn.execute("INSERT INTO user_companies (user_id, symbol) VALUES ($1, 'FOLLOWED') ON CONFLICT DO NOTHING", uid)
+        rows = fc.company_rows("BIGCO", 1, TODAY) + fc.company_rows("SMALLCO", 2, TODAY) + fc.company_rows("FOLLOWED", 3, TODAY)
+        await fc.insert_rows(conn, rows)
+        await fc.mark_verification(conn)
+        lane = {(r["symbol"], r["endpoint"]): r["lane"] for r in await conn.fetch("SELECT symbol, endpoint, lane FROM finedge_plan")}
+        assert lane[("BIGCO", "dividend")] == 1 and lane[("FOLLOWED", "financials:pl:quarterly")] == 1 and lane[("SMALLCO", "financials:pl:quarterly")] == 2
+        assert lane[("BIGCO", "ratios:pr")] == 0                                             # the verification set keeps lane 0
+        seen = []
+        while True:
+            c = await fc._claim(conn)
+            if c is None:
+                break
+            seen.append((c["symbol"], c["tier"]))
+            await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", c["req_key"])
+        first_small = next(i for i, (s, _) in enumerate(seen) if s == "SMALLCO")
+        assert all(s != "SMALLCO" for s, _ in seen[:first_small]) and all(s == "SMALLCO" for s, _ in seen[first_small:])
+        top = [t for s, t in seen[:first_small] if s in ("BIGCO", "FOLLOWED")]
+        assert top[:5] == sorted(top[:5]) and len(seen) == len({r["req_key"] for r in rows})                                # nothing skipped
+        await conn.execute("DELETE FROM user_companies WHERE user_id = $1", uid)
+
+
+async def test_the_progress_line_projects_the_finish_at_the_last_hours_rate(store):  # noqa: F811
+    """22 Dec 2026 (for #899, the coordinator): /api/jobs/finedge-capture shows the pending requests, those finished in the last hour and the
+    finish projected at that rate against the end of FinEdge's access (26 Dec 23:59 IST)."""
+    from datetime import datetime as dt, timezone as tz
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        rows = fc.company_rows("TCS", 1, TODAY)
+        await fc.insert_rows(conn, rows)
+        keys = [r["req_key"] for r in rows]
+        now = dt(2026, 12, 22, 20, 0, tzinfo=tz.utc)
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = $2 WHERE req_key = ANY($1::text[])", keys[:10], now - timedelta(minutes=30))
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = $2 WHERE req_key = ANY($1::text[])", keys[10:15], now - timedelta(hours=3))
+        pending = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'")
+        p = await fc.progress_line(conn, pending, now)
+        assert p["doneLastHour"] == 10 and p["pending"] == pending
+        assert p["projectedFinish"] == (now + timedelta(hours=pending / 10)).isoformat(timespec="minutes")
+        assert p["finedgeEnds"] == "2026-12-26T23:59:59+05:30" and p["onTrack"] == (now + timedelta(hours=pending / 10) <= dt.fromisoformat(p["finedgeEnds"]))
+        idle = await fc.progress_line(conn, pending, now + timedelta(hours=5))
+        assert idle["doneLastHour"] == 0 and idle["projectedFinish"] is None and idle["onTrack"] is None   # nothing in the last hour: no guess
+        assert "progress" in await fc.report(conn)

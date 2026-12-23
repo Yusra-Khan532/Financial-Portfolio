@@ -27,8 +27,8 @@ WORDS: Dict[str, str] = {
     # banks
     "casa": r"casa(?: ratio)?|current (?:and|&) savings? accounts?(?: deposits?)?(?: ratio| share)?",
     "nim": r"nims?|net interest margins?",
-    "gnpa": r"gnpa|gross npas?|gross non[- ]performing (?:assets?|loans?)|gross bad loans?",
-    "nnpa": r"nnpa|net npas?|net non[- ]performing (?:assets?|loans?)",
+    "gnpa": r"gnpa|gross npas?|gross non[- ]performing (?:assets?|loans?)|gross bad loans?|gross stage ?(?:3|iii)(?: assets?)?|gs3",
+    "nnpa": r"nnpa|net npas?|net non[- ]performing (?:assets?|loans?)|net stage ?(?:3|iii)(?: assets?)?|ns3",
     "pcr": r"pcr|provision(?:ing)? coverage(?: ratio)?",
     "credit_cost": r"credit costs?",
     "car": r"car|crar|capital adequacy(?: ratio)?|capital to risk[- ]weighted assets(?: ratio)?",
@@ -76,6 +76,9 @@ WORDS: Dict[str, str] = {
     "net_retention": r"net retention(?: ratio)?",
     "net_commission": r"net commission(?: ratio)?",
     "ronw": r"ronw|return on net ?worth",
+    # NBFC and housing finance (B3's sector probe, 22 Dec 2026: the registry holds these, the card had no words for them)
+    "lcr": r"lcr|liquidity coverage(?: ratio)?",
+    "debt_equity": r"debt[- ]to[- ]equity(?: ratio)?|debt[- ]equity(?: ratio)?|d ?/? ?e ratio|gearing",
 }
 _RX = {k: re.compile(rf"(?<![a-z0-9])(?:{v})(?![a-z0-9])") for k, v in WORDS.items()}
 ANY = re.compile(r"(?<![a-z0-9])(?:" + "|".join(WORDS.values()) + r")(?![a-z0-9])")
@@ -88,8 +91,13 @@ OTHER = re.compile(r"\b(?:why|how come|reason|reasons|explain|because|cause[sd]?
 MOST = 3            # filed quarters listed, newest first
 
 
+# "gross and net NPA" asks both KPIs (B3's launch run, 22 Dec 2026: the bank's BNK-06 was read as net NPA only)
+_BOTH = re.compile(r"\bgross (?:and|&) net (npas?|non performing (?:assets?|loans?)|stage 3(?: loans?)?)\b")
+
+
 def norm(question: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    q = " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    return _BOTH.sub(lambda m: f"gross {m.group(1)} and net {m.group(1)}", q)
 
 
 def asks_kpi(question: str) -> bool:
@@ -166,9 +174,33 @@ def doc_links(row: Dict[str, Any], kpis: Sequence[str]) -> List[Dict[str, str]]:
     return out[:3]
 
 
+# A blank KPI (UPGRADE-PLAN §2 "a missing value shows its reason, never 0.00"; §3.2 "never a dead end", #866): a settled reason is said on the
+# card in the registry's own words; a reason the written answer can still do better on (the document is kept but not read yet, or the required
+# line is in the filing but could not be read by rules) gives no card, so the answer reads the document itself.
+SETTLED = ("due", "no_document", "not_kept", "not_printed", "not_applicable")
+
+
+def blank_line(row: Dict[str, Any], kpi: str, label: str) -> Optional[str]:
+    """The line for a KPI with no filed value, from its newest blank quarter's reason, or None when the written answer should read the document.
+    Pure: tested."""
+    cells = (row.get("kpis") or {}).get(kpi) or []
+    if not cells:
+        return None
+    c = cells[0]
+    why = " ".join(str(c.get("why") or "").split())
+    if c.get("reason") not in SETTLED or not why or "the figure is in the filing" in why:
+        return None
+    if c.get("reason") in ("no_document", "due") and any(x.get("quarter") == c.get("quarter") and x.get("status") == "filed"
+                                                          for k2, lst in (row.get("kpis") or {}).items() if k2 != kpi for x in lst or []):
+        return None             # "no document for the quarter" beside a figure filed from that quarter's document: not trusted, never said
+    if c.get("reason") == "not_applicable":
+        return f"- {label}: {why} [FinLit KPI registry]"
+    return f"- {label}, {c.get('quarter')}: no filed value. {why} [FinLit KPI registry]"
+
+
 def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]:
-    """The card from a registry company block (service.company_table) and the KPIs asked, or None when any of them has no filed value. Pure:
-    tested."""
+    """The card from a registry company block (service.company_table) and the KPIs asked: the filed values, and for a KPI with none its settled
+    reason; None when a KPI has neither (the written answer reads the document). Pure: tested."""
     row = block.get("company") or {}
     sym = block.get("symbol") or row.get("symbol")
     if not row or not sym or not kpis:
@@ -176,19 +208,29 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
     defs = {k["id"]: k for k in block.get("kpis") or []}
     name = row.get("name") or sym
     lines = [f"{name} ({sym}), {block.get('industry')}: the company's own figures, copied from its filings (FinLit KPI registry):"]
+    any_filed = False
     for k in kpis:
         cells = _filed(row, k)
         if not cells:
-            return None
+            gap = blank_line(row, k, (defs.get(k) or {}).get("name") or k)
+            if gap is None:
+                return None
+            lines.append(gap)
+            continue
+        any_filed = True
         label = (defs.get(k) or {}).get("name") or cells[0].get("label") or k
         newest = cells[0]
-        quote = " ".join(str(newest.get("quote") or "").replace('"', "'").split())
+        # A13's #1975: quoteHasLabel is false for a bare row of numbers (which figure is which quarter is not in it): then the document and
+        # page stand alone. A cell without the field (before #1975) keeps its quote.
+        quote = "" if newest.get("quoteHasLabel") is False else " ".join(str(newest.get("quote") or "").replace('"', "'").split())
         lines.append(f"- {label}, {newest['quarter']}: {newest['valueText']} [{cite(newest)}" + (f': "{quote}"' if quote and len(quote) <= 200 else "") + "]")
         for c in cells[1:MOST]:
             lines.append(f"- {label}, {c['quarter']}: {c['valueText']} [{cite(c)}]")
         d = (defs.get(k) or {}).get("definition")
         if d and len(kpis) == 1:
             lines.append(f"- What it measures: {d} [FinLit KPI registry: {label}]")
+    if not any_filed:
+        lines[0] = f"{name} ({sym}), {block.get('industry')}: what the company's filings hold for what was asked (FinLit KPI registry):"
     return {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
             "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
 
@@ -214,3 +256,70 @@ async def kpi_card(conn: Any, question: str, names: List[Tuple[str, str, bool]],
         return None
     block = await KS.company_table(conn, sym, today)
     return card(block, asked)
+
+
+# ------------------------------------------------------------------------------------------------ a KPI never ranked across companies
+# The coordinator, 21 Dec 2026 (with A13's registry flag Kpi.comparable, API comparableAcrossCompanies): NIM, PCR and credit cost are printed by
+# each company on its own base, so FinLit never ranks or compares them across companies. A question asking for such a ranking or comparison
+# ("Which bank has the highest NIM?", "Compare HDFC Bank and ICICI Bank PCR") gets a short card saying why, in the registry's own words; a
+# question about one company's figure still gets that company's card above.
+RANK = re.compile(r"\b(?:highest|lowest|best|worst|top|bottom|rank|ranks|ranked|ranking|rankings|most|least|largest|smallest|biggest|"
+                  r"strongest|weakest|leaders?|laggards?|compare[sd]?|comparing|comparison|vs|versus|better|worse|peers?|across (?:banks|"
+                  r"companies|lenders|nbfcs)|among (?:banks|companies|lenders|nbfcs)|which (?:banks?|compan(?:y|ies)|lenders?|nbfcs?|one))\b")
+
+
+def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
+    """The KPIs a question names that the registry marks not comparable across companies, each with its registry entries (one per industry
+    that has it), in the order asked. Pure: tested."""
+    from ..kpireg import registry as R
+    q = f" {norm(question)} "
+    out: Dict[str, List[Any]] = {}
+    at: Dict[str, int] = {}
+    for ind in R.INDUSTRIES:
+        for k in ind.kpis:
+            rx = _RX.get(k.id)
+            if getattr(k, "comparable", True) or rx is None:
+                continue
+            m = rx.search(q)
+            if m:
+                out.setdefault(k.id, []).append((ind, k))
+                at.setdefault(k.id, m.start())
+    return [(i, out[i]) for i in sorted(out, key=lambda x: at[x])]
+
+
+# With one company named, only words that bring in other companies make it a comparison ("HDFC Bank's NIM compared with last year" is its own past).
+CROSS = re.compile(r"\b(?:peers?|rivals?|competitors?|others?|other (?:banks|companies|lenders|nbfcs)|industry|sector|across|among|rank|ranks|"
+                   r"ranked|ranking|highest|lowest|best|worst|top|bottom)\b")
+
+
+def asks_ranking(question: str, companies: int = 0) -> bool:
+    """A ranking or comparison across companies: two companies named, one company with words that bring in others, or no company and a
+    ranking word. Pure: tested."""
+    q = norm(question)
+    if companies >= 2:
+        return True
+    if companies == 1:
+        return CROSS.search(q) is not None
+    return RANK.search(q) is not None
+
+
+def not_ranked_card(question: str, companies: int = 0) -> Optional[Dict[str, Any]]:
+    """The card saying why a KPI is not ranked across companies, or None (not a ranking, or every KPI asked is comparable). Pure: tested."""
+    if not question or len(question) > 200 or not asks_ranking(question, companies):
+        return None
+    asked = not_comparable(question)
+    if not asked:
+        return None
+    lines: List[str] = []
+    for _, entries in asked[:2]:
+        ind, k = entries[0]
+        who = " and ".join(sorted({e[0].name for e in entries}))
+        lines.append(f"{k.name} is not ranked or compared across companies on FinLit ({who}): each company prints it on its own base, so its "
+                     f"figure is read against the company's own past, never against another company's. [FinLit KPI registry: {k.name}]")
+        for e_ind, e_k in entries:
+            lines.append(f"- {e_ind.name}: {e_k.read} [FinLit KPI registry: {e_k.name}]")
+        lines.append(f"- What it measures: {k.definition} [FinLit KPI registry: {k.name}]")
+    lines.append("- One company's own figures, quarter by quarter with the document and page, come up when it is asked by name "
+                 f"(for example \"HDFC Bank {asked[0][1][0][1].name}\"). [FinLit KPI registry]")
+    return {"kind": "kpi_not_ranked", "text": "\n".join(lines), "pages": [], "sources": ["search_documents"], "shared": False,
+            "subject": {"kind": "general", "id": "kpi-not-ranked"}}

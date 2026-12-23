@@ -24,18 +24,22 @@ DEEP = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data" / "deep
 
 def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]], extra: bool = False) -> List[Dict[str, Any]]:
     """The docs with a Full report in value order; `extra` (task #862): instead the family-A docs with no Full report yet (A3-extra)."""
-    from finlit.learn import groups, tree
+    from finlit.learn import groups, pack, tree
     from finlit.learn import measures
     rows = measures.once([dict(r, isin=r.get("isin") or (cls.get(r["symbol"]) or {}).get("isin")) for r in rows])   # one company, one count
     cap = {r["symbol"]: r.get("market_cap") or 0 for r in rows}
+    # a Full report in the team's own pack: tree's full_report also counts a session's hand-written deep report (A3-even-2, ranks 228-245),
+    # which is an A3-extra doc's first and never moves it into the 227
+    team = {k[0] for k in pack._index() if k[1] == "full"}
     out = []
     for d in tree.by_id().values():
-        if d.get("family") != "A" or bool(d.get("full_report")) == extra:
+        if d.get("family") != "A" or (d["doc_id"] in team) == extra:
             continue
         g = groups.of(d)
         syms = groups.members(g, cap, cls)
         out.append({"doc_id": d["doc_id"], "name": d["name"], "level": g["level"], "companies": len(syms),
-                    "value_cr": round(sum(cap[s] for s in syms)), "deep": (DEEP / f"{d['doc_id']}.json").exists()})
+                    "value_cr": round(sum(cap[s] for s in syms)), "deep": (DEEP / f"{d['doc_id']}.json").exists(),
+                    "redirect": bool(d.get("canonical"))})       # a sub whose page redirects to its industry: the industry's report covers it
     out.sort(key=lambda x: (-x["value_cr"], x["doc_id"]))
     for i, x in enumerate(out, 1):
         x["rank"] = i
@@ -57,10 +61,11 @@ def main() -> None:
     if a.json:
         Path(a.json).write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"| {x['rank']} | {'odd' if x['rank'] % 2 else 'even'} | `{x['doc_id']}` | {x['name']} | {x['level']} | {x['companies']} | "
-             f"{inr(x['value_cr'])} | {'deep' if x['deep'] else ''} |" for x in got]
+             f"{inr(x['value_cr'])} | {'deep' if x['deep'] else 'redirect' if x.get('redirect') else ''} |" for x in got]
     head = (f"# A3: the order of the 227 deep reports\n\nMade by `backend/scripts/deep_report_rank.py` from {base}/api/screener/universe "
             f"(prices of {uni.get('as_of')}) and FinLit's classification table (learn/groups.py). The odd ranks are one A3 session's queue, the even "
-            "ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`. The order is "
+            "ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`, and `redirect` a sub-industry whose page "
+            "redirects to its industry, whose report covers it (never written on its own). The order is "
             "fixed on the day it was made so the two queues never overlap; re-running it later moves the ranks with prices.\n\n"
             "| Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |\n|---|---|---|---|---|---|---|---|\n")
     Path(a.out).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")

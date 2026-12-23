@@ -33,7 +33,7 @@ def test_every_measure_the_plan_names_is_read():
     assert {"us_revenue", "india_revenue", "rnd_spend", "anda_filed"} <= keys["pharma"]
     assert {"vol_total", "vol_pv", "vol_cv", "vol_2w", "asp", "ev_share"} <= keys["autos"]
     assert {"cfo", "capex", "net_debt"} == keys["all"] and all(m.unit == "cr" for m in K.MEASURES["all"])      # in rupees, for all
-    assert set(K.INDUSTRY.values()) == set(K.MEASURES) - {"all"}
+    assert set(K.INDUSTRY.values()) | set(K.BASIC.values()) == set(K.MEASURES) - {"all"}     # task #887: two sets by basic industry
     assert all(m.unit in K.UNITS for ms in K.MEASURES.values() for m in ms)
     assert [m.key for m in K.measures_for("banks")][-3:] == ["cfo", "capex", "net_debt"]
 

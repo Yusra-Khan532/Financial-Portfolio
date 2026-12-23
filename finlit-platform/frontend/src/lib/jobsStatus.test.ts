@@ -33,6 +33,18 @@ describe("admin banner lines", () => {
     expect(lines).toEqual([{ level: "warn", text: "facts finished degraded (the last good figures stay in use): ter step failed: ConnectTimeout" }]);
   });
 
+  it("names a stored-reports shortfall as a problem with the largest missing, and an old count as a note", () => {
+    const top = (n: number, stored: number, minPct: number) => ({ top: n, companies: n, reports: stored, stored, pct: Math.round((1000 * stored) / n) / 10, minPct, ok: (100 * stored) / n >= minPct });
+    const cov = { at: "2026-12-21T13:51:00Z", ok: false, reason: "x", tops: [top(1000, 990, 98), top(2500, 2016, 95)],
+      missing: { top: 2500, count: 484, largest: ["RBLBANK", "METROBRAND", "GODIGIT", "ASTRAZEN", "BIKAJI", "KSB"].map((symbol, i) => ({ rank: i + 1, symbol, name: null, report: false })) },
+      lenders: { top: 2500, afterInterest: { top: 40, all: 90 }, pending: { top: 5, all: 120 } } };
+    expect(bannerLines({ ...ok, storedCoverage: cov })).toEqual([{ level: "bad",
+      text: "Stored company reports are below the minimum: top 2,500 has 2,016 of 2,500 (80.6%, minimum 95%). Largest missing: RBLBANK, METROBRAND, GODIGIT, ASTRAZEN, BIKAJI." }]);
+    expect(bannerLines({ ...ok, storedCoverage: { ...cov, ok: true, old: true, ageHours: 60, tops: [top(1000, 990, 98), top(2500, 2400, 95)] } }))
+      .toEqual([{ level: "warn", text: "The stored-reports count is 60 h old: the nightly refresh or the prune has not measured it since." }]);
+    expect(bannerLines({ ...ok, storedCoverage: { at: null, ok: null, reason: null, tops: [], missing: null, lenders: null } })).toEqual([]);
+  });
+
   it("warns before a job fails: close to its time limit, or it reached the limit recently", () => {
     const lines = bannerLines({ ...ok, nearLimit: [{ name: "coverage", usePct: 76, limitMin: 22, timedOut: false }, { name: "logos", usePct: 100, limitMin: 30, timedOut: true }] });
     expect(lines).toEqual([

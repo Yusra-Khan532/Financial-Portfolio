@@ -458,6 +458,61 @@ def fetch_model(where: Any = None, opener: Any = None) -> Any:
     return path
 
 
+# the site's rules for automated reads (the coordinator, 21 Dec 2026, 13:55 UTC): batch routes only, never a single company's on-demand route
+# (the build queue allows 30 an hour per address), one call per 15 s, and stop at the first refusal (429 or 403)
+PAUSE_S = 15.0
+REFUSED = (403, 429)
+
+
+class Refused(Exception):
+    """The site refused a read: the run reads nothing more, and the docs left wait for next week's run."""
+
+
+def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Any:
+    """scripts/deep_report_facts.py as the runner may use it, whichever version the checkout holds: every call to the site (its `get`, which
+    every reader of the script goes through) one at a time at least `pause` seconds apart, one try (no quick retry), each path read once per
+    run, and after a refusal (429 or 403) nothing more; single-company calls off whatever the script's default (`SINGLE_ROUTE`, and every
+    financials entry point: `fetch_financials` and, since A13's #2018, `fetch_financials_all`), so the companies the batch does not hold keep
+    their blank and its reason: never prepared on demand, never filled from elsewhere. The A3 sessions' script is not changed."""
+    import inspect
+    raw, cache, state = drf.get, {}, {"last": None, "refused": False}
+
+    def get(base: str, path: str, tries: int = 1) -> Any:
+        if state["refused"]:
+            raise Refused(path)
+        if path in cache:
+            return cache[path]
+        if state["last"] is not None and clock() - state["last"] < pause:
+            sleep(pause - (clock() - state["last"]))
+        state["last"] = clock()
+        try:
+            got = raw(base, path, tries=1)
+        except Exception as exc:              # noqa: BLE001
+            if getattr(exc, "code", None) in REFUSED:
+                state["refused"] = True
+                raise Refused(path) from exc
+            raise
+        cache[path] = got
+        return got
+
+    def batch_only(fin: Callable[..., Any]) -> Callable[..., Any]:
+        off = "single_route" in inspect.signature(fin).parameters
+
+        def call(base: str, symbols: List[str], prepare: List[str], *args: Any, **kw: Any) -> Any:
+            if off:
+                kw["single_route"] = False
+            return fin(base, symbols, [], *args, **kw)
+        return call
+
+    drf.get = get
+    if hasattr(drf, "SINGLE_ROUTE"):
+        drf.SINGLE_ROUTE = False
+    for name in ("fetch_financials", "fetch_financials_all"):
+        if callable(getattr(drf, name, None)):
+            setattr(drf, name, batch_only(getattr(drf, name)))
+    return drf
+
+
 def facts_only(export: Dict[str, Any]) -> Dict[str, Any]:
     """The server's reduced run: no model on the server, so nothing is written (the docs wait for the next run)."""
     return {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "scope": "reduced"}
@@ -479,6 +534,7 @@ def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Opt
         spec = importlib.util.spec_from_file_location("deep_report_facts", Path(__file__).resolve().parents[3] / "scripts" / "deep_report_facts.py")
         drf = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(drf)          # type: ignore[union-attr]
+        polite(drf)
 
         def facts_of(doc_id: str) -> Dict[str, Any]:
             return drf.build(doc_id, base, 25)
@@ -492,6 +548,9 @@ def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Opt
             continue
         try:
             facts = facts_of(d["doc_id"])
+        except Refused:                       # the site refused: nothing more is read this run; the docs left wait for next week
+            out["dropped"]["refused"] = out["dropped"].get("refused", 0) + 1
+            continue
         except Exception:                     # noqa: BLE001 - a doc whose facts cannot be read waits for the next run
             out["dropped"]["facts"] = out["dropped"].get("facts", 0) + 1
             continue

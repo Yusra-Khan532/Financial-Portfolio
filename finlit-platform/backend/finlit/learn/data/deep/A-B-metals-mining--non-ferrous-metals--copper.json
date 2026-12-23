@@ -1,0 +1,554 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--copper",
+ "path": "/learn/sectors/metals-mining/non-ferrous-metals/copper",
+ "title": "Copper",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed copper miner and copper products makers earn from the world copper price, what their Jul–Sep 2026 results, India's ore and refined copper figures, debt and valuations show, from FinLit data, the Indian Bureau of Mines and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-metals-mining--non-ferrous-metals--copper.json",
+ "type": "full",
+ "questions": [
+  "How did Hindustan Copper do in Jul–Sep 2026?",
+  "How much copper does India produce and import?",
+  "Why does Hindustan Copper's profit move more than its revenue?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed copper companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), Hindustan Copper <span class=\"lv\" data-lv=\"c:HINDCOPPER:share_of_value_pct:1\">94.8</span>% of it; its Jul–Sep 2026 revenue rose 63.7% to ₹1,175 Cr and its net profit 181.9% to ₹518 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> holds <span class=\"lv\" data-lv=\"c:HINDCOPPER:share_of_value_pct:1\">94.8</span>% of that value.</span></li><li><b>Results.</b> <span>Hindustan Copper's revenue rose 63.7% to ₹1,175 Cr in Jul–Sep 2026 and its net profit attributable to shareholders 181.9% to ₹518 Cr; its operating margin was 59.8% against 39.3% a year earlier.</span></li><li><b>Ore.</b> <span>Hindustan Copper mined 3.67 million tonnes of ore in FY26 (+6%), the Ministry of Mines reported, and plans ore capacity of 12.2 million tonnes a year by FY30, with about ₹7,189 Cr of capital spending.</span></li><li><b>India's copper.</b> <span>India produced 3.56 million tonnes of copper ore and 1,14,421 tonnes of copper concentrate in FY22, and refined copper capacity is about 10.28 lakh tonnes (Indian Bureau of Mines).</span></li><li><b>Five years.</b> <span>Hindustan Copper's revenue rose from ₹1,822 Cr in FY22 to ₹3,078 Cr in FY26 and its net profit from ₹374 Cr to ₹919 Cr; its operating margin rose from 28.0% to 47.5%.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+15.6</span>%.</span></li><li><b>Smelters elsewhere.</b> <span>Hindalco Industries and Vedanta, which smelt imported copper concentrate, sit in other sub-industries in FinLit; together with Hindustan Copper they hold refined capacity of about 10.28 lakh tonnes (IBM).</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 221
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies mine copper or make copper products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Copper, India's only integrated copper miner, holds <span class=\"lv\" data-lv=\"c:HINDCOPPER:share_of_value_pct:1\">94.8</span>% of that value.",
+   "body_html": "<p>Copper is a soft, ductile metal that conducts electricity and heat very well, so most of it goes into cables, winding wires and electrical equipment. The Indian Bureau of Mines (IBM), in its Indian Minerals Yearbook 2022, states that India is not self-sufficient in copper ore; besides domestic ore and concentrate, India imports copper concentrate for its smelters, and domestic demand for copper is met through domestic production, recycling of scrap and imports. The electrical and electronic industry is by far the largest consumer, IBM states.</p><p><b>Who does what.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a>, owned by the government, is India's only company that both mines copper and processes it, with mines in Rajasthan, Madhya Pradesh and Jharkhand, FinLit's report of 11 Dec 2026 states; IBM calls it the only integrated company in the country in mining, beneficiation, smelting, refining and casting of refined copper. <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> and <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a> make copper products, and <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> and <a class=\"kd-lk2\" href=\"/stocks/512024\">Ndmetal Industries</a> are small companies NSE also classifies here. Hindalco Industries and Vedanta, the major private copper producers, smelt imported concentrate and sit under other sub-industries in FinLit, as the report of 11 Dec 2026 notes.</p><p><b>The value chain.</b> A copper mine digs ore that holds very little metal: Indian ore averaged 0.77% copper in FY22, IBM's figures show, so a mine moves millions of tonnes of rock for a small amount of metal. The ore is crushed and concentrated; India's 5 reporting mines made 1,14,421 tonnes of concentrate in FY22. A smelter and refinery turn concentrate into cathode, and a casting plant turns cathode into continuous cast wire rod, which wire and cable makers draw into wire. Hindustan Copper sells mainly concentrate and metal, priced off the world copper price; the companies further down the chain earn a processing margin on metal they buy.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> holds <span class=\"lv\" data-lv=\"c:HINDCOPPER:share_of_value_pct:1\">94.8</span>% of that value, so the sub-industry's figures are mostly one company's. <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> are worth ₹100 Cr or more. Ranked by value, after Hindustan Copper come <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> 3.0%, <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a> 1.6% and <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> 0.5% (prices of 21 Dec 2026). By revenue the order differs: Bhagyanagar India's FY26 revenue of ₹2,378 Cr is close to Hindustan Copper's ₹3,078 Cr.</p><p><b>Where it sits.</b> Copper is one of NSE's basic industries inside Non - Ferrous Metals. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals?view=full\">Non - Ferrous Metals deep report</a> covers the whole industry; its siblings are covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/aluminium\">Aluminium report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/zinc\">Zinc report</a>. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the copper part of that industry, without the copper businesses of Hindalco and Vedanta, which FinLit classifies elsewhere.</p><p><b>Listed and unlisted.</b> IBM names three refined copper producers, Hindustan Copper in the public sector and Hindalco Industries and Sterlite (Vedanta) in the private sector, with total installed refined capacity of about 10.28 lakh tonnes, and counts secondary copper production of 1.07 lakh tonnes a year, all from the organised sector, in its market survey. The two private producers are listed companies in other sub-industries. Bhagyanagar Copper Private Limited is a subsidiary of the listed Bhagyanagar India. FinLit found no unlisted copper smelter or refiner with figures on a source this report may use. Sums, shares of value and medians cover the listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">5</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">38,676</span> Cr</td><td>21 Dec 2026</td><td>Listed companies only</td></tr><tr><td>Hindustan Copper's revenue</td><td>₹1,175 Cr</td><td>Jul–Sep 2026</td><td>+63.7% on a year earlier</td></tr><tr><td>Hindustan Copper's net profit</td><td>₹518 Cr</td><td>Jul–Sep 2026</td><td>+181.9% on a year earlier</td></tr><tr><td>Ore mined by Hindustan Copper</td><td>3.67 million tonnes</td><td>FY26</td><td>+6% (Ministry of Mines)</td></tr><tr><td>India's copper ore production</td><td>3.56 million tonnes</td><td>FY22</td><td>IBM</td></tr><tr><td>Refined copper capacity</td><td>about 10.28 lakh tonnes</td><td>IMYB 2022</td><td>HCL, Hindalco and Sterlite (IBM)</td></tr><tr><td>Capital goods output (IIP)</td><td>+22.5%</td><td>Oct 2026</td><td>Wires, motors and equipment use copper (MoSPI)</td></tr><tr><td>Wholesale price inflation</td><td>12.29%</td><td>Oct 2026</td><td>Input costs (Office of the Economic Adviser)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 561
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's apparent availability of refined copper rose from 4,30,288 tonnes in FY21 to 5,14,545 tonnes in FY22, IBM's figures show; capital goods output, which uses copper, rose 22.5% in October 2026.",
+   "body_html": "<p>Demand for copper comes mostly from electrical uses: cables, winding wires, motors and equipment, IBM states, and from construction, transport and consumer durables. FinLit holds no recent official series of India's copper consumption; the latest dated official figures in FinLit's sources are IBM's for FY22, from the Indian Minerals Yearbook 2022 published in April 2024.</p><p><b>Consumption.</b> IBM works out the apparent availability of refined copper, its measure of domestic use, from cathode production plus imports less exports of refined copper. It rose from 4,30,288 tonnes in FY21 to 5,14,545 tonnes in FY22. Imports of refined copper were more than exports in FY22, IBM states. Copper traded as alloys is not counted.</p><p><b>Mine output.</b> India produced 3.56 million tonnes of copper ore in FY22, up 9% on the year before, with metal content of 27,622 tonnes against 25,623 tonnes. Concentrate production was 1,14,421 tonnes, up about 5%; Madhya Pradesh made about 57% and Rajasthan 43%. Hindustan Copper mined 3.67 million tonnes of ore in FY26, up 6%, the Ministry of Mines reported on 15 May 2026, as carried in FinLit's report of 11 Dec 2026.</p><p><b>Smelting and refining.</b> Cathode production rose 33% in FY22, IBM states, and installed refined copper capacity of Hindustan Copper, Hindalco and Sterlite is about 10.28 lakh tonnes. Secondary copper, made from scrap, was 1.07 lakh tonnes a year in IBM's market survey. Copper metal is made mostly from imported concentrate: Hindalco and Vedanta produce it from imported concentrate, and Hindustan Copper from its own captive mines.</p><p><b>Reserves.</b> India's copper ore reserves and resources were 1.66 billion tonnes on 1 Apr 2020, of which 163.89 million tonnes were reserves. Rajasthan held 868 million tonnes (52.25%), Madhya Pradesh 387 million (23.28%) and Jharkhand 251 million (15.14%). Hindustan Copper held about 2.73 million tonnes of reserves in copper metal on 1 Apr 2022, and around two-fifths of India's copper ore reserves and resources.</p><p><b>Today's activity.</b> Capital goods output rose 22.5% and core industries output 10.9% in October 2026 (MoSPI; Office of the Economic Adviser), the closest monthly reads on copper-using industry in FinLit's sources.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's copper: official figures (IBM, Indian Minerals Yearbook 2022)</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Note</th></tr></thead><tbody><tr><td>Copper ore production</td><td>3.56 million tonnes</td><td>FY22</td><td>+9% on FY21</td></tr><tr><td>Metal content of ore produced</td><td>27,622 tonnes</td><td>FY22</td><td>25,623 tonnes in FY21</td></tr><tr><td>Copper concentrate production</td><td>1,14,421 tonnes</td><td>FY22</td><td>+5% (about)</td></tr><tr><td>Average grade of ore produced</td><td>0.77% Cu</td><td>FY22</td><td>0.78% in FY21</td></tr><tr><td>Cathode production</td><td>+33%</td><td>FY22</td><td>On FY21</td></tr><tr><td>Apparent availability of refined copper</td><td>5,14,545 tonnes</td><td>FY22</td><td>4,30,288 tonnes in FY21</td></tr><tr><td>Installed refined copper capacity</td><td>about 10.28 lakh tonnes</td><td>IMYB 2022</td><td>HCL, Hindalco and Sterlite</td></tr><tr><td>Secondary copper production</td><td>1.07 lakh tonnes a year</td><td>IMYB 2022</td><td>IBM's market survey</td></tr><tr><td>Ore reserves and resources</td><td>1.66 billion tonnes</td><td>1 Apr 2020</td><td>163.89 million tonnes reserves</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 345
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Copper turned ₹1,175 Cr of Jul–Sep 2026 revenue into ₹703 Cr of operating profit, a 59.8% margin, and ₹518 Cr of net profit; a year earlier ₹718 Cr of revenue gave ₹282 Cr and ₹184 Cr.",
+   "body_html": "<p>A copper miner earns the world copper price on what it sells, while its mining cost is mostly fixed, so higher prices lift profit sharply, FinLit's report of 11 Dec 2026 explains. Ore mined and the metal in it set how much is sold; lower ore grades mean more rock for the same metal; mines and staff cost much the same each quarter. A copper products maker works the other way: it buys metal at the world price and earns a thin processing margin on top, so its revenue moves with the copper price and its margin stays small.</p><p><b>A worked example: Hindustan Copper, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹1,175 Cr, against ₹718 Cr a year earlier, up 63.7%. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹703 Cr, up 149.1%, a margin of 59.8% against 39.3%. Other income, such as interest on cash, was ₹41 Cr; total income was ₹1,216 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹518 Cr against ₹184 Cr, up 181.9%. The company reported Apr–Sep 2026 profit of ₹871 Cr against ₹318 Cr. FinLit's report of 11 Dec 2026 attributes the rise to higher copper prices and more metal sold.</p><p><b>Operating leverage in the numbers.</b> Revenue rose 63.7% and operating profit 149.1%: with costs mostly fixed, most of the extra revenue reached profit. Over five years the same shows: revenue rose from ₹1,677 Cr in FY23 to ₹3,078 Cr in FY26, and operating profit from ₹491 Cr to ₹1,462 Cr, so the margin went from 29.3% to 47.5%.</p><p><b>The processor's model.</b> Bhagyanagar India shows the other end: revenue of ₹705 Cr in Apr–Jun 2026 and operating profit of ₹38 Cr, a margin of 5.4%, and net profit of ₹20 Cr. Its FY26 margin was 4.5% on revenue of ₹2,378 Cr. Mardia Samyoung Capillary Tubes ran at 5.5% in Jul–Sep 2026.</p><p><b>Unit economics.</b> FinLit does not hold tonnes of metal sold or realised price per tonne from the companies' filings, so revenue or profit per tonne is not worked out here. Hindustan Copper's ore mined, 3.67 million tonnes in FY26, is the one volume figure for a listed company in FinLit's sources; FY26 revenue of ₹3,078 Cr came from the metal in that ore and in purchased material, which FinLit's data does not split.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 393
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 3 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹1,199 Cr, up 66.8% on a year earlier and 24.7% on Apr–Jun, and net profit of ₹519 Cr, up 182.5%; Hindustan Copper made ₹1,175 Cr and ₹518 Cr of it.",
+   "body_html": "<p>Three of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies have all five quarters to Jul–Sep 2026 in FinLit's stored results: Hindustan Copper, Mardia Samyoung Capillary Tubes and Ndmetal Industries. Together they reported revenue of ₹1,199 Cr in Jul–Sep 2026, against ₹719 Cr a year earlier (+66.8%) and ₹961 Cr in Apr–Jun 2026 (+24.7%). Net profit attributable to shareholders was ₹519 Cr, against ₹184 Cr (+182.5%) and ₹354 Cr (+46.8%). The combined operating margin was 58.7% against 39.2%. Hindustan Copper made almost all of it, so these sums read as its quarter.</p><p><b>Who grew and who fell.</b> Net profit grew at 2 of the 3 and fell at none; none was in a loss. Hindustan Copper's revenue rose 63.7% and its net profit 181.9%. Mardia Samyoung's revenue was ₹23 Cr against less than ₹1 Cr a year earlier, as it started selling during FY26. Ndmetal Industries' revenue was ₹0.2 Cr, and its small profit came from other income.</p><p><b>The companies outside the sums.</b> Bhagyanagar India's latest quarter in FinLit's data is Apr–Jun 2026, not Jul–Sep: its revenue was ₹705 Cr, up 45.2% on a year earlier and down 4.0% on Jan–Mar, and its net profit ₹20 Cr, up 167.5%. Onix Solar Energy has three quarters in FinLit's data: revenue of ₹32 Cr in Jul–Sep 2026 against ₹95 Cr in Apr–Jun, and net profit of ₹1.5 Cr against ₹20.9 Cr. Neither is in the sums. No company was left out for results not stored.</p><p><b>Seasonality.</b> Combined revenue was ₹719 Cr, ₹700 Cr, ₹1,217 Cr, ₹961 Cr and ₹1,199 Cr over the five quarters: Jan–Mar 2026 was strong and Oct–Dec 2025 weak. Hindustan Copper's yearly pattern of sales is not in FinLit's data beyond these quarters, so five quarters are too few to call a season.</p><p><b>What the company said.</b> Hindustan Copper reported on 11 Nov 2026 revenue of ₹1,175 Cr (+63.7%) and profit of ₹518 Cr against ₹184 Cr, with Apr–Sep profit of ₹871 Cr against ₹318 Cr. It plans to raise ore capacity to 12.2 million tonnes a year by FY30 from about 4.2, with about ₹7,189 Cr of capital spending over five years, and expects FY27 ore output to rise nearly 30%, as its statements carried in FinLit's report of 11 Dec 2026 state. FinLit reports them and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the 3 companies with five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a></td><td class=\"kd-r\">1,175</td><td class=\"kd-r\"><span class=\"kd-up\">+63.7%</span></td><td class=\"kd-r\">518</td><td class=\"kd-r\"><span class=\"kd-up\">+181.9%</span></td><td class=\"kd-r\">59.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a></td><td class=\"kd-r\">23</td><td class=\"kd-r\"><span class=\"kd-up\">+5602.4%</span></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"kd-up\">+4800.0%</span></td><td class=\"kd-r\">5.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/512024\">Ndmetal Industries</a></td><td class=\"kd-r\">0</td><td class=\"kd-r\"><span class=\"kd-up\">+10.0%</span></td><td class=\"kd-r\">0</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−54.5%</td></tr><tr><td><b>Total, the 3 companies</b></td><td class=\"kd-r\"><b>1,199</b></td><td class=\"kd-r\"><span class=\"kd-up\">+66.8%</span></td><td class=\"kd-r\"><b>519</b></td><td class=\"kd-r\"><span class=\"kd-up\">+182.5%</span></td><td class=\"kd-r\">58.7%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 377
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Copper is worth ₹36,674 Cr (prices of 21 Dec 2026), with an ROE of 34.9% and no debt; Bhagyanagar India has the second-largest revenue, ₹2,378 Cr in FY26, at a 4.5% operating margin.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; Onix Solar Energy has none here because four quarters of results are not stored. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The miner.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> earns high returns on FinLit's trailing figures: an ROE of 34.9% and an ROCE of 44.7%, with an operating margin of 48.7% and no debt. Its five-year sales growth is 11.5% a year and its profit growth 52.5%. Its last four quarters' profit was ₹1,471 Cr.</p><p><b>The processors.</b> <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> has an ROE of 19.5% and an ROCE of 33.8% on a thin operating margin of 4.9%, and debt of 1.01 times its equity. <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a>'s ROE is 4.2%, after its sales started in FY25. <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> has an ROE of 4.4% and an operating margin of 29.4%. <a class=\"kd-lk2\" href=\"/stocks/512024\">Ndmetal Industries</a> is very small, worth less than ₹20 Cr.</p><p><b>Share of revenue.</b> Over FY22 to FY26 Hindustan Copper's revenue rose from ₹1,822 Cr to ₹3,078 Cr and Bhagyanagar India's from ₹1,574 Cr to ₹2,378 Cr. In Jul–Sep 2026 Hindustan Copper's revenue rose 63.7% on a year earlier; Bhagyanagar's rose 45.2% in Apr–Jun 2026. On the latest quarters each reports, Hindustan Copper grew faster, though the quarters differ.</p><p><b>Copper makers in other sub-industries.</b> Hindalco Industries (Dahej, Gujarat) and Vedanta (Sterlite, with plants at Tuticorin and Silvassa) are the major private copper producers, relying mainly on imported concentrate and owning copper mines abroad, IBM states. FinLit classifies them under Aluminium and Diversified Metals, so they are in no figure of this report. Bhagyanagar Copper Private Limited is a wholly owned subsidiary of Bhagyanagar India; its results sit inside its parent's and are not counted again.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDCOPPER:market_cap:0g\">36,674</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDCOPPER:pe_ttm:1\">24.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDCOPPER:pb:2\">9.00</span>×</td><td class=\"kd-r\">34.9%</td><td class=\"kd-r\">44.7%</td><td class=\"kd-r\">48.7%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDCOPPER:return_1y:1s\">+2.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONIXSOLAR:market_cap:0g\">1,162</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONIXSOLAR:pb:2\">1.29</span>×</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\">6.6%</td><td class=\"kd-r\">29.4%</td><td class=\"kd-r\">0.07</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONIXSOLAR:return_1y:1s\">+29.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513544:market_cap:0g\">632</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513544:pe_ttm:1\">141.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513544:pb:2\">4.90</span>×</td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513544:return_1y:1s\">−33.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHAGYANGR:market_cap:0g\">190</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHAGYANGR:pe_ttm:1\">3.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHAGYANGR:pb:2\">0.74</span>×</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">33.8%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">1.01</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHAGYANGR:return_1y:1s\">+408.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/512024\">Ndmetal Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:512024:market_cap:0g\">19</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:512024:pe_ttm:1\">56.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:512024:pb:2\">5.54</span>×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">31.7%</td><td class=\"kd-r\">0.37</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:512024:return_1y:1s\">−12.9</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 310
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Copper's operating margin rose from 39.3% in Jul–Sep 2025 to 59.8% in Jul–Sep 2026, and from 28.0% in FY22 to 47.5% in FY26; Bhagyanagar India's stayed between 3.3% and 5.4%.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Hindustan Copper's ran at 39.3% in Jul–Sep 2025, 35.6% in Oct–Dec 2025, 54.3% in Jan–Mar 2026, 54.2% in Apr–Jun 2026 and 59.8% in Jul–Sep 2026. Its net profit went from ₹184 Cr to ₹156 Cr, ₹444 Cr, ₹352 Cr and ₹518 Cr.</p><p><b>Five years.</b> Hindustan Copper's margin was 28.0% in FY22, 29.3% in FY23, 31.9% in FY24, 35.6% in FY25 and 47.5% in FY26. Its net profit was ₹374 Cr, ₹295 Cr, ₹295 Cr, ₹465 Cr and ₹919 Cr. Revenue dipped from ₹1,822 Cr in FY22 to ₹1,677 Cr in FY23 and recovered to ₹3,078 Cr by FY26, a 14.0% yearly rate over four years.</p><p><b>The processors' thin margins.</b> Bhagyanagar India's quarterly margin ran from 3.3% in Apr–Jun 2025 to 5.4% in Apr–Jun 2026, and its yearly margin from 1.9% in FY22 to 4.5% in FY26. Its net profit was ₹11 Cr in FY22, ₹46 Cr in FY24, ₹14 Cr in FY25 and ₹50 Cr in FY26. Mardia Samyoung's quarterly margin ran between 3.0% and 15.3%.</p><p><b>Cycles.</b> Hindustan Copper's FY23 dip in revenue and profit, and the rise since, are its own history in FinLit's data: revenue fell from ₹1,822 Cr in FY22 to ₹1,677 Cr in FY23 and then rose in each of the three years after. Copper prices, which drive the miner's revenue, move with world markets; FinLit holds no copper price series to set beside these years.</p><p><b>Input costs and pricing power.</b> A miner does not set its price: it sells at the world copper price, so its margin rises and falls with that price. Power and fuel are its main variable costs, FinLit's report of 11 Dec 2026 notes. Wholesale prices rose 12.29% in October 2026 and consumer prices 6.09% (Office of the Economic Adviser; MoSPI). The history shows the processors' limited pricing power: Bhagyanagar's margin never rose above 5.4% in any quarter in FinLit's data. FinLit's sources give no treatment or refining charge figures, the fees smelters earn on concentrate.</p><p><b>Entry barriers.</b> Copper mining needs a mineral lease, granted through the states and the Ministry of Mines' auctions, and large capital: Hindustan Copper's plan to reach 12.2 million tonnes of ore a year costs about ₹7,189 Cr. Smelting needs scale; IBM counts only three refined copper producers, with about 10.28 lakh tonnes of capacity between them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a></td><td class=\"kd-r\">39.3%</td><td class=\"kd-r\">35.6%</td><td class=\"kd-r\">54.3%</td><td class=\"kd-r\">54.2%</td><td class=\"kd-r\">59.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a></td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">15.3%</td><td class=\"kd-r\">3.0%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">5.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> (Apr–Jun 2025 to Apr–Jun 2026)</td><td class=\"kd-r\">3.3%</td><td class=\"kd-r\">4.3%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">5.4%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Hindustan Copper by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">718</td><td class=\"kd-r\">282</td><td class=\"kd-r\">11</td><td class=\"kd-r\">184</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">687</td><td class=\"kd-r\">244</td><td class=\"kd-r\">18</td><td class=\"kd-r\">156</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">1,156</td><td class=\"kd-r\">628</td><td class=\"kd-r\">33</td><td class=\"kd-r\">444</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">936</td><td class=\"kd-r\">508</td><td class=\"kd-r\">17</td><td class=\"kd-r\">352</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">1,175</td><td class=\"kd-r\">703</td><td class=\"kd-r\">41</td><td class=\"kd-r\">518</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: Hindustan Copper and Bhagyanagar India (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Hindustan Copper, FY22</td><td class=\"kd-r\">1,822</td><td class=\"kd-r\">511</td><td class=\"kd-r\">28.0%</td><td class=\"kd-r\">374</td></tr><tr><td>Hindustan Copper, FY23</td><td class=\"kd-r\">1,677</td><td class=\"kd-r\">491</td><td class=\"kd-r\">29.3%</td><td class=\"kd-r\">295</td></tr><tr><td>Hindustan Copper, FY24</td><td class=\"kd-r\">1,717</td><td class=\"kd-r\">547</td><td class=\"kd-r\">31.9%</td><td class=\"kd-r\">295</td></tr><tr><td>Hindustan Copper, FY25</td><td class=\"kd-r\">2,071</td><td class=\"kd-r\">738</td><td class=\"kd-r\">35.6%</td><td class=\"kd-r\">465</td></tr><tr><td>Hindustan Copper, FY26</td><td class=\"kd-r\">3,078</td><td class=\"kd-r\">1,462</td><td class=\"kd-r\">47.5%</td><td class=\"kd-r\">919</td></tr><tr><td>Bhagyanagar India, FY22</td><td class=\"kd-r\">1,574</td><td class=\"kd-r\">30</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">11</td></tr><tr><td>Bhagyanagar India, FY23</td><td class=\"kd-r\">1,847</td><td class=\"kd-r\">35</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">10</td></tr><tr><td>Bhagyanagar India, FY24</td><td class=\"kd-r\">1,431</td><td class=\"kd-r\">32</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">46</td></tr><tr><td>Bhagyanagar India, FY25</td><td class=\"kd-r\">1,626</td><td class=\"kd-r\">37</td><td class=\"kd-r\">2.3%</td><td class=\"kd-r\">14</td></tr><tr><td>Bhagyanagar India, FY26</td><td class=\"kd-r\">2,378</td><td class=\"kd-r\">106</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">50</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 398
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Copper has no debt and an ROCE of 44.7% on FinLit's trailing figures; Bhagyanagar India's debt is 1.01 times its equity, and the median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0.",
+   "body_html": "<p>The balance sheets are light. <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> has no debt (debt to equity 0.00), an ROE of 34.9% and an ROCE of 44.7%. <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a> has no debt either, <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> 0.07 times its equity, <a class=\"kd-lk2\" href=\"/stocks/512024\">Ndmetal Industries</a> 0.37 and <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> 1.01, the highest. The median debt to equity of the 4 companies worth ₹100 Cr or more is 0.0, and their median ROE 11.9% and ROCE 20.2%.</p><p><b>Cash and capital spending.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much profit turns into cash and what each spends is not measured from filings. Hindustan Copper's stated plan is about ₹7,189 Cr of capital spending over five years, to raise ore capacity to 12.2 million tonnes a year by FY30 from about 4.2, as carried in FinLit's report of 11 Dec 2026. Its last four quarters' profit of ₹1,471 Cr and its record profit before tax of ₹1,233 Cr in FY26, which the Ministry of Mines reported, set the scale of what it earns against that plan.</p><p><b>The industry's KPIs.</b> A copper company is judged by the metals family's measures and by its own: ore mined, metal sold, EBITDA per tonne, realisation, metal in concentrate, the copper price, cost per tonne and mine expansion. FinLit's KPI registry does not read them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each. Capacity is stated by each company on its own basis and is not ranked across companies here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, companies worth ₹100 Cr or more</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">34.9%</td><td class=\"kd-r\">44.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HINDCOPPER:dividend_yield:2\">0.76</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a></td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\">6.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONIXSOLAR:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513544:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a></td><td class=\"kd-r\">1.01</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">33.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHAGYANGR:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Production (ore mined)</td><td>Metals family</td><td>Hindustan Copper: 3.67 million tonnes in FY26 (+6%), Ministry of Mines, 15 May 2026; per quarter: Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Sales volume (metal sold)</td><td>Metals family</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>EBITDA per tonne</td><td>Metals family</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation (price per tonne)</td><td>Metals family</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Metal in concentrate</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a); India: 27,622 tonnes of metal in ore produced in FY22 (IBM)</td></tr><tr><td>Copper price</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a); FinLit holds no copper price series</td></tr><tr><td>Cost per tonne</td><td>FinLit's report of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Copper yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Mine expansion (ore capacity)</td><td>FinLit's report of 11 Dec 2026</td><td>Hindustan Copper's stated plan: 12.2 million tonnes a year by FY30, from about 4.2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 253
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Copper prices, ore output, grades and costs drive this sub-industry: Hindustan Copper's Jul–Sep 2026 profit rose 181.9% on higher prices and volumes, and it plans 12.2 million tonnes a year of ore capacity by FY30.",
+   "body_html": "<h3>The world copper price</h3><p>Sales are priced off the world copper price, FinLit's report of 11 Dec 2026 states, and higher prices did most of the work in Hindustan Copper's Jul–Sep 2026 quarter: revenue rose 63.7% and net profit 181.9%. FinLit holds no copper price series, so this report gives no price figure. IBM's yearbook shows how concentrated world supply is: China made 10.49 million tonnes of refined copper in 2021, 42% of world production, accounted for almost 50% of world smelter production in 2022, and used around 14.7 million tonnes. A change in Chinese demand or supply therefore reaches the price Indian miners receive, though FinLit's sources give no figure for that link.</p><h3>Ore output and mine expansion</h3><p>Ore mined, and the metal in it, sets how much a miner sells. Hindustan Copper mined 3.67 million tonnes in FY26, up 6%. It plans ore capacity of 12.2 million tonnes a year by FY30 from about 4.2, with about ₹7,189 Cr of capital spending over five years, and expects FY27 output to rise nearly 30%, its statements carried in FinLit's report of 11 Dec 2026 say. India's copper ore production was 3.56 million tonnes in FY22 (IBM). These are the company's plans, reported as stated; FinLit will set them against the ore mined each year as the figures come in.</p><h3>Ore grade and reserves</h3><p>Indian ore is lean: it averaged 0.77% copper in FY22 against 0.78% the year before, IBM states, so a small fall in grade means more rock moved for the same metal. India's reserves and resources were 1.66 billion tonnes of ore on 1 Apr 2020, with Rajasthan holding 52.25%. Hindustan Copper holds around two-fifths of them, with an average grade of 1.32% and about 2.73 million tonnes of metal in reserves on 1 Apr 2022. The metal in the ore India produced was 27,622 tonnes in FY22, against 25,623 tonnes the year before.</p><h3>Electrical demand and new uses</h3><p>The electrical and electronic industry is by far the largest consumer of copper, IBM states, for cables and winding wires. Capital goods output, which includes wires, motors and equipment, rose 22.5% in October 2026 (MoSPI). India's apparent availability of refined copper rose to 5,14,545 tonnes in FY22 from 4,30,288. The technology changes with these moves: more mechanised underground mining, concentrator capacity, and the processors' capillary tubes and wire products for cooling and electrical equipment. Secondary copper from scrap, 1.07 lakh tonnes a year in IBM's survey, adds metal without mining.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 412
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Ministry of Mines owns Hindustan Copper and runs mineral auctions; Hindustan Copper's Rakha mining lease expired on 28.8.2021 and its extension was applied for on 30.4.2020, IBM records.",
+   "body_html": "<p>Copper mining runs on leases. The Ministry of Mines owns Hindustan Copper and runs mineral auctions, FinLit's report of 11 Dec 2026 notes, and states grant and extend mining leases. IBM's yearbook records one such case: Hindustan Copper's Rakha mining lease in Jharkhand expired on 28.8.2021; the application to extend it for 20 years had been submitted on 30.4.2020, and the state said it was under consideration. For reopening and expanding Rakha, Hindustan Copper is selecting a mine developer cum operator; four prospective bidders attended the pre-bid meeting of 15.2.2023.</p><p><b>Trade.</b> Copper import duties, set by the Ministry of Commerce and the Budget, are among the rules FinLit's report of 11 Dec 2026 lists; it gives no rate in force, and this report adds none. India imports copper concentrate for its smelters and imported more refined copper than it exported in FY22, IBM states. <b>Data.</b> IBM publishes production, reserves and trade in its Indian Minerals Yearbook, and MoSPI the monthly index of industrial production. As a government company, Hindustan Copper's yearly results are also released by the Ministry of Mines, as on 15 May 2026, when it reported ore output of 3.67 million tonnes and a record profit before tax of ₹1,233 Cr for FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Rakha mining lease (Jharkhand) expired; extension applied for</td><td>28.8.2021 (expiry); 30.4.2020 (application)</td><td>Hindustan Copper</td></tr><tr><td>Pre-bid meeting for Rakha's mine developer cum operator</td><td>15.2.2023</td><td>Hindustan Copper and bidders</td></tr><tr><td>Mineral auctions and leases (Ministry of Mines)</td><td>Named in FinLit's report of 11 Dec 2026</td><td>Miners</td></tr><tr><td>Copper import duties (Ministry of Commerce)</td><td>Named in FinLit's report of 11 Dec 2026</td><td>Smelters and processors</td></tr><tr><td>Hindustan Copper's FY26 results released by the Ministry of Mines</td><td>15 May 2026</td><td>Hindustan Copper</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 205
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">3</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">24.9</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Copper trades at <span class=\"lv\" data-lv=\"c:HINDCOPPER:pe_ttm:1\">24.9</span>× its last four quarters' profit of ₹1,471 Cr.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">3</span> have four quarters of results and a profit over them; their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">24.9</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">3.1</span>×.</p><p><b>Each company against its earnings.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> trades at <span class=\"lv\" data-lv=\"c:HINDCOPPER:pe_ttm:1\">24.9</span>× its four-quarter profit of ₹1,471 Cr and <span class=\"lv\" data-lv=\"c:HINDCOPPER:pb:2\">9.00</span>× its book value. <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> trades at <span class=\"lv\" data-lv=\"c:BHAGYANGR:pe_ttm:1\">3.0</span>× its four-quarter profit of ₹63 Cr and <span class=\"lv\" data-lv=\"c:BHAGYANGR:pb:2\">0.74</span>× book. <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a> trades at <span class=\"lv\" data-lv=\"c:513544:pe_ttm:1\">141.3</span>× a four-quarter profit of ₹4.47 Cr, which is small against its value. <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> has no P/E here and trades at <span class=\"lv\" data-lv=\"c:ONIXSOLAR:pb:2\">1.29</span>× book. EV/EBITDA, the value of the whole business with debt over a year's operating profit, was 17.3× for Hindustan Copper in FinLit's figures of 10 Dec 2026. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+15.6</span>%. <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> moved <span class=\"lv\" data-lv=\"c:HINDCOPPER:return_1y:1s\">+2.0</span>%, <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Bhagyanagar India</a> <span class=\"lv\" data-lv=\"c:BHAGYANGR:return_1y:1s\">+408.6</span>%, <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Onix Solar Energy</a> <span class=\"lv\" data-lv=\"c:ONIXSOLAR:return_1y:1s\">+29.1</span>% and <a class=\"kd-lk2\" href=\"/stocks/513544\">Mardia Samyoung Capillary Tubes</a> <span class=\"lv\" data-lv=\"c:513544:return_1y:1s\">−33.0</span>%. Over three months Hindustan Copper moved <span class=\"lv\" data-lv=\"c:HINDCOPPER:ret_3m:1s\">−21.2</span>% and is <span class=\"lv\" data-lv=\"c:HINDCOPPER:pct_from_high:1\">50.0</span>% below its 52-week high.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:HINDCOPPER:dividend_yield:2\">0.76</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>Ownership and flows.</b> FinLit's group shareholding figures for this sub-industry were not available when the fact file was built. For Hindustan Copper, the government as promoter held 60.14% at 30 Sep 2026, 6.00 points less than a year earlier; foreign institutions held 7.08% (+2.02 points) and domestic institutions 5.01% (−1.00 point), FinLit's shareholding data in its report of 11 Dec 2026 shows.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 312
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A fall in copper prices would show first: Hindustan Copper's net profit rose 181.9% on revenue up 63.7% in Jul–Sep 2026, and the same operating leverage works in reverse.",
+   "body_html": "<h3>Copper prices</h3><p>Revenue follows the world copper price and costs are mostly fixed, so profit moves much more than revenue: Hindustan Copper's operating profit rose 149.1% on revenue up 63.7% in Jul–Sep 2026. A fall in prices would cut profit by more than revenue for the same reason. Hindustan Copper, which holds most of the group's value, is the most exposed; the processors pass the metal price through to customers.</p><h3>Mine delays and leases</h3><p>Hindustan Copper's plan to raise ore capacity to 12.2 million tonnes a year by FY30, from about 4.2, depends on new mines and lease extensions. IBM records that the Rakha lease expired on 28.8.2021, with its extension under the state's consideration. Delays would show first in ore mined, 3.67 million tonnes in FY26, against the plan of nearly 30% more in FY27.</p><h3>Ore grade and costs</h3><p>Indian ore averaged 0.77% copper in FY22, IBM states, so a lower grade means more rock and more cost for the same metal. Power and fuel are the main variable costs, and wholesale prices rose 12.29% in October 2026. Hindustan Copper's operating margin of 59.8% in Jul–Sep 2026 compares with 35.6% in Oct–Dec 2025, so costs per tonne matter more when prices are lower.</p><h3>Thin margins and debt at the processors</h3><p>Bhagyanagar India's operating margin was 5.4% in Apr–Jun 2026 and its debt 1.01 times its equity, the highest in the group. A processor that buys metal at the world price carries price risk on its stock and needs working capital as prices rise; FinLit holds no cash-flow figures to show it. Mardia Samyoung's margin was 5.5% in Jul–Sep 2026, and Bhagyanagar's FY26 margin 4.5%.</p><h3>Concentration in one company</h3><p><a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Hindustan Copper</a> holds 94.8% of the group's value (prices of 21 Dec 2026) and almost all of its profit, so the sub-industry's figures are one company's. The government held 60.14% of it at 30 Sep 2026, 6.00 points less than a year earlier, and foreign institutions 7.08%, up 2.02 points. Anything that moves Hindustan Copper moves the sub-industry's sums and value with it.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 342
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, the core industries index for November around 21 Dec 2026 and the Union Budget on 1 Feb 2027; Hindustan Copper's FY27 ore output against its plan of nearly 30% more.",
+   "body_html": "<p>The numbers that will show where copper is heading are Hindustan Copper's ore output and results, and the activity of copper-using industries. Its Oct–Dec 2026 results, due by 14 Feb 2027, will show whether its operating margin holds near the 59.8% of Jul–Sep 2026; Bhagyanagar India's Jul–Sep and Oct–Dec results will bring it level with the others in FinLit's data. The Union Budget on 1 Feb 2027 sets customs duties. IBM's next yearbook will update India's ore, concentrate and refined copper figures beyond FY22. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> Hindustan Copper's FY27 ore output will show progress against its plan of nearly 30% more than the 3.67 million tonnes of FY26, and its capital spending against the ₹7,189 Cr plan. The monthly index of industrial production, with capital goods output up 22.5% in October 2026, is the closest read on copper demand.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Core industries index, November 2026</td><td>Industrial activity</td><td>Around 21 Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>Copper prices and volumes in profit</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Copper import duties</td><td>1 Feb 2027</td></tr><tr><td>Index of industrial production</td><td>Capital goods output, copper demand</td><td>Monthly (MoSPI)</td></tr><tr><td>Hindustan Copper's FY27 ore output</td><td>Progress on its mine plan</td><td>After 31 Mar 2027</td></tr><tr><td>IBM's Indian Minerals Yearbook</td><td>India's ore, concentrate and refined copper</td><td>Yearly (IBM)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 156
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Copper, India's only integrated copper miner, holds <span class=\"lv\" data-lv=\"c:HINDCOPPER:share_of_value_pct:1\">94.8</span>% of the listed value; Bhagyanagar India has the next largest revenue, ₹2,378 Cr in FY26.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); each snapshot is followed by a longer look at what FinLit's sources hold for it. No unlisted copper maker with figures on a source this report may use was found, so none is profiled.</p><h3>Hindustan Copper</h3><p>Hindustan Copper, owned by the government, is India's only integrated copper miner, with mines in Rajasthan, Madhya Pradesh and Jharkhand. In Jul–Sep 2026 its revenue was ₹1,175 Cr (+63.7% on a year earlier), its operating margin 59.8% and its net profit ₹518 Cr (+181.9%). FY26 revenue was ₹3,078 Cr and net profit ₹919 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:HINDCOPPER:market_cap:0g\">36,674</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:HINDCOPPER:pb:2\">9.00</span>×, an ROE of 34.9% and debt to equity of 0.00; the share moved <span class=\"lv\" data-lv=\"c:HINDCOPPER:return_1y:1s\">+2.0</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:HINDCOPPER:pe_ttm:1\">24.9</span>×. <a class=\"kd-lk2\" href=\"/stocks/HINDCOPPER\">Open the Hindustan Copper report</a></p><h3>Hindustan Copper in more detail</h3><p><b>Operations.</b> It mined 3.67 million tonnes of ore in FY26 (+6%) and made a record profit before tax of ₹1,233 Cr, the Ministry of Mines reported on 15 May 2026. IBM records that it has two primary smelting and refining plants, KCC and ICC, with KCC's smelting and refining suspended since December 2008 and a continuous casting plant for copper wire rod at Taloja. It holds around two-fifths of India's copper ore reserves and resources, with about 2.73 million tonnes of metal in reserves on 1 Apr 2022.</p><p><b>Plan.</b> It plans ore capacity of 12.2 million tonnes a year by FY30 from about 4.2, with about ₹7,189 Cr of capital spending over five years, and nearly 30% more ore in FY27, as its statements carried in FinLit's report of 11 Dec 2026 say.</p><p><b>Shareholders and the share.</b> The government held 60.14% at 30 Sep 2026 (−6.00 points in a year), foreign institutions 7.08% and domestic institutions 5.01%. Over three months the share moved <span class=\"lv\" data-lv=\"c:HINDCOPPER:ret_3m:1s\">−21.2</span>% and over six months <span class=\"lv\" data-lv=\"c:HINDCOPPER:ret_6m:1s\">−24.9</span>%; its dividend yield is <span class=\"lv\" data-lv=\"c:HINDCOPPER:dividend_yield:2\">0.76</span>%.</p><h3>Onix Solar Energy</h3><p>Onix Solar Energy is classified in Copper by NSE. FinLit holds three quarters of its results: revenue of ₹77 Cr in Jan–Mar 2026, ₹95 Cr in Apr–Jun and ₹32 Cr in Jul–Sep 2026, with net profit of ₹15.1 Cr, ₹20.9 Cr and ₹1.5 Cr. FY26 revenue was ₹165 Cr and net profit ₹31 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:ONIXSOLAR:market_cap:0g\">1,162</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:ONIXSOLAR:pb:2\">1.29</span>×, an ROE of 4.4% and debt to equity of 0.07; the share moved <span class=\"lv\" data-lv=\"c:ONIXSOLAR:return_1y:1s\">+29.1</span>% in a year. It has no P/E here, as four quarters are not stored. <a class=\"kd-lk2\" href=\"/stocks/ONIXSOLAR\">Open the Onix Solar Energy report</a></p><h3>Onix Solar Energy in more detail</h3><p><b>The swing in Jul–Sep 2026.</b> Its revenue fell from ₹95 Cr in Apr–Jun 2026 to ₹32 Cr in Jul–Sep, and its operating profit from ₹28 Cr to ₹2 Cr; the results data does not say why, and this report does not guess. Its trailing ROCE is 6.6% and its debt 0.07 times its equity.</p><p><b>The share.</b> Over six months it moved <span class=\"lv\" data-lv=\"c:ONIXSOLAR:ret_6m:1s\">−49.0</span>%, and it is <span class=\"lv\" data-lv=\"c:ONIXSOLAR:pct_from_high:1\">59.7</span>% below its 52-week high. FinLit's sources do not describe its products, so its link to copper is NSE's classification.</p><h3>Mardia Samyoung Capillary Tubes</h3><p>Mardia Samyoung Capillary Tubes started selling during FY25: its revenue was ₹3 Cr that year and ₹74 Cr in FY26. In Jul–Sep 2026 its revenue was ₹23 Cr against less than ₹1 Cr a year earlier, its operating margin 5.5% and its net profit ₹1 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:513544:market_cap:0g\">632</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:513544:pb:2\">4.90</span>×, an ROE of 4.2% and debt to equity of 0.00; the share moved <span class=\"lv\" data-lv=\"c:513544:return_1y:1s\">−33.0</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:513544:pe_ttm:1\">141.3</span>×, on a four-quarter profit of ₹4.47 Cr. <a class=\"kd-lk2\" href=\"/stocks/513544\">Open the Mardia Samyoung Capillary Tubes report</a></p><h3>Mardia Samyoung Capillary Tubes in more detail</h3><p><b>Quarters.</b> Its revenue was ₹12 Cr in Oct–Dec 2025, ₹61 Cr in Jan–Mar 2026, ₹25 Cr in Apr–Jun and ₹23 Cr in Jul–Sep 2026, and its operating margin between 3.0% and 15.3%. It reported operating losses in FY23 to FY25 as it started up, and an operating margin of 4.7% in FY26.</p><p><b>P/E bases.</b> Its P/E on this report's basis differs from the P/E on its stock page by 84.9%, the largest gap in the group; this report uses its own basis. Over six months the share moved <span class=\"lv\" data-lv=\"c:513544:ret_6m:1s\">+68.4</span>%.</p><h3>Bhagyanagar India</h3><p>Bhagyanagar India makes copper products and has the second-largest revenue in the group. Its latest quarter in FinLit's data is Apr–Jun 2026: revenue of ₹705 Cr (+45.2% on a year earlier), an operating margin of 5.4% and net profit of ₹20 Cr (+167.5%). FY26 revenue was ₹2,378 Cr and net profit ₹50 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:BHAGYANGR:market_cap:0g\">190</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:BHAGYANGR:pb:2\">0.74</span>×, an ROE of 19.5% and debt to equity of 1.01; the share moved <span class=\"lv\" data-lv=\"c:BHAGYANGR:return_1y:1s\">+408.6</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:BHAGYANGR:pe_ttm:1\">3.0</span>×. <a class=\"kd-lk2\" href=\"/stocks/BHAGYANGR\">Open the Bhagyanagar India report</a></p><h3>Bhagyanagar India in more detail</h3><p><b>Growth.</b> Its revenue was ₹1,574 Cr in FY22, ₹1,847 Cr in FY23, ₹1,431 Cr in FY24, ₹1,626 Cr in FY25 and ₹2,378 Cr in FY26, and its operating margin rose from 1.9% to 4.5%. Its quarterly revenue rose from ₹486 Cr in Apr–Jun 2025 to ₹735 Cr in Jan–Mar 2026.</p><p><b>Returns and the subsidiary.</b> Its trailing ROE is 19.5% and ROCE 33.8%. Bhagyanagar Copper Private Limited is its wholly owned subsidiary, whose results sit inside its own. Over three months the share moved <span class=\"lv\" data-lv=\"c:BHAGYANGR:ret_3m:1s\">+57.4</span>%.</p><h3>Ndmetal Industries</h3><p>Ndmetal Industries is the smallest company here. Its revenue was ₹0.2 Cr in Jul–Sep 2026 and its operating result a small loss, while other income of ₹0.2 Cr left a net profit of ₹0.1 Cr. Its yearly revenue has been close to zero in FY22 to FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:512024:market_cap:0g\">19</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:512024:pb:2\">5.54</span>×, an ROE of 9.8% and debt to equity of 0.37; the share moved <span class=\"lv\" data-lv=\"c:512024:return_1y:1s\">−12.9</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:512024:pe_ttm:1\">56.4</span>×. <a class=\"kd-lk2\" href=\"/stocks/512024\">Open the Ndmetal Industries report</a></p><h3>Ndmetal Industries in more detail</h3><p>With revenue below ₹1 Cr in every quarter, Ndmetal's operating margin swings widely, from −37.5% to −850.0% over the five quarters, and its profit comes from other income. It is worth ₹19 Cr, below the ₹100 Cr line used for the group's medians, so it is in no median here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1074
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Hindustan Copper's Jul–Sep 2026 revenue rose 63.7% to ₹1,175 Cr.",
+   "body_html": "<details><summary>How did Hindustan Copper do in Jul–Sep 2026?</summary><p>Revenue rose 63.7% to ₹1,175 Cr and net profit to ₹518 Cr from ₹184 Cr (+181.9%); its operating margin was 59.8% against 39.3%. FinLit's report of 11 Dec 2026 links the rise to higher copper prices and more metal sold.</p></details><details><summary>Why does profit move so much more than revenue?</summary><p>A copper miner sells at the world copper price while its costs are mostly fixed: Hindustan Copper's operating profit rose 149.1% on revenue up 63.7% in Jul–Sep 2026.</p></details><details><summary>Why is copper called a barometer of the economy?</summary><p>FinLit's sources do not use the term. They show why copper tracks industry: the electrical and electronic industry is by far its largest consumer (IBM), and capital goods output, which uses copper in wires and motors, rose 22.5% in October 2026. FinLit holds no copper price series and makes no forecast.</p></details><details><summary>How much copper does India produce?</summary><p>India produced 3.56 million tonnes of copper ore and 1,14,421 tonnes of concentrate in FY22, and its refined copper capacity is about 10.28 lakh tonnes (IBM). Hindustan Copper mined 3.67 million tonnes of ore in FY26.</p></details><details><summary>Does India import copper?</summary><p>Yes: India imports copper concentrate for its smelters, and imported more refined copper than it exported in FY22, IBM states. Apparent availability of refined copper was 5,14,545 tonnes in FY22.</p></details><details><summary>What are Hindustan Copper's expansion plans?</summary><p>Ore capacity of 12.2 million tonnes a year by FY30, from about 4.2, with about ₹7,189 Cr of capital spending over five years, as the company states.</p></details><details><summary>Where are Hindalco and Vedanta?</summary><p>They smelt imported copper concentrate and are India's major private copper producers, IBM states, but FinLit classifies them under Aluminium and Diversified Metals, so they are not in this report's figures.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">3</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">24.9</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Hindustan Copper trades at <span class=\"lv\" data-lv=\"c:HINDCOPPER:pe_ttm:1\">24.9</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 326
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, each in plain words; P/E here is market value over 4 quarters' profit.",
+   "body_html": "<dl><dt>Ore grade</dt><dd>How much copper a tonne of mined rock holds; Indian ore averaged 0.77% in FY22, so large tonnages are mined for little metal.</dd><dt>Copper concentrate</dt><dd>Crushed and processed ore with a much higher copper content, the input of a smelter.</dd><dt>Cathode</dt><dd>Refined copper plates of high purity, made in a refinery.</dd><dt>Continuous cast wire rod (CCWR)</dt><dd>Copper rod cast from cathode, which wire makers draw into wire.</dd><dt>Secondary copper</dt><dd>Copper made from scrap rather than from ore.</dd><dt>Apparent availability</dt><dd>IBM's measure of domestic use: refined copper production plus imports less exports.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Operating leverage</dt><dd>When costs are mostly fixed, a change in revenue moves profit by a larger share.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 152
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, results to Jul–Sep 2026; India's copper figures from IBM's Indian Minerals Yearbook 2022.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 5 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Copper, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 4 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 3 with a profit over the last four quarters in FinLit's results data; one-year return: the 4 with a price record). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures; EV/EBITDA is FinLit's figure of 10 Dec 2026 as carried in FinLit's report of 11 Dec 2026. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading. Hindalco Industries and Vedanta, which make copper, are classified elsewhere and are in no figure here.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Hindustan Copper's FY26 profit before tax of ₹1,233 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026; for Bhagyanagar India, Jul–Sep 2025 to Apr–Jun 2026, its latest four in FinLit's data), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for two companies the two differ by more than 2%: Hindustan Copper (3.6%) and Mardia Samyoung Capillary Tubes (−84.9%). Companies without four quarters of results have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 3 companies with those quarters: Hindustan Copper, Mardia Samyoung Capillary Tubes and Ndmetal Industries. Bhagyanagar India's latest quarter in FinLit's data is Apr–Jun 2026 and Onix Solar Energy has three quarters, so neither is in the sums. No company's results were left unstored when the fact file was built on 21 Dec 2026. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month. FinLit's report of 11 Dec 2026 covered one company, Hindustan Copper, so its totals differ from the 3-company sums here. The companies' statements, Hindustan Copper's shareholding at 30 Sep 2026, the Ministry of Mines' release of 15 May 2026 and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites the companies' filings and the official sources named.</p><p><b>Official figures.</b> India's copper ore, concentrate, cathode and refined copper figures, reserves, refined capacity, secondary copper and the world figures are from the Indian Bureau of Mines' Indian Minerals Yearbook 2022, Part II, chapter 5 (Copper), advance release of April 2024 (pages 2, 5, 10, 11 and 12), read on 22 Dec 2026 at 00:21 IST; its data years are FY21 and FY22 (provisional), the latest in FinLit's sources. No unlisted copper maker is profiled: the other smelters belong to listed groups, and an ICRA search for Bhagyanagar Copper Private Limited, a subsidiary of Bhagyanagar India, found no rationale on a host this report may use. ICRA's rationales for Hindustan Copper (29 Apr 2026 and 29 Sep 2026) were read but not used, because a rating rationale is a source for unlisted companies' figures only.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ibm.gov.in/writereaddata/files/1715685346664347e2b0816Copper_2022.pdf\">Indian Bureau of Mines</a>: Indian Minerals Yearbook 2022, Part II, Copper (advance release, Apr 2024), pages 2, 5, 10, 11 and 12</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries and wholesale price index, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Hindustan Copper results for Jul–Sep 2026, 11 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://mines.gov.in\">Ministry of Mines</a>: Hindustan Copper's FY26 results, 15 May 2026, as carried in FinLit's report of 11 Dec 2026</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Sector Pulse, 9 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> IBM names the refined copper producers and reports secondary copper from the organised sector, but FinLit holds no official share of organised against unorganised copper products makers</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the sub-industry's revenue between concentrate, cathode, wire rod and products for a recent year; IBM's split is for FY22 and in quantities only</li><li><b>Exports and imports:</b> IBM's yearbook in FinLit's sources gives refined copper trade for FY22 only in a table FinLit cannot read reliably, and FinLit does not yet hold DGCIS's current copper trade figures</li><li><b>Unit economics:</b> FinLit does not yet hold metal sold, realisation or EBITDA per tonne from the companies' filings; its KPI registry does not cover Copper yet</li><li><b>Working capital and cash conversion:</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Market-share moves:</b> The companies report different latest quarters (Bhagyanagar India's is Apr–Jun 2026) and their businesses differ, so FinLit's figures do not give a like-for-like change in shares of revenue</li><li><b>Unlisted and foreign-owned players:</b> The other copper smelters belong to listed groups in other sub-industries (Hindalco, Vedanta) and no unlisted copper smelter or refiner with figures was found on a source this report may use</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes:</b> FinLit's sources for this report name no central scheme for copper makers, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties:</b> FinLit's sources name copper import duties but give no rates in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>Currency and interest rates:</b> FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split power, fuel, staff or freight costs; IBM counts 2,931 workers a day in copper mines in FY22, but no cost series is in FinLit's sources</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Copper yet, so no per-company table of production, sales volume and realisation for five quarters can be shown; the fact file's kpis hold no rows for this family</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1318
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Copper is a soft, ductile metal"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A copper mine digs ore that holds very little metal"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the sub-industry's figures are mostly one company's"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the copper part of that"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Capital goods output rose 22.5% and core industries output 10.9% in October 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "It rose from 4,30,288 tonnes in FY21 to 5,14,545 tonnes in FY22"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "installed refined copper capacity of Hindustan Copper, Hindalco"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹1,175 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹1,199 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at 2 of the 3"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Combined revenue was ₹719 Cr, ₹700 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Hindustan Copper reported on 11 Nov 2026 revenue of ₹1,175 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "an ROE of 34.9% and an ROCE of 44.7%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Copper's ran at 39.3%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Copper's margin was 28.0% in FY22"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Copper's FY23 dip in revenue and profit"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices rose 12.29% in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Bhagyanagar's margin never rose above 5.4%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Hindustan Copper's plan to reach 12.2 million tonnes of ore a year costs about ₹7,189 Cr"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "has no debt (debt to equity 0.00)"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Hindustan Copper's stated plan is about ₹7,189 Cr of capital spending"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Hindustan Copper: 3.67 million tonnes in FY26"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "China made 10.49 million tonnes of refined copper in 2021"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The technology changes with these moves"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Hindustan Copper's Rakha mining lease in Jharkhand expired on 28.8.2021"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the government as promoter held 60.14% at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 7.08% (+2.02 points)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Hindustan Copper's operating profit rose 149.1% on revenue up 63.7%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "its revenue was ₹3 Cr that year and ₹74 Cr in FY26"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FY26 revenue was ₹165 Cr and net profit ₹31 Cr"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "IBM names the refined copper producers and reports secondary copper from the organised sector, but FinLit holds no official share of organised against unorganised copper products makers"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the sub-industry's revenue between concentrate, cathode, wire rod and products for a recent year; IBM's split is for FY22 and in quantities only"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "IBM's yearbook in FinLit's sources gives refined copper trade for FY22 only in a table FinLit cannot read reliably, and FinLit does not yet hold DGCIS's current copper trade figures"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold metal sold, realisation or EBITDA per tonne from the companies' filings; its KPI registry does not cover Copper yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "The companies report different latest quarters (Bhagyanagar India's is Apr–Jun 2026) and their businesses differ, so FinLit's figures do not give a like-for-like change in shares of revenue"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "The other copper smelters belong to listed groups in other sub-industries (Hindalco, Vedanta) and no unlisted copper smelter or refiner with figures was found on a source this report may use"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for copper makers, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources name copper import duties but give no rates in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, fuel, staff or freight costs; IBM counts 2,931 workers a day in copper mines in FY22, but no cost series is in FinLit's sources"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Copper yet, so no per-company table of production, sales volume and realisation for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  }
+ },
+ "standard": 2
+}

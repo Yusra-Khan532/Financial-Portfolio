@@ -1,0 +1,2241 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--plastic-products-consumer",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:44:00+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Plastic Products - Consumer",
+  "column": "basic_industry",
+  "value": "Plastic Products - Consumer",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Plastic%20Products%20-%20Consumer answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--plastic-products-consumer",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "rcplasto",
+    "name": "R C Plasto Tanks and Pipes Private Limited",
+    "cin": null,
+    "basic_industry": "Plastic Products - Consumer",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes roto-moulded and blow-moulded water tanks, PVC and HDPE pipes and fittings and drip irrigation systems at Nagpur, sold under the Plasto brand (CRISIL rating rationale, 18 Oct 2022).",
+    "aliases": [
+     "R C Plasto",
+     "RC Plasto",
+     "Plasto"
+    ],
+    "site": null
+   },
+   {
+    "key": "nationalplasto",
+    "name": "National Plasto Products Private Limited",
+    "cin": null,
+    "basic_industry": "Plastic Products - Consumer",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "With National Plasto Moulding forms the National group, which makes moulded plastic furniture such as tables, chairs and stools, with an established brand in East India (CRISIL rating rationale, 3 Mar 2021).",
+    "aliases": [
+     "National Plasto",
+     "National group"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "rcplasto",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 884.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+   },
+   {
+    "company": "rcplasto",
+    "measure": "revenue",
+    "label": "Operating income (standalone)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 784.22,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+   },
+   {
+    "company": "rcplasto",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (standalone)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 62.29,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+   },
+   {
+    "company": "rcplasto",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (standalone)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 76.41,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Operating income Rs crore 884.34 784.22 Reported profit after tax (PAT) Rs crore 62.29 76.41"
+   },
+   {
+    "company": "rcplasto",
+    "measure": "operating_margin",
+    "label": "Operating profitability margin",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 11.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "RCPL recorded total operating income and operating profitability margin of Rs.884 crore and 11.6% in fiscal 2022 vis-à-vis Rs.784 crore and 14.6%."
+   },
+   {
+    "company": "rcplasto",
+    "measure": "operating_margin",
+    "label": "Operating profitability margin",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 14.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "RCPL recorded total operating income and operating profitability margin of Rs.884 crore and 11.6% in fiscal 2022 vis-à-vis Rs.784 crore and 14.6%."
+   },
+   {
+    "company": "rcplasto",
+    "measure": "distributors",
+    "label": "Distributors",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 1500,
+    "unit": "distributors",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "The company has a wide network of over 1,500 distributors"
+   },
+   {
+    "company": "rcplasto",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 292.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Networth and gearing were Rs 292.0 crore and 0.1 time, respectively, as on March 31, 2022."
+   },
+   {
+    "company": "rcplasto",
+    "measure": "capex",
+    "label": "Capital spending over two fiscals",
+    "period": "FY21-FY22",
+    "period_end": "2022-03-31",
+    "value": 100,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/RCPlastoTanksandPipesPrivateLimited_October%2018,%202022_RR_277727.html",
+    "page": null,
+    "quote": "Capex of Rs 100 crore was undertaken during the last two fiscals"
+   },
+   {
+    "company": "nationalplasto",
+    "measure": "revenue",
+    "label": "Operating income (National group, combined)",
+    "period": "FY20",
+    "period_end": "2020-03-31",
+    "value": 145.28,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+    "page": null,
+    "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+   },
+   {
+    "company": "nationalplasto",
+    "measure": "revenue",
+    "label": "Operating income (National group, combined)",
+    "period": "FY19",
+    "period_end": "2019-03-31",
+    "value": 134.66,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+    "page": null,
+    "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+   },
+   {
+    "company": "nationalplasto",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (National group, combined)",
+    "period": "FY20",
+    "period_end": "2020-03-31",
+    "value": 1.25,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+    "page": null,
+    "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+   },
+   {
+    "company": "nationalplasto",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (National group, combined)",
+    "period": "FY19",
+    "period_end": "2019-03-31",
+    "value": 1.35,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+    "page": null,
+    "quote": "Operating income Rs crore 145.28 134.66 Reported profit after tax Rs crore 1.25 1.35"
+   },
+   {
+    "company": "nationalplasto",
+    "measure": "raw_material_share",
+    "label": "Raw material cost as a share of operating income",
+    "period": "FY20",
+    "period_end": "2020-03-31",
+    "value": 70,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NationalPlastoProductsPrivateLimited_March%2003,%202021_RR_264873.html",
+    "page": null,
+    "quote": "Raw material cost accounts for 70% of the operating income"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 13,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 15834,
+  "total_value_text": "15,834",
+  "top5_share_pct": 95.4,
+  "top10_share_pct": 99.7,
+  "median_pe": 24.8,
+  "median_pb": 2.3,
+  "median_roe": 10.8,
+  "median_roce": 13.0,
+  "median_operating_margin": 7.4,
+  "median_sales_cagr": 12.6,
+  "median_profit_cagr": 5.8,
+  "median_return_1y": -25.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 55.1,
+  "with_pe_ttm": 3,
+  "rose_1y": 2,
+  "fell_1y": 4,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 9,
+   "revenue": [
+    2031.0,
+    2047.2,
+    1990.2,
+    2086.0,
+    2289.2
+   ],
+   "net_profit": [
+    -56.4,
+    3.9,
+    -60.3,
+    22.3,
+    71.7
+   ],
+   "revenue_text": [
+    "2,031",
+    "2,047",
+    "1,990",
+    "2,086",
+    "2,289"
+   ],
+   "net_profit_text": [
+    "−56",
+    "4",
+    "−60",
+    "22",
+    "72"
+   ],
+   "revenue_yoy_pct": 12.7,
+   "revenue_qoq_pct": 9.7,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": 221.5,
+   "op_margin_pct": [
+    3.3,
+    3.4,
+    3.3,
+    6.7,
+    7.1
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 4,
+  "no_longer_listed": [
+   {
+    "symbol": "WIMPLAST",
+    "into": "",
+    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
+ },
+ "companies": [
+  {
+   "symbol": "SAFARI",
+   "isin": "INE429E01023",
+   "name": "Safari Industries (India) Ltd",
+   "market_cap": 8537.29,
+   "pe": 55.06,
+   "pb": 7.13,
+   "roe": 12.96,
+   "roce": 16.08,
+   "dividend_yield": 0.23,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 44.23,
+   "profit_cagr": null,
+   "operating_margin": 9.47,
+   "return_1y": -20.7,
+   "ret_3m": 16.06,
+   "ret_6m": 4.94,
+   "pct_from_high": 24.6,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "8,537",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": 155.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 55.07,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 53.9
+  },
+  {
+   "symbol": "VIPIND",
+   "isin": "INE054A01027",
+   "name": "VIP Industries Ltd",
+   "market_cap": 3205.34,
+   "pe": null,
+   "pb": 15.32,
+   "roe": -127.49,
+   "roce": -39.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.45,
+   "sales_cagr": 24.61,
+   "profit_cagr": 28.23,
+   "operating_margin": -15.89,
+   "return_1y": -35.36,
+   "ret_3m": -24.56,
+   "ret_6m": -29.09,
+   "pct_from_high": 48.3,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "3,205",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": -265.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.2
+  },
+  {
+   "symbol": "NILKAMAL",
+   "isin": "INE310A01015",
+   "name": "Nilkamal Ltd",
+   "market_cap": 2603.39,
+   "pe": 16.55,
+   "pb": 1.6,
+   "roe": 9.69,
+   "roce": 12.17,
+   "dividend_yield": 1.15,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 12.55,
+   "profit_cagr": 0.46,
+   "operating_margin": 6.62,
+   "return_1y": 24.35,
+   "ret_3m": -7.57,
+   "ret_6m": 34.28,
+   "pct_from_high": 23.6,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "2,603",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": 158.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.39,
+   "pe_stored_vs_ttm_pct": 1.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.4
+  },
+  {
+   "symbol": "544670",
+   "isin": "INE1IJQ01026",
+   "name": "Bai-kakaji Polymers Ltd",
+   "market_cap": 428.09,
+   "pe": 14.39,
+   "pb": 2.44,
+   "roe": 15.35,
+   "roce": 23.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 8.12,
+   "return_1y": null,
+   "ret_3m": -28.0,
+   "ret_6m": 6.82,
+   "pct_from_high": 39.19,
+   "sector": "Consumer Durables",
+   "market_cap_text": "428",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "ESFL",
+   "isin": "INE0ITO01014",
+   "name": "Essen Speciality Films Ltd",
+   "market_cap": 329.85,
+   "pe": null,
+   "pb": 2.25,
+   "roe": -7.45,
+   "roce": -7.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.41,
+   "sales_cagr": 10.61,
+   "profit_cagr": null,
+   "operating_margin": -9.5,
+   "return_1y": -30.37,
+   "ret_3m": -15.01,
+   "ret_6m": -9.31,
+   "pct_from_high": 50.29,
+   "sector": "Consumer Durables",
+   "market_cap_text": "330",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": -10.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.1
+  },
+  {
+   "symbol": "544812",
+   "isin": "INE226801012",
+   "name": "Atharva Poly-plast Ltd",
+   "market_cap": 219.05,
+   "pe": 33.0,
+   "pb": 11.19,
+   "roe": 33.04,
+   "roce": 40.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 5.12,
+   "profit_cagr": 108.87,
+   "operating_margin": 13.16,
+   "return_1y": null,
+   "ret_3m": 17.08,
+   "ret_6m": null,
+   "pct_from_high": 25.69,
+   "sector": "Consumer Durables",
+   "market_cap_text": "219",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "PILITA",
+   "isin": "INE600A01035",
+   "name": "PIL Italica Lifestyle Ltd",
+   "market_cap": 166.62,
+   "pe": 71.7,
+   "pb": 2.0,
+   "roe": 2.72,
+   "roce": 5.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.24,
+   "sales_cagr": 14.64,
+   "profit_cagr": 3.93,
+   "operating_margin": 4.76,
+   "return_1y": -30.52,
+   "ret_3m": -4.14,
+   "ret_6m": -11.7,
+   "pct_from_high": 43.28,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "167",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": 2.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 72.76,
+   "pe_stored_vs_ttm_pct": -1.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "530589",
+   "isin": "INE573B01016",
+   "name": "Prima Plastics Ltd",
+   "market_cap": 128.66,
+   "pe": 5.71,
+   "pb": 0.69,
+   "roe": 11.99,
+   "roce": 13.74,
+   "dividend_yield": 1.71,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 6.07,
+   "profit_cagr": 5.84,
+   "operating_margin": 15.46,
+   "return_1y": 4.41,
+   "ret_3m": -18.0,
+   "ret_6m": 5.23,
+   "pct_from_high": 25.49,
+   "sector": "Consumer Durables",
+   "market_cap_text": "129",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "TOKYOPLAST",
+   "isin": "INE932C01012",
+   "name": "Tokyo Plast International Ltd",
+   "market_cap": 95.96,
+   "pe": null,
+   "pb": 1.59,
+   "roe": -4.43,
+   "roce": 0.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.86,
+   "sales_cagr": 8.4,
+   "profit_cagr": 39.16,
+   "operating_margin": 0.62,
+   "return_1y": -6.19,
+   "ret_3m": 33.47,
+   "ret_6m": 17.88,
+   "pct_from_high": 15.83,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "96",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": -2.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "AVROIND",
+   "isin": "INE652Z01025",
+   "name": "AVRO India Ltd",
+   "market_cap": 67.76,
+   "pe": 15.48,
+   "pb": 0.74,
+   "roe": 4.74,
+   "roce": 7.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 6.45,
+   "return_1y": -53.8,
+   "ret_3m": -35.64,
+   "ret_6m": -50.82,
+   "pct_from_high": 68.32,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "68",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": 4.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.44,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "PEARLPOLY",
+   "isin": "INE844A01013",
+   "name": "Pearl Polymers Ltd",
+   "market_cap": 22.49,
+   "pe": null,
+   "pb": 0.79,
+   "roe": -17.92,
+   "roce": -17.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -29.32,
+   "profit_cagr": -14.73,
+   "operating_margin": -23.47,
+   "return_1y": -34.3,
+   "ret_3m": -19.54,
+   "ret_6m": -27.59,
+   "pct_from_high": 51.42,
+   "sector": "Plastic Products - Consumer",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": -5.25,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "NIRAJISPAT",
+   "isin": "INE326T01011",
+   "name": "Niraj Ispat Industries Ltd",
+   "market_cap": 15.84,
+   "pe": 10.47,
+   "pb": 0.96,
+   "roe": 9.14,
+   "roce": 9.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 0.33,
+   "profit_cagr": 36.18,
+   "operating_margin": 39.55,
+   "return_1y": 24.02,
+   "ret_3m": -38.11,
+   "ret_6m": 22.37,
+   "pct_from_high": 38.55,
+   "sector": "Consumer Durables",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": 1.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.35,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543656",
+   "isin": "INE0MXP01015",
+   "name": "Technopack Polymers Ltd",
+   "market_cap": 13.82,
+   "pe": 8.59,
+   "pb": 0.6,
+   "roe": 6.92,
+   "roce": 9.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": -10.1,
+   "profit_cagr": -20.08,
+   "operating_margin": 16.89,
+   "return_1y": -48.84,
+   "ret_3m": -24.86,
+   "ret_6m": 6.84,
+   "pct_from_high": 32.63,
+   "sector": "Consumer Durables",
+   "market_cap_text": "14",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Plastic Products - Consumer",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SAFARI",
+   "name": "Safari Industries (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    533.5,
+    512.4,
+    473.3,
+    588.6,
+    582.2
+   ],
+   "operating_profit": [
+    74.0,
+    55.7,
+    61.8,
+    75.4,
+    59.7
+   ],
+   "net_profit": [
+    46.5,
+    32.9,
+    37.5,
+    47.8,
+    36.9
+   ],
+   "other_income": [
+    5.8,
+    6.1,
+    7.1,
+    7.2,
+    7.2
+   ],
+   "total_income": [
+    539.3,
+    518.5,
+    480.4,
+    595.8,
+    589.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.1,
+   "revenue_qoq_pct": -1.1,
+   "net_profit_yoy_pct": -20.6,
+   "op_margin_pct": [
+    13.9,
+    10.9,
+    13.1,
+    12.8,
+    10.3
+   ],
+   "revenue_text": [
+    "534",
+    "512",
+    "473",
+    "589",
+    "582"
+   ],
+   "net_profit_text": [
+    "47",
+    "33",
+    "37",
+    "48",
+    "37"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "7",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "539",
+    "518",
+    "480",
+    "596",
+    "589"
+   ],
+   "total_income_yoy_pct": 9.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    706,
+    1212,
+    1550,
+    1772,
+    2047
+   ],
+   "net_profit_yearly": [
+    22,
+    125,
+    176,
+    143,
+    168
+   ],
+   "operating_profit_yearly": [
+    55,
+    197,
+    278,
+    225,
+    271
+   ],
+   "op_margin_yearly_pct": [
+    7.8,
+    16.2,
+    17.9,
+    12.7,
+    13.2
+   ],
+   "revenue_cagr_4y_pct": 30.5,
+   "ttm_net_profit": 155.04,
+   "pe_ttm": 55.07
+  },
+  {
+   "symbol": "VIPIND",
+   "name": "VIP Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    406.3,
+    454.1,
+    436.2,
+    578.4,
+    468.1
+   ],
+   "operating_profit": [
+    -106.4,
+    -76.8,
+    -82.2,
+    -11.1,
+    -33.0
+   ],
+   "net_profit": [
+    -143.1,
+    -52.9,
+    -128.9,
+    -53.6,
+    -30.5
+   ],
+   "other_income": [
+    10.7,
+    3.3,
+    3.7,
+    4.1,
+    6.2
+   ],
+   "total_income": [
+    417.1,
+    457.4,
+    439.9,
+    582.4,
+    474.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.2,
+   "revenue_qoq_pct": -19.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -26.2,
+    -16.9,
+    -18.8,
+    -1.9,
+    -7.1
+   ],
+   "revenue_text": [
+    "406",
+    "454",
+    "436",
+    "578",
+    "468"
+   ],
+   "net_profit_text": [
+    "−143",
+    "−53",
+    "−129",
+    "−54",
+    "−31"
+   ],
+   "other_income_text": [
+    "11",
+    "3",
+    "4",
+    "4",
+    "6"
+   ],
+   "total_income_text": [
+    "417",
+    "457",
+    "440",
+    "582",
+    "474"
+   ],
+   "total_income_yoy_pct": 13.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1290,
+    2082,
+    2245,
+    2178,
+    1858
+   ],
+   "net_profit_yearly": [
+    67,
+    152,
+    54,
+    -69,
+    -338
+   ],
+   "operating_profit_yearly": [
+    144,
+    314,
+    194,
+    82,
+    -241
+   ],
+   "op_margin_yearly_pct": [
+    11.2,
+    15.1,
+    8.6,
+    3.8,
+    -13.0
+   ],
+   "revenue_cagr_4y_pct": 9.6,
+   "ttm_net_profit": -265.85,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NILKAMAL",
+   "name": "Nilkamal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    967.7,
+    962.0,
+    965.2,
+    819.7,
+    1125.8
+   ],
+   "operating_profit": [
+    85.3,
+    89.6,
+    96.0,
+    74.6,
+    134.7
+   ],
+   "net_profit": [
+    33.6,
+    25.3,
+    41.5,
+    24.3,
+    67.8
+   ],
+   "other_income": [
+    3.3,
+    3.5,
+    3.8,
+    4.5,
+    3.6
+   ],
+   "total_income": [
+    971.0,
+    965.5,
+    969.0,
+    824.2,
+    1129.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.3,
+   "revenue_qoq_pct": 37.3,
+   "net_profit_yoy_pct": 101.8,
+   "op_margin_pct": [
+    8.8,
+    9.3,
+    9.9,
+    9.1,
+    12.0
+   ],
+   "revenue_text": [
+    "968",
+    "962",
+    "965",
+    "820",
+    "1,126"
+   ],
+   "net_profit_text": [
+    "34",
+    "25",
+    "42",
+    "24",
+    "68"
+   ],
+   "other_income_text": [
+    "3",
+    "4",
+    "4",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "971",
+    "966",
+    "969",
+    "824",
+    "1,129"
+   ],
+   "total_income_yoy_pct": 16.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2730,
+    3131,
+    3196,
+    3313,
+    3778
+   ],
+   "net_profit_yearly": [
+    83,
+    134,
+    122,
+    106,
+    116
+   ],
+   "operating_profit_yearly": [
+    221,
+    308,
+    290,
+    282,
+    329
+   ],
+   "op_margin_yearly_pct": [
+    8.1,
+    9.8,
+    9.1,
+    8.5,
+    8.7
+   ],
+   "revenue_cagr_4y_pct": 8.5,
+   "ttm_net_profit": 158.86,
+   "pe_ttm": 16.39
+  },
+  {
+   "symbol": "544670",
+   "name": "Bai-kakaji Polymers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    365
+   ],
+   "net_profit_yearly": [
+    27
+   ],
+   "operating_profit_yearly": [
+    49
+   ],
+   "op_margin_yearly_pct": [
+    13.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ESFL",
+   "name": "Essen Speciality Films Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    48.4,
+    41.4,
+    32.1,
+    31.6,
+    28.9
+   ],
+   "operating_profit": [
+    9.4,
+    -1.1,
+    -11.4,
+    0.6,
+    0.6
+   ],
+   "net_profit": [
+    5.2,
+    -2.2,
+    -8.8,
+    0.4,
+    -0.3
+   ],
+   "other_income": [
+    0.0,
+    0.3,
+    0.5,
+    0.6,
+    0.1
+   ],
+   "total_income": [
+    48.4,
+    41.7,
+    32.6,
+    32.3,
+    29.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -40.2,
+   "revenue_qoq_pct": -8.7,
+   "net_profit_yoy_pct": -105.4,
+   "op_margin_pct": [
+    19.5,
+    -2.6,
+    -35.5,
+    1.8,
+    2.0
+   ],
+   "revenue_text": [
+    "48",
+    "41",
+    "32",
+    "32",
+    "29"
+   ],
+   "net_profit_text": [
+    "5",
+    "−2",
+    "−9",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "48",
+    "42",
+    "33",
+    "32",
+    "29"
+   ],
+   "total_income_yoy_pct": -40.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    120,
+    145,
+    173,
+    163
+   ],
+   "net_profit_yearly": [
+    14,
+    14,
+    12,
+    -4
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    21,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    12.2,
+    0.3
+   ],
+   "ttm_net_profit": -10.92,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544812",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "PILITA",
+   "name": "PIL Italica Lifestyle Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    27.6,
+    29.8,
+    26.8,
+    16.7,
+    28.2
+   ],
+   "operating_profit": [
+    2.0,
+    1.9,
+    2.3,
+    1.1,
+    1.1
+   ],
+   "net_profit": [
+    1.1,
+    0.7,
+    1.1,
+    0.2,
+    0.3
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.2
+   ],
+   "total_income": [
+    27.8,
+    29.9,
+    27.0,
+    16.8,
+    28.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.2,
+   "revenue_qoq_pct": 69.1,
+   "net_profit_yoy_pct": -73.9,
+   "op_margin_pct": [
+    7.4,
+    6.4,
+    8.5,
+    6.3,
+    3.9
+   ],
+   "revenue_text": [
+    "28",
+    "30",
+    "27",
+    "17",
+    "28"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "28",
+    "30",
+    "27",
+    "17",
+    "28"
+   ],
+   "total_income_yoy_pct": 2.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68,
+    85,
+    97,
+    100,
+    108
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    5,
+    5,
+    4
+   ],
+   "operating_profit_yearly": [
+    5,
+    6,
+    8,
+    9,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    6.7,
+    6.8,
+    8.3,
+    9.3,
+    8.3
+   ],
+   "revenue_cagr_4y_pct": 12.5,
+   "ttm_net_profit": 2.29,
+   "pe_ttm": 72.76
+  },
+  {
+   "symbol": "530589",
+   "error": "HTTPError"
+  },
+  {
+   "symbol": "TOKYOPLAST",
+   "name": "Tokyo Plast International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    21.1,
+    17.1,
+    22.9,
+    19.8,
+    20.3
+   ],
+   "operating_profit": [
+    2.2,
+    1.5,
+    1.7,
+    1.1,
+    -0.6
+   ],
+   "net_profit": [
+    0.6,
+    -0.1,
+    0.0,
+    -0.2,
+    -2.4
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    21.1,
+    17.1,
+    22.9,
+    19.8,
+    20.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.8,
+   "revenue_qoq_pct": 2.3,
+   "net_profit_yoy_pct": -471.9,
+   "op_margin_pct": [
+    10.3,
+    9.0,
+    7.5,
+    5.5,
+    -2.9
+   ],
+   "revenue_text": [
+    "21",
+    "17",
+    "23",
+    "20",
+    "20"
+   ],
+   "net_profit_text": [
+    "1",
+    "−0",
+    "0",
+    "−0",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "21",
+    "17",
+    "23",
+    "20",
+    "20"
+   ],
+   "total_income_yoy_pct": -3.8,
+   "years": [
+    "FY20",
+    "FY21",
+    "FY22",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61,
+    63,
+    80,
+    72,
+    79
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    4,
+    7,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    6.3,
+    5.7,
+    5.0,
+    9.1,
+    8.8
+   ],
+   "revenue_cagr_4y_pct": 6.8,
+   "ttm_net_profit": -2.67,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AVROIND",
+   "name": "AVRO India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20.9,
+    24.9,
+    27.2,
+    25.3,
+    29.5
+   ],
+   "operating_profit": [
+    0.9,
+    0.5,
+    0.7,
+    0.1,
+    1.7
+   ],
+   "net_profit": [
+    1.2,
+    1.4,
+    1.0,
+    0.7,
+    1.4
+   ],
+   "other_income": [
+    1.9,
+    2.9,
+    2.6,
+    2.1,
+    1.9
+   ],
+   "total_income": [
+    22.8,
+    27.9,
+    29.8,
+    27.4,
+    31.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.2,
+   "revenue_qoq_pct": 16.5,
+   "net_profit_yoy_pct": 12.4,
+   "op_margin_pct": [
+    4.4,
+    2.1,
+    2.4,
+    0.4,
+    5.7
+   ],
+   "revenue_text": [
+    "21",
+    "25",
+    "27",
+    "25",
+    "30"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "23",
+    "28",
+    "30",
+    "27",
+    "31"
+   ],
+   "total_income_yoy_pct": 37.5,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    95
+   ],
+   "net_profit_yearly": [
+    5
+   ],
+   "operating_profit_yearly": [
+    3
+   ],
+   "op_margin_yearly_pct": [
+    3.6
+   ],
+   "ttm_net_profit": 4.39,
+   "pe_ttm": 15.44
+  },
+  {
+   "symbol": "PEARLPOLY",
+   "name": "Pearl Polymers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.5,
+    4.7,
+    5.6,
+    5.0,
+    5.0
+   ],
+   "operating_profit": [
+    -1.5,
+    -1.5,
+    -3.0,
+    -1.4,
+    -1.4
+   ],
+   "net_profit": [
+    -1.9,
+    -1.6,
+    -4.1,
+    2.4,
+    -1.9
+   ],
+   "other_income": [
+    -0.3,
+    -0.0,
+    -1.1,
+    3.9,
+    -0.3
+   ],
+   "total_income": [
+    4.2,
+    4.7,
+    4.5,
+    8.9,
+    4.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.3,
+   "revenue_qoq_pct": -0.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -32.4,
+    -31.1,
+    -53.1,
+    -27.2,
+    -28.5
+   ],
+   "revenue_text": [
+    "4",
+    "5",
+    "6",
+    "5",
+    "5"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−2",
+    "−4",
+    "2",
+    "−2"
+   ],
+   "other_income_text": [
+    "−0",
+    "−0",
+    "−1",
+    "4",
+    "−0"
+   ],
+   "total_income_text": [
+    "4",
+    "5",
+    "4",
+    "9",
+    "5"
+   ],
+   "total_income_yoy_pct": 13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    14,
+    17,
+    16,
+    22,
+    20
+   ],
+   "net_profit_yearly": [
+    22,
+    -8,
+    1,
+    -5,
+    -5
+   ],
+   "operating_profit_yearly": [
+    -62,
+    -10,
+    -7,
+    -8,
+    -7
+   ],
+   "op_margin_yearly_pct": [
+    -442.7,
+    -57.1,
+    -42.5,
+    -36.1,
+    -37.2
+   ],
+   "revenue_cagr_4y_pct": 8.9,
+   "ttm_net_profit": -5.25,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NIRAJISPAT",
+   "name": "Niraj Ispat Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.0,
+    0.8,
+    0.9,
+    0.9,
+    1.2
+   ],
+   "operating_profit": [
+    0.3,
+    0.2,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "net_profit": [
+    0.4,
+    0.4,
+    0.4,
+    0.3,
+    0.4
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "total_income": [
+    1.3,
+    1.2,
+    1.3,
+    1.3,
+    1.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.4,
+   "revenue_qoq_pct": 30.3,
+   "net_profit_yoy_pct": 2.3,
+   "op_margin_pct": [
+    27.6,
+    26.6,
+    22.5,
+    5.6,
+    19.8
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "total_income_yoy_pct": 17.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5,
+    6,
+    3,
+    4,
+    4
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    1,
+    2,
+    0,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    16.0,
+    30.5,
+    14.1,
+    24.2,
+    25.1
+   ],
+   "revenue_cagr_4y_pct": -7.1,
+   "ttm_net_profit": 1.53,
+   "pe_ttm": 10.35
+  },
+  {
+   "symbol": "543656",
+   "name": "Technopack Polymers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    13,
+    17,
+    8
+   ],
+   "net_profit_yearly": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    4,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    31.3,
+    29.6,
+    23.4,
+    34.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "14 listed companies; FinLit covers 2, worth ₹0.11 lakh Cr. Both luggage makers grew revenue in Jul–Sep 2026; Safari's profit fell 21% on costs, and VIP's loss narrowed sharply. The median stock trades at 49.3× earnings and is down 33% in a year.",
+     "text": "Companies 14 2 with full data Total market value ₹11,074 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −20.7% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 49.3× Companies with a profit Median 1-year move −33.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "VIP's revenue grew 15% and its loss shrank to ₹31 Cr from ₹143 Cr; Safari grew 9% but its profit fell 21% as costs rose.",
+     "text": "5 Nov Safari Industries : revenue ₹582 Cr (+9.1%); operating profit ₹60 Cr (−19%); profit ₹36.9 Cr (−21.3%). The board approved an expansion. 12 Nov VIP Industries : revenue ₹468 Cr (+15.2%), its fastest growth in over two years; loss ₹30.5 Cr against ₹143 Cr a year earlier. 12 Nov VIP's operating loss narrowed to ₹27 Cr from ₹96 Cr, and its gross margin rose to 44% from 39% in Apr–Jun."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of plastic consumer goods: in FinLit, the two big listed luggage brands.",
+     "text": "Safari and VIP make suitcases, backpacks and travel bags; most sales are now hard luggage i . VIP sells VIP, Skybags and Aristocrat; Safari sells Safari, Genie and Urban Jungle. Demand follows travel and weddings. Nilkamal, which makes plastic furniture and storage, has no sub-industry in FinLit. Who does what Company What it does Safari Industries (India) Luggage and backpacks VIP Industries Luggage and backpacks"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Two luggage makers make up this group. Safari is larger by market value and profitable; VIP is still losing money but grew faster in Jul–Sep 2026.",
+     "text": "By what they make Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Luggage and bags Safari Industries (India) , VIP Industries ₹0.11 lakh Cr +11.7% ₹6 Cr −20.7% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Luggage makers, Jul–Sep 2026, as reported Company Revenue Profit or loss What drove it Reported Safari Industries ₹582 Cr, +9.1% ₹36.9 Cr, −21.3% Costs up; operating profit −19% 5 Nov VIP Industries ₹468 Cr, +15.2% Loss ₹30.5 Cr (₹143 Cr loss a year earlier) New launches; gross margin up 12 Nov Nilkamal +16.3% (FinLit) ₹68 Cr, +101.8% (FinLit) Plastic furniture and storage; no sub-industry in FinLit FinLit Sources: company results, Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer durables output rose 21.4% in October 2026; luggage sales follow travel, weddings and festive gifting.",
+     "text": "Measure Latest Period What it tells you Consumer durables output (IIP) +21.4% Oct 2026 Weak base a year ago Retail inflation (CPI) 6.09% Oct 2026 Household budgets Safari revenue +9.1% Jul–Sep 2026 Slower than Apr–Jun VIP revenue +15.2% Jul–Sep 2026 +3% in Apr–Jun Safari revenue, Apr–Sep ₹1,171 Cr (+10%) Apr–Sep 2026 Half-year Sources: MoSPI ; MoSPI ; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Luggage makers earn a brand margin over plastic resin and factory costs; hard luggage i is made in-house, so scale and capacity use matter.",
+     "text": "Brands. Premium, mid-market and value ranges. Raw materials. Polycarbonate and polypropylene resin. Channels. Shops, malls, airports and online marketplaces. Discounting. Online price wars squeeze margins."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a luggage company",
+     "lead": "Read revenue growth, gross margin, operating margin and advertising spend first; VIP's operating loss is the number to watch.",
+     "text": "Check What it tells you Revenue growth Demand and share Gross margin Pricing against resin costs Operating margin Efficiency Advertising Cost of share Channel mix Online discounts Median P/E here is 49.3×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 40.1% below its high and moved −11.3% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −40.1% Latest price Median 3-month move −11.3% Weekly closes Value-weighted 3 months −6.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can VIP reach break-even? Its operating loss narrowed to ₹27 Cr from ₹96 Cr, and the company says it is focused on breaking even.",
+     "text": "Supporting Pressuring VIP revenue +15% Still loss-making Safari profitable Safari profit −21% Travel demand Online price wars What would answer it: VIP's operating result in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 11.7% and net profit fell 20.7%. Profit grew at 0 of 2; the median company's sales grew 12.2%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +11.7% ₹1,050 Cr combined Net profit −20.7% ₹37 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Safari Industries (India) ₹582 Cr +9.1% – 10.3% ₹37 Cr −20.6% VIP Industries ₹468 Cr +15.2% – -7.1% ₹−31 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. VIP lost ₹143 Cr in Jul–Sep 2025, and FinLit does not store year-ago losses, so it shows no profit change for VIP."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Safari Industries (India) is the largest at ₹7,789 Cr, 70% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Safari Industries (India) Luggage and backpacks 7,789 49.3× 13.0% +9.1% −34.1% VIP Industries Luggage and backpacks 3,285 – -127.5% +15.2% −32.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.1% (−1.63 pts in a year) and domestic institutions 25.0% (+1.86 pts); promoters hold 44.0%.",
+     "text": "Foreign institutions 9.1% −1.63 pts in a year Domestic institutions 25.0% +1.86 pts in a year Promoters 44.0% −2.34 pts in a year Over the year, cut most at VIP Industries (−2.30 pts); domestic institutions added most at Safari Industries (India) (+2.44 pts). Company Promoter Change Foreign Change Domestic Change Safari Industries (India) 44.70% −0.21 pts 10.95% −1.35 pts 28.55% +2.44 pts VIP Industries 42.35% −7.38 pts 4.65% −2.30 pts 16.55% +0.50 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Quality rules, GST and air travel shape luggage demand.",
+     "text": "Rule What it does Source Standards Quality rules for consumer goods. BIS Tax GST rates on consumer goods. GST rates (PIB) Air travel Monthly passenger data. DGCA Industrial output Monthly IIP. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price wars, resin costs and weaker travel would show first.",
+     "text": "Risk The number that would show it early Discounting Margins Resin prices Gross margin Travel demand Volumes Imports Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 14 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Safari do in Jul–Sep 2026? Revenue +9.1% to ₹582 Cr; profit −21.3% to ₹36.9 Cr. Is VIP still losing money? Yes, but less: a loss of ₹30.5 Cr against ₹143 Cr a year earlier. What is hard luggage? Suitcases with a rigid plastic shell."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 BIS Safari Industries and VIP Industries results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +11.7%, profit −20.7%. Source: FinLit. Safari. Profit −21.3%. Source: Safari Industries. VIP. Loss ₹30.5 Cr against ₹143 Cr. Source: VIP Industries. Durables. Output +21.4% in October. Source: MoSPI. Valuation. Median P/E 49.3×; median one-year return −33.5%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +11.7%, net profit −20.7% on a year earlier, across 2 companies.",
+     "text": "Revenue ₹1,050 Cr +11.7% YoY Net profit ₹37 Cr −20.7% YoY Profit grew at 0 of 2 Year on year In a loss 1 of 2 Jul–Sep 2026 FinLit quarterly results data. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from -127.5% to 13.0%, median -57.3%; median P/E 49.3×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Safari Industries (India) 7,789 49.3× 6.38× 27.8× 13.0% 16.1% 0.03 13.2% 44.2% −34.1% VIP Industries 3,285 – 15.90× – -127.5% -39.0% 2.45 -13.0% 24.6% −32.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹3,905 Cr of annual revenue. Safari Industries (India) sells the most (52%).",
+     "text": "Safari and VIP compete with Samsonite and American Tourister, Mokobara, online brands and imports. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Safari Industries (India) 2,047 52.4% 168 8.2% 16.1% 44.2% VIP Industries 1,858 47.6% −338 -18.2% -39.0% 24.6% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 1 companies with a figure hold more cash than debt; median debt is 1.24× equity.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Safari Industries (India) 0.03× Net cash 16.1% 13.0% VIP Industries 2.45× – -39.0% -127.5% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "VIP grew 15% and Safari 9%: travel, weddings, pricing and resin costs drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Travel Air and rail Steady Weddings and gifting Festive season Seasonal Pricing Online discounts Pressure Resin Raw material Costs"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Neither company gave numeric guidance; VIP says it is focused on breaking even.",
+     "text": "Company What management said When VIP Industries Sharp focus on break-even; new launches across VIP, Skybags and Aristocrat. Results, 12 Nov 2026 Safari Industries Board approved an expansion; no numeric guidance. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 49.3×, median P/B 11.14×, median EV/EBITDA 27.8×. Lowest P/B: Safari Industries (India) (6.38×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Safari Industries (India) 49.3× 6.38× 27.8× 0.25% VIP Industries – 15.90× – 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.1% (−1.63 pts in a year) and domestic institutions 25.0% (+1.86 pts); promoters hold 44.0%.",
+     "text": "Over the year, cut most at VIP Industries (−2.30 pts); domestic institutions added most at Safari Industries (India) (+2.44 pts). Company Promoter Change Foreign Change Domestic Change Safari Industries (India) 44.70% −0.21 pts 10.95% −1.35 pts 28.55% +2.44 pts VIP Industries 42.35% −7.38 pts 4.65% −2.30 pts 16.55% +0.50 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Safari Industries (India) holds 70% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Safari Industries (India) 7,789 70.3% ₹2,047 Cr VIP Industries 3,285 29.7% ₹1,858 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −11.3%; over a year −33.5%, against −33.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Safari Industries (India) +24.2% +1.9% −34.1% −33.2% VIP Industries −4.5% −24.5% −32.8% −47.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Safari Industries (India) ₹7,789 Cr Luggage and backpacks Jul–Sep 2026: revenue ₹582 Cr ( +9.1% ), operating profit ₹60 Cr (–), net profit ₹37 Cr ( −20.6% ). P/E 49.3×, ROE 13.0%, debt/equity 0.03, 1 year −34.1% . Open the company report VIP Industries ₹3,285 Cr Luggage and backpacks Jul–Sep 2026: revenue ₹468 Cr ( +15.2% ), operating profit ₹−33 Cr (–), net profit ₹−31 Cr. P/E –, ROE -127.5%, debt/equity 2.45, 1 year −32.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Price wars, resin costs and weaker travel would show first.",
+     "text": "Risk Most exposed Why Discounting Companies here Margins Resin prices Companies here Gross margin Travel demand Companies here Volumes Imports Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "VIP grew 15% and Safari 9% in Jul–Sep 2026; profits now depend on resisting online discounts.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Hard luggage i Travel Discounting Volumes Backpacks Students, offices Competition Growth Premium ranges Brands Imports Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: industrial output for November around 12 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 12 Jan 2027 Industrial output (IIP) for November · MoSPI Consumer durables output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Safari do in Jul–Sep 2026? Revenue +9.1% to ₹582 Cr; profit −21.3% to ₹36.9 Cr. Is VIP still losing money? Yes, but less: a loss of ₹30.5 Cr against ₹143 Cr a year earlier. What is hard luggage? Suitcases with a rigid plastic shell."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Hard luggage Suitcases with a rigid shell of polycarbonate or polypropylene; most of the market has moved to it from soft fabric bags."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 14 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 BIS Safari Industries and VIP Industries results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

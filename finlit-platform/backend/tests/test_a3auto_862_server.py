@@ -36,11 +36,31 @@ def test_the_packaged_ranking_is_a3_rankings_order():
     assert len([r for r in rows if r[1] != "auto"]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
 
 
-def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
-    q = queue.queue()
-    assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
+BEFORE_EXTRA = queue.SESSION_HOLDS[:2]   # the holds before the A3-extra ranks were claimed (21 Dec 2026, 22:08 UTC): a fixed state for the queue tests
+
+
+def _not_yet_deep(monkeypatch, *doc_ids):
+    """The queue as it was before these docs' reports reached main: the sessions keep landing reports, so a rank's reason must be checked in
+    a fixed state, never in whatever main holds today (a held rank whose report merges reads \"on main\" instead; both keep it out)."""
+    deep = set(pack.deep_ids()) - set(doc_ids)
+    rows = [dict(r, status="") if r["doc_id"] in doc_ids else r for r in queue.ranking()]
+    monkeypatch.setattr(queue.pack, "deep_ids", lambda: sorted(deep))
+    monkeypatch.setattr(queue, "ranking", lambda: rows)
+
+
+def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch):
+    assert queue.queue() == [] or all(r["rank"] < 228 for r in queue.queue())   # every A3-extra rank is a session's now
+    q = queue.queue(holds=BEFORE_EXTRA)
+    assert q and all(not queue.session_holds(r, holds=BEFORE_EXTRA) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
     assert all((r["queue"] == "odd" and r["rank"] > 143) or r["queue"] == "auto" for r in q)
+    # 21 Dec 2026, 12:00 UTC: odd 145-195 are A3-odd's and 197-225 A3-odd-2's, except 219 (a redirected sub: never queued either)
+    rows = {r["rank"]: r for r in queue.ranking() if r["queue"] == "odd"}
+    assert all(queue.holder(rows[k]) == "A3-odd" for k in range(145, 196, 2))
+    assert all(queue.holder(rows[k]) == "A3-odd-2" for k in range(197, 226, 2) if k != 219)
+    assert queue.holder(rows[219]) is None and queue.holder(rows[227]) is None and queue.holder(rows[143]) == "an A3 session"
+    assert not [r for r in q if r["queue"] == "odd" and 145 <= r["rank"] <= 225 and r["rank"] != 219]
+    assert queue.why_not(rows[197]["doc_id"]) in ("rank 197 (odd) is held by A3-odd-2", "a session's deep report is on main")
     # 21 Dec 2026: every even rank is a hand writer's (data-even, A3-even-2 on FMCG, consumer services, media and durables, A12b's)
     assert not [r for r in q if r["queue"] == "even"]
     for rank in (86, 92, 96, 138, 142, 164, 182, 196, 214, 82, 108, 112, 154, 162, 172, 222, 146, 184, 194, 216, 218, 226, 132, 180, 198, 202, 212, 224):
@@ -48,12 +68,31 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main():
         assert queue.session_holds(row) and row["doc_id"] not in {r["doc_id"] for r in q}
     assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
     first = q[0]["doc_id"]
-    assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
+    assert first not in {r["doc_id"] for r in queue.queue(published=[first], holds=BEFORE_EXTRA)}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
-    held = next(r for r in queue.ranking() if queue.session_holds(r) and r["status"] != "deep")
-    assert queue.why_not(held["doc_id"]).startswith(f"rank {held['rank']} ({held['queue']}) is held")
-    assert queue.why_not(first) is None
+    held = queue.holder(q[0])   # free before the A3-extra claims; since 21 Dec 2026, 22:08 UTC an A3-extra rank names its session
+    assert queue.why_not(first) == (f"rank {q[0]['rank']} ({q[0]['queue']}) is held by {held}" if held else None)
+    # each kind of hold names its holder, in a fixed state (before those reports reached main), so a report merging never changes the test
+    _not_yet_deep(monkeypatch, rows[197]["doc_id"], rows[145]["doc_id"], rows[143]["doc_id"])
+    assert queue.why_not(rows[197]["doc_id"]) == "rank 197 (odd) is held by A3-odd-2"
+    assert queue.why_not(rows[145]["doc_id"]) == "rank 145 (odd) is held by A3-odd"
+    assert queue.why_not(rows[143]["doc_id"]) == "rank 143 (odd) is held by an A3 session"
 
+
+def test_every_a3_extra_rank_is_held_by_its_session_and_the_pipeline_skips_them(monkeypatch):
+    # 21 Dec 2026, 22:08 UTC (the coordinator): ranks 228-282 of the A3-extra queue are hand-written by named sessions; the Queue column stays "auto"
+    autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    want = {**{k: "A3-even-2" for k in range(228, 246)}, **{k: "data-even" for k in range(246, 264)},
+            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)}}
+    assert set(autos) == set(want) and all(queue.holder(autos[k]) == who for k, who in want.items())
+    rows = {r["rank"]: r for r in queue.ranking()}
+    assert queue.holder(rows[227]) is None and rows[227]["queue"] != "auto"
+    _not_yet_deep(monkeypatch, *(r["doc_id"] for r in autos.values()), rows[227]["doc_id"])
+    q = {r["doc_id"] for r in queue.queue()}
+    assert not q & {r["doc_id"] for r in autos.values()}
+    assert {r["doc_id"] for r in autos.values()} <= {r["doc_id"] for r in queue.queue(holds=BEFORE_EXTRA)} | {r["doc_id"] for r in autos.values() if queue.redirected(r["doc_id"])}
+    assert queue.why_not(autos[246]["doc_id"]) == "rank 246 (auto) is held by data-even"
+    assert queue.why_not(autos[228]["doc_id"]) == "rank 228 (auto) is held by A3-even-2"
 
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
@@ -108,7 +147,7 @@ async def test_versions_are_kept_held_with_reasons_and_publishing_waits_for_the_
 
 def test_a_published_report_is_laid_over_the_seed_but_never_over_a_sessions_report():
     before = content.content_hash()
-    free = queue.queue()[0]["doc_id"]                      # a doc with no session report on main
+    free = queue.queue(holds=BEFORE_EXTRA)[0]["doc_id"]    # a doc with no session report on main
     try:
         d = pack.set_overlay({free: {"doc_id": free, "sections": [], "eb": "Industry · Deep report"},
                               "A-I-financial-services--banks": {"doc_id": "x", "sections": []}})
@@ -131,6 +170,8 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
+                                                                                                ("A3-even-2", 228, 245, []), ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []), ("A12b", 274, 282, [])]
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
@@ -188,3 +229,14 @@ def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_
     assert "redirects to its industry" in queue.why_not(sub)
     assert queue.redirected(sub) == tree.by_id()[sub]["canonical"]
     assert queue.redirected(AUTOS) is None
+
+
+def test_the_ranking_marks_every_redirected_sub_as_covered_by_its_industry():
+    # the coordinator, 21 Dec 2026: the blank rows of the top 227 were all redirect subs; marked so nobody takes them for unwritten
+    md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
+    status = {ln.split("`")[1]: ln.rstrip().rstrip("|").rsplit("|", 1)[1].strip() for ln in md.splitlines() if ln.startswith("| ") and "`" in ln}
+    top = [r for r in queue.ranking() if r["queue"] in ("odd", "even")]
+    for r in top:
+        if queue.redirected(r["doc_id"]) and r["status"] != "deep":
+            assert status[r["doc_id"]] == "redirect", r
+    assert all(status[r["doc_id"]] != "redirect" for r in top if not queue.redirected(r["doc_id"]))    # and only those

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 import os
@@ -46,6 +47,37 @@ def _int_env(name: str, default: int) -> int:
 
 def enabled() -> bool:
     return os.getenv("MCP_ENABLED", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+# 21 Dec 2026 (the owner: "the MCP thing can be only accessed through the admin only, like that MCP page. It should not be open. We will decide
+# those things later about its subscription"): the server answers administrators only. A request is let in when it carries the key in the
+# server's settings (Authorization: Bearer <MCP_ADMIN_TOKEN>, set only in /opt/finlit/.env.aws, never in the repository or a chat) or comes with
+# a signed-in administrator's session (role admin, authenticator code passed). Anyone else: 403 on POST /mcp, 404 on the discovery file, and the
+# page /mcp is a private page (seo.PRIVATE) that the website opens for administrators only. No key set: only an administrator's session.
+ADMIN_ONLY_MESSAGE = "This FinLit server is for FinLit administrators only for now."
+
+
+def admin_token() -> str:
+    return (os.getenv("MCP_ADMIN_TOKEN") or "").strip()
+
+
+def bearer_ok(header: Optional[str], token: str) -> bool:
+    """The request's Authorization header names the key exactly (compared in constant time). Pure: tested."""
+    if not token or len(token) < 24 or not header:
+        return False
+    kind, _, sent = header.strip().partition(" ")
+    return kind.lower() == "bearer" and hmac.compare_digest(sent.strip().encode(), token.encode())
+
+
+async def admin_allowed(request: Request) -> bool:
+    if bearer_ok(request.headers.get("authorization"), admin_token()):
+        return True
+    try:
+        from ..auth.service import current
+        ctx = await current(request)
+    except Exception:
+        return False
+    return bool(ctx.authed and ctx.role == "admin" and ctx.mfa_ok)
 
 
 def limits() -> Dict[str, int]:
@@ -198,6 +230,8 @@ async def mcp_post(request: Request):
         return Response(status_code=404, headers=NO_STORE)
     if not origin_allowed(request):
         return _fail(403, -32000, "Origin not allowed.")
+    if not await admin_allowed(request):
+        return _fail(403, -32000, ADMIN_ONLY_MESSAGE)
     if "json" not in (request.headers.get("content-type") or "").lower():
         return _fail(415, protocol.INVALID_REQUEST, "Content-Type must be application/json.")
     accept = (request.headers.get("accept") or "").lower()
@@ -258,7 +292,8 @@ async def mcp_other(request: Request):
         return Response(status_code=404, headers=NO_STORE)
     dist = request.app.state.settings.frontend_dist
     if request.method in ("GET", "HEAD") and "text/html" in (request.headers.get("accept") or "") and dist:
-        # A person opening the address in a browser gets the "Connect AI assistants" page; MCP clients send Accept: text/event-stream or application/json.
+        # A person opening the address in a browser gets the website, which opens the "Connect AI assistants" page for administrators only;
+        # since 21 Dec 2026 /mcp is a private page (seo.PRIVATE: no crawler text, kept out of search). MCP clients send Accept: text/event-stream or application/json.
         site_page = getattr(request.app.state, "site_page", None)
         if site_page is not None:   # task #665: the page with its own title, canonical address and text for crawlers (seo.render_mcp), as every other page has
             return await site_page(request, "mcp")
@@ -276,7 +311,7 @@ async def mcp_other(request: Request):
 
 @router.get("/.well-known/mcp.json", include_in_schema=False)
 async def well_known(request: Request):
-    if not enabled():
+    if not enabled() or not await admin_allowed(request):
         return Response(status_code=404, headers=NO_STORE)
     proto = request.headers.get("x-forwarded-proto") or request.url.scheme
     base = f"{proto}://{request.headers.get('host') or request.url.netloc}"
@@ -284,9 +319,9 @@ async def well_known(request: Request):
     body = {"name": protocol.SERVER_NAME, "title": "FinLit Indian stock data", "version": protocol.SERVER_VERSION,
             "description": "Free, read-only Indian stock, fund and market data for AI assistants. Describes financial health from filings and prices; not a recommendation.",
             "transport": "streamable-http", "endpoint": f"{base}/mcp", "protocolVersions": list(protocol.SUPPORTED_VERSIONS),
-            "tools": len(names), "toolNames": names, "authentication": "none", "readOnly": True,
+            "tools": len(names), "toolNames": names, "authentication": "administrators only (bearer key)", "readOnly": True,
             "documentation": f"{base}/mcp", "disclaimer": DISCLAIMER}
-    return JSONResponse(body, headers={"Cache-Control": "public, max-age=300"})
+    return JSONResponse(body, headers=NO_STORE)   # administrators only (21 Dec 2026): never kept by Cloudflare for everyone
 
 
 @admin.get("/mcp-stats")

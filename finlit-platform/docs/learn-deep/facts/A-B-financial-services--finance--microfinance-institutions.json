@@ -1,0 +1,4781 @@
+{
+ "doc_id": "A-B-financial-services--finance--microfinance-institutions",
+ "industry": "Finance",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-22T16:49:13+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Microfinance Institutions",
+  "column": "basic_industry",
+  "value": "Microfinance Institutions",
+  "industry": "Finance",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/microfinance-institutions",
+  "registry": [
+   {
+    "id": "gnpa",
+    "name": "Gross Stage 3 (gross NPA)",
+    "definition": "Gross Stage 3 (non-performing) loans as a % of gross loans, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The share of the loan book overdue for more than 90 days, before provisions.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "nnpa",
+    "name": "Net Stage 3 (net NPA)",
+    "definition": "Net Stage 3 loans (after provisions) as a % of net loans, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Bad loans still on the books after the provisions set aside for them.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "car",
+    "name": "Capital adequacy ratio (CRAR)",
+    "definition": "Capital as a % of risk-weighted assets, at the end of the quarter, as RBI defines it for the lender.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The lender's capital cushion; RBI sets the minimum for each kind of lender.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "pcr",
+    "name": "Provision coverage ratio",
+    "definition": "Provisions on Stage 3 loans as a % of gross Stage 3 loans, at the end of the quarter.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "How much of the bad loans is already covered by provisions.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": false
+   },
+   {
+    "id": "lcr",
+    "name": "Liquidity coverage ratio",
+    "definition": "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "debt_equity",
+    "name": "Debt to equity",
+    "definition": "Borrowings as a multiple of net worth, at the end of the quarter.",
+    "unit": "x",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "How much of the lending is funded by borrowing rather than the shareholders' money.",
+    "whenNotFiled": "Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+    "requiredByFormat": false,
+    "appliesTo": [
+     "Non Banking Financial Company (NBFC)",
+     "Housing Finance Company",
+     "Microfinance Institutions",
+     "Financial Institution"
+    ],
+    "comparableAcrossCompanies": true
+   }
+  ],
+  "note": "Lenders outside banking print their asset quality and capital with their results as the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results; holding and investment companies in the same NSE industry lend little, so these KPIs do not apply to them.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "gnpa",
+    "label": "Gross Stage 3 (gross NPA)",
+    "unit": "%"
+   },
+   {
+    "measure": "nnpa",
+    "label": "Net Stage 3 (net NPA)",
+    "unit": "%"
+   },
+   {
+    "measure": "car",
+    "label": "Capital adequacy ratio (CRAR)",
+    "unit": "%"
+   },
+   {
+    "measure": "pcr",
+    "label": "Provision coverage ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "lcr",
+    "label": "Liquidity coverage ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "debt_equity",
+    "label": "Debt to equity",
+    "unit": "x"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "CREDITACC",
+    "name": "CreditAccess Grameen Ltd",
+    "basicIndustry": "Microfinance Institutions",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-22",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_22102026173506_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-05",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_03082026103400_CA_Grameen_NSE_Response_Clarification_on_Financial_Results_30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/CREDITACC_20012026184800_Outcome.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "FUSION",
+    "name": "Fusion Finance Ltd",
+    "basicIndustry": "Microfinance Institutions",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-18",
+        "link": "https://nsearchives.nseindia.in/corporate/FUSIONHO_18112026144949_UnauditedFinancialResults_Sep2026SIGN.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MUTHOOTMF",
+    "name": "Muthoot Microfin Ltd",
+    "basicIndustry": "Microfinance Institutions",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-19",
+        "link": "https://nsearchives.nseindia.in/corporate/muthootmicrofin_19112026140057_OutcomeofBoardMeeting19112026SD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SATIN",
+    "name": "Satin Creditcare Network Ltd",
+    "basicIndustry": "Microfinance Institutions",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SATIN_28102026160757_SCNLBM_Outcome_-_Financial_Results.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SPANDANA",
+    "name": "Spandana Sphoorty Financial Ltd",
+    "basicIndustry": "Microfinance Institutions",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/SPANDANA_30102026170039_SE_Investors_Presentation_Cover.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/SPANDANA_30102026170039_SE_Investors_Presentation_Cover.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/SPANDANA_30102026170039_SE_Investors_Presentation_Cover.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/SPANDANA_30102026170039_SE_Investors_Presentation_Cover.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-30",
+        "link": "https://nsearchives.nseindia.com/corporate/SPANDANA_30102026170039_SE_Investors_Presentation_Cover.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Debt to equity is printed in the results filing; FinLit keeps only the investor presentation and call transcript of Spandana Sphoorty Financial Ltd for Q2 FY27. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 5,
+   "cells": 150,
+   "filled": 0,
+   "notFilled": 150,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-22"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Microfinance Institutions",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "CREDITACC",
+    "name": "CreditAccess Grameen Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.21,
+      "to": 63.83,
+      "change": -2.38
+     },
+     "fii": {
+      "from": 13.48,
+      "to": 14.73,
+      "change": 1.25
+     },
+     "dii": {
+      "from": 12.67,
+      "to": 13.77,
+      "change": 1.1
+     },
+     "public": {
+      "from": 7.63,
+      "to": 7.68,
+      "change": 0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "FUSION",
+    "name": "Fusion Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 1.15,
+      "to": 0.0,
+      "change": -1.15
+     }
+    }
+   },
+   {
+    "symbol": "MUTHOOTMF",
+    "name": "Muthoot Microfin Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SATIN",
+    "name": "Satin Creditcare Network Ltd",
+    "holders": {
+     "promoter": {
+      "from": 36.17,
+      "to": 36.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.88,
+      "to": 4.89,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 6.32,
+      "to": 6.3,
+      "change": -0.02
+     },
+     "public": {
+      "from": 52.24,
+      "to": 52.26,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SPANDANA",
+    "name": "Spandana Sphoorty Financial Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.16,
+      "to": 48.16,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 19.29,
+      "to": 17.84,
+      "change": -1.45
+     },
+     "dii": {
+      "from": 5.69,
+      "to": 5.72,
+      "change": 0.03
+     },
+     "public": {
+      "from": 26.86,
+      "to": 28.28,
+      "change": 1.42
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 3,
+    "rose": 0,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 3,
+    "rose": 2,
+    "fell": 1,
+    "held": 0,
+    "medianChange": 0.01,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 3,
+    "rose": 2,
+    "fell": 1,
+    "held": 0,
+    "medianChange": 0.03,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 3,
+    "rose": 3,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 0.05,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 60.48,
+    "to": 58.62,
+    "change": -1.86,
+    "companies": 3
+   },
+   "fii": {
+    "from": 12.66,
+    "to": 13.52,
+    "change": 0.87,
+    "companies": 3
+   },
+   "dii": {
+    "from": 11.22,
+    "to": 12.08,
+    "change": 0.86,
+    "companies": 3
+   },
+   "public": {
+    "from": 15.58,
+    "to": 15.73,
+    "change": 0.15,
+    "companies": 3
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Financial Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 24332.0,
+      "equityHoldingsCr": 2402492.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 40216.0,
+      "equityHoldingsCr": 2389078.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 43102.0,
+      "equityHoldingsCr": 2262071.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -883.0,
+      "equityHoldingsCr": 1962000.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -8634.0,
+      "equityHoldingsCr": 2035663.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -6943.0,
+      "equityHoldingsCr": 2001020.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 91190.0,
+    "netCrSumText": "91,190",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 3,
+    "soldIn": 3,
+    "holdingsCrLatest": 2402492.0,
+    "holdingsChangeCr": 401472.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Financial Services sector, of which Microfinance Institutions is a part; never quote them as Microfinance Institutions's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "results_not_stored": [
+  {
+   "symbol": "MUTHOOTMF",
+   "name": "Muthoot Microfin Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-financial-services--finance--microfinance-institutions",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "svatantra",
+    "name": "Svatantra Microfin Limited",
+    "cin": null,
+    "basic_industry": "Microfinance Institutions",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Ms. Ananyashree Birla",
+    "what": "An NBFC-MFI, incorporated in 2012, that gives microcredit to women for income-generating activities under the joint liability group model; Chaitanya India Fin Credit amalgamated into it with effect from 21 Mar 2026.",
+    "aliases": [
+     "Svatantra Microfin",
+     "Svatantra"
+    ],
+    "site": null
+   },
+   {
+    "key": "annapurna",
+    "name": "Annapurna Finance Private Limited",
+    "cin": null,
+    "basic_industry": "Microfinance Institutions",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Formed by People's Forum, a society registered in Odisha",
+    "what": "A microlender, formerly Annapurna Microfinance, that lends mostly to women borrowers through the group lending model and also offers MSME, home and consumer durable loans.",
+    "aliases": [
+     "Annapurna Finance",
+     "Annapurna"
+    ],
+    "site": null
+   },
+   {
+    "key": "belstar",
+    "name": "Belstar Microfinance Limited",
+    "cin": null,
+    "basic_industry": "Microfinance Institutions",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Muthoot Finance Limited (66.13% at March 2026)",
+    "what": "A Bengaluru-incorporated NBFC-MFI lending largely through joint liability groups; Muthoot Finance acquired it in FY2017 and its results sit inside Muthoot Finance's.",
+    "aliases": [
+     "Belstar Microfinance",
+     "Belstar"
+    ],
+    "site": null
+   },
+   {
+    "key": "arohan",
+    "name": "Arohan Financial Services Limited",
+    "cin": null,
+    "basic_industry": "Microfinance Institutions",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Aavishkaar Group (since September 2012)",
+    "what": "A Kolkata-headquartered NBFC-MFI that lends mainly to women borrowers on the joint liability group model.",
+    "aliases": [
+     "Arohan Financial Services",
+     "Arohan"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "svatantra",
+    "measure": "interest_income",
+    "label": "Interest income (Key financial indicators) (read 22 Dec 2026 00:00 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3418,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Interest income 2,637 2,879 3,418"
+   },
+   {
+    "company": "svatantra",
+    "measure": "interest_income_prev",
+    "label": "Interest income, a year earlier (read 22 Dec 2026 00:00 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2879,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Interest income 2,637 2,879 3,418"
+   },
+   {
+    "company": "svatantra",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 22 Dec 2026 00:00 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 642,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Profit after tax 512 419 642"
+   },
+   {
+    "company": "svatantra",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, a year earlier (read 22 Dec 2026 00:00 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 419,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Profit after tax 512 419 642"
+   },
+   {
+    "company": "svatantra",
+    "measure": "managed_assets",
+    "label": "Total managed assets (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 24820,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Total managed assets 16,514 16,487 24,820"
+   },
+   {
+    "company": "svatantra",
+    "measure": "managed_assets_prev",
+    "label": "Total managed assets, a year earlier (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 16487,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Total managed assets 16,514 16,487 24,820"
+   },
+   {
+    "company": "svatantra",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3 (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "Gross stage 3 3.1%* 4.1%* 1.2%"
+   },
+   {
+    "company": "svatantra",
+    "measure": "crar",
+    "label": "Capital to risk-weighted assets (CRAR) (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 23.1,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "CRAR 18.5%* 29.8%* 23.1%"
+   },
+   {
+    "company": "svatantra",
+    "measure": "branches",
+    "label": "Branches (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2123,
+    "unit": "branches",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "As on March 31, 2026, SML had operations in 20 states through a network of 2,123 branches"
+   },
+   {
+    "company": "svatantra",
+    "measure": "states",
+    "label": "States of operation (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 20,
+    "unit": "states",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "As on March 31, 2026, SML had operations in 20 states through a network of 2,123 branches"
+   },
+   {
+    "company": "svatantra",
+    "measure": "borrowers",
+    "label": "Borrowers (more than, lakh) (read 22 Dec 2026 00:00 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 42,
+    "unit": "lakh borrowers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 3,
+    "quote": "catering to more than 42 lakh borrowers"
+   },
+   {
+    "company": "annapurna",
+    "measure": "total_income",
+    "label": "Total income, audited (Key financial indicators) (read 22 Dec 2026 00:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2045,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Total income 2,183 2,045 588"
+   },
+   {
+    "company": "annapurna",
+    "measure": "total_income_prev",
+    "label": "Total income, audited, a year earlier (read 22 Dec 2026 00:03 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2183,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Total income 2,183 2,045 588"
+   },
+   {
+    "company": "annapurna",
+    "measure": "total_income_q",
+    "label": "Total income, provisional (read 22 Dec 2026 00:03 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 588,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Total income 2,183 2,045 588"
+   },
+   {
+    "company": "annapurna",
+    "measure": "net_profit",
+    "label": "Profit after tax, audited (read 22 Dec 2026 00:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 36,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Profit after tax 69 36 58"
+   },
+   {
+    "company": "annapurna",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, audited, a year earlier (read 22 Dec 2026 00:03 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 69,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Profit after tax 69 36 58"
+   },
+   {
+    "company": "annapurna",
+    "measure": "net_profit_q",
+    "label": "Profit after tax, provisional (read 22 Dec 2026 00:03 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 58,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Profit after tax 69 36 58"
+   },
+   {
+    "company": "annapurna",
+    "measure": "managed_assets",
+    "label": "Total managed assets (read 22 Dec 2026 00:03 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 14280,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Total managed assets 12,588 13,674 14,280"
+   },
+   {
+    "company": "annapurna",
+    "measure": "managed_assets_fy",
+    "label": "Total managed assets (read 22 Dec 2026 00:03 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 13674,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Total managed assets 12,588 13,674 14,280"
+   },
+   {
+    "company": "annapurna",
+    "measure": "gross_npa",
+    "label": "Gross NPA (read 22 Dec 2026 00:03 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 2.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Gross NPA 2.7% 2.9% 2.5%"
+   },
+   {
+    "company": "annapurna",
+    "measure": "gross_npa_fy",
+    "label": "Gross NPA (read 22 Dec 2026 00:03 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Gross NPA 2.7% 2.9% 2.5%"
+   },
+   {
+    "company": "annapurna",
+    "measure": "crar",
+    "label": "Capital to risk-weighted assets (read 22 Dec 2026 00:03 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 28.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 4,
+    "quote": "Capital/Risk-weighted assets 29.6% 28.1% 28.5%"
+   },
+   {
+    "company": "annapurna",
+    "measure": "portfolio",
+    "label": "Portfolio managed (read 22 Dec 2026 00:03 IST)",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 11707,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 3,
+    "quote": "while managing a portfolio of Rs. 11,707 crore"
+   },
+   {
+    "company": "annapurna",
+    "measure": "branches",
+    "label": "Branches (read 22 Dec 2026 00:03 IST)",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 1830,
+    "unit": "branches",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 3,
+    "quote": "through a network of 1,830 branches spread across 478 districts in 22 states"
+   },
+   {
+    "company": "annapurna",
+    "measure": "states",
+    "label": "States of operation (read 22 Dec 2026 00:03 IST)",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 22,
+    "unit": "states",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 3,
+    "quote": "through a network of 1,830 branches spread across 478 districts in 22 states"
+   },
+   {
+    "company": "annapurna",
+    "measure": "borrowers",
+    "label": "Borrowers (more than, lakh) (read 22 Dec 2026 00:03 IST)",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 28,
+    "unit": "lakh borrowers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 3,
+    "quote": "AFPL was catering to more than 28 lakh borrowers"
+   },
+   {
+    "company": "belstar",
+    "measure": "total_income",
+    "label": "Total income (Key financial indicators) (read 22 Dec 2026 00:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1829.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Total income 2,125.0 1,829.0 431.6"
+   },
+   {
+    "company": "belstar",
+    "measure": "total_income_prev",
+    "label": "Total income, a year earlier (read 22 Dec 2026 00:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2125.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Total income 2,125.0 1,829.0 431.6"
+   },
+   {
+    "company": "belstar",
+    "measure": "total_income_q",
+    "label": "Total income (read 22 Dec 2026 00:04 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 431.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Total income 2,125.0 1,829.0 431.6"
+   },
+   {
+    "company": "belstar",
+    "measure": "net_profit",
+    "label": "PAT (read 22 Dec 2026 00:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 24.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "PAT 46.4 24.7 66.1"
+   },
+   {
+    "company": "belstar",
+    "measure": "net_profit_prev",
+    "label": "PAT, a year earlier (read 22 Dec 2026 00:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 46.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "PAT 46.4 24.7 66.1"
+   },
+   {
+    "company": "belstar",
+    "measure": "net_profit_q",
+    "label": "PAT (read 22 Dec 2026 00:04 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 66.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "PAT 46.4 24.7 66.1"
+   },
+   {
+    "company": "belstar",
+    "measure": "managed_assets",
+    "label": "Total managed assets (read 22 Dec 2026 00:04 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 8648.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Total managed assets 8,972.5 9,254.9 8,648.4"
+   },
+   {
+    "company": "belstar",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3 (read 22 Dec 2026 00:04 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 2.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Gross stage 3 5.0% 5.5% 2.9%"
+   },
+   {
+    "company": "belstar",
+    "measure": "gross_stage3_fy",
+    "label": "Gross stage 3 (read 22 Dec 2026 00:04 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 5.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Gross stage 3 5.0% 5.5% 2.9%"
+   },
+   {
+    "company": "belstar",
+    "measure": "crar",
+    "label": "CRAR (read 22 Dec 2026 00:04 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 24.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "CRAR 25.0% 23.5% 24.5%"
+   },
+   {
+    "company": "belstar",
+    "measure": "managed_gearing",
+    "label": "Managed gearing (times) (read 22 Dec 2026 00:04 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 3.4,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Managed gearing (times) 3.7 3.8 3.4"
+   },
+   {
+    "company": "belstar",
+    "measure": "aum",
+    "label": "Assets under management (read 22 Dec 2026 00:04 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 8222.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "slightly to Rs. 8,222.1 crore as of March 2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "tamil_nadu_share",
+    "label": "Tamil Nadu's share of AUM (read 22 Dec 2026 00:04 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 42.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "Tamil Nadu accounting for 42.5% of the AUM as of March 2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "collection_efficiency",
+    "label": "Current bucket collection efficiency (read 22 Dec 2026 00:04 IST)",
+    "period": "Q4 FY26 (Jan-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 99.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "efficiency improved to a healthy 99.8% in Q4 FY2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "credit_cost",
+    "label": "Credit costs as a share of average managed assets (read 22 Dec 2026 00:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 5.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "Credit costs (as a percentage of average managed assets) rose to 7.9% and 5.5% in FY2025 and FY2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "credit_cost_prev",
+    "label": "Credit costs as a share of average managed assets, a year earlier (read 22 Dec 2026 00:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "Credit costs (as a percentage of average managed assets) rose to 7.9% and 5.5% in FY2025 and FY2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "write_offs",
+    "label": "Write-offs, FY2025 to Q1 FY2027 (read 22 Dec 2026 00:04 IST)",
+    "period": "Apr 2024-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 1376.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "Belstar recorded write-offs of Rs. 1,376.9 crore"
+   },
+   {
+    "company": "belstar",
+    "measure": "parent_stake",
+    "label": "Muthoot Finance's stake (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 66.13,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Belstar was acquired by MFL in FY2017, which currently holds a 66.13% stake in the company."
+   },
+   {
+    "company": "arohan",
+    "measure": "total_income",
+    "label": "Total income (Key financial indicators) (read 22 Dec 2026 00:07 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1552,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Total income 1,695 1,552 479"
+   },
+   {
+    "company": "arohan",
+    "measure": "total_income_prev",
+    "label": "Total income, a year earlier (read 22 Dec 2026 00:07 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1695,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Total income 1,695 1,552 479"
+   },
+   {
+    "company": "arohan",
+    "measure": "total_income_q",
+    "label": "Total income, provisional (read 22 Dec 2026 00:07 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 479,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Total income 1,695 1,552 479"
+   },
+   {
+    "company": "arohan",
+    "measure": "net_profit",
+    "label": "Profit after tax (read 22 Dec 2026 00:07 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 122,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Profit after tax 110 122 105"
+   },
+   {
+    "company": "arohan",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, a year earlier (read 22 Dec 2026 00:07 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 110,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Profit after tax 110 122 105"
+   },
+   {
+    "company": "arohan",
+    "measure": "net_profit_q",
+    "label": "Profit after tax, provisional (read 22 Dec 2026 00:07 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 105,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Profit after tax 110 122 105"
+   },
+   {
+    "company": "arohan",
+    "measure": "managed_assets",
+    "label": "Total managed assets (grossed up for provisions) (read 22 Dec 2026 00:07 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 8824,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Total managed assets (grossed up for provisions) 7,228 8,639 8,824"
+   },
+   {
+    "company": "arohan",
+    "measure": "gross_stage3",
+    "label": "Gross stage 3 assets (read 22 Dec 2026 00:07 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 0.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Gross stage 3 assets 2.9% 1.1% 0.9%"
+   },
+   {
+    "company": "arohan",
+    "measure": "crar",
+    "label": "CRAR (read 22 Dec 2026 00:07 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 26.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "CRAR 34.1% 27.6% 26.2%"
+   },
+   {
+    "company": "arohan",
+    "measure": "managed_gearing",
+    "label": "Managed gearing (times) (read 22 Dec 2026 00:07 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 2.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Managed gearing (times) 2.4 2.9 2.8"
+   },
+   {
+    "company": "arohan",
+    "measure": "aum",
+    "label": "Assets under management (about) (read 22 Dec 2026 00:07 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 7669,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "As on June 30, 2026, it was managing assets under management (AUM) of ~Rs. 7,669 crore."
+   },
+   {
+    "company": "arohan",
+    "measure": "cash",
+    "label": "Cash and bank balances (about) (read 22 Dec 2026 00:07 IST)",
+    "period": "29 Sep 2026",
+    "period_end": "2026-09-29",
+    "value": 964,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 1,
+    "quote": "cash and bank balances of ~Rs. 964 crore as on September 29, 2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "aum_2024",
+    "label": "Assets under management (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 10022.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "AUM declined significantly to Rs. 7,969.5 crore as of March 2025 from Rs. 10,022.7 crore as of March 2024"
+   },
+   {
+    "company": "belstar",
+    "measure": "aum_2025",
+    "label": "Assets under management (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 7969.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "AUM declined significantly to Rs. 7,969.5 crore as of March 2025 from Rs. 10,022.7 crore as of March 2024"
+   },
+   {
+    "company": "belstar",
+    "measure": "gold_share",
+    "label": "Gold loans' share of the on-book portfolio (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 1.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "gold loan portfolio, which accounted for 1.9% of the on-book portfolio"
+   },
+   {
+    "company": "belstar",
+    "measure": "write_off_share",
+    "label": "Write-offs as a share of AUM at March 2024 (read 22 Dec 2026 00:04 IST)",
+    "period": "Apr 2024-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 17.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "Belstar recorded write-offs of Rs. 1,376.9 crore (17.3% of AUM as of March 2024)"
+   },
+   {
+    "company": "belstar",
+    "measure": "top5_districts",
+    "label": "Top 5 districts' share of AUM (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 18.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "The top 5 and top 10 districts accounted for 18.3% and 35.6% of the AUM"
+   },
+   {
+    "company": "belstar",
+    "measure": "top10_districts",
+    "label": "Top 10 districts' share of AUM (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 35.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "The top 5 and top 10 districts accounted for 18.3% and 35.6% of the AUM"
+   },
+   {
+    "company": "belstar",
+    "measure": "stage3_pcr",
+    "label": "Stage 3 provision coverage (read 22 Dec 2026 00:04 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 98,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "It, however, maintained a prudent stage 3 provision coverage of 98% and 97.5% as of March 2026 and June 2026"
+   },
+   {
+    "company": "belstar",
+    "measure": "credit_cost_2024",
+    "label": "Credit costs as a share of average managed assets (read 22 Dec 2026 00:04 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "rose to 7.9% and 5.5% in FY2025 and FY2026, respectively, from 3.2% in FY2024"
+   },
+   {
+    "company": "belstar",
+    "measure": "collection_efficiency_fy25",
+    "label": "Current bucket collection efficiency, FY2025 (range, lower end) (read 22 Dec 2026 00:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 98,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 2,
+    "quote": "from the level of 98-99% seen in FY2025"
+   },
+   {
+    "company": "belstar",
+    "measure": "profit_to_managed_assets",
+    "label": "Profit over managed assets (ICRA RoMA) (read 22 Dec 2026 00:04 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 0.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Return on managed assets 0.5% 0.3% 3.0%"
+   },
+   {
+    "company": "belstar",
+    "measure": "profit_to_managed_assets_q",
+    "label": "Profit over managed assets (ICRA RoMA) (read 22 Dec 2026 00:04 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 3.0,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144825",
+    "page": 4,
+    "quote": "Return on managed assets 0.5% 0.3% 3.0%"
+   },
+   {
+    "company": "arohan",
+    "measure": "profit_to_managed_assets",
+    "label": "Profit over average managed assets (ICRA) (read 22 Dec 2026 00:07 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Return on average managed assets 1.4% 1.5% 4.8%"
+   },
+   {
+    "company": "arohan",
+    "measure": "profit_to_managed_assets_q",
+    "label": "Profit over average managed assets (ICRA), provisional (read 22 Dec 2026 00:07 IST)",
+    "period": "Q1 FY27 (Apr-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 4.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Return on average managed assets 1.4% 1.5% 4.8%"
+   },
+   {
+    "company": "arohan",
+    "measure": "gross_stage3_fy25",
+    "label": "Gross stage 3 assets (read 22 Dec 2026 00:07 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 2.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 2,
+    "quote": "Gross stage 3 assets 2.9% 1.1% 0.9%"
+   },
+   {
+    "company": "arohan",
+    "measure": "bank_facilities",
+    "label": "Long-term bank facilities, fund based, rated (read 22 Dec 2026 00:07 IST)",
+    "period": "6 Oct 2026",
+    "period_end": "2026-10-06",
+    "value": 5903.07,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146167",
+    "page": 1,
+    "quote": "facilities 5,903.07 5,903.07 [ICRA]A (Stable) RBI"
+   },
+   {
+    "company": "svatantra",
+    "measure": "pool_collection",
+    "label": "Cumulative collection efficiency of the Mclaren 2025 securitised pool (read 22 Dec 2026 00:00 IST)",
+    "period": "To the October 2026 payout",
+    "period_end": "2026-10-31",
+    "value": 98.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147301",
+    "page": 1,
+    "quote": "Cumulative collection efficiency1 98.6%"
+   },
+   {
+    "company": "annapurna",
+    "measure": "districts",
+    "label": "Districts (read 22 Dec 2026 00:03 IST)",
+    "period": "Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 478,
+    "unit": "districts",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=146306",
+    "page": 3,
+    "quote": "through a network of 1,830 branches spread across 478 districts in 22 states"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "mf_income_limit",
+    "label": "Annual household income up to which a collateral-free loan is a microfinance loan (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 300000,
+    "unit": "rupees",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "A microfinance loan is defined as a collateral-free loan given to a household having annual household income up to ₹3,00,000."
+   },
+   {
+    "measure": "mf_repayment_cap",
+    "label": "Cap on a household's monthly loan repayments as a share of its monthly income (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "This shall be subject to a limit of maximum 50 per cent of the monthly household income."
+   },
+   {
+    "measure": "mfi_qualifying_assets",
+    "label": "Minimum share of an NBFC-MFI's total assets in microfinance loans (qualifying assets) (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 60,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "Qualifying assets of NBFC-MFIs shall constitute a minimum of 60 percent of the total assets (netted off by intangible assets), on an ongoing basis."
+   },
+   {
+    "measure": "other_nbfc_mf_limit",
+    "label": "Maximum microfinance loans for NBFCs that are not NBFC-MFIs, share of total assets (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 25,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "The maximum limit on microfinance loans for such NBFCs (i.e., NBFCs other than NBFC-MFIs) now stands revised to 25 per cent of the total assets."
+   },
+   {
+    "measure": "other_nbfc_mf_limit_old",
+    "label": "The earlier limit for NBFCs that are not NBFC-MFIs, share of total assets (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 10,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "Under the earlier guidelines, an NBFC that does not qualify as an NBFC-MFI, cannot extend microfinance loans exceeding 10 per cent of its total assets."
+   },
+   {
+    "measure": "nonprofit_threshold",
+    "label": "Asset size from which 'not for profit' microlenders lose their exemptions (RBI, Master Direction of 14 Mar 2022, updated 17 Jul 2025; read 21 Dec 2026 23:52 IST)",
+    "period": "In force at 17 Jul 2025",
+    "value": 100,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12256",
+    "page": null,
+    "quote": "have asset size of ₹100 crore and above"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 23358,
+  "total_value_text": "23,358",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 8.0,
+  "median_pb": 0.9,
+  "median_roe": 10.7,
+  "median_roce": 9.8,
+  "median_operating_margin": 52.1,
+  "median_sales_cagr": 18.0,
+  "median_profit_cagr": 1.3,
+  "median_return_1y": -16.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": null,
+  "median_pe_ttm": 8.2,
+  "with_pe_ttm": 3,
+  "rose_1y": 1,
+  "fell_1y": 4,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "standalone_basis": [
+   "FUSION"
+  ],
+  "standalone_basis_rule": "These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a consolidated figure from a filing.",
+  "pe_stored_differs": [
+   {
+    "symbol": "CREDITACC",
+    "pe_stored": 9.64,
+    "pe_ttm": 9.14,
+    "differs_pct": 5.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    2941.6,
+    2888.6,
+    3200.5,
+    3287.7,
+    3640.0
+   ],
+   "net_profit": [
+    -92.3,
+    243.1,
+    621.1,
+    690.4,
+    782.2
+   ],
+   "revenue_text": [
+    "2,942",
+    "2,889",
+    "3,200",
+    "3,288",
+    "3,640"
+   ],
+   "net_profit_text": [
+    "−92",
+    "243",
+    "621",
+    "690",
+    "782"
+   ],
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": 10.7,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": 13.3,
+   "op_margin_pct": [
+    -3.9,
+    11.2,
+    21.9,
+    27.4,
+    28.4
+   ],
+   "other_income": [
+    32.4,
+    25.1,
+    27.9,
+    22.9,
+    20.1
+   ],
+   "total_income": [
+    2974.0,
+    2913.7,
+    3228.4,
+    3310.7,
+    3660.1
+   ],
+   "total_income_text": [
+    "2,974",
+    "2,914",
+    "3,228",
+    "3,311",
+    "3,660"
+   ],
+   "other_income_text": [
+    "32",
+    "25",
+    "28",
+    "23",
+    "20"
+   ],
+   "total_income_yoy_pct": 23.1
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CREDITACC",
+   "isin": "INE741K01010",
+   "name": "CreditAccess Grameen Ltd",
+   "market_cap": 14496.38,
+   "pe": 9.64,
+   "pb": 1.71,
+   "roe": 17.79,
+   "roce": 12.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 19.75,
+   "profit_cagr": 42.7,
+   "operating_margin": 61.28,
+   "return_1y": -24.68,
+   "ret_3m": -32.45,
+   "ret_6m": -24.03,
+   "pct_from_high": 44.74,
+   "sector": "Microfinance Institutions",
+   "market_cap_text": "14,496",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Microfinance Institutions",
+   "ttm_net_profit": 1586.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.14,
+   "pe_stored_vs_ttm_pct": 5.5,
+   "pe_stored_differs": true,
+   "basis": "consolidated",
+   "share_of_value_pct": 62.1
+  },
+  {
+   "symbol": "SATIN",
+   "isin": "INE836B01017",
+   "name": "Satin Creditcare Network Ltd",
+   "market_cap": 2717.03,
+   "pe": 5.1,
+   "pb": 0.86,
+   "roe": 16.78,
+   "roce": 12.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 17.97,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": 75.1,
+   "ret_3m": 11.23,
+   "ret_6m": 4.47,
+   "pct_from_high": 10.3,
+   "sector": "Microfinance Institutions",
+   "market_cap_text": "2,717",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Microfinance Institutions",
+   "ttm_net_profit": 532.52,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.1,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 11.6
+  },
+  {
+   "symbol": "MUTHOOTMF",
+   "isin": "INE046W01019",
+   "name": "Muthoot Microfin Ltd",
+   "market_cap": 2488.46,
+   "pe": 7.77,
+   "pb": 0.83,
+   "roe": 10.66,
+   "roce": 9.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 18.37,
+   "profit_cagr": 1.28,
+   "operating_margin": 52.13,
+   "return_1y": -16.24,
+   "ret_3m": -21.01,
+   "ret_6m": -24.08,
+   "pct_from_high": 44.36,
+   "sector": "Microfinance Institutions",
+   "market_cap_text": "2,488",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Microfinance Institutions",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": null,
+   "share_of_value_pct": 10.7
+  },
+  {
+   "symbol": "FUSION",
+   "isin": "INE139R01012",
+   "name": "Fusion Finance Ltd",
+   "market_cap": 2270.29,
+   "pe": 8.19,
+   "pb": 0.89,
+   "roe": 10.6,
+   "roce": 8.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -0.84,
+   "profit_cagr": -67.05,
+   "operating_margin": 42.06,
+   "return_1y": -6.26,
+   "ret_3m": -24.24,
+   "ret_6m": -21.96,
+   "pct_from_high": 42.63,
+   "sector": "Microfinance Institutions",
+   "market_cap_text": "2,270",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Microfinance Institutions",
+   "ttm_net_profit": 277.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.19,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 9.7
+  },
+  {
+   "symbol": "SPANDANA",
+   "isin": "INE572J01011",
+   "name": "Spandana Sphoorty Financial Ltd",
+   "market_cap": 1385.35,
+   "pe": null,
+   "pb": 0.62,
+   "roe": -2.54,
+   "roce": 6.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -7.14,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": -41.05,
+   "ret_3m": -31.77,
+   "ret_6m": -38.75,
+   "pct_from_high": 51.11,
+   "sector": "Microfinance Institutions",
+   "market_cap_text": "1,385",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Microfinance Institutions",
+   "ttm_net_profit": -59.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 5.9
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CREDITACC",
+   "name": "CreditAccess Grameen Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
+   "revenue": [
+    1508.3,
+    1490.4,
+    1597.3,
+    1783.5,
+    1903.7
+   ],
+   "operating_profit": [
+    184.3,
+    353.4,
+    459.4,
+    675.3,
+    686.5
+   ],
+   "net_profit": [
+    125.8,
+    252.1,
+    339.6,
+    493.4,
+    501.6
+   ],
+   "other_income": [
+    0.7,
+    0.9,
+    1.3,
+    0.9,
+    1.1
+   ],
+   "total_income": [
+    1509.0,
+    1491.3,
+    1598.6,
+    1784.4,
+    1904.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.2,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 298.7,
+   "op_margin_pct": [
+    12.2,
+    23.7,
+    28.7,
+    37.8,
+    36.0
+   ],
+   "revenue_text": [
+    "1,508",
+    "1,490",
+    "1,597",
+    "1,783",
+    "1,904"
+   ],
+   "net_profit_text": [
+    "126",
+    "252",
+    "340",
+    "493",
+    "502"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "1,509",
+    "1,491",
+    "1,599",
+    "1,784",
+    "1,905"
+   ],
+   "total_income_yoy_pct": 26.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2743,
+    3545,
+    5167,
+    5752,
+    6059
+   ],
+   "net_profit_yearly": [
+    363,
+    826,
+    1446,
+    531,
+    778
+   ],
+   "operating_profit_yearly": [
+    521,
+    1150,
+    1984,
+    767,
+    1093
+   ],
+   "op_margin_yearly_pct": [
+    18.9,
+    32.4,
+    38.4,
+    13.3,
+    18.0
+   ],
+   "revenue_cagr_4y_pct": 21.9,
+   "ttm_net_profit": 1586.6,
+   "pe_ttm": 9.14,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       155.9,
+       158.9,
+       159.4,
+       159.7,
+       160.2
+      ],
+      "reserves": [
+       3821.8,
+       4948.1,
+       6410.6,
+       6796.2,
+       7682.1
+      ],
+      "total_equity": [
+       3977.7,
+       5107.0,
+       6570.0,
+       6956.0,
+       7842.2
+      ],
+      "minority_interest": [
+       98.4,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       12920.7,
+       16312.3,
+       21841.0,
+       20445.8,
+       23641.1
+      ],
+      "other_liabilities": [
+       398.0,
+       438.9,
+       435.2,
+       400.7,
+       446.9
+      ],
+      "total_liabilities": [
+       13318.7,
+       16751.1,
+       22276.2,
+       20846.5,
+       24088.0
+      ],
+      "total_assets": [
+       17394.8,
+       21858.1,
+       28846.2,
+       27802.5,
+       31930.2
+      ],
+      "fixed_assets": [
+       31.8,
+       32.1,
+       32.1,
+       43.6,
+       43.7
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.5,
+       454.5,
+       1438.9,
+       893.0,
+       1075.3
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       1580.5,
+       1341.4,
+       1107.3,
+       1271.5,
+       1151.6
+      ],
+      "current_assets": [
+       1793.7,
+       1507.6,
+       1406.1,
+       1577.0,
+       1897.5
+      ],
+      "current_liabilities": [
+       265.8,
+       304.3,
+       256.4,
+       211.0,
+       235.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -2714.3,
+       -3289.8,
+       -4733.8,
+       1125.2,
+       -2770.2
+      ],
+      "investing": [
+       -33.0,
+       -314.4,
+       -994.2,
+       708.3,
+       -100.7
+      ],
+      "financing": [
+       1967.8,
+       3365.1,
+       5493.9,
+       -1669.4,
+       2750.9
+      ],
+      "net_cash_flow": [
+       -779.5,
+       -239.1,
+       -234.1,
+       164.2,
+       -119.9
+      ],
+      "capex": [
+       -27.9,
+       -17.3,
+       -20.3,
+       -33.6,
+       -17.6
+      ],
+      "free_cash_flow": [
+       -2742.2,
+       -3307.1,
+       -4754.1,
+       1091.6,
+       -2787.8
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       0.0,
+       -159.4,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      1.0,
+      0.5,
+      0.4,
+      0.6,
+      0.3
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SATIN",
+   "name": "Satin Creditcare Network Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
+   "revenue": [
+    787.9,
+    747.5,
+    919.5,
+    762.1,
+    925.8
+   ],
+   "operating_profit": [
+    70.7,
+    96.1,
+    218.2,
+    166.5,
+    240.2
+   ],
+   "net_profit": [
+    53.2,
+    71.9,
+    162.0,
+    122.7,
+    175.9
+   ],
+   "other_income": [
+    4.9,
+    5.2,
+    3.0,
+    2.6,
+    3.4
+   ],
+   "total_income": [
+    792.8,
+    752.7,
+    922.5,
+    764.8,
+    929.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.5,
+   "revenue_qoq_pct": 21.5,
+   "net_profit_yoy_pct": 230.9,
+   "op_margin_pct": [
+    8.9,
+    12.8,
+    23.7,
+    21.8,
+    25.9
+   ],
+   "revenue_text": [
+    "788",
+    "747",
+    "920",
+    "762",
+    "926"
+   ],
+   "net_profit_text": [
+    "53",
+    "72",
+    "162",
+    "123",
+    "176"
+   ],
+   "other_income_text": [
+    "5",
+    "5",
+    "3",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "793",
+    "753",
+    "923",
+    "765",
+    "929"
+   ],
+   "total_income_yoy_pct": 17.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1377,
+    1557,
+    2233,
+    2595,
+    3143
+   ],
+   "net_profit_yearly": [
+    21,
+    5,
+    436,
+    186,
+    332
+   ],
+   "operating_profit_yearly": [
+    46,
+    22,
+    598,
+    256,
+    444
+   ],
+   "op_margin_yearly_pct": [
+    3.3,
+    1.4,
+    26.7,
+    9.8,
+    14.1
+   ],
+   "revenue_cagr_4y_pct": 22.9,
+   "ttm_net_profit": 532.52,
+   "pe_ttm": 5.1,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       74.6,
+       84.8,
+       110.0,
+       110.0,
+       110.0
+      ],
+      "reserves": [
+       1507.3,
+       1543.3,
+       2290.8,
+       2432.8,
+       2753.3
+      ],
+      "total_equity": [
+       1581.8,
+       1628.1,
+       2400.8,
+       2542.9,
+       2863.4
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.1
+      ],
+      "borrowings": [
+       5743.5,
+       5911.2,
+       7914.9,
+       8791.4,
+       10991.5
+      ],
+      "other_liabilities": [
+       329.9,
+       310.2,
+       174.2,
+       252.7,
+       527.8
+      ],
+      "total_liabilities": [
+       6073.4,
+       6221.4,
+       8089.2,
+       9044.1,
+       11519.2
+      ],
+      "total_assets": [
+       7655.3,
+       7849.6,
+       10490.0,
+       11587.0,
+       14386.8
+      ],
+      "fixed_assets": [
+       82.8,
+       86.8,
+       91.7,
+       96.7,
+       110.7
+      ],
+      "cwip": [
+       0.2,
+       0.0,
+       0.1,
+       0.3,
+       7.3
+      ],
+      "investments": [
+       48.6,
+       61.8,
+       56.5,
+       55.1,
+       151.2
+      ],
+      "receivables": [
+       2.8,
+       5.4,
+       8.4,
+       1.9,
+       8.1
+      ],
+      "cash": [
+       1091.3,
+       257.7,
+       424.1,
+       729.0,
+       1505.8
+      ],
+      "current_assets": [
+       2021.9,
+       1185.3,
+       1309.1,
+       1410.8,
+       2569.9
+      ],
+      "current_liabilities": [
+       29.7,
+       20.6,
+       24.2,
+       35.5,
+       39.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       336.2,
+       -956.3,
+       -2068.9,
+       -563.4,
+       -973.8
+      ],
+      "investing": [
+       -50.8,
+       -72.9,
+       -28.2,
+       -45.4,
+       -122.9
+      ],
+      "financing": [
+       -442.4,
+       389.9,
+       2263.5,
+       913.8,
+       1873.5
+      ],
+      "net_cash_flow": [
+       -157.1,
+       -639.4,
+       166.3,
+       305.0,
+       776.8
+      ],
+      "capex": [
+       -5.9,
+       -9.9,
+       -13.1,
+       -19.9,
+       -28.7
+      ],
+      "free_cash_flow": [
+       330.2,
+       -966.3,
+       -2082.0,
+       -583.2,
+       -1002.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      0.4,
+      0.6,
+      0.6,
+      0.8,
+      0.9
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "MUTHOOTMF",
+   "name": "Muthoot Microfin Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FUSION",
+   "name": "Fusion Finance Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
+   "revenue": [
+    415.8,
+    416.4,
+    424.0,
+    458.2,
+    485.6
+   ],
+   "operating_profit": [
+    -36.5,
+    8.9,
+    33.5,
+    64.0,
+    88.2
+   ],
+   "net_profit": [
+    -22.1,
+    14.1,
+    114.2,
+    62.4,
+    86.5
+   ],
+   "other_income": [
+    16.9,
+    7.7,
+    6.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    432.7,
+    424.1,
+    430.1,
+    458.3,
+    485.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.8,
+   "revenue_qoq_pct": 6.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -8.4,
+    2.1,
+    7.8,
+    14.0,
+    18.2
+   ],
+   "revenue_text": [
+    "416",
+    "416",
+    "424",
+    "458",
+    "486"
+   ],
+   "net_profit_text": [
+    "−22",
+    "14",
+    "114",
+    "62",
+    "86"
+   ],
+   "other_income_text": [
+    "17",
+    "8",
+    "6",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "433",
+    "424",
+    "430",
+    "458",
+    "486"
+   ],
+   "total_income_yoy_pct": 12.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1742,
+    2317,
+    2320,
+    1699
+   ],
+   "net_profit_yearly": [
+    387,
+    505,
+    -1225,
+    14
+   ],
+   "operating_profit_yearly": [
+    461,
+    577,
+    -1170,
+    -87
+   ],
+   "op_margin_yearly_pct": [
+    25.6,
+    23.9,
+    -49.4,
+    -5.0
+   ],
+   "ttm_net_profit": 277.13,
+   "pe_ttm": 8.19,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       100.3,
+       100.6,
+       100.7,
+       161.5
+      ],
+      "reserves": [
+       2221.6,
+       2747.5,
+       1542.7,
+       2294.4
+      ],
+      "total_equity": [
+       2321.9,
+       2848.2,
+       1643.3,
+       2455.9
+      ],
+      "borrowings": [
+       6778.4,
+       8615.9,
+       6402.0,
+       5570.8
+      ],
+      "other_liabilities": [
+       263.2,
+       310.3,
+       247.3,
+       268.1
+      ],
+      "total_liabilities": [
+       7041.6,
+       8926.2,
+       6649.3,
+       5838.9
+      ],
+      "total_assets": [
+       9363.5,
+       11774.3,
+       8292.7,
+       8294.8
+      ],
+      "fixed_assets": [
+       20.9,
+       30.9,
+       24.6,
+       24.6
+      ],
+      "cwip": [
+       0.2,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.0,
+       2.1,
+       2.1,
+       2.1
+      ],
+      "receivables": [
+       14.4,
+       13.8,
+       3.7,
+       7.4
+      ],
+      "cash": [
+       950.4,
+       1474.7,
+       783.0,
+       1874.8
+      ],
+      "current_assets": [
+       1117.9,
+       1570.3,
+       890.4,
+       2054.1
+      ],
+      "current_liabilities": [
+       82.1,
+       67.7,
+       76.8,
+       32.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1663.0,
+       -1350.3,
+       1447.9,
+       1146.2
+      ],
+      "investing": [
+       17.9,
+       31.5,
+       74.4,
+       12.2
+      ],
+      "financing": [
+       1584.2,
+       1843.2,
+       -2213.9,
+       -66.6
+      ],
+      "net_cash_flow": [
+       -61.0,
+       524.3,
+       -691.6,
+       1091.8
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 7,722.5 is larger than the year-end fixed assets plus capital work in progress 21.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 7,722.5 is larger than the year-end fixed assets plus capital work in progress 21.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex 12,771.3 is larger than the year-end fixed assets plus capital work in progress 30.9: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex 12,771.3 is larger than the year-end fixed assets plus capital work in progress 30.9: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 12,300.2 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 12,300.2 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 9,318.4 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 9,318.4 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SPANDANA",
+   "name": "Spandana Sphoorty Financial Ltd",
+   "unit": "₹ Cr",
+   "lender": true,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
+   "revenue": [
+    229.6,
+    234.3,
+    259.7,
+    283.9,
+    324.9
+   ],
+   "operating_profit": [
+    -333.1,
+    -132.8,
+    -5.4,
+    0.8,
+    23.8
+   ],
+   "net_profit": [
+    -249.2,
+    -95.0,
+    5.3,
+    11.9,
+    18.2
+   ],
+   "other_income": [
+    9.9,
+    11.3,
+    17.5,
+    19.3,
+    15.5
+   ],
+   "total_income": [
+    239.5,
+    245.6,
+    277.2,
+    303.2,
+    340.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.5,
+   "revenue_qoq_pct": 14.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -139.1,
+    -54.1,
+    -2.0,
+    0.3,
+    7.0
+   ],
+   "revenue_text": [
+    "230",
+    "234",
+    "260",
+    "284",
+    "325"
+   ],
+   "net_profit_text": [
+    "−249",
+    "−95",
+    "5",
+    "12",
+    "18"
+   ],
+   "other_income_text": [
+    "10",
+    "11",
+    "17",
+    "19",
+    "16"
+   ],
+   "total_income_text": [
+    "239",
+    "246",
+    "277",
+    "303",
+    "340"
+   ],
+   "total_income_yoy_pct": 42.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1463,
+    1401,
+    2424,
+    2355,
+    1024
+   ],
+   "net_profit_yearly": [
+    70,
+    12,
+    501,
+    -1035,
+    -699
+   ],
+   "operating_profit_yearly": [
+    89,
+    -48,
+    581,
+    -1425,
+    -952
+   ],
+   "op_margin_yearly_pct": [
+    6.0,
+    -3.2,
+    22.9,
+    -58.8,
+    -89.2
+   ],
+   "revenue_cagr_4y_pct": -8.5,
+   "ttm_net_profit": -59.61,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       69.1,
+       71.0,
+       71.3,
+       71.3,
+       80.0
+      ],
+      "reserves": [
+       3020.8,
+       3028.0,
+       3573.3,
+       2561.7,
+       2049.4
+      ],
+      "total_equity": [
+       3089.9,
+       3099.0,
+       3644.6,
+       2633.1,
+       2129.4
+      ],
+      "minority_interest": [
+       0.0,
+       0.2,
+       0.3,
+       0.2,
+       0.2
+      ],
+      "borrowings": [
+       3772.1,
+       6074.3,
+       9424.6,
+       5655.6,
+       3942.7
+      ],
+      "other_liabilities": [
+       214.3,
+       209.1,
+       313.0,
+       204.6,
+       174.1
+      ],
+      "total_liabilities": [
+       3986.4,
+       6283.4,
+       9737.6,
+       5860.2,
+       4116.8
+      ],
+      "total_assets": [
+       7076.3,
+       9382.6,
+       13382.5,
+       8493.5,
+       6246.4
+      ],
+      "fixed_assets": [
+       6.8,
+       24.9,
+       30.0,
+       31.2,
+       18.3
+      ],
+      "investments": [
+       2.4,
+       189.3,
+       111.8,
+       109.8,
+       113.5
+      ],
+      "inventories": [
+       0.0,
+       1.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       20.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       727.2,
+       813.4,
+       1398.3,
+       1236.0,
+       769.5
+      ],
+      "current_assets": [
+       1241.2,
+       1045.3,
+       1943.4,
+       1964.1,
+       1401.1
+      ],
+      "current_liabilities": [
+       28.2,
+       4.0,
+       5.6,
+       14.3,
+       22.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       862.6,
+       -2171.1,
+       -2706.9,
+       3668.5,
+       882.5
+      ],
+      "investing": [
+       36.2,
+       -175.2,
+       86.4,
+       -119.2,
+       164.8
+      ],
+      "financing": [
+       -1306.8,
+       2432.5,
+       3205.4,
+       -3711.6,
+       -1513.7
+      ],
+      "net_cash_flow": [
+       -408.0,
+       86.2,
+       584.9,
+       -162.3,
+       -466.5
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 10,876.2 is larger than the year's revenue 1,462.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 10,876.2 is larger than the year's revenue 1,462.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 6,205.2 is larger than the year's revenue 1,400.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 6,205.2 is larger than the year's revenue 1,400.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex 12,110.4 is larger than the year's revenue 2,423.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex 12,110.4 is larger than the year's revenue 2,423.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 10,068.6 is larger than the year's revenue 2,355.2 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 10,068.6 is larger than the year's revenue 2,355.2 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 6,173.7 is larger than the year's revenue 1,024.0 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 6,173.7 is larger than the year's revenue 1,024.0 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies; FinLit covers 1, worth ₹0.16 lakh Cr. CreditAccess Grameen's profit quadrupled to a record ₹502 Cr in Jul–Sep 2026 as credit costs fell 43%. The median stock trades at 9.6× earnings and is down 25% in a year.",
+     "text": "Companies 5 1 with full data Total market value ₹15,613 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +298.7% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 9.6× Companies with a profit Median 1-year move −24.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 299% to a record ₹502 Cr: credit costs fell 43% while loans grew 19.5%.",
+     "text": "22 Oct CreditAccess Grameen : total income ₹1,905 Cr (+26.2%); profit ₹502 Cr against ₹126 Cr; credit cost ₹299 Cr (−43.2%). 22 Oct Loans under management rose 19.5% to ₹30,946 Cr; bad loans were 1.79% gross and 0.59% net."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Lenders that give small, unsecured loans to low-income borrowers, mostly women in villages, for small businesses.",
+     "text": "CreditAccess Grameen is India's largest microfinance lender. Most of its loans go to women through joint liability groups i , and it is growing retail loans to individuals. FinLit lists five companies here; only CreditAccess has full data. Satin Creditcare, Spandana Sphoorty and Fusion Finance have no sub-industry in FinLit. Who does what Company What it does CreditAccess Grameen Microfinance and retail loans"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "CreditAccess Grameen is the only company here with FinLit data, so the table below sets out its quarter, with three microlenders FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Microfinance and retail loans CreditAccess Grameen ₹0.16 lakh Cr +26.2% ₹502 Cr +298.7% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. CreditAccess Grameen, Jul–Sep 2026, and other microlenders Measure or company Jul–Sep 2026 Change Notes Reported Loans under management ₹30,946 Cr +19.5% Retail loans 23.3% of the book 22 Oct Profit ₹502 Cr +298.7% A record quarter 22 Oct Credit cost ₹299 Cr −43.2% Fewer bad loans 22 Oct Gross / net bad loans 1.79% / 0.59% — Measured at 60+ days overdue 22 Oct Satin Creditcare Revenue +17.5% (FinLit) ₹176 Cr, +230.9% (FinLit) Microfinance; no sub-industry in FinLit FinLit Spandana Sphoorty Revenue +41.5% (FinLit) ₹18 Cr (FinLit) Microfinance; no sub-industry in FinLit FinLit Fusion Finance Revenue +16.8% (FinLit) ₹86 Cr (FinLit) Microfinance; no sub-industry in FinLit FinLit Sources: CreditAccess Grameen results, 22 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "CreditAccess Grameen's loans grew 19.5% and disbursements 19.4% in Jul–Sep 2026; it added 2.3 lakh borrowers.",
+     "text": "Measure Latest Period What it tells you Loans under management ₹30,946 Cr (+19.5%) Sep 2026 Loan demand Disbursements ₹6,355 Cr (+19.4%) Jul–Sep 2026 New lending New borrowers 2.3 lakh Jul–Sep 2026 35% new to credit Credit cost ₹299 Cr (−43.2%) Jul–Sep 2026 Repayment health Gross bad loans 1.79% Sep 2026 Asset quality Source: CreditAccess Grameen results, 22 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Microlenders earn a high interest margin on small loans; credit costs swing profit, because borrowers have no collateral and group i repayment can break down. Operating margin was 65.1% against 44.0%.",
+     "text": "Interest margin. High, because loans are small and unsecured. Credit costs. Rise sharply when borrowers over-borrow. Branches and staff. Loan officers collect in person. Borrowing costs. Funded by bank loans and bonds."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a microfinance lender",
+     "lead": "Read loan growth, overdue loans, credit costs and return on assets first.",
+     "text": "Check What it tells you Loan growth Demand Overdue loans (PAR) Stress Credit cost Profit swings Interest margin Pricing Return on assets Profitability Median P/E here is 9.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 40.5% below its high and moved −32.5% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −40.5% Latest price Median 3-month move −32.5% Weekly closes Value-weighted 3 months −32.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Is the credit cycle over? CreditAccess Grameen's credit costs fell 43% in Jul–Sep 2026 and it raised its profit guidance.",
+     "text": "Supporting Pressuring Credit costs −43.2% Over-borrowing risk Record profit RBI rules on lending limits Retail loans growing New products, new risks What would answer it: overdue loans and credit costs in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 26.2% and net profit rose 298.7%. Profit grew at 1 of 1; the median company's sales grew 26.2%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +26.2% ₹1,904 Cr combined Net profit +298.7% ₹502 Cr combined Company Revenue Revenue YoY Net profit Profit YoY CreditAccess Grameen ₹1,904 Cr +26.2% ₹502 Cr +298.7% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "CreditAccess Grameen is the largest at ₹15,613 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year CreditAccess Grameen Microfinance and retail loans 15,613 9.6× 17.8% +26.2% −24.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 14.7% (+2.44 pts in a year) and domestic institutions 13.8% (+0.44 pts); promoters hold 63.8%.",
+     "text": "Foreign institutions 14.7% +2.44 pts in a year Domestic institutions 13.8% +0.44 pts in a year Promoters 63.8% −2.54 pts in a year Company Promoter Change Foreign Change Domestic Change CreditAccess Grameen 63.83% −2.54 pts 14.73% +2.44 pts 13.77% +0.44 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The RBI regulates microfinance lending; industry bodies set borrower limits.",
+     "text": "Rule What it does Source Regulation Microfinance rules and lending limits. RBI Prices Monthly CPI. MoSPI Rural economy Crop and rural data. Ministry of Agriculture Trade Export promotion. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Over-borrowing, rural stress and rule changes would show first.",
+     "text": "Risk The number that would show it early Over-borrowing Bad loans Rural incomes Repayment RBI rules Growth Funding costs Margins"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did CreditAccess Grameen do in Jul–Sep 2026? Profit ₹502 Cr, a record, against ₹126 Cr; loans +19.5%. What is its guidance? FY27 return on assets of 5.2–5.8% and return on equity of 21–24%, raised; loan growth 20–25% (company). What is a joint liability group? A small group of women borrowers who back each other's loans."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI : microfinance regulation MoSPI CreditAccess Grameen, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +26.2%, profit +298.7%. Source: FinLit. CreditAccess. Profit ₹502 Cr, a record. Source: CreditAccess Grameen. Credit cost. −43.2%. Source: CreditAccess Grameen. Bad loans. Gross 1.79%. Source: CreditAccess Grameen. Valuation. Median P/E 9.6×; median one-year return −24.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +26.2%, net profit +298.7% on a year earlier, across 1 companies.",
+     "text": "Revenue ₹1,904 Cr +26.2% YoY Net profit ₹502 Cr +298.7% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 FinLit quarterly results data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 banks side by side; median P/B 1.71×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year CreditAccess Grameen 15,613 9.6× 1.71× 17.8% 0.00% 19.8% −24.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹6,059 Cr of annual revenue. CreditAccess Grameen sells the most (100%).",
+     "text": "CreditAccess Grameen competes with Satin, Spandana, Fusion, small finance banks and bank-owned microfinance arms. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr CreditAccess Grameen 6,059 100.0% 778 12.8% 17.8% 19.8% FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 299%: credit costs, loan growth, margins and rural incomes drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Credit costs Bad loans −43.2% Loans New borrowers +19.5% Margins Yields Higher Rural incomes Crops, wages Steady"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "CreditAccess Grameen raised its FY27 profitability guidance: return on assets 5.2–5.8% and return on equity 21–24%.",
+     "text": "Company What management said When CreditAccess Grameen FY27 return on assets 5.2–5.8% and return on equity 21–24%, both raised; loan growth 20–25%. Results, 22 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 1.71×, median P/E 9.6×. Lowest P/B: CreditAccess Grameen (1.71×).",
+     "text": "Bank P/B ROE P/E Dividend yield CreditAccess Grameen 1.71× 17.8% 9.6× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 14.7% (+2.44 pts in a year) and domestic institutions 13.8% (+0.44 pts); promoters hold 63.8%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change CreditAccess Grameen 63.83% −2.54 pts 14.73% +2.44 pts 13.77% +0.44 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; CreditAccess Grameen holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year CreditAccess Grameen 15,613 100.0% ₹6,059 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −32.5%; over a year −24.7%, against −24.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high CreditAccess Grameen −11.2% −32.5% −24.7% −40.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "CreditAccess Grameen ₹15,613 Cr Microfinance and retail loans Jul–Sep 2026: revenue ₹1,904 Cr ( +26.2% ), net profit ₹502 Cr ( +298.7% ). P/E 9.6×, ROE 17.8%, debt/equity –, 1 year −24.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Over-borrowing, rural stress and rule changes would show first.",
+     "text": "Risk Most exposed Why Over-borrowing Companies here Bad loans Rural incomes Companies here Repayment RBI rules Companies here Growth Funding costs Companies here Margins"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Credit costs have fallen; growth now depends on borrower health.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Group loans Rural women Over-borrowing Overdues Retail loans Individuals New risks Share of book Funding Banks, bonds Rates Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did CreditAccess Grameen do in Jul–Sep 2026? Profit ₹502 Cr, a record, against ₹126 Cr; loans +19.5%. What is its guidance? FY27 return on assets of 5.2–5.8% and return on equity of 21–24%, raised; loan growth 20–25% (company). What is a joint liability group? A small group of women borrowers who back each other's loans."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Joint liability group A small group of women borrowers who take loans together and back each other's repayments; the main microfinance model in India."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI : microfinance regulation MoSPI CreditAccess Grameen, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
