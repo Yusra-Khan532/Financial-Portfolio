@@ -44,6 +44,9 @@ WORDS: Dict[str, str] = {
     "geo_north_america": r"(?:revenue (?:share )?(?:from|of) )?(?:north america|the americas|the us|usa)(?: revenue)?(?: share)?",
     "geo_europe": r"(?:revenue (?:share )?(?:from|of) )?europe(?:an)?(?: revenue)?(?: share)?",
     "geo_india": r"(?:revenue (?:share )?(?:from|of) )?india(?:n)? (?:revenue|business)(?: share)?|revenue (?:share )?from india",
+    # M6-11 (B3, 23 Dec 2026; A13's #2320 registry entry): the BFSI vertical's share
+    "vertical_bfsi": r"(?:revenue (?:share )?(?:from|of) )?(?:bfsi|banking,? financial services,? (?:and|&) insurance)(?: clients?| vertical| customers?)?"
+                     r"(?: revenue)?(?: share)?",
     # pharma
     "us_revenue": r"us (?:revenue|sales|business)|us formulations?|north america (?:revenue|sales)",
     "india_revenue": r"india (?:revenue|sales|business)|domestic (?:formulations?|revenue|sales|business)|branded generics",
@@ -106,9 +109,9 @@ def asks_kpi(question: str) -> bool:
     return bool(q) and len(question) <= 160 and ANY.search(q) is not None and OTHER.search(q) is None
 
 
-def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "") -> List[str]:
+def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "", most: int = 2) -> List[str]:
     """The registry KPIs of one industry a question asks, in the industry's order, the longest words first so "net npa" is not also "npa"; at
-    most two. Pure: tested."""
+    most `most` (two; three for a side-by-side table, M6-11), else none. Pure: tested."""
     q = f" {names_removed or norm(question)} "
     found: List[Tuple[int, str]] = []
     for k in kpi_ids:
@@ -120,7 +123,7 @@ def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "") -
             found.append((m.start(), k))
             q = q[:m.start()] + " " * (m.end() - m.start()) + q[m.end():]       # each word answers one KPI
     found.sort()
-    return [k for _, k in found][:2] if len(found) <= 2 else []
+    return [k for _, k in found][:most] if len(found) <= most else []
 
 
 def _without_names(question: str, sym: str, names: List[Tuple[str, str, bool]]) -> str:

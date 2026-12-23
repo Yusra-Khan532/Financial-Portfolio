@@ -108,10 +108,9 @@ def _sample(parsed: Dict[str, Any], n: int = 120) -> List[str]:
     return out
 
 
-async def probe(symbols: Sequence[str], budget: int = 15, period: str = "Quarterly", transport: Any = None, relay: Any = None,
-                sleep: Any = None) -> Dict[str, Any]:
-    """For each company: NSE's results list once, then its newest XBRL file once. Stops at the first refusal and says which. Read-only."""
-    from ..earnings.transcripts import NSE_BROWSER_UA, NSE_HOME, Blocked, BudgetSpent, FetchFailed, Fetcher
+def one_try_fetcher(budget: int = 15, transport: Any = None, relay: Any = None, sleep: Any = None) -> Any:
+    """The earnings Fetcher asking each address once (probe() and xbrlcmp.run()): see OneTry."""
+    from ..earnings.transcripts import FetchFailed, BudgetSpent, Fetcher
 
     class OneTry(Fetcher):
         """The earnings Fetcher (robots.txt, budget, pause, relay only on a refusal) asking each address once: a 429 or a dropped connection is
@@ -138,7 +137,14 @@ async def probe(symbols: Sequence[str], budget: int = 15, period: str = "Quarter
         kw["relay"] = relay
     if sleep is not None:
         kw["sleep"] = sleep
-    f = OneTry(**kw)
+    return OneTry(**kw)
+
+
+async def probe(symbols: Sequence[str], budget: int = 15, period: str = "Quarterly", transport: Any = None, relay: Any = None,
+                sleep: Any = None) -> Dict[str, Any]:
+    """For each company: NSE's results list once, then its newest XBRL file once. Stops at the first refusal and says which. Read-only."""
+    from ..earnings.transcripts import NSE_BROWSER_UA, NSE_HOME, Blocked, BudgetSpent, FetchFailed
+    f = one_try_fetcher(budget=budget, transport=transport, relay=relay, sleep=sleep)
     started = time.monotonic()
     hdr = {"Accept": "application/json, text/plain, */*", "Referer": NSE_RESULTS_PAGE}
     res: Dict[str, Any] = {"status": "ok", "companies": {}, "stoppedAt": None, "writes": 0}

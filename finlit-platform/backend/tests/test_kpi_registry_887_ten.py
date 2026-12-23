@@ -20,7 +20,7 @@ TEN = (R.POWER, R.TELECOM, R.STEEL, R.NONFERROUS, R.FMCG, R.CHEMICALS, R.REALTY,
 
 def test_every_industry_of_the_plan_is_in_the_registry():
     assert R.PLANNED == ()
-    assert len(R.INDUSTRIES) == 18 and len({i.key for i in R.INDUSTRIES}) == 18
+    assert len(R.INDUSTRIES) == 31 and len({i.key for i in R.INDUSTRIES}) == 31          # 18, and twice six more on 23 Dec (_six, _services)
     for i in R.INDUSTRIES:                                                      # one vocabulary across the registry and ask/kpis.py
         assert set(i.kpi_ids) <= set(K.ALL_KEYS) | {k for k in i.kpi_ids if i.key in ("banks", "insurance", "nbfc")}, i.key
 

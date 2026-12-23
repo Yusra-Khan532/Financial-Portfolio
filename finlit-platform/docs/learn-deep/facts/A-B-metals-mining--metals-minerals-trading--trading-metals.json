@@ -1,0 +1,4717 @@
+{
+ "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-metals",
+ "industry": "Metals & Minerals Trading",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:10:19+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Trading - Metals",
+  "column": "basic_industry",
+  "value": "Trading - Metals",
+  "industry": "Metals & Minerals Trading",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Trading - Metals",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "505693",
+    "name": "La Tim Metal & Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "506180",
+    "name": "Emergent Industrial Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.84,
+      "to": 73.84,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 9.3,
+      "to": 9.3,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 16.86,
+      "to": 16.86,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531667",
+    "name": "Rr Metalmakers India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.66,
+      "to": 70.66,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.34,
+      "to": 29.34,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ABANSENT",
+    "name": "Abans Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ASHOKAMET",
+    "name": "Ashoka Metcast Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.65,
+      "to": 53.65,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 46.35,
+      "to": 46.35,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BMWVENTLTD",
+    "name": "BMW Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.02,
+      "to": 73.62,
+      "change": 0.6
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.01,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 1.17,
+      "to": 0.19,
+      "change": -0.98
+     },
+     "public": {
+      "from": 25.81,
+      "to": 26.17,
+      "change": 0.36
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BONLON",
+    "name": "Bonlon Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.21,
+      "to": 71.21,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 28.79,
+      "to": 28.79,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LLOYDSENT",
+    "name": "Lloyds Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.72,
+      "to": 62.72,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.65,
+      "to": 0.52,
+      "change": -0.13
+     },
+     "dii": {
+      "from": 0.11,
+      "to": 0.09,
+      "change": -0.02
+     },
+     "public": {
+      "from": 36.53,
+      "to": 36.67,
+      "change": 0.14
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "NRL",
+    "name": "Nupur Recyclers Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SGMART",
+    "name": "SG Mart Ltd",
+    "holders": {
+     "promoter": {
+      "from": 57.9,
+      "to": 57.88,
+      "change": -0.02
+     },
+     "fii": {
+      "from": 1.9,
+      "to": 3.94,
+      "change": 2.04
+     },
+     "dii": {
+      "from": 4.11,
+      "to": 3.94,
+      "change": -0.17
+     },
+     "public": {
+      "from": 36.09,
+      "to": 34.24,
+      "change": -1.85
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 2.06,
+      "change": 2.06
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 7,
+    "rose": 1,
+    "fell": 1,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 7,
+    "rose": 2,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 7,
+    "rose": 0,
+    "fell": 3,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 7,
+    "rose": 2,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 9,
+    "rose": 1,
+    "fell": 0,
+    "held": 8,
+    "medianChange": 0.0,
+    "noData": 1,
+    "withPledge": 1,
+    "ofWithFigures": 9,
+    "medianPledgeAmongPledged": 2.06,
+    "largest": [
+     {
+      "symbol": "SGMART",
+      "name": "SG Mart Ltd",
+      "pledgedPctOfPromoterShares": 2.06
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 60.65,
+    "to": 60.66,
+    "change": 0.01,
+    "companies": 7
+   },
+   "fii": {
+    "from": 1.39,
+    "to": 2.4,
+    "change": 1.01,
+    "companies": 7
+   },
+   "dii": {
+    "from": 2.23,
+    "to": 2.11,
+    "change": -0.12,
+    "companies": 7
+   },
+   "public": {
+    "from": 35.73,
+    "to": 34.83,
+    "change": -0.9,
+    "companies": 7
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Metals & Mining": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -1241.0,
+      "equityHoldingsCr": 251675.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -4446.0,
+      "equityHoldingsCr": 261584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 267.0,
+      "equityHoldingsCr": 275253.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -904.0,
+      "equityHoldingsCr": 256759.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -3693.0,
+      "equityHoldingsCr": 263323.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -2322.0,
+      "equityHoldingsCr": 283742.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -12339.0,
+    "netCrSumText": "−12,339",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 251675.0,
+    "holdingsChangeCr": -32067.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Metals & Mining sector, of which Trading - Metals is a part; never quote them as Trading - Metals's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-metals",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "jssl",
+    "name": "Jindal Stainless Steelway Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Jindal Stainless Limited (100%)",
+    "what": "A wholly owned subsidiary of the listed Jindal Stainless that buys, cuts, slits and sells stainless steel to manufacturers and traders and processes steel on job work for its parent; its results are inside Jindal Stainless's consolidated results.",
+    "aliases": [
+     "Jindal Stainless Steelway",
+     "JSSL"
+    ],
+    "site": null
+   },
+   {
+    "key": "raunaq",
+    "name": "Raunaq Steels Trading Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Chennai-based trader of flat and long steel products, an authorised distributor of domestic steelmakers' products, with warehouses in Chennai and Visakhapatnam.",
+    "aliases": [
+     "Raunaq Steels Trading",
+     "RSTPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tipl",
+    "name": "Trafigura India Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Trafigura Group Pte Ltd (100%)",
+    "what": "The Trafigura group's only operating trading company in India, buying and selling refined nickel, nickel concentrates, coking coal and coke.",
+    "aliases": [
+     "Trafigura India",
+     "TIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "samrat",
+    "name": "Samrat Irons Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A family-owned steel trader in Andhra Pradesh and Telangana, the sole distributor there of Tata Steel's TMT bars and several of its other products.",
+    "aliases": [
+     "Samrat Irons",
+     "SIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ganga",
+    "name": "Ganga Iron & Steel Trading Company Ltd",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Nagpur trader, incorporated in 2008 from a 1991 proprietorship, of TMT bars, angles, beams, channels, wire rods, coils, sheets, plates and other steel products, an authorised distributor of SAIL, RINL, Jindal Steel & Power, JSW Steel and Essar Steel (Infomerics, 26 Nov 2026).",
+    "aliases": [
+     "Ganga Iron & Steel Trading",
+     "GISTCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "safi",
+    "name": "Safi Steel Traders Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Trading - Metals",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A steel trader, a partnership from 1998 that became a company in November 2021, selling coils, TMT bars, pipes, sheets, plates and structural steel wholesale and retail, and cement of several brands, through branches (Infomerics, 12 Jun 2025 and 5 Aug 2026).",
+    "aliases": [
+     "Safi Steel Traders",
+     "Safi Traders"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "jssl",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, March 31, 2024 (A)) (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3026.09,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 2,621.20 3,026.09 1,528.28"
+   },
+   {
+    "company": "jssl",
+    "measure": "net_profit",
+    "label": "PAT (Brief Financials, March 31, 2024 (A)) (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 81.79,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 75.31 81.79 56.45"
+   },
+   {
+    "company": "jssl",
+    "measure": "capacity",
+    "label": "Installed steel processing capacity (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "as of 30 Sep 2024",
+    "period_end": "2024-09-30",
+    "value": 742200,
+    "unit": "tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+    "page": 3,
+    "quote": "The company has installed capacity of 7,42,200 MTPA of steel processing"
+   },
+   {
+    "company": "raunaq",
+    "measure": "revenue",
+    "label": "Operating income (FY2025 provisional) (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1235.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 1,
+    "quote": "RSTPL’s revenues increased to Rs. 1,235.6 crore in FY2025 from Rs. 575.6 crore in FY2021"
+   },
+   {
+    "company": "raunaq",
+    "measure": "net_profit",
+    "label": "PAT (FY2025 provisional) (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 3,
+    "quote": "PAT 19.8 15.0"
+   },
+   {
+    "company": "raunaq",
+    "measure": "sales_volume",
+    "label": "Sales volume (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 202699,
+    "unit": "tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137494",
+    "page": 1,
+    "quote": "The sales volumes grew to 202,699 MT in FY2025 from 117,156 MT in FY2021"
+   },
+   {
+    "company": "tipl",
+    "measure": "revenue",
+    "label": "Revenue (operating income), standalone (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3460,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+    "page": null,
+    "quote": "Revenue stood at Rs 3,460 crore in fiscal 2024"
+   },
+   {
+    "company": "tipl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Key Financial Indicators table, column 2024) (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -88,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TrafiguraIndiaPrivateLimited_January%2031_%202025_RR_362497.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs.Crore -88 10"
+   },
+   {
+    "company": "samrat",
+    "measure": "revenue",
+    "label": "Operating income (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1573.57,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
+    "page": null,
+    "quote": "Operating income Rs crore 1,573.57 1,515.38"
+   },
+   {
+    "company": "samrat",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (as checked in FinLit's Metals & Minerals Trading file)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8.51,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/SamratIronsPrivateLimited_March%2013_%202026_RR_386044.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 8.51 6.27"
+   },
+   {
+    "company": "ganga",
+    "measure": "revenue",
+    "label": "Total operating income (audited) (read 22 Dec 2026 04:36 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 563.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "Total Operating Income 558.75 563.70"
+   },
+   {
+    "company": "ganga",
+    "measure": "revenue",
+    "label": "Total operating income (audited) (read 22 Dec 2026 04:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 558.75,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "Total Operating Income 558.75 563.70"
+   },
+   {
+    "company": "ganga",
+    "measure": "net_profit",
+    "label": "PAT (audited) (read 22 Dec 2026 04:36 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 6.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "PAT 7.32 6.80"
+   },
+   {
+    "company": "ganga",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (read 22 Dec 2026 04:36 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2.09,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "EBITDA Margin (%) 1.90 2.09"
+   },
+   {
+    "company": "ganga",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (read 22 Dec 2026 04:36 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.9,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "EBITDA Margin (%) 1.90 2.09"
+   },
+   {
+    "company": "ganga",
+    "measure": "total_debt",
+    "label": "Total debt (read 22 Dec 2026 04:36 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 88.46,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/ganga-iron--steel-trading-company-limited",
+    "page": 4,
+    "quote": "Total Debt 59.66 88.46"
+   },
+   {
+    "company": "safi",
+    "measure": "revenue",
+    "label": "Total operating income (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1126.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+    "page": 5,
+    "quote": "Total Operating Income 1151.82 1126.44"
+   },
+   {
+    "company": "safi",
+    "measure": "revenue",
+    "label": "Total operating income (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 1151.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+    "page": 5,
+    "quote": "Total Operating Income 1151.82 1126.44"
+   },
+   {
+    "company": "safi",
+    "measure": "net_profit",
+    "label": "PAT (audited) (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 15.35,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+    "page": 5,
+    "quote": "PAT 13.59 15.35"
+   },
+   {
+    "company": "safi",
+    "measure": "ebitda_margin",
+    "label": "EBITDA margin (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3.31,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+    "page": 5,
+    "quote": "EBIDTA Margin (%) 2.80 3.31"
+   },
+   {
+    "company": "safi",
+    "measure": "total_debt",
+    "label": "Total debt (rationale of 12 Jun 2025; read 22 Dec 2026 04:37 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 209.56,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.infomerics.com/pressrelease/safi-steel-traders-private-limited",
+    "page": 5,
+    "quote": "Total Debt 161.52 209.56"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "steel_import_aprdec25",
+    "label": "India finished steel imports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 4.649,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "During April-December 2025, the overall import of finished steel was 4.649 million tonnes (MT), down by 37.4% as compared to the corresponding period last year. The total value of these imports was Rs. 42,837.4 crores.",
+    "page": 8
+   },
+   {
+    "measure": "steel_import_value_aprdec25",
+    "label": "Value of India finished steel imports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 42837.4,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "During April-December 2025, the overall import of finished steel was 4.649 million tonnes (MT), down by 37.4% as compared to the corresponding period last year. The total value of these imports was Rs. 42,837.4 crores.",
+    "page": 8
+   },
+   {
+    "measure": "steel_export_value_aprdec25",
+    "label": "Value of India finished steel exports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 35676.2,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "India’s finished steel export for the period April-December, 2025 was 4.8 million tonnes, up by 33.3% from the corresponding period last year. The total value of exports was Rs. 35,676.2 crores.",
+    "page": 8
+   },
+   {
+    "measure": "steel_export_qty_aprdec25",
+    "label": "India finished steel exports, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 4.799,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Export of Finished Steel stood at 4.799 MT showing a growth of 33.3% over the CPLY. • Import of Finished Steel was at 4.649 MT, down by 37.4% over the CPLY. • India was a net exporter of Finished Steel. • Consumption of Finished Steel was 119.574 MT showing a growth of 7% over the CPLY.",
+    "page": 7
+   },
+   {
+    "measure": "steel_trade_deficit_aprdec25",
+    "label": "India finished steel trade deficit in value, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 7161.2,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "India was a net exporter of finished steel in quantity terms, but recorded an overall trade deficit of Rs. 7,161.2 crores during April-December, 2025.",
+    "page": 8
+   },
+   {
+    "measure": "steel_consumption_aprdec25",
+    "label": "India finished steel consumption, Apr-Dec 2025, provisional (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 119.574,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Export of Finished Steel stood at 4.799 MT showing a growth of 33.3% over the CPLY. • Import of Finished Steel was at 4.649 MT, down by 37.4% over the CPLY. • India was a net exporter of Finished Steel. • Consumption of Finished Steel was 119.574 MT showing a growth of 7% over the CPLY.",
+    "page": 7
+   },
+   {
+    "measure": "steel_consumption_fy25",
+    "label": "India finished steel consumption, FY25 against FY22 (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 152.129,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Domestic consumption of Finished Steel (alloy + non-alloy) was at 152.129 MT in 2024-25 as against 105.752 MT in 2021-22.",
+    "page": 23
+   },
+   {
+    "measure": "steel_trade_fy25",
+    "label": "India finished steel exports and imports, FY25 against FY22 (Ministry of Steel Annual Report 2025-26, JPC data) (read 22 Dec 2026 11:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 9.551,
+    "unit": "million tonnes (imports)",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Export of Finished Steel (alloy + non-alloy) during 2024-25 stood at 4.858 MT as compared to 13.494 MT in 2021-22; import of Finished Steel (alloy + non-alloy) during the same year stood at 9.551 MT as compared to 4.669 MT in 2021-22.",
+    "page": 23
+   },
+   {
+    "measure": "pli_specialty_steel_outlay",
+    "label": "Financial outlay of the PLI scheme for specialty steel, approved by the Union Cabinet in July 2021 (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+    "period": "July 2021",
+    "period_end": "2021-07-31",
+    "value": 6322,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Production-Linked Incentive (PLI) Scheme for Specialty Steel was approved by the Union Cabinet with a financial outlay of `6,322 crore in July 2021.",
+    "page": 9
+   },
+   {
+    "measure": "pli_specialty_steel_committed",
+    "label": "Investment committed under the PLI scheme for specialty steel, and investment made in its first two rounds (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+    "period": "To the report date",
+    "period_end": "2026-03-31",
+    "value": 43874,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "So far, the PLI Scheme has attracted a committed investment of `43,874 crore, with over `22,000 crore already invested and over 13,000 jobs created under the first two rounds.",
+    "page": 10
+   },
+   {
+    "measure": "steel_qco_suspended",
+    "label": "Standards whose Quality Control Order enforcement the Ministry of Steel suspended under the Steel and Steel Products (Quality Control) Amendment Order, 2025 (Ministry of Steel Annual Report 2025-26) (read 22 Dec 2026 11:45 IST)",
+    "period": "2025",
+    "period_end": "2025-12-31",
+    "value": 55,
+    "unit": "standards",
+    "source_kind": "regulator_table",
+    "link": "https://steel.gov.in/sites/default/files/2026-04/Final%20Annual%20Report%202025-26%20%28English%20Version%29.pdf",
+    "quote": "Ministry of Steel has adopted a calibrated approach and suspended QCO enforcement for 55 standards — 42 standards for three years and 13 standards relating to Specialty Steel under PLI 1.2 for one year.",
+    "page": 10
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 10,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 20889,
+  "total_value_text": "20,889",
+  "top5_share_pct": 97.7,
+  "top10_share_pct": 100.0,
+  "median_pe": 48.2,
+  "median_pb": 1.4,
+  "median_roe": 9.2,
+  "median_roce": 16.8,
+  "median_operating_margin": 3.4,
+  "median_sales_cagr": 22.4,
+  "median_profit_cagr": 4.9,
+  "median_return_1y": -3.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 48.9,
+  "with_pe_ttm": 6,
+  "rose_1y": 2,
+  "fell_1y": 4,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [
+   {
+    "symbol": "SGMART",
+    "pe_stored": 67.82,
+    "pe_ttm": 66.17,
+    "differs_pct": 2.5
+   },
+   {
+    "symbol": "ABANSENT",
+    "pe_stored": 6.84,
+    "pe_ttm": 6.62,
+    "differs_pct": 3.3
+   },
+   {
+    "symbol": "BONLON",
+    "pe_stored": 30.1,
+    "pe_ttm": 31.56,
+    "differs_pct": -4.6
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    5568.4,
+    6185.8,
+    10103.3,
+    4697.0,
+    5215.0
+   ],
+   "net_profit": [
+    62.5,
+    17.7,
+    89.1,
+    152.2,
+    81.7
+   ],
+   "revenue_text": [
+    "5,568",
+    "6,186",
+    "10,103",
+    "4,697",
+    "5,215"
+   ],
+   "net_profit_text": [
+    "62",
+    "18",
+    "89",
+    "152",
+    "82"
+   ],
+   "revenue_yoy_pct": -6.3,
+   "revenue_qoq_pct": 11.0,
+   "net_profit_yoy_pct": 30.7,
+   "net_profit_qoq_pct": -46.3,
+   "op_margin_pct": [
+    1.3,
+    0.7,
+    1.3,
+    4.6,
+    3.0
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "SGMART",
+   "isin": "INE385F01024",
+   "name": "SG Mart Ltd",
+   "market_cap": 10045.61,
+   "pe": 67.82,
+   "pb": 6.04,
+   "roe": 8.91,
+   "roce": 13.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 1130.45,
+   "profit_cagr": 399.72,
+   "operating_margin": 3.69,
+   "return_1y": 143.13,
+   "ret_3m": 10.89,
+   "ret_6m": 38.35,
+   "pct_from_high": 36.4,
+   "sector": "Metals & Mining",
+   "market_cap_text": "10,046",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 151.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 66.17,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 48.1
+  },
+  {
+   "symbol": "LLOYDSENT",
+   "isin": "INE080I01025",
+   "name": "Lloyds Enterprises Ltd",
+   "market_cap": 8223.54,
+   "pe": 80.21,
+   "pb": 1.44,
+   "roe": 1.79,
+   "roce": 3.94,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 365.91,
+   "profit_cagr": 197.69,
+   "operating_margin": 14.87,
+   "return_1y": -23.98,
+   "ret_3m": -23.58,
+   "ret_6m": -30.24,
+   "pct_from_high": 36.41,
+   "sector": "Metals & Mining",
+   "market_cap_text": "8,224",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 102.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.21,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 39.4
+  },
+  {
+   "symbol": "NRL",
+   "isin": "INE0JM501013",
+   "name": "Nupur Recyclers Ltd",
+   "market_cap": 1402.31,
+   "pe": 66.2,
+   "pb": 9.81,
+   "roe": 14.84,
+   "roce": 18.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": 4.94,
+   "profit_cagr": 5.18,
+   "operating_margin": 11.62,
+   "return_1y": 265.85,
+   "ret_3m": 45.91,
+   "ret_6m": 165.02,
+   "pct_from_high": 7.29,
+   "sector": "Metals & Mining",
+   "market_cap_text": "1,402",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.7
+  },
+  {
+   "symbol": "BMWVENTLTD",
+   "isin": "INE965W01036",
+   "name": "BMW Ventures Ltd",
+   "market_cap": 502.86,
+   "pe": 11.56,
+   "pb": 1.08,
+   "roe": 9.39,
+   "roce": 15.14,
+   "dividend_yield": 5.17,
+   "debt_to_equity": 0.66,
+   "sales_cagr": 4.12,
+   "profit_cagr": 4.7,
+   "operating_margin": 3.14,
+   "return_1y": -0.81,
+   "ret_3m": 11.56,
+   "ret_6m": -2.31,
+   "pct_from_high": 22.29,
+   "sector": "Metals & Mining",
+   "market_cap_text": "503",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 43.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.57,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.4
+  },
+  {
+   "symbol": "506180",
+   "isin": "INE668L01013",
+   "name": "Emergent Industrial Solutions Ltd",
+   "market_cap": 239.42,
+   "pe": 101.55,
+   "pb": 7.88,
+   "roe": 7.76,
+   "roce": 22.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.42,
+   "profit_cagr": -20.71,
+   "operating_margin": 1.11,
+   "return_1y": -5.16,
+   "ret_3m": 31.0,
+   "ret_6m": 29.1,
+   "pct_from_high": 12.94,
+   "sector": "Metals & Mining",
+   "market_cap_text": "239",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 2.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 101.88,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "ABANSENT",
+   "isin": "INE365O01028",
+   "name": "Abans Enterprises Ltd",
+   "market_cap": 185.18,
+   "pe": 6.84,
+   "pb": 0.76,
+   "roe": 11.17,
+   "roce": 22.98,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 27.76,
+   "profit_cagr": -34.31,
+   "operating_margin": 0.47,
+   "return_1y": null,
+   "ret_3m": 5.22,
+   "ret_6m": 1.03,
+   "pct_from_high": 46.57,
+   "sector": "Metals & Mining",
+   "market_cap_text": "185",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 27.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.62,
+   "pe_stored_vs_ttm_pct": 3.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "505693",
+   "isin": "INE501N01020",
+   "name": "La Tim Metal & Industries Ltd",
+   "market_cap": 120.55,
+   "pe": 10.22,
+   "pb": 1.41,
+   "roe": 13.79,
+   "roce": 21.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 17.1,
+   "profit_cagr": -14.13,
+   "operating_margin": 4.56,
+   "return_1y": -20.38,
+   "ret_3m": -10.78,
+   "ret_6m": 2.25,
+   "pct_from_high": 23.53,
+   "sector": "Metals & Mining",
+   "market_cap_text": "121",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "BONLON",
+   "isin": "INE0B9A01018",
+   "name": "Bonlon Industries Ltd",
+   "market_cap": 103.19,
+   "pe": 30.1,
+   "pb": 1.0,
+   "roe": 3.21,
+   "roce": 6.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 36.92,
+   "profit_cagr": 9.18,
+   "operating_margin": 1.55,
+   "return_1y": null,
+   "ret_3m": -20.88,
+   "ret_6m": -32.48,
+   "pct_from_high": 52.23,
+   "sector": "Metals & Mining",
+   "market_cap_text": "103",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 3.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.56,
+   "pe_stored_vs_ttm_pct": -4.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "531667",
+   "isin": "INE117K01013",
+   "name": "Rr Metalmakers India Ltd",
+   "market_cap": 36.94,
+   "pe": null,
+   "pb": 5.6,
+   "roe": -54.26,
+   "roce": -4.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.24,
+   "sales_cagr": -4.72,
+   "profit_cagr": null,
+   "operating_margin": -2.35,
+   "return_1y": 30.61,
+   "ret_3m": 4.06,
+   "ret_6m": -31.81,
+   "pct_from_high": 47.31,
+   "sector": "Metals & Mining",
+   "market_cap_text": "37",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": -3.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "ASHOKAMET",
+   "isin": "INE760Y01011",
+   "name": "Ashoka Metcast Ltd",
+   "market_cap": 29.1,
+   "pe": 2.24,
+   "pb": 0.23,
+   "roe": 10.36,
+   "roce": 11.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -12.6,
+   "profit_cagr": 134.16,
+   "operating_margin": 41.34,
+   "return_1y": -23.17,
+   "ret_3m": -20.98,
+   "ret_6m": -23.42,
+   "pct_from_high": 40.22,
+   "sector": "Trading - Metals",
+   "market_cap_text": "29",
+   "cls_macro": "Commodities",
+   "cls_sector": "Metals & Mining",
+   "nse_sector": "Commodities",
+   "cls_industry": "Metals & Minerals Trading",
+   "nse_industry": "Metals & Minerals Trading",
+   "basic_industry": "Trading - Metals",
+   "ttm_net_profit": 13.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 2.24,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SGMART",
+   "name": "SG Mart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1704.2,
+    1644.4,
+    1822.8,
+    1308.6,
+    1561.8
+   ],
+   "operating_profit": [
+    28.0,
+    16.7,
+    56.0,
+    58.8,
+    72.0
+   ],
+   "net_profit": [
+    26.5,
+    10.7,
+    41.5,
+    45.6,
+    54.0
+   ],
+   "other_income": [
+    19.0,
+    17.9,
+    11.7,
+    9.8,
+    8.7
+   ],
+   "total_income": [
+    1723.3,
+    1662.4,
+    1834.5,
+    1318.3,
+    1570.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.4,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 103.5,
+   "op_margin_pct": [
+    1.6,
+    1.0,
+    3.1,
+    4.5,
+    4.6
+   ],
+   "revenue_text": [
+    "1,704",
+    "1,644",
+    "1,823",
+    "1,309",
+    "1,562"
+   ],
+   "net_profit_text": [
+    "27",
+    "11",
+    "41",
+    "46",
+    "54"
+   ],
+   "other_income_text": [
+    "19",
+    "18",
+    "12",
+    "10",
+    "9"
+   ],
+   "total_income_text": [
+    "1,723",
+    "1,662",
+    "1,835",
+    "1,318",
+    "1,571"
+   ],
+   "total_income_yoy_pct": -8.9,
+   "years": [
+    "FY19",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3,
+    2683,
+    5856,
+    6315
+   ],
+   "net_profit_yearly": [
+    1,
+    61,
+    103,
+    111
+   ],
+   "operating_profit_yearly": [
+    0,
+    62,
+    103,
+    137
+   ],
+   "op_margin_yearly_pct": [
+    4.7,
+    2.3,
+    1.8,
+    2.2
+   ],
+   "ttm_net_profit": 151.81,
+   "pe_ttm": 66.17,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       11.2,
+       11.2,
+       12.6
+      ],
+      "reserves": [
+       1075.8,
+       1196.9,
+       1583.9
+      ],
+      "total_equity": [
+       1087.0,
+       1208.2,
+       1596.5
+      ],
+      "borrowings": [
+       181.9,
+       689.0,
+       231.4
+      ],
+      "other_liabilities": [
+       218.1,
+       401.3,
+       421.7
+      ],
+      "total_liabilities": [
+       400.0,
+       1090.3,
+       653.1
+      ],
+      "total_assets": [
+       1487.0,
+       2298.5,
+       2249.6
+      ],
+      "fixed_assets": [
+       38.7,
+       164.3,
+       319.9
+      ],
+      "cwip": [
+       17.1,
+       75.9,
+       19.9
+      ],
+      "inventories": [
+       71.2,
+       253.5,
+       283.6
+      ],
+      "receivables": [
+       86.3,
+       316.7,
+       264.6
+      ],
+      "cash": [
+       122.8,
+       123.9,
+       519.9
+      ],
+      "current_assets": [
+       1430.8,
+       1993.2,
+       1721.0
+      ],
+      "current_liabilities": [
+       399.4,
+       1057.1,
+       613.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -13.9,
+       -391.0,
+       258.1
+      ],
+      "investing": [
+       -1059.1,
+       -87.4,
+       407.3
+      ],
+      "financing": [
+       1184.0,
+       478.9,
+       -266.2
+      ],
+      "net_cash_flow": [
+       111.0,
+       1.1,
+       395.9
+      ],
+      "capex": [
+       -59.1,
+       -157.5,
+       -232.1
+      ],
+      "free_cash_flow": [
+       -73.0,
+       -548.5,
+       26.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -22.8,
+      -378.0,
+      232.4
+     ],
+     "capex_to_revenue_pct": [
+      2.2,
+      2.7,
+      3.7
+     ],
+     "net_debt_cash_only": [
+      59.1,
+      565.1,
+      -288.5
+     ],
+     "receivable_days": [
+      12,
+      20,
+      15
+     ],
+     "inventory_days": [
+      10,
+      16,
+      16
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "LLOYDSENT",
+   "name": "Lloyds Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    406.6,
+    299.2,
+    719.6,
+    563.0,
+    693.9
+   ],
+   "operating_profit": [
+    23.7,
+    24.5,
+    45.3,
+    88.3,
+    50.2
+   ],
+   "net_profit": [
+    23.1,
+    -7.9,
+    38.1,
+    58.6,
+    13.7
+   ],
+   "other_income": [
+    40.1,
+    34.4,
+    70.8,
+    42.4,
+    43.9
+   ],
+   "total_income": [
+    446.7,
+    333.6,
+    790.4,
+    605.4,
+    737.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 70.7,
+   "revenue_qoq_pct": 23.2,
+   "net_profit_yoy_pct": -40.7,
+   "op_margin_pct": [
+    5.8,
+    8.2,
+    6.3,
+    15.7,
+    7.2
+   ],
+   "revenue_text": [
+    "407",
+    "299",
+    "720",
+    "563",
+    "694"
+   ],
+   "net_profit_text": [
+    "23",
+    "−8",
+    "38",
+    "59",
+    "14"
+   ],
+   "other_income_text": [
+    "40",
+    "34",
+    "71",
+    "42",
+    "44"
+   ],
+   "total_income_text": [
+    "447",
+    "334",
+    "790",
+    "605",
+    "738"
+   ],
+   "total_income_yoy_pct": 65.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    48,
+    380,
+    958,
+    1488,
+    1756
+   ],
+   "net_profit_yearly": [
+    151,
+    49,
+    118,
+    57,
+    283
+   ],
+   "operating_profit_yearly": [
+    4,
+    50,
+    89,
+    118,
+    116
+   ],
+   "op_margin_yearly_pct": [
+    8.4,
+    13.2,
+    9.3,
+    7.9,
+    6.6
+   ],
+   "revenue_cagr_4y_pct": 146.2,
+   "ttm_net_profit": 102.53,
+   "pe_ttm": 80.21,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       127.2,
+       127.2,
+       127.2,
+       127.2,
+       151.0
+      ],
+      "reserves": [
+       667.4,
+       976.1,
+       1537.5,
+       2327.2,
+       3991.6
+      ],
+      "total_equity": [
+       794.6,
+       1103.3,
+       1664.7,
+       2454.4,
+       4142.6
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       383.2,
+       566.2,
+       1290.1
+      ],
+      "borrowings": [
+       18.9,
+       64.1,
+       109.9,
+       575.1,
+       723.4
+      ],
+      "other_liabilities": [
+       41.6,
+       130.0,
+       248.2,
+       661.6,
+       1024.1
+      ],
+      "total_liabilities": [
+       60.4,
+       194.1,
+       358.1,
+       1236.8,
+       1747.5
+      ],
+      "total_assets": [
+       855.0,
+       1297.4,
+       2406.1,
+       4257.4,
+       7180.2
+      ],
+      "fixed_assets": [
+       9.2,
+       27.1,
+       63.2,
+       82.2,
+       185.2
+      ],
+      "cwip": [
+       3.7,
+       25.6,
+       10.7,
+       63.1,
+       71.1
+      ],
+      "investments": [
+       350.6,
+       632.3,
+       1246.0,
+       2482.4,
+       58.3
+      ],
+      "inventories": [
+       48.9,
+       122.0,
+       219.2,
+       161.2,
+       561.7
+      ],
+      "receivables": [
+       10.3,
+       39.3,
+       152.3,
+       273.2,
+       269.1
+      ],
+      "cash": [
+       25.0,
+       8.2,
+       126.5,
+       143.6,
+       341.6
+      ],
+      "current_assets": [
+       166.1,
+       363.0,
+       812.2,
+       1383.2,
+       2868.0
+      ],
+      "current_liabilities": [
+       33.3,
+       184.7,
+       332.8,
+       685.2,
+       948.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -181.4,
+       63.0,
+       -20.0,
+       144.5,
+       -361.2
+      ],
+      "investing": [
+       156.9,
+       -71.9,
+       -180.2,
+       -294.6,
+       -1582.5
+      ],
+      "financing": [
+       34.0,
+       22.6,
+       318.4,
+       139.9,
+       2488.8
+      ],
+      "net_cash_flow": [
+       9.6,
+       13.7,
+       144.1,
+       -10.2,
+       545.1
+      ],
+      "capex": [
+       -11.9,
+       null,
+       -56.6,
+       -69.2,
+       -81.2
+      ],
+      "free_cash_flow": [
+       -193.3,
+       null,
+       -76.6,
+       75.3,
+       -442.4
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -18.7,
+       -26.0,
+       -58.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -120.1,
+      129.2,
+      -17.0,
+      253.1,
+      -127.4
+     ],
+     "capex_to_revenue_pct": [
+      24.9,
+      null,
+      5.9,
+      4.6,
+      4.6
+     ],
+     "net_debt_cash_only": [
+      -6.1,
+      55.9,
+      -16.6,
+      431.5,
+      381.8
+     ],
+     "receivable_days": [
+      79,
+      38,
+      58,
+      67,
+      56
+     ],
+     "inventory_days": [
+      373,
+      117,
+      83,
+      40,
+      117
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 71.9: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 71.9: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "NRL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BMWVENTLTD",
+   "name": "BMW Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    501.9,
+    563.2,
+    728.6,
+    608.9,
+    731.3
+   ],
+   "operating_profit": [
+    20.0,
+    21.8,
+    21.1,
+    20.7,
+    22.1
+   ],
+   "net_profit": [
+    7.1,
+    11.5,
+    10.8,
+    10.6,
+    10.5
+   ],
+   "other_income": [
+    1.2,
+    1.7,
+    0.7,
+    1.0,
+    0.4
+   ],
+   "total_income": [
+    503.0,
+    564.9,
+    729.4,
+    609.9,
+    731.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.7,
+   "revenue_qoq_pct": 20.1,
+   "net_profit_yoy_pct": 48.2,
+   "op_margin_pct": [
+    4.0,
+    3.9,
+    2.9,
+    3.4,
+    3.0
+   ],
+   "revenue_text": [
+    "502",
+    "563",
+    "729",
+    "609",
+    "731"
+   ],
+   "net_profit_text": [
+    "7",
+    "12",
+    "11",
+    "11",
+    "11"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "503",
+    "565",
+    "729",
+    "610",
+    "732"
+   ],
+   "total_income_yoy_pct": 45.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2018,
+    1942,
+    2067,
+    2278
+   ],
+   "net_profit_yearly": [
+    33,
+    30,
+    33,
+    37
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    82
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    3.6
+   ],
+   "ttm_net_profit": 43.47,
+   "pe_ttm": 11.57,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       86.7
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       355.1
+      ],
+      "total_equity": [
+       156.5,
+       186.7,
+       210.1,
+       441.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       257.9
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       52.3
+      ],
+      "total_liabilities": [
+       325.5,
+       459.4,
+       465.9,
+       310.2
+      ],
+      "total_assets": [
+       482.0,
+       646.1,
+       676.1,
+       752.0
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       107.2
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       5.0
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       297.4
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       259.7
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       0.7
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       598.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       303.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -83.5,
+       -53.0,
+       44.7,
+       7.6
+      ],
+      "investing": [
+       -21.2,
+       -26.5,
+       -17.9,
+       -12.6
+      ],
+      "financing": [
+       99.1,
+       79.8,
+       -14.9,
+       -6.8
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       -11.8
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -14.5
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -6.8
+      ],
+      "dividends_paid": [
+       null,
+       null,
+       null,
+       -13.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -255.7,
+      -177.0,
+      136.2,
+      20.3
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      0.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      257.2
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      42
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      48
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "506180",
+   "name": "Emergent Industrial Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    122.9,
+    74.7,
+    181.0,
+    176.1,
+    188.6
+   ],
+   "operating_profit": [
+    -0.6,
+    -1.2,
+    2.9,
+    2.9,
+    0.5
+   ],
+   "net_profit": [
+    -0.2,
+    -0.3,
+    1.3,
+    0.7,
+    0.6
+   ],
+   "other_income": [
+    0.4,
+    0.9,
+    0.5,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    123.2,
+    75.6,
+    181.4,
+    176.4,
+    188.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 53.5,
+   "revenue_qoq_pct": 7.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.5,
+    -1.7,
+    1.6,
+    1.7,
+    0.3
+   ],
+   "revenue_text": [
+    "123",
+    "75",
+    "181",
+    "176",
+    "189"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "123",
+    "76",
+    "181",
+    "176",
+    "189"
+   ],
+   "total_income_yoy_pct": 53.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    105,
+    151,
+    357,
+    797,
+    432
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    2,
+    4,
+    1
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -2,
+    1,
+    8,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    -1.3,
+    -1.3,
+    0.4,
+    1.0,
+    0.2
+   ],
+   "revenue_cagr_4y_pct": 42.5,
+   "ttm_net_profit": 2.35,
+   "pe_ttm": 101.88,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       4.6,
+       4.6,
+       4.6,
+       4.6,
+       4.6
+      ],
+      "reserves": [
+       16.3,
+       17.7,
+       19.4,
+       23.2,
+       24.5
+      ],
+      "total_equity": [
+       20.9,
+       22.3,
+       24.0,
+       27.8,
+       29.1
+      ],
+      "other_liabilities": [
+       14.8,
+       6.5,
+       66.2,
+       25.0,
+       2.4
+      ],
+      "total_liabilities": [
+       14.8,
+       6.5,
+       66.2,
+       25.0,
+       2.4
+      ],
+      "total_assets": [
+       35.6,
+       28.8,
+       90.2,
+       52.8,
+       31.4
+      ],
+      "fixed_assets": [
+       0.2,
+       0.2,
+       0.1,
+       0.5,
+       0.4
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.4
+      ],
+      "inventories": [
+       10.1,
+       1.9,
+       42.7,
+       15.8,
+       0.0
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       14.9,
+       11.5,
+       18.1
+      ],
+      "cash": [
+       0.8,
+       10.0,
+       17.8,
+       1.8,
+       1.4
+      ],
+      "current_assets": [
+       35.1,
+       28.2,
+       89.8,
+       50.4,
+       29.8
+      ],
+      "current_liabilities": [
+       14.7,
+       6.3,
+       66.0,
+       24.9,
+       2.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -2.0,
+       -1.1,
+       4.7,
+       -7.8,
+       -12.9
+      ],
+      "investing": [
+       1.4,
+       10.3,
+       3.1,
+       -8.2,
+       12.6
+      ],
+      "net_cash_flow": [
+       -0.6,
+       9.2,
+       7.8,
+       -16.1,
+       -0.4
+      ],
+      "capex": [
+       -0.1,
+       -0.1,
+       -0.0,
+       -0.5,
+       -0.0
+      ],
+      "free_cash_flow": [
+       -2.1,
+       -1.2,
+       4.6,
+       -8.3,
+       -12.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -147.1,
+      -79.1,
+      274.9,
+      -206.3,
+      -984.7
+     ],
+     "capex_to_revenue_pct": [
+      0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      0,
+      0,
+      15,
+      5,
+      15
+     ],
+     "inventory_days": [
+      35,
+      5,
+      44,
+      7,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ABANSENT",
+   "name": "Abans Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2562.5,
+    3456.5,
+    6510.4,
+    1889.4,
+    1901.5
+   ],
+   "operating_profit": [
+    3.5,
+    -20.3,
+    -1.9,
+    45.7,
+    15.0
+   ],
+   "net_profit": [
+    4.9,
+    2.4,
+    -8.0,
+    32.7,
+    0.9
+   ],
+   "other_income": [
+    3.5,
+    10.2,
+    12.6,
+    4.3,
+    2.4
+   ],
+   "total_income": [
+    2566.0,
+    3466.7,
+    6522.9,
+    1893.7,
+    1903.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -25.8,
+   "revenue_qoq_pct": 0.6,
+   "net_profit_yoy_pct": -82.3,
+   "op_margin_pct": [
+    0.1,
+    -0.6,
+    -0.0,
+    2.4,
+    0.8
+   ],
+   "revenue_text": [
+    "2,563",
+    "3,457",
+    "6,510",
+    "1,889",
+    "1,902"
+   ],
+   "net_profit_text": [
+    "5",
+    "2",
+    "−8",
+    "33",
+    "1"
+   ],
+   "other_income_text": [
+    "3",
+    "10",
+    "13",
+    "4",
+    "2"
+   ],
+   "total_income_text": [
+    "2,566",
+    "3,467",
+    "6,523",
+    "1,894",
+    "1,904"
+   ],
+   "total_income_yoy_pct": -25.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2881,
+    1867,
+    1771,
+    3850,
+    13813
+   ],
+   "net_profit_yearly": [
+    28,
+    17,
+    9,
+    19,
+    4
+   ],
+   "operating_profit_yearly": [
+    27,
+    14,
+    30,
+    23,
+    -5
+   ],
+   "op_margin_yearly_pct": [
+    0.9,
+    0.8,
+    1.7,
+    0.6,
+    -0.0
+   ],
+   "revenue_cagr_4y_pct": 48.0,
+   "ttm_net_profit": 27.96,
+   "pe_ttm": 6.62,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.9,
+       13.9,
+       13.9,
+       13.9,
+       13.9
+      ],
+      "reserves": [
+       190.5,
+       161.4,
+       171.6,
+       192.2,
+       202.4
+      ],
+      "total_equity": [
+       204.5,
+       175.3,
+       185.5,
+       206.1,
+       216.4
+      ],
+      "minority_interest": [
+       12.5,
+       10.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       80.8,
+       89.4,
+       155.0,
+       251.6,
+       155.1
+      ],
+      "other_liabilities": [
+       26.1,
+       34.8,
+       104.6,
+       32.7,
+       20.2
+      ],
+      "total_liabilities": [
+       107.0,
+       124.2,
+       259.6,
+       284.3,
+       175.3
+      ],
+      "total_assets": [
+       323.9,
+       310.1,
+       445.1,
+       490.4,
+       391.7
+      ],
+      "fixed_assets": [
+       1.9,
+       1.7,
+       3.1,
+       3.4,
+       4.6
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       34.4,
+       10.1,
+       117.2,
+       53.1,
+       103.9
+      ],
+      "inventories": [
+       37.3,
+       103.5,
+       99.4,
+       221.9,
+       21.9
+      ],
+      "receivables": [
+       116.8,
+       149.3,
+       180.4,
+       145.4,
+       131.9
+      ],
+      "cash": [
+       50.1,
+       8.4,
+       9.9,
+       14.3,
+       18.4
+      ],
+      "current_assets": [
+       313.1,
+       305.9,
+       387.5,
+       483.0,
+       370.7
+      ],
+      "current_liabilities": [
+       49.6,
+       121.7,
+       228.9,
+       248.9,
+       146.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       63.4,
+       -25.1,
+       59.0,
+       -193.1,
+       160.6
+      ],
+      "investing": [
+       -41.8,
+       27.4,
+       -110.7,
+       83.5,
+       -36.8
+      ],
+      "financing": [
+       15.6,
+       -44.1,
+       53.2,
+       113.9,
+       -120.0
+      ],
+      "net_cash_flow": [
+       37.1,
+       -41.9,
+       1.4,
+       4.4,
+       4.0
+      ],
+      "capex": [
+       -6.1,
+       -0.2,
+       -2.0,
+       -1.6,
+       -2.7
+      ],
+      "free_cash_flow": [
+       57.3,
+       -25.3,
+       57.0,
+       -194.7,
+       157.9
+      ],
+      "dividends_paid": [
+       -0.1,
+       -0.1,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      229.1,
+      -150.5,
+      635.8,
+      -1024.4,
+      4055.6
+     ],
+     "capex_to_revenue_pct": [
+      0.2,
+      0.0,
+      0.1,
+      0.0,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      30.7,
+      81.0,
+      145.1,
+      237.3,
+      136.7
+     ],
+     "receivable_days": [
+      15,
+      29,
+      37,
+      14,
+      3
+     ],
+     "inventory_days": [
+      5,
+      20,
+      20,
+      21,
+      1
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "505693",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BONLON",
+   "name": "Bonlon Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    242.0,
+    128.2,
+    100.6,
+    111.2,
+    109.9
+   ],
+   "operating_profit": [
+    -2.2,
+    1.3,
+    2.0,
+    2.8,
+    0.6
+   ],
+   "net_profit": [
+    -2.1,
+    0.6,
+    1.0,
+    1.8,
+    -0.1
+   ],
+   "other_income": [
+    0.3,
+    0.5,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    242.3,
+    128.7,
+    101.0,
+    111.5,
+    110.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -54.6,
+   "revenue_qoq_pct": -1.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.9,
+    1.0,
+    2.0,
+    2.5,
+    0.6
+   ],
+   "revenue_text": [
+    "242",
+    "128",
+    "101",
+    "111",
+    "110"
+   ],
+   "net_profit_text": [
+    "−2",
+    "1",
+    "1",
+    "2",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "242",
+    "129",
+    "101",
+    "112",
+    "110"
+   ],
+   "total_income_yoy_pct": -54.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    388,
+    511,
+    431,
+    623,
+    651
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "operating_profit_yearly": [
+    3,
+    3,
+    6,
+    7,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    0.7,
+    0.6,
+    1.4,
+    1.1,
+    1.0
+   ],
+   "revenue_cagr_4y_pct": 13.8,
+   "ttm_net_profit": 3.27,
+   "pe_ttm": 31.56,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       14.2,
+       14.2,
+       14.2,
+       14.2,
+       16.4
+      ],
+      "reserves": [
+       60.8,
+       62.5,
+       64.8,
+       67.5,
+       83.7
+      ],
+      "total_equity": [
+       75.0,
+       76.7,
+       79.0,
+       81.7,
+       100.1
+      ],
+      "borrowings": [
+       15.5,
+       14.7,
+       30.2,
+       30.6,
+       20.7
+      ],
+      "other_liabilities": [
+       12.1,
+       25.9,
+       23.5,
+       16.1,
+       26.0
+      ],
+      "total_liabilities": [
+       27.6,
+       40.5,
+       53.7,
+       46.7,
+       46.7
+      ],
+      "total_assets": [
+       102.6,
+       117.2,
+       132.7,
+       128.4,
+       146.8
+      ],
+      "fixed_assets": [
+       8.7,
+       10.6,
+       10.5,
+       14.9,
+       21.7
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       9.1
+      ],
+      "investments": [
+       9.5,
+       8.9,
+       8.9,
+       9.0,
+       6.5
+      ],
+      "inventories": [
+       12.2,
+       13.0,
+       29.7,
+       13.4,
+       11.4
+      ],
+      "receivables": [
+       38.0,
+       65.3,
+       55.6,
+       36.8,
+       50.1
+      ],
+      "cash": [
+       0.5,
+       0.1,
+       0.2,
+       14.9,
+       0.6
+      ],
+      "current_assets": [
+       78.0,
+       96.4,
+       112.1,
+       103.0,
+       108.1
+      ],
+      "current_liabilities": [
+       27.6,
+       39.9,
+       52.3,
+       43.2,
+       33.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -45.3,
+       -8.7,
+       -11.5,
+       36.6,
+       -3.8
+      ],
+      "investing": [
+       -3.5,
+       -1.5,
+       -2.6,
+       -20.4,
+       -13.3
+      ],
+      "financing": [
+       44.9,
+       9.9,
+       14.2,
+       -1.5,
+       2.8
+      ],
+      "net_cash_flow": [
+       -3.9,
+       -0.4,
+       0.1,
+       14.7,
+       -14.3
+      ],
+      "capex": [
+       -6.9,
+       -3.4,
+       -1.7,
+       -6.0,
+       -17.3
+      ],
+      "free_cash_flow": [
+       -52.2,
+       -12.1,
+       -13.2,
+       30.6,
+       -21.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -2116.8,
+      -517.9,
+      -493.6,
+      1360.6,
+      -125.0
+     ],
+     "capex_to_revenue_pct": [
+      1.8,
+      0.7,
+      0.4,
+      1.0,
+      2.7
+     ],
+     "net_debt_cash_only": [
+      15.0,
+      14.6,
+      30.0,
+      15.7,
+      20.1
+     ],
+     "receivable_days": [
+      36,
+      47,
+      47,
+      22,
+      28
+     ],
+     "inventory_days": [
+      11,
+      9,
+      25,
+      8,
+      6
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "531667",
+   "name": "Rr Metalmakers India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    23.1,
+    12.9,
+    30.0,
+    35.7,
+    24.4
+   ],
+   "operating_profit": [
+    0.9,
+    -3.1,
+    1.4,
+    -0.5,
+    -0.5
+   ],
+   "net_profit": [
+    0.2,
+    -3.8,
+    2.2,
+    -1.0,
+    -1.0
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    23.2,
+    13.0,
+    30.2,
+    35.8,
+    24.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.7,
+   "revenue_qoq_pct": -31.7,
+   "net_profit_yoy_pct": -539.1,
+   "op_margin_pct": [
+    3.9,
+    -24.4,
+    4.5,
+    -1.4,
+    -2.1
+   ],
+   "revenue_text": [
+    "23",
+    "13",
+    "30",
+    "36",
+    "24"
+   ],
+   "net_profit_text": [
+    "0",
+    "−4",
+    "2",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "23",
+    "13",
+    "30",
+    "36",
+    "25"
+   ],
+   "total_income_yoy_pct": 5.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    124,
+    84,
+    96,
+    52,
+    87
+   ],
+   "net_profit_yearly": [
+    -2,
+    -1,
+    1,
+    2,
+    -1
+   ],
+   "operating_profit_yearly": [
+    1,
+    3,
+    6,
+    5,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    0.5,
+    3.4,
+    6.2,
+    9.1,
+    0.1
+   ],
+   "revenue_cagr_4y_pct": -8.5,
+   "ttm_net_profit": -3.58,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.8,
+       9.0,
+       9.0,
+       9.0,
+       9.0
+      ],
+      "reserves": [
+       -1.2,
+       -2.5,
+       -1.4,
+       0.3,
+       -0.6
+      ],
+      "total_equity": [
+       6.6,
+       6.6,
+       7.6,
+       9.3,
+       8.4
+      ],
+      "borrowings": [
+       20.1,
+       21.6,
+       17.0,
+       9.3,
+       13.1
+      ],
+      "other_liabilities": [
+       29.7,
+       15.7,
+       23.9,
+       29.1,
+       33.2
+      ],
+      "total_liabilities": [
+       49.8,
+       37.2,
+       41.0,
+       38.3,
+       46.3
+      ],
+      "total_assets": [
+       56.4,
+       43.8,
+       48.6,
+       47.6,
+       54.7
+      ],
+      "fixed_assets": [
+       4.1,
+       3.7,
+       3.3,
+       3.0,
+       1.4
+      ],
+      "investments": [
+       0.5,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       24.1,
+       20.0,
+       21.6,
+       19.1,
+       17.8
+      ],
+      "receivables": [
+       15.6,
+       7.2,
+       12.4,
+       15.0,
+       24.9
+      ],
+      "cash": [
+       0.1,
+       2.0,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "current_assets": [
+       48.6,
+       36.3,
+       40.0,
+       39.5,
+       49.9
+      ],
+      "current_liabilities": [
+       47.2,
+       36.0,
+       37.0,
+       36.6,
+       38.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       3.7,
+       3.5,
+       6.5,
+       10.7,
+       -4.9
+      ],
+      "investing": [
+       -0.1,
+       -0.1,
+       0.5,
+       0.5,
+       3.6
+      ],
+      "financing": [
+       -3.5,
+       -1.4,
+       -8.9,
+       -11.1,
+       1.3
+      ],
+      "net_cash_flow": [
+       0.0,
+       2.0,
+       -2.0,
+       0.1,
+       -0.0
+      ],
+      "capex": [
+       -0.2,
+       -0.5,
+       -0.0,
+       -0.0,
+       -0.4
+      ],
+      "free_cash_flow": [
+       3.5,
+       3.0,
+       6.5,
+       10.7,
+       -5.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      619.0,
+      636.9,
+      null
+     ],
+     "capex_to_revenue_pct": [
+      0.2,
+      0.6,
+      0.0,
+      0.0,
+      0.5
+     ],
+     "net_debt_cash_only": [
+      20.0,
+      19.6,
+      16.9,
+      9.2,
+      13.0
+     ],
+     "receivable_days": [
+      46,
+      31,
+      47,
+      105,
+      105
+     ],
+     "inventory_days": [
+      71,
+      87,
+      82,
+      134,
+      75
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ASHOKAMET",
+   "name": "Ashoka Metcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.2,
+    6.7,
+    10.3,
+    4.1,
+    3.6
+   ],
+   "operating_profit": [
+    1.1,
+    2.4,
+    2.4,
+    -0.7,
+    -3.3
+   ],
+   "net_profit": [
+    3.0,
+    4.5,
+    2.2,
+    3.2,
+    3.1
+   ],
+   "other_income": [
+    2.5,
+    3.2,
+    2.8,
+    4.6,
+    6.9
+   ],
+   "total_income": [
+    7.8,
+    9.9,
+    13.1,
+    8.7,
+    10.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -30.5,
+   "revenue_qoq_pct": -11.1,
+   "net_profit_yoy_pct": 3.7,
+   "op_margin_pct": [
+    21.3,
+    36.5,
+    23.3,
+    -18.2,
+    -90.1
+   ],
+   "revenue_text": [
+    "5",
+    "7",
+    "10",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "3",
+    "4",
+    "2",
+    "3",
+    "3"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "3",
+    "5",
+    "7"
+   ],
+   "total_income_text": [
+    "8",
+    "10",
+    "13",
+    "9",
+    "11"
+   ],
+   "total_income_yoy_pct": 36.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    67,
+    50,
+    66,
+    39,
+    28
+   ],
+   "net_profit_yearly": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    7,
+    4,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    6.5,
+    8.8,
+    10.6,
+    9.6,
+    23.4
+   ],
+   "revenue_cagr_4y_pct": -19.8,
+   "ttm_net_profit": 13.01,
+   "pe_ttm": 2.24,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       17.5,
+       25.0,
+       25.0,
+       25.0,
+       25.0
+      ],
+      "reserves": [
+       23.1,
+       76.5,
+       79.6,
+       86.4,
+       97.0
+      ],
+      "total_equity": [
+       40.6,
+       101.5,
+       104.6,
+       111.4,
+       122.0
+      ],
+      "minority_interest": [
+       2.6,
+       5.0,
+       6.7,
+       7.2,
+       11.8
+      ],
+      "borrowings": [
+       20.4,
+       14.9,
+       15.8,
+       14.9,
+       57.7
+      ],
+      "other_liabilities": [
+       10.6,
+       11.5,
+       10.8,
+       9.3,
+       16.9
+      ],
+      "total_liabilities": [
+       30.9,
+       26.5,
+       26.6,
+       24.2,
+       74.6
+      ],
+      "total_assets": [
+       74.2,
+       133.0,
+       137.9,
+       142.9,
+       208.4
+      ],
+      "fixed_assets": [
+       8.5,
+       8.7,
+       17.0,
+       16.6,
+       16.2
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       1.5,
+       5.7
+      ],
+      "investments": [
+       4.9,
+       4.5,
+       10.4,
+       11.1,
+       10.3
+      ],
+      "inventories": [
+       24.2,
+       31.9,
+       34.3,
+       39.9,
+       51.0
+      ],
+      "receivables": [
+       23.6,
+       28.6,
+       26.3,
+       26.1,
+       27.6
+      ],
+      "cash": [
+       0.2,
+       1.4,
+       1.5,
+       0.8,
+       1.8
+      ],
+      "current_assets": [
+       50.1,
+       103.0,
+       95.0,
+       98.7,
+       128.4
+      ],
+      "current_liabilities": [
+       21.1,
+       21.6,
+       23.6,
+       15.2,
+       30.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -14.6,
+       -47.2,
+       15.9,
+       -6.3,
+       -17.2
+      ],
+      "investing": [
+       -3.6,
+       -10.5,
+       -13.3,
+       -2.4,
+       1.5
+      ],
+      "financing": [
+       18.2,
+       58.9,
+       -2.5,
+       8.0,
+       16.7
+      ],
+      "net_cash_flow": [
+       -0.0,
+       1.2,
+       0.1,
+       -0.7,
+       1.0
+      ],
+      "capex": [
+       -2.2,
+       -0.8,
+       -14.8,
+       -1.7,
+       -10.3
+      ],
+      "free_cash_flow": [
+       -16.8,
+       -48.0,
+       1.1,
+       -7.9,
+       -27.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -698.6,
+      -1465.8,
+      331.9,
+      -85.8,
+      -159.3
+     ],
+     "capex_to_revenue_pct": [
+      3.3,
+      1.6,
+      22.3,
+      4.4,
+      37.2
+     ],
+     "net_debt_cash_only": [
+      20.2,
+      13.5,
+      14.3,
+      14.1,
+      55.9
+     ],
+     "receivable_days": [
+      129,
+      207,
+      145,
+      245,
+      364
+     ],
+     "inventory_days": [
+      132,
+      231,
+      189,
+      374,
+      672
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "SG Mart's profit doubled to ₹54 Cr on 8.4% lower revenue in Jul–Sep 2026; Lloyds Enterprises' revenue rose 71%. FinLit has not assigned companies here.",
+     "text": "Listed companies 10 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name SG Mart Building materials trading Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "SG Mart's profit rose 104% as its operating margin widened to 4.6%; Lloyds Enterprises' revenue rose 71% and its gold mine began producing.",
+     "text": "27 Oct SG Mart : revenue ₹1,562 Cr (−8.4%); profit ₹54.0 Cr against ₹26.5 Cr; operating margin 4.6% against 1.6%. 5 Nov Lloyds Enterprises : revenue ₹694 Cr (+70.7%); its Jonnagiri gold mine produced 135 kg in the quarter. Oct Steel output rose 7.3% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that buy steel and other metals in bulk and sell them on to builders and manufacturers, often after cutting and processing.",
+     "text": "SG Mart distributes steel and building materials across India. Lloyds Enterprises trades and processes steel, holds a 4.13% stake in Lloyds Metals and has started a gold mine at Jonnagiri. Margins are thin, so volume and working capital decide profit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 10 metal trading companies; FinLit keeps them without a sub-industry. SG Mart and Lloyds Enterprises are checked against their reported results.",
+     "text": "Main listed metal trading companies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures SG Mart ₹1,562 Cr, −8.4% ₹54.0 Cr, +104% Steel and building materials 27 Oct Lloyds Enterprises ₹694 Cr, +70.7% ₹13.7 Cr (FinLit) Steel trading, gold mining 5 Nov Mangalam Worldwide ₹360 Cr, +13.7% ₹14 Cr, +31.0% Stainless steel FinLit BMW Ventures ₹731 Cr, +45.7% ₹11 Cr, +48.2% Steel distribution FinLit Nupur Recyclers ₹112 Cr, +128.8% ₹8 Cr, +108.0% Metal scrap recycling FinLit Sources: company results, Oct–Nov 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Steel output rose 7.3% and cement 15.4% in October 2026, so construction demand for steel stayed firm.",
+     "text": "Measure Latest Period What it tells you Steel output (core industries) +7.3% Oct 2026 Supply Cement output +15.4% Oct 2026 Construction SG Mart revenue ₹1,562 Cr (−8.4%) Jul–Sep 2026 Volumes and prices SG Mart operating margin 4.6% Jul–Sep 2026 1.6% a year earlier Lloyds gold output 135 kg Jul–Sep 2026 Target about 400 kg in FY27 Sources: Office of the Economic Adviser (AIR) ; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Traders earn a small margin on each tonne; steel service centres i add margin by cutting and processing, and price swings change inventory values.",
+     "text": "Volume. Tonnes sold drive revenue. Spread. The gap between buying and selling prices. Processing. Cutting and shaping earn more. Inventory. Steel price moves raise or cut profit."
+    },
+    {
+     "key": "read",
+     "title": "How to read a metal trader",
+     "lead": "Read volumes, margin per tonne, inventory and working capital first.",
+     "text": "Check What it tells you Volume Demand Margin Spread Inventory days Price risk Working capital Cash tied up Other businesses Mining, holdings"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can SG Mart hold its wider margin? Profit doubled even as revenue fell 8.4%.",
+     "text": "Supporting Pressuring Margin 4.6% Revenue down 8.4% Construction demand Steel price swings Gold output starting Mining execution What would answer it: margins and volumes in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "SG Mart's profit doubled: construction demand, steel prices, processing and new businesses drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Construction Building materials Cement +15.4% Steel prices Inventory values Margins Processing Service centres Higher margins New businesses Lloyds gold mine 135 kg"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Lloyds Enterprises targets about 400 kg of gold in FY27; SG Mart gave no numeric revenue guidance here.",
+     "text": "Company What management said When Lloyds Enterprises Jonnagiri gold mine in production since June 2026; FY27 target about 400 kg. Results, 5 Nov 2026 SG Mart Operating margin 4.6% against 1.6%; no numeric revenue guidance shown. Results, 27 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Steel policy, import duties and mining rules shape this group.",
+     "text": "Rule What it does Source Steel Steel policy and data. Ministry of Steel Trade Steel import duties. Ministry of Commerce Mining Mining leases. Ministry of Mines Output Core industries. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Steel price falls, thin margins and slower construction would show first.",
+     "text": "Risk The number that would show it early Steel prices Inventory losses Margins Profit Construction Demand Working capital Cash"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries data for November around 20 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 20 Dec 2026 Core industries for November · Office of the Economic Adviser Steel and cement output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did SG Mart do in Jul–Sep 2026? Revenue −8.4% to ₹1,562 Cr; profit +104% to ₹54 Cr. What does Lloyds Enterprises do? Steel trading and processing, a gold mine and holdings. What is a steel service centre? A business that cuts and sells steel in smaller lots."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Steel Core industries, Oct 2026 SG Mart and Lloyds Enterprises results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-22T12:27:33+00:00",
+  "macro": "2026-12-23T04:50:23+00:00"
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ }
+}
