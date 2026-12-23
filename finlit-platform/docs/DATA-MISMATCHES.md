@@ -144,9 +144,39 @@ are left alone (the tests use real stored tables for each).
 
 `backend/finlit/normalize/faults.py` faults_of(financials, ratios) lists every fault class above for one stored report, through the same
 functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, stale_quarters, unit_slip_bs, missing_year,
-days_over_bound, de_not_shown, de_two_periods), so the deep-report audit imports the rules rather than a copy of a list. The lists of the read
+days_over_bound, de_not_shown, de_two_periods; since 23 Dec also de_vs_statements and borrowings_negative), so the deep-report audit imports the rules rather than a copy of a list. The lists of the read
 of 22 Dec 2026 (00:50-01:20 UTC, every stored report) are kept as read in `docs/data-faults/2026-12-22-lists.json`. COCKERILL in its
 one_missing_year list is a changed year end (March 2023, then December 2024), not a missing year.
+
+### 3i. Debt / equity against the statements, and the latest year in the wrong unit (23 Dec 2026, found by A3-odd-2)
+
+- Read live on 23 Dec 2026 06:25-06:44 UTC: the screener universe (the served debt / equity) and every stored report (3,771) through the batch
+  route. The lists are kept as read in `docs/data-faults/2026-12-23-de-lists.json` (key `de_vs_statements`: [symbol, stored D/E, own D/E,
+  year], read by A3-odd-2's stored_faults check "own_de").
+- **Navneet Education (NAVNETEDUL)**: FY26 stored at about one hundredth of FY25, the balance sheet (share capital 0.44 against 44.24 Cr, total
+  assets 25.66 against 2,353.87) and the profit and loss (revenue 17.21 against 1,785.72), while its quarters are in crore. Rule 4 never judges
+  the latest year, and rule 1 needs EPS for an edge year, which Navneet lacks. Three more the other way, about 100 times: East Coast Steel
+  (520081: capital 539.65 against 5.40, revenue 1,681.87 against 15.52, for a company worth 9 Cr), Hittco Tools (531661: balance sheet only)
+  and Team24 Consumer (500458: balance sheet only). Done (`sanity.py` rule 4b): the latest year is withheld when its share capital, total
+  assets and equity are each 40 to 250 times the year before's (or 1/250 to 1/40), all the same way; the same year's profit and loss is withheld
+  too when its revenue is in the same band. Exactly these 4 years are caught across the stored reports. Applied where reports are built and on
+  every read of a financials section.
+- **NDTV**: its note was right. The provider's figure (-19.27) is on its latest balance sheet (after March 2026), and NDTV's own quarters since
+  March lost 144.91 Cr against March equity of 128.26 Cr. The note now says so. Of the 10 stored reports with a provider debt / equity below zero
+  beside positive March equity, 7 are explained this way. For Ajwa Fun World (526628), which made money, and Cadsys, with no quarter held since
+  March, the note no longer says the provider's equity is below zero: "the results since do not explain a fall below zero".
+- **Borrowings below zero** as the provider sends them (Krishanveer Forge 513369: -1.14, -3.42, -1.81 Cr; also 524210, 544437, SPEB): no
+  debt / equity is shown, with the reason; faults_of lists `borrowings_negative`.
+- **No borrowings line**: the note no longer prints "borrowings Rs 0.00 Cr" for a year with no borrowings line (unknown is not zero; 11
+  companies, `own_de_unknown_no_borrowings_row`).
+- **The provider's figure against the latest year's own** (MPS 0.00 against 40.25 / 596.33 = 0.07; Kokuyo Camlin 0.00 against 0.08; Repro
+  India 0.02 against 0.47): 314 companies, 0.05 or more apart and more than twice the other (or one of them 0). The provider's latest is its
+  trailing figure on its latest balance sheet, which FinLit does not store, so it is not replaced: 50 equal an earlier year's own figure
+  exactly (`de_equals_earlier_year`: a stale ratio, e.g. 500360 0.34 = its FY25), 34 are a provider 0.00 beside borrowings, and the rest are
+  most likely the later balance sheet (Repro's Jun 2026 quarter carries a 128.56 Cr one-off). Our ingest keeps a missing figure missing
+  (`normalize/common.py` to_number), so the zeros are the provider's. faults_of lists `de_vs_statements` with both figures; the member-facing
+  note stays the 3f one (over 0.5 and 2 times).
+- Tests: `test_de_faults_899.py`. Stored reports pick up the debt / equity notes on their next rebuild; rule 4b applies at once on read.
 
 ### 3g. Recorded, not changed here
 

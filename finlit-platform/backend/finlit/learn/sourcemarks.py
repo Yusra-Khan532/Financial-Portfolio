@@ -65,6 +65,7 @@ _GROUP = re.compile(r"\b\d+\s+(?:listed\s+|large\s+|largest\s+)?(?:companies|mak
                     r"\bunlisted\b|\bsubsidiar|\bparent\b|\balone\b|\bof that\b|\bwhile\b|\bwhereas\b|\bbut\b|\bunlike\b|\bcompared\b|"
                     r"\brelease\b|\bpresentation\b|\bcall\b|\bsaid\b|\bsays\b|\baccording\b|\bsegment\b|\bvolumes?\b|"
                     r"\b(?:the\s+)?(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(?:with|of|largest|listed|that|which|others?)\b", re.I)
+_ANY_PERIOD = re.compile(r"(?:Jan|Apr|Jul|Oct)\s?(?:[–-]|&ndash;|&#8211;)|Q[1-4]\s?FY|FY\s?\d\d|20\d\d\s?(?:[–-]|&ndash;)\s?\d\d")
 _PAIR = {("Jan", "Mar"): 3, ("Apr", "Jun"): 6, ("Jul", "Sep"): 9, ("Oct", "Dec"): 12}
 _LAST = {3: 31, 6: 30, 9: 30, 12: 31}
 
@@ -314,8 +315,8 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
             blocks = list(_BLOCK.finditer(h)) if "<p" in h or "<li" in h else []
             parts = [(b.start(2), b.group(2)) for b in blocks] if blocks else [(0, h)]
             for off, inner in parts:
-                if any(a <= off < z for a, z in tables):
-                    continue
+                if any(a <= off < z for a, z in tables) or not _ANY_PERIOD.search(inner):
+                    continue                    # a block that names no period cannot take a mark: not read further (most of a report)
                 plain, at = _tokens(inner)
                 for sm in _SENTENCE.finditer(plain):
                     sent = sm.group(0)
@@ -342,6 +343,79 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                     seen.add((sym, end))
                     out.append({"section": si, "field": field, "start": off + hs, "end": off + he, "symbol": sym, "end_date": end.isoformat(),
                                 "period": said, "figure": inner[hs:he], "sentence": sent.strip()})
+            for tm in _TABLE.finditer(h):
+                out.extend(dict(c, section=si, field=field, start=tm.start() + c["start"], end=tm.start() + c["end"])
+                           for c in table_candidates(tm.group(0)))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ tables
+# A report table whose rows are companies (each row's first cell links /stocks/<SYMBOL>, the exact company) and whose period is named by its
+# caption ("Jul–Sep 2026, company by company") or by a column's header ("Jul–Sep 2026", "Net profit FY26 ₹ Cr"). In each row, the first
+# statement figure of each period gets the mark (one a row and period, so a table is not a wall of numbers). Never: a column of another measure
+# (P/E, ROE, market value, share, return, CAGR ...) or about a year earlier, a cell with a footnote mark (a figure from another source), a blank.
+_ROW = re.compile(r"<tr\b[^>]*>([\s\S]*?)</tr>", re.I)
+_CELL = re.compile(r"<(t[hd])\b[^>]*>([\s\S]*?)</\1>", re.I)
+_STOCK = re.compile(r'<a\b[^>]*href="/stocks/([^"/?#]+)', re.I)
+_CAPTION = re.compile(r"<caption\b[^>]*>([\s\S]*?)</caption>", re.I)
+_CELL_FIG = re.compile(r"^[+−-]?\s?(?:₹\s?)?[\d,]+(?:\.\d+)?\s?(?:%|Cr|crore)?$")
+_COL_NOT = re.compile(r"a year earlier|year ago|previous|last year|earlier|\bp\s*/\s*[eb]\b|\broe\b|\broce\b|market|\bvalue\b|share|return|"
+                      r"\bcagr\b|\bprice|\bweight|dividend|\bdebt\b|\byield|five-year|\d+[- ]year|\bttm\b|four quarters|per share target|"
+                      r"guidance|target|\bexpect|order|capex|\bdays\b|\bh[12]\b|9m|half", re.I)
+
+
+def _text_of(h: str) -> str:
+    return re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", h))).replace("\xa0", " ").strip()
+
+
+def table_candidates(t: str) -> List[Dict[str, Any]]:
+    """The marks a company table could take, before any filing is read: offsets inside the table's HTML. Pure."""
+    cap = _CAPTION.search(t)
+    cap_text = _text_of(cap.group(1)) if cap else ""
+    if _HALF.search(cap_text) or _NOT_FILED.search(cap_text):
+        return []
+    rows = list(_ROW.finditer(t))
+    if len(rows) < 2:
+        return []
+    head = [_text_of(c.group(2)) for c in _CELL.finditer(rows[0].group(1))]
+    cap_periods = {(p[2], p[3]) for p in period_spans(cap_text)}
+    cols: Dict[int, Tuple[date, str]] = {}
+    for i, hd in enumerate(head):
+        if i == 0 or _COL_NOT.search(hd) or _HALF.search(hd):
+            continue
+        own = {(p[2], p[3]) for p in period_spans(hd)}
+        if len(own) > 1 or (own and _NOT_FILED.search(hd)):
+            continue
+        period = next(iter(own)) if own else (next(iter(cap_periods)) if len({p[0] for p in cap_periods}) == 1 else None)
+        if period is None:
+            continue
+        measure = hd if _STMT.search(hd) else (cap_text if own and _STMT.search(cap_text) and not _COL_NOT.search(cap_text) else "")
+        if not measure:
+            continue
+        cols[i] = period
+    if not cols:
+        return []
+    out: List[Dict[str, Any]] = []
+    for r in rows[1:]:
+        cells = list(_CELL.finditer(r.group(1)))
+        if not cells:
+            continue
+        link = _STOCK.search(cells[0].group(2))
+        if not link:
+            continue
+        sym = htmlmod.unescape(link.group(1))
+        done: Set[date] = set()
+        for i, c in enumerate(cells):
+            if i not in cols or cols[i][0] in done:
+                continue
+            inner = c.group(2)
+            txt = _text_of(inner)
+            if "<a" in inner.lower() or 'class="fsrc"' in inner or not _CELL_FIG.match(txt):
+                continue                                # a link, a mark, a blank ("–"), a footnote (*, †, a letter) or words: no mark
+            base = r.start(1) + c.start(2)
+            out.append({"start": base, "end": base + len(inner), "symbol": sym, "end_date": cols[i][0].isoformat(), "period": cols[i][1],
+                        "figure": inner, "sentence": f"table: {cap_text} | {head[i]} | {_text_of(cells[0].group(2))}"})
+            done.add(cols[i][0])
     return out
 
 
@@ -526,7 +600,8 @@ async def add(conn, doc: Dict[str, Any], figs: Optional[Dict[str, Any]]) -> int:
         if not await switched_on(conn):
             STATS["switchedOff"] += 1
             return 0
-        symbols = sorted((figs or {}).get("companies") or {})
+        linked = {htmlmod.unescape(m.group(1)) for x in sections for m in _STOCK.finditer(x.get("body_html") or "")}
+        symbols = sorted(set((figs or {}).get("companies") or {}) | linked)
         if not symbols or not sections:
             return 0
         names, bse = await _names(conn, symbols)
