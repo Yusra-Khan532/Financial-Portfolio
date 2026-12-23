@@ -383,7 +383,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -396,8 +396,23 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
             # the leads of the sections the question's topic names, from the docs of the industry it names: built for the question, so they
             # are not filtered by its words as the open search's pieces are
             got = piece_lines_all(data["sections"])
+            # B7's dry run (23 Dec 2026, M6-01): a section picked only because its lead carries one of the question's words ("capacity" in the
+            # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
+            # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
+            # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            first = []
+            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+                for n2, a2, t2 in reads:
+                    e2 = _env(t2)
+                    d2 = e2.get("data") if e2 else None
+                    if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
+                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        if first:
+                            used.append((n2, a2))
+                        break
             if got:
-                lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
+                shown = set(first)
+                lines += ([""] if lines else []) + ["From FinLit Learn:"] + first + [x for x in got if x not in shown]
                 used.append((name, args))
                 sections_shown = True
         elif name == "search_documents" and isinstance(data.get("learn"), list) and not sections_shown:
@@ -610,7 +625,9 @@ _SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, 
 ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...]], ...] = (
     (re.compile(r"\bgst\b|\bgoods and services tax\b", re.I), "/learn/economy/gst-rates-and-council", (
         (re.compile(r"\brates?\b|\bslabs?\b|\bapply to\b|\bcharged on\b|\btax(?:ed)? on\b", re.I), ("rates", "glance", "changed")),
-        (re.compile(r"\bcollections?\b|\bindicators?\b|\bdemand\b|\brevenue\b|\bmop[- ]up\b", re.I), ("read",)),
+        # collections only: "what do high-frequency indicators (GST, e-way bills, power) say about demand" (ECO-17) is not answered by how to
+        # read the GST figure (B7's dry run, 23 Dec 2026)
+        (re.compile(r"\bcollections?\b|\bmop[- ]up\b", re.I), ("read",)),
     )),
 )
 
@@ -686,6 +703,19 @@ def monthly(lead: str, question: str) -> bool:
     return bool(_ASKS_QUARTER.search(question or "") and _A_MONTH.search(lead) and not _A_QUARTER.search(lead))
 
 
+def subject_first(lead: str, doc: Any, section: Any) -> str:
+    """A section's lead opening with its subject, in the cited section's own words ("Power, demand and market size: Power use rose ..."), so a
+    reader (and the answer check, B7's dry run of 23 Dec 2026) sees what it is about before the figure; nothing new is said. A lead that
+    already opens with that label is left as it is. Pure: tested."""
+    d, sec = " ".join(str(doc or "").split()), " ".join(str(section or "").split())
+    if sec and not sec[:2].isupper():
+        sec = sec[0].lower() + sec[1:]
+    label = f"{d}, {sec}" if sec else d
+    if not d or lead.lower().startswith(label.lower()):
+        return lead
+    return f"{label}: {lead}"
+
+
 def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], question: str = "") -> List[Dict[str, Any]]:
     """The leads of the sections the question's topic names (and of any section whose lead carries one of its words: exports, electric, ...)
     from FinLit AI's read of each doc (/api/learn/ai), as Learn pieces, SECTION_LINES at most. A section this member's plan does not open
@@ -699,16 +729,18 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
         secs = [s for s in doc.get("sections") or [] if isinstance(s, dict) and str(s.get("answer_line") or "").strip()]
         by_key = {str(s.get("key")): s for s in secs}
         picked = [by_key[k] for k in topics if k in by_key]
+        by_topic = len(picked)
         picked += [s for s in secs if s not in picked and asked and any(w in str(s["answer_line"]).lower() for w in asked)]
-        for s in picked:
+        for i, s in enumerate(picked):
             lead = " ".join(html.unescape(str(s["answer_line"])).split())
             if lead in seen:
                 continue
             seen.add(lead)
             day = _day(doc.get("as_of"))
             note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
-            out.append({"text": lead + note, "doc": doc.get("doc"), "heading": s.get("section"),
-                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link")})
+            out.append({"text": subject_first(lead, doc.get("doc"), s.get("section")) + note, "doc": doc.get("doc"), "heading": s.get("section"),
+                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link"),
+                        **({"by_word": True} if i >= by_topic else {})})
             if len(out) >= SECTION_LINES:
                 return out
     return out
@@ -1114,8 +1146,8 @@ def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: 
     if rate is None:
         out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; a loss at either end has no compound growth rate {src}."]
     else:
-        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; over {n} year{'s' if n != 1 else ''}, ({b:g} ÷ {a:g})^(1/{n}) − 1 = "
-               f"{rate:.1f}% a year (in all {(b / a - 1) * 100:.1f}%) {src}."]
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; compound annual growth (CAGR) of {rate:.1f}% a year over {n} "
+               f"year{'s' if n != 1 else ''}, worked as ({b:g} ÷ {a:g})^(1/{n}) − 1 (in all {(b / a - 1) * 100:.1f}%) {src}."]
     if metric == "eps":
         if basis == "reported":
             out.append("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split, so both years are on "
@@ -1248,6 +1280,19 @@ async def _risk_run(gw: Any, name: str, args: Dict[str, Any]) -> Tuple[Optional[
         return None, ""
 
 
+# a tool's reason is a finding only when the series were read and were too short ("These series share only 12 daily returns ..."); any other
+# reason (a price being prepared, a load that failed, a timeout) is said as not read just now, never as something FinLit found
+_RISK_FINDING = re.compile(r"^These (?:series|holdings and the benchmark) share only\b")
+
+
+def _risk_why(what: str, why: str) -> List[str]:
+    if not why or why.startswith("Invalid"):
+        return []
+    if _RISK_FINDING.match(why):
+        return [f"- FinLit's {what}: {why}"]
+    return [f"- FinLit could not read the {what} right now, so this is not worked out; nothing is guessed. Ask again in a few minutes."]
+
+
 async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[str]:
     """The lines for a risk ask: the shares a beta names found in FinLit's list (each weight's own words; one named share alone counts 100%),
     the tool read, and its lines; a share not found or a series FinLit cannot work out said so, never filled."""
@@ -1255,7 +1300,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
     if ask["kind"] == "corr":
         data, why = await _risk_run(gw, "get_market_series", {"series": ask["series"], "lookback": ask["lookback"]})
         if data is None:
-            return [f"- FinLit's index and USD/INR series could not give this correlation: {why}"] if why and not why.startswith("Invalid") else []
+            return _risk_why("index and USD/INR series", why)
         return risk_lines("corr", data)
     holdings: List[Dict[str, Any]] = []
     for w, words in ask["weights"]:
@@ -1270,7 +1315,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
         holdings = [{"symbol": syms[0], "weight": 100}]
     data, why = await _risk_run(gw, "portfolio_risk", {"holdings": holdings, "benchmark": ask["benchmark"], "lookback": ask["lookback"]})
     if data is None:
-        return [f"- FinLit's prices could not give this beta: {why}"] if why and not why.startswith("Invalid") else []
+        return _risk_why("share and index prices", why)
     return risk_lines("beta", data, [h["symbol"] for h in holdings])
 
 
@@ -1331,6 +1376,144 @@ def news_lines(ask: Dict[str, Any], data: Dict[str, Any]) -> List[str]:
     return out
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B9): "Which companies raised money through QIPs and block deals this
+# quarter?" (DEA-17) got "not held" with no model, while FinLit keeps NSE's block and bulk deals (get_bulk_block_deals, market_deals) and the
+# exchange filings in which a company announces a QIP (get_news_and_filings). Both are read for the period asked. A block deal is a trade of
+# existing shares between holders, not money the company raised, and is labelled so; either store empty is said so by name.
+_DEALS_ASK = re.compile(r"\b(?P<qip>qips?|qualified institutional placements?)\b|\b(?P<kind>block|bulk) deals?\b", re.I)
+_DEALS_PERIOD = ((re.compile(r"\btoday\b", re.I), "today"), (re.compile(r"\bthis week\b|\blast 7 days\b", re.I), "week"),
+                 (re.compile(r"\bthis month\b|\blast 30 days\b", re.I), "month"), (re.compile(r"\bthis quarter\b|\blast 3 months\b", re.I), "quarter"),
+                 (re.compile(r"\bthis year\b|\blast 12 months\b", re.I), "year"))
+DEALS_SHOWN = 8
+
+
+def deals_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"qip", "deals" (block, bulk or None), "since" (a date), "period" (words)} for a question about QIPs or block/bulk deals over a period it
+    names; None for a question about what a term means, or with no period. Pure: tested."""
+    from datetime import date, timedelta
+    q = " ".join((question or "")[:300].split())
+    hits = list(_DEALS_ASK.finditer(q))
+    if not hits or _CONCEPT_ASK.search(q):
+        return None
+    period = next((v for rx, v in _DEALS_PERIOD if rx.search(q)), None)
+    if not period:
+        return None
+    d = today or date.today()
+    since = {"today": d, "week": d - timedelta(days=6), "month": d.replace(day=1), "quarter": date(d.year, 3 * ((d.month - 1) // 3) + 1, 1),
+             "year": date(d.year, 4, 1) if d.month >= 4 else date(d.year - 1, 4, 1)}[period]
+    words = {"today": "today", "week": "the last 7 days", "month": "this month", "quarter": f"this quarter (since {since.day} {since:%b %Y})",
+             "year": f"this financial year (since {since.day} {since:%b %Y})"}[period]
+    kinds = {m.group("kind").lower() for m in hits if m.group("kind")}
+    return {"qip": any(m.group("qip") for m in hits), "deals": ("block" if kinds == {"block"} else "bulk" if kinds == {"bulk"} else "all") if kinds else None,
+            "since": since, "days": max(1, (d - since).days + 1), "period": words}
+
+
+def _deal_cr(v: Any) -> str:
+    return f"₹{v:,.0f} Cr" if isinstance(v, (int, float)) and v >= 10 else (f"₹{v:,.2f} Cr" if isinstance(v, (int, float)) else "")
+
+
+def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: Optional[Dict[str, Any]]) -> List[str]:
+    """The deals and the QIP filings for the period, each with its date and source; a store read and empty said so; a store not read said as
+    not read right now.
+    Pure: tested."""
+    out: List[str] = []
+    if ask.get("deals") and deals is None:                 # a store not read is said as not read, never as empty
+        out.append("- FinLit could not read its deals data right now, so no deal is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("deals") and deals is not None:
+        kind = {"block": "Block deals", "bulk": "Bulk deals"}.get(ask["deals"], "Bulk and block deals")
+        rows = (deals.get("deals") or [])[:DEALS_SHOWN]
+        if rows:
+            out.append(f"- {kind} on NSE {ask['period']}, largest first, from FinLit's deals data (finlitventures.com/markets/block-bulk-deals). These "
+                       "are trades of existing shares between holders, not money the company raised:")
+            for r in rows:
+                who = " ".join(x for x in (str(r.get("client") or ""), str(r.get("side") or "").lower()) if x)
+                pct = f", {r['pctEquity']}% of its equity" if isinstance(r.get("pctEquity"), (int, float)) else ""
+                out.append(f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who} {r.get('qty'):,} shares at ₹{r.get('price')}, "
+                           f"{_deal_cr(r.get('valueCr'))}{pct}." if isinstance(r.get("qty"), (int, float)) else
+                           f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who}, {_deal_cr(r.get('valueCr'))}{pct}.")
+        else:
+            out.append(f"- FinLit's deals data holds no {kind.lower()} {ask['period']}; nothing is guessed (finlitventures.com/markets/block-bulk-deals).")
+    if ask.get("qip") and filings is None:
+        out.append("- FinLit could not read its News & filings right now, so no QIP filing is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("qip") and filings is not None:
+        since = ask["since"].isoformat()
+        rows = [r for r in filings.get("items") or [] if str(r.get("date") or "")[:10] >= since
+                and re.search(r"\bqip\b|qualified institution", f"{r.get('title') or ''} {r.get('category') or ''}", re.I)][:DEALS_SHOWN]
+        if rows:
+            out.append(f"- Exchange filings about a QIP {ask['period']}, from FinLit's News & filings (finlitventures.com/news), each in the company's "
+                       "own words:")
+            out += [f"- {str(r.get('date'))[:10]}: {r.get('company') or r.get('symbol')} ({r.get('symbol')}): \"{r.get('title')}\""
+                    + (f" ({r['link']})" if r.get("link") else "") + "." for r in rows]
+        else:
+            out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
+    return out
+
+
+# OWN-AI B8 (the coordinator's go, 23 Dec 2026): "which F&O stocks are seeing long build-up / the biggest OI change today" is answered on the
+# Trading Lab's Order Flow page (lab/flow.py: every few minutes in market hours, each F&O stock's price change, its futures' open interest change
+# against the previous close, and the build-up those two give). With no model it was never read. It is read here AS THE MEMBER: the Lab is open
+# by invitation (lab/access.lab_ctx), so a member with a grant gets the lists, described (price change, OI change, time, source; never a call),
+# and everyone else, signed in or not, gets the line that says the Lab is open by invitation. Nothing is read around the grant.
+_FLOW_KIND = (("long_buildup", r"\blong build[- ]?ups?\b"), ("short_buildup", r"\bshort build[- ]?ups?\b"),
+              ("short_covering", r"\bshort[- ]covering\b"), ("long_unwinding", r"\blong unwinding\b"))
+_FLOW_ASK = re.compile(r"\b(?:long|short) build[- ]?ups?\b|\bshort[- ]covering\b|\blong unwinding\b|\border flow\b|"
+                       r"\b(?:oi|open interest) (?:change|changes|build[- ]?ups?|added|addition|rising|rise|falling|fall|jump\w*|surge\w*)\b|"
+                       r"\b(?:rising|falling|highest|biggest|largest|most) (?:oi|open interest)\b|\boi gainers?\b", re.I)
+FLOW_SHOWN = 8
+FLOW_LABEL = {"long_buildup": "long build-up (price up, open interest up)", "short_buildup": "short build-up (price down, open interest up)",
+              "short_covering": "short covering (price up, open interest down)", "long_unwinding": "long unwinding (price down, open interest down)"}
+FLOW_INVITE = ("- The Trading Lab, where FinLit's Order Flow (open interest and build-up of F&O stocks) is, is open by invitation, and this "
+               "account does not have it, so that is not given here. Ask the FinLit team for access (finlitventures.com/lab).")
+FLOW_UNREAD = "- FinLit could not read its Order Flow right now, so no stock is listed; nothing is guessed. Ask again in a few minutes."
+
+
+def flow_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kinds": the build-ups it names (none: all)} for a question about F&O stocks' open interest or build-up as the Order Flow shows it; None for a question
+    about what a term means, or about something else. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _FLOW_ASK.search(q) or _CONCEPT_ASK.search(q):
+        return None
+    return {"kinds": [k for k, rx in _FLOW_KIND if re.search(rx, q, re.I)]}
+
+
+def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str = "") -> List[str]:
+    """The Order Flow's stocks for the question (one build-up, or all), largest open-interest change first, each with its price change, its OI
+    change, the snapshot's time and the source; no grant said as the Lab's invitation, a read that failed as not read. Pure: tested."""
+    if data is None:
+        return [FLOW_INVITE if "open by invitation" in (error or "") else FLOW_UNREAD]
+    if not data.get("ready"):
+        why = " ".join(str(data.get("reason") or "").split())
+        return [f"- FinLit's Order Flow holds no snapshot for today yet; nothing is guessed. {why} (finlitventures.com/lab/flow)"]
+    day, at = str(data.get("tradeDay") or ""), str(data.get("takenAt") or "")[11:16]
+    kinds = list(ask.get("kinds") or [])
+    rows = [r for r in data.get("stocks") or [] if isinstance(r, dict) and isinstance(r.get("oiChangePct"), (int, float))
+            and isinstance(r.get("changePct"), (int, float)) and (not kinds or r.get("buildup") in kinds)]
+    rows.sort(key=lambda r: (-abs(r["oiChangePct"]), str(r.get("symbol"))))
+    what = " or ".join(FLOW_LABEL[k] for k in kinds) if kinds else "the largest open-interest changes"
+    when = f"at {at} IST on {day}" if at else f"on {day}"
+    if not rows:
+        return [f"- FinLit's Order Flow {when} shows no F&O stock in {what}; nothing is guessed (finlitventures.com/lab/flow)."]
+    out = [f"- F&O stocks in {what}, from FinLit's Order Flow {when} (exchange quotes read every few minutes; open interest of the current and "
+           "next futures contracts against the previous close), largest open-interest change first. A description of price and open interest, "
+           "never a call to trade (finlitventures.com/lab/flow):"]
+    for r in rows[:FLOW_SHOWN]:
+        b = str(r.get("buildup") or "").replace("_", " ").replace("buildup", "build-up")
+        out.append(f"- {r.get('name') or r.get('symbol')} ({r.get('symbol')}): price {r['changePct']:+.2f}%, futures open interest "
+                   f"{r['oiChangePct']:+.1f}%" + (f", {b}" if b and len(kinds) != 1 else "") + ".")
+    return out
+
+
+async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    from . import tools as T
+    got = await T.run(gw, name, args)
+    if got.get("error"):
+        return None
+    try:
+        return json.loads(got["text"]).get("data") or {}
+    except (ValueError, TypeError):
+        return None
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -1355,8 +1538,12 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     async def news_job() -> Dict[str, Any]:
         got = await T.run(gw, "get_world_stories", {"hours": newsy["hours"], "words": newsy["words"][:80], "limit": STORIES_SHOWN})  # type: ignore[index]
-        if got.get("error"):
-            return {"error": True}                          # a desk not read is never "no story"
+        if got.get("error"):                                # a desk not read is never "no story": said as not read, or closed as the desk says
+            from .world import CLOSED
+            why = str(got.get("text") or "")
+            line = (f"- {why} (finlitventures.com/world)" if why.startswith(CLOSED) else
+                    "- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes.")
+            return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": [line]}}), "error": False}
         try:
             data = json.loads(got["text"]).get("data") or {}
         except (ValueError, TypeError):
@@ -1364,6 +1551,31 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": news_lines(newsy, data)}}), "error": False}  # type: ignore[arg-type]
     if newsy:
         jobs.insert(0, ("get_desk_stories", {"words": newsy["words"]}, news_job()))
+    dealy = deals_ask(question) if hasattr(gw, "json") else None
+
+    async def deals_job() -> Dict[str, Any]:
+        ask: Dict[str, Any] = dealy                          # type: ignore[assignment]
+        deals, filings = await asyncio.gather(
+            _data_of(gw, "get_bulk_block_deals", {"days": min(365, ask["days"]), "kind": ask["deals"], "limit": DEALS_SHOWN}) if ask["deals"]
+            else asyncio.sleep(0, None),
+            _data_of(gw, "get_news_and_filings", {"kind": "news", "query": "QIP", "limit": 30}) if ask["qip"] else asyncio.sleep(0, None))
+        lines = deals_lines(ask, deals, filings)
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
+    if dealy:
+        jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    flowy = flow_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def flow_job() -> Dict[str, Any]:
+        try:                                                 # read as the member: the Lab's own grant check decides, never this code
+            data, err = await gw.json("/api/lab/flow", subject="The Order Flow"), ""
+        except Exception as e:                               # ToolError: no grant (403 open by invitation), or the read failed
+            data, err = None, str(e)
+        lines = flow_lines(flowy, data if isinstance(data, dict) else None, err)   # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_order_flow", "data": {"lines": lines}}), "error": False}
+    if flowy:
+        jobs.insert(0, ("get_order_flow", {"kinds": flowy["kinds"]}, flow_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
@@ -1528,6 +1740,33 @@ async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking:
         log.warning("ask ladder: the on-topic count could not be kept", exc_info=True)
 
 
+# A question about one company's own figures that names none and comes from no company page ("What is the bank's credit cost trend, and what is
+# management guiding?", BNK-10) is not answered by the industry's lines (B7's dry run, 23 Dec 2026: a generic bank setting was served): it gets
+# the honest reply, which asks for one company.
+_ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|insurer|business)'s\b|\bwhat is management guiding\b", re.I)
+
+
+# A line saying a read found nothing or could not be read ("ITC EPS: FinLit's financials hold no figure for FY26 ...", "FinLit could not read
+# its Global Desk right now ...", "FinLit's deals data holds no block deals ..."). When every line an answer has is such a line, it is not a
+# data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
+# becomes the honest reply, with what was found missing said first.
+_NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
+                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b)")
+
+
+class _OnlyNotHeld(Exception):
+    """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
+
+
+class _Unnamed(Exception):
+    """Raised inside no_model to go straight to the honest reply."""
+
+
+def one_unnamed(question: str, who: Sequence[str]) -> bool:
+    """A question about one company's own figures that names no company (and has no page company). Pure: tested."""
+    return not who and bool(_ONE_UNNAMED.search(question or ""))
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -1548,6 +1787,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
+        if one_unnamed(question, who):
+            raise _Unnamed()
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
@@ -1555,6 +1796,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        facts = [x for x in lines if x.startswith("- ")]
+        if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
+            raise _OnlyNotHeld(facts)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
             links = P.page_links(used) if used else []
@@ -1575,6 +1819,12 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
                         **({"onTopic": round(score, 3)} if score is not None else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
+    except _Unnamed:
+        pass
+    except _OnlyNotHeld as e:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        said = " ".join(x[2:].strip() for x in e.args[0])
+        return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:

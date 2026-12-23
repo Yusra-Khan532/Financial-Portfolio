@@ -75,7 +75,8 @@ def test_the_docs_read_are_the_sub_industries_named_then_the_industry_then_a_sma
 def test_a_sections_lead_becomes_a_cited_line_and_a_locked_one_says_the_page_opens_it_on_a_paid_plan():
     got = ladder.section_pieces([STEEL_DOC], ["risk", "peer"], STEEL)
     assert [p["heading"] for p in got] == ["Risks and who is most exposed", "Scale and peers"]
-    assert got[0]["text"].startswith("Imports (+65.8% in October 2026)") and ladder.LOCKED_NOTE not in got[0]["text"]
+    assert got[0]["text"].startswith("Ferrous Metals, risks and who is most exposed: Imports (+65.8% in October 2026)")    # its subject first
+    assert ladder.LOCKED_NOTE not in got[0]["text"]
     assert got[0]["cite"] == "FinLit Learn: Ferrous Metals › Risks and who is most exposed · 2026-12-18" and got[0]["link"] == FERROUS + "#risk"
     assert got[1]["text"].endswith(ladder.LOCKED_NOTE)                    # the page shows this line to every plan; the rest opens on a paid plan
     assert len(ladder.section_pieces([STEEL_DOC] * 3, ["key", "risk", "peer"], STEEL)) == 3              # one line per lead, however often read
@@ -137,3 +138,30 @@ def test_a_measure_no_section_carries_is_named_first_never_answered_by_another_f
     assert ladder.unheld(pli, ["- The US tariff of 100% on patented medicines from 2 Apr 2026 exempts generics."]) == \
         ladder.UNHELD.format(what="the PLI scheme")
     assert ladder.unheld(pli, ["- The ₹6,322 Cr PLI scheme for speciality steel."]) is None
+
+
+# ------------------------------------------------------------------------------------------------ B7's dry run (23 Dec 2026): M6-01
+M6_01 = "How concentrated is India's cement industry? What share of capacity do the top five companies hold?"
+CEMENT = "/learn/sectors/construction-materials/cement-cement-products"
+CEMENT_DOC = _doc("Cement & Cement Products", CEMENT,
+                  ("risk", "Risks and who is most exposed", "ACC's kiln fuel cost rose; fuel, new capacity, slower building and debt are the main risks.",
+                   False))
+CEMENT_FAQ = [{"doc": "Cement & Cement Products", "heading": "How concentrated is the cement industry?",
+               "text": "Very. The 46 listed cement companies are worth ₹6,80,330 Cr together; the largest five hold 71% of the industry's capacity.",
+               "cite": "FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 17 Dec 2026",
+               "link": CEMENT + "#faq"}]
+
+
+async def test_m6_01_a_section_picked_only_by_a_word_never_pushes_out_the_on_topic_answer_that_leads():
+    gw = GW({CEMENT: CEMENT_DOC}, pieces=CEMENT_FAQ)
+    got = await ladder.no_model(gw, M6_01, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "data", got["text"]
+    facts = [x for x in got["text"].splitlines() if x.startswith("- ")]
+    assert "Very. The 46 listed cement companies" in facts[0], got["text"]                  # the first line answers the question asked
+    assert any("new capacity, slower building" in x for x in facts[1:])                      # the section the word picked follows
+
+
+async def test_a_section_the_topic_names_still_answers_in_place_of_the_open_search():
+    gw = GW({FERROUS: STEEL_DOC}, pieces=[dict(GENERIC[0], text="Steel risks: imports and blast furnaces.")])
+    got = await ladder.no_model(gw, STEEL, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert "blast furnaces" not in got["text"] and got["text"].index("Imports (+65.8%") > 0
