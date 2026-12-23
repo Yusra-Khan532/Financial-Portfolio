@@ -1403,6 +1403,33 @@ async def page_figures_card(gw: Any, question: str, page_symbol: Optional[str]) 
     return passes_guard(figures_card(rows, settled)) if settled is not None else None
 
 
+async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """Institutions' holding of ONE named company, asked with no page or on another company's page (B3, 23 Dec 2026, the coordinator after #2113):
+    the page holders card's own lines (pagecards.holder_lines) from the company's shareholding pattern; None for no company or two."""
+    from . import pagecards as PG
+    if not PG.asks_holders(question):
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        found = C.find(question, names, symbols, limit=2)
+        if len(found) != 1:
+            return None
+        sym = found[0]
+        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        if not lines:
+            return None
+        try:
+            name = ((await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}") or {}).get("profile") or {}).get("name") or sym
+        except Exception:            # the name only: the lines stand without it
+            name = sym
+    except Exception as e:           # the pattern not read: the ladder goes on
+        log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
+        return None
+    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+                         "subject": {"kind": "company", "id": sym}})
+
+
 async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     """CMD-10: a commodity against an index over the span FinLit holds both (ask/versuscards.py); never kept (prices move)."""
     from . import versuscards as VC
@@ -1548,6 +1575,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
+    if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
+        card = await holders_card(gw, question)
     if card is None:
         card = await live_card(gw, question)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
