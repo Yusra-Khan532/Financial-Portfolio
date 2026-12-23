@@ -1,4 +1,4 @@
-"""The filing feed after FinEdge (task #773, FinLit AI plan C0, docs/finlit-ai/PLAN.md "Never behind"). FinEdge ends on 20 Dec 2026, and FinLit's
+"""The filing feed after FinEdge (task #773, FinLit AI plan C0, docs/finlit-ai/PLAN.md "Never behind"). FinEdge's access ends (finedge_end.py), and FinLit's
 filings (the News & filings feed, the results calendar's filings, the Concall Monitor, doc-history and the filing-day job of task #768) come from
 its /corp-announcements answers. The FinLit Data platform answers the same request (dataset "announcements", Console > Data source), but how
 complete and how fast its answers are was not measured.
@@ -28,6 +28,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from urllib.parse import urlsplit
 
 from fastapi import Request    # at module level: with "from __future__ import annotations" the route's annotation is looked up here
+
+from .finedge_end import LAST_DAY_TEXT
 
 log = logging.getLogger("finlit.filingfeed")
 
@@ -130,7 +132,7 @@ def verdict(days: List[Dict[str, Any]]) -> Dict[str, Any]:
     ok = share >= COMPLETE_SHARE and (behind is None or behind <= DELAY_SLACK_MIN)
     pct = round(share * 100, 1)
     n = len(both)
-    basis = (f"on {n} day(s) measured" + (f" (fewer than {VERDICT_DAYS}: FinEdge ends on 20 Dec 2026, so the decision is made on the days there are)"
+    basis = (f"on {n} day(s) measured" + (f" (fewer than {VERDICT_DAYS}: FinEdge ends on {LAST_DAY_TEXT}, so the decision is made on the days there are)"
                                           if n < VERDICT_DAYS else ""))
     if ok:
         text = (f"The platform held {pct}% of FinEdge's announcements {basis}"

@@ -8,7 +8,7 @@
 .lk p { margin: 0 0 10px; }
 /* .lk-sr: styles/learn640e.css */
 .lk-sm { font-size: var(--fs-13); color: var(--muted); }
-.lk-skel { height: 420px; border-radius: var(--r-card); }
+.lk-skel { height: 420px; min-height: 100vh; border-radius: var(--r-card); }   /* task #918: fills the screen, so the disclaimer and the footer are not pushed down when the doc comes */
 
 /* header of a doc */
 .lk-crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 0; margin: 0 0 10px; font-size: var(--fs-13); color: var(--muted); }
