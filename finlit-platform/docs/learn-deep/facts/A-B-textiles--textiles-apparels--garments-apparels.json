@@ -11627,7 +11627,2008 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "pli-textiles",
+    "name": "PLI scheme for textiles (MMF apparel, MMF fabrics and technical textiles)",
+    "ministry": "Ministry of Textiles",
+    "what": "A production-linked incentive for man-made fibre apparel and fabrics and technical textiles made in India.",
+    "industries": [
+     "Other Textile Products",
+     "Garments & Apparels"
+    ],
+    "releases": []
+   },
+   {
+    "key": "rodtep",
+    "name": "RoDTEP (remission of duties and taxes on exported products)",
+    "ministry": "Department of Commerce / Department of Revenue",
+    "what": "A refund to exporters of duties and taxes paid on the inputs of exported goods that are not refunded otherwise.",
+    "industries": [
+     "Garments & Apparels",
+     "Other Textile Products",
+     "Specialty Chemicals",
+     "Auto Components & Equipments"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Garments & Apparels",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "526161",
+    "name": "Spenta International Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.71,
+      "to": 64.71,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 35.29,
+      "to": 35.29,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530565",
+    "name": "Koiya International Ltd",
+    "holders": {
+     "promoter": {
+      "from": 13.83,
+      "to": 13.83,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 86.17,
+      "to": 86.17,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539216",
+    "name": "Garment Mantra Lifestyle Ltd",
+    "holders": {
+     "promoter": {
+      "from": 30.91,
+      "to": 30.91,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.2,
+      "to": 0.2,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 68.88,
+      "to": 68.88,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "541144",
+    "name": "Active Clothing Co Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.58,
+      "to": 73.58,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 26.42,
+      "to": 26.42,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "542653",
+    "name": "Jinaams Dress Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "543926",
+    "name": "Bizotic Commercial Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.98,
+      "to": 74.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.23,
+      "to": 0.23,
+      "change": 0.0
+     },
+     "public": {
+      "from": 24.79,
+      "to": 24.79,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544331",
+    "name": "Davin Sons Retail Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544508",
+    "name": "Vashishtha Luxury Fashion Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544707",
+    "name": "Fractal Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.07,
+      "to": 69.07,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 14.02,
+      "to": 12.87,
+      "change": -1.15
+     },
+     "dii": {
+      "from": 4.19,
+      "to": 3.25,
+      "change": -0.94
+     },
+     "public": {
+      "from": 12.72,
+      "to": 14.81,
+      "change": 2.09
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544711",
+    "name": "Kiaasa Retail Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544771",
+    "name": "Rajnandini Fashion India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.11,
+      "to": 70.65,
+      "change": 0.54
+     },
+     "fii": {
+      "from": 2.6,
+      "to": 1.74,
+      "change": -0.86
+     },
+     "dii": {
+      "from": 12.3,
+      "to": 6.94,
+      "change": -5.36
+     },
+     "public": {
+      "from": 14.99,
+      "to": 20.68,
+      "change": 5.69
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544804",
+    "name": "Riyaasat Lifestyle Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.39,
+      "to": 73.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 18.13,
+      "to": 18.29,
+      "change": 0.16
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.28,
+      "change": 0.28
+     },
+     "public": {
+      "from": 8.48,
+      "to": 8.04,
+      "change": -0.44
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544831",
+    "name": "Meenakshi India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.22,
+      "to": 71.22,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 1.24,
+      "change": 1.24
+     },
+     "public": {
+      "from": 28.78,
+      "to": 27.54,
+      "change": -1.24
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544961",
+    "name": "Dudani Retail Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "ARVIND",
+    "name": "Arvind Ltd",
+    "holders": {
+     "promoter": {
+      "from": 39.53,
+      "to": 38.09,
+      "change": -1.44
+     },
+     "fii": {
+      "from": 16.44,
+      "to": 15.11,
+      "change": -1.33
+     },
+     "dii": {
+      "from": 19.89,
+      "to": 23.86,
+      "change": 3.97
+     },
+     "public": {
+      "from": 24.14,
+      "to": 22.94,
+      "change": -1.2
+     },
+     "pledge": {
+      "from": 7.24,
+      "to": 7.24,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BANG",
+    "name": "Bang Overseas Ltd",
+    "holders": {
+     "promoter": {
+      "from": 67.89,
+      "to": 67.89,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 32.11,
+      "to": 32.11,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BELLACASA",
+    "name": "Bella Casa Fashion & Retail Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.34,
+      "to": 58.34,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.05,
+      "change": 0.04
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 41.66,
+      "to": 41.61,
+      "change": -0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BRAHMVIRAT",
+    "name": "BRAHM Virat Industries Corporation Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "CANTABIL",
+    "name": "Cantabil Retail India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.46,
+      "to": 74.46,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.16,
+      "to": 0.47,
+      "change": -1.69
+     },
+     "dii": {
+      "from": 0.21,
+      "to": 0.46,
+      "change": 0.25
+     },
+     "public": {
+      "from": 23.17,
+      "to": 24.61,
+      "change": 1.44
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CPS",
+    "name": "C P S Shapers Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.88,
+      "to": 64.88,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 35.12,
+      "to": 35.12,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "DOLLAR",
+    "name": "Dollar Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.57,
+      "to": 72.57,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.55,
+      "to": 0.55,
+      "change": -2.0
+     },
+     "dii": {
+      "from": 0.62,
+      "to": 0.22,
+      "change": -0.4
+     },
+     "public": {
+      "from": 24.26,
+      "to": 26.66,
+      "change": 2.4
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "FASCINATE",
+    "name": "Fascinate Textiles Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "FILATFASH",
+    "name": "Filatex Fashions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 2.02,
+      "to": 0.99,
+      "change": -1.03
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 97.98,
+      "to": 99.01,
+      "change": 1.03
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "FORCAS",
+    "name": "Forcas Studio Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "GOKEX",
+    "name": "Gokaldas Exports Ltd",
+    "holders": {
+     "promoter": {
+      "from": 9.15,
+      "to": 9.15,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 14.46,
+      "to": 13.42,
+      "change": -1.04
+     },
+     "dii": {
+      "from": 43.41,
+      "to": 44.78,
+      "change": 1.37
+     },
+     "public": {
+      "from": 32.98,
+      "to": 32.65,
+      "change": -0.33
+     },
+     "pledge": {
+      "from": 96.28,
+      "to": 96.28,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "INDTERRAIN",
+    "name": "Indian Terrain Fashions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 31.55,
+      "to": 31.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 5.07,
+      "to": 5.07,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.29,
+      "to": 0.42,
+      "change": 0.13
+     },
+     "public": {
+      "from": 63.09,
+      "to": 62.96,
+      "change": -0.13
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "IRISDOREME",
+    "name": "Iris Clothings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.17,
+      "to": 58.79,
+      "change": -2.38
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.14,
+      "change": 0.14
+     },
+     "dii": {
+      "from": 0.74,
+      "to": 2.55,
+      "change": 1.81
+     },
+     "public": {
+      "from": 38.09,
+      "to": 38.52,
+      "change": 0.43
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "JAIPURKURT",
+    "name": "Nandani Creation Ltd",
+    "holders": {
+     "promoter": {
+      "from": 41.65,
+      "to": 41.65,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.21,
+      "to": 1.98,
+      "change": -0.23
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 56.14,
+      "to": 56.37,
+      "change": 0.23
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "JETKNIT",
+    "name": "Jet Knitwears Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "KARNIKA",
+    "name": "Karnika Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.39,
+      "to": 73.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 4.08,
+      "change": 4.08
+     },
+     "public": {
+      "from": 26.61,
+      "to": 22.53,
+      "change": -4.08
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "KITEX",
+    "name": "Kitex Garments Ltd",
+    "holders": {
+     "promoter": {
+      "from": 56.66,
+      "to": 56.66,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.21,
+      "to": 0.87,
+      "change": -0.34
+     },
+     "dii": {
+      "from": 0.12,
+      "to": 0.12,
+      "change": 0.0
+     },
+     "public": {
+      "from": 42.02,
+      "to": 42.36,
+      "change": 0.34
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026"
+     }
+    }
+   },
+   {
+    "symbol": "KKCL",
+    "name": "Kewal Kiran Clothing Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.29,
+      "to": 74.29,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.37,
+      "to": 2.44,
+      "change": 0.07
+     },
+     "dii": {
+      "from": 8.85,
+      "to": 8.38,
+      "change": -0.47
+     },
+     "public": {
+      "from": 14.49,
+      "to": 14.9,
+      "change": 0.41
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LAL",
+    "name": "Lorenzini Apparels Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "LIBAS",
+    "name": "Libas Consumer Products Ltd",
+    "holders": {
+     "promoter": {
+      "from": 31.93,
+      "to": 32.68,
+      "change": 0.75
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 68.07,
+      "to": 67.32,
+      "change": -0.75
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LOVABLE",
+    "name": "Lovable Lingerie Ltd",
+    "holders": {
+     "promoter": {
+      "from": 63.96,
+      "to": 63.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 36.04,
+      "to": 36.04,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LUXIND",
+    "name": "Lux Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.19,
+      "to": 74.19,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.72,
+      "to": 0.63,
+      "change": -0.09
+     },
+     "dii": {
+      "from": 4.76,
+      "to": 4.76,
+      "change": 0.0
+     },
+     "public": {
+      "from": 20.33,
+      "to": 20.42,
+      "change": 0.09
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MADHURKNIT",
+    "name": "Madhur Knit Crafts Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "MITTAL",
+    "name": "Mittal Life Style Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.04,
+      "to": 34.04,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 65.96,
+      "to": 65.96,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MONTECARLO",
+    "name": "Monte Carlo Fashions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.17,
+      "to": 73.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.21,
+      "to": 0.98,
+      "change": -0.23
+     },
+     "dii": {
+      "from": 1.57,
+      "to": 1.57,
+      "change": 0.0
+     },
+     "public": {
+      "from": 24.05,
+      "to": 24.28,
+      "change": 0.23
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MONTEIL",
+    "name": "Monteil Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "NRVANDANA",
+    "name": "N R Vandana Tex Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.39,
+      "to": 73.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.88,
+      "to": 0.27,
+      "change": -0.61
+     },
+     "public": {
+      "from": 25.73,
+      "to": 26.34,
+      "change": 0.61
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PAGEIND",
+    "name": "Page Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 42.89,
+      "to": 42.89,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 18.91,
+      "to": 18.79,
+      "change": -0.12
+     },
+     "dii": {
+      "from": 33.64,
+      "to": 32.92,
+      "change": -0.72
+     },
+     "public": {
+      "from": 4.56,
+      "to": 5.41,
+      "change": 0.85
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PGIL",
+    "name": "Pearl Global Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.11,
+      "to": 59.91,
+      "change": -1.2
+     },
+     "fii": {
+      "from": 6.82,
+      "to": 6.76,
+      "change": -0.06
+     },
+     "dii": {
+      "from": 19.17,
+      "to": 20.13,
+      "change": 0.96
+     },
+     "public": {
+      "from": 12.91,
+      "to": 13.2,
+      "change": 0.29
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PURPLEUTED",
+    "name": "Purple United Sales Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "RUPA",
+    "name": "Rupa & Company Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.28,
+      "to": 73.28,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.12,
+      "to": 0.24,
+      "change": 0.12
+     },
+     "dii": {
+      "from": 3.49,
+      "to": 2.63,
+      "change": -0.86
+     },
+     "public": {
+      "from": 23.11,
+      "to": 23.85,
+      "change": 0.74
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SBC",
+    "name": "SBC Exports Ltd",
+    "holders": {
+     "promoter": {
+      "from": 50.28,
+      "to": 50.97,
+      "change": 0.69
+     },
+     "fii": {
+      "from": 2.79,
+      "to": 2.96,
+      "change": 0.17
+     },
+     "dii": {
+      "from": 0.08,
+      "to": 0.08,
+      "change": 0.0
+     },
+     "public": {
+      "from": 46.85,
+      "to": 46.0,
+      "change": -0.85
+     },
+     "pledge": {
+      "from": 39.98,
+      "to": 41.55,
+      "change": 1.57
+     }
+    }
+   },
+   {
+    "symbol": "SDREAMS",
+    "name": "S D Retail Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.29,
+      "to": 65.29,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.15,
+      "to": 2.11,
+      "change": -0.04
+     },
+     "dii": {
+      "from": 1.77,
+      "to": 1.77,
+      "change": 0.0
+     },
+     "public": {
+      "from": 30.8,
+      "to": 30.83,
+      "change": 0.03
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SIGNORIA",
+    "name": "Signoria Creation Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SPAL",
+    "name": "S P Apparels Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.81,
+      "to": 59.82,
+      "change": -1.99
+     },
+     "fii": {
+      "from": 1.49,
+      "to": 2.0,
+      "change": 0.51
+     },
+     "dii": {
+      "from": 16.15,
+      "to": 15.84,
+      "change": -0.31
+     },
+     "public": {
+      "from": 20.55,
+      "to": 22.33,
+      "change": 1.78
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "THOMASCOTT",
+    "name": "Thomas Scott (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.32,
+      "to": 51.68,
+      "change": -0.64
+     },
+     "fii": {
+      "from": 0.04,
+      "to": 0.36,
+      "change": 0.32
+     },
+     "dii": {
+      "from": 2.45,
+      "to": 1.5,
+      "change": -0.95
+     },
+     "public": {
+      "from": 45.18,
+      "to": 46.47,
+      "change": 1.29
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 4.59,
+      "change": 4.59
+     }
+    }
+   },
+   {
+    "symbol": "VEEKAYEM",
+    "name": "Veekayem Fashion & Apparels Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "VIPCLOTHNG",
+    "name": "VIP Clothing Ltd",
+    "holders": {
+     "promoter": {
+      "from": 46.55,
+      "to": 46.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.02,
+      "to": 0.0,
+      "change": -0.02
+     },
+     "public": {
+      "from": 53.43,
+      "to": 53.45,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 18.48,
+      "to": 17.05,
+      "change": -1.43
+     }
+    }
+   },
+   {
+    "symbol": "VIRAT",
+    "name": "Virat Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "VISHAL",
+    "name": "Vishal Fabrics Ltd",
+    "holders": {
+     "promoter": {
+      "from": 55.06,
+      "to": 55.06,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 24.55,
+      "to": 24.55,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 20.39,
+      "to": 20.39,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 19.14,
+      "to": 0.0,
+      "change": -19.14
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 38,
+    "rose": 3,
+    "fell": 6,
+    "held": 29,
+    "medianChange": 0.0,
+    "noData": 16
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 38,
+    "rose": 8,
+    "fell": 13,
+    "held": 17,
+    "medianChange": 0.0,
+    "noData": 16
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 38,
+    "rose": 9,
+    "fell": 10,
+    "held": 19,
+    "medianChange": 0.0,
+    "noData": 16
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 38,
+    "rose": 19,
+    "fell": 9,
+    "held": 10,
+    "medianChange": 0.01,
+    "noData": 16
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 29,
+    "rose": 2,
+    "fell": 2,
+    "held": 25,
+    "medianChange": 0.0,
+    "noData": 25,
+    "withPledge": 5,
+    "ofWithFigures": 29,
+    "medianPledgeAmongPledged": 17.05,
+    "largest": [
+     {
+      "symbol": "GOKEX",
+      "name": "Gokaldas Exports Ltd",
+      "pledgedPctOfPromoterShares": 96.28
+     },
+     {
+      "symbol": "SBC",
+      "name": "SBC Exports Ltd",
+      "pledgedPctOfPromoterShares": 41.55
+     },
+     {
+      "symbol": "VIPCLOTHNG",
+      "name": "VIP Clothing Ltd",
+      "pledgedPctOfPromoterShares": 17.05
+     },
+     {
+      "symbol": "ARVIND",
+      "name": "Arvind Ltd",
+      "pledgedPctOfPromoterShares": 7.24
+     },
+     {
+      "symbol": "THOMASCOTT",
+      "name": "Thomas Scott (India) Ltd",
+      "pledgedPctOfPromoterShares": 4.59
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-20 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 48.93,
+    "to": 48.45,
+    "change": -0.48,
+    "companies": 38
+   },
+   "fii": {
+    "from": 11.57,
+    "to": 11.19,
+    "change": -0.39,
+    "companies": 38
+   },
+   "dii": {
+    "from": 21.5,
+    "to": 22.14,
+    "change": 0.64,
+    "companies": 38
+   },
+   "public": {
+    "from": 18.0,
+    "to": 18.22,
+    "change": 0.22,
+    "companies": 38
+   }
+  }
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:38:56+00:00"
+  "statements": "2026-12-23T12:38:56+00:00",
+  "macro": "2026-12-23T07:46:39+00:00",
+  "schemes": "2026-12-23T07:46:39+00:00",
+  "ownership": "2026-12-23T07:46:39+00:00"
  }
 }

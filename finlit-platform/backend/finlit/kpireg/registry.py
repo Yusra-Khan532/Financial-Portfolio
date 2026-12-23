@@ -34,7 +34,9 @@ class Kpi:
     required: bool = False         # every company of the industry must print it (a regulator's format), so a blank is FinLit's, never the company's
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
     comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
-                                   # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
+                                   # past, never ranked and never charted against another company's; a table may still show it side by side
+                                   # for companies the member names, each with its own definition and basis (B3's card, 23 Dec)
+                                   # (the coordinator, 21 Dec; with data-even's #1954 bases)
     segment: Tuple[str, str] = ()  # (segment kind, pattern): also kept from the Reg 33 segment table the company-mix job reads (#889,
                                    # company_segment_values), as that segment's share; the pattern must match the whole printed segment name
 
@@ -118,7 +120,8 @@ _OWN = "Not in the results format: the company prints it, if at all, in its inve
 # the quarter or the year; deal value counted with or without renewals; voluntary or total attrition; utilisation with or without trainees;
 # "North America" or "the Americas" or "the US"; US or North America formulations; branded or all domestic sales; R&D on its own revenue base;
 # ANDAs cumulative or in the period; volume with or without clinker; EBITDA and realisation per tonne with or without other operating income) is
-# marked comparable=False: read against the company's own past, never ranked or put side by side (charts.kpi_pick, the report writer, the cards)
+# marked comparable=False: read against the company's own past, never ranked and never charted across companies (charts.kpi_pick, the
+# report writer); a card may show it side by side for companies the member names, each with its own definition and basis, never ranked
 IT = Industry(
     key="it", name="IT - Software",
     levels=(("industry", "IT - Software"), ("basic_industry", "Computers - Software & Consulting"), ("basic_industry", "Software Products")),
@@ -148,11 +151,11 @@ IT = Industry(
         # the coordinator, 23 Dec 2026 (M6-11): TCS and Infosys report their Reg 33 segments by industry vertical, so the BFSI share is the
         # segment's share in the results filing's segment table (company-mix, #889); each company names and bounds its vertical itself
         Kpi("vertical_bfsi", "Revenue share: BFSI", "Share of revenue from banking, financial services and insurance clients, as the segment the "
-            "company reports them in (its share of the segments' total).", "%", (RESULTS,),
+            "company reports them in (its share of the segments' total).", "%", (RESULTS, DECK),
             "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
             "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
-            "Infosys report them); companies whose segments are places or service lines print the share, if at all, in the investor "
-            "presentation, which FinLit does not read for it yet.",
+            "Infosys report them), else from the investor presentation's revenue-by-vertical block (kpireg/deck_results.py); a company that "
+            "prints neither has no figure.",
             sources=("vertical_bfsi",), comparable=False,
             segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
                                  r"(?: \(bfsi\))?")),
@@ -195,7 +198,7 @@ CEMENT = Industry(
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
             "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
         # the coordinator, 23 Dec 2026 (M6-04): as the company prints it, or its realisation less its EBITDA per tonne when both are printed in
-        # one document for one quarter on one basis (service.derive_cost), said so; never compared across companies (tonnes with or without
+        # one document for one quarter on one basis (service.derive_cost), said so; never ranked across companies (tonnes with or without
         # clinker, freight in or out, grey cement or the whole group)
         Kpi("cost_per_tonne", "Cost per tonne", "Total operating cost per tonne sold, as the company prints it; otherwise its realisation per "
             "tonne less its EBITDA per tonne, both printed in the same document for the same quarter.", "rs_t", (DECK, CALL),
@@ -337,7 +340,7 @@ FINANCE = Industry(
 # ---------------------------------------------------------------------------------------------------- the other ten (task #887, group 5)
 # No regulator's format holds these: each company prints its operating figures in its presentation, press release or call, on its own
 # definitions. A KPI the company defines for itself (a per-unit figure on its own mix, a growth or share on its own base, a ratio on its own
-# capacity or portfolio) is comparable=False: read against the company's own past, never ranked or charted side by side (the coordinator,
+# capacity or portfolio) is comparable=False: read against the company's own past, never ranked or charted across companies (the coordinator,
 # 22 Dec 2026, as A14 did for IT, Pharma and Cement). The ids are the measure keys of ask/kpis.py (read by task #805's local rules first, the capped model only as the fallback).
 
 

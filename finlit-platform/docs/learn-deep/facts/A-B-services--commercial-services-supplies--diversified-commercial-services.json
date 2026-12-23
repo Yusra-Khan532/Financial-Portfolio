@@ -14004,7 +14004,3862 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Diversified Commercial Services",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "501144",
+    "name": "Peoples Investments Ltd",
+    "holders": {
+     "promoter": {
+      "from": 8.5,
+      "to": 8.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 91.5,
+      "to": 91.5,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "501351",
+    "name": "Rapid Investments Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.55,
+      "to": 70.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.45,
+      "to": 29.45,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "501622",
+    "name": "Amalgamated Electricity Co Ltd",
+    "holders": {
+     "promoter": {
+      "from": 23.52,
+      "to": 23.52,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 16.33,
+      "to": 16.39,
+      "change": 0.06
+     },
+     "public": {
+      "from": 60.15,
+      "to": 60.09,
+      "change": -0.06
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "503639",
+    "name": "Apollo Ingredients Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.58,
+      "to": 66.58,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 33.42,
+      "to": 33.42,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "503659",
+    "name": "Sw Investments Ltd",
+    "holders": {
+     "promoter": {
+      "from": 42.78,
+      "to": 42.78,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 57.22,
+      "to": 57.22,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "503675",
+    "name": "Wagend Infra Venture Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "503696",
+    "name": "Shreenath Investments Co Ltd",
+    "holders": {
+     "promoter": {
+      "from": 68.82,
+      "to": 68.82,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 31.18,
+      "to": 31.18,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "504356",
+    "name": "Multipurpose Trading & Agencies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 24.75,
+      "to": 24.75,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 75.25,
+      "to": 75.25,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "504370",
+    "name": "Ardi Alliances Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "504397",
+    "name": "Ganesh Holding Ltd",
+    "holders": {
+     "promoter": {
+      "from": 67.83,
+      "to": 67.83,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 32.17,
+      "to": 32.17,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "505343",
+    "name": "Monotype India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 12.15,
+      "to": 10.84,
+      "change": -1.31
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 87.85,
+      "to": 89.16,
+      "change": 1.31
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "505520",
+    "name": "Hem Holdings & Trading Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "505585",
+    "name": "Kovalam Inv & Trading Coltd",
+    "holders": {
+     "promoter": {
+      "from": 74.95,
+      "to": 74.95,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.05,
+      "to": 25.05,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "506190",
+    "name": "Sarvamangal Mercantile Co Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.0,
+      "to": 65.66,
+      "change": 4.66
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 39.0,
+      "to": 34.34,
+      "change": -4.66
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "506530",
+    "name": "Kemp & Company Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.88,
+      "to": 74.88,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.09,
+      "to": 0.09,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.03,
+      "to": 25.03,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "508980",
+    "name": "Frontier Capital Ltd",
+    "holders": {
+     "promoter": {
+      "from": 56.07,
+      "to": 56.07,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.14,
+      "to": 0.14,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 43.79,
+      "to": 43.79,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "509084",
+    "name": "Photon Capital Advisors Ltd",
+    "holders": {
+     "promoter": {
+      "from": 54.47,
+      "to": 54.47,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 45.53,
+      "to": 45.53,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "511018",
+    "name": "Milgrey Finance & Investment Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "511187",
+    "name": "Millennium Online Solutions (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 5.41,
+      "to": 5.41,
+      "change": 0.0
+     },
+     "public": {
+      "from": 94.59,
+      "to": 94.59,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "The data provider did not answer the last time we asked; it is tried again automatically. (ConnectError)"
+     }
+    }
+   },
+   {
+    "symbol": "511563",
+    "name": "Sanchay Finvest Ltd",
+    "holders": {
+     "promoter": {
+      "from": 23.5,
+      "to": 23.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.02,
+      "to": 0.02,
+      "change": 0.0
+     },
+     "public": {
+      "from": 76.48,
+      "to": 76.48,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "511632",
+    "name": "Olympic Management & Financial Services Limited",
+    "holders": {
+     "promoter": {
+      "from": 37.14,
+      "to": 37.14,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 62.86,
+      "to": 62.86,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "The data provider did not answer the last time we asked; it is tried again automatically. (ConnectError)"
+     }
+    }
+   },
+   {
+    "symbol": "512014",
+    "name": "Sobhagya Mercantile Ltd",
+    "holders": {
+     "promoter": {
+      "from": 60.58,
+      "to": 60.58,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 19.22,
+      "to": 19.22,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 20.2,
+      "to": 20.2,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512060",
+    "name": "Ventura Guaranty Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.9,
+      "to": 70.9,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.1,
+      "to": 29.1,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512062",
+    "name": "Tandhan Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.06,
+      "to": 65.06,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 34.94,
+      "to": 34.94,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512064",
+    "name": "Vishvprabha Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.31,
+      "to": 61.31,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 38.69,
+      "to": 38.69,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512099",
+    "name": "Eyantra Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.3,
+      "to": 65.42,
+      "change": 3.12
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.7,
+      "to": 34.58,
+      "change": -3.12
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512117",
+    "name": "Twin Roses Trades & Agencies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 18.85,
+      "to": 18.85,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 81.15,
+      "to": 81.15,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512157",
+    "name": "Terraform Realstate Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.5,
+      "to": 34.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 65.5,
+      "to": 65.5,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512195",
+    "name": "Bentley Commercial Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.21,
+      "to": 74.21,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.79,
+      "to": 25.79,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512271",
+    "name": "Tashi India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 37.0,
+      "to": 37.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 29.9,
+      "to": 34.88,
+      "change": 4.98
+     },
+     "public": {
+      "from": 33.1,
+      "to": 28.12,
+      "change": -4.98
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512377",
+    "name": "Magnanimous Trade & Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.44,
+      "to": 71.44,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 28.56,
+      "to": 28.56,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512431",
+    "name": "White Hall Commercial Coltd",
+    "holders": {
+     "promoter": {
+      "from": 72.39,
+      "to": 72.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.61,
+      "to": 27.61,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "512439",
+    "name": "Esquire Money Guarantees Ltd",
+    "holders": {
+     "promoter": {
+      "from": 3.23,
+      "to": 3.23,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 96.77,
+      "to": 96.77,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "517238",
+    "name": "Dynavision Ltd",
+    "holders": {
+     "promoter": {
+      "from": 55.75,
+      "to": 55.75,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 44.22,
+      "to": 44.22,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "523650",
+    "name": "Yash Innoventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.77,
+      "to": 64.77,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.04,
+      "to": 0.04,
+      "change": 0.0
+     },
+     "public": {
+      "from": 35.19,
+      "to": 35.19,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "524488",
+    "name": "Svc Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 47.71,
+      "to": 47.71,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.04,
+      "to": 0.04,
+      "change": 0.0
+     },
+     "public": {
+      "from": 52.24,
+      "to": 52.24,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 2.68,
+      "to": 54.03,
+      "change": 51.35
+     }
+    }
+   },
+   {
+    "symbol": "526935",
+    "name": "Kalind Ltd",
+    "holders": {
+     "promoter": {
+      "from": 13.76,
+      "to": 10.09,
+      "change": -3.67
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.17,
+      "change": 0.17
+     },
+     "dii": {
+      "from": 1.46,
+      "to": 0.85,
+      "change": -0.61
+     },
+     "public": {
+      "from": 84.78,
+      "to": 88.89,
+      "change": 4.11
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530571",
+    "name": "Explicit Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": 12.09,
+      "to": 12.09,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 87.91,
+      "to": 87.91,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530697",
+    "name": "Zenlabs Ethica Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.96,
+      "to": 52.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 47.04,
+      "to": 47.04,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530907",
+    "name": "Sicapital & Financial Services",
+    "holders": {
+     "promoter": {
+      "from": 39.47,
+      "to": 28.46,
+      "change": -11.01
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.18,
+      "to": 0.07,
+      "change": -0.11
+     },
+     "public": {
+      "from": 60.34,
+      "to": 71.46,
+      "change": 11.12
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531039",
+    "name": "Swadha Nature Ltd",
+    "holders": {
+     "promoter": {
+      "from": 26.46,
+      "to": 26.46,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.02,
+      "to": 0.02,
+      "change": 0.0
+     },
+     "public": {
+      "from": 73.52,
+      "to": 73.52,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531279",
+    "name": "Trishakti Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 68.97,
+      "to": 67.27,
+      "change": -1.7
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.01,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 1.95,
+      "to": 2.59,
+      "change": 0.64
+     },
+     "public": {
+      "from": 29.08,
+      "to": 30.13,
+      "change": 1.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531360",
+    "name": "Golechha Global Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.76,
+      "to": 51.76,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 48.24,
+      "to": 48.24,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531502",
+    "name": "Esaar (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 10.04,
+      "to": 44.21,
+      "change": 34.17
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.03,
+      "change": 0.03
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 89.96,
+      "to": 55.76,
+      "change": -34.2
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "531537",
+    "name": "Mizzen Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.17,
+      "to": 65.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 34.83,
+      "to": 34.83,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531553",
+    "name": "Disha Resources Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.01,
+      "to": 9.41,
+      "change": -39.6
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 50.99,
+      "to": 90.59,
+      "change": 39.6
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531685",
+    "name": "Frontline Financial Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 30.72,
+      "to": 30.72,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 69.28,
+      "to": 69.28,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531696",
+    "name": "Vsd Confin Ltd",
+    "holders": {
+     "promoter": {
+      "from": 15.85,
+      "to": 15.85,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 84.15,
+      "to": 84.15,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531737",
+    "name": "Greencrest Financial Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 1.25,
+      "to": 1.25,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 98.75,
+      "to": 98.75,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532007",
+    "name": "Shree Vatsaa Finance & Leasing Ltd",
+    "holders": {
+     "promoter": {
+      "from": 75.0,
+      "to": 75.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.0,
+      "to": 25.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532083",
+    "name": "Shri Kalyan Holdings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.98,
+      "to": 74.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 1.97,
+      "to": 1.97,
+      "change": 0.0
+     },
+     "public": {
+      "from": 23.04,
+      "to": 23.04,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532105",
+    "name": "Mega Fin (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 29.19,
+      "to": 41.64,
+      "change": 12.45
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.24,
+      "to": 0.24,
+      "change": 0.0
+     },
+     "public": {
+      "from": 70.56,
+      "to": 58.11,
+      "change": -12.45
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532154",
+    "name": "Johnson Pharmacare Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "532470",
+    "name": "Mpf Systems Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.0,
+      "to": 70.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 30.0,
+      "to": 30.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532911",
+    "name": "Parle Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "537784",
+    "name": "Karnimata Cold Storage Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "538875",
+    "name": "Sellwin Traders Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.51,
+      "to": 0.51,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 99.49,
+      "to": 99.49,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Dec 2024)"
+     }
+    }
+   },
+   {
+    "symbol": "539005",
+    "name": "Jayatma Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 14.55,
+      "to": 14.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 84.78,
+      "to": 84.78,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "540259",
+    "name": "Shangar Decor Ltd",
+    "holders": {
+     "promoter": {
+      "from": 2.96,
+      "to": 2.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 97.04,
+      "to": 97.04,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "540756",
+    "name": "Kaarya Facilities & Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.85,
+      "to": 53.85,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 46.15,
+      "to": 46.15,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "540843",
+    "name": "Rithwik Facility Management Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.53,
+      "to": 73.53,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 26.47,
+      "to": 26.47,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "541983",
+    "name": "Innovative Ideals & Services (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "542668",
+    "name": "Evans Electric Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543713",
+    "name": "Droneacharya Aerial Innovations Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544011",
+    "name": "Vrundavan Plantation Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544287",
+    "name": "Mangal Compusolution Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544426",
+    "name": "Icon Facilitators Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544698",
+    "name": "Pan Hr Solution Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "544858",
+    "name": "Aegeus Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "A2ZINFRA",
+    "name": "A2Z Infra Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": 27.92,
+      "to": 27.92,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.94,
+      "to": 1.04,
+      "change": 0.1
+     },
+     "dii": {
+      "from": 0.1,
+      "to": 0.47,
+      "change": 0.37
+     },
+     "public": {
+      "from": 71.04,
+      "to": 70.57,
+      "change": -0.47
+     },
+     "pledge": {
+      "from": 99.68,
+      "to": 99.68,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "AARVI",
+    "name": "Aarvi Encon Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.36,
+      "to": 73.36,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 26.64,
+      "to": 26.64,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "AISL",
+    "name": "ANI Integrated Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.98,
+      "to": 74.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.02,
+      "to": 25.02,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ALANKIT",
+    "name": "Alankit Ltd",
+    "holders": {
+     "promoter": {
+      "from": 54.15,
+      "to": 54.15,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.38,
+      "to": 0.38,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.05,
+      "to": 0.05,
+      "change": 0.0
+     },
+     "public": {
+      "from": 45.42,
+      "to": 45.42,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "AWFIS",
+    "name": "Awfis Space Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 17.0,
+      "to": 17.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 26.92,
+      "to": 25.37,
+      "change": -1.55
+     },
+     "dii": {
+      "from": 38.51,
+      "to": 36.1,
+      "change": -2.41
+     },
+     "public": {
+      "from": 17.57,
+      "to": 21.53,
+      "change": 3.96
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "COREIN",
+    "name": "Coreintegra Consulting Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "DEVX",
+    "name": "Dev Accelerator Ltd",
+    "holders": {
+     "promoter": {
+      "from": 35.09,
+      "to": 35.09,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.36,
+      "to": 1.46,
+      "change": 0.1
+     },
+     "dii": {
+      "from": 3.93,
+      "to": 2.05,
+      "change": -1.88
+     },
+     "public": {
+      "from": 59.63,
+      "to": 61.41,
+      "change": 1.78
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DHARARAIL",
+    "name": "Dhara Rail Projects Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "DTL",
+    "name": "Diensten Tech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ELGNZ",
+    "name": "Eleganz Interiors Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "EMAPARTNER",
+    "name": "EMA Partners India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "HEMIPROP",
+    "name": "Hemisphere Properties India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.12,
+      "to": 51.12,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.08,
+      "to": 1.04,
+      "change": -0.04
+     },
+     "dii": {
+      "from": 0.29,
+      "to": 0.21,
+      "change": -0.08
+     },
+     "public": {
+      "from": 47.51,
+      "to": 47.62,
+      "change": 0.11
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "IBULLSLTD",
+    "name": "Indiabulls Ltd",
+    "holders": {
+     "promoter": {
+      "from": 32.91,
+      "to": 32.87,
+      "change": -0.04
+     },
+     "fii": {
+      "from": 17.08,
+      "to": 13.42,
+      "change": -3.66
+     },
+     "dii": {
+      "from": 0.11,
+      "to": 0.11,
+      "change": 0.0
+     },
+     "public": {
+      "from": 45.99,
+      "to": 51.2,
+      "change": 5.21
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ICDSLTD",
+    "name": "ICDS Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.39,
+      "to": 51.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 4.87,
+      "to": 4.87,
+      "change": 0.0
+     },
+     "public": {
+      "from": 43.73,
+      "to": 43.73,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "IEL",
+    "name": "Indiabulls Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Dec 2022 to Sep 2025)"
+     }
+    }
+   },
+   {
+    "symbol": "IGIL",
+    "name": "International Gemological Institute Ltd",
+    "holders": {
+     "promoter": {
+      "from": 76.55,
+      "to": 76.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 9.49,
+      "to": 8.8,
+      "change": -0.69
+     },
+     "dii": {
+      "from": 5.51,
+      "to": 5.47,
+      "change": -0.04
+     },
+     "public": {
+      "from": 8.45,
+      "to": 9.18,
+      "change": 0.73
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "INDIQUBE",
+    "name": "Indiqube Spaces Ltd",
+    "holders": {
+     "promoter": {
+      "from": 60.11,
+      "to": 60.12,
+      "change": 0.01
+     },
+     "fii": {
+      "from": 2.16,
+      "to": 1.89,
+      "change": -0.27
+     },
+     "dii": {
+      "from": 14.35,
+      "to": 13.86,
+      "change": -0.49
+     },
+     "public": {
+      "from": 23.38,
+      "to": 24.14,
+      "change": 0.76
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "INFOLLION",
+    "name": "Infollion Research Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "IPSL",
+    "name": "Integrated Personnel Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.42,
+      "to": 64.42,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 35.58,
+      "to": 35.58,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "KAPSTON",
+    "name": "Kapston Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.87,
+      "to": 67.25,
+      "change": -5.62
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.16,
+      "change": 0.15
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.12,
+      "to": 32.59,
+      "change": 5.47
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "KONTOR",
+    "name": "Kontor Space Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.06,
+      "to": 65.06,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 34.94,
+      "to": 34.94,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "KRYSTAL",
+    "name": "Krystal Integrated Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.96,
+      "to": 69.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.77,
+      "to": 1.46,
+      "change": -0.31
+     },
+     "dii": {
+      "from": 3.76,
+      "to": 3.76,
+      "change": 0.0
+     },
+     "public": {
+      "from": 24.51,
+      "to": 24.82,
+      "change": 0.31
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LEAPIND",
+    "name": "Leap India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 55.64,
+      "to": 55.64,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 15.24,
+      "to": 19.27,
+      "change": 4.03
+     },
+     "dii": {
+      "from": 10.01,
+      "to": 9.18,
+      "change": -0.83
+     },
+     "public": {
+      "from": 19.11,
+      "to": 15.92,
+      "change": -3.19
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 1.08,
+      "change": 1.08
+     }
+    }
+   },
+   {
+    "symbol": "MAJESAUT",
+    "name": "Majestic Auto Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "NIRLON",
+    "name": "Nirlon Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PHOENXINTL",
+    "name": "Phoenix International Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "POSITRON",
+    "name": "Positron Energy Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PTL",
+    "name": "PTL Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.82,
+      "to": 69.82,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.91,
+      "to": 0.91,
+      "change": 0.0
+     },
+     "public": {
+      "from": 21.91,
+      "to": 21.91,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "QUESS",
+    "name": "Quess Corp Ltd",
+    "holders": {
+     "promoter": {
+      "from": 56.82,
+      "to": 56.81,
+      "change": -0.01
+     },
+     "fii": {
+      "from": 8.58,
+      "to": 10.26,
+      "change": 1.68
+     },
+     "dii": {
+      "from": 11.87,
+      "to": 11.98,
+      "change": 0.11
+     },
+     "public": {
+      "from": 21.74,
+      "to": 19.75,
+      "change": -1.99
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "RENTOMOJO",
+    "name": "Rentomojo Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "RUCHINFRA",
+    "name": "Ruchi Infrastructure Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.7,
+      "to": 53.7,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 8.6,
+      "to": 8.6,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.7,
+      "to": 37.7,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SAICAPI",
+    "name": "Sai Capital Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SANGHVIMOV",
+    "name": "Sanghvi Movers Ltd",
+    "holders": {
+     "promoter": {
+      "from": 47.25,
+      "to": 47.25,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.81,
+      "to": 2.28,
+      "change": 0.47
+     },
+     "dii": {
+      "from": 1.4,
+      "to": 1.5,
+      "change": 0.1
+     },
+     "public": {
+      "from": 49.54,
+      "to": 48.97,
+      "change": -0.57
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SHAIVAL",
+    "name": "Shaival Reality Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.63,
+      "to": 72.63,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.37,
+      "to": 27.37,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SMARTWORKS",
+    "name": "Smartworks Coworking Spaces Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.32,
+      "to": 58.26,
+      "change": -0.06
+     },
+     "fii": {
+      "from": 0.28,
+      "to": 0.35,
+      "change": 0.07
+     },
+     "dii": {
+      "from": 8.92,
+      "to": 9.08,
+      "change": 0.16
+     },
+     "public": {
+      "from": 32.48,
+      "to": 32.3,
+      "change": -0.18
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SOUTHWEST",
+    "name": "South West Pinnacle Exploration Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.81,
+      "to": 61.7,
+      "change": -3.11
+     },
+     "fii": {
+      "from": 0.81,
+      "to": 0.49,
+      "change": -0.32
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.04,
+      "change": 0.04
+     },
+     "public": {
+      "from": 34.38,
+      "to": 37.78,
+      "change": 3.4
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SPECTSTM",
+    "name": "Spectrum Talent Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "TARACHAND",
+    "name": "Tara Chand InfraLogistic Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.64,
+      "to": 71.73,
+      "change": 0.09
+     },
+     "fii": {
+      "from": 0.13,
+      "to": 0.16,
+      "change": 0.03
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.81,
+      "change": 0.81
+     },
+     "public": {
+      "from": 28.23,
+      "to": 27.3,
+      "change": -0.93
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "TEAMLEASE",
+    "name": "Teamlease Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 31.11,
+      "to": 33.29,
+      "change": 2.18
+     },
+     "fii": {
+      "from": 6.95,
+      "to": 8.31,
+      "change": 1.36
+     },
+     "dii": {
+      "from": 47.8,
+      "to": 43.35,
+      "change": -4.45
+     },
+     "public": {
+      "from": 14.11,
+      "to": 15.02,
+      "change": 0.91
+     },
+     "pledge": {
+      "from": 1.61,
+      "to": 1.65,
+      "change": 0.04
+     }
+    }
+   },
+   {
+    "symbol": "TEXINFRA",
+    "name": "Texmaco Infrastructure & Holdings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.55,
+      "to": 66.55,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.71,
+      "to": 1.69,
+      "change": -0.02
+     },
+     "dii": {
+      "from": 2.26,
+      "to": 2.26,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.48,
+      "to": 29.5,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "UDS",
+    "name": "Updater Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 59.09,
+      "to": 59.13,
+      "change": 0.04
+     },
+     "fii": {
+      "from": 3.51,
+      "to": 1.45,
+      "change": -2.06
+     },
+     "dii": {
+      "from": 9.41,
+      "to": 9.34,
+      "change": -0.07
+     },
+     "public": {
+      "from": 28.0,
+      "to": 30.08,
+      "change": 2.08
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "VIESL",
+    "name": "Vision Infra Equipment Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "WEWORK",
+    "name": "Wework India Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.29,
+      "to": 48.2,
+      "change": -0.09
+     },
+     "fii": {
+      "from": 19.64,
+      "to": 17.43,
+      "change": -2.21
+     },
+     "dii": {
+      "from": 25.9,
+      "to": 27.08,
+      "change": 1.18
+     },
+     "public": {
+      "from": 6.17,
+      "to": 7.29,
+      "change": 1.12
+     },
+     "pledge": {
+      "from": 34.97,
+      "to": 34.97,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "WHITEFORCE",
+    "name": "Happy Square Outsourcing Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 87,
+    "rose": 8,
+    "fell": 11,
+    "held": 68,
+    "medianChange": 0.0,
+    "noData": 26
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 87,
+    "rose": 12,
+    "fell": 10,
+    "held": 65,
+    "medianChange": 0.0,
+    "noData": 26
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 87,
+    "rose": 10,
+    "fell": 10,
+    "held": 67,
+    "medianChange": 0.0,
+    "noData": 26
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 87,
+    "rose": 18,
+    "fell": 12,
+    "held": 57,
+    "medianChange": 0.0,
+    "noData": 26
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 76,
+    "rose": 3,
+    "fell": 0,
+    "held": 73,
+    "medianChange": 0.0,
+    "noData": 37,
+    "withPledge": 5,
+    "ofWithFigures": 76,
+    "medianPledgeAmongPledged": 34.97,
+    "largest": [
+     {
+      "symbol": "A2ZINFRA",
+      "name": "A2Z Infra Engineering Ltd",
+      "pledgedPctOfPromoterShares": 99.68
+     },
+     {
+      "symbol": "524488",
+      "name": "Svc Industries Ltd",
+      "pledgedPctOfPromoterShares": 54.03
+     },
+     {
+      "symbol": "WEWORK",
+      "name": "Wework India Management Ltd",
+      "pledgedPctOfPromoterShares": 34.97
+     },
+     {
+      "symbol": "TEAMLEASE",
+      "name": "Teamlease Services Ltd",
+      "pledgedPctOfPromoterShares": 1.65
+     },
+     {
+      "symbol": "LEAPIND",
+      "name": "Leap India Ltd",
+      "pledgedPctOfPromoterShares": 1.08
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-20 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 57.44,
+    "to": 57.39,
+    "change": -0.06,
+    "companies": 78
+   },
+   "fii": {
+    "from": 9.64,
+    "to": 9.31,
+    "change": -0.33,
+    "companies": 78
+   },
+   "dii": {
+    "from": 9.59,
+    "to": 9.51,
+    "change": -0.08,
+    "companies": 78
+   },
+   "public": {
+    "from": 22.89,
+    "to": 23.47,
+    "change": 0.58,
+    "companies": 78
+   }
+  }
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:37:37+00:00"
+  "statements": "2026-12-23T12:37:37+00:00",
+  "macro": "2026-12-23T07:44:35+00:00",
+  "schemes": "2026-12-23T07:44:35+00:00",
+  "ownership": "2026-12-23T07:44:35+00:00"
  }
 }

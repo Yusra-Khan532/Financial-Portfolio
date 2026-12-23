@@ -29,7 +29,563 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=Petrochemicals answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Petrochemicals",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "506858",
+    "name": "Gujarat Petrosynthese Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.86,
+      "to": 52.89,
+      "change": 0.03
+     },
+     "fii": {
+      "from": 1.01,
+      "to": 1.01,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 7.48,
+      "to": 7.46,
+      "change": -0.02
+     },
+     "public": {
+      "from": 38.32,
+      "to": 38.32,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "514165",
+    "name": "Indian Acrylics Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.56,
+      "to": 62.56,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.02,
+      "change": 0.02
+     },
+     "dii": {
+      "from": 0.07,
+      "to": 0.07,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.37,
+      "to": 37.35,
+      "change": -0.02
+     },
+     "pledge": {
+      "from": 26.36,
+      "to": 26.36,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531454",
+    "name": "Polylink Polymers (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.5,
+      "to": 72.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.5,
+      "to": 27.5,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544920",
+    "name": "Amtech Esters Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "AGARIND",
+    "name": "Agarwal Industrial Corporation Ltd",
+    "holders": {
+     "promoter": {
+      "from": 57.2,
+      "to": 57.2,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.36,
+      "to": 2.37,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 0.06,
+      "to": 0.06,
+      "change": 0.0
+     },
+     "public": {
+      "from": 40.38,
+      "to": 40.37,
+      "change": -0.01
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DCW",
+    "name": "DCW Ltd",
+    "holders": {
+     "promoter": {
+      "from": 45.59,
+      "to": 45.59,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 6.12,
+      "to": 5.34,
+      "change": -0.78
+     },
+     "dii": {
+      "from": 0.06,
+      "to": 0.2,
+      "change": 0.14
+     },
+     "public": {
+      "from": 48.24,
+      "to": 48.87,
+      "change": 0.63
+     },
+     "pledge": {
+      "from": 3.82,
+      "to": 3.82,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "KOTHARIPET",
+    "name": "Kothari Petrochemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.22,
+      "to": 72.22,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.08,
+      "change": 0.08
+     },
+     "dii": {
+      "from": 0.1,
+      "to": 0.1,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.68,
+      "to": 27.61,
+      "change": -0.07
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MANALIPETC",
+    "name": "Manali Petrochemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": 44.86,
+      "to": 44.86,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.38,
+      "to": 0.66,
+      "change": 0.28
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 54.74,
+      "to": 54.46,
+      "change": -0.28
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "NEPTUNE",
+    "name": "Neptune Petrochemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PASUPTAC",
+    "name": "Pasupati Acrylon Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.87,
+      "to": 65.87,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.4,
+      "to": 0.47,
+      "change": 0.07
+     },
+     "dii": {
+      "from": 0.23,
+      "to": 0.23,
+      "change": 0.0
+     },
+     "public": {
+      "from": 33.49,
+      "to": 33.43,
+      "change": -0.06
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "RAIN",
+    "name": "Rain Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 41.35,
+      "to": 41.35,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 8.02,
+      "to": 7.69,
+      "change": -0.33
+     },
+     "dii": {
+      "from": 2.67,
+      "to": 2.29,
+      "change": -0.38
+     },
+     "public": {
+      "from": 47.61,
+      "to": 48.33,
+      "change": 0.72
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SPLPETRO",
+    "name": "Supreme Petrochem Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.24,
+      "to": 64.24,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 3.8,
+      "to": 4.31,
+      "change": 0.51
+     },
+     "dii": {
+      "from": 4.14,
+      "to": 3.84,
+      "change": -0.3
+     },
+     "public": {
+      "from": 27.72,
+      "to": 27.52,
+      "change": -0.2
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SWANCORP",
+    "name": "SWAN Corp Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.96,
+      "to": 53.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 10.36,
+      "to": 10.5,
+      "change": 0.14
+     },
+     "dii": {
+      "from": 12.9,
+      "to": 12.83,
+      "change": -0.07
+     },
+     "public": {
+      "from": 22.78,
+      "to": 22.71,
+      "change": -0.07
+     },
+     "pledge": {
+      "from": 39.55,
+      "to": 40.73,
+      "change": 1.18
+     }
+    }
+   },
+   {
+    "symbol": "TNPETRO",
+    "name": "Tamilnadu PetroProducts Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.54,
+      "to": 34.54,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 11.11,
+      "to": 11.02,
+      "change": -0.09
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 54.35,
+      "to": 54.43,
+      "change": 0.08
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 12,
+    "rose": 1,
+    "fell": 0,
+    "held": 11,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 12,
+    "rose": 7,
+    "fell": 3,
+    "held": 2,
+    "medianChange": 0.01,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 12,
+    "rose": 1,
+    "fell": 4,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 12,
+    "rose": 3,
+    "fell": 7,
+    "held": 2,
+    "medianChange": -0.01,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 11,
+    "rose": 1,
+    "fell": 0,
+    "held": 10,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 3,
+    "ofWithFigures": 11,
+    "medianPledgeAmongPledged": 26.36,
+    "largest": [
+     {
+      "symbol": "SWANCORP",
+      "name": "SWAN Corp Ltd",
+      "pledgedPctOfPromoterShares": 40.73
+     },
+     {
+      "symbol": "514165",
+      "name": "Indian Acrylics Ltd",
+      "pledgedPctOfPromoterShares": 26.36
+     },
+     {
+      "symbol": "DCW",
+      "name": "DCW Ltd",
+      "pledgedPctOfPromoterShares": 3.82
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 55.43,
+    "to": 55.43,
+    "change": 0.0,
+    "companies": 12
+   },
+   "fii": {
+    "from": 6.25,
+    "to": 6.41,
+    "change": 0.16,
+    "companies": 12
+   },
+   "dii": {
+    "from": 5.56,
+    "to": 5.36,
+    "change": -0.19,
+    "companies": 12
+   },
+   "public": {
+    "from": 32.67,
+    "to": 32.7,
+    "change": 0.03,
+    "companies": 12
+   }
+  }
  },
  "unlisted": {
   "doc_id": "A-B-chemicals--chemicals-petrochemicals--petrochemicals",
@@ -5693,7 +6249,112 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   },
+   "brent_d": {
+    "label": "Brent crude, daily",
+    "unit": "US$/bbl",
+    "source": "U.S. EIA",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+    "latest": {
+     "date": "2026-12-15",
+     "value": 83.33
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 61.35
+    },
+    "change_pct": 35.8,
+    "why": "input: petrochemical feedstocks come from crude oil"
+   }
+  },
+  "inputs": [
+   "brent_d"
+  ],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:28:54+00:00"
+  "statements": "2026-12-23T12:28:54+00:00",
+  "macro": "2026-12-23T08:06:02+00:00",
+  "schemes": "2026-12-23T08:06:02+00:00",
+  "ownership": "2026-12-23T08:23:32+00:00"
  }
 }

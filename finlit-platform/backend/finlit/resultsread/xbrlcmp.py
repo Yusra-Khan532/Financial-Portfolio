@@ -23,7 +23,8 @@ import time
 from datetime import date, datetime
 from typing import Any, Dict, Optional, Sequence
 
-from . import pl as PL
+from . import check as CHK
+from . import store as ST
 from . import xbrl as RX
 
 TAGMAP_CONFIRMED = False
@@ -197,14 +198,15 @@ async def run(store: Any, symbols: Sequence[str], budget: int = 60, max_minutes:
                 doc = await conn.fetchrow("SELECT link, filed FROM document_pages WHERE symbol = $1 AND kind = $2 "
                                           "ORDER BY filed DESC NULLS LAST, link LIMIT 1", sym, KIND)
                 pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", doc["link"]) if doc else None
+                industry = await CHK.industry_of(conn, sym) if doc else None
             if not doc:
                 one["status"] = "no filing kept"
                 continue
             if isinstance(pages, str):
                 pages = json.loads(pages)
-            one["link"], one["filed"] = doc["link"], doc["filed"]
+            one["link"], one["filed"], one["reader"] = doc["link"], doc["filed"], ST.reader_for(industry)
             try:
-                tabs = PL.read(pages or [])
+                tabs = ST.tables_for(industry, pages or [], doc["filed"])     # the way the job reads it
             except Exception as e:      # a reader fault on one filing is reported, never the end of the run
                 one["status"] = f"reader error: {type(e).__name__}"
                 continue

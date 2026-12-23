@@ -1397,7 +1397,299 @@
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=Biotechnology answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Biotechnology",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-22",
+  "companies": [
+   {
+    "symbol": "539206",
+    "name": "Genomic Valley Biotech Ltd",
+    "holders": {
+     "promoter": {
+      "from": 46.06,
+      "to": 46.06,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 53.94,
+      "to": 53.94,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539470",
+    "name": "Shree Ganesh Biotech (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.42,
+      "to": 1.42,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 98.58,
+      "to": 98.58,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ADVENZYMES",
+    "name": "Advanced Enzyme Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 43.24,
+      "to": 43.56,
+      "change": 0.32
+     },
+     "fii": {
+      "from": 26.71,
+      "to": 26.65,
+      "change": -0.06
+     },
+     "dii": {
+      "from": 4.78,
+      "to": 1.89,
+      "change": -2.89
+     },
+     "public": {
+      "from": 25.27,
+      "to": 27.9,
+      "change": 2.63
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ANTHEM",
+    "name": "Anthem Biosciences Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.42,
+      "to": 71.4,
+      "change": -0.02
+     },
+     "fii": {
+      "from": 2.58,
+      "to": 3.79,
+      "change": 1.21
+     },
+     "dii": {
+      "from": 13.48,
+      "to": 12.1,
+      "change": -1.38
+     },
+     "public": {
+      "from": 12.53,
+      "to": 12.7,
+      "change": 0.17
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026"
+     }
+    }
+   },
+   {
+    "symbol": "ENNATURE",
+    "name": "Ennature Bio Pharma Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "VIVOBIOT",
+    "name": "Vivo Bio Tech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 4,
+    "rose": 1,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 4,
+    "rose": 1,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 2,
+    "held": 2,
+    "medianChange": -0.69,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 4,
+    "rose": 2,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.09,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 3,
+    "rose": 0,
+    "fell": 0,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 0,
+    "ofWithFigures": 3,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 69.85,
+    "to": 69.84,
+    "change": -0.0,
+    "companies": 4
+   },
+   "fii": {
+    "from": 3.9,
+    "to": 5.04,
+    "change": 1.14,
+    "companies": 4
+   },
+   "dii": {
+    "from": 13.0,
+    "to": 11.53,
+    "change": -1.46,
+    "companies": 4
+   },
+   "public": {
+    "from": 13.26,
+    "to": 13.57,
+    "change": 0.31,
+    "companies": 4
+   }
+  }
  },
  "unlisted": {
   "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
@@ -3820,7 +4112,129 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "ayushman-bharat",
+    "name": "Ayushman Bharat PM-JAY (health cover)",
+    "ministry": "Ministry of Health and Family Welfare",
+    "what": "Health cover for hospital care of eligible families.",
+    "industries": [
+     "Hospital",
+     "Pharmaceuticals",
+     "General Insurance"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pli-bulk-drugs",
+    "name": "PLI scheme for critical key starting materials, drug intermediates and APIs",
+    "ministry": "Department of Pharmaceuticals",
+    "what": "A production-linked incentive for key starting materials, drug intermediates and active pharmaceutical ingredients made in India.",
+    "industries": [
+     "Pharmaceuticals"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pli-pharma",
+    "name": "PLI scheme for pharmaceuticals",
+    "ministry": "Department of Pharmaceuticals",
+    "what": "A production-linked incentive for pharmaceutical products made in India.",
+    "industries": [
+     "Pharmaceuticals"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:33:54+00:00"
+  "statements": "2026-12-23T12:33:54+00:00",
+  "macro": "2026-12-23T07:55:56+00:00",
+  "schemes": "2026-12-23T07:55:56+00:00",
+  "ownership": "2026-12-23T08:19:52+00:00"
  }
 }

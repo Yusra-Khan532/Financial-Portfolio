@@ -7286,7 +7286,51 @@
    ]
   }
  },
+ "insider": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Advertising%20%26%20Media%20Agencies&days=90",
+  "level": "basic_industry",
+  "name": "Advertising & Media Agencies",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 1,
+  "companiesWithTrades": 1,
+  "companies": 20,
+  "byForm": {
+   "pit_form_c": {
+    "acquired": 1,
+    "disposed": 0
+   }
+  },
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 1519329,
+   "disposed": 0,
+   "tradesWithAValue": 1
+  },
+  "most": [
+   {
+    "symbol": "VALUE360",
+    "name": "Value 360 Communications Ltd",
+    "acquired": 1,
+    "disposed": 0
+   }
+  ],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:35:46+00:00"
+  "statements": "2026-12-23T15:15:26+00:00",
+  "insider": "2026-12-23T15:15:26+00:00"
  }
 }

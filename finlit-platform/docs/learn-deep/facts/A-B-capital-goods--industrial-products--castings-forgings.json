@@ -29,7 +29,894 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=Castings%20%26%20Forgings answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Castings & Forgings",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "508875",
+    "name": "Nitin Castings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.39,
+      "to": 71.39,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 28.61,
+      "to": 28.61,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "513369",
+    "name": "Krishanveer Forge Ltd",
+    "holders": {
+     "promoter": {
+      "from": 72.47,
+      "to": 72.47,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 27.53,
+      "to": 27.53,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "513418",
+    "name": "Smiths & Founders (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 28.69,
+      "to": 28.69,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 71.31,
+      "to": 71.31,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "517372",
+    "name": "Gujarat Intrux Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.49,
+      "to": 57.88,
+      "change": -0.61
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 41.51,
+      "to": 42.12,
+      "change": 0.61
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "517449",
+    "name": "Magna Electro Castings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.66,
+      "to": 53.66,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.02,
+      "to": 0.02,
+      "change": 0.0
+     },
+     "public": {
+      "from": 46.32,
+      "to": 46.32,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539527",
+    "name": "Creative Castings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.96,
+      "to": 74.96,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.04,
+      "to": 25.04,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544381",
+    "name": "Super Iron Foundry Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544434",
+    "name": "Neetu Yoshi Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.03,
+      "to": 70.03,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.06,
+      "to": 0.06,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 3.25,
+      "to": 2.63,
+      "change": -0.62
+     },
+     "public": {
+      "from": 26.66,
+      "to": 27.28,
+      "change": 0.62
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544452",
+    "name": "Swastika Castal Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "The data provider did not answer the last time we asked; it is tried again automatically. (HTTP 400)"
+     }
+    }
+   },
+   {
+    "symbol": "544554",
+    "name": "Kvs Castings Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544686",
+    "name": "Shayona Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ABHAPOWER",
+    "name": "Abha Power & Steel Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "AIAENG",
+    "name": "AIA Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.5,
+      "to": 58.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 16.87,
+      "to": 16.45,
+      "change": -0.42
+     },
+     "dii": {
+      "from": 22.1,
+      "to": 22.5,
+      "change": 0.4
+     },
+     "public": {
+      "from": 2.53,
+      "to": 2.55,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BALUFORGE",
+    "name": "Balu Forge Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.51,
+      "to": 53.99,
+      "change": 0.48
+     },
+     "fii": {
+      "from": 5.04,
+      "to": 5.13,
+      "change": 0.09
+     },
+     "dii": {
+      "from": 0.95,
+      "to": 0.92,
+      "change": -0.03
+     },
+     "public": {
+      "from": 36.64,
+      "to": 36.15,
+      "change": -0.49
+     },
+     "pledge": {
+      "from": 1.37,
+      "to": 2.86,
+      "change": 1.49
+     }
+    }
+   },
+   {
+    "symbol": "GANGAFORGE",
+    "name": "Ganga Forging Ltd",
+    "holders": {
+     "promoter": {
+      "from": 35.51,
+      "to": 35.51,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 64.49,
+      "to": 64.49,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "HAPPYFORGE",
+    "name": "Happy Forgings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 78.46,
+      "to": 78.44,
+      "change": -0.02
+     },
+     "fii": {
+      "from": 1.88,
+      "to": 2.37,
+      "change": 0.49
+     },
+     "dii": {
+      "from": 15.54,
+      "to": 14.93,
+      "change": -0.61
+     },
+     "public": {
+      "from": 4.13,
+      "to": 4.26,
+      "change": 0.13
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Dec 2023 to Sep 2024)"
+     }
+    }
+   },
+   {
+    "symbol": "HILTON",
+    "name": "Hilton Metal Forging Ltd",
+    "holders": {
+     "promoter": {
+      "from": 18.56,
+      "to": 18.56,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.06,
+      "to": 0.33,
+      "change": 0.27
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 81.38,
+      "to": 81.11,
+      "change": -0.27
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "INVPRECQ",
+    "name": "Investment & Precision Castings Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "KALYANIFRG",
+    "name": "Kalyani Forge Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.76,
+      "to": 58.76,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.56,
+      "change": 0.56
+     },
+     "public": {
+      "from": 41.24,
+      "to": 40.68,
+      "change": -0.56
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "NELCAST",
+    "name": "Nelcast Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.87,
+      "to": 74.87,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.39,
+      "to": 0.02,
+      "change": -0.37
+     },
+     "dii": {
+      "from": 0.12,
+      "to": 0.12,
+      "change": 0.0
+     },
+     "public": {
+      "from": 24.62,
+      "to": 24.99,
+      "change": 0.37
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SCML",
+    "name": "Sharp Chucks & Machines Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SGIL",
+    "name": "Synergy Green Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.5,
+      "to": 69.55,
+      "change": 0.05
+     },
+     "fii": {
+      "from": 0.23,
+      "to": 0.21,
+      "change": -0.02
+     },
+     "dii": {
+      "from": 1.73,
+      "to": 1.86,
+      "change": 0.13
+     },
+     "public": {
+      "from": 28.48,
+      "to": 28.33,
+      "change": -0.15
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "STEELCAS",
+    "name": "Steelcast Ltd",
+    "holders": {
+     "promoter": {
+      "from": 45.0,
+      "to": 45.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.29,
+      "to": 0.49,
+      "change": 0.2
+     },
+     "dii": {
+      "from": 2.55,
+      "to": 2.75,
+      "change": 0.2
+     },
+     "public": {
+      "from": 52.16,
+      "to": 51.77,
+      "change": -0.39
+     },
+     "pledge": {
+      "from": 3.29,
+      "to": 2.22,
+      "change": -1.07
+     }
+    }
+   },
+   {
+    "symbol": "TIRUPATIFL",
+    "name": "Tirupati Forge Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.75,
+      "to": 49.42,
+      "change": -0.33
+     },
+     "fii": {
+      "from": 0.45,
+      "to": 0.43,
+      "change": -0.02
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.15,
+      "change": 0.15
+     },
+     "public": {
+      "from": 49.8,
+      "to": 49.99,
+      "change": 0.19
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 17,
+    "rose": 2,
+    "fell": 3,
+    "held": 12,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 17,
+    "rose": 4,
+    "fell": 4,
+    "held": 9,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 17,
+    "rose": 5,
+    "fell": 3,
+    "held": 9,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 17,
+    "rose": 6,
+    "fell": 5,
+    "held": 6,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 15,
+    "rose": 1,
+    "fell": 1,
+    "held": 13,
+    "medianChange": 0.0,
+    "noData": 9,
+    "withPledge": 2,
+    "ofWithFigures": 15,
+    "medianPledgeAmongPledged": 2.54,
+    "largest": [
+     {
+      "symbol": "BALUFORGE",
+      "name": "Balu Forge Industries Ltd",
+      "pledgedPctOfPromoterShares": 2.86
+     },
+     {
+      "symbol": "STEELCAS",
+      "name": "Steelcast Ltd",
+      "pledgedPctOfPromoterShares": 2.22
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 63.4,
+    "to": 63.43,
+    "change": 0.04,
+    "companies": 17
+   },
+   "fii": {
+    "from": 8.95,
+    "to": 8.9,
+    "change": -0.05,
+    "companies": 17
+   },
+   "dii": {
+    "from": 15.0,
+    "to": 15.02,
+    "change": 0.02,
+    "companies": 17
+   },
+   "public": {
+    "from": 12.28,
+    "to": 12.27,
+    "change": -0.01,
+    "companies": 17
+   }
+  }
  },
  "unlisted": {
   "doc_id": "A-B-capital-goods--industrial-products--castings-forgings",
@@ -7535,7 +8422,108 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "pm-kusum",
+    "name": "PM-KUSUM (solar pumps for farmers)",
+    "ministry": "Ministry of New and Renewable Energy",
+    "what": "Support for solar pumps and small solar plants on farms.",
+    "industries": [
+     "Power Generation",
+     "Industrial Products"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:26:46+00:00"
+  "statements": "2026-12-23T12:26:46+00:00",
+  "macro": "2026-12-23T07:55:09+00:00",
+  "schemes": "2026-12-23T07:55:09+00:00",
+  "ownership": "2026-12-23T08:19:35+00:00"
  }
 }

@@ -19,6 +19,8 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from ..kpireg import bank_pl as BPL
+from ..kpireg import nbfc_pl as NPL
 from . import bs as BS
 from . import cf as CF
 from . import pl as PL
@@ -31,8 +33,30 @@ JOB = "results-reader"
 JOB_READER = f"{PL.READER}+{BS.READER}+{CF.READER}"
 KIND = "Results filing"
 STATEMENT = "pl_quarterly"
+# task #923 step 1b (A13): a bank's and a lender's results filing print RBI's bank format or Schedule III Division III, not the
+# Division II statement pl.read reads, so their profit and loss is read by kpireg/bank_pl.py and kpireg/nbfc_pl.py (the same table shape).
+# Their documents carry their own reader version, so a lender reader's new version reads only the lenders' filings again.
+JOB_READER_BANK = f"{JOB_READER}+{BPL.READER}"
+JOB_READER_NBFC = f"{JOB_READER}+{NPL.READER}"
 PENDING = ("FROM document_pages d LEFT JOIN filing_statement_reads r ON r.link = d.link "
-           "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM $2)")
+           "LEFT JOIN company_classification c ON c.symbol = d.symbol "
+           "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM "
+           "(CASE c.industry WHEN 'Banks' THEN $4 WHEN 'Finance' THEN $5 ELSE $2 END))")   # $3: the batch size (LIMIT)
+
+
+def reader_for(industry: Optional[str]) -> str:
+    """The reader version a company's results filing is read by, from its NSE industry. Pure."""
+    return {"Banks": JOB_READER_BANK, "Finance": JOB_READER_NBFC}.get(industry or "", JOB_READER)
+
+
+def tables_for(industry: Optional[str], pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
+    """The profit and loss tables of one filing: a bank's by the bank format, a lender's by Division III, any other's by pl.read. A Finance
+    company whose filing holds no Division III table (a holding company that files Division II) is read by pl.read. Pure."""
+    if industry == "Banks":
+        return BPL.bank_tables(pages, filed=filed) or PL.read(pages)
+    if industry == "Finance":
+        return NPL.nbfc_tables(pages, filed=filed) or PL.read(pages)
+    return PL.read(pages)
 # the fields behind each line of the quarterly table that an override may change (never EPS; never a line worked out from others)
 OVERRIDABLE = {"revenue": ("revenueFromOperations",), "other_income": ("otherIncome",), "total_income": ("income",), "expenses": ("expenses",),
                "finance_costs": ("financeCosts",), "depreciation": ("depreciationAndAmortisation",),
@@ -223,7 +247,8 @@ async def _sections(store: Any, symbol: str) -> Dict[str, Optional[Dict[str, Any
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", KIND, JOB_READER))   # nosec B608 - a constant fragment
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING} LIMIT $3)", KIND, JOB_READER, 1,   # nosec B608 - a constant fragment
+                                        JOB_READER_BANK, JOB_READER_NBFC))
 
 
 async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int = 10) -> Dict[str, Any]:
@@ -240,8 +265,9 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
             res["status"] = "partial (time)"
             break
         async with store.pool.acquire() as conn:
-            todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} "   # nosec B608 - a constant fragment
-                                    "ORDER BY d.filed DESC NULLS LAST, d.link LIMIT $3", KIND, JOB_READER, min(batch, limit - done))
+            todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, c.industry {PENDING} "   # nosec B608 - a constant fragment
+                                    "ORDER BY d.filed DESC NULLS LAST, d.link LIMIT $3", KIND, JOB_READER, min(batch, limit - done),
+                                    JOB_READER_BANK, JOB_READER_NBFC)
         if not todo:
             break
         for t in todo:
@@ -254,7 +280,7 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                     pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", t["link"])
                 if isinstance(pages, str):
                     pages = json.loads(pages)
-                tables = PL.read(pages or [])
+                tables = tables_for(t.get("industry"), pages or [], t.get("filed"))
                 bst, cft = BS.read(pages or []), CF.read(pages or [])
                 pages = None
                 kept = sum(x["counts"]["kept"] for x in tables + bst + cft)
@@ -290,7 +316,7 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                     "INSERT INTO filing_statement_reads (link, symbol, reader, status, kept, dropped, not_read, read_at) "
                     "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, now()) ON CONFLICT (link) DO UPDATE SET symbol = EXCLUDED.symbol, "
                     "reader = EXCLUDED.reader, status = EXCLUDED.status, kept = EXCLUDED.kept, dropped = EXCLUDED.dropped, "
-                    "not_read = EXCLUDED.not_read, read_at = now()", t["link"], sym, JOB_READER, status, kept, dropped, json.dumps(why))
+                    "not_read = EXCLUDED.not_read, read_at = now()", t["link"], sym, reader_for(t.get("industry")), status, kept, dropped, json.dumps(why))
     res["companies"] = len(touched)
     res["touched"] = sorted(touched)[:200]
     res["peakMb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)

@@ -29,7 +29,133 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=Trading%20-%20Gas answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Trading - Gas",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-22",
+  "companies": [
+   {
+    "symbol": "AEGISLOG",
+    "name": "Aegis Logistics Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.1,
+      "to": 58.1,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 19.54,
+      "to": 19.13,
+      "change": -0.41
+     },
+     "dii": {
+      "from": 3.6,
+      "to": 4.01,
+      "change": 0.41
+     },
+     "public": {
+      "from": 18.76,
+      "to": 18.77,
+      "change": 0.01
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -0.41,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 0.41,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 0.01,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 1,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 58.1,
+    "to": 58.1,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 19.54,
+    "to": 19.13,
+    "change": -0.41,
+    "companies": 1
+   },
+   "dii": {
+    "from": 3.6,
+    "to": 4.01,
+    "change": 0.41,
+    "companies": 1
+   },
+   "public": {
+    "from": 18.76,
+    "to": 18.77,
+    "change": 0.01,
+    "companies": 1
+   }
+  }
  },
  "unlisted": {
   "doc_id": "A-B-oil-gas-consumable-fuels--gas--trading-gas",
@@ -1166,7 +1292,293 @@
    ],
    "revenue_cagr_4y_pct": 15.8,
    "ttm_net_profit": 1332.23,
-   "pe_ttm": 38.39
+   "pe_ttm": 38.39,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       35.1,
+       35.1,
+       35.1,
+       35.1,
+       35.1
+      ],
+      "reserves": [
+       2144.7,
+       3497.2,
+       3859.2,
+       4595.7,
+       6019.9
+      ],
+      "total_equity": [
+       2179.8,
+       3532.3,
+       3894.3,
+       4630.8,
+       6055.0
+      ],
+      "minority_interest": [
+       82.6,
+       514.5,
+       567.5,
+       1090.7,
+       2729.3
+      ],
+      "borrowings": [
+       382.7,
+       995.4,
+       1663.2,
+       2884.4,
+       2416.6
+      ],
+      "other_liabilities": [
+       1389.1,
+       2120.5,
+       1947.8,
+       2626.9,
+       3289.7
+      ],
+      "total_liabilities": [
+       1771.8,
+       3115.9,
+       3611.0,
+       5511.3,
+       5706.2
+      ],
+      "total_assets": [
+       4034.1,
+       7162.7,
+       8072.9,
+       11232.8,
+       14490.5
+      ],
+      "fixed_assets": [
+       2374.0,
+       3645.0,
+       4123.1,
+       5070.0,
+       6344.2
+      ],
+      "cwip": [
+       252.5,
+       411.7,
+       697.1,
+       1307.8,
+       763.8
+      ],
+      "investments": [
+       0.0,
+       204.3,
+       194.0,
+       0.0,
+       1744.9
+      ],
+      "inventories": [
+       90.6,
+       147.5,
+       63.6,
+       184.5,
+       128.6
+      ],
+      "receivables": [
+       738.3,
+       838.6,
+       513.4,
+       693.3,
+       481.0
+      ],
+      "cash": [
+       94.2,
+       832.5,
+       1032.3,
+       1410.8,
+       2511.6
+      ],
+      "current_assets": [
+       1219.2,
+       2783.0,
+       2881.1,
+       4302.9,
+       5918.8
+      ],
+      "current_liabilities": [
+       1167.0,
+       1133.0,
+       1043.2,
+       1342.0,
+       3468.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       262.9,
+       358.4,
+       655.5,
+       558.2,
+       2027.7
+      ],
+      "investing": [
+       -161.9,
+       -931.0,
+       -712.2,
+       -1463.0,
+       -2533.0
+      ],
+      "financing": [
+       -303.6,
+       1310.9,
+       256.4,
+       1283.3,
+       1606.1
+      ],
+      "net_cash_flow": [
+       -202.6,
+       738.3,
+       199.8,
+       378.5,
+       1100.8
+      ],
+      "capex": [
+       -393.2,
+       -538.0,
+       -616.4,
+       -944.9,
+       -820.9
+      ],
+      "free_cash_flow": [
+       -130.3,
+       -179.6,
+       39.1,
+       -386.7,
+       1206.8
+      ],
+      "dividends_paid": [
+       -221.1,
+       -214.5,
+       -238.1,
+       -134.8,
+       -377.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      73.5,
+      77.4,
+      115.2,
+      84.1,
+      225.8
+     ],
+     "finance_costs": [
+      21.8,
+      88.2,
+      115.8,
+      165.3,
+      145.9
+     ],
+     "effective_tax_rate_pct": [
+      18.4,
+      20.8,
+      22.0,
+      20.4,
+      22.8
+     ],
+     "capex_to_revenue_pct": [
+      8.5,
+      6.2,
+      8.7,
+      14.0,
+      9.9
+     ],
+     "net_debt_cash_only": [
+      288.5,
+      162.9,
+      630.9,
+      1473.6,
+      -95.0
+     ],
+     "receivable_days": [
+      58,
+      35,
+      27,
+      37,
+      21
+     ],
+     "inventory_days": [
+      7,
+      6,
+      3,
+      10,
+      6
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   }
  ],
  "pack": {
@@ -1390,5 +1802,113 @@
     }
    ]
   }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   },
+   "natgas_m": {
+    "label": "Natural gas (US), monthly",
+    "unit": "US$/mmBtu",
+    "source": "World Bank",
+    "source_url": "https://www.worldbank.org/en/research/commodity-markets",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 2.94
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 3.79
+    },
+    "change_pct": -22.4,
+    "why": "the natural gas these companies transmit, distribute and sell"
+   }
+  },
+  "inputs": [
+   "natgas_m"
+  ],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "refreshed": {
+  "statements": "2026-12-23T07:59:49+00:00",
+  "macro": "2026-12-23T07:59:49+00:00",
+  "schemes": "2026-12-23T07:59:49+00:00",
+  "ownership": "2026-12-23T08:21:17+00:00"
  }
 }

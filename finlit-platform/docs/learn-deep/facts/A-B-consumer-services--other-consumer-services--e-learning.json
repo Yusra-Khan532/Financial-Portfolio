@@ -29,7 +29,439 @@
   "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=E-Learning answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "E-Learning",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-22",
+  "companies": [
+   {
+    "symbol": "544257",
+    "name": "Sodhani Academy Of Fintech Enablers Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544856",
+    "name": "Fusion Klassroom Edutech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "544940",
+    "name": "Robokidz Eduventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.8,
+      "to": 52.8,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.01,
+      "to": 1.11,
+      "change": -0.9
+     },
+     "dii": {
+      "from": 15.78,
+      "to": 10.92,
+      "change": -4.86
+     },
+     "public": {
+      "from": 29.42,
+      "to": 35.18,
+      "change": 5.76
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ADDICTIVE",
+    "name": "Addictive Learning Technology Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "DHTL",
+    "name": "Docmode Health Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "GTECJAINX",
+    "name": "G-TEC Jainx Education Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.26,
+      "to": 61.26,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 38.74,
+      "to": 38.74,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "JARO",
+    "name": "Jaro Institute Of Technology Management & Research Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.43,
+      "to": 61.92,
+      "change": 0.49
+     },
+     "fii": {
+      "from": 0.75,
+      "to": 0.16,
+      "change": -0.59
+     },
+     "dii": {
+      "from": 2.7,
+      "to": 2.41,
+      "change": -0.29
+     },
+     "public": {
+      "from": 33.32,
+      "to": 33.73,
+      "change": 0.41
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PWL",
+    "name": "Physicswallah Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.27,
+      "to": 71.17,
+      "change": -0.1
+     },
+     "fii": {
+      "from": 12.02,
+      "to": 10.68,
+      "change": -1.34
+     },
+     "dii": {
+      "from": 13.11,
+      "to": 14.89,
+      "change": 1.78
+     },
+     "public": {
+      "from": 3.6,
+      "to": 3.25,
+      "change": -0.35
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "UMESLTD",
+    "name": "Usha Martin Education & Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 39.82,
+      "to": 39.82,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.74,
+      "to": 0.0,
+      "change": -1.74
+     },
+     "dii": {
+      "from": 1.26,
+      "to": 0.91,
+      "change": -0.35
+     },
+     "public": {
+      "from": 57.17,
+      "to": 59.27,
+      "change": 2.1
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "VERANDA",
+    "name": "Veranda Learning Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": 33.75,
+      "to": 32.65,
+      "change": -1.1
+     },
+     "fii": {
+      "from": 2.83,
+      "to": 2.73,
+      "change": -0.1
+     },
+     "dii": {
+      "from": 0.56,
+      "to": 0.12,
+      "change": -0.44
+     },
+     "public": {
+      "from": 62.86,
+      "to": 64.49,
+      "change": 1.63
+     },
+     "pledge": {
+      "from": 30.45,
+      "to": 69.51,
+      "change": 39.06
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 6,
+    "rose": 1,
+    "fell": 2,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 4
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 6,
+    "rose": 0,
+    "fell": 5,
+    "held": 1,
+    "medianChange": -0.74,
+    "noData": 4
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 6,
+    "rose": 1,
+    "fell": 4,
+    "held": 1,
+    "medianChange": -0.32,
+    "noData": 4
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 6,
+    "rose": 4,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 1.02,
+    "noData": 4
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 1,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 5,
+    "withPledge": 1,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": 69.51,
+    "largest": [
+     {
+      "symbol": "VERANDA",
+      "name": "Veranda Learning Solutions Ltd",
+      "pledgedPctOfPromoterShares": 69.51
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 70.84,
+    "to": 70.75,
+    "change": -0.09,
+    "companies": 6
+   },
+   "fii": {
+    "from": 11.7,
+    "to": 10.39,
+    "change": -1.32,
+    "companies": 6
+   },
+   "dii": {
+    "from": 12.85,
+    "to": 14.55,
+    "change": 1.7,
+    "companies": 6
+   },
+   "public": {
+    "from": 4.56,
+    "to": 4.26,
+    "change": -0.3,
+    "companies": 6
+   }
+  }
  },
  "unlisted": {
   "doc_id": "A-B-consumer-services--other-consumer-services--e-learning",
@@ -3377,7 +3809,94 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:30:45+00:00"
+  "statements": "2026-12-23T12:30:45+00:00",
+  "macro": "2026-12-23T08:02:08+00:00",
+  "schemes": "2026-12-23T08:02:08+00:00",
+  "ownership": "2026-12-23T08:22:07+00:00"
  }
 }
