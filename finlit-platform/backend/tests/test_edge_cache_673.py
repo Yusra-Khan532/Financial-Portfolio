@@ -167,6 +167,77 @@ async def test_the_guard_has_the_last_word():
         assert await cc("/json", **MEMBER) == ["public, max-age=60"]        # shared data, audited in #1474; a member's browser may keep it
 
 
+def _behind_the_guard(site):
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=edgecache.SharedCacheGuard(site._transport.app)), base_url="http://test")
+
+
+EDGE_NAMES = ("cloudflare-cdn-cache-control", "cdn-cache-control")
+
+
+async def test_an_older_copy_may_stand_in_only_for_a_public_page_and_browsers_see_no_change(site):
+    """23 Dec 2026: 1.5 minutes without an answer during a deploy, and kept pages failed with the server."""
+    async with _behind_the_guard(site) as c:
+        for path in _pages():
+            visitor, crawler, member = [await c.get(path, headers=h) for h in VISITORS]
+            for r in (visitor, crawler):
+                assert r.headers.get_list("cloudflare-cdn-cache-control") == [edgecache.EDGE], path
+                assert r.headers.get_list("cache-control") == [edgecache.SHARED], path         # what a browser reads: as before
+            assert member.headers["cache-control"] == edgecache.PRIVATE and not any(n in member.headers for n in EDGE_NAMES), path
+        head = await c.head("/about")
+        assert head.headers["cloudflare-cdn-cache-control"] == edgecache.EDGE
+
+
+async def test_no_other_answer_carries_cloudflare_s_own_header(site, tmp_path):
+    """Cloudflare reads that header before Cache-Control, so next to `private` it would let a shared cache keep the answer."""
+    (tmp_path / "robots.txt").write_text("User-agent: *")
+    private = ["/" + p for p in seo.PRIVATE + seo.PRIVATE_EXACT] + ["/account/plan", "/forum/x", "/world/story/1"]
+    async with _behind_the_guard(site) as c:
+        for path in private + ["/stocks/NOSUCH", "/stocks/BUSY", "/no-such-page", "/glossary/no-such-term", "/prism/EXAMPLE", "/funds/123456/similar", "/?a=1",
+                               "/glossary?utm_source=x", "/about?_fresh=1", "/score-screener", "/index.html", "/robots.txt", "/assets/none.js", "/glossary.md"]:
+            r = await c.get(path, follow_redirects=False)
+            assert not any(n in r.headers for n in EDGE_NAMES), path
+        for h in ({"authorization": "Bearer x"}, {"cookie": "fl_session=x"}, MEMBER):
+            r = await c.get("/about", headers=h)
+            assert not any(n in r.headers for n in EDGE_NAMES), h
+        r = await c.post("/about")
+        assert not any(n in r.headers for n in EDGE_NAMES)
+
+
+async def test_the_guard_alone_writes_cloudflare_s_header():
+    """A route that sets it by itself, a cookie, an error, a noindex page, a busy crawler's 503: never."""
+    app = FastAPI()
+    app.add_middleware(edgecache.SharedCacheGuard)
+    mark = {"Cloudflare-CDN-Cache-Control": "max-age=9", "CDN-Cache-Control": "max-age=9"}
+
+    @app.get("/{kind}")
+    async def answer(kind: str):
+        if kind == "json":
+            return JSONResponse({}, headers={"Cache-Control": edgecache.SHARED, **mark})
+        status = {"gone": 404, "busy": 503, "down": 500}.get(kind, 200)
+        cache = {"private": edgecache.PRIVATE, "busy": "no-store", "other": "public, max-age=60"}.get(kind, edgecache.SHARED)
+        r = HTMLResponse("x", status_code=status, headers={"Cache-Control": cache, **mark, **({"X-Robots-Tag": "noindex"} if kind == "noindex" else {})})
+        if kind == "cookie":
+            r.set_cookie("x", "1")
+        return r
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        for kind in ("json", "gone", "busy", "down", "private", "other", "noindex", "cookie"):
+            r = await c.get("/" + kind)
+            assert not any(n in r.headers for n in EDGE_NAMES), kind
+        good = await c.get("/page")
+        assert good.headers.get_list("cloudflare-cdn-cache-control") == [edgecache.EDGE] and "cdn-cache-control" not in good.headers
+
+
+def test_cloudflare_s_header_says_what_its_documentation_needs():
+    """Cache-Control's s-maxage, must-revalidate, proxy-revalidate and no-cache each switch stale copies off (docs/launch-readiness/EDGE-CACHE.md)."""
+    said = dict((x.split("=") + [None])[:2] for x in edgecache.EDGE.split(", "))
+    assert said == {"public": None, "max-age": "300", "stale-while-revalidate": "600", "stale-if-error": "3600"}
+    assert all(v is None or v.isdigit() for v in said.values())                       # a fraction is ignored
+    assert asset_archive.KEEP_DAYS * 86400 > 100 * (edgecache.EDGE_SECONDS + edgecache.ERROR_SECONDS)     # the oldest copy still finds its build files
+    doc = (ROOT / "docs/launch-readiness/EDGE-CACHE.md").read_text()
+    assert f"Cloudflare-CDN-Cache-Control: {edgecache.EDGE}" in doc
+
+
 def test_the_guard_is_on_the_real_app_and_caddy_does_not_contradict_the_home_page():
     assert "app.add_middleware(SharedCacheGuard)" in (ROOT / "backend/finlit/api.py").read_text()
     fresh = re.search(r"^\s*@fresh path (.+)$", (ROOT / "deploy/aws/Caddyfile").read_text(), re.M).group(1).split()
