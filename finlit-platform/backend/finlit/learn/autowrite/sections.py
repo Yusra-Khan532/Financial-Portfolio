@@ -372,7 +372,7 @@ def _peer(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         r += [c(f"c.{s}.op_margin"), c(f"c.{s}.sales_5y", "signed"), c(f"c.{s}.ret_1y", "signed")]
         rows.append(r)
     med = ["<b>Median, companies worth ₹100 Cr or more</b>", "", "", c("g.median_pe", "fixed"), c("g.median_pb", "fixed"), c("g.median_roe")] + \
-          ([] if lender else [c("g.median_roce")]) + [c("g.median_op_margin"), c("g.median_sales_5y", "signed"), c("g.median_ret_1y", "fixed")]
+          ([] if lender else [c("g.median_roce")]) + [c("g.median_op_margin"), c("g.median_sales_5y", "signed"), c("g.median_ret_1y", "signed")]
     rows.append(med)
     cap = f"The {len(L)} largest companies by market value, FinLit data, {reg.day}"
     blocks.append(Block(html=table(cap, head, rows, wide=True)))
