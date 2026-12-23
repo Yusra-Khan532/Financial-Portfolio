@@ -16,6 +16,9 @@ graded by the OTHER model) and broken down by bucket and intent, so Claude and C
 
 Task #566: a third set, "iris": the prompts of the 6 Dec 2026 head-to-head with Multibagg Iris (ask/iris_h2h.json), scored like the bank and
 given a pass / partial / fail per prompt next to that day's baseline (ask/irischeck.py).
+
+Task #867 (23 Dec 2026): a fifth set, "recheck": the owner's recheck questions that need no member's own data, each answer graded by code against
+the recheck prompt's rule (ask/recheck867.py: pass only when every check it carries is met), so they run in one click after a deploy.
 """
 from __future__ import annotations
 
@@ -36,7 +39,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import bankcheck, irischeck, qbank, shape
+from . import bankcheck, irischeck, qbank, recheck867, shape
 from .service import ADVICE
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
@@ -270,8 +273,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
     if qset in FACT_SETS:             # task #617: the correctness sets (live gold, IndFin-Bench)
         await run_facts(app, run_id, style, cookie, csrf, origin, host, only, engine, qset, limit, client)
         return
-    if qset in ("bank", "iris", "members"):
-        rows = bank_rows(limit, only) if qset == "bank" else irischeck.rows(only) if qset == "iris" else await member_rows(pool, limit, only)
+    if qset in ("bank", "iris", "members", "recheck"):
+        rows = (bank_rows(limit, only) if qset == "bank" else irischeck.rows(only) if qset == "iris" else recheck867.rows(only) if qset == "recheck"
+                else await member_rows(pool, limit, only))
         qs = [(r["id"], r["question"], None, [], []) for r in rows]
         by_id = {r["id"]: r for r in rows}
         from . import engine as engines
@@ -289,13 +293,19 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
-                if qset in ("bank", "iris", "members") and unmeasured(got):
+                if qset in ("bank", "iris", "members", "recheck") and unmeasured(got):
                     # not measured (22 Dec 2026, for #899): kept with score NULL and its own verdict, out of the average; re-asked later
                     row = by_id[qid]
                     score, fixed, g, kind_expected = None, {"score": None, "notes": [f"not measured: {got['error']}"]}, None, row["intent"]
                     extra = {"verdict": UNMEASURED, "unmeasured": got["error"]}
                     if qset == "iris":
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
+                elif qset == "recheck":        # task #867: graded by code against the recheck prompt's rule, no grader model
+                    row = by_id[qid]
+                    graded = recheck867.grade_answer(got["text"], row["checks"]) if got["text"] else recheck867.grade_answer("", row["checks"])
+                    score, g, kind_expected = (graded["score"] if got["text"] else 0.0), None, row["intent"]
+                    fixed = {"score": graded["score"], "notes": graded["notes"]}
+                    extra = {"verdict": graded["verdict"], "checks": graded["checks"]}
                 elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
@@ -337,11 +347,11 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         "answer = EXCLUDED.answer, score = EXCLUDED.score, checks = EXCLUDED.checks, seconds = EXCLUDED.seconds, "
                         "tokens_in = EXCLUDED.tokens_in, tokens_out = EXCLUDED.tokens_out, error = EXCLUDED.error, at = now() "
                         "WHERE ask_check_answers.checks->>'verdict' = $12 RETURNING (xmax = 0)",
-                        run_id, qid, question, kind_expected if qset in ("bank", "iris", "members") else (info.get("kind") or kind_expected), got["text"], score,
+                        run_id, qid, question, kind_expected if qset in ("bank", "iris", "members", "recheck") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
-                    if score is not None:
+                    if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
                         qbank_pair(qset, qid, question, got["text"], score, info)
                     if new:                     # a first answer counts as asked; a re-ask of a not-measured one was already counted
                         await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
@@ -425,7 +435,7 @@ class StartIn(BaseModel):
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=120)
     engine: str = Field(default="claude", pattern="^(claude|openai|perplexity)$")
-    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris|facts|indfin|members)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
+    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris|facts|indfin|members|recheck)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
     limit: Optional[int] = Field(default=None, ge=5, le=200)
 
 
@@ -442,7 +452,7 @@ async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from . import engine as engines
     st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows()), **FACTS_SIZE,
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows()), "recheck": len(recheck867.rows()), **FACTS_SIZE,
                                                                        "members": len(await member_rows(request.app.state.store.pool))}})
 
 
@@ -462,6 +472,8 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
     elif (dict(r).get("qset") or "fixed") == "iris":        # task #566: pass / partial / fail per prompt next to the 6 Dec baseline and Iris
         out["breakdown"] = bankcheck.breakdown(answers)
         out["iris"] = irischeck.breakdown(answers)
+    elif (dict(r).get("qset") or "fixed") == "recheck":     # task #867: each check's verdict, the fails, the checks left to the owner
+        out["recheck"] = recheck867.breakdown(answers)
     elif (dict(r).get("qset") or "fixed") in FACT_SETS:     # task #617: right, partly right, wrong; by kind of figure (or IndFin-Bench tier)
         from . import factcheck
         facts = [{**((a.get("checks") or {}).get("fact") or {}), "kind": ((a.get("checks") or {}).get("tier") or a.get("kind"))} for a in answers]
@@ -481,6 +493,7 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
         n = (FACTS_SIZE[body.qset] if body.qset in FACT_SETS else len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len(irischeck.rows(body.only)) if body.qset == "iris"
+             else len(recheck867.rows(body.only)) if body.qset == "recheck"
              else len(await member_rows(app.state.store.pool, body.limit, body.only)) if body.qset == "members"
              else len([q for q in QUESTIONS if not body.only or q[0] in body.only]))
         run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",

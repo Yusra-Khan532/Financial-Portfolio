@@ -51,7 +51,7 @@ def test_the_bank_labels_are_the_registrys_deck_only_kpis():
     for s in BD.SPECS:
         k = R.BANKS.kpis[R.BANKS.kpi_ids.index(s.kpi)]
         assert s.unit == k.unit == "%" and R.DECK in k.filed, s.kpi
-    assert BD.READER == "bank-deck-1" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]
+    assert BD.READER == "bank-deck-2" and [x[0] for x in BD.LABELS] == [s.kpi for s in BD.SPECS]      # 2: read again with A14's head fixes
 
 
 def test_a_presentations_table_gives_casa_nim_roe_credit_cost_and_pcr_for_three_quarters():
@@ -107,3 +107,13 @@ def test_the_sample_route_knows_the_bank_deck_reader():
 def test_the_casa_line_in_the_ways_banks_print_it(line):
     vals, _ = BD.read(["Particulars Q2FY26 Q1FY27 Q2FY27\n" + line], FILED)
     assert _by(vals).get(("casa", Q2)) == 37.7, line
+
+
+def test_a_unit_first_head_and_a_bracketed_share_are_read_once_a14s_head_reader_has_them():
+    # bank-deck-2 (23 Dec): the decks read by bank-deck-1 are read again, so these rows count once A14's head reader reads them. Until that
+    # change is on main the first row is dropped ("3 figures for 4 columns"), never misread; so this checks "never misread" now and the
+    # value once it reads.
+    vals, checks = BD.read(["Particulars (%) Q2FY26 Q1FY27 Q2FY27\nNet Interest Margin 3.62 3.48 3.41\n"], FILED)
+    got = _by(vals)
+    assert got.get(("nim", Q2)) in (None, 3.41) and all(v in (3.62, 3.48, 3.41) for v in got.values())
+    assert got or checks.get("nim: 3 figures for 4 columns") == 1

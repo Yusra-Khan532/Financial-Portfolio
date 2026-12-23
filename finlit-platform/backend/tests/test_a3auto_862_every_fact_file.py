@@ -43,8 +43,8 @@ def test_every_stored_fact_file_builds_a_report_with_every_section():
     assert stopped == []
 
 
-@pytest.mark.parametrize("doc_id", ["A-B-metals-mining--ferrous-metals--pig-iron",
-                                    "A-B-financial-services--insurance--insurance-distributors"])
+@pytest.mark.parametrize("doc_id", ["A-B-metals-mining--ferrous-metals--pig-iron",   # 23 Dec 2026: Insurance Distributors' company is stored now
+                                    "A-B-utilities--other-utilities--multi-utilities"])   # (yearly results), so another real file without years
 def test_a_fact_file_without_yearly_results_names_no_year_and_says_last_year(doc_id):
     p = ROOT / "docs" / "learn-deep" / "facts" / f"{doc_id}.json"
     f, doc = _build(p)
