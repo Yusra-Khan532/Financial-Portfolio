@@ -103,3 +103,13 @@ async def test_the_industry_query_runs_on_the_real_table(store):  # noqa: F811
         finally:
             if had is None:
                 await conn.execute("DELETE FROM company_classification WHERE symbol = 'ZZBANK923'")
+
+
+def test_an_empty_read_says_so_without_sending_lenders_elsewhere(monkeypatch):
+    """Banks and NBFCs are read here now (#2461): a filing with no table read is said to be that, a scan the likely cause, no other owner named."""
+    monkeypatch.setattr(ST, "tables_for", lambda industry, pages, filed=None: [])
+
+    def handler(req):
+        return httpx.Response(404) if req.url.path == "/robots.txt" else httpx.Response(200, text="home")
+    res = asyncio.run(C.run(_Store("Banks"), ["SCANBANK"], budget=10, transport=httpx.MockTransport(handler), relay=None, sleep=_nosleep))
+    assert res["companies"]["SCANBANK"]["status"] == "no results table read (a scan may hold no text)"

@@ -3,6 +3,7 @@
     GET /api/industry-facts/ownership?level=industry&name=Banks[&from=Jun 2026&to=Sep 2026]
     GET /api/industry-facts/insider?level=industry&name=Banks[&days=90]     (step c, below)
     GET /api/industry-facts/esg?level=industry&name=Cement%20%26%20Cement%20Products   (ESG from the BRSR, below)
+    GET /api/industry-facts/guidance?level=industry&name=Banks[&days=400]  (step e: guidance in calls against what followed, below)
 
 For every company NSE classifies at that level (company_classification: macro_sector, sector, industry or basic_industry), the holdings of the
 last two quarters most of them have filed (or the two asked), each with its change:
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import time
+from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from fastapi import APIRouter, Query, Request, Response
@@ -216,6 +218,92 @@ async def industry_esg(request: Request, level: str = Query("industry", max_leng
     share of women, each with its report, page and year."""
     started = time.perf_counter()
     status, body = await esg(request.app.state.store.pool, level, name)
+    raw = jsonx.dumps(body, default=str)
+    headers = {"Cache-Control": CACHE if status == 200 else "no-store", "ETag": '"' + hashlib.sha1(raw).hexdigest()[:20] + '"',   # nosec B324 - cache validator
+               "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
+    return Response(content=raw, media_type="application/json", status_code=status, headers=headers)
+
+
+# ---------------------------------------------------------------------------------------------------- step e: guidance against what followed
+# UPGRADE-PLAN.md L1: "guidance given in filings and calls vs the results that followed (from D3's promise tracker)". The claims are the promise
+# tracker's (ask/promises.py, table promise_claims, rebuilt nightly): each a guidance or margin point of a checked call article, read by rules as a
+# measure, a range and a period and set against the company's reported quarters. Nothing is read afresh here and no model is asked.
+GUIDANCE_DAYS = 400
+GUIDANCE_ROWS = 60
+VERDICTS = ("in line", "above", "below", "not reported yet", "not measured")
+NO_GUIDANCE = "no guidance point with a figure in a checked call article of the period"
+GUIDANCE_NOTE = ("What management said in its calls (each point in its own words, its quote checked on the transcript's page) set against what "
+                 "the company reported next, by FinLit's promise tracker: in line, above or below the range, not reported yet (the period's "
+                 "quarters are not all out; never extrapolated) or not measured (a statement FinLit's quarterly figures cannot check). Revenue "
+                 "growth, the operating margin and profit growth are measured; anything else is kept as said. A company with no such point is "
+                 "listed with its reason, never counted as anything.")
+GUIDANCE_SOURCE = "FinLit's management promise tracker (call transcripts and the reported quarterly results; ask/promises.py)"
+
+
+def _range_text(low: Optional[float], high: Optional[float]) -> Optional[str]:
+    if low is None:
+        return None
+    return f"{low:g}% or more" if high is None else f"{low:g}% to {high:g}%"
+
+
+def guidance_summary(rows: Sequence[Dict[str, Any]], names: Dict[str, str], syms: Sequence[str]) -> Dict[str, Any]:
+    """An industry's guidance claims: counts by verdict and by measure, how many could be set against a reported figure, the newest claims
+    first (at most GUIDANCE_ROWS, each with its call date, page, quote, range, period, verdict and the figure reported), and the companies with
+    no claim, with the reason. Pure: tested."""
+    from .ask.promises import LABELS
+    by_verdict = {v: 0 for v in VERDICTS}
+    by_measure: Dict[str, Dict[str, Any]] = {}
+    with_claims = set()
+    for r in rows:
+        v = r["verdict"] if r["verdict"] in by_verdict else "not measured"
+        by_verdict[v] += 1
+        with_claims.add(r["symbol"])
+        if r.get("metric"):
+            m = by_measure.setdefault(r["metric"], {**{x: 0 for x in VERDICTS if x != "not measured"}, "label": LABELS.get(r["metric"], r["metric"])})
+            if v in m:
+                m[v] += 1
+    ordered = sorted(rows, key=lambda r: (r.get("filed") or date.min, r["symbol"], -(r.get("page") or 0)), reverse=True)
+    out_rows = [{"symbol": r["symbol"], "name": names.get(r["symbol"]) or r["symbol"],
+                 "filed": r["filed"].isoformat() if hasattr(r.get("filed"), "isoformat") else r.get("filed"), "page": r.get("page"),
+                 "point": r.get("point"), "quote": r.get("quote"), "section": r.get("section"), "measure": r.get("metric"),
+                 "measureLabel": LABELS.get(r.get("metric") or "", None), "range": _range_text(r.get("low"), r.get("high")), "period": r.get("period"),
+                 "verdict": r["verdict"], "actual": r.get("actual"), "actualPeriod": r.get("actual_period"), "detail": r.get("detail"),
+                 "link": r.get("link")} for r in ordered[:GUIDANCE_ROWS]]
+    return {"companies": len(syms), "companiesWithGuidance": len(with_claims), "claims": len(rows), "byVerdict": by_verdict,
+            "checked": by_verdict["in line"] + by_verdict["above"] + by_verdict["below"], "byMeasure": by_measure, "rows": out_rows,
+            "rowsShown": len(out_rows),
+            "without": [{"symbol": s, "name": names.get(s) or s, "why": NO_GUIDANCE} for s in sorted(syms) if s not in with_claims]}
+
+
+async def guidance(pool: Any, level: str, name: str, days: int = GUIDANCE_DAYS) -> Tuple[int, Dict[str, Any]]:
+    from datetime import timedelta
+    col = LEVELS.get(level)
+    if not col:
+        return 400, {"detail": f"level is one of: {', '.join(sorted(set(LEVELS)))}"}
+    since = date.today() - timedelta(days=days)
+    async with pool.acquire() as conn:
+        cos = await conn.fetch(f"SELECT c.symbol, co.name FROM company_classification c LEFT JOIN companies co ON co.symbol = c.symbol "   # nosec B608 - col is one of four constants
+                               f"WHERE c.{col} = $1", name)
+        syms = [r["symbol"] for r in cos]
+        if not syms:
+            return 404, {"detail": f"No company is classified under {name!r} at the {col.replace('_', ' ')} level."}
+        names = {r["symbol"]: r["name"] for r in cos if r["name"]}
+        rows = [dict(r) for r in await conn.fetch(
+            "SELECT symbol, link, filed, page, point, quote, section, metric, low, high, period, verdict, actual, actual_period, detail "
+            "FROM promise_claims WHERE symbol = ANY($1::text[]) AND filed >= $2", syms, since)]
+        checked = await conn.fetchval("SELECT max(checked_at) FROM promise_claims WHERE symbol = ANY($1::text[])", syms)
+    return 200, {"level": col, "name": name, "from": since.isoformat(), "to": date.today().isoformat(), "days": days,
+                 "checkedAt": checked.isoformat() if checked else None, **guidance_summary(rows, names, syms), "note": GUIDANCE_NOTE,
+                 "source": GUIDANCE_SOURCE, "disclaimer": H.DESCRIBE_NOTE}
+
+
+@router.get("/api/industry-facts/guidance")
+async def industry_guidance(request: Request, level: str = Query("industry", max_length=20), name: str = Query(..., min_length=2, max_length=120),
+                            days: int = Query(GUIDANCE_DAYS, ge=30, le=800)) -> Response:
+    """An industry's guidance from its companies' calls against what they reported next: counts by verdict and measure, each claim quoted with
+    its page and call date, and the companies with no such point."""
+    started = time.perf_counter()
+    status, body = await guidance(request.app.state.store.pool, level, name, days)
     raw = jsonx.dumps(body, default=str)
     headers = {"Cache-Control": CACHE if status == 200 else "no-store", "ETag": '"' + hashlib.sha1(raw).hexdigest()[:20] + '"',   # nosec B324 - cache validator
                "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}

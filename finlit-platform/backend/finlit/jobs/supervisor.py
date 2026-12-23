@@ -191,6 +191,7 @@ class Plan:
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
+    behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
 
 
 # The owner's written exception (21 Nov 2026): "Saturday night till Sunday morning the sector job is given priority; other jobs can be stopped at that
@@ -367,7 +368,11 @@ class Supervisor:
         running_bulk = [r.job.name for r in self.running.values() if r.job.cls == "bulk"] + [j.name for j in plan.start if j.cls == "bulk"]
         running_light = [r.job.name for r in self.running.values() if r.job.cls == "light"] + [j.name for j in plan.start if j.cls == "light"]
         running_audit = [r.job.name for r in self.running.values() if r.job.cls == "audit"] + [j.name for j in plan.start if j.cls == "audit"]
-        if job.cls == "audit" and len(running_audit) >= self.cfg.audit_cap:
+        # 23 Dec 2026 (for #899, the coordinator: the capture waited two hours behind data-shadow, which re-runs back to back, while its lead on
+        # the pace line fell): a job behind its pace line (plan.behind) may take ONE place beyond the audit lane's cap. Only the lane count changes:
+        # the memory gate below, the run-alone turn and every other rule still apply, and the running audit is never stopped, paused or shortened.
+        extra = job.name in plan.behind and job.name not in running_audit and len(running_audit) < self.cfg.audit_cap + 1
+        if job.cls == "audit" and len(running_audit) >= self.cfg.audit_cap and not extra:
             return f"waiting for {running_audit[0]} (audits run one at a time, in their own lane)"
         if job.cls == "bulk" and len(running_bulk) >= self.cfg.bulk_concurrency:
             return f"waiting for {running_bulk[0]} (bulk jobs run one at a time)"
@@ -666,6 +671,9 @@ class Supervisor:
         plan = Plan(ctx=ctx, states=states, verdicts=verdicts)
         plan.deploy_hold = await self._deploy_hold(now)
         plan.idle = await self._idle_running(now)
+        # 23 Dec 2026 (for #899): a job behind its own pace line (Job.behind_probe; the FinEdge capture under CAPTURE_LANE_FLOOR_H) may take one
+        # extra place in its class's lane (_blocker). An unanswerable probe means not behind: nothing changes
+        plan.behind = [n for n, j in self.jobs.items() if j.behind_probe and await self._probe(j.behind_probe, now) is True]
         plan.draining = self._draining
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
@@ -748,7 +756,12 @@ class Supervisor:
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
             market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}
-            market_late |= {n for n in CAPTURE_GIVES_WAY if n in self.jobs and verdicts[n].due and n not in self.running}
+            # 23 Dec 2026 (for #899, the coordinator): data-shadow re-runs back to back while it has work waiting, so giving way to it whenever it
+            # is due starved the capture for hours. While a due_by job is behind its pace line (plan.behind) it no longer gives way to
+            # CAPTURE_GIVES_WAY: it takes the lane at data-shadow's next re-run boundary, and data-shadow simply re-runs after the capture's slice.
+            # A running data-shadow is never stopped or shortened.
+            if not any(self.jobs[n].due_by for n in plan.behind):
+                market_late |= {n for n in CAPTURE_GIVES_WAY if n in self.jobs and verdicts[n].due and n not in self.running}
         plan.demoted, plan.due_by_first = self._demote_due_by({n: w for n, w in starved.items() if n not in CAPTURE_GIVES_WAY}, market_late, now)
         demoted, first = set(plan.demoted), set(plan.due_by_first)
         plan.night_first = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in demoted and self._off_market_first(j, now)]
