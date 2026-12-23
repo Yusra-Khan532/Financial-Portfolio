@@ -15,6 +15,7 @@ from finlit import errortrack as E
 from finlit.auth.routes import admin_ctx
 from finlit.auth.service import Ctx
 from tests.test_integration import store  # noqa: F401  (the fixture)
+from own_cpu import own_cpu
 
 pytestmark = pytest.mark.integration
 
@@ -32,9 +33,9 @@ def test_a_message_keeps_its_shape_and_loses_its_values():
 def test_cleaning_stays_fast_on_long_or_crafted_messages():
     import time
     for bad in ("+" * 100_000, "0" * 100_000, "a" * 100_000, "a1" * 50_000, ("x." * 40_000) + "@", "a@" + "b." * 50_000):
-        t = time.thread_time()          # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
-        out = E.clean(bad)
-        assert time.thread_time() - t < 0.05 and len(out) <= 160, bad[:10]
+        with own_cpu() as took:         # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+            out = E.clean(bad)
+        assert took() < 0.05 and len(out) <= 160, bad[:10]
     assert E.clean("trace 5f3a9c1e and 0xdeadbeef1 but not cafe or 1234") == "trace <id> and <id> but not cafe or #"
 
 
