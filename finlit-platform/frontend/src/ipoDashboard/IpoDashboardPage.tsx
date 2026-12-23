@@ -204,7 +204,7 @@ export function IpoDashboardPage() {
 
   // ------------------------------------------------------------------ the tab's body
   let body;
-  if (isLoading) body = <div className="ipd-card ipd-empty" role="status">Loading the IPO calendar…</div>;
+  if (isLoading) body = <div className="ipd-card ipd-empty ipd-wait" role="status">Loading the IPO calendar…</div>;
   else if (isError && !data) body = <div className="ipd-card ipd-empty" role="alert">The IPO calendar could not be loaded just now. <button type="button" className="ipd-lnk ipd-lnk--body" onClick={() => refetch()}>Try again</button></div>;
   else if (view === "all") body = <div className="ipo p4 ipv ipd-legacy"><IpoAllView extra={extra} onGmp={openGmpBlock} /></div>;
   else if (tab !== "listed") {

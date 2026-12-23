@@ -39,7 +39,7 @@ only new prose needs a writer, and that writer becomes our own model.
 | 6 | Weekly retrieval test | `passages.evaluate`, job doc-search-test | Haiku writes new questions, plus rows 3-4 | the whole test is skipped (`worker.py` checks the Anthropic key), although its questions are already frozen | run the frozen set with no key, our vectors against keywords (F2) | easy |
 | 7 | Filing articles | `ask/articles.py`, job doc-articles (600 a day, $5 a day) | Haiku (DOC_ARTICLE_MODEL) | no article | template + quoted sentences found by section cues, each quote checked on its page as today (F3) | medium |
 | 8 | Industry KPIs | `ask/kpis.py`, job doc-kpis ($1.50 a day) | Haiku (DOC_KPI_MODEL) | statement rows only | table and pattern rules for the 39 measures, each value kept only with its quote (as today); lower recall measured against the model's reads (F3) | medium |
-| 9 | Concall summary | `concall/api.py` _write_summary | FinLit AI model; first request per call, then kept | stored summaries served; a new one 503 | the same transcript's checked filing article (row 7) when it exists, else a quoted summary by section cues (guidance, margins, capex, questions asked) (F3) | medium |
+| 9 | Concall summary | `concall/api.py` _write_summary | FinLit AI model; first request per call, then kept | stored summaries served; a new one by local rules (built, OWN-AI) | the same transcript's checked filing article (row 7) when it exists, else a quoted summary by section cues (guidance, margins, capex, questions asked) (F3) | medium |
 | 10 | Portfolio SWOT wording | `swot/api.py` | model rewording | rule sentences kept | rule sentences are the answer (F3) | easy |
 | 11 | Earnings-call answers | `earnings/provider.py`, `earnings/service.py` (job earnings-calls) | Gemini (GEMINI_API_KEY) | job does nothing | quote retrieval per standard question from the transcript (F3) | medium |
 | 12 | Company brief drafts | `company_brief/service.py` | Gemini (BRIEF_*) | no draft | template from segments, annual-report quotes and scores (F3) | medium |
@@ -208,11 +208,33 @@ data may go to one, never a member's data, exactly as for the offload runners.
 - **F3. A local mode for every feature that has none** (rows 2, 7-14, 16-21): rules, templates and checked quotes; each one measured against the
   outside output on the same inputs before its mode can switch. Split into small pull requests by feature family (world, filings, reports,
   admin checks).
+  Built for row 9 (OWN-AI, 22 Dec 2026): a concall summary asked with no outside key, or with the concall summary's mode not "outside", is written by
+  FinLit's own rules (`concall/api.py` `local_summary`: the local article of `ask/articles_local.py`, the stored one when the doc-articles-local job
+  made it by today's rules, else from the pages read now), under the same "## " headings, each point the company's own sentence with "(p. N)" and
+  checked on that page again. It is never counted against the member's summaries and never stored, so a model's summary can still be written once a
+  key is back; the page says no AI model wrote it and offers no "Write it again". A file with too little that checks out answers 422 `too_thin` with
+  the reason (never 503). A summary already stored is still served first. Tests: `backend/tests/test_concall_local_summary_f3.py`.
+  Row 2 in local mode too: the Prism summary written from the card (`ask/prism_local.py`) was used only when no key was set at all; with a key and
+  the Prism summary in local mode (or `ai_outside` off) the member got the data list instead. It now gets the card's summary in both cases
+  (`backend/tests/test_prism_local_f3.py`).
 - **F4. Our own finding**: B1b (our question vector live, in one shared process sized to the 2 GB server), Perplexity dropped for passage vectors after the weekly test,
   B5 (our own re-ranker). Then no outside call is needed to find a piece.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
   pieces' own sentences, each with its source and date, figures checked (B4), describe-never-advise checks as today; measured on the question
   bank against outside mode.
+- **The serve-time on-topic guard (OWN-AI, 22 Dec 2026, the coordinator's decision: "an off-topic excerpt is worse than an honest 'not held'"):**
+  with no model, a data answer made only of FinLit Learn lines, none of which is on the question's subject and topic by B7's strict test
+  (`ask/ontopic.on_topic`, the one the head-to-head grades with, below `ON_TOPIC` 0.1), is not served. The member gets the honest not-held reply
+  (`ladder.have_text`), which keeps "FinLit's data read for this holds nothing on X" when the answer said it, and names the Learn pages the
+  held-back answer read as the nearest pages (`ladder.learn_pages`). Answer cards, our own writer, Learn FAQ answers and a named company's
+  figures are built for their question and never pass through it. Counts: `ask:ontopic:<day>` (tested, hidden; no question text). Switch:
+  `ASK_ONTOPIC=off`. Measured on 22 Dec 2026 with every key off, as a Gold member, on the bank plus the head-to-head prompts (B7's test at
+  2758169, after its two fixes from this measurement: a line is read up to its "Source:" and a regulator asked about is a soft subject):
+  217 of 340 Learn-only data answers on the bank switch to the honest reply, and 47 of 79 on the 130. Hand-reads of two random samples of 20
+  switched bank answers: no clear real answer hidden; 3 partial or borderline (M6-17, a car figure for a two-wheeler question; COM-11, Bajaj
+  Finance figures without its ROE; COM-07, Tata Motors figures without its results' highlights); the rest off the subject. The 5 recall
+  fixtures (PFT-17, CBK-17, BNK-03, XIM-03, FIS-03) are never switched. On the 27 launch smoke questions the smoke set still passes, because the
+  honest reply names the page or the missing figure.
 - **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before

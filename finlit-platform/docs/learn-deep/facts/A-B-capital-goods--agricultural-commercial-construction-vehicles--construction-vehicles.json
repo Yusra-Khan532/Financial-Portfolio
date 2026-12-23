@@ -1,0 +1,3919 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles",
+ "industry": "Agricultural, Commercial & Construction Vehicles",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:02:19+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Construction Vehicles",
+  "column": "basic_industry",
+  "value": "Construction Vehicles",
+  "industry": "Agricultural, Commercial & Construction Vehicles",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Construction Vehicles",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "505690",
+    "name": "Brady & Morris Engineering Co Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.98,
+      "to": 73.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.1,
+      "to": 0.1,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.04,
+      "to": 0.04,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.88,
+      "to": 25.88,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ACE",
+    "name": "Action Construction Equipment Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.42,
+      "to": 65.42,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 7.82,
+      "to": 8.46,
+      "change": 0.64
+     },
+     "dii": {
+      "from": 2.59,
+      "to": 3.05,
+      "change": 0.46
+     },
+     "public": {
+      "from": 24.12,
+      "to": 23.03,
+      "change": -1.09
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "AJAXENGG",
+    "name": "Ajax Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": 80.0,
+      "to": 80.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.67,
+      "to": 4.07,
+      "change": -0.6
+     },
+     "dii": {
+      "from": 11.17,
+      "to": 11.2,
+      "change": 0.03
+     },
+     "public": {
+      "from": 4.17,
+      "to": 4.74,
+      "change": 0.57
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BEML",
+    "name": "BEML Ltd",
+    "holders": {
+     "promoter": {
+      "from": 54.03,
+      "to": 54.03,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 5.48,
+      "to": 5.26,
+      "change": -0.22
+     },
+     "dii": {
+      "from": 19.39,
+      "to": 21.52,
+      "change": 2.13
+     },
+     "public": {
+      "from": 21.1,
+      "to": 19.19,
+      "change": -1.91
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "TIL",
+    "name": "TIL Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.3,
+      "to": 61.3,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.62,
+      "to": 2.61,
+      "change": -0.01
+     },
+     "dii": {
+      "from": 3.81,
+      "to": 3.31,
+      "change": -0.5
+     },
+     "public": {
+      "from": 32.27,
+      "to": 32.79,
+      "change": 0.52
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 5,
+    "rose": 1,
+    "fell": 3,
+    "held": 1,
+    "medianChange": -0.01,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 5,
+    "rose": 3,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 0.03,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 5,
+    "rose": 2,
+    "fell": 2,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 62.67,
+    "to": 62.67,
+    "change": 0.0,
+    "companies": 5
+   },
+   "fii": {
+    "from": 6.05,
+    "to": 6.07,
+    "change": 0.03,
+    "companies": 5
+   },
+   "dii": {
+    "from": 11.5,
+    "to": 12.59,
+    "change": 1.09,
+    "companies": 5
+   },
+   "public": {
+    "from": 19.77,
+    "to": 18.65,
+    "change": -1.12,
+    "companies": 5
+   }
+  }
+ },
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "jcb",
+    "name": "JCB India Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "J.C. Bamford Excavators (United Kingdom)",
+    "what": "The Indian company of the British maker JCB, which sells backhoe loaders and other wheeled construction equipment; it is the largest seller in FADA's monthly registrations of wheeled construction equipment.",
+    "aliases": [
+     "JCB India"
+    ],
+    "site": null
+   },
+   {
+    "key": "thcm",
+    "name": "Tata Hitachi Construction Machinery Company Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Hitachi Construction Machinery (Japan) 60%, Tata Motors Limited about 40%",
+    "what": "Makes hydraulic excavators, and smaller numbers of wheel loaders and backhoe loaders, at Dharwad in Karnataka and Kharagpur in West Bengal; it began as Tata Engineering's construction equipment division in 1961.",
+    "aliases": [
+     "Tata Hitachi Construction Machinery",
+     "Tata Hitachi",
+     "THCM"
+    ],
+    "site": null
+   },
+   {
+    "key": "bull",
+    "name": "Bull Machines Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A maker of wheeled construction equipment that appears in FADA's maker-wise registration table.",
+    "aliases": [
+     "Bull Machines"
+    ],
+    "site": null
+   },
+   {
+    "key": "cat",
+    "name": "Caterpillar India Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Caterpillar Inc. (United States)",
+    "what": "Sells Caterpillar construction equipment in India; it appears in FADA's maker-wise registration table.",
+    "aliases": [
+     "Caterpillar India"
+    ],
+    "site": null
+   },
+   {
+    "key": "cnh",
+    "name": "Case New Holland Construction Equipment (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "CNH group",
+    "what": "Sells Case construction equipment in India; it appears in FADA's maker-wise registration table.",
+    "aliases": [
+     "Case New Holland Construction Equipment",
+     "CNH Construction Equipment"
+    ],
+    "site": null
+   },
+   {
+    "key": "bobcat",
+    "name": "Doosan Bobcat India Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Doosan Bobcat group",
+    "what": "Sells Bobcat compact construction equipment in India; it appears in FADA's maker-wise registration table.",
+    "aliases": [
+     "Doosan Bobcat India"
+    ],
+    "site": null
+   },
+   {
+    "key": "schwing",
+    "name": "Schwing Stetter (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Construction Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Schwing group (Germany)",
+    "what": "Sells concrete equipment and other construction machines in India; it appears in FADA's maker-wise registration table.",
+    "aliases": [
+     "Schwing Stetter"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "jcb",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3656,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "JCB INDIA LIMITED 3,656 53.89% 3,407 58.16%"
+   },
+   {
+    "company": "jcb",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 53.89,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "JCB INDIA LIMITED 3,656 53.89% 3,407 58.16%"
+   },
+   {
+    "company": "jcb",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 3407,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "JCB INDIA LIMITED 3,656 53.89% 3,407 58.16%"
+   },
+   {
+    "company": "jcb",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 58.16,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "JCB INDIA LIMITED 3,656 53.89% 3,407 58.16%"
+   },
+   {
+    "company": "bull",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 299,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "BULL MACHINES PVT LTD 299 4.41% 120 2.05%"
+   },
+   {
+    "company": "bull",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 4.41,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "BULL MACHINES PVT LTD 299 4.41% 120 2.05%"
+   },
+   {
+    "company": "bull",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 120,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "BULL MACHINES PVT LTD 299 4.41% 120 2.05%"
+   },
+   {
+    "company": "bull",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 2.05,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "BULL MACHINES PVT LTD 299 4.41% 120 2.05%"
+   },
+   {
+    "company": "thcm",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 190,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD 190 2.80% 110 1.88%"
+   },
+   {
+    "company": "thcm",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2.8,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD 190 2.80% 110 1.88%"
+   },
+   {
+    "company": "thcm",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 110,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD 190 2.80% 110 1.88%"
+   },
+   {
+    "company": "thcm",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 1.88,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "TATA HITACHI CONSTRUCTION MACHINERY COMP. PVT LTD 190 2.80% 110 1.88%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 133,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CASE NEW HOLLAND CONSTRUCTION EQUIPMENT(I) PVT LTD 133 1.96% 108 1.84%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1.96,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CASE NEW HOLLAND CONSTRUCTION EQUIPMENT(I) PVT LTD 133 1.96% 108 1.84%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 108,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CASE NEW HOLLAND CONSTRUCTION EQUIPMENT(I) PVT LTD 133 1.96% 108 1.84%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 1.84,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CASE NEW HOLLAND CONSTRUCTION EQUIPMENT(I) PVT LTD 133 1.96% 108 1.84%"
+   },
+   {
+    "company": "cat",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 128,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+   },
+   {
+    "company": "cat",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1.89,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+   },
+   {
+    "company": "cat",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 125,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+   },
+   {
+    "company": "cat",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 2.13,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "CATERPILLAR INDIA PRIVATE LIMITED 128 1.89% 125 2.13%"
+   },
+   {
+    "company": "bobcat",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 101,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "DOOSAN BOBCAT INDIA PVT LTD 101 1.49% 49 0.84%"
+   },
+   {
+    "company": "bobcat",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1.49,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "DOOSAN BOBCAT INDIA PVT LTD 101 1.49% 49 0.84%"
+   },
+   {
+    "company": "bobcat",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 49,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "DOOSAN BOBCAT INDIA PVT LTD 101 1.49% 49 0.84%"
+   },
+   {
+    "company": "bobcat",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 0.84,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "DOOSAN BOBCAT INDIA PVT LTD 101 1.49% 49 0.84%"
+   },
+   {
+    "company": "schwing",
+    "measure": "retail_registrations",
+    "label": "Wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 91,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "M/S SCHWING STETTER (INDIA) PRIVATE LIMITED 91 1.34% 64 1.09%"
+   },
+   {
+    "company": "schwing",
+    "measure": "retail_share",
+    "label": "Share of wheeled construction equipment registrations, month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1.34,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "M/S SCHWING STETTER (INDIA) PRIVATE LIMITED 91 1.34% 64 1.09%"
+   },
+   {
+    "company": "schwing",
+    "measure": "retail_registrations_prev",
+    "label": "Wheeled construction equipment registered (retail), month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 64,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "M/S SCHWING STETTER (INDIA) PRIVATE LIMITED 91 1.34% 64 1.09%"
+   },
+   {
+    "company": "schwing",
+    "measure": "retail_share_prev",
+    "label": "Share of wheeled construction equipment registrations, month a year earlier",
+    "period": "Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 1.09,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "M/S SCHWING STETTER (INDIA) PRIVATE LIMITED 91 1.34% 64 1.09%"
+   },
+   {
+    "company": "thcm",
+    "measure": "operating_income",
+    "label": "Operating income (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5612.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "Operating income (Rs. crore) 5,024.4 5,612.0"
+   },
+   {
+    "company": "thcm",
+    "measure": "operating_income",
+    "label": "Operating income (standalone), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 5024.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "Operating income (Rs. crore) 5,024.4 5,612.0"
+   },
+   {
+    "company": "thcm",
+    "measure": "pat",
+    "label": "Profit after tax (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 403.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "PAT (Rs. crore) 370.4 403.5"
+   },
+   {
+    "company": "thcm",
+    "measure": "pat",
+    "label": "Profit after tax (standalone), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 370.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "PAT (Rs. crore) 370.4 403.5"
+   },
+   {
+    "company": "thcm",
+    "measure": "operating_margin",
+    "label": "Operating margin (OPBDIT/OI)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 11.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "OPBDIT/OI (%) 12.8% 11.9%"
+   },
+   {
+    "company": "thcm",
+    "measure": "operating_margin",
+    "label": "Operating margin (OPBDIT/OI), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 12.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "OPBDIT/OI (%) 12.8% 11.9%"
+   },
+   {
+    "company": "thcm",
+    "measure": "volume_growth",
+    "label": "Growth in machine sales volumes against 3% for the domestic excavator industry",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "with volume growth of 9% against domestic excavator industry growth of 3%."
+   },
+   {
+    "company": "thcm",
+    "measure": "industry_growth",
+    "label": "Domestic excavator industry volume growth, as ICRA gives it",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "with volume growth of 9% against domestic excavator industry growth of 3%."
+   },
+   {
+    "company": "thcm",
+    "measure": "excavator_share",
+    "label": "Excavators' share of revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "excavators accounting for over 80% of revenues."
+   },
+   {
+    "company": "thcm",
+    "measure": "import_share",
+    "label": "Imports' share of raw material consumption",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 35,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 3,
+    "quote": "relatively high import dependence (~35% of total raw material consumption in FY2026)"
+   },
+   {
+    "company": "thcm",
+    "measure": "debt",
+    "label": "Total debt (lease liabilities)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 1,
+    "quote": "enabled a significant reduction in total debt 1 to ~Rs. 86 crores as on March 31, 2026"
+   },
+   {
+    "company": "thcm",
+    "measure": "debt_prev",
+    "label": "Total debt a year earlier",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 310.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 1,
+    "quote": "(comprising entirely lease liabilities) from Rs. 310.5 crore a year earlier"
+   },
+   {
+    "company": "thcm",
+    "measure": "dealers",
+    "label": "Dealers",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 51,
+    "unit": "dealers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "extensive dealer (51 as of FY2026 end) and service network (service outlets stands at over 310)"
+   },
+   {
+    "company": "thcm",
+    "measure": "service_outlets",
+    "label": "Service outlets",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 310,
+    "unit": "outlets",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "extensive dealer (51 as of FY2026 end) and service network (service outlets stands at over 310)"
+   },
+   {
+    "company": "thcm",
+    "measure": "free_cash",
+    "label": "Free cash and liquid investments",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 231,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "enabling free cash and liquid investments to increase to Rs. 231 crores as on March 31, 2026, despite a dividend payout of ~Rs. 220 crore."
+   },
+   {
+    "company": "thcm",
+    "measure": "dividend",
+    "label": "Dividend paid",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 220,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "enabling free cash and liquid investments to increase to Rs. 231 crores as on March 31, 2026, despite a dividend payout of ~Rs. 220 crore."
+   },
+   {
+    "company": "thcm",
+    "measure": "nwc_oi",
+    "label": "Net working capital to operating income",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 7,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "with NWC/OI reducing to 7% from 12% in FY2025."
+   },
+   {
+    "company": "thcm",
+    "measure": "nwc_oi_prev",
+    "label": "Net working capital to operating income, the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "with NWC/OI reducing to 7% from 12% in FY2025."
+   },
+   {
+    "company": "thcm",
+    "measure": "capex_plan",
+    "label": "Planned capital spending, FY2027 (lower end)",
+    "period": "FY2027 (Apr 2026-Mar 2027)",
+    "period_end": "2027-03-31",
+    "value": 180,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 2,
+    "quote": "While the company expects to incur capex of Rs. 180-200 crore in FY2027, the same is planned to be funded through internal accruals."
+   },
+   {
+    "company": "thcm",
+    "measure": "interest_cover",
+    "label": "Interest coverage",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 18.9,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 4,
+    "quote": "Interest coverage (times) 12.4 18.9"
+   },
+   {
+    "company": "thcm",
+    "measure": "margin_expected_low",
+    "label": "ICRA's expected operating margin range, lower end",
+    "period": "FY2027 (Apr 2026-Mar 2027)",
+    "period_end": "2027-03-31",
+    "value": 10.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144501",
+    "page": 1,
+    "quote": "they are expected to remain comfortable at range bound levels of 10.5%-11.0%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "retail_wheeled_ce",
+    "label": "Wheeled construction equipment registered (retail), all India, month",
+    "period": "Nov 2026",
+    "value": 6784,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 1,
+    "quote": "Wheeled CE 6,784 +15.81% -8.74% Infrastructure-led"
+   },
+   {
+    "measure": "retail_wheeled_ce_yoy",
+    "label": "Change in wheeled construction equipment registrations on Nov 2025, %",
+    "period": "Nov 2026",
+    "value": 15.81,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 1,
+    "quote": "Wheeled CE 6,784 +15.81% -8.74% Infrastructure-led"
+   },
+   {
+    "measure": "retail_wheeled_ce_mom",
+    "label": "Change in wheeled construction equipment registrations on Oct 2026, %",
+    "period": "Nov 2026",
+    "value": -8.74,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 1,
+    "quote": "Wheeled CE 6,784 +15.81% -8.74% Infrastructure-led"
+   },
+   {
+    "measure": "retail_wheeled_ce_oct",
+    "label": "Wheeled construction equipment registered (retail), Oct 2026",
+    "period": "Oct 2026",
+    "value": 7434,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "Wheeled - CE 6,784 7,434 5,858 -8.74% 15.81%"
+   },
+   {
+    "measure": "retail_wheeled_ce_prev",
+    "label": "Wheeled construction equipment registered (retail), Nov 2025",
+    "period": "Nov 2025",
+    "value": 5858,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "Wheeled - CE 6,784 7,434 5,858 -8.74% 15.81%"
+   },
+   {
+    "measure": "retail_wheeled_ce_ytd",
+    "label": "Wheeled construction equipment registered (retail), Apr-Nov 2026",
+    "period": "Apr-Nov 2026",
+    "value": 49111,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "Wheeled - CE 49,111 46,068 6.61%"
+   },
+   {
+    "measure": "retail_wheeled_ce_ytd_prev",
+    "label": "Wheeled construction equipment registered (retail), Apr-Nov 2025",
+    "period": "Apr-Nov 2025",
+    "value": 46068,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "Wheeled - CE 49,111 46,068 6.61%"
+   },
+   {
+    "measure": "retail_wheeled_ce_ytd_growth",
+    "label": "Growth in wheeled construction equipment registrations, Apr-Nov 2026, %",
+    "period": "Apr-Nov 2026",
+    "value": 6.61,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "Wheeled - CE 49,111 46,068 6.61%"
+   },
+   {
+    "measure": "ce_diesel_share",
+    "label": "Diesel share of wheeled construction equipment registrations, %",
+    "period": "Nov 2026",
+    "value": 99.82,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "Diesel 99.82% 99.89% 99.95%"
+   },
+   {
+    "measure": "ce_others",
+    "label": "Wheeled construction equipment registered by makers with under 1% share each",
+    "period": "Nov 2026",
+    "value": 734,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "Others 734 10.82% 701 11.97%"
+   },
+   {
+    "measure": "ce_others_share",
+    "label": "Share of makers with under 1% share each",
+    "period": "Nov 2026",
+    "value": 10.82,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "Others 734 10.82% 701 11.97%"
+   },
+   {
+    "measure": "rto_coverage",
+    "label": "RTOs covered by the retail data",
+    "period": "Nov 2026",
+    "value": 1469,
+    "unit": "RTOs",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "has been gathered from 1,469 out of 1,470 RTOs"
+   },
+   {
+    "measure": "repo_rate_cited",
+    "label": "Repo rate, as cited by FADA in its November 2026 release, %",
+    "period": "early Dec 2026",
+    "value": 6.0,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "The Reserve Bank has raised the repo rate by a further 50 basis points to 6.00% in early December"
+   },
+   {
+    "measure": "retail_ce_company",
+    "label": "Action Construction Equipment wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "value": 634,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ACTION CONSTRUCTION EQUIPMENT LTD. 634 9.35% 568 9.70%",
+    "symbol": "ACE"
+   },
+   {
+    "measure": "retail_ce_company_share",
+    "label": "Action Construction Equipment share of registrations, month",
+    "period": "Nov 2026",
+    "value": 9.35,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ACTION CONSTRUCTION EQUIPMENT LTD. 634 9.35% 568 9.70%",
+    "symbol": "ACE"
+   },
+   {
+    "measure": "retail_ce_company_prev",
+    "label": "Action Construction Equipment registrations, Nov 2025",
+    "period": "Nov 2025",
+    "value": 568,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ACTION CONSTRUCTION EQUIPMENT LTD. 634 9.35% 568 9.70%",
+    "symbol": "ACE"
+   },
+   {
+    "measure": "retail_ce_company_share_prev",
+    "label": "Action Construction Equipment share, Nov 2025",
+    "period": "Nov 2025",
+    "value": 9.7,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ACTION CONSTRUCTION EQUIPMENT LTD. 634 9.35% 568 9.70%",
+    "symbol": "ACE"
+   },
+   {
+    "measure": "retail_ce_company",
+    "label": "Ajax Engineering wheeled construction equipment registered (retail), month",
+    "period": "Nov 2026",
+    "value": 423,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "AJAX ENGINEERING LTD 423 6.24% 300 5.12%",
+    "symbol": "AJAXENGG"
+   },
+   {
+    "measure": "retail_ce_company_share",
+    "label": "Ajax Engineering share of registrations, month",
+    "period": "Nov 2026",
+    "value": 6.24,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "AJAX ENGINEERING LTD 423 6.24% 300 5.12%",
+    "symbol": "AJAXENGG"
+   },
+   {
+    "measure": "retail_ce_company_prev",
+    "label": "Ajax Engineering registrations, Nov 2025",
+    "period": "Nov 2025",
+    "value": 300,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "AJAX ENGINEERING LTD 423 6.24% 300 5.12%",
+    "symbol": "AJAXENGG"
+   },
+   {
+    "measure": "retail_ce_company_share_prev",
+    "label": "Ajax Engineering share, Nov 2025",
+    "period": "Nov 2025",
+    "value": 5.12,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "AJAX ENGINEERING LTD 423 6.24% 300 5.12%",
+    "symbol": "AJAXENGG"
+   },
+   {
+    "measure": "retail_ce_company",
+    "label": "Escorts Kubota (construction equipment) registrations (retail), month",
+    "period": "Nov 2026",
+    "value": 395,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ESCORTS KUBOTA LIMITED (CONSTRUCTION EQUIPMENT) 395 5.82% 306 5.22%",
+    "symbol": "ESCORTS"
+   },
+   {
+    "measure": "retail_ce_company_share",
+    "label": "Escorts Kubota (construction equipment) share, month",
+    "period": "Nov 2026",
+    "value": 5.82,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 11,
+    "quote": "ESCORTS KUBOTA LIMITED (CONSTRUCTION EQUIPMENT) 395 5.82% 306 5.22%",
+    "symbol": "ESCORTS"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 44811,
+  "total_value_text": "44,811",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 31.4,
+  "median_pb": 5.3,
+  "median_roe": 8.9,
+  "median_roce": 12.8,
+  "median_operating_margin": 9.6,
+  "median_sales_cagr": 13.9,
+  "median_profit_cagr": 16.2,
+  "median_return_1y": 9.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 30.9,
+  "with_pe_ttm": 4,
+  "rose_1y": 3,
+  "fell_1y": 2,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [
+   {
+    "symbol": "ACE",
+    "pe_stored": 31.85,
+    "pe_ttm": 30.79,
+    "differs_pct": 3.4
+   },
+   {
+    "symbol": "505690",
+    "pe_stored": 28.49,
+    "pe_ttm": 29.97,
+    "differs_pct": -4.9
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 5,
+   "revenue": [
+    2119.4,
+    2467.5,
+    3707.7,
+    2214.4,
+    2771.6
+   ],
+   "net_profit": [
+    169.9,
+    127.6,
+    377.1,
+    142.7,
+    247.4
+   ],
+   "revenue_text": [
+    "2,119",
+    "2,468",
+    "3,708",
+    "2,214",
+    "2,772"
+   ],
+   "net_profit_text": [
+    "170",
+    "128",
+    "377",
+    "143",
+    "247"
+   ],
+   "revenue_yoy_pct": 30.8,
+   "revenue_qoq_pct": 25.2,
+   "net_profit_yoy_pct": 45.6,
+   "net_profit_qoq_pct": 73.4,
+   "op_margin_pct": [
+    10.8,
+    7.4,
+    15.4,
+    8.4,
+    10.0
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "BEML",
+   "isin": "INE258A01024",
+   "name": "BEML Ltd",
+   "market_cap": 19868.6,
+   "pe": 123.33,
+   "pb": 7.03,
+   "roe": 5.7,
+   "roce": 6.81,
+   "dividend_yield": 0.74,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 4.11,
+   "profit_cagr": 15.56,
+   "operating_margin": 5.86,
+   "return_1y": 45.03,
+   "ret_3m": 13.23,
+   "ret_6m": 36.32,
+   "pct_from_high": 8.43,
+   "sector": "Construction Vehicles",
+   "market_cap_text": "19,869",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Construction Vehicles",
+   "ttm_net_profit": 163.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 121.36,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 44.3
+  },
+  {
+   "symbol": "ACE",
+   "isin": "INE731H01025",
+   "name": "Action Construction Equipment Ltd",
+   "market_cap": 15736.84,
+   "pe": 31.85,
+   "pb": 7.16,
+   "roe": 22.49,
+   "roce": 30.31,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 21.73,
+   "profit_cagr": 39.06,
+   "operating_margin": 17.57,
+   "return_1y": 49.25,
+   "ret_3m": 12.34,
+   "ret_6m": 41.42,
+   "pct_from_high": 6.08,
+   "sector": "Construction Vehicles",
+   "market_cap_text": "15,737",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Construction Vehicles",
+   "ttm_net_profit": 511.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.79,
+   "pe_stored_vs_ttm_pct": 3.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 35.1
+  },
+  {
+   "symbol": "AJAXENGG",
+   "isin": "INE274Y01021",
+   "name": "Ajax Engineering Ltd",
+   "market_cap": 7445.89,
+   "pe": 30.97,
+   "pb": 4.93,
+   "roe": 15.94,
+   "roce": 21.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.49,
+   "profit_cagr": 18.33,
+   "operating_margin": 14.6,
+   "return_1y": 9.47,
+   "ret_3m": 15.25,
+   "ret_6m": 15.21,
+   "pct_from_high": 9.27,
+   "sector": "Construction Vehicles",
+   "market_cap_text": "7,446",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Construction Vehicles",
+   "ttm_net_profit": 239.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.06,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.6
+  },
+  {
+   "symbol": "TIL",
+   "isin": "INE806C01018",
+   "name": "TIL Ltd",
+   "market_cap": 1615.08,
+   "pe": null,
+   "pb": 5.34,
+   "roe": -8.23,
+   "roce": 3.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.61,
+   "sales_cagr": 0.63,
+   "profit_cagr": -14.79,
+   "operating_margin": 5.8,
+   "return_1y": -25.95,
+   "ret_3m": -25.23,
+   "ret_6m": -10.73,
+   "pct_from_high": 33.09,
+   "sector": "Construction Vehicles",
+   "market_cap_text": "1,615",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Construction Vehicles",
+   "ttm_net_profit": -24.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.6
+  },
+  {
+   "symbol": "505690",
+   "isin": "INE856A01017",
+   "name": "Brady & Morris Engineering Co Ltd",
+   "market_cap": 144.45,
+   "pe": 28.49,
+   "pb": 2.53,
+   "roe": 8.89,
+   "roce": 12.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 13.93,
+   "profit_cagr": 16.23,
+   "operating_margin": 9.64,
+   "return_1y": -30.04,
+   "ret_3m": -6.35,
+   "ret_6m": -26.51,
+   "pct_from_high": 38.27,
+   "sector": "Capital Goods",
+   "market_cap_text": "144",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Construction Vehicles",
+   "ttm_net_profit": 4.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.97,
+   "pe_stored_vs_ttm_pct": -4.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BEML",
+   "name": "BEML Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    839.1,
+    1083.3,
+    1794.2,
+    819.6,
+    1191.6
+   ],
+   "operating_profit": [
+    73.2,
+    3.6,
+    271.5,
+    2.0,
+    79.4
+   ],
+   "net_profit": [
+    48.0,
+    -22.4,
+    179.8,
+    -27.0,
+    33.3
+   ],
+   "other_income": [
+    7.0,
+    3.9,
+    10.0,
+    1.6,
+    6.5
+   ],
+   "total_income": [
+    846.1,
+    1087.1,
+    1804.1,
+    821.2,
+    1198.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.0,
+   "revenue_qoq_pct": 45.4,
+   "net_profit_yoy_pct": -30.6,
+   "op_margin_pct": [
+    8.7,
+    0.3,
+    15.1,
+    0.2,
+    6.7
+   ],
+   "revenue_text": [
+    "839",
+    "1,083",
+    "1,794",
+    "820",
+    "1,192"
+   ],
+   "net_profit_text": [
+    "48",
+    "−22",
+    "180",
+    "−27",
+    "33"
+   ],
+   "other_income_text": [
+    "7",
+    "4",
+    "10",
+    "2",
+    "6"
+   ],
+   "total_income_text": [
+    "846",
+    "1,087",
+    "1,804",
+    "821",
+    "1,198"
+   ],
+   "total_income_yoy_pct": 41.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4337,
+    3899,
+    4054,
+    4022,
+    4351
+   ],
+   "net_profit_yearly": [
+    129,
+    158,
+    282,
+    293,
+    142
+   ],
+   "operating_profit_yearly": [
+    310,
+    364,
+    442,
+    506,
+    299
+   ],
+   "op_margin_yearly_pct": [
+    7.1,
+    9.3,
+    10.9,
+    12.6,
+    6.9
+   ],
+   "revenue_cagr_4y_pct": 0.1,
+   "ttm_net_profit": 163.72,
+   "pe_ttm": 121.36,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       41.8,
+       41.8,
+       41.8,
+       41.8,
+       41.8
+      ],
+      "reserves": [
+       2314.9,
+       2379.7,
+       2626.2,
+       2845.6,
+       2892.0
+      ],
+      "total_equity": [
+       2356.7,
+       2421.5,
+       2668.0,
+       2887.4,
+       2933.8
+      ],
+      "minority_interest": [
+       -0.4,
+       -0.4,
+       -0.4,
+       -0.5,
+       -0.7
+      ],
+      "borrowings": [
+       831.8,
+       381.5,
+       60.6,
+       228.6,
+       307.0
+      ],
+      "other_liabilities": [
+       2520.9,
+       2207.2,
+       2717.2,
+       2756.9,
+       3770.5
+      ],
+      "total_liabilities": [
+       3352.7,
+       2588.7,
+       2777.8,
+       2985.6,
+       4077.4
+      ],
+      "total_assets": [
+       5709.0,
+       5009.8,
+       5445.4,
+       5872.4,
+       7010.6
+      ],
+      "fixed_assets": [
+       593.5,
+       522.5,
+       493.5,
+       543.0,
+       644.6
+      ],
+      "cwip": [
+       5.9,
+       8.9,
+       36.7,
+       107.0,
+       276.3
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       5.8,
+       7.6
+      ],
+      "inventories": [
+       2072.8,
+       2061.4,
+       2255.9,
+       2379.4,
+       2338.1
+      ],
+      "receivables": [
+       1861.4,
+       1236.7,
+       1439.2,
+       1695.9,
+       2274.4
+      ],
+      "cash": [
+       22.0,
+       9.1,
+       8.0,
+       4.4,
+       6.8
+      ],
+      "current_assets": [
+       4833.9,
+       4254.2,
+       4646.8,
+       4946.7,
+       5770.9
+      ],
+      "current_liabilities": [
+       2027.3,
+       1786.3,
+       1886.8,
+       1867.4,
+       2865.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       51.4,
+       563.4,
+       457.7,
+       183.1,
+       118.2
+      ],
+      "investing": [
+       -25.3,
+       -20.1,
+       -67.7,
+       -205.2,
+       -354.2
+      ],
+      "financing": [
+       -9.9,
+       -334.8,
+       -129.8,
+       -139.4,
+       238.4
+      ],
+      "net_cash_flow": [
+       16.1,
+       208.5,
+       260.2,
+       -161.6,
+       2.4
+      ],
+      "capex": [
+       -42.1,
+       -48.7,
+       -101.2,
+       -193.4,
+       -381.0
+      ],
+      "free_cash_flow": [
+       9.3,
+       514.7,
+       356.5,
+       -10.2,
+       -262.8
+      ],
+      "dividends_paid": [
+       -35.1,
+       -32.1,
+       -41.8,
+       -85.1,
+       -89.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      39.9,
+      356.8,
+      162.4,
+      62.6,
+      83.5
+     ],
+     "finance_costs": [
+      49.3,
+      46.2,
+      39.0,
+      54.3,
+      45.4
+     ],
+     "effective_tax_rate_pct": [
+      35.6,
+      43.1,
+      26.2,
+      27.6,
+      29.2
+     ],
+     "capex_to_revenue_pct": [
+      1.0,
+      1.2,
+      2.5,
+      4.8,
+      8.8
+     ],
+     "net_debt_cash_only": [
+      809.8,
+      372.4,
+      52.6,
+      224.2,
+      300.2
+     ],
+     "receivable_days": [
+      157,
+      116,
+      130,
+      154,
+      191
+     ],
+     "inventory_days": [
+      174,
+      193,
+      203,
+      216,
+      196
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ACE",
+   "name": "Action Construction Equipment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    744.2,
+    854.6,
+    1029.5,
+    785.7,
+    886.1
+   ],
+   "operating_profit": [
+    109.0,
+    129.7,
+    172.4,
+    117.9,
+    133.9
+   ],
+   "net_profit": [
+    90.0,
+    116.4,
+    110.9,
+    119.5,
+    164.2
+   ],
+   "other_income": [
+    29.3,
+    35.7,
+    -6.1,
+    54.6,
+    46.1
+   ],
+   "total_income": [
+    773.5,
+    890.4,
+    1023.4,
+    840.3,
+    932.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.1,
+   "revenue_qoq_pct": 12.8,
+   "net_profit_yoy_pct": 82.4,
+   "op_margin_pct": [
+    14.6,
+    15.2,
+    16.7,
+    15.0,
+    15.1
+   ],
+   "revenue_text": [
+    "744",
+    "855",
+    "1,029",
+    "786",
+    "886"
+   ],
+   "net_profit_text": [
+    "90",
+    "116",
+    "111",
+    "119",
+    "164"
+   ],
+   "other_income_text": [
+    "29",
+    "36",
+    "−6",
+    "55",
+    "46"
+   ],
+   "total_income_text": [
+    "774",
+    "890",
+    "1,023",
+    "840",
+    "932"
+   ],
+   "total_income_yoy_pct": 20.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1630,
+    2160,
+    2914,
+    3327,
+    3280
+   ],
+   "net_profit_yearly": [
+    105,
+    172,
+    328,
+    409,
+    415
+   ],
+   "operating_profit_yearly": [
+    151,
+    221,
+    403,
+    506,
+    504
+   ],
+   "op_margin_yearly_pct": [
+    9.3,
+    10.2,
+    13.8,
+    15.2,
+    15.4
+   ],
+   "revenue_cagr_4y_pct": 19.1,
+   "ttm_net_profit": 511.05,
+   "pe_ttm": 30.79,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       23.8,
+       23.8,
+       23.8,
+       23.8,
+       23.8
+      ],
+      "reserves": [
+       730.3,
+       894.7,
+       1206.0,
+       1590.9,
+       1987.2
+      ],
+      "total_equity": [
+       754.1,
+       918.6,
+       1229.8,
+       1614.7,
+       2011.0
+      ],
+      "minority_interest": [
+       0.2,
+       1.6,
+       1.7,
+       1.7,
+       0.1
+      ],
+      "borrowings": [
+       7.6,
+       6.2,
+       3.9,
+       14.8,
+       0.1
+      ],
+      "other_liabilities": [
+       520.4,
+       673.4,
+       933.8,
+       1079.6,
+       1240.5
+      ],
+      "total_liabilities": [
+       528.0,
+       679.6,
+       937.7,
+       1094.4,
+       1240.6
+      ],
+      "total_assets": [
+       1282.4,
+       1599.7,
+       2169.2,
+       2710.8,
+       3251.7
+      ],
+      "fixed_assets": [
+       437.3,
+       473.4,
+       560.1,
+       698.3,
+       763.4
+      ],
+      "cwip": [
+       24.3,
+       24.4,
+       43.6,
+       27.7,
+       48.5
+      ],
+      "investments": [
+       179.2,
+       348.6,
+       594.1,
+       918.2,
+       1283.5
+      ],
+      "inventories": [
+       333.4,
+       418.5,
+       553.4,
+       515.1,
+       605.4
+      ],
+      "receivables": [
+       188.7,
+       169.3,
+       164.3,
+       264.7,
+       284.3
+      ],
+      "cash": [
+       5.7,
+       21.5,
+       48.2,
+       48.8,
+       64.3
+      ],
+      "current_assets": [
+       714.5,
+       911.5,
+       1272.8,
+       1317.6,
+       1624.3
+      ],
+      "current_liabilities": [
+       511.0,
+       662.9,
+       924.6,
+       1081.5,
+       1218.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       109.0,
+       274.3,
+       433.4,
+       412.0,
+       417.3
+      ],
+      "investing": [
+       -201.5,
+       -217.5,
+       -368.2,
+       -382.7,
+       -349.9
+      ],
+      "financing": [
+       65.4,
+       -41.0,
+       -38.7,
+       -29.0,
+       -51.9
+      ],
+      "net_cash_flow": [
+       -27.2,
+       15.8,
+       26.7,
+       0.6,
+       15.5
+      ],
+      "capex": [
+       -187.5,
+       -73.9,
+       -175.1,
+       -221.0,
+       -93.3
+      ],
+      "free_cash_flow": [
+       -78.6,
+       200.4,
+       258.4,
+       191.0,
+       324.0
+      ],
+      "dividends_paid": [
+       -5.7,
+       -7.2,
+       -11.9,
+       -23.8,
+       -23.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      103.8,
+      159.8,
+      132.1,
+      100.7,
+      100.5
+     ],
+     "finance_costs": [
+      13.8,
+      10.3,
+      23.2,
+      28.6,
+      22.1
+     ],
+     "effective_tax_rate_pct": [
+      23.5,
+      26.0,
+      24.4,
+      25.5,
+      25.4
+     ],
+     "capex_to_revenue_pct": [
+      11.5,
+      3.4,
+      6.0,
+      6.6,
+      2.8
+     ],
+     "net_debt_cash_only": [
+      1.9,
+      -15.3,
+      -44.3,
+      -34.0,
+      -64.2
+     ],
+     "receivable_days": [
+      42,
+      29,
+      21,
+      29,
+      32
+     ],
+     "inventory_days": [
+      75,
+      71,
+      69,
+      57,
+      67
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "AJAXENGG",
+   "name": "Ajax Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    444.8,
+    433.6,
+    757.7,
+    474.6,
+    487.0
+   ],
+   "operating_profit": [
+    45.3,
+    44.5,
+    114.7,
+    59.1,
+    51.5
+   ],
+   "net_profit": [
+    39.1,
+    38.2,
+    95.0,
+    55.6,
+    50.9
+   ],
+   "other_income": [
+    10.1,
+    13.3,
+    13.2,
+    18.2,
+    19.8
+   ],
+   "total_income": [
+    454.9,
+    446.8,
+    770.9,
+    492.8,
+    506.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.5,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": 30.3,
+   "op_margin_pct": [
+    10.2,
+    10.3,
+    15.1,
+    12.5,
+    10.6
+   ],
+   "revenue_text": [
+    "445",
+    "434",
+    "758",
+    "475",
+    "487"
+   ],
+   "net_profit_text": [
+    "39",
+    "38",
+    "95",
+    "56",
+    "51"
+   ],
+   "other_income_text": [
+    "10",
+    "13",
+    "13",
+    "18",
+    "20"
+   ],
+   "total_income_text": [
+    "455",
+    "447",
+    "771",
+    "493",
+    "507"
+   ],
+   "total_income_yoy_pct": 11.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1173,
+    1780,
+    2074,
+    2103
+   ],
+   "net_profit_yearly": [
+    136,
+    225,
+    260,
+    225
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    318,
+    266
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.3,
+    12.6
+   ],
+   "ttm_net_profit": 239.71,
+   "pe_ttm": 31.06,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       11.4,
+       11.4
+      ],
+      "reserves": [
+       null,
+       null,
+       1145.7,
+       1380.8
+      ],
+      "total_equity": [
+       713.8,
+       918.0,
+       1157.1,
+       1392.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       325.3,
+       359.5
+      ],
+      "total_liabilities": [
+       252.9,
+       318.2,
+       325.3,
+       359.5
+      ],
+      "total_assets": [
+       966.7,
+       1236.1,
+       1482.5,
+       1751.7
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       125.8,
+       132.4
+      ],
+      "cwip": [
+       null,
+       null,
+       20.6,
+       35.0
+      ],
+      "investments": [
+       null,
+       null,
+       656.5,
+       951.7
+      ],
+      "inventories": [
+       null,
+       null,
+       257.6,
+       165.2
+      ],
+      "receivables": [
+       null,
+       null,
+       164.7,
+       178.7
+      ],
+      "cash": [
+       null,
+       null,
+       46.0,
+       165.9
+      ],
+      "current_assets": [
+       null,
+       null,
+       1236.6,
+       1439.6
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       313.7,
+       343.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       184.7,
+       207.5,
+       42.7,
+       377.3
+      ],
+      "investing": [
+       -193.2,
+       -115.6,
+       -34.7,
+       -257.0
+      ],
+      "financing": [
+       -0.3,
+       -25.5,
+       -25.5,
+       -0.4
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -17.4,
+       120.0
+      ],
+      "capex": [
+       null,
+       null,
+       -23.4,
+       -27.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       19.3,
+       349.6
+      ],
+      "dividends_paid": [
+       null,
+       null,
+       -24.8,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      135.9,
+      92.2,
+      16.4,
+      167.6
+     ],
+     "finance_costs": [
+      null,
+      null,
+      -0.9,
+      0.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      25.9,
+      25.3
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      1.1,
+      1.3
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      29,
+      31
+     ],
+     "inventory_days": [
+      null,
+      null,
+      45,
+      29
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "TIL",
+   "name": "TIL Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    78.3,
+    73.2,
+    108.8,
+    117.1,
+    192.9
+   ],
+   "operating_profit": [
+    0.1,
+    1.2,
+    9.9,
+    7.0,
+    12.5
+   ],
+   "net_profit": [
+    -7.7,
+    -6.8,
+    -10.0,
+    -6.2,
+    -1.5
+   ],
+   "other_income": [
+    3.2,
+    2.5,
+    0.6,
+    0.3,
+    4.9
+   ],
+   "total_income": [
+    81.5,
+    75.8,
+    109.4,
+    117.5,
+    197.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 146.5,
+   "revenue_qoq_pct": 64.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.1,
+    1.7,
+    9.1,
+    6.0,
+    6.5
+   ],
+   "revenue_text": [
+    "78",
+    "73",
+    "109",
+    "117",
+    "193"
+   ],
+   "net_profit_text": [
+    "−8",
+    "−7",
+    "−10",
+    "−6",
+    "−1"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "1",
+    "0",
+    "5"
+   ],
+   "total_income_text": [
+    "81",
+    "76",
+    "109",
+    "117",
+    "198"
+   ],
+   "total_income_yoy_pct": 142.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    66,
+    44,
+    67,
+    315,
+    323
+   ],
+   "net_profit_yearly": [
+    -431,
+    -91,
+    254,
+    3,
+    -31
+   ],
+   "operating_profit_yearly": [
+    -123,
+    -56,
+    -76,
+    12,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    -186.2,
+    -128.3,
+    -113.7,
+    3.9,
+    1.4
+   ],
+   "revenue_cagr_4y_pct": 48.6,
+   "ttm_net_profit": -24.46,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.0,
+       10.0,
+       17.5,
+       66.6,
+       70.3
+      ],
+      "reserves": [
+       -211.0,
+       -302.4,
+       14.1,
+       15.8,
+       40.7
+      ],
+      "total_equity": [
+       -201.0,
+       -292.4,
+       31.6,
+       82.4,
+       111.0
+      ],
+      "borrowings": [
+       398.5,
+       400.2,
+       157.2,
+       268.8,
+       366.2
+      ],
+      "other_liabilities": [
+       182.3,
+       242.4,
+       224.8,
+       171.0,
+       209.7
+      ],
+      "total_liabilities": [
+       580.8,
+       642.6,
+       382.1,
+       439.8,
+       576.0
+      ],
+      "total_assets": [
+       379.8,
+       350.2,
+       413.6,
+       522.2,
+       687.0
+      ],
+      "fixed_assets": [
+       118.1,
+       106.0,
+       103.6,
+       98.6,
+       92.9
+      ],
+      "cwip": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "investments": [
+       1.0,
+       0.7,
+       0.6,
+       0.6,
+       4.5
+      ],
+      "inventories": [
+       164.3,
+       140.7,
+       127.0,
+       126.0,
+       184.0
+      ],
+      "receivables": [
+       26.1,
+       30.2,
+       36.4,
+       134.6,
+       211.2
+      ],
+      "cash": [
+       1.0,
+       1.3,
+       6.3,
+       0.6,
+       4.7
+      ],
+      "current_assets": [
+       220.3,
+       199.3,
+       203.7,
+       318.6,
+       469.5
+      ],
+      "current_liabilities": [
+       389.3,
+       476.4,
+       270.8,
+       259.1,
+       438.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -26.6,
+       5.6,
+       -83.3,
+       -130.7,
+       -88.4
+      ],
+      "investing": [
+       77.3,
+       8.5,
+       29.6,
+       -6.2,
+       -17.5
+      ],
+      "financing": [
+       -50.0,
+       -13.8,
+       58.7,
+       131.1,
+       110.0
+      ],
+      "net_cash_flow": [
+       0.5,
+       0.3,
+       5.0,
+       -5.7,
+       4.2
+      ],
+      "capex": [
+       -0.0,
+       0.0,
+       -0.6,
+       -5.9,
+       -5.5
+      ],
+      "free_cash_flow": [
+       -26.7,
+       5.6,
+       -83.9,
+       -136.6,
+       -94.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      -32.8,
+      -4569.9,
+      null
+     ],
+     "finance_costs": [
+      36.2,
+      36.2,
+      25.9,
+      29.1,
+      46.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      31.1,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, the tax line is a credit",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.0,
+      0.9,
+      1.9,
+      1.7
+     ],
+     "net_debt_cash_only": [
+      397.5,
+      398.9,
+      150.9,
+      268.2,
+      361.5
+     ],
+     "receivable_days": [
+      144,
+      251,
+      199,
+      156,
+      238
+     ],
+     "inventory_days": [
+      905,
+      1172,
+      693,
+      146,
+      208
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "505690",
+   "name": "Brady & Morris Engineering Co Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.0,
+    22.8,
+    17.5,
+    17.4,
+    14.0
+   ],
+   "operating_profit": [
+    0.6,
+    2.7,
+    1.2,
+    0.8,
+    0.8
+   ],
+   "net_profit": [
+    0.5,
+    2.2,
+    1.4,
+    0.8,
+    0.5
+   ],
+   "other_income": [
+    0.7,
+    0.8,
+    0.9,
+    0.6,
+    0.4
+   ],
+   "total_income": [
+    13.6,
+    23.6,
+    18.4,
+    18.1,
+    14.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.0,
+   "revenue_qoq_pct": -19.6,
+   "net_profit_yoy_pct": 2.1,
+   "op_margin_pct": [
+    4.3,
+    11.7,
+    6.9,
+    4.9,
+    5.9
+   ],
+   "revenue_text": [
+    "13",
+    "23",
+    "17",
+    "17",
+    "14"
+   ],
+   "net_profit_text": [
+    "0",
+    "2",
+    "1",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "24",
+    "18",
+    "18",
+    "14"
+   ],
+   "total_income_yoy_pct": 6.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    47,
+    60,
+    75,
+    90,
+    73
+   ],
+   "net_profit_yearly": [
+    3,
+    5,
+    8,
+    24,
+    6
+   ],
+   "operating_profit_yearly": [
+    5,
+    7,
+    12,
+    11,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    10.7,
+    12.2,
+    16.4,
+    12.7,
+    8.9
+   ],
+   "revenue_cagr_4y_pct": 11.8,
+   "ttm_net_profit": 4.82,
+   "pe_ttm": 29.97,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       2.2,
+       2.2,
+       2.2,
+       2.2,
+       2.2
+      ],
+      "reserves": [
+       7.7,
+       12.7,
+       21.1,
+       45.1,
+       50.7
+      ],
+      "total_equity": [
+       9.9,
+       14.9,
+       23.3,
+       47.3,
+       53.0
+      ],
+      "borrowings": [
+       17.8,
+       14.0,
+       7.7,
+       8.8,
+       4.8
+      ],
+      "other_liabilities": [
+       14.3,
+       11.7,
+       17.5,
+       21.1,
+       11.5
+      ],
+      "total_liabilities": [
+       32.1,
+       25.7,
+       25.2,
+       29.9,
+       16.3
+      ],
+      "total_assets": [
+       42.0,
+       40.7,
+       48.5,
+       77.2,
+       69.3
+      ],
+      "fixed_assets": [
+       7.5,
+       7.4,
+       10.2,
+       9.3,
+       9.2
+      ],
+      "cwip": [
+       1.2,
+       2.1,
+       1.2,
+       1.2,
+       1.3
+      ],
+      "investments": [
+       4.2,
+       3.8,
+       0.3,
+       0.3,
+       20.3
+      ],
+      "inventories": [
+       12.1,
+       10.8,
+       12.1,
+       17.4,
+       18.2
+      ],
+      "receivables": [
+       14.5,
+       14.1,
+       20.4,
+       23.0,
+       15.0
+      ],
+      "cash": [
+       0.0,
+       0.0,
+       0.0,
+       22.5,
+       0.4
+      ],
+      "current_assets": [
+       32.5,
+       30.9,
+       36.8,
+       66.3,
+       42.3
+      ],
+      "current_liabilities": [
+       17.3,
+       14.9,
+       19.2,
+       28.0,
+       14.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.7,
+       5.1,
+       5.8,
+       -1.0,
+       3.0
+      ],
+      "investing": [
+       -0.4,
+       -0.8,
+       1.3,
+       23.4,
+       -20.3
+      ],
+      "financing": [
+       -0.4,
+       -4.3,
+       -7.1,
+       0.1,
+       -4.8
+      ],
+      "net_cash_flow": [
+       -0.0,
+       0.0,
+       -0.0,
+       22.5,
+       -22.1
+      ],
+      "capex": [
+       -0.3,
+       -1.6,
+       -2.5,
+       -11.9,
+       -1.2
+      ],
+      "free_cash_flow": [
+       0.4,
+       3.5,
+       3.4,
+       -12.8,
+       1.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      21.9,
+      101.0,
+      69.0,
+      -4.2,
+      53.9
+     ],
+     "finance_costs": [
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      29.4,
+      26.8,
+      26.9,
+      18.4,
+      23.9
+     ],
+     "capex_to_revenue_pct": [
+      0.6,
+      2.7,
+      3.3,
+      13.2,
+      1.6
+     ],
+     "net_debt_cash_only": [
+      17.8,
+      14.0,
+      7.7,
+      -13.7,
+      4.4
+     ],
+     "receivable_days": [
+      113,
+      85,
+      99,
+      93,
+      75
+     ],
+     "inventory_days": [
+      94,
+      65,
+      59,
+      70,
+      91
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies; FinLit covers 2, worth ₹0.35 lakh Cr. Revenue rose 31% in Jul–Sep 2026: BEML grew 42% but earned less, while ACE's profit rose 82%. The median stock trades at 76.5× earnings and is up 42% in a year.",
+     "text": "Companies 5 2 with full data Total market value ₹35,439 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +43.1% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 76.5× Companies with a profit Median 1-year move +42.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 31%: BEML's sales jumped 42% but its profit fell 31%, while ACE's profit rose 82%, partly on a ₹50 Cr one-off gain.",
+     "text": "5 Nov BEML : revenue ₹1,192 Cr (+42%); profit ₹33 Cr (−31%); order book ₹21,388 Cr at end-September. 12 Nov Action Construction Equipment : revenue ₹886 Cr (+19.1%); profit ₹164 Cr (+82.4%), including a ₹50 Cr gain on moving its heavy-crane business into a joint venture. 20 Nov Cement output rose 15.4% and steel 7.3% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of machines used to build roads, mines and factories: excavators, dump trucks, cranes, loaders and forklifts.",
+     "text": "BEML, majority owned by the government, makes mining dump trucks and earthmovers, defence vehicles and metro and rail coaches. Action Construction Equipment is India's largest maker of pick-and-carry cranes i and also sells forklifts and farm machines. TIL, which makes cranes, has no sub-industry in FinLit; JCB India and Tata Hitachi are unlisted. Who does what Company What it does BEML Mining, defence, rail equipment Action Construction Equipment Cranes, forklifts, farm machines"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Mining, defence and rail equipment BEML ₹0.20 lakh Cr +42.0% ₹33 Cr −30.6% Cranes and material handling Action Construction Equipment ₹0.16 lakh Cr +19.1% ₹164 Cr +82.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported BEML ₹1,192 Cr, +42% ₹33 Cr, −31% Higher sales; order book ₹21,388 Cr 5 Nov Action Construction Equipment ₹886 Cr, +19.1% ₹164 Cr, +82.4% Profit before tax and one-offs ₹167 Cr, +34.9% 12 Nov TIL +146.5% (FinLit) Loss ₹1 Cr (FinLit) Cranes and port equipment; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists a crane maker FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% and cement 15.4% in October 2026; BEML's order book reached ₹21,388 Cr.",
+     "text": "Measure Latest Period What it tells you Capital goods output (IIP) +22.5% Oct 2026 Machinery demand Cement output +15.4% Oct 2026 Construction activity Steel output +7.3% Oct 2026 Building and infrastructure Coal output +23.1% Oct 2026 Mining equipment BEML order book ₹21,388 Cr 30 Sep 2026 Defence, rail, mining Sources: MoSPI ; Office of the Economic Adviser (AIR) ; BEML."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Equipment makers earn a margin on each machine and more on spare parts and service; orders follow infrastructure and mining spending. Operating margin was 10.3% against 11.5%.",
+     "text": "Machines. Sold to contractors, miners and the government. Spares and service. Steadier and higher-margin. Government orders. Defence and metro coaches for BEML. Steel costs. Passed on with a lag."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a construction equipment maker",
+     "lead": "Read orders, volumes, margins before one-offs and working capital first.",
+     "text": "Check What it tells you Order book Future revenue Units sold Demand Margin before one-offs Pricing and costs Working capital Government payment delays Export share Diversification Median P/E here is 76.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 2 stocks are above their 50-day average and 2 trade within 10% of their 52-week high; the median stock is 6.3% below its high and moved +18.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 2 11 Dec 2026 Within 10% of 52-week high 2 of 2 11 Dec 2026 Median from 52-week high −6.3% Latest price Median 3-month move +18.1% Weekly closes Value-weighted 3 months +17.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will BEML's sales growth turn into profit? Its revenue rose 42% in Jul–Sep 2026 but profit fell 31%.",
+     "text": "Supporting Pressuring BEML order book ₹21,388 Cr Thin BEML margins ACE profit before one-offs +35% ₹50 Cr one-off gain Cement +15.4% Steel cost swings What would answer it: BEML's margins and ACE's volumes in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 31.2% and net profit rose 43.1%. Profit grew at 1 of 2; the median company's sales grew 30.5%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +31.2% ₹2,078 Cr combined Operating profit +17.1% Margin 10.3% (was 11.5%) Net profit +43.1% ₹198 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY BEML ₹1,192 Cr +42.0% +8.6% 6.7% ₹33 Cr −30.6% Action Construction Equipment ₹886 Cr +19.1% +22.9% 15.1% ₹164 Cr +82.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "BEML is the largest at ₹19,720 Cr, 56% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year BEML Mining, defence, rail equipment 19,720 122.0× 5.7% +42.0% +40.8% Action Construction Equipment Cranes, forklifts, farm machines 15,719 31.1× 22.5% +19.1% +43.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 6.7% (−1.16 pts in a year) and domestic institutions 13.3% (+2.21 pts); promoters hold 59.1%.",
+     "text": "Foreign institutions 6.7% −1.16 pts in a year Domestic institutions 13.3% +2.21 pts in a year Promoters 59.1% 0.00 pts in a year Over the year, cut most at Action Construction Equipment (−1.91 pts); domestic institutions added most at BEML (+2.99 pts). Company Promoter Change Foreign Change Domestic Change BEML 54.03% 0.00 pts 5.26% −0.56 pts 21.52% +2.99 pts Action Construction Equipment 65.42% 0.00 pts 8.46% −1.91 pts 3.05% +1.23 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Infrastructure spending, defence orders and emission rules shape demand.",
+     "text": "Rule What it does Source Industrial output Monthly IIP. MoSPI Core industries Cement, steel, coal. Office of the Economic Adviser (AIR) Defence orders Procurement for BEML. Ministry of Defence Emission rules Standards for construction equipment engines. Ministry of Road Transport"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower infrastructure spending, payment delays and steel costs would show first.",
+     "text": "Risk The number that would show it early Infrastructure spending Orders Government payments Working capital Steel prices Margins Execution BEML profit"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did construction equipment makers do in Jul–Sep 2026? Revenue +31% (FinLit); BEML +42% with profit −31%; ACE +19.1% with profit +82.4%. Why did ACE's profit jump? It includes a ₹50 Cr one-off gain; profit before tax and one-offs rose 34.9%. What does BEML make? Mining and construction machines, defence vehicles, and metro and rail coaches."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : IIP, October 2026 Office of the Economic Adviser (AIR) : core industries, October 2026 Company results for Jul–Sep 2026: BEML, Action Construction Equipment FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +31.2%, profit +43.1%. Source: FinLit. BEML. Revenue +42%, profit −31%. Source: BEML. ACE. Profit +82.4%, including ₹50 Cr one-off. Source: ACE. Cement. Output +15.4% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 76.5×; median one-year return +42.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +31.2%, operating profit +17.1%, net profit +43.1% on a year earlier, across 2 companies; operating margin 10.3% against 11.5%.",
+     "text": "Revenue ₹2,078 Cr +31.2% YoY Operating profit ₹213 Cr +17.1% YoY Operating margin 10.3% was 11.5% Net profit ₹198 Cr +43.1% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +29.4% and operating profit +78.0%. FinLit quarterly results data. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 5.7% to 22.5%, median 14.1%; median P/E 76.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year BEML 19,720 122.0× 6.95× 52.9× 5.7% 6.8% 0.22 6.9% 4.1% +40.8% Action Construction Equipment 15,719 31.1× 6.99× 21.3× 22.5% 30.3% 0.06 15.4% 21.7% +43.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹7,631 Cr of annual revenue. BEML sells the most (57%).",
+     "text": "BEML and ACE compete with JCB, Tata Hitachi, Caterpillar, Komatsu and Escorts Kubota's construction equipment arm. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr BEML 4,351 57.0% 142 3.3% 6.8% 4.1% Action Construction Equipment 3,280 43.0% 415 12.7% 30.3% 21.7% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 0.14× equity. Most stretched: BEML, with net debt 1.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE BEML 0.22× 1.0× 6.8% 5.7% Action Construction Equipment 0.06× Net cash 30.3% 22.5% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 31%: infrastructure, mining, defence and rail drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Infrastructure Roads, buildings Cement +15.4% Mining Coal, ore Coal +23.1% Defence Vehicles BEML orders Rail Metro coaches BEML orders"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "ACE guides FY27 revenue growth of 18–20%; BEML's order book is ₹21,388 Cr.",
+     "text": "Company What management said When Action Construction Equipment FY27 revenue growth of 18–20%, keeping margins through mix and pricing. Results call, 13 Nov 2026 BEML Order book ₹21,388 Cr at 30 Sep 2026. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 76.5×, median P/B 6.97×, median EV/EBITDA 37.1×. Lowest P/B: BEML (6.95×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield BEML 122.0× 6.95× 52.9× 0.75% Action Construction Equipment 31.1× 6.99× 21.3× 0.15% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 6.7% (−1.16 pts in a year) and domestic institutions 13.3% (+2.21 pts); promoters hold 59.1%.",
+     "text": "Over the year, cut most at Action Construction Equipment (−1.91 pts); domestic institutions added most at BEML (+2.99 pts). Company Promoter Change Foreign Change Domestic Change BEML 54.03% 0.00 pts 5.26% −0.56 pts 21.52% +2.99 pts Action Construction Equipment 65.42% 0.00 pts 8.46% −1.91 pts 3.05% +1.23 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; BEML holds 56% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year BEML 19,720 55.6% ₹4,351 Cr Action Construction Equipment 15,719 44.4% ₹3,280 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +18.1%; over a year +42.4%, against +42.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high BEML +11.9% +16.8% +40.8% −9.1% Action Construction Equipment +14.7% +19.3% +43.9% −3.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "BEML ₹19,720 Cr Mining, defence, rail equipment Jul–Sep 2026: revenue ₹1,192 Cr ( +42.0% ), operating profit ₹79 Cr ( +8.6% ), net profit ₹33 Cr ( −30.6% ). P/E 122.0×, ROE 5.7%, debt/equity 0.22, 1 year +40.8% . Open the company report Action Construction Equipment ₹15,719 Cr Cranes, forklifts, farm machines Jul–Sep 2026: revenue ₹886 Cr ( +19.1% ), operating profit ₹134 Cr ( +22.9% ), net profit ₹164 Cr ( +82.4% ). P/E 31.1×, ROE 22.5%, debt/equity 0.06, 1 year +43.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower infrastructure spending, payment delays and steel costs would show first.",
+     "text": "Risk Most exposed Why Infrastructure spending Companies here Orders Government payments Companies here Working capital Steel prices Companies here Margins Execution Companies here BEML profit"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand follows infrastructure and mining; BEML's margins are the open question.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Cranes Construction Competition Volumes Mining Coal, ore Order timing Units Defence and rail Orders Execution BEML margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement, coal. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did construction equipment makers do in Jul–Sep 2026? Revenue +31% (FinLit); BEML +42% with profit −31%; ACE +19.1% with profit +82.4%. Why did ACE's profit jump? It includes a ₹50 Cr one-off gain; profit before tax and one-offs rose 34.9%. What does BEML make? Mining and construction machines, defence vehicles, and metro and rail coaches."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Pick-and-carry crane A mobile crane that lifts a load and drives with it, used on Indian building sites and factories."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : IIP, October 2026 Office of the Economic Adviser (AIR) : core industries, October 2026 Company results for Jul–Sep 2026: BEML, Action Construction Equipment FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "refreshed": {
+  "statements": "2026-12-23T08:01:22+00:00",
+  "macro": "2026-12-23T08:01:22+00:00",
+  "schemes": "2026-12-23T08:01:22+00:00",
+  "ownership": "2026-12-23T08:21:50+00:00"
+ }
+}

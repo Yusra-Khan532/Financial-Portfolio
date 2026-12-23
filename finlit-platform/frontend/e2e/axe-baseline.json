@@ -1,17 +1,13 @@
 {
   "note": "Serious and critical axe findings still open per page (task #671). An empty list = a clean page: any serious or critical finding there fails e2e/axe_audit.mjs. Shrink a list when its finding is fixed; never add to it to make a check pass.",
   "axe": "4.14.1",
-  "measured": "2026-12-18",
+  "measured": "2026-12-22",
   "pages": {
-    "home": [
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
+    "home": [],
     "company": [],
+    "company-up": [],
     "screener": [],
-    "fund": [
-      "nested-interactive"
-    ],
+    "fund": [],
     "etf": [],
     "glossary-term": [],
     "learn": [],
@@ -22,6 +18,17 @@
     "plans": [],
     "about": [],
     "contact": [],
-    "login": []
+    "login": [],
+    "editorial-policy": [],
+    "corrections": [],
+    "data-sources": [],
+    "data-stories": [],
+    "data-story": [],
+    "learning-paths": [],
+    "path-basics": [],
+    "path-statements": [],
+    "path-ratios": [],
+    "path-valuation": [],
+    "path-funds": []
   }
 }

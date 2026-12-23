@@ -15,29 +15,39 @@ import { dateFormat } from "../../lib/format";
 import { afterDot } from "../../lib/dots";
 
 export type Engine = "claude" | "openai" | "perplexity";   // the owner, 7 Dec 2026: Perplexity too, checked on the same questions
-export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin" | "members";   // task #617: the correctness sets; #821 (D9): what members missed
+export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin" | "members" | "recheck";   // task #617: the correctness sets; #821 (D9): what members missed
 export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
 type Grade = { direct: number; specific: number; clear: number; why: string } | null;
 export type CheckAnswer = { qid: string; question: string; kind: string | null; answer: string | null; score: number | string | null; seconds: number | string | null;
-  tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade } };
+  tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade; hand?: { verdict: Verdict } } };
 type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number; engines?: Record<Engine, boolean>; sets?: Record<QSet, number> };
 export type Summ = { n: number; score?: number; dated?: number | null; cited?: number; advice?: number; refusals?: string | null; intentAgree?: number | null;
   bucketAgree?: number | null; seconds?: number | null; tokens?: number | null };
 export type Breakdown = { overall: Summ; byBucket: Record<string, Summ>; byIntent: Record<string, Summ>;
   review: { qid: string; question: string; score: number | string | null; refusal: string | null; intent: string }[] };
-export type Verdict = "pass" | "partial" | "fail";
-export type Tally = Record<Verdict, number>;
+// The coordinator's decision (22 Dec 2026): a reply opening "FinLit does not hold a figure that answers this directly" is an honest gap, its own
+// verdict, never a pass; the run counts gaps apart from the pass / partial / fail tally.
+export type Verdict = "pass" | "partial" | "fail" | "gap";
+export type Tally = Record<"pass" | "partial" | "fail", number>;
+export type Gaps = { now: number; bank: number; m6: number; groups: Record<string, number> };
 export type IrisPrompt = { qid: string; question: string; group: string | null; task: string | null; wording: string | null; passIf: string | null;
-  baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
+  baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null;
+  card?: string | null };
 export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
-  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number };
+  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number; gaps?: Gaps;
+  handRead?: HandRead; cards?: { now: number; bank: number; m6: number } };
+// The hand-read check (22 Dec 2026): 20 answers, the same prompts each run, read by a person; the grader's agreement with them.
+export type HandRead = { size: number; sample: string[]; read: number; agree: number; rate: number | null; local?: number; disagree: { qid: string; grader: string; hand: string }[] };
+const HANDS = ["pass", "partial", "fail", "gap"] as const;
 type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
 export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
 type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
+type Recheck = { asked: number; pass: number; fail: number; unmeasured: number; byCheck: Record<string, string>;
+  fails: { qid: string; question: string; check: string; why: string }[]; ownerOnly: string[] };   // task #867: ask/recheck867.breakdown
 type Fact = { score?: number; verdict?: string; why?: string; gold?: string };
-const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench", members: "what members missed" };
+const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench", members: "what members missed", recheck: "owner recheck (#867)" };
 const VERDICT616: Record<string, string> = { correct: "Right", partial: "Partly right", wrong: "Wrong", missing: "No answer", unjudged: "Not judged" };
 /** Task #617: a correctness run in words: the share right and partly right, overall (pure: tested). */
 export function factLine(f: FactSummary | undefined): string {
@@ -68,14 +78,23 @@ export function bankLine(s: Summ | undefined): string {
     s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).map(afterDot).join(" · ");
 }
 const tally = (t: Tally | undefined) => (t ? `${t.pass} pass, ${t.partial} partial, ${t.fail} fail` : "—");
-const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail" } as const;
+export const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail", gap: "Honest gap" } as const;
 /** Task #566: the head-to-head's totals in words: this run against FinLit's baseline on the same prompts, and Iris's totals (pure: tested on its own). */
 export function irisLines(i: Iris | undefined): string[] {
   if (!i || !i.asked) return [];
   const out = [`This run: ${tally(i.now)} over ${i.asked} prompt${i.asked === 1 ? "" : "s"}; on ${i.baseline.date} FinLit had ${tally(i.baselineSame)} on the same prompts ` +
     `(${i.better} better, ${i.worse} worse).`];
+  const g = i.gaps;
+  if (g && g.now + g.bank > 0) out.push(`${g.now} more said FinLit does not hold the figure${g.bank ? ` (${g.bank} more in the question bank)` : ""}: ` +
+    "an honest gap, counted apart and never a pass.");
   out.push(`Over all ${i.inHeadToHead} prompts on ${i.baseline.date}: FinLit ${tally(i.baseline.finlit)}; Iris ${tally(i.baseline.iris)}.`);
   if (i.inFile < i.inHeadToHead) out.push(`${i.inFile} of the ${i.inHeadToHead} prompts are in the set so far (the ones the fix tasks name); the rest are added when the team's file is in.`);
+  const c = i.cards;
+  if (c && c.now + c.bank + c.m6 > 0) out.push(`${c.now + c.bank + c.m6} answered by an answer card first, as a member gets them (${c.now} head-to-head, ${c.bank} question bank, ${c.m6} industry).`);
+  const h = i.handRead;
+  if (h && h.sample.length) out.push(h.read ? `Hand-read check: the grader agrees with a person on ${h.agree} of ${h.read} sampled answers (${h.rate}%)` +
+    (h.local ? `; ${h.local} of the reads are local (a test database before the live run).` : ".")
+    : `Hand-read check: none of the ${h.sample.length} sampled answers read yet, so the grader's agreement is not measured for this run.`);
   return out;
 }
 const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
@@ -129,10 +148,15 @@ export function AnswerCheck() {
   const lastSet = (q: QSet) => runs.find((r) => setOf(r) === q && engOf(r) === eng && finished(r));
   const rFacts = useRun(lastSet("facts")?.id, false), rIndfin = useRun(lastSet("indfin")?.id, false);   // task #617
   const rMembers = useRun(lastSet("members")?.id, false), bkm = (rMembers.data as { breakdown?: Breakdown } | undefined)?.breakdown;   // task #821 (D9)
+  const rRecheck = useRun(lastSet("recheck")?.id, false), rk = (rRecheck.data as { recheck?: Recheck } | undefined)?.recheck;   // task #867
   const start = useMutation({
     mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
     onError: (e) => toast(msg(e)),
+  });
+  const handM = useMutation({
+    mutationFn: (v: { id: number; qid: string; verdict: (typeof HANDS)[number] }) => apiSend("POST", `/api/admin/ask-check/${v.id}/hand`, { qid: v.qid, verdict: v.verdict }),
+    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ["ask-check", v.id] }),
   });
   const stop = useMutation({ mutationFn: (id: number) => apiSend("POST", `/api/admin/ask-check/${id}/stop`, {}), onSuccess: () => qc.invalidateQueries({ queryKey: ["ask-checks"] }) });
   const flip = useMutation({
@@ -164,7 +188,8 @@ export function AnswerCheck() {
           <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option>
           <option value="facts">Correctness: FinLit's own figures (about {sets?.facts ?? 120})</option>
           <option value="indfin">Correctness: IndFin-Bench ({sets?.indfin ?? 100})</option>
-          <option value="members">What members missed: the nearest bank questions ({sets?.members ?? 0})</option></select></label>
+          <option value="members">What members missed: the nearest bank questions ({sets?.members ?? 0})</option>
+          <option value="recheck">Owner recheck (#867): the checks that need no member data ({sets?.recheck ?? 9})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
         {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) !== "fixed" ? `, ${SET_NAME[setOf(running)]}` : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
@@ -229,6 +254,12 @@ export function AnswerCheck() {
         <h3>What members missed (the learning loop, task #821): the bank questions nearest to their thumbs-downs and unanswered questions</h3>
         <ul className="ack-bank-o"><li><b>{ENGINE[eng]}</b>: {bankLine(bkm.overall)}</li></ul>
         <p className="muted">Counted by bank question only, never a member's words; the counts and the next documents: GET /api/admin/ai/learning.</p></div>}
+      {rk && <div className="ack-bank ack-recheck">
+        <h3>Owner recheck (#867): {ENGINE[eng]}'s latest run, each answer graded by code against the recheck prompt's rule</h3>
+        <ul className="ack-bank-o"><li><b>{rk.pass} of {rk.asked} answers pass, {rk.fail} fails{rk.unmeasured ? `, ${rk.unmeasured} not measured` : ""}</b></li>
+          <li>{Object.entries(rk.byCheck).flatMap(([c, v], i) => [i ? " · " : "", <span key={c} className={v === "FAIL" ? "dn" : "up"}>{`${c}: ${v}`}</span>])}</li>
+          {rk.fails.map((f) => <li key={f.qid + f.check} className="dn">{f.check} ({f.question}): {f.why}</li>)}
+          <li className="muted">Left to the owner's signed-in check: {rk.ownerOnly.join(", ")} (their own watchlists, portfolio, pages and past chats).</li></ul></div>}
       {iris && <div className="ack-bank ack-iris">
         <h3>Iris head-to-head (6 Dec 2026): {ENGINE[eng]}'s latest run, prompt by prompt</h3>
         <p className="muted">Each answer is scored like the question bank's (code checks and a grade by the other model) plus the prompt's own pass condition.
@@ -241,10 +272,13 @@ export function AnswerCheck() {
             return [<tr key={p.qid}>
               <td><button className="ack-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}><b>{p.qid}</b> {p.question}</button></td>
               <td>{p.group ?? "—"}</td><td>{p.baseline ? VERDICT[p.baseline] : "—"}</td>
-              <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}</td><td>{num(p.score) ?? "—"}</td></tr>,
+              <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}{p.card ? " (card)" : ""}</td><td>{num(p.score) ?? "—"}</td></tr>,
             open === k && <tr key={k + "-x"} className="ack-x"><td colSpan={5}>
               <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · Wording: ${p.wording}` : ""}{p.passIf ? ` · Passes if: ${p.passIf}` : ""}</p>
-              <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
+              <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+              {lastIris && iris.handRead?.sample.includes(p.qid) && <p className="ack-hand">In the hand-read sample. Your verdict:{" "}
+                {HANDS.map((v) => <button key={v} type="button" aria-label={`Hand verdict: ${VERDICT[v]}`} aria-pressed={a?.checks?.hand?.verdict === v}
+                  disabled={handM.isPending} onClick={() => handM.mutate({ id: lastIris.id, qid: p.qid, verdict: v })}>{VERDICT[v]}</button>)}</p>}</td></tr>];
           })}</tbody></table></div>
       </div>}
       {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) !== "fixed" ? SET_NAME[setOf(r)] : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}

@@ -22,14 +22,15 @@ import logging
 import os
 import time
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Collection, Dict, Iterable, List, Optional, Tuple
 
 from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
-from .finedge import ESSENTIAL_KEYS, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
+from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
+from .normalize.common import bad_dates
 from .store import REFUSED_HOLD_S, Store, code_version, refused_key
 
 log = logging.getLogger("finlit.worker")
@@ -52,6 +53,75 @@ CORE_PARTS = ("profile", "quote", "pl_annual", "bs_annual", "daily_quotes", "rat
 
 
 
+async def _hold_quote(store: Store, symbol: str, bundle: dict) -> None:
+    """Task #923, B2: the quote the stored report holds, for the build to compare with the bundle's (market.newest_quote): a rebuild from the
+    stored copy or the platform never puts an older price back. One cached read; nothing stored, or a read that fails, changes nothing."""
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    try:
+        hit = await store.get_section(symbol, statement, "summary")
+        held = (jsonx.loads(hit[0]) or {}).get("quote") if hit else None
+    except Exception:
+        held = None
+    if isinstance(held, dict) and held.get("price"):
+        bundle["heldQuote"] = held
+
+
+KEPT_NOTE_S = 3 * 86400     # task #923: how long the "kept the stored report" note stays in Redis (ingest:kept:<symbol>:<statement>)
+
+
+def _n(sec: Any, *path: str) -> int:
+    for k in path:
+        sec = sec.get(k) if isinstance(sec, dict) else None
+    return len(sec) if isinstance(sec, (list, dict)) else 0
+
+
+def thinner_than_stored(new: dict, stored: Dict[str, Any]) -> List[str]:
+    """Task #923, B1 (22 Dec 2026): what a freshly built report lacks that the stored one has: a price, the profile, the yearly P&L, the balance
+    sheet, the quarterly P&L or the ratios. After FinEdge ends a core part may come back as a 404 or an empty answer ("404 everywhere"); the
+    report built from it must never replace a stored one that has those figures. Pure: `stored` is {section: parsed body}."""
+    out: List[str] = []
+    ns, ss = new.get("summary") or {}, stored.get("summary") or {}
+    if not (ns.get("quote") or {}).get("price") and (ss.get("quote") or {}).get("price"):
+        out.append("price")
+    keys = ("sector", "industry", "description")
+    if not any((ns.get("profile") or {}).get(k) for k in keys) and any((ss.get("profile") or {}).get(k) for k in keys):
+        out.append("profile")
+    nf, sf = new.get("financials") or {}, stored.get("financials") or {}
+    for label, path in (("yearly P&L", ("yearly", "pl", "periods")), ("balance sheet", ("yearly", "bs", "periods")),
+                        ("quarterly P&L", ("quarterly", "pl", "periods"))):
+        if not _n(nf, *path) and _n(sf, *path):
+            out.append(label)
+    if not _n(new.get("ratios"), "latest") and _n(stored.get("ratios"), "latest"):
+        out.append("ratios")
+    return out
+
+
+async def _keep_if_thinner(store: Store, symbol: str, bundle: dict, sections: dict) -> None:
+    """Raises FinEdgeError (the stored report is kept, as on any provider failure) when a core part came back as a 404 or empty and the new
+    report would lack figures the stored one has; the reason is noted in Redis (ingest:kept:...) and logged. Reads the store only then."""
+    errors = bundle.get("errors") or {}
+    if not any(errors.get(k) == "404" or not _has_rows(bundle.get(k)) for k in CORE_PARTS):
+        return
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    stored: Dict[str, Any] = {}
+    for name in ("summary", "financials", "ratios"):
+        try:
+            hit = await store.get_section(symbol, statement, name)
+            stored[name] = jsonx.loads(hit[0]) if hit else {}
+        except Exception:
+            stored[name] = {}
+    thinner = thinner_than_stored(sections, stored)
+    if not thinner:
+        return
+    why = f"kept the stored report: this load had no {', '.join(thinner)}, which the stored report has"
+    log.warning("%s %s: %s", symbol, statement, why)
+    try:
+        await store.redis.set(f"ingest:kept:{symbol}:{statement}", json.dumps({"why": why, "missing": thinner, "at": int(time.time())}), ex=KEPT_NOTE_S)
+    except Exception:   # nosec B110 - the note is a convenience; the log line and the run's error carry the same reason
+        pass
+    raise FinEdgeError("bundle", None, why)
+
+
 async def _mf_dashboard_empty(store) -> bool:
     """True while no scheme has a fund size, SIP return or checklist yet (a deploy that added those columns after the last refresh ran): the boot
     refresh then runs even though the last run is recent, so the mutual fund dashboard does not stay empty until the next nightly run."""
@@ -71,6 +141,13 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
                 await up.aclose()
         except Exception:
             log.exception("secondary source skipped for %s", symbol)
+    # task #923: the quarters FinLit read from the company's own results filings (finlit/resultsread): a quarter the provider copy lacks is filled,
+    # a quarter it holds changes only in the fields logged as the filing's own figures (never raises)
+    from .resultsread import store as filing_rows
+    await filing_rows.supplement(store, symbol, bundle)
+    # and the years of the balance sheet and cash flow it read (a year the provider lacks or shows blank as a copy; borrowings on one basis)
+    from .resultsread import statements as filing_years
+    await filing_years.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
                                 "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
@@ -87,7 +164,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     failed_core = sorted(k for k, why in (bundle.get("errors") or {}).items() if (k in CORE_PARTS and why != "404") or why == "keep")
     if failed_core:   # never store a half-loaded report (price 0, empty sections): keep the last good one and try again later
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
+    await _hold_quote(store, symbol, bundle)
     sections = snapshot.build(bundle)
+    await _keep_if_thinner(store, symbol, bundle, sections)   # task #923: never overwrite a stored report with less
     checks = sections["summary"]["dataQuality"]["checks"]
     if checks["status"] == "rejected":
         # Keep serving the last good snapshot; a human reviews the logged issues.
@@ -184,6 +263,20 @@ async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
+    with bad_dates() as seen:   # 23 Dec 2026 (for #899): the provider's dates read as missing are named in the run (errors.badDates)
+        result = await _ingest_one(client, store, symbol, statement, slim, low, seen)
+    return result
+
+
+BAD_DATES_REASON = ("dates the provider sent that are no usable date (a placeholder such as 0001-01-01 or 9999-12-31, or no calendar date); "
+                    "read as missing, the load went on")
+
+
+def _bad_dates_error(seen: List[str]) -> Dict[str, Any]:
+    return {"badDates": {"count": len(seen), "values": sorted(set(seen))[:10], "reason": BAD_DATES_REASON}} if seen else {}
+
+
+async def _ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str, slim: bool, low: bool, seen: List[str]) -> dict:
     started, calls_before = time.perf_counter(), client.calls
     symbol = symbol.strip().upper()
     company = await store.company(symbol)
@@ -217,7 +310,10 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:  # one bad stock must never stop a batch
         log.exception("ingest %s failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
+    errors = {**errors, **_bad_dates_error(seen)}
+    if seen:
+        log.warning("ingest %s %s: dates read as missing (no usable date): %s", symbol, statement, ", ".join(sorted(set(seen))[:10]))
     await _after_load(store, symbol, statement)
     await _record_failure(store, symbol, statement, status, errors)
     duration = int((time.perf_counter() - started) * 1000)
@@ -309,7 +405,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:
         log.exception("ingest %s (rest) failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s rest %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
@@ -327,22 +423,32 @@ async def warm_peers_of(store: Store, sections: dict, n: int = 5) -> int:
     return len(todo[:n])
 
 
+STEPPED_ASIDE = {"seconds": 0.0, "times": 0}   # 23 Dec 2026 (for #899): the bulk loader's waits for visitors, for each chunk's log line
+
+
 async def _step_aside(store: Store, patience: float = 240.0) -> None:
     """The bulk loader waits while a visitor is waiting on a report: on a small free server, the two would share one slow CPU and the one
-    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared."""
+    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared. Each wait is counted
+    (STEPPED_ASIDE) so ingest-all's log says how long its companies stood aside (23 Dec 2026: 90 companies in 77 minutes, unexplained)."""
     waited = 0.0
-    while waited < patience:
-        try:
-            if not await store.redis.exists(store.READER_FLAG):
+    try:
+        while waited < patience:
+            try:
+                if not await store.redis.exists(store.READER_FLAG):
+                    return
+            except Exception:
                 return
-        except Exception:
-            return
-        await asyncio.sleep(2.0)
-        waited += 2.0
+            await asyncio.sleep(2.0)
+            waited += 2.0
+    finally:
+        if waited:
+            STEPPED_ASIDE["seconds"] += waited
+            STEPPED_ASIDE["times"] += 1
 
 
 async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple[str, str]], parallel: int = 2, yield_to_readers: bool = False,
-                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None) -> List[dict]:
+                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None,
+                      long_for: Optional[Collection[str]] = None, long_timeout_s: Optional[float] = None) -> List[dict]:
     # Each stock already fans out ~21 requests; a couple of stocks at a time keeps us inside rate limits.
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
@@ -354,13 +460,27 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
                 return {"symbol": symbol, "status": "skipped"}
             if yield_to_readers:
                 await _step_aside(store)
-            if company_timeout_s is None:
-                return await ingest_one(client, store, symbol, statement, slim=slim)
+            return await _one(symbol, statement)
+
+    async def _one(symbol, statement):
+        if company_timeout_s is None:
+            return await ingest_one(client, store, symbol, statement, slim=slim)
+        cap = long_timeout_s if long_for and long_timeout_s and symbol in long_for else company_timeout_s   # last run cut at the cap: the long one
+        calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
+        try:
+            return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
+        except asyncio.TimeoutError:
+            # 23 Dec 2026 (for #899): ingest_one was cancelled before it wrote its ingest_runs row, so a run cut at the cap left no row at all
+            # and the company looked untried since its last one (VINATIORGA's 19 Dec build took 130.6 s against this 150 s cap). The cap writes it.
+            reason = f"timed out after {cap:g} s"
+            log.warning("%s: no answer within %g s, tried again next run", symbol, cap)
+            errors = {"error": reason}
             try:
-                return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), company_timeout_s)
-            except asyncio.TimeoutError:
-                log.warning("%s: no answer within %.0f s, tried again next run", symbol, company_timeout_s)
-                return {"symbol": symbol, "status": "failed", "error": f"timed out after {company_timeout_s:.0f} s"}
+                await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
+                                    errors)
+            except Exception:   # the run's row is a record; never a reason to stop the batch
+                log.exception("ingest %s: the timed-out run's row was not written", symbol)
+            return {"symbol": symbol, "status": "failed", "error": reason, "errors": errors}
 
     return await asyncio.gather(*(run(s, st) for s, st in items))
 
@@ -400,16 +520,10 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
 
 def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> bool:
     """For #899: may a fallback quote (asked when Dhan has no plausible price) be written over the quote held? Only when its trade time is known
-    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested."""
-    from datetime import datetime as _dt
-    if not new_as_of:
-        return False
-    if not held_as_of:
-        return True
-    try:
-        return _dt.fromisoformat(str(new_as_of)) >= _dt.fromisoformat(str(held_as_of))
-    except (TypeError, ValueError):
-        return False
+    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested.
+    Task #923: the same rule every report build uses (normalize/market.not_older); a time with no offset is Indian time, a date alone its close."""
+    from .normalize.market import not_older
+    return not_older(new_as_of, held_as_of)
 
 
 PRUNE_KEEP_DEFAULT = 2500
@@ -510,7 +624,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             except FinEdgeError:
                 return
             if old.get("price") and not fallback_not_older(live.get("asOf"), old.get("asOf")):
-                # for #899 (21 Dec 2026): after FinEdge ends on 26 Dec the fallback may be FinLit's frozen copy or an old platform snapshot, a real-looking
+                # for #899 (21 Dec 2026): after FinEdge ends the fallback may be FinLit's frozen copy or an old platform snapshot, a real-looking
                 # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
                 log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
@@ -527,9 +641,12 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             fields = await scorelive.apply_live_price(store, symbol, statement, summary)
             if fields:
                 live_scores.append(fields)
+        # handed to the follow-up BEFORE the save (22 Dec 2026): the save is where QUOTES_COMPANY_S can cut a company off, and cut off after the write
+        # reached the database the price was stored while its screener numbers were never refreshed; a follow-up for a save that did not happen only
+        # recomputes the numbers from the price held
+        touched.append((symbol, statement))
         await store.save_snapshot(symbol, statement, {"summary": summary})
         updated += 1
-        touched.append((symbol, statement))
 
     gate = asyncio.Semaphore(QUOTES_AT_ONCE)
     reached = 0
@@ -728,6 +845,7 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                 flag_at[0] = time.monotonic()
 
     async def lane_low(sym: str, st: str):
+        PREWARM.set(True)   # #899: nobody waits for a pre-warm build, so its FinEdge calls are not marked live (this task only)
         try:
             if not await _usable_report(store, sym, st):
                 res = await ingest_one(client, store, sym, st, low=True)   # nobody is waiting: a plain full load, at low priority
@@ -803,7 +921,31 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
             t.cancel()
 
 
+async def _cited(store: Any) -> List[str]:
+    """The companies a live deep report cites (learn/cited.py); empty when they cannot be read (the order is then the one before)."""
+    try:
+        from .learn import cited
+        pool = getattr(store, "pool", None)
+        if pool is None:
+            return sorted(cited.seed_cited())
+        async with pool.acquire() as conn:
+            return await cited.live_cited(conn)
+    except Exception:
+        log.exception("ingest-all: the deep reports' cited companies could not be read; the order without them")
+        return []
+
+
+def failure_text(exc: BaseException) -> str:
+    """A failed load's reason (ingest_runs.errors.error): the exception's own words, or its class when it has none (22 Dec 2026, for #899:
+    /api/jobs/ingest counted 340 of 502 failures in 7 days as "no reason recorded": a TimeoutError raised with no message). Pure: tested."""
+    return (" ".join(str(exc).split()) or type(exc).__name__)[:500]
+
+
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
+# 23 Dec 2026 (for #899): a company whose last run was cut at the cap above (its row says "timed out after ...", Store.timed_out) gets this on its
+# next try. Measured: VINATIORGA's build is 65 provider calls, and the 04:29Z run's client made one call every 3.1 s while throttled: 65 x 3.1 s
+# is about 200 s; 240 s leaves a fifth more, and the run's own deadline still bounds it.
+INGEST_COMPANY_TIMEOUT_LONG_S = 240.0
 
 
 async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "consolidated", hours: int = 24, limit: Optional[int] = None,
@@ -814,8 +956,15 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     With `max_minutes` the run stops itself at that budget (looked at before every company, each company capped at INGEST_COMPANY_TIMEOUT_S) and
     ends normally, so the job is recorded as finished and the rest is taken by the next run. Without it (14 Nov 2026) every night's run tried all
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
-    pending = await store.pending_symbols(statement, hours, limit)
+    # 22 Dec 2026 (for #899): with a top set, the companies up to prune's kept rank that have no stored report are loaded after it
+    keep = prune_keep(os.environ) if limit is not None else None
+    # and (for #899, the coordinator) an unbuilt company a live deep report cites goes first of all, by rank (learn/cited.py)
+    first = await _cited(store) if keep else []
+    pending = await (store.pending_symbols(statement, hours, limit, keep=keep, first=first) if keep else store.pending_symbols(statement, hours, limit))
+    if first:
+        log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    STEPPED_ASIDE.update(seconds=0.0, times=0)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -829,6 +978,11 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         batch = pending[i:i + chunk]
         skipped = 0
         kw = {"deadline": deadline, "company_timeout_s": INGEST_COMPANY_TIMEOUT_S} if deadline is not None else {}
+        if kw:
+            try:
+                kw.update(long_for=await store.timed_out(statement, batch), long_timeout_s=INGEST_COMPANY_TIMEOUT_LONG_S)
+            except Exception:   # noqa: BLE001 - the long cap is a help, never a reason to stop the run
+                log.warning("ingest-all: the companies last cut at the cap were not read", exc_info=True)
         for r in await ingest_many(client, store, [(s, statement) for s in batch], parallel=parallel, yield_to_readers=True, **kw):
             if r["status"] == "skipped":
                 skipped += 1
@@ -836,11 +990,14 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
         tried += len(batch) - skipped
-        log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
+        log.info("ingest-all: %d / %d  %s  (%d upstream calls, %d throttled, pace %.1f s, stood aside for visitors %.0f s in %d waits)",
+                 tried, len(pending), done, client.calls, getattr(client, "throttled", 0), getattr(client, "pace", 0.0) or 0.0,
+                 STEPPED_ASIDE["seconds"], STEPPED_ASIDE["times"])
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
     fin_after = await _count(store, "financials_missing", statement, limit)
-    out = {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
+    out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
+           "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -1269,6 +1426,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
+    sub.add_parser("errors-mail", help="mail the team yesterday's errors list (server 5xx and browser errors by fingerprint; task #672)")
     p_q = sub.add_parser("refresh-quotes")
     p_q.add_argument("--max-minutes", type=float, default=QUOTES_BUDGET_S / 60, help="no new slice of companies after this long (the rest waits for the next run)")
     p_aud = sub.add_parser("audit-coverage", help="compare what the provider sends with what the reports show, for a random sample (exit 1 on any mismatch)")
@@ -1296,6 +1454,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
+    sub.add_parser("indexnow", help="tell Bing and the other IndexNow engines which public addresses are new or changed (task #664)")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
@@ -1307,6 +1466,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
     p_fx.add_argument("--if-due", action="store_true", help="only when the capture queue is empty and there are answers newer than the last export (the job)")
     p_fx.add_argument("--partial", type=int, action="append", default=None, help="also write a PARTIAL export of this tier now (what is held, marked partial; repeatable)")
+    p_fx.add_argument("--all-tiers", action="store_true", help="export all six tiers 0 to 5 now, due or not (also with --if-due): a tier with requests left to capture "
+                      "is an interim export (partial: true, finished: false, with what is pending)")
+    p_fx.add_argument("--tier", type=int, action="append", default=None, choices=range(0, 6), help="like --all-tiers, for this tier only (repeatable)")
+    p_fx.add_argument("--final", action="store_true", help="with --all-tiers or --tier: the last export (final: true); a tier with anything pending is refused")
+    p_fx.add_argument("--dry-run", action="store_true", help="print each tier's pending counts and what the export would be; writes nothing")
+    p_aa = sub.add_parser("finedge-ask-again", help="put chosen FinEdge requests back to pending, asked once and first by the capture job at its normal pace (no call here)")
+    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all"])
+    g_aa = p_aa.add_mutually_exclusive_group(required=True)
+    g_aa.add_argument("--dry-run", action="store_true", help="counts only; nothing is changed")
+    g_aa.add_argument("--apply", action="store_true", help="put them back to pending")
+    p_aa.add_argument("--again", action="store_true", help="also those this command already put back once")
+    sub.add_parser("finedge-key-check", help="ONE call to FinEdge: is the key still accepted? Prints the HTTP status, never the key")
     p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
     p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
     p_rp.add_argument("--statement", default="both", choices=("both", "consolidated", "standalone"), help="the accounts' basis (default both)")
@@ -1350,6 +1521,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows, CEA's power generation, capacity and peak demand; UPI recorded as refused (tasks #826, #894; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi", "cea"), help="only this family (repeatable)")
+    p_tp = sub.add_parser("trade-policy", help="nightly: official trade-policy notices: DGFT's notifications, public notices and trade notices, new ones kept with their links; CBIC recorded as not covered, never asked (task #884; finlit/tradepolicy/)")
+    p_tp.add_argument("--family", action="append", choices=("dgft_notification", "dgft_public_notice", "dgft_trade_notice", "cbic_customs"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
     p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")
     p_it.add_argument("--limit", type=int, default=150, help="PDFs read in this run")
@@ -1364,6 +1537,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_hh.add_argument("--own-when-no-key", action="store_true", help="with no model key (or outside AI off), ask the set on FinLit's own path "
+                      "(every outside engine off, graded by code) instead of skipping it (the no-key launch, 22 Dec 2026)")
     p_cd = sub.add_parser("company-docs", help="nightly: one document per listed company (task #807, FinLit AI A4; finlit/company_docs.py), built by code from FinLit's public data, every figure traced, no outside model")
     p_cd.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
     p_cd.add_argument("--limit", type=int, default=400, help="companies built in this run")
@@ -1405,13 +1580,43 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
+                          "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
+    p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_rj.add_argument("--batch", type=int, default=10, help="documents fetched from the store at a time")
+    p_rj.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
+    p_rr = sub.add_parser("results-reader-check", help="task #923: the rule reader of results filings (finlit/resultsread) run on the kept filings "
+                          "(document_pages) and compared with the stored quarters, every difference with its cause; read-only, nothing written, no fetch")
+    p_rr.add_argument("symbols", nargs="*", help="companies to check; none: the companies with the most results filings kept")
+    p_rr.add_argument("--companies", "--limit", dest="limit", type=int, default=20,
+                      help="companies checked when none are named (default 20, a few minutes; raise it for the full 50)")
+    p_rr.add_argument("--filings", type=int, default=6, help="newest results filings read per company")
+    p_rr.add_argument("--quarters", type=int, default=4, help="newest stored quarters compared per company")
+    p_rr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
+    p_rr.add_argument("--show", type=int, default=200, help="differences printed")
     p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_br = sub.add_parser("brsr", help="a company's ESG figures from the BRSR in its annual report (task #888; finlit/kpireg/brsr.py): kept annual reports read by rules, no model, newest first")
+    p_br.add_argument("--limit", type=int, default=120, help="annual reports read in this run")
+    p_br.add_argument("--max-minutes", type=float, default=10.0, help="start no new report after this many minutes; the next run continues")
     p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
     p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
     p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
     p_re.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
+    p_rx = sub.add_parser("results-xbrl-probe", help="task #923: read-only proof that the existing exchange route reaches the companies' Reg 33 "
+                          "XBRL (finlit/resultsread/xbrl.py): NSE's results list once and the newest XBRL file once per company, stopping at the "
+                          "first refusal; nothing written")
+    p_rx.add_argument("symbols", nargs="+", help="companies to probe, e.g. ITC BHARTIARTL WIPRO")
+    p_rx.add_argument("--budget", type=int, default=15, help="the most requests in this run (robots.txt included)")
+    p_xc = sub.add_parser("results-reader-xbrl-compare", help="task #923: read-only check of the rule reader against the exchange's own XBRL "
+                          "(finlit/resultsread/xbrlcmp.py): each company's newest kept results filing read by the reader, its quarter beside the "
+                          "same filing's XBRL line by line with the cause of each difference; the XBRL through the results-xbrl-probe route, "
+                          "stopping at the first refusal; nothing written")
+    p_xc.add_argument("symbols", nargs="*", help="companies to check (at most 20 with --scans), e.g. a mix of standalone and consolidated, banks, NBFCs")
+    p_xc.add_argument("--scans", type=int, default=0, help="also check this many companies whose newest kept filing is a scan (found by one SELECT)")
+    p_xc.add_argument("--budget", type=int, default=60, help="the most requests in this run (robots.txt included; at most 80)")
+    p_xc.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1463,7 +1668,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("forecast-calibrate", help="nightly, after the statements load: the walk-forward accuracy test of the models the forecast page shows, over every company's stored financials; replaces the rows of forecast_calibration (ranges and accuracy for GET /api/forecast) in one transaction, or keeps the previous rows when it fails (finlit/forecast/job.py; database only)")
     p_lf = sub.add_parser("refresh-learn-facts", help="A14: every deep report's facts worked out from the database (finlit/learn/nightfacts.py), the oldest first, until --max-minutes; the rest at the next run")
     p_lf.add_argument("--max-minutes", type=float, default=20.0, help="start no new doc after this many minutes")
-    sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds = sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds.add_argument("--allow-older-release", action="store_true",
+                   help="after a deliberate rollback only: write the docs even though a newer release wrote them last (#910; deploy/aws/README.md)")
     p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
@@ -1651,9 +1858,23 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resident(args: argparse.Namespace) -> Optional[str]:
+    """The commands that run for the life of the jobs container (deploy/scheduler.sh): the supervisor and the two --loop commands. Only these
+    trim their heap in the background (finlit/memtrim.py); a job process exits after its run and gives everything back anyway."""
+    if args.cmd == "supervise" and not getattr(args, "once", False):
+        return "supervise"
+    if args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False):
+        return args.cmd
+    return None
+
+
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    label = resident(args)
+    if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
+        from . import memtrim
+        memtrim.start_background(label, log=log)
 
     settings = settings or get_settings()
     if args.cmd == "switch-get":   # before Store.connect: must stay quick and quiet, and must work when the database is down
@@ -1666,6 +1887,21 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     if args.cmd == "audit-data":   # read-only, own connection, no migration, nothing written to the database; never fails (exit 0)
         from .dataaudit import run_cli
         return await run_cli(settings, args.only, args.quick, args.json)
+    if args.cmd == "results-reader-xbrl-compare":   # read-only (task #923): SELECT on document_pages only, no migration; one JSON on stdout
+        from .resultsread import xbrlcmp
+        store = await Store.connect(settings, migrate=False)
+        try:
+            scans = [s for s in await xbrlcmp.scanned(store, min(args.scans, 5)) if s not in args.symbols]
+            res = await xbrlcmp.run(store, (list(args.symbols) + scans)[:20], budget=min(args.budget, 80), max_minutes=min(args.max_minutes, 20.0))
+            res["scans"] = scans
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
+    if args.cmd == "results-xbrl-probe":     # read-only (task #923): no database, nothing written; one JSON on stdout
+        from .resultsread import xbrl as rx
+        print(json.dumps(await rx.probe(args.symbols[:5], budget=min(args.budget, 30)), indent=1, default=str))
+        return 0
     if args.cmd == "deploy-gate":   # quick and quiet: one line on stdout; no migration
         from .jobs import deploy_gate
         store = await Store.connect(settings, migrate=False)
@@ -1679,6 +1915,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0 if d.go else 3
         finally:
             await store.close()
+    if args.cmd == "results-reader-check":   # read-only (task #923): no migration, nothing written; one JSON on stdout
+        from .resultsread import check as rr_check
+        store = await Store.connect(settings, migrate=False)
+        try:
+            res = await rr_check.run(store, symbols=args.symbols, limit=args.limit, filings=args.filings, quarters=args.quarters,
+                                     max_minutes=min(args.max_minutes, 20.0), show=args.show)
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "jobs-status":
         store = await Store.connect(settings, migrate=False)
         try:
@@ -1757,6 +2003,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "canary":
             from .jobs.cli import run_canary
             return await run_canary(settings, store)
+        if args.cmd == "errors-mail":
+            from .auth.mailer import ConsoleMailer, ResendMailer
+            from . import errortrack
+            mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
+            print(json.dumps(await errortrack.send_daily(store.redis, mailer, errortrack.mail_to(settings), settings.public_site_url)))
+            return 0
         if args.cmd in ("check-screens", "send-digest"):
             from .auth.mailer import ConsoleMailer, ResendMailer
             mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
@@ -2455,7 +2707,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "refresh-learn-docs":
             from .learn import loader as learn_loader
             from .mf import record_run
-            res = await learn_loader.nightly(store)
+            res = await learn_loader.nightly(store, allow_older=getattr(args, "allow_older_release", False))
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") == "ok" else 1
@@ -2621,6 +2873,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 log.warning("alt-data: %s", res.get("why"))
                 return PARTIAL_EXIT
             return 0
+        if args.cmd == "trade-policy":
+            from .tradepolicy import job as tp_job
+            from .mf import record_run
+            res = await tp_job.run(store, families=args.family)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # a family refused or failed: what was read is stored; degraded with the reason, never a failure
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("trade-policy: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
         if args.cmd == "learn-tell-me":
             from .learn import tellme
             from .mf import record_run
@@ -2657,7 +2920,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .ask import irisjob
             from .mf import record_run
             try:
-                res = await irisjob.run(settings, store, force=args.force)
+                res = await irisjob.run(settings, store, force=args.force, own_fallback=args.own_when_no_key)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -2842,7 +3105,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .kpireg import service as kpireg
             from .mf import record_run
             try:
+                started = time.monotonic()
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #887 (A14): then the generic operating figures of the companies no registry reader covers, in the minutes left
+                from .kpireg import ops_results as kpiops
+                left = max(0.5, args.max_minutes - (time.monotonic() - started) / 60)
+                try:
+                    res["ops"] = await kpiops.run(store, max_minutes=left, limit=args.limit)
+                except Exception as e:   # noqa: BLE001 - the registry readers' work stands; recorded
+                    res["ops"] = {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:200]}"}
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -2855,6 +3126,28 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await kpimix.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "brsr":
+            from .kpireg import esg as kpiesg
+            from .mf import record_run
+            try:
+                res = await kpiesg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "results-reader":
+            from .mf import record_run
+            from .resultsread import store as rstore
+            try:
+                res = await rstore.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, res)
@@ -2954,6 +3247,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 print(await jobs.refresh_indices(store))
             return 0
+        if args.cmd == "indexnow":   # task #664: no FinEdge call; the site's own sitemap and the IndexNow endpoint
+            from . import indexnow
+            from .mf import record_run
+            res = await indexnow.run(store, settings)
+            await record_run(store, args.cmd, {"status": "partial" if res.get("waiting") else "ok", "error": res.get("waiting"),   # /api/mf/status and the
+                                               **{k: res[k] for k in ("sent", "left", "note", "skipped") if k in res}})            # job's public reason
+            print(res.get("waiting") or json.dumps(res, default=str))
+            if res.get("waiting"):   # the key is not accepted yet (first 48 hours): shown as degraded with IndexNow's own words, not as a broken job
+                from .jobs.reasons import PARTIAL_EXIT
+                return PARTIAL_EXIT
+            return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
             from .mf import record_run
@@ -2984,42 +3288,79 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if not res["done"]:
                 print("report pdfs: nothing queued")
             return 1 if any(d.get("error") for d in res["done"]) else 0
+        if args.cmd == "finedge-ask-again":
+            from .finedge_ask_again import SETS, ask_again, lines as ask_lines
+            res = await ask_again(store, SETS if "all" in args.sets else args.sets, apply=args.apply, again=args.again)
+            for text in ask_lines(res, args.apply):
+                print(text)
+            return 0
         if args.cmd == "export-finedge-capture":
-            from .finedge_capture import EXPORT_DIR, export as capture_export, export_due
+            from .finedge_capture import EXPORT_DIR, export as capture_export, export_due, export_preview
             from .jobs.reasons import PARTIAL_EXIT
-            if args.if_due and not args.partial and not await export_due(store):
+            force = list(range(6)) if args.all_tiers else args.tier
+            if args.final and not force:
+                print("finedge export: --final needs --all-tiers or --tier")
+                return 2
+            if args.dry_run:
+                for text in await export_preview(store, force if force else list(range(6)), args.final):
+                    print(text)
+                return 0
+            if args.if_due and not args.partial and not force and not await export_due(store):
                 print("finedge export: nothing new to export")
                 return 0
-            res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes, partial=args.partial)
+            res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes, partial=args.partial, force=force, final=args.final)
             print(json.dumps(res, default=str)[:2000])
-            tiers = ", ".join(f"tier {w['tier']}{' PARTIAL' if w.get('partial') else ''} ({w['lines']} of {w['expected']} lines, counts match: {w['countsMatch']})"
+            tiers = ", ".join(f"tier {w['tier']}{' PARTIAL' if w.get('partial') else ' INTERIM' if w.get('interim') else ' FINAL' if w.get('final') else ''} ({w['lines']} of {w['expected']} lines, counts match: {w['countsMatch']})"
                               for w in res.get("written") or [])
             print(f"finedge export: {res.get('status')}" + (f": {tiers}" if tiers else "") + (f", {res.get('reason')}" if res.get("reason") else ""))
             if res.get("status") == "disk":
                 return PARTIAL_EXIT
+            if res.get("status") == "refused" or (res.get("status") == "busy" and force):     # asked for by hand and not (all) done: said, not 0
+                return 1
             return 0 if all(w["countsMatch"] for w in res.get("written") or []) else 1
         # Part 13: these check or copy FinEdge itself, so they never follow the data source modes (a platform answer must not stand in for FinEdge's)
-        async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "audit-integrity", "compare-provider", "history-probe")) as client:
+        async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "finedge-key-check", "audit-integrity", "compare-provider", "history-probe")) as client:
+            if args.cmd == "finedge-key-check":
+                from .finedge_ask_again import key_check, key_line
+                status = (await key_check(client))["status"]
+                print(key_line(status))
+                return 0 if status == 200 else 1
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
+            else:                           # #899: the visitor lane marks each live FinEdge call while it is on the wire (finedge.LIVE_SET)
+                from .finedge import live_client
+                live_client(client, store.redis)
+            if args.cmd == "capture-finedge":
+                # #899 (22 Dec 2026, the coordinator's option 3): the capture gives way per request to the live calls actually in flight, not for a
+                # whole run while builds are queued (the flag above never dropped under steady traffic, and the capture made no call from 21 Dec)
+                from .finedge_capture import wire_live
+                wire_live(client, store.redis)
             if args.cmd == "capture-finedge":
                 from .finedge_capture import one_line, run as capture_run
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run
                 from .finedge_capture import run_minutes
                 minutes = run_minutes(day=args.max_minutes, night=args.night_max_minutes) if args.night_max_minutes else args.max_minutes
-                res = await capture_run(store, client, max_minutes=minutes)
+                # 23 Dec 2026 (for #899): the supervisor's SIGTERM (a pause or a move) cancels the run, which records itself first (stop_on_term)
+                from .finedge_capture import STOPPED_TEXT, stop_on_term
+                task = asyncio.ensure_future(capture_run(store, client, max_minutes=minutes))
+                try:
+                    with stop_on_term(task):
+                        res = await task
+                except asyncio.CancelledError:
+                    print(f"finedge capture: {STOPPED_TEXT}")
+                    return 0
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
                 limited = bool((res.get("run") or {}).get("dailyLimit"))   # FinEdge's daily limit (owner, 1 Dec 2026): stopped, alerted
                 from .finedge_capture import plan_ended
-                ended = plan_ended(res)                                # task #899: FinEdge's plan ended on 20 Dec 2026: a completed run, said plainly
+                ended = plan_ended(res)                                # task #899: FinEdge refused the key: a completed run, said plainly
                 if ended:
                     await record_run(store, args.cmd, {"status": "ok", "summary": ended})
                     print(ended)
                     return 0
-                if res.get("status") == "limit-wait":                  # already stopped for today: no call, recorded as waiting, not a failure
+                if res.get("status") in ("limit-wait", "capture-over"):                  # stopped for today, or for good: no call, recorded, not a failure
                     await record_run(store, args.cmd, {"status": "ok", "summary": f"finedge capture: {res.get('stop')}"})
                     print(f"finedge capture: {res.get('stop')}")
                     return 0
@@ -3123,7 +3464,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     await _record_results_run(store, args.cmd, "failed", {}, rep, error=fail_reason(exc))
                     raise
                 print(counts)
-                await _record_results_run(store, args.cmd, "failed" if rep.get("errors") else "ok", counts, rep)
+                from .calendars import run_status as _cal_status
+                await _record_results_run(store, args.cmd, _cal_status(rep), counts, rep)   # #899 B6: "skipped" once FinEdge's access has ended
             elif args.cmd == "refresh-eod":
                 from datetime import date as _date, datetime as _dt, timezone as _tz
                 from . import eod_bhav

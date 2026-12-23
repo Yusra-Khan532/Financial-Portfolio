@@ -1,0 +1,550 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-services--engineering-services--dredging",
+ "path": "/learn/sectors/services/engineering-services/dredging",
+ "title": "Dredging",
+ "level": "sub",
+ "view": "full",
+ "eb": "Industry · Deep report",
+ "sub": "India's two listed dredgers and the subsidiaries beside them: who dredges which ports, the Ministry's dredging rules, what a dredging job costs, the Jul–Sep 2026 results and both companies side by side.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--engineering-services--dredging.json",
+ "type": "full",
+ "questions": [
+  "Which ports need the most dredging, and who does it?",
+  "How are dredging contracts awarded at India's major ports?",
+  "How did Dredging Corporation of India's margin move over five years?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed dredgers are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Dredging Corporation of India earned a profit of ₹7.3 Cr in Jul–Sep 2026 after a ₹34.2 Cr loss a year earlier.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Knowledge Marine &amp; Engineering Works is <span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>% of that value and Dredging Corporation of India <span class=\"lv\" data-lv=\"c:DREDGECORP:share_of_value_pct:1\">18.5</span>%. Source: FinLit data.</span></li><li><b>The state dredger's quarter.</b> <span>Dredging Corporation of India took in ₹211.3 Cr of revenue in Jul–Sep 2026, 0.2% less than a year earlier, and made a net profit attributable to shareholders of ₹7.3 Cr against a loss of ₹34.2 Cr. Source: FinLit results data.</span></li><li><b>The private dredger's quarter.</b> <span>Knowledge Marine &amp; Engineering Works reported revenue of ₹71 Cr in Jul–Sep 2026, up 41.1% on a year earlier, and profit of ₹19 Cr, up 71.6%. Source: FinLit, as recorded on 11 Dec 2026.</span></li><li><b>How much is dredged.</b> <span>About 159.36 million cubic metres were dredged at India's major ports in 2017-18 and 2018-19 together, about 20% of it capital dredging, by the Ministry of Ports, Shipping and Waterways' Dredging Guidelines of 2021.</span></li><li><b>Five years.</b> <span>Dredging Corporation of India's revenue went from ₹799 Cr in FY22 to ₹1,208 Cr in FY26, and its operating margin from 14.7% to 20.5%, with a dip to 12.2% in FY25. Source: FinLit results data.</span></li><li><b>The next dredger.</b> <span>Cochin Shipyard is building a 12,000 cubic metre hopper dredger for Dredging Corporation of India at a cost of 104.59 million euros, under an agreement of 17 Mar 2022. Source: Ministry of Ports, Shipping and Waterways, annual report 2025-26.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 233
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Dredging is <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr; about 159.36 million cubic metres were dredged at the major ports in 2017-18 and 2018-19, about 20% of it capital work.",
+   "body_html": "<p>Dredging is the only part of <a class=\"kd-lk2\" href=\"/learn/sectors/services/engineering-services\">the Engineering Services industry</a>, and both of the industry's listed companies sit here: <a class=\"kd-lk2\" href=\"/stocks/DREDGECORP\">Dredging Corporation of India</a>, owned by four major ports, and <a class=\"kd-lk2\" href=\"/stocks/KMEW\">Knowledge Marine &amp; Engineering Works</a>, a private company. FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in the sub-industry on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr together. This report goes into the dredging itself: who dredges, for whom, under what rules, and what the two companies' results show.</p><h3>What the businesses do</h3><p>A dredger removes silt, sand, clay or rock from the bed of a channel, harbour, river or estuary so that ships can move safely. The Ministry of Ports, Shipping and Waterways' Dredging Guidelines of 2021 separate two kinds of work. Maintenance dredging removes the sediment that settles in a channel over time; it is continuous, and its size depends on how fast a port silts. Capital dredging cuts virgin soil or rock to make a channel, berth or basin deeper or wider for bigger ships; it is a one-time job, counted as capital spending in government accounts, and the guidelines note that every capital dredging job leads to more maintenance dredging to keep the new depth. Dredging Corporation of India's annual report for 2025-26 lists its services as maintenance and capital dredging, land reclamation, beach nourishment, inland and shallow-water dredging, project management consultancy, marine construction support and hydrographic surveys. Knowledge Marine &amp; Engineering Works told investors on 26 Aug 2026 that dredging is its core segment, beside chartering harbour craft and building vessels.</p><h3>The value chain</h3><p>The chain starts with a port or waterway authority. It surveys its channels, plans the dredging (the 2021 guidelines ask each major port to send a dredging plan to the Indian Ports Association once in every 5 years), estimates the cost and either tenders the work or, where a port controls a port-owned dredging company, awards it on nomination at a market-discovered price. The contractor brings a dredger, its own or chartered: a trailing suction hopper dredger sucks sediment into its hold while sailing, a cutter suction dredger cuts harder soil and pumps it ashore, and a backhoe dredger digs like an excavator. Survey firms check the depth before and after, a project management consultant watches large jobs, and the dredged material goes to sea disposal, land reclamation or, increasingly, reuse. Shipyards build the dredgers: Cochin Shipyard is building one for Dredging Corporation of India.</p><h3>How concentrated it is, and its two kinds of work</h3><p>With <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value by definition; the useful measure is the split between the two. Knowledge Marine &amp; Engineering Works is <span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>% of the listed value and Dredging Corporation of India <span class=\"lv\" data-lv=\"c:DREDGECORP:share_of_value_pct:1\">18.5</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The smaller company by revenue is thus the larger by value (prices of 21 Dec 2026). By work done, the official split is between maintenance and capital: of the 159.36 million cubic metres dredged at major ports in 2017-18 and 2018-19, capital dredging accounted for about 20%, by the 2021 guidelines. Capital dredging is lumpy: it was 18.60 million cubic metres in 2017-18, when Jawaharlal Nehru Port alone dredged 17.50 million, and 1.20 million in 2018-19.</p><h3>Where it sits in its industry</h3><p>Engineering Services holds the same <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies, so its figures and this report's are the same companies' figures. The industry report looks outward, at port traffic, capacity, waterways and the maritime programmes that pay for dredging; this report stays with the dredging work, its rules, its costs and the two companies. Five unlisted subsidiaries and an associate of Knowledge Marine &amp; Engineering Works dredge, mine sand or build vessels; their results are inside the parent's, so they add nothing to any sum here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry today (FinLit data of 21 Dec 2026; Ministry of Ports, Shipping and Waterways)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">2</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Both are also the whole Engineering Services industry</td></tr><tr><td>Combined value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Knowledge Marine's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>%</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>The private dredger is the larger by value</td></tr><tr><td>Dredged at major ports</td><td class=\"kd-r\">159.36 million m³</td><td>2017-18 and 2018-19</td><td>Maintenance and capital together</td></tr><tr><td>Capital dredging share</td><td class=\"kd-r\">about 20%</td><td>2017-18 and 2018-19</td><td>The rest is maintenance</td></tr><tr><td>Dredging Corporation's revenue</td><td class=\"kd-r\">₹211.3 Cr</td><td>Jul–Sep 2026</td><td>0.2% below a year earlier</td></tr><tr><td>New dredger on order</td><td class=\"kd-r\">104.59 million euros</td><td>agreement of 17 Mar 2022</td><td>12,000 m³ hopper, built at Cochin Shipyard</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 629
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Ports and their clients needed about 84.26 million cubic metres of silt removed a year by the 2021 guidelines' table; 84.20 million cubic metres were dredged in 2019-20.",
+   "body_html": "<p>Demand for dredging is set by how fast channels silt and how deep ports want them. The 2021 Dredging Guidelines carry the only official table of it FinLit holds: approximate yearly siltation and the quantity dredged at each major port and at naval and shipyard clients, for 2017-18 to 2019-20. Across the table, siltation was about 84.26 million cubic metres a year, and the quantity dredged was 81.68 million in 2017-18, 77.68 million in 2018-19 and 84.20 million in 2019-20. These figures are six or more years old; the Ministry's later annual reports FinLit read carry no newer national total, so this report gives them with their years and does not extend them.</p><h3>Who pays for dredging</h3><p>The major ports are the main buyer. Their maintenance dredging was 59.58 million cubic metres in 2017-18, 71.83 million in 2018-19 and 77.40 million in 2019-20, against siltation of about 78.46 million a year. A few ports carry most of it. Cochin silts fastest in the table, about 22.20 million cubic metres a year, and dredged 21.00 million, 27.00 million and 25.00 million in the three years. Deendayal (Kandla) silts about 14.95 million a year, Syama Prasad Mookerjee Port at Kolkata about 11.10 million, and Paradip about 7.00 million, a figure that includes its sand trap. Naval dockyards and the shipyards at Kochi form a second, smaller group: 3.50 million cubic metres in 2017-18, 4.65 million in 2018-19 and 5.80 million in 2019-20. Capital projects come on top, in bursts.</p><h3>Rivers and waterways</h3><p>Inland waterways are a newer buyer. On the Brahmaputra (National Waterway-2), Dredging Corporation of India is dredging the Bangladesh border to Jogighopa (108 km) and Jogighopa to Pandu (147 km) stretches to an assured depth of 2.5 metres, while the Inland Waterways Authority keeps Pandu to Dibrugarh (513 km) open with seven departmental dredgers, by the Ministry's annual report for 2025-26. On the Ganga (National Waterway-1), fairway development is under way across 11 stretches of the 1,390 km from Haldia to Varanasi, with the dredging of the Haldia access channel monitored by the national technology centre for ports. Waterway authorities can thus be clients and dredger owners at once. Across the border, India funds 80% of fairway development on the Sirajganj–Daikhowa and Ashuganj–Zakiganj stretches in Bangladesh, though the Ministry of External Affairs directed that dredging on the Indo-Bangladesh Protocol routes stop from 31 May 2025. Knowledge Marine &amp; Engineering Works' annual report for 2024-25 names Myanmar and Bahrain as its foreign markets.</p><h3>Why the busiest ports are not the biggest dredging clients</h3><p>Cargo and dredging do not move together port by port. Deendayal handled 150.15 million tonnes in 2024-25 and Paradip 150.40 million, while Cochin handled 37.74 million, yet in the guidelines' table Cochin dredged more than either. The guidelines say a place's sediment transport and siltation characteristics decide how much sediment settles in its channel. Rising traffic still matters through bigger ships: the 12 major ports handled 672.98 million tonnes in Apr–Dec 2025, 8.22% more than the 621.87 million tonnes of a year earlier, and the guidelines tie deeper channels to larger vessels.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Siltation and dredging at major ports and other clients (million m³; Dredging Guidelines for Major Ports 2021)</caption><thead><tr><th>Port or client</th><th class=\"kd-r\">Yearly siltation</th><th class=\"kd-r\">2017-18</th><th class=\"kd-r\">2018-19</th><th class=\"kd-r\">2019-20</th></tr></thead><tbody><tr><td>Cochin</td><td class=\"kd-r\">22.20</td><td class=\"kd-r\">21.00</td><td class=\"kd-r\">27.00</td><td class=\"kd-r\">25.00</td></tr><tr><td>Deendayal (Kandla)</td><td class=\"kd-r\">14.95</td><td class=\"kd-r\">12.30</td><td class=\"kd-r\">14.95</td><td class=\"kd-r\">14.95</td></tr><tr><td>Syama Prasad Mookerjee (Kolkata)</td><td class=\"kd-r\">11.10</td><td class=\"kd-r\">9.30</td><td class=\"kd-r\">10.90</td><td class=\"kd-r\">7.80</td></tr><tr><td>Paradip (with sand trap)</td><td class=\"kd-r\">7.00</td><td class=\"kd-r\">6.00</td><td class=\"kd-r\">6.00</td><td class=\"kd-r\">6.50</td></tr><tr><td>New Mangalore</td><td class=\"kd-r\">6.50</td><td class=\"kd-r\">6.00</td><td class=\"kd-r\">6.00</td><td class=\"kd-r\">7.60</td></tr><tr><td>Jawaharlal Nehru</td><td class=\"kd-r\">10.00</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2.00</td><td class=\"kd-r\">10.00</td></tr><tr><td><b>All major ports, maintenance</b></td><td class=\"kd-r\"><b>78.46</b></td><td class=\"kd-r\"><b>59.58</b></td><td class=\"kd-r\"><b>71.83</b></td><td class=\"kd-r\"><b>77.40</b></td></tr><tr><td>Naval and shipyard clients</td><td class=\"kd-r\">5.80</td><td class=\"kd-r\">3.50</td><td class=\"kd-r\">4.65</td><td class=\"kd-r\">5.80</td></tr><tr><td>Capital dredging</td><td class=\"kd-r\">–</td><td class=\"kd-r\">18.60</td><td class=\"kd-r\">1.20</td><td class=\"kd-r\">1.00</td></tr><tr><td><b>Total in the table</b></td><td class=\"kd-r\"><b>84.26</b></td><td class=\"kd-r\"><b>81.68</b></td><td class=\"kd-r\"><b>77.68</b></td><td class=\"kd-r\"><b>84.20</b></td></tr></tbody></table></div><p><small>The major-port rows shown are those the report discusses; the table's other major ports (Visakhapatnam, Kamarajar, Mormugao, Mumbai, Chennai, V.O. Chidambaranar) make up the rest of the major-port subtotal. Jawaharlal Nehru Port did no maintenance dredging in 2017-18 while its capital dredging was in progress, the guidelines note.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 562
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India turned ₹211.3 Cr of Jul–Sep 2026 revenue into ₹41.1 Cr of operating profit, a 19.5% margin, and ₹7.3 Cr of net profit.",
+   "body_html": "<p>A dredging company earns from contracts, and the contract decides who carries the risk. The 2021 guidelines list the forms major ports use: payment on the quantity measured between pre- and post-dredging surveys, a guaranteed depth over a period, a depth-assured contract, a rate per cubic metre dredged, a daily charter rate for the dredger with on-hire and off-hire rates, and a lump sum. Under a quantity or rate contract the dredger is paid for what it moves; under a depth-assured contract it is paid to keep a channel at a depth, so siltation it did not expect is its problem. The guidelines trace most disputes to poor soil data and wrong estimates of the quantity to be dredged.</p><h3>What a dredging job costs</h3><p>The guidelines build a port's estimate of a job from seven costs: the dredger's depreciation and interest, maintenance and repair, fuel and lube oil, insurance (1.6% of the depreciation and interest), manning, idle-time charges and mobilisation and demobilisation (10% of the project cost for capital dredging and 7.5% for maintenance dredging). The rate a port expects is that total cost divided by the volume the dredger can realistically move, and the guidelines warn that the rate is very sensitive to the volume. In practice that makes a dredging company a fleet business: the dredger costs the same whether it is working or tied up, so days at work decide the margin. Dredging Corporation of India's annual report for 2025-26 says as much: it puts its lower capacity use down to dry-docking and ageing dredgers, and names fuel as one of its largest operating costs.</p><h3>A worked example: Dredging Corporation of India's quarter</h3><p>In Jul–Sep 2026 Dredging Corporation of India took in ₹211.3 Cr of revenue from operations. After its operating costs (fuel, staff, subcontractors, repairs and the rest) it kept ₹41.1 Cr of operating profit, a margin of 19.5%, against ₹24.9 Cr and 11.8% in Jul–Sep 2025. Other income added ₹0.6 Cr, so total income was ₹211.8 Cr. Depreciation on the fleet, interest and tax then took most of what was left, and the net profit attributable to shareholders was ₹7.3 Cr; FinLit's results data do not split those three charges. A year earlier the same quarter ended in a loss of ₹34.2 Cr. The quarter shows the shape of the business: a fleet's fixed charges sit between a healthy operating margin and a thin net profit.</p><h3>The private model</h3><p>Knowledge Marine &amp; Engineering Works earns in three ways, its chief executive told investors on 26 Aug 2026: dredging projects, its core; chartering and hiring out harbour craft (tug boats, mooring, pilot and patrol boats, survey vessels), a large part of it on multiyear contracts with ports, which he said gives a different earnings profile from project-based dredging; and shipbuilding, at a new yard at Saphale. FinLit holds its revenue and profit for Jul–Sep 2026 (₹71 Cr and ₹19 Cr) but not the split between the three, so the report does not divide them. The company's latest operating margin in FinLit's ratios is 43.7%, against 10.2% for Dredging Corporation of India.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 515
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India's Jul–Sep 2026 revenue was ₹211.3 Cr, flat on a year earlier and 40.6% below Apr–Jun 2026; it stayed in profit for a third quarter.",
+   "body_html": "<p>The quarter's sums cover one company. FinLit stores five quarters of results for Dredging Corporation of India but none yet for Knowledge Marine &amp; Engineering Works, so the sub-industry's quarterly totals are Dredging Corporation's own, and Knowledge Marine's quarter is given from FinLit's figures as recorded on 11 Dec 2026, beside them and not added to them.</p><h3>The numbers</h3><p>In Jul–Sep 2026 Dredging Corporation of India's revenue was ₹211.3 Cr, 0.2% less than the ₹211.8 Cr of Jul–Sep 2025 and 40.6% less than the ₹355.4 Cr of Apr–Jun 2026. Its operating profit was ₹41.1 Cr against ₹24.9 Cr a year earlier, and its net profit attributable to shareholders ₹7.3 Cr against a loss of ₹34.2 Cr. On the quarter before, profit fell 34.8% from ₹11.2 Cr. Its operating margin was 19.5%, up from 11.8% a year earlier and from 17.4% in Apr–Jun 2026. Knowledge Marine &amp; Engineering Works reported revenue of ₹71 Cr, up 41.1% on a year earlier, and profit of ₹19 Cr, up 71.6%.</p><h3>Who grew and who fell</h3><p>Both companies ended the quarter with more profit than a year earlier: Dredging Corporation of India by moving from a loss to a profit on flat revenue, Knowledge Marine &amp; Engineering Works by growing revenue by 41.1%. On revenue the two split: Knowledge Marine grew and Dredging Corporation shrank by 0.2%. What explains each is what the companies said, below; the figures alone do not say why.</p><h3>What the companies said</h3><p>Dredging Corporation of India's results of 10 Nov 2026, as FinLit's report of 11 Dec 2026 recorded them, gave revenue of ₹211.3 Cr and a profit of ₹7.3 Cr against the ₹34.2 Cr loss of a year earlier; FinLit's report described it as a return to profit. For Knowledge Marine &amp; Engineering Works, its chief executive told investors on 26 Aug 2026 that its dredging capabilities \"span trailing suction hopper dredgers, cutter suction dredgers, self-propelled grab dredgers, backhoe dredgers and hopper barges\", and that it had completed a capital dredging assignment at Jawaharlal Nehru Port Authority and maintenance dredging at Pondicherry Port.</p><h3>The pattern across the year</h3><p>Dredging Corporation of India's five stored quarters show a seasonal shape, history only: Jan–Mar 2026 was by far the strongest, with revenue of ₹478.2 Cr and an operating margin of 29.9%, and Jul–Sep was the weakest in both years, ₹211.8 Cr in 2025 and ₹211.3 Cr in 2026. Its annual report names cyclones, rough seas and the monsoon among the things that disrupt dredging schedules. Five quarters are too few to call it a rule.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dredging Corporation of India, five quarters (₹ Cr; FinLit results data)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">211.8</td><td class=\"kd-r\">24.9</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">1.3</td><td class=\"kd-r\"><span class=\"kd-dn\">−34.2</span></td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">276.1</td><td class=\"kd-r\">32.9</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\"><span class=\"kd-dn\">−24.6</span></td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">478.2</td><td class=\"kd-r\">142.9</td><td class=\"kd-r\">29.9%</td><td class=\"kd-r\">1.9</td><td class=\"kd-r\">86.9</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">355.4</td><td class=\"kd-r\">61.9</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">1.0</td><td class=\"kd-r\">11.2</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">211.3</td><td class=\"kd-r\">41.1</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">0.6</td><td class=\"kd-r\">7.3</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 424
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Knowledge Marine & Engineering Works is worth ₹<span class=\"lv\" data-lv=\"c:KMEW:market_cap:0g\">9,046</span> Cr and Dredging Corporation of India ₹<span class=\"lv\" data-lv=\"c:DREDGECORP:market_cap:0g\">2,057</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The larger by value is the smaller by revenue (prices of 21 Dec 2026).",
+   "body_html": "<p>The peer set is the two listed companies, side by side on FinLit's ratios. They are opposites on most measures. Knowledge Marine &amp; Engineering Works has grown sales by 50.4% a year over FinLit's period, earns an operating margin of 43.7% and a return on equity of 17.0%, and carries debt of 0.34 times its equity. Dredging Corporation of India has grown sales by 9.6% a year, earns an operating margin of 10.2% and a return on equity of 6.5%, and carries debt of 0.98 times its equity. The market prices the difference: Knowledge Marine trades at <span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span> times its book value and Dredging Corporation at <span class=\"lv\" data-lv=\"c:DREDGECORP:pb:1\">1.7</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p><p>Share of value has moved toward the private company over the year. Knowledge Marine's price <span class=\"lv\" data-lv=\"w:c:KMEW:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KMEW:return_1y:1\">105.9</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, while Dredging Corporation's <span class=\"lv\" data-lv=\"w:c:DREDGECORP:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:DREDGECORP:return_1y:1\">22.0</span>%, and Knowledge Marine's share of the listed value stands at <span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>%. On revenue the order is the other way: Dredging Corporation took in ₹211.3 Cr in Jul–Sep 2026 against Knowledge Marine's ₹71 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed dredgers side by side (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Sales growth a year</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KMEW\">Knowledge Marine &amp; Engineering Works</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KMEW:market_cap:0g\">9,046</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span></td><td class=\"kd-r\">17.0%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">43.7%</td><td class=\"kd-r\">50.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+<span class=\"lv\" data-lv=\"c:KMEW:return_1y:1\">105.9</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREDGECORP\">Dredging Corporation of India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DREDGECORP:market_cap:0g\">2,057</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DREDGECORP:share_of_value_pct:1\">18.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DREDGECORP:pe_ttm:1\">25.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DREDGECORP:pb:1\">1.7</span></td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">6.9%</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:DREDGECORP:return_1y:1\">22.0</span>%</span></td></tr></tbody></table></div><h3>The unlisted players</h3><p>The dredgers outside the listed pair that FinLit can name from allowed sources are all inside Knowledge Marine &amp; Engineering Works: Indian Ports Dredging and Knowledge Infra Ports, two dredging subsidiaries its board voted on 30 Jan 2026 to merge into the parent; Knowledge Shipyard, its shipbuilding subsidiary; KMEW Offshore, an associate that owns and charters port craft; and Knowledge Dredging Co. in Bahrain, which quarries and mines sand. Their results are inside Knowledge Marine's consolidated figures, and their own audited statements are published only on the parent's website, so FinLit gives no separate figure for them. Infomerics, the rating agency this report could read, publishes no rationale for a dredging company. The port-owned and departmental dredgers of the Inland Waterways Authority and the ports are not companies.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 310
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India's operating margin went 14.7%, 15.0%, 21.6%, 12.2% and 20.5% over FY22 to FY26; its net profit was ₹5 Cr in FY26 after a ₹27 Cr loss.",
+   "body_html": "<p>Five years of Dredging Corporation of India's results, the only five-year record FinLit holds in the sub-industry, show a business whose operating margin swings widely and whose net profit stays thin. Revenue rose from ₹799 Cr in FY22 to ₹1,165 Cr in FY23, fell to ₹946 Cr in FY24, and recovered to ₹1,142 Cr in FY25 and ₹1,208 Cr in FY26, a growth of 10.9% a year over the four years. Operating profit went ₹118 Cr, ₹175 Cr, ₹204 Cr, ₹140 Cr and ₹248 Cr. Net profit attributable to shareholders went ₹3 Cr, ₹13 Cr, ₹36 Cr, a loss of ₹27 Cr and ₹5 Cr.</p><h3>The last five quarters</h3><p>Its operating margin was 11.8% in Jul–Sep 2025 and 11.9% in Oct–Dec 2025, both quarters ending in a loss, then 29.9% in Jan–Mar 2026, 17.4% in Apr–Jun 2026 and 19.5% in Jul–Sep 2026, all three in profit. The last four quarters' profit, ₹80.83 Cr, is what its P/E is worked on.</p><h3>Who sets prices</h3><p>The port sets the terms. Under the 2021 guidelines a port works out its own estimate, dredger by dredger, and either tenders the job or, for a port-owned dredging company, nominates it at a price found by competitive market discovery for the same quality and conditions. The history shows margins moving with years rather than holding: Dredging Corporation's margin fell from 21.6% in FY24 to 12.2% in FY25 and came back to 20.5% in FY26, while revenue moved far less. The data do not say what moved them, and the report does not guess. Knowledge Marine's operating margin of 43.7% in FinLit's latest ratios is of a different business mix, with chartering and shipbuilding beside dredging.</p><h3>What keeps new players out</h3><p>Three things stand at the door. First, experience: to bid for a major port's dredging job, the 2021 guidelines ask for similar works completed in the last seven years, three each worth at least 40% of the estimated cost, two worth at least 50%, or one worth at least 80%, and an average yearly turnover over the last 3 years of at least 30% of the estimated cost. Second, the fleet: the 12,000 cubic metre hopper dredger Dredging Corporation has on order costs 104.59 million euros, though the guidelines let bidders charter or hire dredgers instead of owning them. Third, clearance: dredging projects need the security clearance of bidders that the Cabinet Committee on Security approved on 10 Nov 2017. The guidelines also say pre-qualification should not be so stringent that it restricts potential Indian bidders.</p><h3>Fuel, crews and moving the dredger</h3><p>The costs that move margins are the guidelines' cost items: fuel and lube oil, manning, insurance at 1.6% of the dredger's depreciation and interest, and mobilisation, set at 10% of a capital job's cost and 7.5% of a maintenance job's. Dredging Corporation's annual report says fuel is one of its largest costs, that it signed a five-year fuel supply agreement with Indian Oil in 2025-26, and that experienced dredging crews and marine engineers are scarce across the industry. FinLit's results data hold no split of these costs, so no share is given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dredging Corporation of India, five years (₹ Cr; FinLit results data)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">799</td><td class=\"kd-r\">118</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">3</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,165</td><td class=\"kd-r\">175</td><td class=\"kd-r\">15.0%</td><td class=\"kd-r\">13</td></tr><tr><td>FY24</td><td class=\"kd-r\">946</td><td class=\"kd-r\">204</td><td class=\"kd-r\">21.6%</td><td class=\"kd-r\">36</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,142</td><td class=\"kd-r\">140</td><td class=\"kd-r\">12.2%</td><td class=\"kd-r\"><span class=\"kd-dn\">−27</span></td></tr><tr><td>FY26</td><td class=\"kd-r\">1,208</td><td class=\"kd-r\">248</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\">5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 518
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India's borrowings rose from ₹135.0 Cr to ₹1,087.5 Cr between 31 Mar 2022 and 31 Mar 2026, by FinLit's stored financials, while its new dredger was under construction.",
+   "body_html": "<p>A dredging company's balance sheet is mostly ships. Dredgers are bought with debt and equity and paid back over decades of work, which is why the two companies' debt and returns say more than their quarterly profit. Dredging Corporation of India carries debt of 0.98 times its equity, earns a return on equity of 6.5% and a return on capital employed of 6.9%. Knowledge Marine &amp; Engineering Works carries debt of 0.34 times its equity and earns 17.0% on equity and 15.8% on capital employed. The median debt to equity across the 2 companies worth ₹100 Cr or more is 0.7.</p><h3>What they are spending</h3><p>Dredging Corporation of India's big project is a 12,000 cubic metre trailing suction hopper dredger being built at Cochin Shipyard under the Atmanirbhar Bharat programme. The agreement was signed on 17 Mar 2022, the contract took effect on 14 Nov 2022 with a delivery period of 34 months, and the cost is 104.59 million euros, by the Ministry's annual report for 2025-26. The dredger, named Godavari, was launched on 18 Oct 2025. The company's own annual report says it plans to acquire 11 new dredgers over the next five years and to order a second dredger of the same size in 2026-27. Knowledge Marine &amp; Engineering Works is building a shipyard at Saphale, which its chief executive said would build vessels for others and for its own fleet. FinLit's stored cash flow gives Dredging Corporation's capex only for FY22, ₹111.3 Cr or 13.9% of revenue: for FY23 to FY26 the stored capex line is nil beside investing outflows of ₹290.1 Cr to ₹477.0 Cr, so it is not stated and no capex or free cash flow is given for those years. What the stored statements do show is the build-up on the balance sheet: capital work in progress rose from ₹31.0 Cr at 31 Mar 2024 to ₹583.5 Cr at 31 Mar 2025 and ₹894.5 Cr at 31 Mar 2026, the years in which the new dredger was under construction, while the fixed assets in use fell from ₹1,580.4 Cr at 31 Mar 2022 to ₹1,206.9 Cr as the existing fleet was depreciated. Knowledge Marine &amp; Engineering Works has no stored statements, so its spending on the shipyard and vessels is not shown.</p><h3>Debt and cash in the stored statements</h3><p>FinLit's stored financials, consolidated, hold Dredging Corporation of India's balance sheet and cash flow for FY22 to FY26; Knowledge Marine &amp; Engineering Works has none stored, so the figures below are for the state dredger alone. Its borrowings rose from ₹135.0 Cr at 31 Mar 2022 to ₹1,087.5 Cr at 31 Mar 2026, and its net debt against cash (borrowings less cash; current investments are not in the stored balance sheet) from ₹41.4 Cr to ₹944.6 Cr. Equity moved the other way, from ₹1,400.3 Cr to ₹1,230.3 Cr. Financing brought in ₹362.9 Cr in FY25 and ₹320.9 Cr in FY26, as investing took out ₹477.0 Cr and ₹368.1 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dredging Corporation of India's balance sheet, 31 Mar 2022 to 31 Mar 2026 (₹ Cr, FinLit's stored financials, consolidated)</caption><thead><tr><th>Line</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th></tr></thead><tbody><tr><td>Borrowings</td><td>135.0</td><td>262.2</td><td>426.4</td><td>922.9</td><td>1,087.5</td></tr><tr><td>Cash</td><td>93.6</td><td>31.0</td><td>49.8</td><td>47.7</td><td>142.9</td></tr><tr><td>Net debt against cash</td><td>41.4</td><td>231.2</td><td>376.6</td><td>875.2</td><td>944.6</td></tr><tr><td>Equity</td><td>1,400.3</td><td>1,422.6</td><td>1,263.6</td><td>1,221.5</td><td>1,230.3</td></tr><tr><td>Fixed assets</td><td>1,580.4</td><td>1,526.2</td><td>1,438.5</td><td>1,342.7</td><td>1,206.9</td></tr><tr><td>Capital work in progress</td><td>30.3</td><td>4.7</td><td>31.0</td><td>583.5</td><td>894.5</td></tr><tr><td>Receivables</td><td>209.9</td><td>339.5</td><td>175.1</td><td>252.3</td><td>235.9</td></tr><tr><td>Inventories</td><td>159.8</td><td>135.6</td><td>116.7</td><td>134.1</td><td>176.3</td></tr><tr><td>Receivable days</td><td>96</td><td>106</td><td>68</td><td>81</td><td>71</td></tr><tr><td>Inventory days</td><td>73</td><td>42</td><td>45</td><td>43</td><td>53</td></tr></tbody></table></div><h3>Working capital and cash conversion</h3><p>A dredger is paid by port authorities against work done, so receivables are its main working capital. Dredging Corporation's receivables were ₹235.9 Cr at 31 Mar 2026, 71 days of revenue, against 106 days in FY23; its inventories were ₹176.3 Cr, 53 days. Its cash from operations was positive in all five years, from ₹112.0 Cr in FY25 to ₹293.6 Cr in FY22, and far above its net profit, ₹142.4 Cr in FY26 against ₹5 Cr Profit is struck after depreciation, a charge that uses no cash and is large for a fleet owner with ₹1,206.9 Cr of fixed assets; FinLit's stored cash flow does not split the difference. Measured against so small a profit, the cash conversion ratio is no guide (2,997.9% in FY26), and it is not worked out for FY25, a loss year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dredging Corporation of India's cash flow, FY22 to FY26 (₹ Cr, FinLit's stored financials, consolidated)</caption><thead><tr><th>Line</th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th><th>FY26</th></tr></thead><tbody><tr><td>Net profit</td><td>3</td><td>13</td><td>36</td><td>−27</td><td>5</td></tr><tr><td>Cash from operations</td><td>293.6</td><td>140.0</td><td>190.7</td><td>112.0</td><td>142.4</td></tr><tr><td>Investing cash flow</td><td>−89.3</td><td>−336.5</td><td>−290.1</td><td>−477.0</td><td>−368.1</td></tr><tr><td>Financing cash flow</td><td>−158.8</td><td>−37.5</td><td>118.2</td><td>362.9</td><td>320.9</td></tr><tr><td>Capex</td><td>111.3 (13.9% of revenue)</td><td>not stated</td><td>not stated</td><td>not stated</td><td>not stated</td></tr><tr><td>Free cash flow</td><td>182.2</td><td>not stated</td><td>not stated</td><td>not stated</td><td>not stated</td></tr></tbody></table></div><h3>Currency and interest rates</h3><p>The new dredger is priced in euros, 104.59 million of them, so Dredging Corporation's cost in rupees moves with the euro until the last instalment is paid; ten instalments had been paid by 31 Dec 2025, the Ministry says. Its annual report also names its reliance on imported spare parts and equipment, which exposes it to foreign exchange swings. Interest rates bear most on the more indebted of the two: Dredging Corporation's debt is 0.98 times its equity against Knowledge Marine's 0.34, and its stored borrowings were ₹1,087.5 Cr at 31 Mar 2026.</p><h3>The industry's KPIs and where FinLit stands</h3><p>The measures a dredging company is judged by are its order book, the days its dredgers work, the quantity dredged and its headcount. FinLit's KPI registry, which reads such measures from filings with their documents, does not cover dredging yet, so the table marks each as not read rather than zero.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands (Dredging, 22 Dec 2026)</caption><thead><tr><th>Company</th><th>Order book</th><th>Dredger days worked</th><th>Quantity dredged</th><th>Headcount</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREDGECORP\">Dredging Corporation of India</a></td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KMEW\">Knowledge Marine &amp; Engineering Works</a></td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Dredging yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KMEW\">Knowledge Marine &amp; Engineering Works</a></td><td class=\"kd-r\">0.34</td><td class=\"kd-r\">17.0%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">43.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DREDGECORP\">Dredging Corporation of India</a></td><td class=\"kd-r\">0.98</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">6.9%</td><td class=\"kd-r\">10.2%</td></tr><tr><td><b>Median, 2 companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><b>0.7</b></td><td class=\"kd-r\"><b>11.7%</b></td><td class=\"kd-r\"><b>11.3%</b></td><td class=\"kd-r\"><b>26.9%</b></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 790
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Capital dredging was 18.60 million cubic metres in 2017-18 and 1.00 million in 2019-20; deeper ports, waterways, new dredgers and reuse of dredged soil drive the work.",
+   "body_html": "<p>Dredging follows port building, and port building comes in waves. In the guidelines' table capital dredging was 18.60 million cubic metres in 2017-18, 1.20 million in 2018-19 and 1.00 million in 2019-20, while maintenance dredging at major ports kept rising, from 59.58 million to 77.40 million. Dredging Corporation of India's revenue shows the same lumpiness at company level: up to ₹1,165 Cr in FY23, down to ₹946 Cr in FY24, up to ₹1,208 Cr by FY26. These are the past cycle's figures, not a guide to the next.</p><h3>Bigger ships, deeper channels</h3><p>The guidelines start from ship size: larger ships carry cargo more cheaply and with less carbon, so ports deepen and widen channels to receive them, and every capital dredging job then adds to the maintenance dredging needed to hold the new depth. Jawaharlal Nehru Port's capital dredging of 17.50 million cubic metres in 2017-18 is the table's example; it did no maintenance dredging that year while the capital work ran. The 12 major ports handled 672.98 million tonnes of cargo in Apr–Dec 2025, 8.22% more than a year earlier, by the Ministry's annual report.</p><h3>Rivers opened for cargo</h3><p>Waterways add a second market. The Jal Marg Vikas Project on National Waterway-1, whose cost was revised to ₹4,600.58 Cr in November 2025, includes fairway development over 1,390 km from Haldia to Varanasi. In the Northeast the Ministry lists an investment of ₹1,665 Cr across 20 national waterways, with Dredging Corporation dredging the 108 km and 147 km stretches of the Brahmaputra between the Bangladesh border, Jogighopa and Pandu. River work needs smaller, shallow-draught dredgers, which both companies list among their services.</p><h3>New dredgers built in India</h3><p>The fleet is being renewed in Indian yards. Cochin Shipyard's order book of 46 vessels in December 2025 included the trailing suction hopper dredger for Dredging Corporation, its first dredger of that kind; the Ministry's annual report lists dredgers among the specialised vessels private yards can build. Knowledge Marine &amp; Engineering Works said on 26 Aug 2026 that its project portfolio includes cutter suction dredgers and that its Saphale yard would build dredgers and other craft. An Indian-built fleet changes who earns from a dredging programme: part of it stays with the shipyards.</p><h3>Dredged soil as a product</h3><p>The Ministry's addendum of 16 Mar 2023 to the 2021 guidelines asks major ports and the Inland Waterways Authority to write the reuse of dredged material into dredging contracts, quoting both the dredging cost and the value of the material, which it calls 'Waste to Wealth'. Uses it lists include construction fill, earthwork, environmental enhancement and agriculture. Dredging Corporation's annual report counts beach nourishment and reclamation among its services, and the guidelines already ask that recycling of dredged material be included in bid documents. Online dredging monitoring is among the tools the national technology centre for ports shows in the Ministry's report.</p><h3>Mergers inside the private group</h3><p>Knowledge Marine &amp; Engineering Works' board approved on 30 Jan 2026 a scheme to amalgamate two subsidiaries, Indian Ports Dredging and Knowledge Infra Ports, into the parent with an appointed date of 1 Apr 2025, issuing no new shares because the parent holds all their shares. On 2 Dec 2026 the Mumbai bench of the National Company Law Tribunal dispensed with the shareholder and creditor meetings for the scheme. The scheme remains subject to the tribunal's approval, the board's statement said.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 563
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Ministry's dredging rules run from the policy of 12 Feb 2007, with a 10% right of first refusal for Indian-flag dredgers, to the 2021 guidelines and their addendum of 16 Mar 2023.",
+   "body_html": "<p>Dredging at India's major ports is governed less by law than by the Ministry of Ports, Shipping and Waterways' own guidelines, which the ports must follow when they plan, estimate and award dredging. Four documents mark how the rules moved.</p><h3>From first refusal to nomination</h3><p>The dredging policy the Ministry issued on 12 Feb 2007, for three years from 1 Apr 2007, made every major port invite open competitive bids, gave Indian companies owning Indian-flag dredgers, Dredging Corporation of India among them, the right of first refusal if their rate was within 10% of the lowest valid offer, and kept the government's right to assign any contract to Dredging Corporation on nomination in the public interest. The Dredging Guidelines of August 2016 followed. The 2021 guidelines, issued by the Ministry's letter of 18 Jun 2021, replace both. They note that Dredging Corporation was disinvested and its majority shares sold, and they let a major port award work on nomination to a dredging company the port controls, at a competitively discovered market price, while keeping the Ministry's right to assign work in the public interest to a port-owned dredging company. Four major ports own Dredging Corporation's promoter stake, so the nomination route is open to it.</p><h3>Process, clearance and the environment</h3><p>The 2021 guidelines also ask ports to engage a project management consultant for capital projects of about ₹100 Cr or more, to use separate agencies for consultancy and third-party surveys, to publish past projects' technical and financial details, and to follow the Cabinet Committee on Security's security clearance guidelines of 10 Nov 2017 for bidders. Their chapter 5 is an environmental code for dredging and dredged material, which the addendum of 16 Mar 2023 extends to reuse.</p><h3>Programmes that pay for dredging</h3><p>Two central programmes in the Ministry's annual report touch the sub-industry directly. The Jal Marg Vikas Project on the Ganga, approved in 2018 with World Bank support, was revised to ₹4,600.58 Cr in November 2025 with completion due by 30 Jun 2026, and pays for fairway dredging. The Green Tug Transition Programme proposes 16 green harbour tugs in its first phase for the major ports, a market for builders and charterers of harbour craft such as Knowledge Marine. FinLit did not find the current GST rate for dredging on an official page it could read; the method says so.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dredging rules and measures (Ministry of Ports, Shipping and Waterways)</caption><thead><tr><th>Measure</th><th>Date</th><th>What it does</th><th>Who it affects</th></tr></thead><tbody><tr><td>Dredging policy for major ports</td><td>12 Feb 2007 (from 1 Apr 2007)</td><td>Open bids; 10% right of first refusal for Indian-flag dredgers; nomination to DCI in the public interest</td><td>Major ports, Dredging Corporation, Indian dredger owners</td></tr><tr><td>Security clearance guidelines for PPP and dredging projects</td><td>10 Nov 2017 (CCS)</td><td>Security clearance of bidders</td><td>All bidders, foreign ones included</td></tr><tr><td>Dredging Guidelines for Major Ports</td><td>18 Jun 2021</td><td>Nomination to port-owned dredger at market price; PMC for jobs of about ₹100 Cr or more; pre-qualification rules</td><td>Major ports, both listed dredgers</td></tr><tr><td>Addendum on dredged material</td><td>16 Mar 2023</td><td>Reuse of dredged material written into contracts</td><td>Major ports, Inland Waterways Authority, contractors</td></tr><tr><td>Jal Marg Vikas Project, revised</td><td>Nov 2025</td><td>Cost ₹4,600.58 Cr; fairway works on 1,390 km of NW-1</td><td>River dredging contractors</td></tr><tr><td>Green Tug Transition Programme</td><td>2025-26</td><td>16 green harbour tugs in phase I</td><td>Builders and charterers of harbour craft</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 391
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India trades at <span class=\"lv\" data-lv=\"c:DREDGECORP:pe_ttm:1\">25.4</span> times its last four quarters' profit and <span class=\"lv\" data-lv=\"c:DREDGECORP:pb:1\">1.7</span> times book; Knowledge Marine & Engineering Works at <span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span> times book on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p>Valuation here is two companies. The median P/E across the companies worth ₹100 Cr or more with four quarters of profit stored is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">25.4</span>×, and it is one company's figure: Dredging Corporation of India's, on its ₹80.83 Cr of profit over Oct–Dec 2025 to Jul–Sep 2026. Knowledge Marine &amp; Engineering Works has no four quarters of results stored in FinLit's data, so FinLit quotes no P/E for it. On book value the two are far apart: Knowledge Marine at <span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span> times and Dredging Corporation at <span class=\"lv\" data-lv=\"c:DREDGECORP:pb:1\">1.7</span> times, with the median P/B across the 2 at <span class=\"lv\" data-lv=\"a:median_pb:1\">6.2</span>×. Neither paid a dividend in FinLit's data; the median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p>The gap lines up with the companies' growth and returns rather than their size: Knowledge Marine has grown sales by 50.4% a year in FinLit's period and earns 17.0% on equity, Dredging Corporation 9.6% and 6.5%. FinLit describes the gap; it does not judge it.</p><h3>The year's moves</h3><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, Knowledge Marine's price <span class=\"lv\" data-lv=\"w:c:KMEW:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KMEW:return_1y:1\">105.9</span>% and Dredging Corporation's <span class=\"lv\" data-lv=\"w:c:DREDGECORP:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:DREDGECORP:return_1y:1\">22.0</span>%; <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies rose. The median one-year move across the 2 is <span class=\"lv\" data-lv=\"a:median_return_1y:1\">41.9</span>%. Over six months the two moved <span class=\"lv\" data-lv=\"c:KMEW:ret_6m:1\">73.0</span>% and <span class=\"lv\" data-lv=\"c:DREDGECORP:ret_6m:1\">35.4</span>%, and Knowledge Marine stands <span class=\"lv\" data-lv=\"c:KMEW:pct_from_high:1\">7.7</span>% below its highest price of the past year against Dredging Corporation's <span class=\"lv\" data-lv=\"c:DREDGECORP:pct_from_high:1\">42.8</span>%.</p><h3>Who owns them</h3><p>Dredging Corporation of India's promoters held 73.47% at 30 Sep 2026, unchanged on the quarter; the Ministry's annual report says the company is owned by four major ports, Visakhapatnam, Jawaharlal Nehru, Paradip and Deendayal. Foreign institutions held 0.75%, down from 1.03% in Jun 2026; domestic institutions (mutual funds, insurers, banks and pension funds together) 7.46%, up from 6.67%; and retail and other holders 18.28%, down from 18.79%. None of the promoter shares was pledged. Knowledge Marine &amp; Engineering Works has no shareholding filing in FinLit's data yet, so its holders are not given.</p><h3>Foreign money in the wider sector</h3><p>NSDL reports foreign portfolio flows by sector only, so the nearest figure is the Services sector's, of which dredging is a small part. Foreign investors put a net ₹4,517 Cr into Services shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in five and selling in one: a net ₹2,152 Cr went out in 1–15 Dec 2026. Their Services holdings were worth ₹1,99,533 Cr on 15 Dec 2026. These are not dredging's own figures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 407
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Dredging Corporation of India's operating margin fell from 21.6% in FY24 to 12.2% in FY25; port orders, an ageing fleet, fuel, weather and a narrow listed base carry the risks.",
+   "body_html": "<p>The risks below are those the companies' own filings and the Ministry's documents name, matched to the figures that show who is most exposed.</p><h3>Fewer port orders, or orders opened up</h3><p>Most dredging is bought by port authorities and government programmes, and Dredging Corporation of India's annual report names that concentration as a weakness. Its access to nomination comes from its port owners under the 2021 guidelines, which also urge open bidding and a level field for new entrants. A shift in either direction shows first in revenue: Dredging Corporation's fell from ₹1,165 Cr in FY23 to ₹946 Cr in FY24. Dredging Corporation, with nearly all its work from ports, is the more exposed of the two.</p><h3>An ageing fleet</h3><p>Dredging Corporation's annual report lists an ageing fleet and long replacement cycles among its weaknesses and puts its lower capacity use in 2025-26 down to dry-docking and ageing dredgers. Its replacement, the 12,000 cubic metre hopper dredger at Cochin Shipyard, costs 104.59 million euros, and the Ministry and the company give different dates for its delivery. Until new dredgers join, its operating margin, 11.8% to 29.9% across the last five quarters, carries the risk of more days in dock.</p><h3>Fuel and currency</h3><p>Fuel and lube oil are one of the seven cost items in the guidelines' estimate and, Dredging Corporation says, one of its largest costs; any sustained rise in fuel prices would press margins, its annual report says. The euro price of the new dredger and imported spare parts add currency risk. Dredging Corporation's thin net profit, ₹5 Cr in FY26 on ₹1,208 Cr of revenue, leaves little room for either.</p><h3>Weather and execution</h3><p>Cyclones, rough seas and the monsoon interrupt dredging, and delays in approvals, environmental clearances or public spending delay orders, Dredging Corporation's annual report says. The quarterly record shows the swings: its revenue ran from ₹211.3 Cr to ₹478.2 Cr across the last five quarters. Disputes over soil data and quantities are the guidelines' own list of what goes wrong on site.</p><h3>A narrow listed base and the rules on the environment</h3><p>With <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, one company's news moves the whole sub-industry: Knowledge Marine &amp; Engineering Works is <span class=\"lv\" data-lv=\"c:KMEW:share_of_value_pct:1\">81.5</span>% of the value and its price <span class=\"lv\" data-lv=\"w:c:KMEW:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KMEW:return_1y:1\">105.9</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. On the environment, the 2021 guidelines' chapter 5 sets a code for dredging and dredged material, and the Ministry launched a Green Port Performance Index under its Harit Sagar guidelines in October 2025. Dredging Corporation's annual report for 2025-26 carries a Business Responsibility and Sustainability Report; Knowledge Marine's annual report for 2024-25, which FinLit read, carries none. FinLit does not yet hold their emission or safety measures with their years.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 452
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027; the delivery of Dredging Corporation's 104.59-million-euro dredger is the fleet event to watch.",
+   "body_html": "<p>The dates and numbers below will show where the sub-industry is heading. None is a forecast.</p><p>The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Dredging Corporation of India stays in profit in a quarter that ended in a loss of ₹24.6 Cr a year earlier, and whether its operating margin holds near the 19.5% of Jul–Sep 2026. They will also give FinLit a stored quarter for Knowledge Marine &amp; Engineering Works, and with four such quarters its P/E. The Union Budget on 1 Feb 2027 sets the Ministry's spending on ports and waterways. The new dredger's delivery, the tribunal's decision on Knowledge Marine's scheme of amalgamation, the quarterly shareholding filings and NSDL's fortnightly sector flows complete the list.</p><p>Two company steps would show in filings first. Dredging Corporation's annual report says it is committed to placing the order for a second 12,000 cubic metre hopper dredger in 2026-27 and proposes a rights issue to pay for larger vessels; either would change its debt of 0.98 times equity. On the waterways, the Ministry's annual report gave 30 Jun 2026 as the completion date of the Jal Marg Vikas works; FinLit has not read a later status, so the next report from the Ministry or the Inland Waterways Authority is the place to check it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch (dates as published)</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Dredging Corporation's profit after a ₹24.6 Cr loss a year earlier; Knowledge Marine's first stored quarter</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget 2027-28</td><td>Spending on ports, waterways and dredging programmes</td><td>1 Feb 2027</td></tr><tr><td>Delivery of DCI Dredge Godavari</td><td>A 12,000 m³ dredger costing 104.59 million euros joins the fleet</td><td>Dates differ: the Ministry said by April 2026; the company expects it in 2026-27</td></tr><tr><td>Tribunal's decision on Knowledge Marine's scheme</td><td>Two dredging subsidiaries fold into the listed parent</td><td>After the order of 2 Dec 2026</td></tr><tr><td>Shareholding filings</td><td>Dredging Corporation's institutional holders; Knowledge Marine's first filing in FinLit's data</td><td>Quarterly</td></tr><tr><td>NSDL sector flows</td><td>Foreign money into Services shares</td><td>Fortnightly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 217
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Both listed dredgers are profiled, with five unlisted subsidiaries and associates of Knowledge Marine; Dredging Corporation of India's Jul–Sep 2026 revenue was ₹211.3 Cr, Knowledge Marine's ₹71 Cr.",
+   "body_html": "<p>Every company of the sub-industry is profiled: the two listed companies first, each ending with a link to its company page, then the unlisted subsidiaries and associate FinLit can name, each ending with a link to its source.</p><h3>Dredging Corporation of India</h3><p>The state dredger, owned by four major ports (Visakhapatnam, Jawaharlal Nehru, Paradip and Deendayal), which hold 73.47% of its shares. It dredges port channels for the major ports and the Navy, works on inland waterways and offers project management consultancy; the Ministry says it has served the maritime sector for 49 years. In Jul–Sep 2026 it took in ₹211.3 Cr of revenue, 0.2% less than a year earlier, and made ₹7.3 Cr of profit against a ₹34.2 Cr loss. It is worth ₹<span class=\"lv\" data-lv=\"c:DREDGECORP:market_cap:0g\">2,057</span> Cr, trades at <span class=\"lv\" data-lv=\"c:DREDGECORP:pe_ttm:1\">25.4</span> times its last four quarters' profit, and carries debt of 0.98 times its equity. <a class=\"kd-lk2\" href=\"/stocks/DREDGECORP\">Dredging Corporation of India company report</a></p><h4>Its fleet and its work</h4><p>Its annual report for 2025-26 lists 10 trailing suction hopper dredgers, one cutter suction dredger, one backhoe dredger and one inland cutter suction dredger, with survey launches and a multicat. Its key strengths, it says, are its port owners, which give it steady access to maintenance contracts, a long track record and one of the country's largest dredging fleets; its weaknesses an ageing fleet, dependence on fuel and imported spares, scarce crews and work concentrated in government projects. Its five-year record is in Profitability and margins: revenue from ₹799 Cr in FY22 to ₹1,208 Cr in FY26.</p><h4>Where it is heading, in its own words</h4><p>The annual report sets out plans to induct 11 new dredgers over five years, to take on inland dredging and the desilting of dams and reservoirs, and to enter submarine cable trenching, offshore wind support and overseas projects, and it proposes a rights issue to pay for larger vessels. These are the company's plans as written, not FinLit's expectations.</p><h3>Knowledge Marine &amp; Engineering Works</h3><p>A private Mumbai company incorporated in 2015 that dredges, charters harbour craft and builds vessels, with work at Indian ports and in Myanmar and Bahrain, its annual report for 2024-25 says. Dredging is its core segment, its chief executive said on 26 Aug 2026, with a fleet of hopper, cutter suction, grab and backhoe dredgers and hopper barges. In Jul–Sep 2026 it reported revenue of ₹71 Cr, up 41.1%, and profit of ₹19 Cr, up 71.6%. It is worth ₹<span class=\"lv\" data-lv=\"c:KMEW:market_cap:0g\">9,046</span> Cr, <span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span> times its book value, and its price rose <span class=\"lv\" data-lv=\"c:KMEW:return_1y:1\">105.9</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/KMEW\">Knowledge Marine &amp; Engineering Works company report</a></p><h4>Three businesses</h4><p>Beside dredging, it charters tug, mooring, pilot, patrol and survey boats, much of it on multiyear contracts with ports and maritime authorities, and it is moving into green craft. Its third business is shipbuilding: the Saphale yard is being developed in phases, and in the quarter to June 2026 it won an Inland Waterways Authority contract to design and build hybrid-electric passenger ferries there, which the company tied to the government's Harit Nauka mission for cleaner inland vessels.</p><h4>What stands out</h4><p>It is the larger of the two by value and the smaller by revenue (prices of 21 Dec 2026), with the higher margin, growth and return on equity, and the lower debt, in FinLit's ratios. Its quarters are not yet stored in FinLit's data, which is why no P/E or quarter sum includes it. Its group is being simplified: two dredging subsidiaries are folding into the parent.</p><h3>Indian Ports Dredging Private Limited (unlisted)</h3><p>A dredging subsidiary of Knowledge Marine &amp; Engineering Works, incorporated in Maharashtra on 20 Mar 2017. On 30 Jan 2026 the parent's board approved a scheme to amalgamate it into the parent, and on 2 Dec 2026 the National Company Law Tribunal's Mumbai bench dispensed with its shareholder and creditor meetings for the scheme. Its results are inside the parent's, so it is in no sum here. <a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/he-order-dated-december-02-2026-of-honble-tribunal.pdf\">Tribunal order of 2 Dec 2026, on Knowledge Marine's website</a></p><h3>Knowledge Infra Ports Private Limited (unlisted)</h3><p>A second dredging subsidiary of Knowledge Marine &amp; Engineering Works, named in the same scheme of amalgamation of 30 Jan 2026 and the same tribunal order. Knowledge Marine's annual report for 2024-25 describes it as engaged in the business of dredging. Like Indian Ports Dredging, its figures are inside the parent's consolidated results. <a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/30-01-2026-bm-outcome-approval-of-scheme-of-merger.pdf\">Board outcome of 30 Jan 2026, on Knowledge Marine's website</a></p><h3>Knowledge Shipyard Private Limited (unlisted)</h3><p>Formerly Kamal Marine &amp; Engineering Works, the group's shipbuilding subsidiary, engaged in building, repairing and refitting ships, Knowledge Marine's annual report for 2024-25 says. Its chief executive told investors on 26 Aug 2026 that the parent places work with it for green tugs and patrol boats, an intercompany order book that the parent leaves out of its own. Its audited statements for 2025-26 are published by the parent. <a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/kspl-25-26-website-rev.pdf\">Audited statements for 2025-26, on Knowledge Marine's website</a></p><h3>KMEW Offshore Private Limited (unlisted)</h3><p>An associate of Knowledge Marine &amp; Engineering Works, an equal joint venture with Kamal Marine &amp; Engineering Works, that owns, operates and charters port ancillary crafts, by Knowledge Marine's annual report for 2024-25. As an associate it is not consolidated line by line; the parent counts its share of the result. <a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/knowledge-marine-ar_080925.pdf\">Knowledge Marine annual report 2024-25</a></p><h3>Knowledge Dredging Co. W.L.L. (unlisted, Bahrain)</h3><p>A subsidiary of Knowledge Marine &amp; Engineering Works registered in Bahrain, engaged in quarrying and sand mining, the annual report for 2024-25 says; the report also names a sister company, Knowledge Marine Co. W.L.L., in the same business. These carry the group's work in Bahrain, one of the two foreign markets it names. <a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/knowledge-marine-ar_080925.pdf\">Knowledge Marine annual report 2024-25</a></p><h3>The two side by side</h3><p>One company is a port-owned fleet with a long record and thin profit; the other a private, faster-growing group whose value has run far ahead of its revenue. Dredging Corporation of India's Jul–Sep 2026 revenue of ₹211.3 Cr is the larger, against Knowledge Marine's ₹71 Cr, while Knowledge Marine's value is ₹<span class=\"lv\" data-lv=\"c:KMEW:market_cap:0g\">9,046</span> Cr against ₹<span class=\"lv\" data-lv=\"c:DREDGECORP:market_cap:0g\">2,057</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. No other listed company is classified in dredging, and none worth ₹10,000 Cr or more is left without a profile.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1023
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight answers, each with a figure: Dredging Corporation of India made ₹7.3 Cr of profit in Jul–Sep 2026, and about 20% of major-port dredging in 2017-19 was capital work.",
+   "body_html": "<details><summary>Who are the listed dredging companies?</summary><p>Dredging Corporation of India and Knowledge Marine &amp; Engineering Works, the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies FinLit classifies in Dredging. Together they are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">11,104</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and they are also the whole Engineering Services industry.</p></details><details><summary>What is the difference between maintenance and capital dredging?</summary><p>Maintenance dredging removes the silt that settles in a channel and goes on every year; capital dredging cuts new depth for bigger ships and is a one-time job. Of the 159.36 million cubic metres dredged at major ports in 2017-18 and 2018-19, about 20% was capital dredging.</p></details><details><summary>Which ports need the most dredging?</summary><p>In the Ministry's 2021 table Cochin silts fastest, about 22.20 million cubic metres a year, and dredged 25.00 million in 2019-20. Deendayal silts about 14.95 million and Kolkata about 11.10 million a year.</p></details><details><summary>How did Dredging Corporation of India do in Jul–Sep 2026?</summary><p>Its revenue was ₹211.3 Cr, 0.2% less than a year earlier, and it made a net profit attributable to shareholders of ₹7.3 Cr against a loss of ₹34.2 Cr. Its operating margin rose to 19.5% from 11.8%.</p></details><details><summary>Why is there no P/E for Knowledge Marine & Engineering Works?</summary><p>FinLit has no four quarters of its results stored yet, and the report's P/E is worked on the last four quarters' profit. Its P/B is <span class=\"lv\" data-lv=\"c:KMEW:pb:1\">10.7</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p></details><details><summary>Who owns Dredging Corporation of India?</summary><p>Four major ports, Visakhapatnam, Jawaharlal Nehru, Paradip and Deendayal, through a promoter stake of 73.47% at 30 Sep 2026. Domestic institutions held 7.46% and foreign institutions 0.75%.</p></details><details><summary>How are dredging contracts awarded?</summary><p>Under the Ministry's 2021 guidelines a major port either tenders the work or, if it controls a port-owned dredging company, nominates it at a competitively discovered market price. A bidder needs similar completed works, for example one worth at least 80% of the estimated cost, and turnover of at least 30% of it.</p></details><details><summary>What does a new dredger cost?</summary><p>The 12,000 cubic metre hopper dredger Cochin Shipyard is building for Dredging Corporation of India costs 104.59 million euros, under an agreement of 17 Mar 2022.</p></details><details><summary>How much debt does Dredging Corporation of India carry?</summary><p>Borrowings of ₹1,087.5 Cr at 31 Mar 2026 against cash of ₹142.9 Cr, so net debt against cash of ₹944.6 Cr, up from ₹41.4 Cr at 31 Mar 2022, by FinLit's stored financials, consolidated. Its cash from operations was ₹142.4 Cr in FY26. Knowledge Marine &amp; Engineering Works has no stored statements.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 413
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms explain this report, from siltation and the two kinds of dredging to hopper dredgers, nomination and beneficial use.",
+   "body_html": "<dl><dt>Maintenance dredging</dt><dd>Regular removal of the silt that settles in a channel, berth or basin, to keep its depth.</dd><dt>Capital dredging</dt><dd>Cutting virgin soil or rock to make a channel or basin deeper or wider; a one-time job.</dd><dt>Siltation</dt><dd>The sediment a river, tide or current deposits in a channel over a year.</dd><dt>Trailing suction hopper dredger (TSHD)</dt><dd>A ship that sucks sediment into its own hold while sailing, then dumps or pumps it out.</dd><dt>Cutter suction dredger (CSD)</dt><dd>A dredger that cuts hard soil with a rotating head and pumps it away through a pipe.</dd><dt>Backhoe dredger</dt><dd>A pontoon carrying a large excavator arm that digs the bed.</dd><dt>Nomination</dt><dd>Awarding a contract to a chosen company without open bidding, at a price set by market discovery.</dd><dt>Right of first refusal</dt><dd>A bidder's right to take a contract by matching the lowest offer within a set margin.</dd><dt>Project management consultant (PMC)</dt><dd>An agency that oversees a large dredging project for the port.</dd><dt>Beneficial use</dt><dd>Using dredged material for fill, reclamation, beaches or farming instead of dumping it.</dd><dt>Operating margin</dt><dd>Operating profit (before depreciation, interest, other income and tax) as a share of revenue.</dd><dt>P/E</dt><dd>The market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 208
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed dredgers; dredging quantities and rules are the Ministry of Ports, Shipping and Waterways', read on 22 Dec 2026.",
+   "body_html": "<p class=\"kd-gap\"><b>Companies not in the medians.</b> 1 company worth ₹100 Cr or more has no four quarters of results stored in FinLit's data on 21 Dec 2026: Knowledge Marine &amp; Engineering Works Ltd. Companies without four stored quarters are left out of the P/E medians and the quarter sums, and they return when FinLit stores their results again.</p><p><b>Stored statements.</b> Knowledge Marine &amp; Engineering Works Ltd has no balance sheet or cash flow stored in FinLit's data on 22 Dec 2026, so its cash, borrowings in rupees, receivables, cash flow and capital spending are not shown.</p><p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies that FinLit's classification table (NSE Indices, July 2023) places in the Dredging basic industry, in FinLit's data of 21 Dec 2026: Knowledge Marine &amp; Engineering Works and Dredging Corporation of India. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 2 companies worth ₹100 Cr or more in FinLit's data of 21 Dec 2026, each over those with the figure (P/E: the 1 with four quarters of profit stored). No company here is listed twice, inside another's results or no longer trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit over revenue. Neither company is a bank. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Every P/E is the market value over the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), worked out by FinLit from the same results. Quarter labels name the quarter's last month (Sep 2026 is Jul–Sep 2026). The quarter's sums cover Dredging Corporation of India only. Knowledge Marine's Jul–Sep 2026 revenue and profit, and Dredging Corporation's statement of 10 Nov 2026, are as recorded in FinLit's report of 11 Dec 2026; the basis of Knowledge Marine's profit figure is not stated there.</p><h4>Where the other figures and words come from</h4><p><b>Official figures.</b> Siltation and dredging by port, contract forms, cost items, pre-qualification rules and the policy history are from the Ministry of Ports, Shipping and Waterways' Dredging Guidelines for Major Ports 2021, their addendum of 16 Mar 2023 and the dredging policy of 12 Feb 2007; the new dredger's cost and dates, waterway works, port traffic and the green tug programme are from the Ministry's annual report for 2025-26. The dredging table covers 2017-18 to 2019-20, the latest years the guidelines give; FinLit found no newer national total in the Ministry's pages it read. All were read on 22 Dec 2026 with plain requests and are kept with their exact quotes and pages in FinLit's checked file for this report.</p><p><b>Company words.</b> The companies' annual reports, Knowledge Marine's earnings call of 26 Aug 2026, its board outcome of 30 Jan 2026 and the tribunal order of 2 Dec 2026 are used for descriptions, plans and quotations only; no figure is taken from them. The unlisted subsidiaries and associate are named from those documents; they have no share price, so no value, P/E or return, and their results are inside Knowledge Marine's, so they are in no sum, share or median. Infomerics, the rating agency this report could read, publishes no rationale for a dredging company.</p><p>For the wider industry, with port traffic and capacity, waterways cargo and the maritime programmes, see the <a class=\"kd-lk2\" href=\"/learn/sectors/services/engineering-services\">Engineering Services industry report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Balance sheets and cash flows</h4><p>Balance sheet and cash flow figures are FinLit's stored financials, consolidated, in ₹ crore for fiscal years ending 31 March, FY22 to FY26, held for Dredging Corporation of India only; Knowledge Marine &amp; Engineering Works has none stored. Net debt against cash only (borrowings less cash), receivable and inventory days (year-end balance against the year's revenue) and cash conversion (cash from operations over net profit, not worked out for a loss year) are worked out from those rows only. Its stored capex for FY23 to FY26 is nil beside large investing outflows, so it is treated as not stated, never as zero, and no capex or free cash flow is given for those years.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf\">Ministry of Ports, Shipping and Waterways, Dredging Guidelines for Major Ports 2021</a>: issued by the Ministry's letter of 18 Jun 2021; siltation and dredging by port, contracts, cost estimates, pre-qualification; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in/sites/default/files/Addendum%20to%20the%20Dredging%20Guidelines%20for%20Major%20Ports%20issued%20vide%20letter%20dated%2018.06.2021.pdf\">Ministry of Ports, Shipping and Waterways, Addendum to the Dredging Guidelines</a>: dated 16 Mar 2023; reuse of dredged material; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in/sites/default/files/78689882-DredgingPolicy.pdf\">Ministry of Shipping, dredging policy for major ports</a>: dated 12 Feb 2007; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in/en/content/security-clearance-guidelines-ppp-projects-and-dredging-projects-major-ports-approved-ccs\">Ministry of Ports, Shipping and Waterways, security clearance guidelines for PPP and dredging projects</a>: approved by the CCS on 10 Nov 2017; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf\">Ministry of Ports, Shipping and Waterways, Annual Report 2025-26</a>: Dredging Corporation, Cochin Shipyard, waterways, port traffic, green tugs; page read 22 Dec 2026</li><li>Dredging Corporation of India, Annual Report 2025-26: business descriptions only; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/knowledge-marine-ar_080925.pdf\">Knowledge Marine & Engineering Works, Annual Report 2024-25</a>: dated 8 Sep 2025; business and group descriptions only; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/kmew-earnings-aug26-2026-transcript.pdf\">Knowledge Marine & Engineering Works, earnings call transcript</a>: call of 26 Aug 2026; words only; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/30-01-2026-bm-outcome-approval-of-scheme-of-merger.pdf\">Knowledge Marine & Engineering Works, board meeting outcome on the scheme of amalgamation</a>: dated 30 Jan 2026; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.kmew.in/images/pdf/he-order-dated-december-02-2026-of-honble-tribunal.pdf\">National Company Law Tribunal, Mumbai bench, order on the scheme</a>: order of 2 Dec 2026, as published by Knowledge Marine; page read 22 Dec 2026</li><li>FinLit data: company values, ratios and returns of 21 Dec 2026; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Dredging Corporation of India's stored yearly balance sheets and cash flows (consolidated) to FY26, read into the fact file on 22 Dec 2026; NSDL sector flows to 15 Dec 2026 (page read 21 Dec 2026)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official source FinLit read gives the share of dredging done by listed, unlisted or departmental dredgers; the Ministry&#x27;s 2021 table counts quantities by port, not by contractor, so the organised share waits for an official count</li><li><b>Exports and imports</b>: No official trade figure for dredging services or dredgers was in the sources FinLit read; Knowledge Marine&#x27;s work abroad is described in words only, and trade waits for official services trade data in the fact builder</li><li><b>Unit economics</b>: FinLit&#x27;s results data hold revenue but no dredged quantities or dredger-days for either company, and listed companies&#x27; own operating figures are not yet read into FinLit&#x27;s checked files, so revenue per cubic metre or per dredger cannot be shown</li><li><b>Taxes and duties</b>: FinLit did not find the current GST rate for dredging services on an official page it could read: the GST Council&#x27;s pages it read classify dredging under harbour construction services but carry rate schedules of 2017 and 2019, and the tax department&#x27;s site was closed to FinLit&#x27;s reader</li><li><b>Unlisted and foreign-owned players</b>: The unlisted dredgers FinLit can name from allowed sources are all subsidiaries or an associate of Knowledge Marine, inside its consolidated results; their own statements are published only on the parent&#x27;s site, which the checked file does not accept for their figures, and Infomerics publishes no dredging rationale</li><li><b>Insider and SAST trades</b>: FinLit&#x27;s reader of insider (Form C) and substantial-acquisition (Regulation 29) filings, reading since 3 Dec 2026, found none for these companies between 24 Sep and 23 Dec 2026; reading began only on 3 Dec, so this is not proof that none was filed.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies&#x27; BRSR operating measures (emissions, energy, water, waste, safety) with their year; Dredging Corporation&#x27;s annual report carries a BRSR but its figures are not yet in FinLit&#x27;s checked files</li><li><b>The sub-industry&#x27;s own measures</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for the Dredging sub-industry yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a)</li><li><b>Industry KPI table per company</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for the Dredging sub-industry yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality names each measure and marks it as not read, never zero</li><li><b>Parts and their weights</b>: Dredging is NSE&#x27;s lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by</li><li><b>Named mid-size companies</b>: The sub-industry has only two listed companies, both profiled in the snapshots, so there is no company beyond the top 15 to add</li><li><b>Raw materials and input costs</b>: a services business buys no raw materials; its main cost is people (under energy, labour and logistics)</li><li><b>Capacity and its use</b>: a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1540
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A dredger removes silt, sand, clay or rock from the bed of a channel"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain starts with a port or waterway authority"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the largest five hold"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "capital dredging accounted for about 20%, by the 2021 guidelines"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Engineering Services holds the same"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Their maintenance dredging was 59.58 million cubic metres in 2017-18"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "the quantity dredged was 81.68 million in 2017-18"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: Dredging Corporation of India's quarter"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 Dredging Corporation of India's revenue was ₹211.3 Cr, 0.2% less than"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Both companies ended the quarter with more profit than a year earlier"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Dredging Corporation of India's results of 10 Nov 2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was by far the strongest"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Knowledge Marine &amp; Engineering Works has grown sales by"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Knowledge Marine's share of the listed value stands at"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Operating profit went ₹118 Cr, ₹175 Cr, ₹204 Cr, ₹140 Cr and ₹248 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was 11.8% in Jul–Sep 2025"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "margin fell from 21.6% in FY24 to 12.2% in FY25"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "three each worth at least 40% of the estimated cost"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "insurance at 1.6% of the dredger"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Dredging Corporation of India carries debt of 0.98 times its equity"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the contract took effect on 14 Nov 2022 with a delivery period of 34 months"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The new dredger is priced in euros, 104.59 million of them"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "capital dredging was 18.60 million cubic metres in 2017-18"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Online dredging monitoring is among the tools"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "with an appointed date of 1 Apr 2025"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "within 10% of the lowest valid offer"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "was revised to ₹4,600.58 Cr in November 2025"
+  },
+  "world": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India funds 80% of fairway development"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The median P/E across the companies worth"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies rose. The median one-year move"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Dredging Corporation of India's promoters held 73.47%"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors put a net ₹4,517 Cr into Services shares"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Dredging Corporation's fell from ₹1,165 Cr in FY23 to ₹946 Cr in FY24"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "carries a Business Responsibility and Sustainability Report"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "A private Mumbai company incorporated in 2015"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "About 159.36 million cubic metres were dredged"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official source FinLit read gives the share of dredging done by listed, unlisted or departmental dredgers; the Ministry's 2021 table counts quantities by port, not by contractor, so the organised share waits for an official count"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "No official trade figure for dredging services or dredgers was in the sources FinLit read; Knowledge Marine's work abroad is described in words only, and trade waits for official services trade data in the fact builder"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's results data hold revenue but no dredged quantities or dredger-days for either company, and listed companies' own operating figures are not yet read into FinLit's checked files, so revenue per cubic metre or per dredger cannot be shown"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Dredging Corporation's receivables were ₹235.9 Cr at 31 Mar 2026, 71 days of revenue"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit did not find the current GST rate for dredging services on an official page it could read: the GST Council's pages it read classify dredging under harbour construction services but carry rate schedules of 2017 and 2019, and the tax department's site was closed to FinLit's reader"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "The unlisted dredgers FinLit can name from allowed sources are all subsidiaries or an associate of Knowledge Marine, inside its consolidated results; their own statements are published only on the parent's site, which the checked file does not accept for their figures, and Infomerics publishes no dredging rationale"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit's reader of insider (Form C) and substantial-acquisition (Regulation 29) filings, reading since 3 Dec 2026, found none for these companies between 24 Sep and 23 Dec 2026; reading began only on 3 Dec, so this is not proof that none was filed."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, energy, water, waste, safety) with their year; Dredging Corporation's annual report carries a BRSR but its figures are not yet in FinLit's checked files"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for the Dredging sub-industry yet (the registry's task, UPGRADE-PLAN layer L1a)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for the Dredging sub-industry yet (the registry's task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality names each measure and marks it as not read, never zero"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "Dredging is NSE's lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only two listed companies, both profiled in the snapshots, so there is no company beyond the top 15 to add"
+  }
+ }
+}

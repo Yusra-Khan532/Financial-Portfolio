@@ -28,7 +28,7 @@ from ..config import Settings
 from ..security import client_ip
 from . import crypto, mailer as mail
 from .entitlements import KEY_RANK, LIMITS, PAID_KEYS, PLANS, has, in_area, part_of, plan_key
-from .service import ANON, Ctx, audit, cookie_name, create_session, current, forget_cached, revoke_all
+from .service import ANON, Ctx, audit, cookie_name, create_session, current, forget_cached, renew_admin_session, revoke_all
 
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 IST = ZoneInfo("Asia/Kolkata")
@@ -868,7 +868,14 @@ async def me(request: Request):
             "showcase": sorted(request.app.state.settings.showcase_symbols),  # the free example companies: their reports are sent in full to everyone
             "prismReportsPerDay": prism_reports_per_day(ctx),
             "features": await features_of(request.app.state.store.pool, ctx)}   # admin-granted features (Trading Lab), whatever the plan
-    return Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
+    if ctx.authed and ctx.role == "admin":
+        body["user"]["staySignedIn"] = request.app.state.settings.admin_stay_signed_in   # task #914: the account page says so to the admin
+    response = Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
+    # Task #914: every page load asks /auth/me, so an administrator's session and cookie are renewed here (at most once a day) and never run out
+    # while ADMIN_STAY_SIGNED_IN is on; only signing out ends them.
+    if ctx.authed and ctx.role == "admin" and await renew_admin_session(request.app, ctx):
+        set_session_cookie(request, response, request.cookies.get(cookie_name(request.app.state.settings), ""), ctx.role)
+    return response
 
 
 @router.get("/me/profile")
@@ -1328,8 +1335,8 @@ FEED_COLS = "kind, title, symbol, company, source, link, item_date, category, pe
 
 
 def feed_json(r: Any) -> Dict[str, Any]:
-    from ..feed import topic_of
-    return {"id": r["id"], "kind": r["kind"], "title": r["title"], "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
+    from ..feed import shown_title, topic_of
+    return {"id": r["id"], "kind": r["kind"], "title": shown_title(r["title"], r["category"]), "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
             "date": r["item_date"].isoformat(), "category": r["category"], "period": r["period"], "summary": r["summary"], "auto": r["auto"],
             "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r), "notScored": _not_scored_json(r),
             **_line_json(r)}
@@ -1338,7 +1345,7 @@ def feed_json(r: Any) -> Dict[str, Any]:
 def _line_json(r: Any) -> Dict[str, Any]:
     """Task #793 (plan C5): the filing's one-line summary and its kind, made by rules from its own text (finlit/filing_lines.py); a filing the job
     has not reached yet gets the same line made now, so a line is never missing. Only exchange filings get one (news and calendar rows do not)."""
-    from ..feed import FILING_SOURCE
+    from ..feed import FILING_SOURCE, shown_title
     keys = set(r.keys()) if hasattr(r, "keys") else set()
     if r["source"] != FILING_SOURCE:
         return {}
@@ -1347,7 +1354,7 @@ def _line_json(r: Any) -> Dict[str, Any]:
     if not line:
         from ..filing_lines import line_of
         line, kind = line_of(r["category"], r["title"])
-    return {"line": line, "lineKind": kind}
+    return {"line": shown_title(line), "lineKind": kind}
 
 
 def _not_scored_json(r: Any) -> Optional[Dict[str, Any]]:

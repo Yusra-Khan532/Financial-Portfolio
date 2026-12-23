@@ -1,5 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
-import { AiModes } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
+import { AI_OUTSIDE_WARNING, AiModes, confirmOutsideOn } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -72,8 +72,8 @@ function NotifyList() {
   );
 }
 
-/** Switches that show a feature to administrators only until they are turned on for everyone. */
-function Features() {
+/** Switches that show a feature to administrators only until they are turned on for everyone. Exported for its test. */
+export function Features() {
   const qc = useQueryClient(); const { toast } = useUI();
   const q = useQuery({ queryKey: ["admin-features"], queryFn: () => apiGet<{ features: { name: string; enabled: boolean; updatedAt: string; updatedBy: string | null }[] }>("/api/admin/features"), retry: false });
   const set = useMutation({
@@ -90,6 +90,7 @@ function Features() {
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
     p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)",
+    guard_visitor_room: "Company limit: more room for visitors behind one shared address (off = the usual limits; turn on only when Monitoring shows many visitor addresses turned away)",   // task #720
     ai_cards_open: "FinLit AI: answer cards (no model) for visitors (3 a day) and the Free plan (30 a month); written answers stay paid" };
   if (q.isError) return null;
   return (
@@ -99,8 +100,10 @@ function Features() {
       {!q.data ? <div className="skeleton" style={{ height: 50 }} /> : q.data.features.map((f) => (
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
-          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
-          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          <span className="muted">{f.enabled ? "On for everyone" : f.name === "guard_visitor_room" ? "Off" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
+          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending}
+            onClick={() => { if (f.enabled || f.name !== "ai_outside" || confirmOutsideOn()) set.mutate({ name: f.name, enabled: !f.enabled }); }}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          {f.name === "ai_outside" && f.enabled && <p className="aimd-warn" role="alert" style={{ flexBasis: "100%", margin: 0 }}>{AI_OUTSIDE_WARNING}</p>}{/* the owner, 22 Dec 2026 (PR #2163) */}
         </div>))}
     </section>
   );
