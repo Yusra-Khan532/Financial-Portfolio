@@ -1,6 +1,6 @@
 # Public pages kept at Cloudflare for five minutes (launch stage L7, workspace task #673)
 
-**State on 22 Dec 2026:** the site's side is built and tested. Nothing is kept until the owner adds the Cloudflare rule with the prompt below. Until then Cloudflare fetches every page from the server, as before.
+**State: on since 23 Dec 2026, 06:27 IST.** The site's side went live on 23 Dec at about 03:00 IST; the owner then added the Cloudflare rule with the prompt below, with the full expression. The owner reports: CHECK 1 and CHECK 2 passed, UNDO was not used, and there were no Cache Rules or Page Rules before.
 
 **The rule that comes first (the owner, 11 Dec 2026):** a shared cache never mixes people or plans. Only an answer marked `public`, and only for a request without the session cookie, may be kept.
 
@@ -43,12 +43,30 @@
 
 Median of 5: home 0.39 s, about 0.34 s, glossary 0.35 s, funds 0.34 s, TCS 0.33 s, learn 0.32 s, blog 0.37 s, ipo 0.34 s. All were `cf-cache-status: DYNAMIC`. A file Cloudflare already keeps (`robots.txt`) took 0.13 s from the same place, which is about what a kept page can reach. Not measured: India, and the server's load.
 
+## Measured after (23 Dec 2026, 06:57 IST, the same way)
+
+| Page | Before | After (kept) |
+|---|---|---|
+| Home | 0.39 s | 0.13 s |
+| About | 0.34 s | 0.12 s |
+| Glossary | 0.35 s | 0.13 s |
+| Funds | 0.34 s | 0.13 s |
+| TCS | 0.33 s | 0.13 s |
+| Learn | 0.32 s | 0.14 s |
+| Blog | 0.37 s | 0.14 s |
+| IPO | 0.34 s | 0.11 s |
+
+- "After" is the middle one of three rounds, each a median of 5. All 120 answers were `HIT`. The first round was uneven for home (0.34 s); the other two gave 0.10 and 0.13 s. `robots.txt` took 0.15 s.
+- **Only a kept page is faster.** The first request after five minutes still goes to the server (0.40 to 0.56 s for seven of the pages that morning), so a page that is seldom opened gains little.
+- **People stay apart:** with a made-up session cookie (`__Host-fl_session`) all eight pages were `DYNAMIC` and `private, no-cache`. `/dashboard`, `/account` and a missing page were `BYPASS`; `/api/feed` and an address with a question mark were `DYNAMIC`. A cookie of any other name does not count as a session and gets the kept public page, which is right. The coordinator's check the same morning found 49 private addresses private.
+- Not measured: India, and the server's load.
+
 ## Two things to know
 
 - **Cloudflare's own Browser Cache TTL is 4 hours here** (seen live: `robots.txt` leaves the server with `max-age=3600` and arrives with `max-age=14400`). Applied to pages, it would keep an old page in browsers for 4 hours. The rule therefore sets Browser TTL to "Respect origin". Cloudflare's documentation does not say outright that this wins over the zone setting, so the prompt tries it on `/about` alone first.
 - **Console > Monitoring's crawler counts will drop** once the rule is on: a crawler answered by Cloudflare never reaches the server's counter. Cloudflare's AI Crawl Control has the full count. Visits by people are counted by the page itself, so they do not change.
 
-## The owner's prompt (after this change is live)
+## The owner's prompt (done on 23 Dec 2026; kept for its UNDO and its checks)
 
 Paste it to the browser assistant while signed in to Cloudflare and to FinLit in the same browser.
 
