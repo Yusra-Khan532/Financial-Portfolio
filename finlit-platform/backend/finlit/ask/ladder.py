@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2372,6 +2372,104 @@ async def calendar_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return calendar_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "How much GST did the government collect last month?" (FIS-11), "How does the power demand
+# trend in India look this year?" (M6-26) and "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?" (ECO-17) were
+# "not held" with no model, though FinLit keeps the official monthly releases (/api/alt-data: the GST Network's GST revenue, CEA's generation and
+# peak demand, FADA's vehicle registrations, AMFI's fund flows), each month with its link and its change on the month and the year. Given as
+# published; a figure the question names that FinLit does not keep (e-way bills, fuel sales) is said as not held; which companies gain is not
+# worked out from these figures.
+MONTHLY_TOPICS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (     # (pattern, what, series keys)
+    (r"\bgst\b[^?]{0,40}\b(?:collect\w*|revenue|mop-?up|receipts?)\b|\b(?:collect\w*|revenue|how much)\b[^?]{0,40}\bgst\b", "GST collections",
+     ("gst_gross", "gst_net")),
+    (r"\b(?:power|electricity) (?:demand|generation|consumption|output)\b|\bpeak (?:power |electricity )?demand\b", "power demand",
+     ("cea_gen_total", "cea_gen_total_growth", "cea_gen_ytd_growth", "cea_peak_demand")),
+    (r"\bvehicle (?:sales|registrations?)\b|\bauto (?:retail )?sales\b|\bvahan\b|\bfada\b", "vehicle registrations", ("veh_total", "veh_2w", "veh_pv")),
+    (r"\bmutual fund (?:net )?(?:inflows?|flows?)\b|\b(?:inflows?|flows?) (?:into|to) (?:equity )?(?:mutual )?funds\b|\bamfi\b", "fund flows",
+     ("mf_net_flow", "mf_equity_net_flow")),
+)
+_MONTHLY_MIX = re.compile(r"\bhigh[- ]frequency (?:indicators|data)\b", re.I)
+_MONTHLY_MIX_KEYS = ("gst_gross", "cea_gen_total", "veh_total")
+_MONTHLY_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bforecast\b|\bpredict\w*\b|\bexpect\w*\b|\bcouncil\b|\brates?\b|\bslabs?\b|"
+                          r"\bhow does\b[^?]{0,20}\bwork|\bwhat is (?:a |the )?gst\b|\bsip\b", re.I)
+_MONTHLY_ABSENT = ((r"\be-?way bills?\b", "e-way bills"), (r"\bfuel\b|\bdiesel\b|\bpetrol\b", "fuel sales"), (r"\bupi\b", "UPI"))
+
+
+def monthly_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"keys", "absent", "gains"} for India's official monthly figures a question asks (GST collections, power demand, vehicle registrations,
+    fund flows, or the high-frequency mix), with the ones it names that FinLit does not keep; None for advice, a forecast, GST rates or the
+    council, SIP figures (not in these releases) or a meaning. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _MONTHLY_NOT.search(q):
+        return None
+    keys: List[str] = list(_MONTHLY_MIX_KEYS) if _MONTHLY_MIX.search(q) else []
+    for rx, _what, ks in MONTHLY_TOPICS:
+        if re.search(rx, q, re.I):
+            keys += [k for k in ks if k not in keys]
+    if not keys:
+        return None
+    absent = [name for rx, name in _MONTHLY_ABSENT if re.search(rx, q, re.I)]
+    gains = bool(re.search(r"\bwhich (?:listed )?(?:\w+ )?(?:companies|stocks)\b[^?]{0,30}\b(?:benefit|gain)\w*", q, re.I))
+    return {"keys": keys, "absent": absent, "gains": gains}
+
+
+def _month_of(m: str) -> str:
+    try:
+        d = _dt.date.fromisoformat(f"{m[:7]}-01")
+        return f"{d:%b %Y}"
+    except ValueError:
+        return m
+
+
+def _monthly_value(v: float, unit: str) -> str:
+    if unit == "%":
+        return f"{v:+.2f}%"
+    if unit == "Rs crore":
+        return f"Rs {v:,.0f} crore"
+    return f"{v:,.2f} {unit}" if unit == "BU" else f"{v:,.0f} {unit}"
+
+
+def monthly_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """Each series asked, its latest month as published with its changes on the month and the year and its official link; a series not yet
+    read with its source's reason; the figures asked that FinLit does not keep. Pure: tested."""
+    if not isinstance(data, dict) or not isinstance(data.get("series"), list):
+        return ["- FinLit could not read its official monthly data right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+    by = {s.get("key"): s for s in data["series"] if isinstance(s, dict)}
+    fams = data.get("families") if isinstance(data.get("families"), dict) else {}
+    out = ["- From the official monthly releases FinLit keeps, as published (each with its release); they describe the economy, not where it goes next:"]
+    for k in ask["keys"]:
+        s = by.get(k) or {}
+        last = s.get("latest") if isinstance(s.get("latest"), dict) else None
+        label = s.get("label") or k
+        if not last or not isinstance(last.get("value"), (int, float)):
+            f = fams.get(s.get("family")) or {}
+            why = f" ({str(f['why']).rstrip('.')})" if f.get("why") else ""
+            out.append(f"- {label}: FinLit's official monthly data holds no figure yet{why}; nothing is guessed.")
+            continue
+        unit = str(s.get("unit") or "")
+        ch = [f"{x:+.2f}% {name}" for x, name in ((s.get("mom"), "on the month"), (s.get("yoy"), "on a year")) if isinstance(x, (int, float))]
+        src = (fams.get(s.get("family")) or {}).get("name")
+        tail = "; ".join(x for x in (src, last.get("link")) if x)
+        out.append(f"- {label}: {_monthly_value(float(last['value']), unit)} in {_month_of(str(last.get('month') or ''))}"
+                   + (f" ({', '.join(ch)})" if ch and unit != "%" else "") + (f" ({tail})" if tail else "") + ".")
+    if ask.get("absent"):
+        names = ask["absent"]
+        said = " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+        out.append(f"- {said[:1].upper()}{said[1:]}: FinLit's official monthly data "
+                   "holds no such series; nothing is guessed.")
+    if ask.get("gains"):
+        out.append("- Which companies gain: not worked out from these figures; FinLit describes the figures, it does not pick companies.")
+    return out
+
+
+async def monthly_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The official monthly data, then monthly_lines; a failed read is said, never guessed."""
+    try:
+        data = await gw.json("/api/alt-data", None, subject="The official monthly data")
+    except Exception:
+        data = None
+    return monthly_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2450,6 +2548,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    monthy = monthly_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def month_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_official_monthly_data", "data": {"lines": await monthly_read(gw, monthy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if monthy:
+        jobs.insert(0, ("get_official_monthly_data", {"keys": monthy["keys"]}, month_job()))
     caly = calendar_ask(question) if hasattr(gw, "json") and not named else None
 
     async def cal_job() -> Dict[str, Any]:
