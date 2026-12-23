@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { GTerm } from "./Bits";
+import { GTerm } from "./GTerm";
 
 afterEach(cleanup);
 const page = readFileSync(join(process.cwd(), "src/pages/Funds.tsx"), "utf8");

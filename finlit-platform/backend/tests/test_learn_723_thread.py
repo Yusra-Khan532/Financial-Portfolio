@@ -41,6 +41,8 @@ from finlit.learn import live, pack  # noqa: E402
 from test_learn_640 import _seed, pg  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
+DOCS = 389          # what the loader writes: the pack's 383 pages and the repo's 6 concept docs (B42-B47)
+
 
 def test_pack_numbers_compare_as_numbers():
     assert loader.pack_number("v44") == 44 and loader.pack_number("v9") < loader.pack_number("v44")
@@ -64,7 +66,7 @@ async def test_a_process_with_an_older_pack_leaves_the_newer_docs_alone(store): 
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM flows_meta WHERE key = 'learn:pack'")
     again = await loader.sync(store.pool, force=True)          # the same pack (or no record) writes as before
-    assert again["docs"] == 383
+    assert again["docs"] == DOCS
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT title FROM doc WHERE doc_id = 'C01'") == "Nifty 50"
         assert await conn.fetchval("SELECT body->>'pack' FROM flows_meta WHERE key = 'learn:pack'") == pack.version()
@@ -89,10 +91,10 @@ async def test_a_process_of_an_older_release_leaves_the_docs_a_newer_release_wro
     try:
         monkeypatch.setenv("APP_VERSION", "old1234")
         first = await loader.sync(store.pool, force=True)           # the old release writes first (it was deployed first)
-        assert first["docs"] == 383
+        assert first["docs"] == DOCS
         monkeypatch.setenv("APP_VERSION", "new5678")
         second = await loader.sync(store.pool, force=True)          # the new release arrives later and writes
-        assert second["docs"] == 383
+        assert second["docs"] == DOCS
         async with store.pool.acquire() as conn:
             assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "new5678"
             seen = await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'learn:releases'")
@@ -108,23 +110,23 @@ async def test_a_process_of_an_older_release_leaves_the_docs_a_newer_release_wro
             assert await conn.fetchval("SELECT title FROM doc WHERE doc_id = 'C01'") == "written by the newer release"
             assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "new5678"
         monkeypatch.setenv("APP_VERSION", "new5678")                # the same (newer) release writes as before
-        assert (await loader.sync(store.pool, force=True))["docs"] == 383
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
         monkeypatch.setenv("APP_VERSION", "next9999")               # and a release after it, seen for the first time, writes too
-        assert (await loader.sync(store.pool, force=True))["docs"] == 383
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
         monkeypatch.setenv("APP_VERSION", "old1234")                # a deliberate rollback: held without the override ...
         assert (await loader.sync(store.pool, force=True)) == {"skipped": True, "newer_release": "next9999"}
-        assert (await loader.sync(store.pool, force=True, allow_older=True))["docs"] == 383   # ... written with the worker option
+        assert (await loader.sync(store.pool, force=True, allow_older=True))["docs"] == DOCS   # ... written with the worker option
         async with store.pool.acquire() as conn:
             assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "old1234"
         monkeypatch.setenv("APP_VERSION", "new5678")                # the release rolled away from is now behind the writer only by order
-        assert (await loader.sync(store.pool, force=True))["docs"] == 383   # newer than the writer (old1234): writes
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS   # newer than the writer (old1234): writes
         monkeypatch.setenv("APP_VERSION", "old1234")
         assert (await loader.sync(store.pool, force=True))["skipped"] is True
         monkeypatch.setenv(loader.ALLOW_OLDER_ENV, "1")             # ... and with the environment flag
-        assert (await loader.sync(store.pool, force=True))["docs"] == 383
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
         monkeypatch.delenv(loader.ALLOW_OLDER_ENV)
         monkeypatch.delenv("APP_VERSION")                           # no known release (tests, a hand run): never held back
-        assert (await loader.sync(store.pool, force=True))["docs"] == 383
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM flows_meta WHERE key IN ('learn:pack', 'learn:releases')")

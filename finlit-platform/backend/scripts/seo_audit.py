@@ -207,20 +207,35 @@ class Audit:
             if bot.lower() not in robots.lower():
                 self.flag("low", "robots", f"{bot} is not named in robots.txt (it then follows the * group)")
         r = await self.get(c, self.base + "/sitemap.xml")
-        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", r.text)] if r.status_code == 200 else []   # XML writes & as &amp; (task #665)
-        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", r.text) if r.status_code == 200 else []
+        text = r.text if r.status_code == 200 else ""
+        parts: Dict[str, int] = {}
+        if "<sitemapindex" in text:   # task #664 part 3: an index of one sitemap per page type; read each part
+            body = []
+            for part in [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]:
+                rp = await self.get(c, part)
+                parts[part] = rp.status_code
+                if rp.status_code != 200:
+                    self.flag("high", "sitemap", f"the sitemap part {part} answers {rp.status_code}")
+                else:
+                    body.append(rp.text)
+            text = "\n".join(body)
+        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]   # XML writes & as &amp; (task #665)
+        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", text)
         kinds: Dict[str, List[str]] = defaultdict(list)
         for u in locs:
             p = urlsplit(u).path.strip("/")
             head = p.split("/")[0] if p else "(home)"
             kinds[head if "/" in p else (head if head in ("stocks", "funds", "glossary") else "pages")].append(u)
         common = Counter(mods).most_common(3)
-        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "by_type": {k: len(v) for k, v in sorted(kinds.items())},
+        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "parts": parts, "with_lastmod": len(mods),
+                        "by_type": {k: len(v) for k, v in sorted(kinds.items())},
                         "lastmod_most_common": common, "hosts": sorted({urlsplit(u).netloc for u in locs})}
         if r.status_code != 200 or not locs:
             self.flag("high", "sitemap", f"sitemap.xml answers {r.status_code} with {len(locs)} addresses")
-        if mods and common and common[0][1] / max(len(mods), 1) > 0.5:
-            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): not the real last-change dates")
+        # task #664's target: under a tenth of the lastmod dates on any one day (real last-change days spread; a stamp does not)
+        f["sitemap"]["lastmod_top_share"] = round(common[0][1] / len(mods), 4) if mods else None
+        if mods and common[0][1] / len(mods) > 0.1:
+            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): more than a tenth, so perhaps a stamp rather than real last-change dates")
         if not f["sitemap"]["is_index"] and len(locs) > 5000:
             self.flag("low", "sitemap", f"one flat sitemap of {len(locs)} addresses (the plan: an index plus stocks/funds/glossary/pages children)")
         r = await self.get(c, self.base + "/llms.txt")
@@ -247,10 +262,14 @@ class Audit:
             for alt in ("https://www.finlitventures.com/", "http://finlitventures.com/", "https://app.finlitventures.com/"):
                 st, loc = await self.status(c, alt)
                 f.setdefault("hosts", {})[alt] = [st, loc]
-                if alt.startswith("https://app.") and st == 200:
-                    self.flag("low", "hosts", "app.finlitventures.com serves full copies (200) instead of a 301 to the main site")
-                elif not alt.startswith("https://app.") and st not in (301, 308):
-                    self.flag("high", "hosts", f"{alt} answers {st}, not a permanent redirect")
+                # every alternative host, the app host too since task #706 (18 Dec 2026), must answer a page with a permanent redirect to the main site
+                if st not in (301, 308) or not str(loc or "").startswith("https://finlitventures.com/"):
+                    self.flag("high", "hosts", f"{alt} answers {st} ({loc or 'no Location'}), not a permanent redirect to https://finlitventures.com/")
+            # ...while the app host keeps answering /api itself: the browser extension may still call it there (task #706)
+            st, loc = await self.status(c, "https://app.finlitventures.com/api/health")
+            f["hosts"]["https://app.finlitventures.com/api/health"] = [st, loc]
+            if st != 200:
+                self.flag("high", "hosts", f"https://app.finlitventures.com/api/health answers {st} ({loc or 'no Location'}): the extension's API calls there break")
         self.findings["files"] = f
         return locs
 
