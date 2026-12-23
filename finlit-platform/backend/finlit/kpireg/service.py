@@ -28,6 +28,8 @@ from . import bank_deck as BD
 from . import bank_results as BR
 from . import deck_results as DR
 from . import insurance_results as IR
+from . import life_deck as LD
+from . import nbfc_deck as ND
 from . import nbfc_results as NR
 from . import registry as R
 
@@ -400,6 +402,10 @@ READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
     # a bank's CASA, NIM, PCR, credit cost and RoE are in its presentation, not in SEBI's ratios (the coordinator, 23 Dec; #873 M6-05)
     ("Banks", BD.READER, BD.read, (R.DECK, "Investor day")),
     ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    # a lender's Stage 1 and 2 loans and its ECL are in its presentation (the coordinator, 23 Dec; the run 6 gap S10)
+    ("Finance", ND.READER, ND.read, (R.DECK, "Investor day")),
+    # a life insurer's APE, VNB and VNB margin are in its presentation (the coordinator, 23 Dec; the run 6 gap S3)
+    ("Insurance", LD.READER, LD.read, (R.DECK, "Investor day")),
     ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
     ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
 
@@ -556,7 +562,7 @@ async def registry_company(request: Request, symbol: str) -> Response:
     return _resp(body)
 
 
-SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS,
+SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, ND.READER: ND.LABELS, LD.READER: LD.LABELS, DR.IT_READER: DR.IT_LABELS,
                  DR.PHARMA_READER: DR.PHARMA_LABELS, DR.CEMENT_READER: DR.CEMENT_LABELS}
 
 
