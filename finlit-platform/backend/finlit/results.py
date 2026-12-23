@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import asyncpg
-from . import jsonx
+from . import jsonx, provider_end
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has
@@ -313,7 +313,9 @@ def build_row(sym: str, decl: Decl, base: dict, m: Dict[str, Optional[float]], e
         "netProfit": _r(np_), "profitYoY": _r(py, 1), "profitQoQ": _r(m.get("q_profit_qoq"), 1), "npm": _r(npm, 1), "npmChange": _r(npm_change, 1),
         "eps": _r(m.get("q_eps")), "gap": _r(gap, 1), "flagged": bool(gap is not None and gap >= GAP_FLAG), "loss": bool(np_ is not None and np_ < 0),
         "source": "light" if has_numbers and (light or {}).get("used") else ("full" if has_numbers else None), "basis": (light or {}).get("basis") if has_numbers and (light or {}).get("used") else None,
-        "awaitingWhy": ("provider" if (light or {}).get("asked") else "ours") if status == "awaiting" else None,
+        # task #923: after FinEdge's feed ended (26 Dec 2026) the provider will not publish these figures: "ended", never "provider"
+        "awaitingWhy": (("ended" if provider_end.ended(today) else "provider") if (light or {}).get("asked") or provider_end.ended(today) else "ours")
+                       if status == "awaiting" else None,
         "awaitingStage": ("recent" if decl.date >= today else "late") if status == "awaiting" else None,
         "lastCheckedAt": (light or {}).get("checkedAt") if status == "awaiting" else None,
         "providerLatest": (light or {}).get("providerLatest") if status == "awaiting" else None,
