@@ -137,4 +137,5 @@ async def test_the_industry_doc_the_question_names_is_served_and_the_open_search
     # the same thin line found by the open search (the industry doc had nothing): guarded as before, the honest reply
     gw = _Gw([], _FERT)
     got = await ladder.no_model(gw, q, intro=ladder.DATA_INTRO_NO_MODEL)
-    assert len(gw.asked) == 2 and "id" not in gw.asked[1] and got["rung"] == "have" and "offTopic" in got
+    pieces = [a for a in gw.asked if "limit" in a]              # the pieces route's reads (the sections' reads, #873 M6, carry no limit)
+    assert len(pieces) == 2 and "id" not in pieces[1] and got["rung"] == "have" and "offTopic" in got
