@@ -49,7 +49,8 @@ def _not_yet_deep(monkeypatch, *doc_ids):
 
 
 def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch):
-    assert queue.queue() == [] or all(r["rank"] < 228 for r in queue.queue())   # every A3-extra rank is a session's now
+    # every A3-extra rank is a session's, except the two left to the pipeline on 23 Dec 2026 (the coordinator)
+    assert queue.queue() == [] or all(r["rank"] < 228 or r["rank"] in (235, 237) for r in queue.queue())
     q = queue.queue(holds=BEFORE_EXTRA)
     assert q and all(not queue.session_holds(r, holds=BEFORE_EXTRA) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
@@ -82,17 +83,25 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch
 def test_every_a3_extra_rank_is_held_by_its_session_and_the_pipeline_skips_them(monkeypatch):
     # 21 Dec 2026, 22:08 UTC (the coordinator): ranks 228-282 of the A3-extra queue are hand-written by named sessions; the Queue column stays "auto"
     autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    # 23 Dec 2026 (the coordinator): the 16 unwritten auto ranks split again; 235 and 237 left to the pipeline (A3-auto)
+    pipeline = {235, 237}
     want = {**{k: "A3-even-2" for k in range(228, 246)}, **{k: "data-even" for k in range(246, 264)},
-            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)}}
+            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)},
+            **{k: "data-even" for k in (243, 245, 274, 276)}, **{k: "A3-even-2" for k in (277, 279, 280, 281, 282)},
+            **{k: None for k in pipeline}}
     assert set(autos) == set(want) and all(queue.holder(autos[k]) == who for k, who in want.items())
     rows = {r["rank"]: r for r in queue.ranking()}
     assert queue.holder(rows[227]) is None and rows[227]["queue"] != "auto"
     _not_yet_deep(monkeypatch, *(r["doc_id"] for r in autos.values()), rows[227]["doc_id"])
     q = {r["doc_id"] for r in queue.queue()}
-    assert not q & {r["doc_id"] for r in autos.values()}
+    assert not q & {r["doc_id"] for k, r in autos.items() if k not in pipeline}
+    assert {r["doc_id"] for k, r in autos.items() if k in pipeline and not queue.redirected(r["doc_id"])} <= q
     assert {r["doc_id"] for r in autos.values()} <= {r["doc_id"] for r in queue.queue(holds=BEFORE_EXTRA)} | {r["doc_id"] for r in autos.values() if queue.redirected(r["doc_id"])}
     assert queue.why_not(autos[246]["doc_id"]) == "rank 246 (auto) is held by data-even"
     assert queue.why_not(autos[228]["doc_id"]) == "rank 228 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[243]["doc_id"]) == "rank 243 (auto) is held by data-even"
+    assert queue.why_not(autos[277]["doc_id"]) == "rank 277 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[275]["doc_id"]) == "rank 275 (auto) is held by A12b"
 
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
