@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1810,6 +1810,96 @@ def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Option
     return out
 
 
+# OWN-AI B13 (the coordinator's queue, 23 Dec 2026): ETFs with no model. "Which Nifty 50 ETF has the lowest expense ratio?" (ETF-06), "Which ETFs
+# give exposure to the Nasdaq 100 from India?" (ETF-10) were "not held", though the ETF page keeps every listed ETF (price, NAV and premium,
+# returns, expense ratio from AMFI's TER file, rupees traded a day). They are read from its own list route (/api/etf: a category or words, and
+# a sort) and described. Tracking error is worked out on each ETF's page against its index, not here: said so, never guessed. Never which to buy.
+ETF_KINDS: Tuple[Tuple[str, str, str, str], ...] = (      # (pattern, category, search words, label)
+    (r"\bnifty next 50\b|\bnext 50\b|\bjunior bees\b", "next50", "", "Nifty Next 50"),
+    (r"\bnifty 50\b|\bnifty fifty\b", "nifty50", "", "Nifty 50"), (r"\bsensex\b", "sensex", "", "Sensex"),
+    (r"\bpsu bank\b", "psu_bank", "", "PSU bank"), (r"\bprivate bank\b", "pvt_bank", "", "Private bank"),
+    (r"\bnifty bank\b|\bbank nifty\b|\bbank(?:ing)? etfs?\b", "bank", "", "Bank"),
+    (r"\bmid ?cap\b", "midcap", "", "Midcap"), (r"\bsmall ?cap\b", "smallcap", "", "Smallcap"),
+    (r"\bgold\b", "gold", "", "Gold"), (r"\bsilver\b", "silver", "", "Silver"), (r"\bliquid\b", "liquid", "", "Liquid / overnight"),
+    (r"\bgilt\b|\bg-?sec\b", "gsec", "", "G-Sec / gilt"), (r"\bnifty it\b|\bit etfs?\b", "it", "", "IT"),
+    (r"\bpharma\b|\bhealthcare\b", "health", "", "Healthcare and pharma"), (r"\bcpse\b|\bpsu etfs?\b", "psu", "", "PSU / PSE"),
+    (r"\bnasdaq(?: 100)?\b", "intl", "nasdaq", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
+    (r"\bhang seng\b", "intl", "hang seng", "Hang Seng"), (r"\binternational\b|\bglobal\b|\bus stocks?\b|\bforeign\b", "intl", "", "International"),
+)
+_ETF_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|cheapest|most|list|rank\w*|give exposure|track(?:s|ing)? the|follow)\b", re.I)
+_ETF_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bthis etf\b|\bcompare\b|\bversus\b|\bvs\b|\bdifference\b|"
+                      r"\bwhat (?:is|are) (?:an? )?\w*\s?etfs?\b|\bhow (?:does|do|can|is|are)\b|\bsovereign\b|\btaxed\b|\bbitcoin\b|\bin the world\b", re.I)
+ETFS_SHOWN = 8
+
+
+def etf_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"category", "q", "label", "sort", "order", "years", "tracking"} for a list of ETFs on one index or kind, sorted as asked; None for advice,
+    a comparison or a term, "this ETF", or no index or kind named. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not re.search(r"\betfs?\b", q, re.I) or _ETF_NOT.search(q) or not _ETF_RANK.search(q):
+        return None
+    hit = next(((c, w, lab) for rx, c, w, lab in ETF_KINDS if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    years = next((n for n, rx in ((1, r"\b(?:1|one)[- ]years?\b|\blast year\b"), (3, r"\b(?:3|three)[- ]years?\b"), (5, r"\b(?:5|five)[- ]years?\b"))
+                  if re.search(rx, q, re.I)), 0)
+    if re.search(r"\bexpense ratio\b|\bcheapest\b|\blowest cost\b|\bter\b|\bcosts? least\b", q, re.I):
+        sort, order = "ter", "asc"
+    elif years or re.search(r"\breturns?\b|\bperform\w*\b", q, re.I):
+        sort, order = {1: "ret1y", 3: "cagr3y", 5: "cagr5y"}.get(years or 1, "ret1y"), "desc"
+    else:
+        sort, order = "turnover", "desc"                     # the list's own order: the most traded first
+    return {"category": hit[0], "q": hit[1], "label": hit[2], "sort": sort, "order": order, "years": years or 1,
+            "tracking": bool(re.search(r"\btracking (?:error|difference)\b", q, re.I))}
+
+
+def _etf_line(e: Dict[str, Any]) -> str:
+    bits = []
+    if isinstance(e.get("ter"), (int, float)):
+        bits.append(f"expense ratio {e['ter']:.2f}%" + (f" (as of {e['terDate']})" if e.get("terDate") else ""))
+    for k, lab in (("ret1y", "1-year return"), ("cagr3y", "3-year return"), ("cagr5y", "5-year return")):
+        if isinstance(e.get(k), (int, float)):
+            bits.append(f"{lab} {e[k]:+.2f}%" + (" a year" if k != "ret1y" else ""))
+    if isinstance(e.get("avgTurnover"), (int, float)):
+        bits.append(f"about ₹{e['avgTurnover'] / 1e7:,.2f} Cr traded a day")
+    if isinstance(e.get("premium"), (int, float)) and e.get("navDate"):
+        bits.append(f"price {e['premium']:+.2f}% against its NAV of {e['navDate']}")
+    when = f" (prices to {e['priceDate']})" if e.get("priceDate") else ""
+    return f"- {e.get('name')} ({e.get('symbol')}, {e.get('fundHouse') or 'fund house not given'}): " + ("; ".join(bits) or "no figure held yet") + when + "."
+
+
+def etf_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The ETFs on the index or kind asked, in the order asked, each with its expense ratio, returns, trading and premium, from FinLit's ETF data;
+    none, or a read that failed, said so. Pure: tested."""
+    if data is None:
+        return ["- FinLit could not read its ETF data right now, so no ETF is listed; nothing is guessed. Ask again in a few minutes."]
+    rows = [e for e in data.get("items") or [] if isinstance(e, dict) and e.get("symbol")]
+    if ask.get("q"):                                         # words within international: each ETF's own name must carry them
+        words = [w for w in re.findall(r"[a-z0-9]+", ask["q"].lower().replace("&", " ")) if w not in ("s", "p")] or ["500"]
+        rows = [e for e in rows if all(w in str(e.get("name") or "").lower() for w in words)]
+    if not rows:
+        return [f"- FinLit's ETF list holds no {ask['label']} ETF with this figure; nothing is guessed (finlitventures.com/etfs)."]
+    by = {"ter": "lowest expense ratio first", "turnover": "most traded first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
+    out = [f"- {ask['label']} ETFs listed in India, {by}, from FinLit's ETF data (exchange prices, AMFI NAVs and expense ratios"
+           + (f", as of {data['asOf']}" if data.get("asOf") else "") + "). Past returns do not say what an ETF will do; this is a list, not a "
+           "recommendation (finlitventures.com/etfs):"]
+    out += [_etf_line(e) for e in rows[:ETFS_SHOWN]]
+    if ask.get("tracking"):
+        out.append(f"- Tracking error against the index is worked out on each ETF's own page (for example finlitventures.com/etfs/{rows[0]['symbol']}) "
+                   "and at finlitventures.com/etfs/compare-index-funds; it is not worked out here, and nothing is guessed.")
+    return out
+
+
+async def etf_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The list route read for etf_ask's answer, then etf_lines. A failed read is said, never guessed."""
+    params: Dict[str, Any] = {"category": ask["category"], "sort": ask["sort"], "order": ask["order"], "limit": 40 if ask.get("q") else ETFS_SHOWN}
+    try:
+        data = await gw.json("/api/etf", params, subject="ETFs")
+    except Exception:
+        data = None
+    return etf_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1872,6 +1962,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    etfy = etf_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def etf_job() -> Dict[str, Any]:
+        lines = await etf_read(gw, etfy)                     # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "list_etfs", "data": {"lines": lines}}), "error": False}
+    if etfy:
+        jobs.insert(0, ("list_etfs", {"category": etfy["category"]}, etf_job()))
     ipoy = ipo_ask(question) if hasattr(gw, "json") else None
 
     async def ipo_job() -> Dict[str, Any]:
