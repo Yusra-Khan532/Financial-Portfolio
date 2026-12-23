@@ -45,8 +45,10 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | PR | What | When |
 |---|---|---|
-| #2328 | The box at the top of a company page no longer grows while it loads (#918) | 23 Dec, when green |
-| #2308 | Less page movement on IPO, fund and learning path pages (#918) | After #2328, before 24 Dec, 18:00 IST |
+| #2328 | The box at the top of a company page no longer grows while it loads (#918) | 23 Dec, after 14:45 IST (green) |
+| #2332 | Filing titles show ₹ and & in place of web codes; the page cache's times (#673) | 23 Dec, after 14:45 IST |
+| #2334 | Dashboard tiles say when results or prices could not be loaded, and ask again | 23 Dec, after 14:45 IST |
+| #2308 | Less page movement on IPO, fund and learning path pages (#918) | After #2328, before 24 Dec, 15:00 IST |
 | #2152, #2159 | A page per fund house; a page per year of IPOs (#921) | From 26 Dec |
 | #2310 | Discover's theme pages; sectors and industries follow | From 26 Dec |
 | #2287 | Share pictures for each page type | From 26 Dec |
@@ -159,11 +161,11 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | Item | Status | Next |
 |---|---|---|
-| Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Done 23 Dec (#1773, #1792, #2134, #2304). Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Real visitors' figures in P12; #2329 from 26 Dec |
+| Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Two of three aims met (#1773, #1792, #2134, #2304): company page 60 requests or fewer, layout shift under 0.1. Open: home under 2.5 s. Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Home: what is left is mostly the site's one style sheet; unused rules are removed only with the owner's yes. #2329 from 26 Dec; real visitors' figures in P12 |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | The first mail, after 00:10 IST on 24 Dec, then done |
-| Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Before and after times in `docs/launch-readiness/EDGE-CACHE.md` |
+| Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Done: about 0.35 s to the first byte before, 0.13 s now (`docs/launch-readiness/EDGE-CACHE.md`, #2332). Next: Cloudflare shows its last copy while the server does not answer |
 | The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 |
-| Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; window checks health first |
+| Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST |
 | Server in Mumbai (L4, #670) | Founder decision | |
 
 ## H. Images, video, social search
@@ -207,7 +209,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | Incident plan and Mumbai plan (L4, #670) | Incident plan merged (#1812; 9 gaps listed) | Mumbai: founder decision |
 | Accessibility audit (L5, #671) | Last part merged 22 Dec | See F |
 | Real-visitor speed and error counts (L6, #672) | Live 22 Dec | See G |
-| Edge caching at Cloudflare (L7, #673) | On since 23 Dec | See G |
+| Edge caching at Cloudflare (L7, #673) | Done 23 Dec | See G |
 | A 1:1 bonus read as factor 1 in `normalize/events.py` (found by L9, #836) | Merged 20 Dec (#1843) | Run the read-only `scripts/bonus_factor_836.py` on the server |
 | The canary compares FinEdge with FinEdge (found by L9, #837) | Done 20 Dec (#1847) | |
 | Server alerts that reach a person (L8, #674) | Alerts by mail live 23 Dec (#2277) | Founder: one look at Console > Monitoring, a free outside monitor, a clock check |
@@ -217,7 +219,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 
 | When | What |
 |---|---|
-| 23 Dec | S3 re-measure (40 random company pages); #2117's live check; #2328, then #2308 |
+| 23 Dec | S3 re-measure (40 random company pages); #2117's live check; after 14:45 IST #2328, #2332 and #2334, then #2308 |
 | 24 Dec, 00:10 IST | The first errors mail (#672) |
 | 24 Dec, 18:00 IST | No more risky merges until the launch is over |
 | 25 Dec | Launch. Outreach and listing follow-up (replies, commonmost comment, ValuePickr, Quora, Tracxn, Wellfound logged out) |
