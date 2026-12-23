@@ -57,3 +57,15 @@ def test_a_faq_that_only_shares_words_is_not_led_by_its_question():
 def test_without_a_question_the_old_rule_stands():
     p = _row("MKT-24")["piece"]
     assert not ladder.piece_text(p).startswith("**")
+
+
+def test_a_question_led_line_still_passes_the_advice_check():
+    # OWN-AI's check (23 Dec 2026): a FAQ heading with "should" in it must not trip describe_only and drop the line
+    p = {"doc": "Investing outside India", "heading": "Should I worry about the rupee falling when I invest abroad?",
+         "section": "Questions people ask", "text": "Short answers on investing abroad. A falling rupee raises the rupee value of money held "
+         "abroad; FinLit shows the rupee rate since 2016.", "cite": "FinLit Learn: Investing outside India › Questions people ask · 23 Dec 2026",
+         "link": "/learn/economy/investing-outside-india#faq"}
+    q = "Should I worry about the rupee falling when I invest abroad?"
+    lines = ladder.piece_lines(ladder.relevant([p], q), q)
+    assert lines[0].startswith("- **Should I worry about the rupee falling when I invest abroad?** A falling rupee")
+    assert ladder.describe_only(["From FinLit Learn:"] + lines) == ["From FinLit Learn:"] + lines
