@@ -547,7 +547,7 @@ SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re
     (("profit",), r"\bmargins?\b|\bprofitab\w*"),
     (("quarter", "res"), r"\b(?:latest|last|this|recent|previous) quarter\b|\bgrew (?:revenue|sales|profit)\b"),
     (("demand",), r"\bmarket size\b|\bhow big\b|\bdemand\b|\bvolumes?\b|\bexports?\b|\bimports?\b(?! alerts?)|\bsales\b|\belectric\b|"
-                  r"\bev share\b"),
+                  r"\bev share\b|\b(?:deposit|loan|credit) growth\b|\bdeposits? (?:grow|lag)\w*"),
     (("money",), r"\b(?:make|makes|earn|earns) (?:their |its )?money\b|\bbusiness model\b|\bhow do\b[^?]{0,40}\bearn\b"),
     (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
     (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
@@ -563,6 +563,32 @@ _SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, 
     ("private-sector-bank", r"\bprivate(?:[- ]sector)? banks?\b"),
     ("public-sector-bank", r"\b(?:public[- ]sector|state[- ]owned|state|psu|government[- ]owned) banks?\b"),
 ))
+
+
+# OWN-AI (run 6, the coordinator's B2, 23 Dec 2026): an economy doc the question names, read for its own sections: "What GST rates apply to
+# cement, cars and two-wheelers today, and what changed in the last year?" (M6-27) read only the 2/3 Wheelers doc's policy line, while the GST
+# doc's "Rates on everyday items" lead names all three ("ACs, TVs, small cars and cement fell to 18%; colas and big cars rose to 40%"). Its
+# sections have their own keys, so they are picked for that doc alone (an industry doc's "glance" is a count, not an answer).
+# A doc's sections follow what is asked of it: GST rates ("rates", "glance", "changed") or GST collections as a sign of demand ("read"); a
+# question that names GST for neither reads nothing from it.
+ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...]], ...] = (
+    (re.compile(r"\bgst\b|\bgoods and services tax\b", re.I), "/learn/economy/gst-rates-and-council", (
+        (re.compile(r"\brates?\b|\bslabs?\b|\bapply to\b|\bcharged on\b|\btax(?:ed)? on\b", re.I), ("rates", "glance", "changed")),
+        (re.compile(r"\bcollections?\b|\bindicators?\b|\bdemand\b|\brevenue\b|\bmop[- ]up\b", re.I), ("read",)),
+    )),
+)
+
+
+def economy_docs(question: str) -> List[Tuple[str, Tuple[str, ...]]]:
+    """The economy docs the question names, each with the section keys read from it for what it asks. Pure: tested."""
+    q = question or ""
+    out: List[Tuple[str, Tuple[str, ...]]] = []
+    for rx, slug, asks in ECONOMY_DOCS:
+        if rx.search(q):
+            keys = next((k for ask, k in asks if ask.search(q)), None)
+            if keys:
+                out.append((slug, keys))
+    return out
 
 
 def section_topics(question: str) -> List[str]:
@@ -1060,12 +1086,19 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
     topics = section_topics(question) if not named else []
     docs = sub_docs(question, doc) if topics or (not named and _SECTION_WORDS.search(question or "")) else []
+    econ = dict(economy_docs(question)) if not named else {}
+    docs = list(econ) + [d for d in docs if d not in econ][:max(0, SECTION_DOCS - len(econ))]
 
     async def sections() -> Dict[str, Any]:
         # the docs' sections as this member's plan shows them; the question is never sent (it would be kept in the docs' question log), the
-        # sections are picked here by its topic
+        # sections are picked here by its topic (an economy doc the question names: by that doc's own keys, first)
         got = await asyncio.gather(*(gw.json("/api/learn/ai", {"id": d, "q": ""}) for d in docs), return_exceptions=True)
-        leads = section_pieces([g for g in got if isinstance(g, dict)], topics, question)
+        leads = []
+        for d, g in zip(docs, got):
+            if d in econ and isinstance(g, dict):
+                leads += section_pieces([g], econ[d], question)
+        leads += section_pieces([g for d, g in zip(docs, got) if isinstance(g, dict) and d not in econ], topics, question)
+        leads = leads[:SECTION_LINES]
         if not leads:
             return {"error": True}                       # nothing to add: the read is left out, as a read that failed is
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": [], "sections": leads}}), "error": False}
