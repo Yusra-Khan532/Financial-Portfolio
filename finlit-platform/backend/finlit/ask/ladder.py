@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2235,6 +2235,68 @@ async def market_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return market_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "What is the promoter holding, and how much of it is pledged?" (COM-30) on a company's
+# page was "not held" with no model, though FinLit keeps each company's ownership insights (/api/stocks/<SYM>/ownership-insights: the quarterly
+# shareholding table with 1-year changes, and the promoter pledge from the filing's ownership structure, docs/OWNERSHIP.md). Read for one
+# company and described with its quarter; never a verdict on the holders. A change across an index's companies stays with ownership_ask's screen.
+_HOLD_ASK = re.compile(r"\bpromoters?(?:'s?)? (?:holding|stake|shareholding|share|ownership)\b|\bpledg\w*\b|\bshareholding pattern\b|"
+                       r"\bwho owns\b|\bownership (?:pattern|structure|break-?up)\b|\b(?:fii|fpi|dii|foreign|institutional|retail) (?:holding|stake|ownership)\b",
+                       re.I)
+_HOLD_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bforecast\b|\bpredict\w*\b|\brules?\b|\bminimum public\b|"
+                       r"\bregulation\w*\b|\bsebi\b|\bwhy\b|\bcompare\w*\b|\bversus\b|\bvs\.?\b|\bpeers?\b|\bscreen\w*\b|\bwhich (?:stocks|companies)\b|"
+                       r"\bframework\b|\bmargins?\b|\bmechanism\b|\bexplain\b|\bhow (?:does|do|is) [^?]{0,30}\bwork|\bwhat (?:does|is) (?:a |an )?(?:pledg\w*|promoter)", re.I)
+
+
+def holders_ask(question: str, who: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """{"symbol", "pledge"} for who owns one company now (its shareholding pattern, the promoters' stake, their pledge); None for no company or
+    two, the rules (REG-08), a reason, a comparison, a screen across an index or advice. Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    q = " ".join((question or "")[:300].split())
+    if len(syms) != 1 or _HOLD_NOT.search(q) or not _HOLD_ASK.search(q) or ownership_ask(q):
+        return None
+    return {"symbol": syms[0], "pledge": bool(re.search(r"\bpledg", q, re.I))}
+
+
+def _pts_of(v: Any) -> str:
+    return "" if not isinstance(v, (int, float)) else ("no change" if v == 0 else f"{v:+.2f} percentage points")
+
+
+def holders_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The company's shareholding by holder for its latest quarter, each with its change over a year, then the share of the promoters' shares
+    pledged (or why it is not on file). Pure: tested."""
+    sym = ask["symbol"]
+    link = f"finlitventures.com/stocks/{sym}#ownership"
+    rows = [r for r in (data or {}).get("table") or [] if isinstance(r, dict) and isinstance(r.get("now"), (int, float))]
+    if not rows:
+        return [f"- FinLit's ownership records hold no shareholding pattern for {sym}; nothing is guessed ({link})."]
+    facts = data.get("facts") if isinstance(data.get("facts"), dict) else {}     # type: ignore[union-attr]
+    when = data.get("as_of") or facts.get("as_of")                                 # type: ignore[union-attr]
+    ago = facts.get("compared_with")
+    out = [f"- Who owns {sym}, from its shareholding filing for the quarter to {when} (FinLit's ownership records, {link}); changes are against "
+           f"{ago or 'a year earlier'}:"]
+    for r in rows:
+        ch = _pts_of(r.get("change_1y"))
+        out.append(f"- {r.get('label')}: {float(r['now']):.2f}% of shares" + (f" ({ch} in a year)" if ch else "") + ".")
+    pl = facts.get("promoter_pledged_pct")
+    prem = data.get("premium") if isinstance(data.get("premium"), dict) else {}   # type: ignore[union-attr]
+    if isinstance(pl, (int, float)):
+        note = f"; {str(prem['note']).rstrip('.')}" if prem.get("note") else ""
+        out.append(f"- Pledged: {pl:.2f}% of the promoters' shares are pledged as loan collateral, from the filing's ownership structure{note}.")
+    elif ask.get("pledge"):
+        why = str(prem.get("reason") or "the pledge figure is not in FinLit's records for this company").rstrip(".")
+        out.append(f"- Pledged: FinLit's ownership records hold no promoter pledge figure for {sym} ({why}); nothing is guessed.")
+    return out
+
+
+async def holders_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The company's ownership insights, then holders_lines; none kept or a failed read is said, never guessed."""
+    try:
+        data = await gw.json(f"/api/stocks/{ask['symbol']}/ownership-insights", None, subject="FinLit's ownership records")
+    except Exception:
+        data = None
+    return holders_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2313,6 +2375,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    holdy = holders_ask(question, named) if hasattr(gw, "json") else None
+
+    async def hold_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_shareholding", "data": {"lines": await holders_read(gw, holdy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if holdy:
+        jobs.insert(0, ("get_shareholding", {"symbol": holdy["symbol"]}, hold_job()))
     docy = doc_ask(question, named) if hasattr(gw, "json") else None
 
     async def doc_job() -> Dict[str, Any]:
