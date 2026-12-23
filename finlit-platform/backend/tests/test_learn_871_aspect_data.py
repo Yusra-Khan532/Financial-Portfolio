@@ -46,6 +46,8 @@ def test_standard_2_adds_them_where_they_apply():
 
 def test_a_standard_2_report_must_account_for_them_a_standard_1_report_only_owes_them():
     doc = json.loads((ROOT / "backend/finlit/learn/data/deep/A-I-financial-services--banks.json").read_text())
+    # the Banks report as a standard-1 report: without the standard-2 aspects (it is on standard 2 since #2297, 22 Dec 2026, which accounts for them)
+    doc = dict(doc, standard=1, aspects={k: v for k, v in (doc.get("aspects") or {}).items() if k not in M.NEW_ASPECTS})
     errs1, cov1 = A.check(doc, "industry", "Banks")
     assert not errs1 and "rate_linked" in cov1["owes_standard_2"]
     errs2, cov2 = A.check(dict(doc, standard=2), "industry", "Banks")

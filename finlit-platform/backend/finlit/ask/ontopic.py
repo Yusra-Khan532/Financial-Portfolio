@@ -4,8 +4,11 @@ given an answer none of whose lines is on the question's subject and topic (the 
 
   direct_of(question, first)   0..1, the first line read as the answer's lead: never a source, header, table, FAQ, pronoun-led or fragment line,
                                never a company the question did not name; it must name the question's subject and enough of what it asks.
-  on_topic(question, answer)   0..1, the best stretch of the answer (any sentence, or two side by side) read the same way, without the lead's
-                               own rules about the first line; below ON_TOPIC the answer says nothing on the question.
+  on_topic(question, answer)   0..1, the best line of the answer read by its lead the same way (its next clause or sentence too when the
+                               two name the question's subject), without the lead's own rules about the first line; below ON_TOPIC the
+                               answer says nothing on the question. A company of the asked industry, a stock of the named index or a
+                               sector by its name stands for the group (ask/ontopic_groups.py); a subject's abbreviation and a concept's
+                               formula count as its name (#873).
   honest_gap(answer)           the answer opens with one of FinLit's honest not-held lines.
 
 All pure, fast (no I/O, no model), and tested against hand-read answers (docs/finlit-ai/H2H-HANDREAD.md)."""
@@ -14,7 +17,9 @@ from __future__ import annotations
 import html
 import re
 
+from . import ontopic_groups as _groups
 from .cards import content
+from .ontopic_groups import names_member
 
 
 def _body(answer: str) -> list:
@@ -43,10 +48,12 @@ ON_TOPIC = 0.1          # below this on every line, an answer says nothing on th
 
 
 def _lead_of(line: str) -> str:
-    """A line's first sentence, a short label ("Profit.", "Income.") joined to the sentence it heads."""
+    """A line's lead: its first two sentences, read whole (a ";" no longer cuts one): the subject and the topic often sit in two clauses or two
+    sentences of one answer ("Indian IT companies bill most of their revenue in dollars. The rupee fell from ..." for "How exposed are Indian IT
+    companies to the rupee?": A12b's M6-12, BND-10, #873). A paragraph's later sentences are still never read (they match words by chance)."""
     parts = [p for p in _SENTENCE.split(line.strip()) if p.strip()]
     if len(parts) > 1 and len(parts[0].split()) <= 2 and parts[0].rstrip().endswith("."):
-        return parts[0] + " " + parts[1]
+        return parts[0] + " " + parts[1]          # a short label ("Profit.", "Fewer traders.") joined to the sentence it heads
     return parts[0] if parts else ""
 
 
@@ -65,8 +72,32 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
         lead = _lead_of(line)
         if lead and not _NOT_LEAD.search(lead) and len(_TABLE_RUN.findall(lead)) < 2:
             cite = _CITE.search(line + " " + tail)
-            best = max(best, _score(question, lead, named, ((cite.group(1) if cite else "") + " " + tail).strip()))
+            ctx = ((cite.group(1) if cite else "") + " " + tail).strip()
+            got = _score(question, lead, named, ctx)
+            rest = line[len(lead):].lstrip(" ;") if line.startswith(lead) else ""
+            if got < ON_TOPIC and rest:
+                # the subject in one clause or sentence, what is asked in the next ("Indian IT companies bill in dollars. The rupee fell from
+                # ..."; "SDLs are bonds states issue; they yield more than G-secs"): the two are read together when they name the question's
+                # subject or a member of its group (A12b's M6-12, BND-10, #873); a question with neither never reads past its lead
+                nxt = _lead_of(rest)
+                pair = lead + " " + nxt
+                # never a flattened table, a ticker, a source or a question (a pronoun is fine here: "they yield more" points back at the lead)
+                clean = not _TABLE_RUN.search(nxt) and "·" not in nxt and not re.search(r"\bsources?\s*:|[?:]\s*$", nxt, re.I)
+                if clean and _names_subject(question, pair, named, whole=True):
+                    got = _score(question, pair, named, ctx)
+            best = max(best, got)
     return best
+
+
+def _names_subject(question: str, lead: str, named: str = "", whole: bool = False) -> bool:
+    """The lead names the question's subject (a distinctive capitalised word of it; with `whole`, every one: "RBI Retail Direct", never
+    "RBI" alone) or a member of the group it asks about."""
+    subject = subject_of(question) | (_words(named) if named and _DEICTIC.search(question) else set())
+    distinct = (subject - _GENERIC_SUBJECT) or subject
+    said = _words(lead)
+    if distinct and (distinct <= said if whole else distinct & said):
+        return True
+    return any(names_member(lead, names, syms) for _, names, syms in _groups.asked_groups(question))
 
 
 # A pasted Learn piece's subject is its doc ("(FinLit Learn: RBI monetary policy › ..."): CBK-03's "the next meeting on 3–5 Feb 2027" names RBI
@@ -92,6 +123,7 @@ _NOT_LEAD = re.compile(r"^(?:#|\||>|q\s*[:.]\s|\(finlit learn)|\bsources?\s*:|:\
                        r"^(?:first|second|third|fourth|fifth|finally|also|and|but|so|then|moreover|besides)\b|^\S+ also\b|^\d+ (?:short )?answers\b|"
                        r"^(?:plain |short )?definitions? of\b", re.I)
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
+_FULL_STOP = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])")       # sentence ends only: a lead's ";" clauses stay together
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
          "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",
          "returned": "return", "returning": "return", "earned": "earn", "earning": "earn", "earnings": "earn", "taxed": "tax", "banking": "bank", "highest": "high", "lowest": "low",
@@ -178,7 +210,17 @@ _FRAME = {"compare", "affect", "expect", "expected", "reach", "changed", "help",
 _SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
          (re.compile(r"\bdomestic (?:institutional )?(?:investors?|institutions?)\b|\bdomestic institutional\b"), " dii "),
          (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude "),
-         (re.compile(r"\bmoney plants?\b"), " moneyplant ")]      # a houseplant, not money
+         (re.compile(r"\bmoney plants?\b"), " moneyplant "),      # a houseplant, not money
+         # a subject's own abbreviation ("SDLs" for state development loans: BND-10, #873) and the long forms of measures written short
+         (re.compile(r"\bstate development loans?\b"), " sdl "), (re.compile(r"\bgovernment securit(?:y|ies)\b"), " g-sec "),
+         (re.compile(r"\btreasury bills?\b"), " t-bill "), (re.compile(r"\bcommercial papers?\b"), " cp "),
+         (re.compile(r"\bcertificates? of deposits?\b"), " cd "), (re.compile(r"\bnon[- ]convertible debentures?\b"), " ncd "),
+         (re.compile(r"\breturn on equity\b"), " roe "), (re.compile(r"\breturn on capital employed\b"), " roce "),
+         (re.compile(r"\bearnings per share\b"), " eps "), (re.compile(r"\bnet asset value\b"), " nav "),
+         (re.compile(r"\bassets under management\b"), " aum "), (re.compile(r"\bnet interest margin\b"), " nim "),
+         (re.compile(r"\bnon[- ]performing assets?\b"), " npa "), (re.compile(r"\bcompound annual growth rate\b"), " cagr "),
+         # a concept's formula names the concept (EDU-10: "ROE = net profit margin x asset turnover x equity multiplier" is the DuPont breakdown)
+         (re.compile(r"\bmargin\b.{0,60}\bturnover\b.{0,60}\b(?:equity multiplier|leverage)\b"), "\\g<0> dupont ")]
 
 
 def _plain(text: str) -> str:
@@ -238,8 +280,13 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
     if subject and not distinct and not subject <= _words(text) | _words(context):
         return 0.0            # a name of common words only ("the United States", "State Bank"): all of them, never one ("states" in a line)
     distinct = distinct or subject
+    for span, names, syms in _groups.asked_groups(question):
+        if names_member(text, names, syms):
+            said = said | span      # a member of the asked group stands for the group's words (Persistent for "IT services companies": #873)
     around = said | _words(context)
     topic = _words(question) - subject - _NOT_SUBJECT
+    # a compound asked is asked part by part ("the rupee-dollar rate": the rupee and the dollar, M6-12, #873); a line's compounds stay whole
+    topic = {p for w in topic for p in ((w,) if not ("-" in w and all(len(x) >= 4 and x.isalpha() for x in w.split("-"))) else w.split("-"))}
     hits = len(topic & said)
     share = hits / len(topic) if topic else 1.0
     soft = bool(distinct) and distinct <= _AGENCIES and share >= 0.5 and hits >= 3      # "SEBI's fund categories": a line naming the categories need not name SEBI

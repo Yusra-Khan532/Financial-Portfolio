@@ -1,4 +1,5 @@
 import { Suspense, useState } from "react";
+import { ProviderPageNote } from "./components/ProviderMark";   // task #923
 import { PageLoading } from "./components/LogoLoader";
 import { lazyPage as lazy } from "./lib/resilience";
 import { Navigate, Route, Routes } from "react-router";
@@ -166,7 +167,7 @@ export default function App() {
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
             {/* task #283: the Basic stock screener is retired with its score; an old link (any query string) opens the Advanced stock screener. The server answers 301 too (finlit/seo.py REDIRECTS). */}
             <Route path="score-screener" element={<Navigate to="/advanced-score-screener" replace />} />
-            <Route path="advanced-score-screener" element={<AdvancedScoreScreener />} />
+            <Route path="advanced-score-screener" element={<><ProviderPageNote wrap /><AdvancedScoreScreener /></>} />{/* task #923 */}
             {/* task #394 re-check (28 Nov): "/screener/advanced" (typed in the founder's check) opens the Advanced stock screener, not "page not found" */}
             <Route path="screener/advanced" element={<Navigate to="/advanced-score-screener" replace />} />
             <Route path="premium" element={<PremiumHub />} />
