@@ -32,7 +32,8 @@ def test_deposit_and_loan_growth_name_the_demand_section_and_gst_its_own_doc():
     assert ladder.economy_docs(M6_27) == [(GST, ("rates", "glance", "changed"))]
     assert ladder.economy_docs("What is the repo rate?") == [] and ladder.economy_docs("Who chairs the GST Council?") == []
     eco_17 = "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"     # collections, never the rates
-    assert ladder.economy_docs(eco_17) == [(GST, ("read",))]
+    assert ladder.economy_docs(eco_17) == []          # B7's dry run: "how to read it" does not answer what the indicators say about demand
+    assert ladder.economy_docs("What were GST collections in November 2026?") == [(GST, ("read",))]
 
 
 class GW:
