@@ -5,66 +5,16 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import fixture from "../../public/demo/stress-page.json";
 import StressEngine from "./engine";
-import { badText, draw, exercise, peerOf, type Payload } from "./harness";
+import { badText, draw, peerOf, type Payload } from "./harness";
+import { base, noValue, silver, v, VARIANTS } from "./stressLab.variants";
 import { skeleton } from "./skeleton";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 Element.prototype.scrollIntoView = () => {};
 afterEach(() => { document.body.innerHTML = ""; });
 
-const base = (): Payload => JSON.parse(JSON.stringify(fixture));
-/** strip_value() and flags.showValue false, as router.page() sends them when STRESS_SHOW_VALUE is off. */
-const noValue = (p: Payload): Payload => {
-  const strip = (o: any): any => Array.isArray(o) ? o.map(strip) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).filter(([k]) => !["value", "value_move", "value_other_persistence"].includes(k)).map(([k, v]) => [k, strip(v)])) : o;
-  return strip({ ...p, flags: { showValue: false } });
-};
-/** plan_payload(..., "silver"). */
-const silver = (p: Payload): Payload => {
-  const keep = ["today", "today_eia", "2022", "2020"];
-  return { ...p, plan: "silver", scenarios: p.scenarios.filter((s: any) => keep.includes(s.id)), locked_scenarios: p.scenarios.filter((s: any) => !keep.includes(s.id)).map((s: any) => ({ id: s.id, name: s.name })) };
-};
-const v = (f: (p: Payload) => void): Payload => { const p = base(); f(p); return p; };
-const nifty = (fall: number) => ({ fall_pct: fall, peak: "2020-01-14", trough: "2020-03-23", back: "2020-11-20" });
-
-const VARIANTS: Record<string, Payload> = {
-  base: base(),
-  noEia: v((p) => { p.eia_outlook = null; p.scenarios = p.scenarios.filter((s: any) => s.id !== "today_eia"); }),
-  noDebt: v((p) => { p.company.debt = 0; p.company.interest = 0; }),
-  noOtherIncome: v((p) => { p.company.other_income = 0; }),
-  noOtherIncomeNoCash: v((p) => { p.company.other_income = 0; p.company.cash = 0; p.company.debt = 0; p.company.interest = 0; }),
-  loss: v((p) => { p.company.rm = p.company.revenue * 0.85; p.company.reported_eps = -20; }),
-  thinProfit: v((p) => { const c = p.company; c.rm = c.revenue - c.emp - c.opex - c.other_income * 0 - (c.dep + c.interest - c.other_income) - 5; }),
-  noShares: v((p) => { p.company.shares = null; p.company.reported_eps = null; }),
-  noProfile: v((p) => { Object.assign(p.company, { sector: null, industry: null, market_cap_cr: null, price: null, price_as_of: "", size: "", inventory_days_fy26: null }); }),
-  noHistory: v((p) => { p.history = []; }),
-  niftyOnly: v((p) => { p.history = p.history.map((h: any, i: number) => ({ ...h, nifty: nifty(-10 - i), ASIANPAINT: null })); }),
-  listedLate: v((p) => { p.history = p.history.map((h: any, i: number) => ({ ...h, nifty: nifty(-10 - i), ASIANPAINT: i < 2 ? null : { fall_pct: i === 3 ? 0 : -8, peak: null, trough: null, back: null } })); }),
-  fewYears: v((p) => { p.backtest.years = p.backtest.years.slice(-1); p.backtest.summary = { all_years: { years: 1, direction_right: 1, mean_abs_error_pts: 0.8, mean_abs_change_reported_pts: 1.1 }, shock_years: { years: 0 } }; }),
-  noBacktest: v((p) => { p.backtest = { years: [], summary: { all_years: { years: 0 }, shock_years: { years: 0 } }, latest_quarter: null }; p.calibration_years = []; }),
-  lqPartial: v((p) => { p.backtest.latest_quarter = { from: "Jul to Sep 2025", to: "Jul to Sep 2026", margin_before: null, predicted: 13.9, reported: null }; }),
-  exporter: v((p) => { Object.assign(p.company.exposure, { export_rev: 0.6, import_rm: 0.3 }); }),
-  crudeRevenue: v((p) => { Object.assign(p.company.exposure, { crude_rev: 0.7, crude_rev_beta: 0.9, crude_rm: 0.8, import_rm: 0.1, metal_rm: 0, agri_rm: 0, export_rev: 0.1 }); }),
-  noCalibration: v((p) => { p.company.calibration = {}; delete p.company.field_source; }),
-  standalone: v((p) => { p.company.statement = "standalone"; p.today_inputs.usdinr_source = "FinLit usdinr"; }),
-};
-
 const text = (root: ShadowRoot) => root.querySelector(".sl-root")?.textContent || "";
-
-describe("Stress Lab draws every payload the server can send, and every control works", () => {
-  for (const [name, p] of Object.entries(VARIANTS)) {
-    it(`${name}: Gold alone and side by side, Silver, and the value move off`, () => {
-      const probs: string[] = [];
-      const run = (label: string, d: Payload, view: "single" | "compare", peer: any) => { const { root, h } = draw(d, view, peer); probs.push(...exercise(root, label)); h.destroy(); document.body.innerHTML = ""; };
-      run(`${name} gold`, p, "single", null);
-      run(`${name} gold compare`, p, "compare", peerOf(base()));
-      run(`${name} as the second company`, base(), "compare", peerOf(p));
-      run(`${name} silver, value off`, noValue(silver(p)), "single", null);
-      expect(probs).toEqual([]);
-    }, 120_000);
-  }
-});
 
 describe("what the page says for each kind of company (task 79)", () => {
   it("no other income: the change has no percentage (never +Infinity%)", () => {
