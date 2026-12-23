@@ -1,0 +1,561 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--coal",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/consumable-fuels/coal",
+ "title": "Coal",
+ "level": "sub",
+ "view": "full",
+ "eb": "Industry · Deep report",
+ "sub": "India's listed coal miners and the contractor beside them, Coal India's unlisted subsidiaries and Singareni: the Jul–Sep 2026 results, output and dispatch to November 2026, how coal is sold, safety and every company side by side.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--consumable-fuels--coal.json",
+ "type": "full",
+ "questions": [
+  "Why is Bharat Coking Coal left out of the sub-industry's total?",
+  "Who buys India's coal and how is it priced?",
+  "How did Coal India's margin move over five years?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed coal companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,42,425</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Coal India</a> <span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>% of it; India mined 637.57 million tonnes of coal in Apr–Nov 2026, 2.88% more than a year earlier.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,42,425</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, with <a class=\"kd-lk2\" href=\"/stocks/BHARATCOAL\">Bharat Coking Coal</a> left out of the sum because <a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Coal India</a>, which holds 90.0% of it, already counts its value. Coal India alone is <span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>% of the total. Source: FinLit data.</span></li><li><b>Output.</b> <span>India mined 637.57 million tonnes of coal in Apr–Nov 2026, up 2.88% on Apr–Nov 2025; the Coal India group mined 459.41 million tonnes and captive, commercial and other mines 141.52 million tonnes, up 10.37%. Source: Ministry of Coal, Nov 2026 statistics.</span></li><li><b>Dispatch.</b> <span>Coal sent to customers rose faster than output, by 9.31% to 714.08 million tonnes in Apr–Nov 2026; power stations took 569.79 million tonnes and other industries 144.29 million tonnes, up 16.93%. Source: Ministry of Coal.</span></li><li><b>The quarter.</b> <span>Coal India took in ₹44,179 Cr of revenue in Jul–Sep 2026 and made ₹6,516 Cr of net profit attributable to shareholders; its operating margin was 19.2%, against 26.1% in Apr–Jun 2026. Source: FinLit results data.</span></li><li><b>Bharat Coking Coal.</b> <span>Listed in Jan 2026 after Coal India sold 10% at ₹23 a share, it turned an operating loss of ₹64.5 Cr in Apr–Jun 2026 into an operating profit of ₹200.3 Cr in Jul–Sep 2026. Source: SEBI prospectus; FinLit results data.</span></li><li><b>Valuation.</b> <span>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">113.1</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit, a median of two far-apart figures: Coal India's <span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span>× and Bharat Coking Coal's <span class=\"lv\" data-lv=\"c:BHARATCOAL:pe_ttm:1\">219.0</span>×. Source: FinLit data.</span></li><li><b>Unlisted.</b> <span>Six unlisted Coal India subsidiaries mine most of the group's coal, led by Mahanadi Coalfields with 129.84 million tonnes in Apr–Nov 2026; Singareni Collieries, owned by Telangana and the Centre, mined 36.64 million tonnes. Source: Ministry of Coal.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 284
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The sub-industry is <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,42,425</span> Cr; Coal India is <span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>% of that value and its group mined 459.41 of India's 637.57 million tonnes in Apr–Nov 2026.",
+   "body_html": "<p>Coal is the narrowest slice of <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels\">the Consumable Fuels industry</a>: the miners themselves, without the coal traders. FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies here on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Coal India is a state-owned miner whose seven coal-producing subsidiaries mine all of its group's coal, its annual report for 2025-26 says.</p><p>Bharat Coking Coal is one of those seven and listed on its own in January 2026. Caliber Mining &amp; Logistics does not own mines: its prospectus calls it a mining operator that removes overburden, extracts coal and moves it for mine owners. Foundry Fuel Products is a shell in FinLit's data, worth ₹4 Cr, with no revenue in any of the last five years.</p><h3>What the businesses do</h3><p>A coal miner digs coal from opencast pits or underground seams, crushes and sometimes washes it, and sells it by the tonne. Two grades matter. Thermal (non-coking) coal is burned to raise steam, mostly in power stations; coking coal is turned into coke for steel plants' blast furnaces. Coking coal is a small part of the total: India mined 38.11 million tonnes of it in Apr–Nov 2026 out of 637.57 million tonnes of all coal, and Bharat Coking Coal alone mined 19.132 million tonnes of that coking coal, by the Ministry of Coal's statistics for November 2026. Bharat Coking Coal's prospectus says it mines in the Jharia and Raniganj coalfields of Jharkhand and West Bengal across 288.31 square kilometres, and that its primary product is coking coal.</p><h3>The value chain</h3><p>The chain runs from the coal block to the boiler. The government owns the coal under the ground and allots or auctions blocks. A miner, or a contractor working for it, strips the overburden (the rock and soil above the seam) and lifts the coal. Caliber is that contractor: its prospectus names Western Coalfields and Northern Coalfields, two Coal India subsidiaries, as its largest customers, and Northern Coalfields' Jayant and Dudhichua mines among its sites. The coal then moves by rail, road, conveyor or merry-go-round rail loops to the buyer: railways carried 55% of Coal India's coal in Jan–Dec 2025 and road 30%, by the Ministry of Coal's annual report. Power stations, steel and cement plants, sponge iron makers and smaller factories burn it.</p><h3>How concentrated it is</h3><p>With <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies, the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value by definition, so the useful measure is how much one company holds. Coal India is <span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>% of the listed value and Caliber <span class=\"lv\" data-lv=\"c:CMLL:share_of_value_pct:1\">1.5</span>%; Bharat Coking Coal has no share of its own because its value sits inside Coal India's. Output is almost as concentrated: of the 637.57 million tonnes mined in Apr–Nov 2026, the Coal India group mined 459.41 million tonnes, Singareni Collieries 36.64 million tonnes and captive, commercial and other mines 141.52 million tonnes. The captive and commercial mines are run by power, steel and other companies; none of them is in this sub-industry.</p><h3>Listed and unlisted output</h3><p>The listed share of India's coal is in practice the Coal India group's share, because every Coal India subsidiary's tonnes are inside the listed parent's results. The group's 459.41 million tonnes in Apr–Nov 2026 were mined by Mahanadi Coalfields (129.84 million tonnes), South Eastern Coalfields (106.25), Northern Coalfields (81.06), Central Coalfields (50.84), Western Coalfields (39.56), Eastern Coalfields (32.04) and the listed Bharat Coking Coal (19.74), by the Ministry's table. Singareni Collieries is unlisted and owned by the governments of Telangana and India. Coal mining has no unorganised segment in the official tables: all 637.57 million tonnes of Apr–Nov 2026 were mined by state companies or by captive and commercial block holders the Ministry names.</p><h3>Where it sits in its industry</h3><p>Consumable Fuels also holds coal traders and logistics companies; its report covers the industry's yearly output by company. This report goes deeper on the miners: the year to date by subsidiary, the contractor and the newly listed coking coal miner, safety, and the rules on how coal is sold. All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies here are also in the Consumable Fuels report, so the two reports' figures for them agree.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry today (FinLit data of 21 Dec 2026; Ministry of Coal)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">4</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>All are in FinLit's classification for Coal</td></tr><tr><td>Combined value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,42,425</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Bharat Coking Coal left out (inside Coal India)</td></tr><tr><td>Coal India's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>%</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>One company is the sub-industry</td></tr><tr><td>India's coal output</td><td class=\"kd-r\">637.57 Mt</td><td>Apr–Nov 2026</td><td>2.88% more than Apr–Nov 2025</td></tr><tr><td>Coal India group output</td><td class=\"kd-r\">459.41 Mt</td><td>Apr–Nov 2026</td><td>1.30% more than a year earlier</td></tr><tr><td>Coking coal output, India</td><td class=\"kd-r\">38.11 Mt</td><td>Apr–Nov 2026</td><td>The steel grade, a small part of the total</td></tr><tr><td>Coal's share of power generation</td><td class=\"kd-r\">72.06%</td><td>Nov 2026</td><td>The main buyer of coal</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 680
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's coal dispatch rose 9.31% to 714.08 million tonnes in Apr–Nov 2026; power stations took 569.79 million tonnes, and other industries 144.29 million tonnes, 16.93% more than a year earlier.",
+   "body_html": "<p>Demand for coal is measured by dispatch (also called offtake): the tonnes that leave the mines for customers. It can run ahead of output when miners draw down their stocks, and in Apr–Nov 2026 it did: India's dispatch rose 9.31% to 714.08 million tonnes while output rose 2.88% to 637.57 million tonnes, by the Ministry of Coal's statistics for November 2026. The Ministry gives no reason in that table, so this report does not offer one.</p><h3>Who buys the coal</h3><p>Power stations are the main buyer. In Apr–Nov 2026 they took 569.79 million tonnes, 7.53% more than a year earlier. The rest, which the Ministry calls the non-regulated sector, took 144.29 million tonnes, up 16.93%. Inside it, captive power plants of factories took 38.56 million tonnes, 18.81% less than a year earlier; steel took 11.84 million tonnes, up 19.11%; sponge iron 8.43 million tonnes, up 47.94%; cement 6.82 million tonnes, up 13.54%; and other users 78.63 million tonnes, up 44.94%. Coal-fired plants made 72.06% of India's electricity in November 2026, against 16.14% from wind, solar, biomass and other renewables, by the Ministry's table from the grid operator.</p><h3>The year so far for each miner</h3><p>The Coal India group dispatched 523.90 million tonnes in Apr–Nov 2026, 9.19% more than a year earlier, and Singareni 40.85 million tonnes, up 6.11%. Inside Coal India the subsidiaries moved differently. Mahanadi Coalfields dispatched 152.14 million tonnes (up 9.32%) and South Eastern Coalfields 120.63 (up 6.80%), while Northern Coalfields dispatched 84.11, 7.57% less than a year earlier, and its output fell 13.08%. Central Coalfields' dispatch rose 27.88% to 58.42 million tonnes, Western Coalfields' 25.54% to 47.95 and Eastern Coalfields' 26.35% to 37.50. Bharat Coking Coal dispatched 23.09 million tonnes, 0.36% more, while its output fell 7.61% to 19.74 million tonnes.</p><h3>Capacity being built</h3><p>Coal India had 123 ongoing coal projects costing ₹20 Cr or more on 30 Nov 2025, with a sanctioned capacity of 1047.27 million tonnes a year and a sanctioned capital of ₹1,73,468 Cr, the Ministry of Coal's annual report for 2025-26 says. The report adds that 60 of the 139 mines allocated under the Coal Mines (Special Provisions) Act had started producing, and that captive and commercial blocks mined 143.86 million tonnes in Apr–Dec 2025. These are capacity figures, not demand: they show how much supply the miners are equipping themselves to add.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Coal dispatch by buyer, India, Apr–Nov 2026 (Ministry of Coal, provisional)</caption><thead><tr><th>Buyer</th><th class=\"kd-r\">Apr–Nov 2026 (Mt)</th><th class=\"kd-r\">Apr–Nov 2025 (Mt)</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Power stations</td><td class=\"kd-r\">569.79</td><td class=\"kd-r\">529.87</td><td class=\"kd-r\"><span class=\"kd-up\">+7.53%</span></td></tr><tr><td>Captive power plants</td><td class=\"kd-r\">38.56</td><td class=\"kd-r\">47.49</td><td class=\"kd-r\"><span class=\"kd-dn\">−18.81%</span></td></tr><tr><td>Steel</td><td class=\"kd-r\">11.84</td><td class=\"kd-r\">9.94</td><td class=\"kd-r\"><span class=\"kd-up\">+19.11%</span></td></tr><tr><td>Sponge iron</td><td class=\"kd-r\">8.43</td><td class=\"kd-r\">5.70</td><td class=\"kd-r\"><span class=\"kd-up\">+47.94%</span></td></tr><tr><td>Cement</td><td class=\"kd-r\">6.82</td><td class=\"kd-r\">6.01</td><td class=\"kd-r\"><span class=\"kd-up\">+13.54%</span></td></tr><tr><td>Others</td><td class=\"kd-r\">78.63</td><td class=\"kd-r\">54.25</td><td class=\"kd-r\"><span class=\"kd-up\">+44.94%</span></td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b>714.08</b></td><td class=\"kd-r\"><b>653.27</b></td><td class=\"kd-r\"><span class=\"kd-up\">+9.31%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Coal output and dispatch by producer, Apr–Nov 2026 (Ministry of Coal, provisional)</caption><thead><tr><th>Producer</th><th class=\"kd-r\">Output (Mt)</th><th class=\"kd-r\">Output change</th><th class=\"kd-r\">Dispatch (Mt)</th><th class=\"kd-r\">Dispatch change</th></tr></thead><tbody><tr><td>Coal India group (listed)</td><td class=\"kd-r\">459.41</td><td class=\"kd-r\"><span class=\"kd-up\">+1.30%</span></td><td class=\"kd-r\">523.90</td><td class=\"kd-r\"><span class=\"kd-up\">+9.19%</span></td></tr><tr><td>of which Bharat Coking Coal (listed)</td><td class=\"kd-r\">19.74</td><td class=\"kd-r\"><span class=\"kd-dn\">−7.61%</span></td><td class=\"kd-r\">23.09</td><td class=\"kd-r\"><span class=\"kd-up\">+0.36%</span></td></tr><tr><td>Singareni Collieries (unlisted)</td><td class=\"kd-r\">36.64</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.51%</span></td><td class=\"kd-r\">40.85</td><td class=\"kd-r\"><span class=\"kd-up\">+6.11%</span></td></tr><tr><td>Captive, commercial and others</td><td class=\"kd-r\">141.52</td><td class=\"kd-r\"><span class=\"kd-up\">+10.37%</span></td><td class=\"kd-r\">149.33</td><td class=\"kd-r\"><span class=\"kd-up\">+10.63%</span></td></tr><tr><td><b>India</b></td><td class=\"kd-r\"><b>637.57</b></td><td class=\"kd-r\"><span class=\"kd-up\">+2.88%</span></td><td class=\"kd-r\"><b>714.08</b></td><td class=\"kd-r\"><span class=\"kd-up\">+9.31%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 390
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India turned ₹44,179 Cr of revenue in Jul–Sep 2026 into ₹8,499 Cr of operating profit, a 19.2% margin, and ₹6,516 Cr of net profit attributable to shareholders after ₹2,654 Cr of other income.",
+   "body_html": "<p>Coal miners sell tonnes. Most coal goes to power stations under linkages, long-term supply rights that come with fuel supply agreements at prices the miner notifies; the rest is sold in e-auctions, where buyers bid above a floor price. The Ministry of Coal's annual report puts it plainly: the majority of coal is sold at notified prices.</p><p>Coal India fixes a notified price for each grade of non-coking coal, while the power to set coking coal prices is delegated to the subsidiaries that mine it. Auctions earn more per tonne: Coal India's single-window e-auctions sold 66.25 million tonnes in Apr–Dec 2025 for ₹16,098.99 Cr against a notified value of ₹11,707.59 Cr, a premium of 38%.</p><h3>A worked example: Coal India's quarter</h3><p>In Jul–Sep 2026 Coal India's revenue from operations was ₹44,179 Cr. Its operating costs (wages, contractors, power, fuel, levies and other running costs) left ₹8,499 Cr of operating profit before interest, depreciation, other income and tax, an operating margin of 19.2%. Other income, which includes interest on its cash, added ₹2,654 Cr, so total income was ₹46,833 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹6,516 Cr. FinLit's data shows revenue 46.4% and profit 49.6% above Jul–Sep 2025; the company's own release of 29 Oct 2026, as recorded in FinLit's report of 11 Dec 2026, gave growth of 20.9% and 53% against its own base. The two bases disagree and FinLit's data does not say why, so this report gives both.</p><h3>Where the money goes</h3><p>A miner's largest costs are people and contractors. The Coal India group employed 214333 people on 1 Jan 2026, by the Ministry of Coal's table, down from 239210 on 1 Apr 2023. Much of the digging is done by contractors such as Caliber, whose prospectus says coal mining services were 86.08% of its revenue in FY26 and logistics 12.44%. Levies are the other large outflow: Coal India paid ₹30,358.72 Cr to the Centre and the states in Apr–Nov 2026 on a cash basis, including ₹10,953.72 Cr of royalty, against ₹37,507.47 Cr a year earlier.</p><h3>The contractor's model</h3><p>Caliber earns by the contract, not by the tonne it owns. It extracts coal and removes overburden at mines it does not own, for Coal India subsidiaries and private companies, and loads and trucks coal. Its prospectus counts a fleet of 1,911 vehicles and machines on 30 Apr 2026 and an order book of ₹9,55,089.08 lakh on 15 May 2026. In FinLit's data its revenue rose from ₹958 Cr in FY24 to ₹1,436 Cr in FY25 and ₹1,685 Cr in FY26, with net profit of ₹96 Cr, ₹132 Cr and ₹157 Cr. In Jul–Sep 2026 it took in ₹519.5 Cr and made a net loss of ₹7.5 Cr, after ₹29.8 Cr of profit in Apr–Jun 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Coal India</a></td><td class=\"kd-r\">44,179</td><td class=\"kd-r\">8,499</td><td class=\"kd-r\">2,654</td><td class=\"kd-r\">6,516</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHARATCOAL\">Bharat Coking Coal</a></td><td class=\"kd-r\">4,412.6</td><td class=\"kd-r\">200.3</td><td class=\"kd-r\">158.6</td><td class=\"kd-r\">123.7</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CMLL\">Caliber Mining &amp; Logistics</a></td><td class=\"kd-r\">519.5</td><td class=\"kd-r\">73.2</td><td class=\"kd-r\">2.7</td><td class=\"kd-r\"><span class=\"kd-dn\">−7.5</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 463
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Only Coal India has five quarters in FinLit's data: its Jul–Sep 2026 revenue of ₹44,179 Cr was 46.4% above a year earlier and 4.5% below Apr–Jun 2026, and its profit fell 26.4% on the quarter.",
+   "body_html": "<p>FinLit's results data holds five quarters for one company here, Coal India, so the sub-industry's quarter sums are Coal India's own. Bharat Coking Coal has four quarters (from Oct–Dec 2025) and Caliber two (from Apr–Jun 2026), because both listed recently; Foundry Fuel Products reports no revenue. The sums leave Bharat Coking Coal out in any case, because Coal India's consolidated results already hold it.</p><h3>The sums</h3><p>In Jul–Sep 2026 revenue was ₹44,179 Cr, 46.4% more than the ₹30,187 Cr of Jul–Sep 2025 and 4.5% less than the ₹46,255 Cr of Apr–Jun 2026. Net profit attributable to shareholders was ₹6,516 Cr, 49.6% more than a year earlier and 26.4% less than the ₹8,852 Cr of Apr–Jun 2026. The operating margin was 19.2%, against 22.2% a year earlier and 26.1% in the quarter before. Profit grew on the year at the 1 company in the sums; none fell or made a loss.</p><h3>Who grew and who fell</h3><p>Beyond the sums, the three trading companies with results moved apart. Bharat Coking Coal's revenue rose in every quarter it has reported, from ₹2,782.8 Cr in Oct–Dec 2025 to ₹4,412.6 Cr in Jul–Sep 2026, and its net profit was ₹123.7 Cr after a loss of ₹68.1 Cr in Apr–Jun 2026. Caliber's revenue fell from ₹657.0 Cr to ₹519.5 Cr between those two quarters and it moved from a profit of ₹29.8 Cr to a loss of ₹7.5 Cr. Coal India's profit fell on the quarter while its revenue held close to the level of Apr–Jun 2026.</p><h3>The seasons in the figures</h3><p>Coal India's quarters show a pattern. Jan–Mar is its strongest quarter in the five FinLit holds: revenue ₹46,490 Cr and net profit ₹10,839 Cr in Jan–Mar 2026, against ₹30,187 Cr and ₹4,354 Cr in Jul–Sep 2025, the monsoon quarter. The monthly figures say the same about output: India mined 97.42 million tonnes in November 2026 alone. Five quarters is a short record, so this is a pattern in these figures, not a rule.</p><h3>What the companies said</h3><p>Coal India reported on 29 Oct 2026 revenue of ₹44,179 Cr and profit to shareholders of ₹6,516 Cr, with a second interim dividend of ₹10.25 a share, as recorded in FinLit's report of 11 Dec 2026. Bharat Coking Coal said in its prospectus of 13 Jan 2026 that it produced 40.50 million tonnes of coal in FY25 and runs 34 operational mines. Caliber said in its prospectus that it does not own any of the mines it works.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Coal India's five quarters (FinLit results data, ₹ Cr; the sub-industry's sums)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">30,187</td><td class=\"kd-r\">6,716</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\">4,354</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">34,924</td><td class=\"kd-r\">9,331</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">7,157</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">46,490</td><td class=\"kd-r\">12,673</td><td class=\"kd-r\">27.3%</td><td class=\"kd-r\">10,839</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">46,255</td><td class=\"kd-r\">12,068</td><td class=\"kd-r\">26.1%</td><td class=\"kd-r\">8,852</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">44,179</td><td class=\"kd-r\">8,499</td><td class=\"kd-r\">19.2%</td><td class=\"kd-r\">6,516</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The other companies' quarters (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company and quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Bharat Coking Coal, Oct–Dec 2025</td><td class=\"kd-r\">2,782.8</td><td class=\"kd-r\">33.7</td><td class=\"kd-r\"><span class=\"kd-dn\">−22.9</span></td></tr><tr><td>Bharat Coking Coal, Jan–Mar 2026</td><td class=\"kd-r\">3,282.9</td><td class=\"kd-r\"><span class=\"kd-dn\">−335.3</span></td><td class=\"kd-r\">27.3</td></tr><tr><td>Bharat Coking Coal, Apr–Jun 2026</td><td class=\"kd-r\">3,587.3</td><td class=\"kd-r\"><span class=\"kd-dn\">−64.5</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−68.1</span></td></tr><tr><td>Bharat Coking Coal, Jul–Sep 2026</td><td class=\"kd-r\">4,412.6</td><td class=\"kd-r\">200.3</td><td class=\"kd-r\">123.7</td></tr><tr><td>Caliber, Apr–Jun 2026</td><td class=\"kd-r\">657.0</td><td class=\"kd-r\">110.4</td><td class=\"kd-r\">29.8</td></tr><tr><td>Caliber, Jul–Sep 2026</td><td class=\"kd-r\">519.5</td><td class=\"kd-r\">73.2</td><td class=\"kd-r\"><span class=\"kd-dn\">−7.5</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 411
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India is worth ₹<span class=\"lv\" data-lv=\"c:COALINDIA:market_cap:0g\">2,38,806</span> Cr, earns a return on equity of 26.2% and trades at <span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span>× earnings; Bharat Coking Coal's return on equity is 2.2%.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies side by side on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Return on equity (ROE) is a year's net profit over shareholders' money; return on capital employed (ROCE) uses operating profit over equity plus debt. Sales growth is the five-year yearly average. A dash means FinLit does not hold the figure: Caliber and Bharat Coking Coal have too short a record for some of them.</p><p>Coal India earns an ROE of 26.2% and an ROCE of 19.7% with debt of 0.12 times equity, and its sales grew 13.3% a year over five years. Bharat Coking Coal, worth ₹<span class=\"lv\" data-lv=\"c:BHARATCOAL:market_cap:0g\">13,151</span> Cr inside Coal India's value, earns an ROE of 2.2% and an ROCE of 3.1%, and its trailing operating margin is 2.1% against Coal India's 24.4%. Caliber, worth ₹<span class=\"lv\" data-lv=\"c:CMLL:market_cap:0g\">3,615</span> Cr, grew sales 32.6% a year and profit 28.0% a year in FinLit's record.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Listed coal companies side by side (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Sales growth % (5y)</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Coal India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:market_cap:0g\">2,38,806</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:pb:2\">1.87</span></td><td class=\"kd-r\">26.2</td><td class=\"kd-r\">19.7</td><td class=\"kd-r\">24.4</td><td class=\"kd-r\">13.3</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:return_1y:1s\">+0.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHARATCOAL\">Bharat Coking Coal</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:market_cap:0g\">13,151</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:pe_ttm:1\">219.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:pb:2\">2.29</span></td><td class=\"kd-r\">2.2</td><td class=\"kd-r\">3.1</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CMLL\">Caliber Mining &amp; Logistics</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CMLL:market_cap:0g\">3,615</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CMLL:pb:2\">5.58</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">32.6</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/513579\">Foundry Fuel Products</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513579:market_cap:0g\">4</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">11.4</td><td class=\"kd-r\">68.3</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:513579:return_1y:1s\">−28.6</span>%</td></tr></tbody></table></div><h3>The unlisted miners beside them</h3><p>Six of Coal India's seven coal-producing subsidiaries are unlisted, and Singareni Collieries is owned by two governments. Their figures below are the Ministry of Coal's for Apr–Nov 2026, and its count of each company's staff on 1 Jan 2026. The six subsidiaries are inside Coal India's results and value, so they are named here and kept out of every sum; Singareni is in no listed company's results. None of them has a share price, so none has a value, P/E or return.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted coal miners, Apr–Nov 2026 (Ministry of Coal, provisional)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Output (Mt)</th><th class=\"kd-r\">Output a year earlier (Mt)</th><th class=\"kd-r\">Dispatch (Mt)</th><th class=\"kd-r\">Staff, 1 Jan 2026</th></tr></thead><tbody><tr><td>Mahanadi Coalfields (Coal India)</td><td class=\"kd-r\">129.84</td><td class=\"kd-r\">133.69</td><td class=\"kd-r\">152.14</td><td class=\"kd-r\">20705</td></tr><tr><td>South Eastern Coalfields (Coal India)</td><td class=\"kd-r\">106.25</td><td class=\"kd-r\">100.61</td><td class=\"kd-r\">120.63</td><td class=\"kd-r\">36674</td></tr><tr><td>Northern Coalfields (Coal India)</td><td class=\"kd-r\">81.06</td><td class=\"kd-r\">93.25</td><td class=\"kd-r\">84.11</td><td class=\"kd-r\">12972</td></tr><tr><td>Central Coalfields (Coal India)</td><td class=\"kd-r\">50.84</td><td class=\"kd-r\">42.65</td><td class=\"kd-r\">58.42</td><td class=\"kd-r\">32467</td></tr><tr><td>Western Coalfields (Coal India)</td><td class=\"kd-r\">39.56</td><td class=\"kd-r\">33.53</td><td class=\"kd-r\">47.95</td><td class=\"kd-r\">31468</td></tr><tr><td>Eastern Coalfields (Coal India)</td><td class=\"kd-r\">32.04</td><td class=\"kd-r\">28.27</td><td class=\"kd-r\">37.50</td><td class=\"kd-r\">45264</td></tr><tr><td>Singareni Collieries (Telangana and India)</td><td class=\"kd-r\">36.64</td><td class=\"kd-r\">37.98</td><td class=\"kd-r\">40.85</td><td class=\"kd-r\">–</td></tr></tbody></table></div><h3>Who gained share of output</h3><p>Inside the Coal India group, output moved toward the central and eastern fields this year. Central Coalfields mined 19.21% more in Apr–Nov 2026 than a year earlier, Western Coalfields 17.97% more and Eastern Coalfields 13.34% more, while Northern Coalfields mined 13.08% less, Mahanadi Coalfields 2.88% less and Bharat Coking Coal 7.61% less. Outside the group, captive, commercial and other mines grew 10.37%, faster than the Coal India group's 1.30%, so they gained share of India's output.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 315
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India's operating margin fell to 19.2% in Jul–Sep 2026 from 26.1% in Apr–Jun 2026; over five years it ran from 22.5% in FY22 to a high of 33.7% in FY24 and 24.5% in FY26.",
+   "body_html": "<p>Margins here are Coal India's margins, because it is almost all the revenue. Its operating margin was 22.2% in Jul–Sep 2025, 26.7% in Oct–Dec 2025 and 27.3% in Jan–Mar 2026, then 26.1% in Apr–Jun 2026 and 19.2% in Jul–Sep 2026. Revenue in the last quarter was close to the quarter before, so the fall came from costs, which FinLit's results data does not split. The company's statement as FinLit records it does not explain the cost rise, so this report does not guess at one.</p><h3>Five years</h3><p>Over the five years FinLit holds, Coal India's revenue grew from ₹1,09,714 Cr in FY22 to ₹1,68,400 Cr in FY26, 11.3% a year. Operating profit rose from ₹24,691 Cr to a peak of ₹47,971 Cr in FY24 and was ₹41,242 Cr in FY26; net profit attributable to shareholders went from ₹17,358 Cr to ₹37,402 Cr in FY24 and ₹31,094 Cr in FY26. The margin went 22.5%, 26.6%, 33.7%, 32.8% and 24.5%. That is the sub-industry's recent cycle: two years of rising margins to FY24, then two of falling ones while revenue kept rising.</p><h3>Pricing power, as history</h3><p>Coal India sets the notified prices for most of its coal, so its pricing is a matter of policy more than of bargaining; where coal is auctioned, buyers set the price. The auction premium shows how far that market price ran above the notified price: 38% in Apr–Dec 2025, against 51% in Apr–Dec 2024, the Ministry of Coal's annual report says. The non-regulated sector's linkage auctions booked 191.30 million tonnes a year of coal at an average premium of about 28% over the notified price across eight rounds. Coal India's FY26 margin fell while its revenue rose, which is the record of these years, not a test of what it could charge.</p><h3>Energy, labour and logistics</h3><p>People are the largest cost the official tables count. The Coal India group's staff fell from 239210 on 1 Apr 2023 to 214333 on 1 Jan 2026. Eastern Coalfields, the largest employer, had 45264 people for 32.04 million tonnes of output in Apr–Nov 2026, and Northern Coalfields 12972 for 81.06 million tonnes, so the labour behind each tonne differs widely between fields. Logistics is the other: railways carried 55% of Coal India's coal and road 30% in Jan–Dec 2025. Contractors like Caliber carry part of the labour and fleet: it had 5,521 employees and 1,911 vehicles and machines in April 2026. The one productivity figure the Ministry publishes for a miner here is Singareni's: Singareni mined 6.98 tonnes per man-shift across its mines in Apr–Nov 2025, against 5.79 tonnes in FY25, with 15.69 tonnes in its opencast mines.</p><h3>Entry barriers</h3><p>A new miner needs a coal block, and blocks come only from the government. Commercial mining by private companies opened in 2020, and 136 coal blocks had been auctioned for it by the Ministry's annual report of 2025-26; of the 139 mines allocated under the Coal Mines (Special Provisions) Act, 60 had started producing. The capital is large: Coal India's 123 ongoing projects carry a sanctioned capital of ₹1,73,468 Cr. A contractor's barrier is its fleet and its contracts, which for Caliber means 1,911 vehicles and machines and an order book of ₹9,55,089.08 lakh.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Coal India over five years (FinLit results data, ₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">1,09,714</td><td class=\"kd-r\">24,691</td><td class=\"kd-r\">22.5%</td><td class=\"kd-r\">17,358</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,38,252</td><td class=\"kd-r\">36,818</td><td class=\"kd-r\">26.6%</td><td class=\"kd-r\">28,165</td></tr><tr><td>FY24</td><td class=\"kd-r\">1,42,324</td><td class=\"kd-r\">47,971</td><td class=\"kd-r\">33.7%</td><td class=\"kd-r\">37,402</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,43,369</td><td class=\"kd-r\">47,063</td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">35,358</td></tr><tr><td>FY26</td><td class=\"kd-r\">1,68,400</td><td class=\"kd-r\">41,242</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">31,094</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The smaller companies' years (FinLit results data, ₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Bharat Coking Coal, FY26</td><td class=\"kd-r\">13,645</td><td class=\"kd-r\"><span class=\"kd-dn\">−494</span></td><td class=\"kd-r\">128</td></tr><tr><td>Caliber, FY24</td><td class=\"kd-r\">958</td><td class=\"kd-r\">–</td><td class=\"kd-r\">96</td></tr><tr><td>Caliber, FY25</td><td class=\"kd-r\">1,436</td><td class=\"kd-r\">–</td><td class=\"kd-r\">132</td></tr><tr><td>Caliber, FY26</td><td class=\"kd-r\">1,685</td><td class=\"kd-r\">–</td><td class=\"kd-r\">157</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 534
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India's debt is 0.12 times its equity and Bharat Coking Coal's 0.35 times; Coal India's 123 ongoing projects carry a sanctioned capital of ₹1,73,468 Cr.",
+   "body_html": "<p>A coal miner's balance sheet carries land, mines, machines and, for the state miners, large cash balances and provisions for mine closure and employees. FinLit holds each company's debt to equity, ROE and ROCE, not its cash flow statement, so cash conversion is not shown.</p><h3>Debt and interest rates</h3><p>Coal India borrows little: its debt is 0.12 times its equity, and its other income of ₹2,654 Cr in Jul–Sep 2026 includes the interest its cash earns. Bharat Coking Coal's debt is 0.35 times its equity. Caliber's debt to equity is not in FinLit's data; its prospectus describes a fleet of 1,911 vehicles and machines, of which 100 are leased. The median debt to equity across the 3 companies worth ₹100 Cr or more is 0.2. With debt this low, interest rates touch the miners' costs little; lower rates would reduce the interest Coal India earns on its cash.</p><h3>Returns on capital</h3><p>Coal India earns 26.2% on its equity and 19.7% on capital employed; Bharat Coking Coal 2.2% and 3.1%. The gap follows the margins: Coal India's trailing operating margin is 24.4% and Bharat Coking Coal's 2.1%. Bharat Coking Coal's FY26 profit of ₹128 Cr came with an operating loss of ₹494 Cr, so other income carried its year.</p><h3>Capital spending</h3><p>FinLit does not hold the miners' cash flow statements, so their yearly capital spending is not shown from their accounts. The Ministry of Coal's annual report gives the pipeline instead: 123 Coal India projects costing ₹20 Cr or more, with a sanctioned capacity of 1047.27 million tonnes a year and a sanctioned capital of ₹1,73,468 Cr on 30 Nov 2025. Bharat Coking Coal's prospectus says it has added capacity since FY21 by bringing in heavy earth-moving machinery.</p><h3>The industry's KPIs and where FinLit stands</h3><p>A coal miner is judged by its production and dispatch volumes, the share it sells in auctions and the premium it earns there, its cost per tonne and its safety record. FinLit's KPI registry, which reads such measures from filings with their documents, does not cover Coal yet. The Ministry of Coal publishes production and dispatch for each miner every month, so the table gives those for Coal India and Bharat Coking Coal with their period; the other KPIs are marked as not read, never as zero.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Production</td><td>Tonnes of coal mined</td><td>Coal India group 459.41 Mt, Bharat Coking Coal 19.74 Mt, Apr–Nov 2026 (Ministry of Coal); Caliber and Foundry Fuel Products own no mines</td></tr><tr><td>Volumes (dispatch)</td><td>Tonnes sent to customers</td><td>Coal India group 523.90 Mt, Bharat Coking Coal 23.09 Mt, Apr–Nov 2026 (Ministry of Coal)</td></tr><tr><td>E-auction premium</td><td>Auction price over notified price</td><td>Coal India's e-auctions 38%, Apr–Dec 2025 (Ministry of Coal annual report); per company: Not read yet: FinLit's KPI registry does not cover Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Cost per tonne</td><td>Operating cost for each tonne mined</td><td>Not read yet: FinLit's KPI registry does not cover Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Throughput, refining and marketing margins</td><td>The oil family's refinery measures</td><td>Not a coal miner's measure: none of the companies here refines or markets fuel</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 381
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power stations took 569.79 million tonnes of coal in Apr–Nov 2026 and coal made 72.06% of India's electricity in November 2026; other industries' coal rose 16.93%.",
+   "body_html": "<p>Four forces sit behind this sub-industry's tonnes and profits. Each is described with the evidence FinLit holds; none is a forecast.</p><h3>Power demand</h3><p>Electricity is coal's market. Coal-fired plants made 72.06% of India's power in November 2026, by the Ministry of Coal's table from the grid operator, and power stations took 569.79 million tonnes of coal in Apr–Nov 2026, 7.53% more than a year earlier. Renewables made 16.14% of November's power. When power use rises, dispatch follows; the Coal India group's dispatch rose 9.19% in the same eight months. Coal India is the listed company most tied to this driver, as the main supplier of power stations under linkages.</p><h3>Industry beyond power</h3><p>The non-regulated sector, the steel, cement, sponge iron and other plants that buy coal outside the power linkages, took 144.29 million tonnes in Apr–Nov 2026, 16.93% more than a year earlier, and grew faster than power. Sponge iron's coal rose 47.94% and steel's 19.11%. Coking coal for steel is Bharat Coking Coal's business: it mined 19.132 of India's 38.11 million tonnes of coking coal in Apr–Nov 2026. Auctions are where much of this coal is sold, at a premium that was 38% in Apr–Dec 2025.</p><h3>Policy and technology opening the market</h3><p>Policy has widened who may mine and buy, and how. Commercial mining was opened to private companies in 2020 and 136 blocks had been auctioned by early 2026; captive and commercial mines grew output 10.37% in Apr–Nov 2026, faster than the state miners. On 12 Dec 2025 the Cabinet approved the CoalSETU window, which lets coal linkages be auctioned for any industrial use, washing and export, except resale in India. Bharat Coking Coal's prospectus describes newer ways of working: mine developer and operator contracts to restart closed mines and washery developer and operator contracts for idle washeries.</p><h3>Listings and new owners</h3><p>Coal India has begun to list its subsidiaries. Bharat Coking Coal listed after Coal India sold 465,700,000 shares, 10% of the company, at ₹23 each, an offer of ₹10,687.82 million, in January 2026, by its prospectus of 13 Jan 2026. Coal India's annual report for 2025-26 says its board approved in principle a sale of 25% of Mahanadi Coalfields and South Eastern Coalfields through an offer for sale, with a fresh issue of 10%. Caliber, the contractor, listed after its prospectus of July 2026, so two of the four listed companies here are new to the market this year.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 403
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Power stations get most coal under the SHAKTI linkage policy of 22 May 2017 at notified prices, the rest is auctioned, and Coal India paid ₹30,358.72 Cr of levies in Apr–Nov 2026.",
+   "body_html": "<p>Coal is among India's most regulated businesses. The Ministry of Coal allots and auctions the blocks, the Centre owns Coal India and, with Telangana, Singareni, and the state miners notify most prices. Three sets of rules decide who gets coal and at what price.</p><p><b>Linkages to power.</b> Power stations get coal under the SHAKTI policy (Scheme for Harnessing and Allocating Koyala Transparently in India), issued on 22 May 2017 and amended in 2019 and 2023, which replaced the earlier letters of assurance with linkages granted at notified prices or auctioned. <b>Linkages to other industries.</b> Since a policy of 2016 the non-regulated sector's linkages are auctioned; eight rounds booked 191.30 million tonnes a year. The CoalSETU window, approved on 12 Dec 2025 with guidelines issued on 19 Dec 2025, adds linkages for any industrial use and export. <b>Auctions.</b> All coal outside the linkages is sold through a single e-auction window, in force at Coal India's companies from 1 Mar 2023.</p><p><b>Taxes and levies.</b> Coal India paid ₹30,358.72 Cr to the Centre and the states in Apr–Nov 2026, 19.06% less than the ₹37,507.47 Cr of Apr–Nov 2025, by the Ministry of Coal's statistics. Royalty rose to ₹10,953.72 Cr, up 13.48%; GST compensation cess, ₹16,344.15 Cr in Apr–Nov 2025, shows nothing paid in Apr–Nov 2026. The table does not explain the change, so this report gives no cause. <b>Commercial mining scheme.</b> Coal produced before a block's scheduled date gets a 50% rebate on the final offer, the Ministry's incentive to bring new mines in early.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter (Ministry of Coal annual report 2025-26 and statistics)</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Policy for auction of linkages to the non-regulated sector</td><td>2016</td><td>Steel, cement, sponge iron and captive power buyers; Coal India and Singareni as sellers</td></tr><tr><td>SHAKTI policy for power linkages</td><td>22 May 2017 (amended in 2019 and 2023)</td><td>Power stations; Coal India and Singareni</td></tr><tr><td>Commercial mining opened to private companies</td><td>18 Jun 2020 (first auction)</td><td>New private miners; competition for Coal India</td></tr><tr><td>Single-window e-auction at Coal India companies</td><td>1 Mar 2023</td><td>All non-linkage coal buyers and traders</td></tr><tr><td>CoalSETU window approved</td><td>12 Dec 2025</td><td>Buyers for any industrial use and export</td></tr><tr><td>Bharat Coking Coal offer for sale (10%)</td><td>9–13 Jan 2026</td><td>Coal India (seller), Bharat Coking Coal shareholders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 252
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India trades at <span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:COALINDIA:pb:2\">1.87</span>× book with a dividend yield of <span class=\"lv\" data-lv=\"c:COALINDIA:dividend_yield:2\">6.84</span>%; the median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">113.1</span>×.",
+   "body_html": "<p>Valuation is described here, never judged. P/E is the market value over the last four quarters' profit attributable to shareholders; P/B is the market value over book value (shareholders' money).</p><p>Coal India trades at <span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span>× its last four quarters' profit of ₹33,365 Cr and <span class=\"lv\" data-lv=\"c:COALINDIA:pb:2\">1.87</span>× book, with a dividend yield of <span class=\"lv\" data-lv=\"c:COALINDIA:dividend_yield:2\">6.84</span>%. Bharat Coking Coal trades at <span class=\"lv\" data-lv=\"c:BHARATCOAL:pe_ttm:1\">219.0</span>× its last four quarters' profit of ₹60.05 Cr and <span class=\"lv\" data-lv=\"c:BHARATCOAL:pb:2\">2.29</span>× book: its profit is small against its value of ₹<span class=\"lv\" data-lv=\"c:BHARATCOAL:market_cap:0g\">13,151</span> Cr. Caliber trades at <span class=\"lv\" data-lv=\"c:CMLL:pb:2\">5.58</span>× book and has no P/E on FinLit's basis, because FinLit holds only two of its quarters.</p><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">113.1</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit, Coal India and Bharat Coking Coal; a median of two figures this far apart describes neither. The median P/B across the 3 companies worth ₹100 Cr or more is 2.3 and the median dividend yield 0.0%, since only Coal India pays a dividend among them.</p><h3>Price moves</h3><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> Coal India's shares <span class=\"lv\" data-lv=\"w:c:COALINDIA:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:COALINDIA:return_1y:1\">0.5</span>%; it is the only company here worth ₹100 Cr or more with a year's price record, so <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">0</span> fell. Over three months Coal India moved <span class=\"lv\" data-lv=\"c:COALINDIA:ret_3m:1s\">−6.6</span>%, Bharat Coking Coal <span class=\"lv\" data-lv=\"c:BHARATCOAL:ret_3m:1s\">−12.3</span>% and Caliber <span class=\"lv\" data-lv=\"c:CMLL:ret_3m:1s\">+20.5</span>%; over six months Coal India moved <span class=\"lv\" data-lv=\"c:COALINDIA:ret_6m:1s\">−14.1</span>% and Bharat Coking Coal <span class=\"lv\" data-lv=\"c:BHARATCOAL:ret_6m:1s\">−32.6</span>%. Foundry Fuel Products moved <span class=\"lv\" data-lv=\"c:513579:return_1y:1s\">−28.6</span>% over the year.</p><h3>Who owns them</h3><p>The government controls the miners. At 30 Sep 2026 promoters held 61.13% of Coal India (the President of India), 90.0% of Bharat Coking Coal (Coal India), 74.18% of Caliber and 70.2% of Foundry Fuel Products, by the shareholding filings FinLit stores. Foreign institutions cut their holding in Coal India from 10.37% to 9.59% between Jun and Sep 2026 and domestic institutions raised theirs from 22.21% to 23.45%; at Caliber domestic institutions went from 13.01% to 10.85%. Weighted by value, promoters held 62.8% of the four companies, foreign institutions 8.98% and domestic institutions 22.12%. No promoter shares are pledged.</p><h3>Fund flows</h3><p>NSDL reports foreign portfolio flows only for the wider Oil, Gas &amp; Consumable Fuels sector, not for coal alone. Foreign investors sold a net ₹7,731 Cr of that sector's shares from 16–30 Sep 2026 to 1–15 Dec 2026, selling in 4 fortnights and buying in 2; their holdings were worth ₹4,46,158 Cr on 15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield %</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">Below the year high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Coal India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:pb:2\">1.87</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:dividend_yield:2\">6.84</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:ret_3m:1s\">−6.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:ret_6m:1s\">−14.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COALINDIA:pct_from_high:1\">21.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BHARATCOAL\">Bharat Coking Coal</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:pe_ttm:1\">219.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:pb:2\">2.29</span></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:ret_3m:1s\">−12.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:ret_6m:1s\">−32.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BHARATCOAL:pct_from_high:1\">37.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/CMLL\">Caliber Mining &amp; Logistics</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CMLL:pb:2\">5.58</span></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CMLL:ret_3m:1s\">+20.5</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:CMLL:pct_from_high:1\">15.6</span>%</td></tr><tr><td><b>Median (the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> with a profit)</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">113.1</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 410
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India's operating margin fell to 19.2% in Jul–Sep 2026 from 26.1%; renewables made 16.14% of November's power, and captive mines grew output 10.37% against the Coal India group's 1.30%.",
+   "body_html": "<p>Five risks follow, each with the companies most exposed according to the data. None is a forecast; each is a way the figures could move.</p><h3>Falling margins</h3><p>Coal India's operating margin has fallen from 33.7% in FY24 to 24.5% in FY26 and 19.2% in Jul–Sep 2026, while revenue held. Its costs are mostly people, contractors and levies that do not fall with prices. Coal India is the most exposed, and with it the sub-industry, since it is nearly all the revenue; Bharat Coking Coal's operating margin was negative in two of its four reported quarters.</p><h3>Power's shift to renewables</h3><p>Power stations take most of the coal: 569.79 of 714.08 million tonnes dispatched in Apr–Nov 2026. Renewables made 16.14% of India's power in November 2026 and their generation was 29.20% higher than a year earlier, by the Ministry's table, while coal-fired generation rose 11.36%. A slower rise in coal power would show first in power-station dispatch; Coal India and Singareni, which sell mainly to power, are the most exposed.</p><h3>Captive and commercial competition</h3><p>Captive, commercial and other mines grew output 10.37% in Apr–Nov 2026 to 141.52 million tonnes, against 1.30% for the Coal India group and a fall of 3.51% at Singareni. Policy keeps opening the market: 136 blocks auctioned for commercial mining and the CoalSETU window for any industrial use. Coal India is the most exposed to losing share; Caliber could gain or lose depending on which mine owners hire contractors.</p><h3>One customer group for the contractor</h3><p>Caliber's prospectus names Western Coalfields and Northern Coalfields as its largest customers, and coal mining services were 86.08% of its FY26 revenue. Northern Coalfields' output fell 13.08% in Apr–Nov 2026. Caliber made a loss of ₹7.5 Cr in Jul–Sep 2026 after a profit of ₹29.8 Cr in Apr–Jun 2026, on revenue that fell from ₹657.0 Cr to ₹519.5 Cr. It is the company most exposed to a few customers' plans.</p><h3>Safety and the environment</h3><p>Mining is dangerous and closely inspected. Coal India's mines recorded 32 fatalities in 25 fatal accidents in Jan–Nov 2025, against 25 in 2024, a rate of 0.05 per million tonnes, by the Ministry of Coal's annual report; Bharat Coking Coal had 9 fatalities and the group's highest rate, 0.27. The state coal and lignite companies offered 4,759 lakh kilolitres of mine water for community use and planted 60.87 lakh saplings in 2025. Bharat Coking Coal is the most exposed on safety.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 402
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Ministry of Coal's December 2026 statistics, due in early January 2027, and the Oct–Dec 2026 results by 14 Feb 2027 will show whether Coal India's margin of 19.2% moves.",
+   "body_html": "<p>The figures below show where the sub-industry is heading. They are indicators and dates, not a forecast.</p><p>Each month the Ministry of Coal publishes output and dispatch by company: the December figures will show whether India's dispatch keeps running ahead of output, as it did in Apr–Nov 2026 (up 9.31% against 2.88%), and whether Northern Coalfields' fall of 13.08% continues. The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Coal India's operating margin recovers from 19.2%, whether Bharat Coking Coal's profit of ₹123.7 Cr holds and whether Caliber returns to profit after its loss of ₹7.5 Cr. The share of coal in power generation, 72.06% in November 2026, is the demand number to read. The Union Budget on 1 Feb 2027 sets taxes and levies. Any offer for sale of Mahanadi Coalfields or South Eastern Coalfields would add listed miners. Insider-trading and substantial-acquisition disclosures are not yet in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Coal output and dispatch by company (Ministry of Coal)</td><td>Volumes for Coal India, its subsidiaries, Bharat Coking Coal and Singareni</td><td>Early each month; December 2026 figures in early January 2027</td></tr><tr><td>Coal India Oct–Dec 2026 results</td><td>Whether the margin moves from 19.2%</td><td>By 14 Feb 2027</td></tr><tr><td>Bharat Coking Coal and Caliber Oct–Dec 2026 results</td><td>Whether the profit of ₹123.7 Cr and the loss of ₹7.5 Cr hold</td><td>By 14 Feb 2027</td></tr><tr><td>Coal's share of power generation</td><td>Demand from the main buyer</td><td>Monthly, in the Ministry of Coal statistics</td></tr><tr><td>Union Budget</td><td>Taxes, levies and spending</td><td>1 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 153
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal India is worth ₹<span class=\"lv\" data-lv=\"c:COALINDIA:market_cap:0g\">2,38,806</span> Cr and made ₹6,516 Cr of profit in Jul–Sep 2026; its unlisted subsidiary Mahanadi Coalfields mined 129.84 million tonnes in Apr–Nov 2026.",
+   "body_html": "<p>Every listed company of the sub-industry has a snapshot, largest first by value (prices of 21 Dec 2026), followed by the seven unlisted miners with official figures. No other listed company worth ₹10,000 Cr or more is in Coal, so there is no table of the next largest. Results are FinLit's for Jul–Sep 2026; unlisted figures are the Ministry of Coal's.</p><h3>Coal India</h3><p>The state-owned miner whose seven coal-producing subsidiaries mine all of its group's coal, mostly for power stations; the President of India holds 61.13%. It is worth ₹<span class=\"lv\" data-lv=\"c:COALINDIA:market_cap:0g\">2,38,806</span> Cr, <span class=\"lv\" data-lv=\"c:COALINDIA:share_of_value_pct:1\">98.5</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹44,179 Cr and net profit attributable to shareholders ₹6,516 Cr, at a 19.2% operating margin, down from 26.1% in Apr–Jun 2026. Its group mined 459.41 million tonnes in Apr–Nov 2026. It trades at <span class=\"lv\" data-lv=\"c:COALINDIA:pe_ttm:1\">7.2</span>× earnings and <span class=\"lv\" data-lv=\"c:COALINDIA:pb:2\">1.87</span>× book, with a dividend yield of <span class=\"lv\" data-lv=\"c:COALINDIA:dividend_yield:2\">6.84</span>%, and earns a 26.2% return on equity. <a class=\"kd-lk2\" href=\"/stocks/COALINDIA\">Open the Coal India company report</a>.</p><h3>Bharat Coking Coal</h3><p>A Coal India subsidiary (90.0%) that mines mostly coking coal for steel plants in the Jharia and Raniganj coalfields, with 34 operational mines in Sep 2025, by its prospectus. It listed in January 2026 when Coal India sold 10% at ₹23 a share. Worth ₹<span class=\"lv\" data-lv=\"c:BHARATCOAL:market_cap:0g\">13,151</span> Cr, its value is inside Coal India's. In Jul–Sep 2026 revenue was ₹4,412.6 Cr, operating profit ₹200.3 Cr after a loss of ₹64.5 Cr the quarter before, and net profit ₹123.7 Cr. It mined 19.132 million tonnes of coking coal in Apr–Nov 2026. It trades at <span class=\"lv\" data-lv=\"c:BHARATCOAL:pe_ttm:1\">219.0</span>× earnings and <span class=\"lv\" data-lv=\"c:BHARATCOAL:pb:2\">2.29</span>× book. <a class=\"kd-lk2\" href=\"/stocks/BHARATCOAL\">Open the Bharat Coking Coal company report</a>.</p><h3>Caliber Mining &amp; Logistics</h3><p>A mining contractor that removes overburden, extracts coal and loads and trucks it at mines it does not own in Maharashtra, Madhya Pradesh and Chhattisgarh, mainly for Western and Northern Coalfields, by its prospectus of July 2026. Worth ₹<span class=\"lv\" data-lv=\"c:CMLL:market_cap:0g\">3,615</span> Cr, <span class=\"lv\" data-lv=\"c:CMLL:share_of_value_pct:1\">1.5</span>% of the sub-industry. Its FY26 revenue in FinLit's data was ₹1,685 Cr and net profit ₹157 Cr; in Jul–Sep 2026 revenue was ₹519.5 Cr and it made a net loss of ₹7.5 Cr. Its order book was ₹9,55,089.08 lakh on 15 May 2026. It trades at <span class=\"lv\" data-lv=\"c:CMLL:pb:2\">5.58</span>× book; its shares moved <span class=\"lv\" data-lv=\"c:CMLL:ret_3m:1s\">+20.5</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/CMLL\">Open the Caliber Mining &amp; Logistics company report</a>.</p><h3>Foundry Fuel Products</h3><p>FinLit's sources do not describe its business. It is worth ₹<span class=\"lv\" data-lv=\"c:513579:market_cap:0g\">4</span> Cr and shows no revenue in any of FY22 to FY26 in FinLit's data, with profit of nil in each year; FinLit has set aside seven of its quarterly results that repeat earlier quarters' figures while they are checked, so no quarter is shown. Promoters hold 70.2%. Its shares moved <span class=\"lv\" data-lv=\"c:513579:return_1y:1s\">−28.6</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It is counted among the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies by FinLit's classification but carries no weight in any sum. <a class=\"kd-lk2\" href=\"/stocks/513579\">Open the Foundry Fuel Products company report</a>.</p><h3>Mahanadi Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Sambalpur, Odisha. It mined 129.84 million tonnes of coal in Apr–Nov 2026, the most of any miner in the Ministry's table and 2.88% less than the 133.69 million tonnes of Apr–Nov 2025, and dispatched 152.14 million tonnes, 9.32% more. It had 20705 staff on 1 Jan 2026. Coal India's board has approved in principle a sale of 25% of it through an offer for sale, with a fresh issue of 10%. Its tonnes and profits are inside Coal India's results. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>South Eastern Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Bilaspur, Chhattisgarh. It mined 106.25 million tonnes in Apr–Nov 2026, 5.60% more than the 100.61 million tonnes a year earlier, and dispatched 120.63 million tonnes, up 6.80%. It had 36674 staff on 1 Jan 2026. Like Mahanadi Coalfields, it is named in Coal India's in-principle approval for a 25% offer for sale with a 10% fresh issue. It is unlisted and its results are inside Coal India's, so it is kept out of every sum here. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>Northern Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Singrauli, Madhya Pradesh. Its output fell 13.08% in Apr–Nov 2026 to 81.06 million tonnes, from 93.25 million tonnes, and its dispatch fell 7.57% to 84.11 million tonnes; it mined 11.62 million tonnes in November 2026 alone. It had 12972 staff on 1 Jan 2026, the fewest of the large subsidiaries for its output. It is one of Caliber's largest customers, through its Jayant and Dudhichua mines. It is unlisted and inside Coal India's results. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>Central Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Ranchi, Jharkhand. It mined 50.84 million tonnes in Apr–Nov 2026, 19.21% more than the 42.65 million tonnes a year earlier, the fastest growth of the large subsidiaries, and dispatched 58.42 million tonnes, up 27.88%. It mined 10.818 million tonnes of coking coal in the same months, second only to Bharat Coking Coal. It had 32467 staff on 1 Jan 2026. It is unlisted and its results are inside Coal India's. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>Western Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Nagpur, Maharashtra, and one of Caliber's two largest customers by its prospectus. It mined 39.56 million tonnes in Apr–Nov 2026, 17.97% more than the 33.53 million tonnes a year earlier, and dispatched 47.95 million tonnes, up 25.54%. It had 31468 staff on 1 Jan 2026. The Ministry of Coal notes that its coal has its own notified price arrangement because of cost considerations. It is unlisted and inside Coal India's results. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>Eastern Coalfields (unlisted)</h3><p>Coal India's wholly owned subsidiary based in Sanctoria, Dishergarh, West Bengal. It mined 32.04 million tonnes in Apr–Nov 2026, up 13.34% from 28.27 million tonnes, and dispatched 37.50 million tonnes, up 26.35%. It is the group's largest employer, with 45264 staff on 1 Jan 2026, down from 51074 on 1 Apr 2023. It is one of the seven coal-producing subsidiaries Coal India's annual report lists. It is unlisted and its results are inside Coal India's, so it is kept out of every sum. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p><h3>Singareni Collieries (unlisted)</h3><p>A state-level public enterprise in Telangana, owned 51:49 by the governments of Telangana and India, and the only large coal miner outside Coal India and the captive mines. It mined 36.64 million tonnes in Apr–Nov 2026, 3.51% less than the 37.98 million tonnes a year earlier, and dispatched 40.85 million tonnes, up 6.11%. In Jan–Dec 2025 it mined 65.97 million tonnes and supplied 58.76 million tonnes to power stations, by the Ministry's annual report. It is in no listed company's results. <a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Source: Ministry of Coal, Monthly Coal Statistics for Nov 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1155
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Coal India made ₹6,516 Cr of profit in Jul–Sep 2026 and India mined 637.57 million tonnes of coal in Apr–Nov 2026; the answers below cover the rest.",
+   "body_html": "<details><summary>Why is Bharat Coking Coal left out of the sub-industry's total?</summary><p>Coal India holds 90.0% of it, so Coal India's value and consolidated results already include Bharat Coking Coal's. Adding its ₹<span class=\"lv\" data-lv=\"c:BHARATCOAL:market_cap:0g\">13,151</span> Cr value would count it twice; the total is ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,42,425</span> Cr without it.</p></details><details><summary>How much coal did India mine in Apr–Nov 2026?</summary><p>637.57 million tonnes, 2.88% more than a year earlier, by the Ministry of Coal. The Coal India group mined 459.41 million tonnes, Singareni Collieries 36.64 million tonnes and captive, commercial and other mines 141.52 million tonnes.</p></details><details><summary>How did Coal India do in Jul–Sep 2026?</summary><p>Its revenue was ₹44,179 Cr and its net profit attributable to shareholders ₹6,516 Cr, at an operating margin of 19.2%, down from 26.1% in Apr–Jun 2026. FinLit's data puts the growth at 46.4% and 49.6% on its base; the company's own release gave 20.9% and 53%.</p></details><details><summary>Who buys India's coal?</summary><p>Mostly power stations: they took 569.79 of the 714.08 million tonnes dispatched in Apr–Nov 2026. Steel, cement, sponge iron, captive power and other plants took 144.29 million tonnes, 16.93% more than a year earlier.</p></details><details><summary>What does Caliber Mining &amp; Logistics do?</summary><p>It is a contractor: it removes overburden, extracts coal and loads and trucks it at mines it does not own, mainly for Western and Northern Coalfields. Coal mining services were 86.08% of its FY26 revenue, by its prospectus.</p></details><details><summary>How is coal priced in India?</summary><p>Most coal is sold at prices the miners notify, under linkages to power stations and other plants; the rest is auctioned. Coal India's e-auctions in Apr–Dec 2025 fetched 38% over the notified value, against 51% a year earlier.</p></details><details><summary>Which coal miners are unlisted?</summary><p>Six of Coal India's seven coal-producing subsidiaries, led by Mahanadi Coalfields (129.84 million tonnes in Apr–Nov 2026), and Singareni Collieries, owned by Telangana and the Centre (36.64 million tonnes). Coal India has approved in principle a sale of 25% of Mahanadi and South Eastern Coalfields.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 323
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms explain this report, from dispatch and overburden to linkages, notified prices and the e-auction premium.",
+   "body_html": "<dl><dt>Dispatch (offtake)</dt><dd>Coal sent from the mines to customers; it can differ from output when stocks are built up or drawn down.</dd><dt>Thermal (non-coking) coal</dt><dd>Coal burned to raise steam, mainly in power stations.</dd><dt>Coking coal</dt><dd>A harder coal turned into coke for steel plants' blast furnaces; Bharat Coking Coal mines most of India's.</dd><dt>Overburden</dt><dd>The rock and soil above a coal seam, removed before the coal can be mined in an opencast pit.</dd><dt>Linkage</dt><dd>A long-term right to buy coal from a miner, granted or auctioned under government policy, with a fuel supply agreement.</dd><dt>Notified price</dt><dd>The price a state miner publishes for each grade of coal sold under linkages.</dd><dt>E-auction premium</dt><dd>How far the price bid in an e-auction runs above the notified price.</dd><dt>Non-regulated sector (NRS)</dt><dd>Coal buyers other than power utilities: steel, cement, sponge iron, captive power and other plants.</dd><dt>Captive and commercial mines</dt><dd>Blocks auctioned or allotted to companies to mine for their own plants or to sell.</dd><dt>Return on equity (ROE)</dt><dd>A year's net profit as a share of shareholders' money.</dd><dt>P/E</dt><dd>The market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 192
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies; output and dispatch are the Ministry of Coal's for Apr–Nov 2026; unlisted figures are official, read on 22 Dec 2026.",
+   "body_html": "<p class=\"kd-gap\"><b>Companies not in the medians.</b> 1 company worth ₹100 Cr or more has no four quarters of results stored in FinLit's data on 21 Dec 2026: Caliber Mining &amp; Logistics Ltd. Companies without four stored quarters are left out of the P/E medians and the quarter sums, and they return when FinLit stores their results again.</p><p class=\"kd-gap\">A further 1 company worth less than ₹100 Cr, or with no market value in FinLit's data, also has no four quarters of results stored: Foundry Fuel Products Ltd.</p><p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies that FinLit's classification table (NSE Indices, July 2023) places in the Coal basic industry, in FinLit's data of 21 Dec 2026: Coal India, Bharat Coking Coal, Caliber Mining &amp; Logistics and Foundry Fuel Products. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 3 companies worth ₹100 Cr or more in FinLit's data of 21 Dec 2026, each over those with the figure (P/E: the 2 with a profit over the last four quarters; one-year return: the 1 with a year's price record).</p><p><b>Counted once.</b> Bharat Coking Coal is a subsidiary of Coal India (90.0%): Coal India's consolidated results and value include it, so it is left out of the total value, the shares of value and the quarter sums, as FinLit's overlap list (from the Ministry of Coal's statistics) says. Central Mine Planning &amp; Design Institute, a listed Coal India subsidiary, is classified outside Coal and is not in this report. No company here is listed twice or has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit over revenue. No company here is a bank. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Every P/E is the market value over the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), worked out by FinLit from the same results. Quarter labels name the quarter's last month (Sep 2026 is Jul–Sep 2026). Coal India's statement of 29 Oct 2026 is as recorded in FinLit's report of 11 Dec 2026.</p><p><b>Official and unlisted figures.</b> Output, dispatch, dispatch by buyer, power generation shares and Coal India's levies are the Ministry of Coal's provisional statistics for November 2026; staff counts, e-auction and linkage figures, ongoing projects, safety, mine water and the dated policies are from the Ministry's annual report for 2025-26 (published February 2026). Bharat Coking Coal's offer, mines and leasehold, and Caliber's business, fleet, revenue split and order book are from their prospectuses filed with SEBI. All were read on 22 Dec 2026 with plain requests and are kept with their exact quotes and pages in FinLit's checked unlisted file. The unlisted miners' figures are reported figures, never estimates; they have no share price, so no value, P/E or return, and they are in no listed-only sum, share or median. The six Coal India subsidiaries are inside Coal India's results and are kept out of every sum. Coal India's own annual report was used only for business descriptions, because it sits on the company's own site, which the checked file does not accept for its subsidiaries' figures.</p><p>For the wider industry, with the coal traders and FY26 output by company, see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels\">Consumable Fuels industry report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Ministry of Coal, Monthly Coal Statistics for Nov 2026 (provisional)</a>: output, dispatch, dispatch by buyer, power generation and levies; page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 3: policy initiatives</a>: ongoing projects, CoalSETU, SHAKTI, commercial mining rebate; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap6AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 6: auction of coal blocks</a>: commercial mining, allocated mines; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap7AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 7: sustainability in coal mines</a>: mine water and plantation; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 8: public sector undertakings</a>: staff by company, Singareni; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 10: coal distribution and marketing</a>: e-auctions, linkage auctions, transport; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf\">Ministry of Coal, Annual Report 2025-26, chapter 14: safety in coal mines</a>: accidents by company, 2025 to November; published Feb 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf\">Bharat Coking Coal, prospectus filed with SEBI</a>: dated 13 Jan 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf\">Caliber Mining and Logistics, prospectus filed with SEBI</a>: Jul 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.coalindia.in/documents/14122/CIL_AR_2025-26.pdf\">Coal India, Annual Report 2025-26</a>: business descriptions only; page read 22 Dec 2026</li><li>FinLit data: company values, ratios and returns of 21 Dec 2026; results to Jul–Sep 2026; shareholding at 30 Sep 2026; NSDL sector flows to 15 Dec 2026 (page read 21 Dec 2026)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Exports and imports</b>: The Ministry of Coal&#x27;s monthly statistics and annual report chapters FinLit read for this report carry no coal import or export figures; trade waits for the commerce ministry&#x27;s official data in the fact builder</li><li><b>Raw materials and input costs</b>: FinLit holds no official price series for the miners&#x27; main inputs (diesel, explosives, contracted overburden removal) and the companies&#x27; cost splits are not in FinLit&#x27;s results data; it waits for those series in the fact builder</li><li><b>Working capital and cash conversion</b>: FinLit does not yet hold the companies&#x27; cash flow statements, so how much profit turns into cash, and their receivables, cannot be shown; Coal India&#x27;s own annual report has them but is not on a host the checked file accepts; it waits for cash flows in the fact builder</li><li><b>Insider and SAST trades</b>: The exchanges&#x27; insider-trading and substantial-acquisition disclosures are not yet in FinLit&#x27;s data (plan A10 brings them), and the exchanges&#x27; sites are closed to FinLit&#x27;s reader</li><li><b>The world</b>: FinLit&#x27;s sources for this report hold no international coal price series or foreign peers&#x27; figures; the global picture waits for an official price series in the fact builder</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies&#x27; BRSR operating measures (emissions, energy, water, waste) with their year; the safety and mine water figures in Risks are the Ministry of Coal&#x27;s, not BRSR measures</li><li><b>The sub-industry&#x27;s own measures</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for the Coal sub-industry yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a)</li><li><b>Industry KPI table per company</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for the Coal sub-industry yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality gives the Ministry of Coal&#x27;s production and dispatch and marks the rest as not read, never zero</li><li><b>Parts and their weights</b>: Coal is NSE&#x27;s lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by</li><li><b>Named mid-size companies</b>: The sub-industry has only four listed companies, all profiled in the snapshots, so there is no company beyond the top 15 to add</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1255
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A coal miner digs coal from opencast pits or underground seams"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from the coal block to the boiler"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Coal mining has no unorganised segment in the official tables"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "It listed in January 2026 when Coal India sold 10% at ₹23 a share"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Singareni mined 6.98 tonnes per man-shift"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the largest five hold"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "India mined 38.11 million tonnes of it in Apr–Nov 2026 out of 637.57 million tonnes of all coal"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "companies here are also in the Consumable Fuels report"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "In Apr–Nov 2026 they took 569.79 million tonnes"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India's dispatch rose 9.31% to 714.08 million tonnes while output rose 2.88% to 637.57 million tonnes"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "with a sanctioned capacity of 1047.27 million tonnes a year"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: Coal India's quarter"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 revenue was ₹44,179 Cr, 46.4% more than"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Bharat Coking Coal's revenue rose in every quarter it has reported"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar is its strongest quarter in the five FinLit holds"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Coal India reported on 29 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Coal India earns an ROE of 26.2%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Their figures below are the Ministry of Coal"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Central Coalfields mined 19.21% more in Apr–Nov 2026"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The margin went 22.5%, 26.6%, 33.7%, 32.8% and 24.5%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was 22.2% in Jul–Sep 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "That is the sub-industry's recent cycle"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The auction premium shows how far that market price ran above the notified price: 38%"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The Coal India group's staff fell from 239210"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "136 coal blocks had been auctioned for it"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Coal India borrows little: its debt is 0.12 times its equity"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt to equity across the 3 companies worth ₹100 Cr or more is 0.2"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "a sanctioned capital of ₹1,73,468 Cr on 30 Nov 2025"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "mine developer and operator contracts to restart closed mines"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Bharat Coking Coal listed after Coal India sold 465,700,000 shares"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "issued on 22 May 2017"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "gets a 50% rebate on the final offer"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Coal India paid ₹30,358.72 Cr to the Centre and the states in Apr–Nov 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The median P/E is"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 61.13% of Coal India"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "it is the only company here worth ₹100 Cr or more with a year"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors sold a net ₹7,731 Cr"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Coal India's operating margin has fallen from 33.7% in FY24"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Coal India's mines recorded 32 fatalities in 25 fatal accidents in Jan–Nov 2025"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "India mined 637.57 million tonnes of coal in Apr–Nov 2026"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "The Ministry of Coal's monthly statistics and annual report chapters FinLit read for this report carry no coal import or export figures; trade waits for the commerce ministry's official data in the fact builder"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit holds no official price series for the miners' main inputs (diesel, explosives, contracted overburden removal) and the companies' cost splits are not in FinLit's results data; it waits for those series in the fact builder"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash flow statements, so how much profit turns into cash, and their receivables, cannot be shown; Coal India's own annual report has them but is not on a host the checked file accepts; it waits for cash flows in the fact builder"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not yet in FinLit's data (plan A10 brings them), and the exchanges' sites are closed to FinLit's reader"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report hold no international coal price series or foreign peers' figures; the global picture waits for an official price series in the fact builder"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, energy, water, waste) with their year; the safety and mine water figures in Risks are the Ministry of Coal's, not BRSR measures"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for the Coal sub-industry yet (the registry's task, UPGRADE-PLAN layer L1a)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for the Coal sub-industry yet (the registry's task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality gives the Ministry of Coal's production and dispatch and marks the rest as not read, never zero"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "Coal is NSE's lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only four listed companies, all profiled in the snapshots, so there is no company beyond the top 15 to add"
+  }
+ }
+}
