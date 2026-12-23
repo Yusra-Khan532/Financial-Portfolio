@@ -1027,6 +1027,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await gw.aclose()
             rung = fb["rung"]
             await ladder.count(store.redis, why or "failed", rung, checking=checking)
+            await ladder.count_topic(store.redis, fb, checking=checking)
             await served(store, "fallback", checking)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
@@ -1305,7 +1306,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 named = [body.symbol] if body.symbol else []
             else:
                 try:
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, 2), DATA_NAMED_SECONDS))
+                    # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
+                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
@@ -1314,6 +1316,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         finally:
             await gw.aclose()
         await ladder.count(store.redis, reason, fb["rung"], checking=checking)
+        await ladder.count_topic(store.redis, fb, checking=checking)
         await served(store, "fallback", checking)
         counted, lead = False, note
         if count and fb["rung"] == "data":
@@ -1426,7 +1429,9 @@ async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, questi
                        origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
                        view_as=request.headers.get(VIEW_AS_HEADER))
     try:
-        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+        from ..sector_api import opens_sectors      # B3 (23 Dec 2026): the breadth card behind Sector Pulse's plan gate, not the old page's switch
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol, sector_ok=opens_sectors(ctx)),
+                                      cards.LOOKUP_SECONDS)
     except asyncio.TimeoutError:
         log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
     except Exception:
