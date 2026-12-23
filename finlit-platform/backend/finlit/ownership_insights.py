@@ -16,11 +16,15 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import importlib.util
 import json
 import logging
 import re
+import sys
+import threading
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
@@ -53,9 +57,26 @@ REASON_ENDED = ("These details came from the data provider, whose feed ended on 
 
 
 # ---------------------------------------------------------------------------------------------- the pure part
+_ENGINE = None
+_ENGINE_LOCK = threading.Lock()
+
+
 def _ownership():
-    from finlit_technicals import ownership
-    return ownership
+    """finlit_technicals/ownership.py is plain Python (math, re, typing); it is loaded by path because importing the package runs its __init__, which
+    imports the technicals engine with numpy, pandas and openpyxl. On 23 Dec 2026 the website's hourly snapshot (webmem heavyBy) named this route,
+    GET /api/stocks/{symbol}/ownership-insights, as what loaded numpy and pandas into the website, which then kept them for the life of the process.
+    Same file, same code: the answers do not change (tests/test_ownership_insights_light.py). Loaded once, under a lock (worker threads)."""
+    global _ENGINE
+    if _ENGINE is None:
+        with _ENGINE_LOCK:
+            if _ENGINE is None:
+                path = Path(__file__).resolve().parents[1] / "finlit_technicals" / "ownership.py"
+                spec = importlib.util.spec_from_file_location("finlit_ownership_engine", path)
+                mod = importlib.util.module_from_spec(spec)         # type: ignore[arg-type]
+                sys.modules[spec.name] = mod                         # type: ignore[union-attr]
+                spec.loader.exec_module(mod)                         # type: ignore[union-attr]
+                _ENGINE = mod
+    return _ENGINE
 
 
 def parse_body(raw: Any) -> Optional[dict]:
