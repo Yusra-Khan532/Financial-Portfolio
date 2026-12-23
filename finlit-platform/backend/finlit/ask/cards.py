@@ -1201,12 +1201,18 @@ async def index_trend_card(gw: Any, code: str) -> Optional[Dict[str, Any]]:
 _BREADTH = re.compile(r"\b(?:market\s+)?breadth\b|\bstocks?\b.{0,40}\b(?:above|below|crossed|cross)\b.{0,30}\b(?:200|50|20)[- ]?(?:day|dma|d)\b", re.I)
 _BREADTH_NOT = re.compile(r"\b(?:why|will|would|should|buy|sell|target|forecast|predict\w*|next|expect\w*|nifty|sensex)\b", re.I)
 _CROSSED = re.compile(r"\b(?:which|crossed|cross|crossing|names?|list)\b", re.I)
+# MKT-13 (B3, 23 Dec 2026): "What was today's advance-decline ratio?" is a breadth question without the word stocks
+_ADVANCE_DECLINE = re.compile(r"\badvance\s*[-/]?\s*decline\b|\badvances?\s+(?:and|vs\.?|versus|to)\s+declines?\b|\ba\s*/\s*d\s+ratio\b", re.I)
 
 
 def breadth_ask(question: str) -> Optional[Dict[str, bool]]:
     """{"crossed": asks which stocks crossed} for a market-breadth question ("how many stocks are above their 200-day average", "which stocks
     crossed above their 200-day moving average today", "market breadth"); None for one company, an index (index_trend_ask) or a reason. Pure: tested."""
-    if not question or len(question) > 140 or _BREADTH_NOT.search(question) or not _BREADTH.search(question):
+    if not question or len(question) > 140 or _BREADTH_NOT.search(question) or re.search(r"\bbeat\b", question, re.I):
+        return None
+    if _ADVANCE_DECLINE.search(question):
+        return {"crossed": False, "ad": True}
+    if not _BREADTH.search(question):
         return None
     if not re.search(r"\b(?:stocks|shares|companies|breadth)\b", question, re.I):
         return None
@@ -1217,7 +1223,7 @@ def _share(a: Any, n: Any) -> str:
     return f"{a / n * 100:.1f}%" if isinstance(a, int) and isinstance(n, int) and n else "—"
 
 
-def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
+def breadth_lines(b: Dict[str, Any], crossed: bool, ad: bool = False) -> Optional[List[str]]:
     """The latest session's counts against the session before (above the 200-, 50- and 20-day averages; rose and fell; new 52-week highs and
     lows), from Sector Pulse's breadth; for "which stocks crossed", a line that the counts name no stock. None when not shown. Pure: tested."""
     days = [d for d in (b.get("days") or []) if isinstance(d, dict) and d.get("d")] if b.get("available") else []
@@ -1230,6 +1236,11 @@ def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
     if p and isinstance(p.get("a200"), int) and p.get("n200"):
         line += f", against {p['a200']:,} of {p['n200']:,} ({_share(p['a200'], p['n200'])}) on {_iso_day(p['d'])}"
     lines = [line + ". [FinLit market breadth, Sector Pulse's stocks]"]
+    if ad and isinstance(t.get("rose"), int) and isinstance(t.get("fell"), int):      # MKT-13: the ratio first, for its own session
+        src = "[FinLit market breadth, Sector Pulse's stocks]"
+        lines.insert(0, f"On {_iso_day(t['d'])}, {t['rose']:,} stocks rose and {t['fell']:,} fell: an advance-decline ratio of "
+                        f"{t['rose'] / t['fell']:.2f} (rose ÷ fell). {src}" if t["fell"] else
+                        f"On {_iso_day(t['d'])}, {t['rose']:,} stocks rose and none fell, so there is no advance-decline ratio to work out. {src}")
     if isinstance(t.get("a50"), int) and t.get("n"):
         lines.append(f"- Above their 50-day average: {t['a50']:,} of {t['n']:,} ({_share(t['a50'], t['n'])})"
                      + (f"; above their 20-day average: {t['a20']:,} ({_share(t['a20'], t['n'])})." if isinstance(t.get("a20"), int) else "."))
@@ -1246,16 +1257,16 @@ def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
     return lines
 
 
-async def breadth_card(gw: Any, crossed: bool) -> Optional[Dict[str, Any]]:
+async def breadth_card(gw: Any, crossed: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
     b = await gw.json("/api/sectors/breadth", subject="Market breadth")
-    lines = breadth_lines(b or {}, crossed)
+    lines = breadth_lines(b or {}, crossed, ad)
     if not lines:
         return None
     return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
             "shared": False, "subject": {"kind": "market", "id": "breadth"}}
 
 
-async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Optional[Dict[str, Any]]:
+async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
     """The breadth card read from the breadth job's store (breadth.payload), as Sector Pulse's header and Today card read it whatever the old
     page's p2_breadth switch says, behind Sector Pulse's plan gate (sector_api.opens_sectors): the gate's answer for a plan without it, and no
     card before the first count (B3, 23 Dec 2026, the coordinator; B7's dry run 2: a "not counted yet" card grades a fail, the honest not-held
@@ -1269,7 +1280,7 @@ async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Opti
     b = await BR.payload(store)
     if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
         return None
-    lines = breadth_lines({**b, "available": True}, crossed)
+    lines = breadth_lines({**b, "available": True}, crossed, ad)
     if not lines:
         return None
     return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
@@ -1410,8 +1421,8 @@ async def _live_card(gw: Any, question: str, store: Any = None, sector_ok: Optio
     br = breadth_ask(question)
     if br:
         if store is not None and sector_ok is not None:      # B3 (23 Dec 2026): the counts from the store, behind Sector Pulse's plan gate
-            return passes_guard(await breadth_card_gated(store, br["crossed"], sector_ok))
-        return passes_guard(await breadth_card(gw, br["crossed"]))
+            return passes_guard(await breadth_card_gated(store, br["crossed"], sector_ok, br.get("ad", False)))
+        return passes_guard(await breadth_card(gw, br["crossed"], br.get("ad", False)))
     names, symbols = await C.load(gw)
     ask = figures_ask(question, names, symbols)
     if ask is not None:
