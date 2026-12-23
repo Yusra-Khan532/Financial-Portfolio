@@ -300,8 +300,12 @@ def test_the_fact_builder_never_guesses_kpis_and_the_audit_warns_where_the_stand
     assert facts.kpis_of("https://example.invalid", "Banks")["status"].startswith("not available")
     audit = _load("deep_report_audit")
     doc, f = _report(BANKS), _facts(BANKS)
-    warns = audit.depth_warnings(doc, dict(f, kpis={"companies": [{"symbol": "HDFCBANK", "values": {"casa": 1}}]}))
-    assert any("KPI table" in w for w in warns)
+    held = dict(f, kpis={"companies": [{"symbol": "HDFCBANK", "values": {"casa": 1}}]})
+    # the Banks report carries its KPI table since standard 2 (A12b, 22 Dec 2026): no warning; the same report without that table warns
+    assert not any("KPI table" in w for w in audit.depth_warnings(doc, held))
+    no_table = dict(doc, sections=[dict(s, body_html=re.sub(r"<caption>[^<]*(?:KPI|operating figures)[^<]*</caption>", "<caption>Table</caption>",
+                                                            s.get("body_html") or "", flags=re.I)) for s in doc["sections"]])
+    assert any("KPI table" in w for w in audit.depth_warnings(no_table, held))
     # task #777: the Banks report now names every bank worth ₹10,000 Cr or more; the warning still fires for a report that leaves some out
     bare = dict(doc, sections=[dict(s, body_html=re.sub(r'href="/stocks/[^"]+"', 'href="/x"', s.get("body_html") or "")) for s in doc["sections"]])
     assert not any("₹10,000 Cr" in w for w in audit.depth_warnings(doc, f))

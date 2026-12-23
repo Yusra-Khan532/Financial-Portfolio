@@ -1,0 +1,1004 @@
+{
+ "n_prompts": 639,
+ "tools": [
+  {
+   "tool": "get_batch_quotes",
+   "prompts": 1,
+   "ids": [
+    "ALT-07"
+   ],
+   "reached": "no",
+   "family": "Prices and candles",
+   "source": "price_daily, daily_candles",
+   "fresh": "eod-candles, candles within 36 h"
+  },
+  {
+   "tool": "get_bulk_block_deals",
+   "prompts": 3,
+   "ids": [
+    "DEA-17",
+    "TRD-22",
+    "PEQ-15"
+   ],
+   "reached": "partly (ladder B9: a period's deals)",
+   "family": "Bulk, block and short-selling deals",
+   "source": "market_deals",
+   "fresh": "deals within 36 h"
+  },
+  {
+   "tool": "get_company_brief",
+   "prompts": 4,
+   "ids": [
+    "BNK-03",
+    "MAC-25",
+    "COM-01",
+    "ALT-15"
+   ],
+   "reached": "no",
+   "family": "Company briefs (the About section)",
+   "source": "company_briefs",
+   "fresh": "company-brief within 192 h"
+  },
+  {
+   "tool": "get_company_card",
+   "prompts": 9,
+   "ids": [
+    "M6-02",
+    "M6-23",
+    "MAC-25",
+    "MKT-09",
+    "COM-43",
+    "TRD-06",
+    "MFD-27",
+    "XIM-05",
+    "CTY-CN-03"
+   ],
+   "reached": "full (ladder card)",
+   "family": "Companies (profile, statements, ratios)",
+   "source": "companies, snapshots",
+   "fresh": "ingest, listing within 192 h"
+  },
+  {
+   "tool": "get_company_profile",
+   "prompts": 5,
+   "ids": [
+    "BNK-03",
+    "MAC-25",
+    "COM-01",
+    "ALT-15",
+    "ESG-02"
+   ],
+   "reached": "partly (cards.profile_card)",
+   "family": "Companies (profile, statements, ratios)",
+   "source": "companies, snapshots",
+   "fresh": "ingest, listing within 192 h"
+  },
+  {
+   "tool": "get_company_section",
+   "prompts": 3,
+   "ids": [
+    "COM-35",
+    "COM-36",
+    "DEA-08"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_data_freshness",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_discovery",
+   "prompts": 1,
+   "ids": [
+    "VCS-04"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_etf",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "ETFs",
+   "source": "etf_funds, etf_history",
+   "fresh": "etf within 36 h"
+  },
+  {
+   "tool": "get_fii_dii_flows",
+   "prompts": 1,
+   "ids": [
+    "M6-20"
+   ],
+   "reached": "partly (cards.flows_card)",
+   "family": "FII and DII flows",
+   "source": "flows_daily, fpi_sector_flows",
+   "fresh": "flows, fpi-sectors within 36 h"
+  },
+  {
+   "tool": "get_finance_framework",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_financials",
+   "prompts": 28,
+   "ids": [
+    "S4",
+    "M6-07",
+    "M6-10",
+    "M6-11",
+    "M6-13",
+    "M6-17",
+    "MAC-23",
+    "COM-01",
+    "COM-06",
+    "COM-09",
+    "COM-15",
+    "COM-16",
+    "EST-01",
+    "EST-02",
+    "EST-16",
+    "MFD-23",
+    "BND-18",
+    "FIS-05",
+    "FIS-08",
+    "CTY-US-05",
+    "CTY-TW-03",
+    "PEQ-08",
+    "PEQ-15",
+    "VCS-14",
+    "DEA-19",
+    "EDU-09",
+    "EDU-13",
+    "EDU-14"
+   ],
+   "reached": "partly (cards.company_figures; ladder growth rung)",
+   "family": "Companies (profile, statements, ratios)",
+   "source": "companies, snapshots",
+   "fresh": "ingest, listing within 192 h"
+  },
+  {
+   "tool": "get_finlit_prism",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "FinLit Prism and screens",
+   "source": "prism_reports, preset_results",
+   "fresh": "prism, presets within 192 h"
+  },
+  {
+   "tool": "get_finlit_score",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "FinLit Prism and screens",
+   "source": "prism_reports, preset_results",
+   "fresh": "prism, presets within 192 h"
+  },
+  {
+   "tool": "get_fund_details",
+   "prompts": 5,
+   "ids": [
+    "MFD-17",
+    "MFD-14",
+    "MFD-16",
+    "ETF-06",
+    "ETF-07"
+   ],
+   "reached": "no",
+   "family": "Mutual funds",
+   "source": "mf_schemes, mf_history, mf_holdings",
+   "fresh": "mf, portfolios, score-mf within 36 h"
+  },
+  {
+   "tool": "get_global_links",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "World updates (Global Desk)",
+   "source": "news_stories, world_briefs, world_quotes_daily",
+   "fresh": "world-cluster, world-brief, world-markets within 36 h"
+  },
+  {
+   "tool": "get_government_schemes",
+   "prompts": 2,
+   "ids": [
+    "M6-15",
+    "NEW-16"
+   ],
+   "reached": "no",
+   "family": "Government schemes and policy",
+   "source": "gov_schemes, gov_scheme_releases",
+   "fresh": "gov-schemes within 36 h"
+  },
+  {
+   "tool": "get_india_economy",
+   "prompts": 31,
+   "ids": [
+    "M6-12",
+    "CUR-03",
+    "PFT-03",
+    "ECO-10",
+    "CMD-17",
+    "MAC-21",
+    "MAC-26",
+    "MKT-05",
+    "MKT-09",
+    "CBK-01",
+    "CBK-08",
+    "CBK-16",
+    "ECO-01",
+    "ECO-05",
+    "ECO-07",
+    "ECO-11",
+    "ECO-12",
+    "ECO-21",
+    "ECO-22",
+    "FIS-05",
+    "CUR-01",
+    "CUR-02",
+    "CUR-09",
+    "CUR-12",
+    "CUR-14",
+    "CUR-16",
+    "NEW-05",
+    "NEW-15",
+    "ALT-05",
+    "BNK-02",
+    "EDU-18"
+   ],
+   "reached": "partly (cards.economy_card)",
+   "family": "India's economy (MoSPI, RBI)",
+   "source": "macro_indicators, macro_points",
+   "fresh": "macro within 192 h"
+  },
+  {
+   "tool": "get_insider_trades",
+   "prompts": 1,
+   "ids": [
+    "REG-03"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_insights_and_blogs",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_ipo_calendar",
+   "prompts": 9,
+   "ids": [
+    "M6-25",
+    "VCS-17",
+    "PEQ-15",
+    "VCS-16",
+    "DEA-01",
+    "DEA-02",
+    "DEA-04",
+    "DEA-07",
+    "DEA-08"
+   ],
+   "reached": "no",
+   "family": "IPOs",
+   "source": "ipos, ipo_gmp",
+   "fresh": "ipo-gmp, ipo-prices within 36 h"
+  },
+  {
+   "tool": "get_market_overview",
+   "prompts": 1,
+   "ids": [
+    "NEW-01"
+   ],
+   "reached": "no",
+   "family": "Market indices",
+   "source": "index_members",
+   "fresh": "indices within 192 h"
+  },
+  {
+   "tool": "get_market_series",
+   "prompts": 2,
+   "ids": [
+    "N-fx",
+    "PRT-06"
+   ],
+   "reached": "partly (ladder B7: correlations; cards.index_high/index_trend)",
+   "family": "India's economy (MoSPI, RBI)",
+   "source": "macro_indicators, macro_points",
+   "fresh": "macro within 192 h"
+  },
+  {
+   "tool": "get_my_exposure",
+   "prompts": 6,
+   "ids": [
+    "M6-12",
+    "MAC-08",
+    "TRD-21",
+    "CTY-CN-02",
+    "VCS-09",
+    "PRT-01"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_my_funds",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)",
+   "source": "user_companies, mf_holding_lots, ai_question_memory",
+   "fresh": "no job"
+  },
+  {
+   "tool": "get_my_past_chats",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)",
+   "source": "user_companies, mf_holding_lots, ai_question_memory",
+   "fresh": "no job"
+  },
+  {
+   "tool": "get_my_portfolio",
+   "prompts": 4,
+   "ids": [
+    "DEA-15",
+    "PRT-07",
+    "PRT-11",
+    "PRT-13"
+   ],
+   "reached": "full (ladder B10: the member's own list, read as the member)",
+   "family": "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)",
+   "source": "user_companies, mf_holding_lots, ai_question_memory",
+   "fresh": "no job"
+  },
+  {
+   "tool": "get_my_watchlists",
+   "prompts": 0,
+   "ids": [],
+   "reached": "full (ladder B10: the member's own lists, read as the member)",
+   "family": "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)",
+   "source": "user_companies, mf_holding_lots, ai_question_memory",
+   "fresh": "no job"
+  },
+  {
+   "tool": "get_news_and_filings",
+   "prompts": 5,
+   "ids": [
+    "NEW-17",
+    "NEW-08",
+    "REG-07",
+    "ESG-02",
+    "ESG-13"
+   ],
+   "reached": "partly (ladder B9: QIP filings)",
+   "family": "Exchange filings and their documents",
+   "source": "feed_items, document_pages, doc_passages",
+   "fresh": "doc-history, doc-index, filing-day within 36 h"
+  },
+  {
+   "tool": "get_official_monthly_data",
+   "prompts": 2,
+   "ids": [
+    "M6-26",
+    "ECO-17"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_price_history",
+   "prompts": 4,
+   "ids": [
+    "MKT-03",
+    "TRD-03",
+    "TRD-02",
+    "ECO-22"
+   ],
+   "reached": "no",
+   "family": "Prices and candles",
+   "source": "price_daily, daily_candles",
+   "fresh": "eod-candles, candles within 36 h"
+  },
+  {
+   "tool": "get_quarter_results",
+   "prompts": 1,
+   "ids": [
+    "NEW-13"
+   ],
+   "reached": "partly (cards.results_card)",
+   "family": "Quarterly results",
+   "source": "quarter_light",
+   "fresh": "results, results-light within 36 h"
+  },
+  {
+   "tool": "get_ratios",
+   "prompts": 28,
+   "ids": [
+    "S2",
+    "S10",
+    "S3",
+    "M6-03",
+    "M6-05",
+    "BNK-03",
+    "DEA-10",
+    "EDU-10",
+    "MKT-09",
+    "MKT-13",
+    "MKT-23",
+    "COM-08",
+    "COM-13",
+    "COM-34",
+    "COM-39",
+    "EST-16",
+    "TRD-18",
+    "TRD-22",
+    "MFD-12",
+    "MFD-16",
+    "MFD-20",
+    "ETF-06",
+    "CMD-11",
+    "DEA-19",
+    "BNK-07",
+    "BNK-08",
+    "BNK-11",
+    "EDU-27"
+   ],
+   "reached": "partly (cards.value_card, company_figures)",
+   "family": "Companies (profile, statements, ratios)",
+   "source": "companies, snapshots",
+   "fresh": "ingest, listing within 192 h"
+  },
+  {
+   "tool": "get_results_calendar",
+   "prompts": 1,
+   "ids": [
+    "NEW-13"
+   ],
+   "reached": "no",
+   "family": "Results and IPO calendars",
+   "source": "calendar_feeds",
+   "fresh": "calendars within 36 h"
+  },
+  {
+   "tool": "get_sector_heat",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_sector_history",
+   "prompts": 0,
+   "ids": [],
+   "reached": "full (ladder turns)",
+   "family": "Sector Pulse, Rotation and breadth",
+   "source": "industry_breadth_daily, rotation_set_stocks",
+   "fresh": "sectors, rotation-sets, breadth within 36 h"
+  },
+  {
+   "tool": "get_sector_pulse",
+   "prompts": 6,
+   "ids": [
+    "N3",
+    "MKT-16",
+    "MKT-20",
+    "VCS-02",
+    "NEW-06",
+    "BNK-02"
+   ],
+   "reached": "partly (cards.breadth_card)",
+   "family": "Sector Pulse, Rotation and breadth",
+   "source": "industry_breadth_daily, rotation_set_stocks",
+   "fresh": "sectors, rotation-sets, breadth within 36 h"
+  },
+  {
+   "tool": "get_sector_rotation",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "Sector Pulse, Rotation and breadth",
+   "source": "industry_breadth_daily, rotation_set_stocks",
+   "fresh": "sectors, rotation-sets, breadth within 36 h"
+  },
+  {
+   "tool": "get_shareholding",
+   "prompts": 2,
+   "ids": [
+    "COM-30",
+    "REG-08"
+   ],
+   "reached": "no",
+   "family": "Shareholding and ownership",
+   "source": "ownership_insights",
+   "fresh": "ownership-insights within 192 h"
+  },
+  {
+   "tool": "get_stock_quote",
+   "prompts": 3,
+   "ids": [
+    "COM-22",
+    "ETF-07",
+    "CMD-01"
+   ],
+   "reached": "no",
+   "family": "Prices and candles",
+   "source": "price_daily, daily_candles",
+   "fresh": "eod-candles, candles within 36 h"
+  },
+  {
+   "tool": "get_superinvestors",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "Shareholding and ownership",
+   "source": "ownership_insights",
+   "fresh": "ownership-insights within 192 h"
+  },
+  {
+   "tool": "get_unlisted_company",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_world_analogs",
+   "prompts": 2,
+   "ids": [
+    "NEW-07",
+    "NEW-09"
+   ],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "get_world_brief",
+   "prompts": 1,
+   "ids": [
+    "NEW-02"
+   ],
+   "reached": "no",
+   "family": "World updates (Global Desk)",
+   "source": "news_stories, world_briefs, world_quotes_daily",
+   "fresh": "world-cluster, world-brief, world-markets within 36 h"
+  },
+  {
+   "tool": "get_world_driver",
+   "prompts": 4,
+   "ids": [
+    "CMD-17",
+    "XIM-13",
+    "XIM-15",
+    "NEW-08"
+   ],
+   "reached": "no",
+   "family": "World updates (Global Desk)",
+   "source": "news_stories, world_briefs, world_quotes_daily",
+   "fresh": "world-cluster, world-brief, world-markets within 36 h"
+  },
+  {
+   "tool": "get_world_stories",
+   "prompts": 11,
+   "ids": [
+    "NEW-03",
+    "NEW-17",
+    "COM-08",
+    "COM-42",
+    "EST-14",
+    "BND-08",
+    "CMD-20",
+    "CTY-JP-01",
+    "NEW-01",
+    "NEW-02",
+    "NEW-04"
+   ],
+   "reached": "partly (ladder B6: a named company or regulator, today)",
+   "family": "World updates (Global Desk)",
+   "source": "news_stories, world_briefs, world_quotes_daily",
+   "fresh": "world-cluster, world-brief, world-markets within 36 h"
+  },
+  {
+   "tool": "get_world_story",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "World updates (Global Desk)",
+   "source": "news_stories, world_briefs, world_quotes_daily",
+   "fresh": "world-cluster, world-brief, world-markets within 36 h"
+  },
+  {
+   "tool": "list_etfs",
+   "prompts": 9,
+   "ids": [
+    "ETF-10",
+    "ETF-17",
+    "ETF-06",
+    "ETF-07",
+    "ETF-08",
+    "ETF-09",
+    "ETF-14",
+    "ETF-15",
+    "ETF-16"
+   ],
+   "reached": "no",
+   "family": "ETFs",
+   "source": "etf_funds, etf_history",
+   "fresh": "etf within 36 h"
+  },
+  {
+   "tool": "lookup_glossary",
+   "prompts": 210,
+   "ids": [
+    "Q5",
+    "N-beta",
+    "N-fx",
+    "M6-04",
+    "M6-15",
+    "M6-17",
+    "M6-22",
+    "M6-30",
+    "MFD-03",
+    "ETF-03",
+    "ECO-03",
+    "XIM-03",
+    "CTY-US-03",
+    "PEQ-03",
+    "DEA-03",
+    "REG-03",
+    "EDU-03",
+    "MKT-10",
+    "BND-10",
+    "CBK-10",
+    "DEA-10",
+    "ALT-10",
+    "BNK-10",
+    "PRT-10",
+    "EDU-10",
+    "COM-17",
+    "CUR-17",
+    "XIM-17",
+    "VCS-17",
+    "ALT-17",
+    "COM-24",
+    "MAC-01",
+    "MAC-07",
+    "MAC-09",
+    "MAC-12",
+    "MAC-20",
+    "MAC-26",
+    "MAC-29",
+    "MKT-07",
+    "MKT-09",
+    "MKT-21",
+    "MKT-23",
+    "MKT-27",
+    "COM-01",
+    "COM-02",
+    "COM-04",
+    "COM-05",
+    "COM-11",
+    "COM-13",
+    "COM-19",
+    "COM-20",
+    "COM-30",
+    "COM-38",
+    "COM-40",
+    "COM-41",
+    "EST-01",
+    "EST-04",
+    "EST-08",
+    "EST-15",
+    "EST-20",
+    "TRD-01",
+    "TRD-04",
+    "TRD-05",
+    "TRD-07",
+    "TRD-09",
+    "TRD-11",
+    "TRD-13",
+    "TRD-18",
+    "TRD-22",
+    "MFD-01",
+    "MFD-02",
+    "MFD-04",
+    "MFD-05",
+    "MFD-11",
+    "MFD-12",
+    "MFD-13",
+    "MFD-15",
+    "MFD-16",
+    "MFD-18",
+    "MFD-20",
+    "ETF-01",
+    "ETF-04",
+    "ETF-05",
+    "ETF-12",
+    "ETF-16",
+    "BND-01",
+    "BND-02",
+    "BND-05",
+    "BND-09",
+    "BND-11",
+    "BND-12",
+    "BND-13",
+    "BND-15",
+    "BND-19",
+    "BND-20",
+    "BND-21",
+    "BND-23",
+    "CBK-01",
+    "CBK-07",
+    "CBK-13",
+    "CBK-20",
+    "ECO-02",
+    "ECO-08",
+    "ECO-09",
+    "ECO-13",
+    "ECO-18",
+    "ECO-19",
+    "FIS-01",
+    "FIS-04",
+    "FIS-07",
+    "FIS-08",
+    "FIS-18",
+    "CUR-01",
+    "CUR-04",
+    "CUR-09",
+    "CUR-12",
+    "CUR-18",
+    "CMD-01",
+    "CMD-05",
+    "CMD-07",
+    "CMD-08",
+    "CMD-15",
+    "CMD-18",
+    "CMD-19",
+    "CMD-22",
+    "XIM-16",
+    "XIM-18",
+    "XIM-19",
+    "XIM-21",
+    "XIM-22",
+    "CTY-US-05",
+    "CTY-TW-03",
+    "CTY-TW-05",
+    "CTY-KR-01",
+    "CTY-EU-04",
+    "CTY-IN-02",
+    "PEQ-01",
+    "PEQ-04",
+    "PEQ-05",
+    "PEQ-12",
+    "PEQ-13",
+    "VCS-06",
+    "VCS-07",
+    "VCS-12",
+    "VCS-20",
+    "DEA-05",
+    "DEA-09",
+    "DEA-11",
+    "DEA-14",
+    "DEA-16",
+    "DEA-20",
+    "NEW-08",
+    "NEW-12",
+    "ALT-01",
+    "ALT-04",
+    "ALT-07",
+    "ALT-09",
+    "ALT-11",
+    "ALT-12",
+    "ALT-15",
+    "ALT-18",
+    "BNK-05",
+    "BNK-06",
+    "BNK-08",
+    "BNK-13",
+    "BNK-19",
+    "BNK-20",
+    "PFT-05",
+    "PFT-07",
+    "PFT-14",
+    "PFT-15",
+    "PFT-20",
+    "PFT-21",
+    "REG-02",
+    "REG-05",
+    "REG-06",
+    "REG-08",
+    "REG-11",
+    "REG-12",
+    "REG-13",
+    "REG-15",
+    "REG-16",
+    "ESG-01",
+    "ESG-02",
+    "ESG-06",
+    "ESG-07",
+    "ESG-09",
+    "ESG-11",
+    "ESG-13",
+    "PRT-02",
+    "PRT-04",
+    "PRT-11",
+    "PRT-12",
+    "PRT-14",
+    "EDU-01",
+    "EDU-02",
+    "EDU-05",
+    "EDU-06",
+    "EDU-07",
+    "EDU-08",
+    "EDU-12",
+    "EDU-14",
+    "EDU-15",
+    "EDU-16",
+    "EDU-18",
+    "EDU-20",
+    "EDU-21",
+    "EDU-22",
+    "EDU-23",
+    "EDU-26"
+   ],
+   "reached": "full (cards.glossary_card)",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "portfolio_risk",
+   "prompts": 2,
+   "ids": [
+    "N-beta",
+    "COM-43"
+   ],
+   "reached": "full (ladder B7)",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "read_company_document",
+   "prompts": 7,
+   "ids": [
+    "Q7",
+    "COM-17",
+    "COM-29",
+    "COM-44",
+    "EST-16",
+    "EST-19",
+    "NEW-11"
+   ],
+   "reached": "no",
+   "family": "Exchange filings and their documents",
+   "source": "feed_items, document_pages, doc_passages",
+   "fresh": "doc-history, doc-index, filing-day within 36 h"
+  },
+  {
+   "tool": "read_finlit_page",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "-",
+   "source": "routes (no coverage family)",
+   "fresh": "not tracked"
+  },
+  {
+   "tool": "screen_by_finlit_score",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "FinLit Prism and screens",
+   "source": "prism_reports, preset_results",
+   "fresh": "prism, presets within 192 h"
+  },
+  {
+   "tool": "screen_shareholding",
+   "prompts": 1,
+   "ids": [
+    "Q9"
+   ],
+   "reached": "full (ladder owners)",
+   "family": "Shareholding and ownership",
+   "source": "ownership_insights",
+   "fresh": "ownership-insights within 192 h"
+  },
+  {
+   "tool": "screen_stocks",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "FinLit Prism and screens",
+   "source": "prism_reports, preset_results",
+   "fresh": "prism, presets within 192 h"
+  },
+  {
+   "tool": "search_company_filings",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "Exchange filings and their documents",
+   "source": "feed_items, document_pages, doc_passages",
+   "fresh": "doc-history, doc-index, filing-day within 36 h"
+  },
+  {
+   "tool": "search_documents",
+   "prompts": 0,
+   "ids": [],
+   "reached": "full (ladder Learn and sections)",
+   "family": "Exchange filings and their documents",
+   "source": "feed_items, document_pages, doc_passages",
+   "fresh": "doc-history, doc-index, filing-day within 36 h"
+  },
+  {
+   "tool": "search_funds",
+   "prompts": 3,
+   "ids": [
+    "COM-33",
+    "MFD-07",
+    "MFD-19"
+   ],
+   "reached": "no",
+   "family": "Mutual funds",
+   "source": "mf_schemes, mf_history, mf_holdings",
+   "fresh": "mf, portfolios, score-mf within 36 h"
+  },
+  {
+   "tool": "search_stocks",
+   "prompts": 0,
+   "ids": [],
+   "reached": "no",
+   "family": "Companies (profile, statements, ratios)",
+   "source": "companies, snapshots",
+   "fresh": "ingest, listing within 192 h"
+  },
+  {
+   "tool": "lab order flow (/api/lab/flow, no tool)",
+   "prompts": 1,
+   "ids": [
+    "TRD-10"
+   ],
+   "reached": "full (ladder B8: read as the member; open by invitation)",
+   "family": "Trading Lab",
+   "source": "lab:flow:latest (Redis), lab-flow job",
+   "fresh": "every few minutes in market hours"
+  }
+ ],
+ "as_of": "2026-12-23",
+ "how": "Each FinLit AI tool (ask/tools.BY_NAME), the prompts of the head-to-head and question bank (639) whose answer needs it, whether the no-key path reaches it (a card, a ladder rung, or no), the coverage family and source tables (ask/coverage.FAMILIES), and how fresh its data is kept. Measured by OWN-AI on 23 Dec 2026; B8 and B10 marked as they land."
+}
