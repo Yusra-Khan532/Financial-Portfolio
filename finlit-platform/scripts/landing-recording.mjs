@@ -95,8 +95,7 @@ export async function prepare(ctx, theme, work, local, plan = "gold") {
         if (p === "/api/me/state") return json(route, req.method() === "GET" ? await memberState(route) : { ok: true });
         if (p === "/api/me/prefs") return json(route, {});
         if (p === "/api/forum/me") { const r = JSON.parse((await live(route, p)).body.toString());   // the live rules, as a member of the plan's board
-          const board = plan === "platinum" ? "gold" : plan;   // one board for Gold and Platinum (forum.board_of), so its name is never missing
-          return json(route, { ...r, signedIn: true, plan: board, board, handle: "member", canPost: true }); }
+          return json(route, { ...r, signedIn: true, plan, board: plan, handle: "member", canPost: true }); }
         if (p === "/api/screener/baskets" && req.method() === "GET") return json(route, { baskets: [], max: 100, plan });
         if (p === "/api/me/companies") return json(route, { companies: [] });
         if (p === "/api/alerts") return json(route, { alerts: [], limit: 100 });

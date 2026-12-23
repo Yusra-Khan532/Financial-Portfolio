@@ -207,33 +207,21 @@ class Audit:
             if bot.lower() not in robots.lower():
                 self.flag("low", "robots", f"{bot} is not named in robots.txt (it then follows the * group)")
         r = await self.get(c, self.base + "/sitemap.xml")
-        text = r.text if r.status_code == 200 else ""
-        parts: Dict[str, int] = {}
-        if "<sitemapindex" in text:   # task #664 part 3: an index of one sitemap per page type; read each part
-            body = []
-            for part in [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]:
-                rp = await self.get(c, part)
-                parts[part] = rp.status_code
-                if rp.status_code != 200:
-                    self.flag("high", "sitemap", f"the sitemap part {part} answers {rp.status_code}")
-                else:
-                    body.append(rp.text)
-            text = "\n".join(body)
-        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]   # XML writes & as &amp; (task #665)
-        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", text)
+        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", r.text)] if r.status_code == 200 else []   # XML writes & as &amp; (task #665)
+        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", r.text) if r.status_code == 200 else []
         kinds: Dict[str, List[str]] = defaultdict(list)
         for u in locs:
             p = urlsplit(u).path.strip("/")
             head = p.split("/")[0] if p else "(home)"
             kinds[head if "/" in p else (head if head in ("stocks", "funds", "glossary") else "pages")].append(u)
         common = Counter(mods).most_common(3)
-        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "parts": parts, "with_lastmod": len(mods),
-                        "by_type": {k: len(v) for k, v in sorted(kinds.items())},
+        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "by_type": {k: len(v) for k, v in sorted(kinds.items())},
                         "lastmod_most_common": common, "hosts": sorted({urlsplit(u).netloc for u in locs})}
         if r.status_code != 200 or not locs:
             self.flag("high", "sitemap", f"sitemap.xml answers {r.status_code} with {len(locs)} addresses")
         # task #664's target: under a tenth of the lastmod dates on any one day (real last-change days spread; a stamp does not)
         f["sitemap"]["lastmod_top_share"] = round(common[0][1] / len(mods), 4) if mods else None
+        f["sitemap"]["with_lastmod"] = len(mods)
         if mods and common[0][1] / len(mods) > 0.1:
             self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): more than a tenth, so perhaps a stamp rather than real last-change dates")
         if not f["sitemap"]["is_index"] and len(locs) > 5000:

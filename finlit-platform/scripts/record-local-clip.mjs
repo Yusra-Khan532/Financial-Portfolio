@@ -4,7 +4,6 @@
 //
 //   NODE_PATH=$(npm root -g) node scripts/record-local-clip.mjs <local-url> <state.json> <slug> <page address> [out-dir]
 //   e.g. ... http://127.0.0.1:8000 state.json reverse-valuation "/reverse-valuation?symbol=RELIANCE"
-//        SCROLL=420 ... correlation-charts "/graphs/advanced/valuation?mode=history&c=RELIANCE"
 //
 // <local-url>: the backend (finlit.api.create_app) serving frontend/dist, its database filled from the saved answers in backend/tests/fixtures/finedge
 // (worker.refresh_universe and worker.ingest_one, FINEDGE_MODE=fixtures: RELIANCE as of 29 Sep 2026; the page prints that date). <state.json>: Playwright's
@@ -35,15 +34,12 @@ const page = await ctx.newPage(), t0 = Date.now(), errors = [];
 page.on("response", (r) => { if (r.status() >= 500) errors.push(`${r.status()} ${r.url()}`); });
 await open(page, LOCAL + ADDRESS, 3500);
 await page.mouse.move(-10, -10); await sleep(400);
-const shot = path.join(WORK, "page.png");
-const cursor = (v) => page.evaluate((x) => { const c = document.getElementById("tour-cur"); if (c) c.style.visibility = x; }, v);
-await cursor("hidden"); await page.screenshot({ path: shot }); await cursor("");   // the preview picture has no cursor
+const shot = path.join(WORK, "page.png"); await page.screenshot({ path: shot });
 const from = (Date.now() - t0) / 1000;
 await moveTo(page, 760, 300, 10);
 await hover(page, page.locator("main h1").first(), 800, 0.3);
 await sleep(500);
-await scrollTo(page, Number(process.env.SCROLL || 900), 3000);   // SCROLL: less, for a page whose picture sits near its top
-await sleep(200);
+await scrollTo(page, 900, 3000); await sleep(200);
 await moveTo(page, 820, 520, 800);
 await sleep(1500);
 const video = page.video(); await page.close();

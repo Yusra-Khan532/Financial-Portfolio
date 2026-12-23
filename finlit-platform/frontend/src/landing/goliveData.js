@@ -1644,14 +1644,14 @@ export const AREAS = [
    [
     "ext",
     "Browser extension",
-    "Free",
+    "Gold",
     "FinLit readings on any web page you read.",
     [
      "Select a term on any web page to see what it means",
      "A listed company’s FinLit readings where you read about it",
      "It reads only what you select"
     ],
-    "Free · FinLit Prism from Gold",
+    "From Gold",
     "/browser-extension",
     null,
     false,
@@ -2881,12 +2881,12 @@ export const PLANS = {
      "added": null,
      "usp": false,
      "v": [
-      "No FinLit Prism",
-      "No FinLit Prism",
-      "No FinLit Prism",
+      "N",
+      "N",
+      "N",
       "Y",
       "Y",
-      "No FinLit Prism"
+      "N"
      ],
      "ao": "",
      "subs": []
