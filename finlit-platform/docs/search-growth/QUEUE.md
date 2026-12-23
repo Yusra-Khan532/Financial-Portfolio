@@ -37,9 +37,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 **Live since the last update:** #1619, #1713, #1735 (20 Dec), and on 22 Dec #1763, #1771, #1780, #1786, #1795, #1801, #2115, #2118, #2119, #2123, #2124, #2125, #2126, #2131, #2132, #2137, #2140, #2145, #2148.
 
-**Live since then (22 Dec evening to 23 Dec 06:02 IST):** #1760, #2116, #2128, #2134, #2143, #2146, #2154, #2226, #2228, #2232, #2277, #2283, #2284, #2286, #2303, #2304.
-
-**Merged, going live next:** #2313 (investor names), #2316 (six home clips, plan wording), #2117 (sitemap index).
+**Live since then (22 Dec evening to 23 Dec 07:43 IST):** #1760, #2116, #2117, #2128, #2134, #2143, #2146, #2154, #2226, #2228, #2232, #2277, #2283, #2284, #2286, #2303, #2304, #2313, #2316. Checked live: the sitemap index, the six home clips.
 
 **Open:**
 
@@ -64,9 +62,9 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | robots.txt, AI crawlers allowed on public pages, crawl waste closed (#681) | Done | P12 checks monthly |
 | Cloudflare lets AI crawlers and good bots through (P3) | Done 13 Dec | P12 |
 | Sitemap, submitted to Google and Bing | Done (Success, 11,414 pages, read 21 Dec) | |
-| IndexNow (S4 part 1, #664) | Works: the whole backlog, about 11,400 addresses, accepted 22 Dec, 22:20 IST | Runs by itself; each run is read in Console |
+| IndexNow (S4 part 1, #664) | Works: the whole backlog, about 11,400 addresses, accepted 22 Dec, 22:20 IST; the first run on the new sitemap sent 9 changed addresses (23 Dec, 07:48 IST) | Runs by itself, every three hours |
 | Real `lastmod` dates (S4 part 2) | Live 23 Dec (#2116, #2303): 11,422 addresses, 11,128 dated, at most 9.7% on one day (82% before) | |
-| Sitemap index by page type (S4 part 3) | Merged 23 Dec (#2117) | Compared address by address with the flat sitemap once live |
+| Sitemap index by page type (S4 part 3) | Live 23 Dec (#2117): four parts, 11,426 addresses, none lost against the flat list | A look at the four parts in Search Console and Bing |
 | Soft 404s on company pages not kept ready, 89 pages (#758) | Done; "Validate fix" started 22 Dec | Google's verdict, read in P12 |
 | IPO pages 18–35 s for crawlers (#757) | Done; 5 server errors left, "Validate fix" started 22 Dec | Google's verdict, read in P12 |
 | `/etfs/NIFTYBEES` slow during the memory spell | Indexing requested 22 Dec | P12 |
@@ -125,7 +123,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Google auto-corrects "finlitventures" to another company's name; Bing ranks FinLit #6 for "FinLit" | Later | Grows with the entity signals above, outreach and mentions; P12 measures |
 | Wikidata | Later | Only after independent press coverage |
 | Extension icons and store pictures on the new logo (S9, #677) | Site download live 22 Dec, version 1.6.0 (#1763) | Founder's side: upload to the Chrome Web Store (`P7-CHROME-STORE.md`), prompt given 22 Dec |
-| Website pictures and videos on the 28 Nov logo or the retired FinLit IQ name (#849) | Nine clips recorded again (#2286 live, #2316 merged) | Market events needs a member session: its own item |
+| Website pictures and videos on the 28 Nov logo or the retired FinLit IQ name (#849) | Nine clips recorded again (#2286 and #2316, live and checked) | Market events needs a member session: its own item |
 
 ## E. Named and cited by AI (GEO, AIO)
 
@@ -162,7 +160,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Item | Status | Next |
 |---|---|---|
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Two of three aims met (#1773, #1792, #2134, #2304): company page 60 requests or fewer, layout shift under 0.1. Open: home under 2.5 s. Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Home: what is left is mostly the site's one style sheet; unused rules are removed only with the owner's yes. #2329 from 26 Dec; real visitors' figures in P12 |
-| Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | The first mail, after 00:10 IST on 24 Dec, then done |
+| Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | The job ran 23 Dec, 07:48 IST, ok; done when the mail was seen in the team's inbox |
 | Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Done: about 0.35 s to the first byte before, 0.13 s now (`docs/launch-readiness/EDGE-CACHE.md`, #2332). Next: Cloudflare shows its last copy while the server does not answer |
 | The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 |
 | Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST |
@@ -220,7 +218,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | When | What |
 |---|---|
 | 23 Dec | S3 re-measure (40 random company pages); #2117's live check; after 14:45 IST #2328, #2332 and #2334, then #2308 |
-| 24 Dec, 00:10 IST | The first errors mail (#672) |
+| 24 Dec, 00:10 IST | The errors mail's next run (#672) |
 | 24 Dec, 18:00 IST | No more risky merges until the launch is over |
 | 25 Dec | Launch. Outreach and listing follow-up (replies, commonmost comment, ValuePickr, Quora, Tracxn, Wellfound logged out) |
 | From 26 Dec | #2152, #2159 and the rest of #921 |
