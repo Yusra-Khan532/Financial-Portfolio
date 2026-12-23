@@ -1335,6 +1335,10 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
                            "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
                            "fallback": fb["rung"], "reason": reason, "counted": counted,
+                           # the Answer check reads the engine from done.check, as on every other path (the clarify rule needs it, #873)
+                           **({"check": {"engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]), "model": None,
+                                         "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
+                                         "fallback": fb["rung"], "reason": reason}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 

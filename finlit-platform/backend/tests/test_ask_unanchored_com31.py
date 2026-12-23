@@ -58,3 +58,39 @@ async def test_on_a_company_page_or_in_a_chat_it_is_answered_as_before(app):    
     assert _done(ev).get("fallback") in ("data", "have") and "Which company do you mean?" not in _text(ev)
     _, ev = await ask(m, COM_31, history=[{"role": "user", "content": "How is Reliance doing?"}, {"role": "assistant", "content": "Reliance ..."}])
     assert _done(ev).get("fallback") != "clarify"
+
+
+@pg
+async def test_the_answer_check_grades_the_three_unanchored_prompts_as_clarify_passes(app):     # noqa: F811
+    # check.run reads info = done["check"]; data_answer carried none, so info["engine"] was None on the own path and the head-to-head's clarify
+    # rule (irischeck.verdict, engine == "clarify") never saw a question back: MFD-10, NEW-17 and COM-31 graded fail (dry run 2, 23 Dec 2026)
+    from finlit.ask import bankcheck, irischeck
+    from test_ask_answer_v2 import admin_with_mfa
+    a = await admin_with_mfa(app, "c31-check@example.com")
+    rows = {r["id"]: r for r in irischeck.rows()}
+    for qid in ("MFD-10", "NEW-17", "COM-31"):
+        row = rows[qid]
+        _, ev = await ask(a, row["question"], check=True)
+        done = _done(ev)
+        info = done.get("check") or {}
+        assert info.get("engine") == "clarify" and info.get("stop") == "clarify" and done["fallback"] == "clarify", qid
+        text = _text(ev)
+        fixed = bankcheck.fixed(text, None, row, info.get("engine"))
+        assert irischeck.verdict(fixed["score"], fixed, True, text, row["question"], engine=info.get("engine"), named=row.get("entities")) == "pass", qid
+
+
+@pg
+async def test_the_own_paths_engine_now_reaches_the_check_and_changes_no_score(app):     # noqa: F811
+    from finlit.ask import bankcheck, irischeck
+    from test_ask_answer_v2 import admin_with_mfa
+    a = await admin_with_mfa(app, "c31-check2@example.com")
+    row = {r["id"]: r for r in irischeck.rows()}["MAC-03"]
+    _, ev = await ask(a, row["question"], check=True)
+    info = _done(ev).get("check") or {}
+    assert info.get("engine") in ("finlit-data", "finlit-own") and info.get("stop") == "fallback"
+    text = _text(ev)
+    # the engine changes nothing for a no-key answer: fixed() reads it only for "guard", verdict() only for "clarify"
+    for eng in ("finlit-data", "finlit-own"):
+        assert bankcheck.fixed(text, None, row, eng) == bankcheck.fixed(text, None, row, None)
+        f = bankcheck.fixed(text, None, row, None)
+        assert irischeck.verdict(f["score"], f, True, text, row["question"], engine=eng) == irischeck.verdict(f["score"], f, True, text, row["question"])
