@@ -104,6 +104,31 @@ ok "200 MB of RAM free, lots of swap: app restarted in place, no app-b" "0:up ap
 ok "...and the log says why, with the figures" "1" "$(grep -c 'only 200 MB of RAM is free, under the 400 MB a second website container needs to run outside swap' "$T/calls")"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 409600 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "400 MB of RAM free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 9f. (24 Dec 2026, #720) a deploy waits for the room instead of restarting app in place at once. sleep plays the clock: after $1 readings the server has
+#     $2 kB of RAM, and from reading $3 on it has $4 kB (when given). The polls are 5 s apart.
+clock() { local n=0; eval "sleep() { n_=\$((\${n_:-0} + 1)); [ \$n_ -lt $1 ] || printf 'MemAvailable: $2 kB\\nSwapFree: 1843200 kB\\n' > \"\$T/meminfo\"; [ -z '${3:-}' ] || [ \$n_ -lt ${3:-0} ] || printf 'MemAvailable: ${4:-0} kB\\nSwapFree: 1843200 kB\\n' > \"\$T/meminfo\"; }"; n_=0; }
+little() { echo NEW > "$T/current"; printf 'MemAvailable: 398336 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; }   # 389 MB, as on 23 Dec 19:12 UTC
+start; little; clock 10 460800; HANDOFF_WAIT_ROOM=1 handoff_app; rc=$?
+ok "a deploy with 389 MB of RAM waits, and hands over once 450 MB are free" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...the log says what was short and how long it took" "1:1" "$(grep -c 'only 389 MB of RAM is free.*waiting for room, at most 15 minutes' "$T/calls"):$(grep -c 'there is room for a second website container after 60 s' "$T/calls")"
+ok "...and nothing was restarted in place" "0" "$(grep -c 'restarting app in place' "$T/calls")"
+start; little; clock 10 460800 12 307200; HANDOFF_WAIT_ROOM=1 HANDOFF_WAIT_S=120 handoff_app; rc=$?
+ok "two good readings and then too little again: not enough, in place after the wait" "0:up app:1" "$rc:$(ups):$(grep -c 'only 300 MB of RAM is free.*HANDOFF_RAM_MB):$' "$T/calls")"
+start; little; clock 9999 0; HANDOFF_WAIT_ROOM=1 handoff_app; rc=$?
+ok "never any room: in place, as before, after 180 readings (15 minutes)" "0:up app:180" "$rc:$(ups):$n_"
+start; little; clock 9999 0; HANDOFF_WAIT_ROOM=1 HANDOFF_WAIT_S=0 handoff_app; rc=$?
+ok "HANDOFF_WAIT_S=0: no wait, in place at once" "0:up app:0" "$rc:$(ups):$n_"
+start; little; clock 9999 0; handoff_app; rc=$?
+ok "a rollback (no HANDOFF_WAIT_ROOM) never waits" "0:up app:0" "$rc:$(ups):$n_"
+start; little; clock 9999 0; rm -f "$T/ok-app"; HANDOFF_WAIT_ROOM=1 handoff_app; rc=$?
+ok "app does not answer any more: the wait ends after three questions in a row" "0:up app:18" "$rc:$(ups):$n_"
+start; little; clock 9999 0; touch "$T/run-app-b" "$T/ok-app-b"; echo OLD > "$T/img-app-b"; HANDOFF_WAIT_ROOM=1 handoff_app; rc=$?
+ok "a leftover app-b holds the room itself: no wait, app in place, then app-b goes" "0:up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...not one reading waited for" "0" "$(grep -c 'waiting for room' "$T/calls")"
+sleep() { :; }
+for v in 300:300 junk:900 '':900 0:0; do echo "HANDOFF_WAIT_S=${v%%:*}" > "$T/env"; ok "HANDOFF_WAIT_S=${v%%:*} reads as ${v##*:} s" "${v##*:}" "$(handoff_wait_s)"; done
+rm -f "$T/env"
+ok "cmd_deploy is the caller that waits; rollback and restart are not" "1:0:0" "$(for f in cmd_deploy cmd_rollback cmd_restart; do sed -n "/^$f() {/,/^}/p" "$HERE/deploy.sh" | grep -c '^ *local HANDOFF_WAIT_ROOM=1'; done | tr '\n' ':' | sed 's/:$//')"
 # 9e. an app-b left running by a handover cut off at step 2, then a deploy with little RAM: app restarts in place and the leftover app-b goes too
 start; echo NEW > "$T/current"; touch "$T/run-app-b" "$T/ok-app-b"; echo OLD > "$T/img-app-b"; printf 'MemAvailable: 204800 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "little RAM with a leftover app-b: app restarted in place, then app-b retired" "0:up app;stop app-b;rm app-b" "$rc:$(ups)"
