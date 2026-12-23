@@ -26,7 +26,1531 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
-  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/diversified-retail",
+  "registry": [
+   {
+    "id": "stores",
+    "name": "Stores",
+    "definition": "Stores at the end of the quarter.",
+    "unit": "count",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The size of the store network.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "retail_area",
+    "name": "Retail area",
+    "definition": "Retail area at the end of the quarter, million square feet.",
+    "unit": "msf",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The size of the stores together.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "ssg",
+    "name": "Same-store sales growth",
+    "definition": "Sales growth of stores open a year ago and now, over the same quarter a year ago.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "Growth from existing stores, not new ones.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   }
+  ],
+  "note": "Retailers print stores, area and like-for-like growth in the quarterly presentation or business update.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "stores",
+    "label": "Stores",
+    "unit": "count"
+   },
+   {
+    "measure": "retail_area",
+    "label": "Retail area",
+    "unit": "msf"
+   },
+   {
+    "measure": "ssg",
+    "label": "Same-store sales growth",
+    "unit": "%"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "533400",
+    "name": "Future Consumer Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Consumer Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Consumer Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Consumer Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "537392",
+    "name": "Keto Motors Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Keto Motors Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Keto Motors Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Keto Motors Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "544514",
+    "name": "Jay Ambe Supermarkets Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jay Ambe Supermarkets Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jay Ambe Supermarkets Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jay Ambe Supermarkets Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "DMART",
+    "name": "Avenue Supermarts Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 10 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10102026153516_ASLInvestorPresentation10102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_24072026191836_PresentationforAnalystInvestorMeet2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10012026172147_ASLInvestorPresentation10012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 10 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10102026153516_ASLInvestorPresentation10102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_24072026191836_PresentationforAnalystInvestorMeet2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10012026172147_ASLInvestorPresentation10012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 10 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10102026153516_ASLInvestorPresentation10102026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_24072026191836_PresentationforAnalystInvestorMeet2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-10",
+        "link": "https://nsearchives.nseindia.com/corporate/DMART_10012026172147_ASLInvestorPresentation10012026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "FEL",
+    "name": "Future Enterprises Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Enterprises Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Enterprises Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Enterprises Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "FLFL",
+    "name": "Future Lifestyle Fashions Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Lifestyle Fashions Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Lifestyle Fashions Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Future Lifestyle Fashions Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "KORE",
+    "name": "Jay Jalaram Technologies Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Stores is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Jay Jalaram Technologies Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Retail area is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Jay Jalaram Technologies Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Same-store sales growth is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Jay Jalaram Technologies Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MAGSON",
+    "name": "Magson Retail & Distribution Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Stores is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Magson Retail & Distribution Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Retail area is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Magson Retail & Distribution Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Same-store sales growth is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Magson Retail & Distribution Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ONDOOR",
+    "name": "On Door Concepts Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Stores is printed in the investor presentation and call transcript; FinLit keeps only the results filing of On Door Concepts Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Retail area is printed in the investor presentation and call transcript; FinLit keeps only the results filing of On Door Concepts Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Same-store sales growth is printed in the investor presentation and call transcript; FinLit keeps only the results filing of On Door Concepts Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "OSIAHYPER",
+    "name": "Osia Hyper Retail Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Osia Hyper Retail Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Osia Hyper Retail Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Osia Hyper Retail Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "PATELRMART",
+    "name": "Patel Retail Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/PATEL_06112026101707_PRLPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/PATEL_06112026101707_PRLPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/PATEL_06112026101707_PRLPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "RETAIL",
+    "name": "JHS Svendgaard Retail Ventures Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Stores is printed in the investor presentation and call transcript; FinLit keeps only the results filing of JHS Svendgaard Retail Ventures Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Retail area is printed in the investor presentation and call transcript; FinLit keeps only the results filing of JHS Svendgaard Retail Ventures Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. An online retailer has none."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Same-store sales growth is printed in the investor presentation and call transcript; FinLit keeps only the results filing of JHS Svendgaard Retail Ventures Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SHOPERSTOP",
+    "name": "Shoppers Stop Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_16102026143139_DisclosurePSInvtPSD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_28072026162152_Q1_FY_27_CoverletterTranscript_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_16102026143139_DisclosurePSInvtPSD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_28072026162152_Q1_FY_27_CoverletterTranscript_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-16",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_16102026143139_DisclosurePSInvtPSD.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-07-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SHOPERSTOP_28072026162152_Q1_FY_27_CoverletterTranscript_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "VMM",
+    "name": "Vishal Mega Mart Ltd",
+    "basicIndustry": "Diversified Retail",
+    "kpis": {
+     "stores": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_21102026131308_Disclosure_Investor_Presentation_VMM_Oct_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-23",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_23072026123851_Disclosure_Investor_Presentation_VMM_July_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-14",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_14052026134121_Signed_Disclosure_Investor_Presentation_VMM_May_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-27",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_27012026201659_Disclosure_Investor_Presentation_VMM_January_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "retail_area": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_21102026131308_Disclosure_Investor_Presentation_VMM_Oct_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-23",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_23072026123851_Disclosure_Investor_Presentation_VMM_July_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-14",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_14052026134121_Signed_Disclosure_Investor_Presentation_VMM_May_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-27",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_27012026201659_Disclosure_Investor_Presentation_VMM_January_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "ssg": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_21102026131308_Disclosure_Investor_Presentation_VMM_Oct_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-23",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_23072026123851_Disclosure_Investor_Presentation_VMM_July_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-14",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_14052026134121_Signed_Disclosure_Investor_Presentation_VMM_May_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-27",
+        "link": "https://nsearchives.nseindia.com/corporate/VMMP2024_27012026201659_Disclosure_Investor_Presentation_VMM_January_2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 14,
+   "cells": 210,
+   "filled": 0,
+   "notFilled": 210,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-23"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "ownership": {
   "status": "not available: /api/industry-facts/ownership?level=sub&name=Diversified%20Retail answered 404"
@@ -1423,7 +2947,286 @@
    ],
    "revenue_cagr_4y_pct": 22.1,
    "ttm_net_profit": 3116.69,
-   "pe_ttm": 74.28
+   "pe_ttm": 74.28,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       647.8,
+       648.3,
+       650.7,
+       650.7,
+       652.0
+      ],
+      "reserves": [
+       13029.9,
+       15430.4,
+       18047.1,
+       20777.0,
+       23812.1
+      ],
+      "total_equity": [
+       13677.6,
+       16078.7,
+       18697.8,
+       21427.8,
+       24464.0
+      ],
+      "minority_interest": [
+       0.2,
+       0.1,
+       -0.5,
+       -1.1,
+       -1.7
+      ],
+      "borrowings": [
+       646.9,
+       643.0,
+       592.2,
+       819.6,
+       2425.0
+      ],
+      "other_liabilities": [
+       1147.8,
+       1384.5,
+       1887.7,
+       2074.0,
+       2636.9
+      ],
+      "total_liabilities": [
+       1794.8,
+       2027.5,
+       2479.9,
+       2893.6,
+       5061.9
+      ],
+      "total_assets": [
+       15472.6,
+       18106.3,
+       21177.2,
+       24320.3,
+       29524.3
+      ],
+      "fixed_assets": [
+       7770.5,
+       9725.6,
+       11759.2,
+       14349.8,
+       17587.0
+      ],
+      "cwip": [
+       1129.3,
+       829.2,
+       935.2,
+       1099.3,
+       1300.0
+      ],
+      "investments": [
+       5.9,
+       202.2,
+       106.7,
+       3.3,
+       4.0
+      ],
+      "inventories": [
+       2742.7,
+       3243.5,
+       3927.3,
+       5044.4,
+       5900.6
+      ],
+      "receivables": [
+       66.9,
+       62.2,
+       166.4,
+       153.8,
+       149.3
+      ],
+      "cash": [
+       95.1,
+       207.2,
+       337.1,
+       355.5,
+       283.7
+      ],
+      "current_assets": [
+       3442.8,
+       5448.4,
+       6202.0,
+       6392.2,
+       7477.8
+      ],
+      "current_liabilities": [
+       1218.3,
+       1467.0,
+       1979.1,
+       2212.2,
+       3782.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1372.3,
+       2630.3,
+       2745.8,
+       2463.0,
+       3466.7
+      ],
+      "investing": [
+       -1289.5,
+       -2313.1,
+       -2468.2,
+       -2185.3,
+       -4207.0
+      ],
+      "financing": [
+       -179.2,
+       -205.1,
+       -147.6,
+       -259.3,
+       288.2
+      ],
+      "net_cash_flow": [
+       -96.4,
+       112.0,
+       130.0,
+       18.4,
+       -452.0
+      ],
+      "capex": [
+       -2410.4,
+       -2211.9,
+       -2731.2,
+       -3423.0,
+       -4113.4
+      ],
+      "free_cash_flow": [
+       -1038.1,
+       418.3,
+       14.6,
+       -960.1,
+       -646.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      91.9,
+      110.6,
+      108.3,
+      91.0,
+      116.7
+     ],
+     "finance_costs": [
+      53.8,
+      67.4,
+      58.1,
+      69.5,
+      142.1
+     ],
+     "effective_tax_rate_pct": [
+      27.7,
+      22.3,
+      26.7,
+      26.3,
+      27.2
+     ],
+     "capex_to_revenue_pct": [
+      7.8,
+      5.2,
+      5.4,
+      5.8,
+      6.0
+     ],
+     "net_debt_cash_only": [
+      551.8,
+      435.8,
+      255.1,
+      464.1,
+      2141.3
+     ],
+     "receivable_days": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "inventory_days": [
+      32,
+      28,
+      28,
+      31,
+      31
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "VMM",
@@ -1543,7 +3346,265 @@
     14.6
    ],
    "ttm_net_profit": 897.49,
-   "pe_ttm": 43.12
+   "pe_ttm": 43.12,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       4597.4,
+       4673.1
+      ],
+      "reserves": [
+       null,
+       null,
+       1803.9,
+       2740.1
+      ],
+      "total_equity": [
+       5156.1,
+       5621.9,
+       6401.3,
+       7413.3
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       3591.7,
+       4036.2
+      ],
+      "total_liabilities": [
+       3132.8,
+       2884.2,
+       3591.7,
+       4036.2
+      ],
+      "total_assets": [
+       8288.9,
+       8506.1,
+       9993.0,
+       11449.4
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       695.1,
+       795.9
+      ],
+      "cwip": [
+       null,
+       null,
+       13.6,
+       33.6
+      ],
+      "investments": [
+       null,
+       null,
+       387.3,
+       1119.0
+      ],
+      "inventories": [
+       null,
+       null,
+       1850.3,
+       2017.0
+      ],
+      "receivables": [
+       null,
+       null,
+       66.4,
+       27.8
+      ],
+      "cash": [
+       null,
+       null,
+       397.0,
+       530.0
+      ],
+      "current_assets": [
+       null,
+       null,
+       3101.8,
+       4133.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       2333.0,
+       2581.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       635.5,
+       829.7,
+       1399.1,
+       1621.3
+      ],
+      "investing": [
+       177.3,
+       -130.1,
+       -610.5,
+       -987.9
+      ],
+      "financing": [
+       -864.5,
+       -658.1,
+       -478.6,
+       -500.3
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       310.0,
+       133.1
+      ],
+      "capex": [
+       null,
+       null,
+       -263.8,
+       -324.9
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       1135.2,
+       1296.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      197.8,
+      179.6,
+      221.4,
+      193.2
+     ],
+     "finance_costs": [
+      null,
+      null,
+      149.2,
+      171.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      25.6,
+      25.4
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      2.5,
+      2.5
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      2,
+      1
+     ],
+     "inventory_days": [
+      null,
+      null,
+      63,
+      57
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "VMART",
@@ -1915,7 +3976,284 @@
    ],
    "revenue_cagr_4y_pct": 19.0,
    "ttm_net_profit": -11.21,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       54.8,
+       54.8,
+       55.0,
+       55.0,
+       55.1
+      ],
+      "reserves": [
+       21.2,
+       151.2,
+       246.4,
+       266.2,
+       235.9
+      ],
+      "total_equity": [
+       75.9,
+       206.1,
+       301.4,
+       321.2,
+       291.0
+      ],
+      "borrowings": [
+       215.9,
+       126.1,
+       174.0,
+       340.1,
+       235.8
+      ],
+      "other_liabilities": [
+       3490.8,
+       4271.3,
+       4819.0,
+       5433.3,
+       5763.9
+      ],
+      "total_liabilities": [
+       3706.7,
+       4397.4,
+       4993.0,
+       5773.4,
+       5999.6
+      ],
+      "total_assets": [
+       3782.6,
+       4603.4,
+       5294.4,
+       6094.6,
+       6290.7
+      ],
+      "fixed_assets": [
+       378.6,
+       412.6,
+       504.4,
+       539.7,
+       520.7
+      ],
+      "cwip": [
+       14.0,
+       29.6,
+       17.4,
+       5.3,
+       3.6
+      ],
+      "investments": [
+       146.0,
+       48.0,
+       4.0,
+       3.5,
+       0.0
+      ],
+      "inventories": [
+       1007.5,
+       1499.8,
+       1686.6,
+       2041.4,
+       2099.8
+      ],
+      "receivables": [
+       31.5,
+       29.4,
+       82.4,
+       64.9,
+       86.5
+      ],
+      "cash": [
+       12.5,
+       9.9,
+       11.1,
+       14.0,
+       12.7
+      ],
+      "current_assets": [
+       1495.0,
+       1920.7,
+       2173.2,
+       2559.9,
+       2710.9
+      ],
+      "current_liabilities": [
+       1939.2,
+       2399.8,
+       2676.3,
+       3009.4,
+       3192.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       382.6,
+       543.4,
+       561.3,
+       548.5,
+       837.7
+      ],
+      "investing": [
+       -101.6,
+       -29.1,
+       -111.4,
+       -169.0,
+       -129.0
+      ],
+      "financing": [
+       -270.2,
+       -537.3,
+       -479.2,
+       -408.7,
+       -674.8
+      ],
+      "net_cash_flow": [
+       10.9,
+       -23.0,
+       -29.4,
+       -29.2,
+       33.9
+      ],
+      "capex": [
+       -107.9,
+       -145.9,
+       -175.9,
+       -182.4,
+       -138.8
+      ],
+      "free_cash_flow": [
+       274.7,
+       397.5,
+       385.4,
+       366.1,
+       698.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      468.4,
+      726.6,
+      5036.7,
+      null
+     ],
+     "finance_costs": [
+      206.6,
+      209.2,
+      225.3,
+      261.2,
+      289.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      27.1,
+      26.0,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, the tax line is a credit",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      4.3,
+      3.6,
+      4.1,
+      3.9,
+      2.8
+     ],
+     "net_debt_cash_only": [
+      203.4,
+      116.2,
+      162.9,
+      326.1,
+      223.1
+     ],
+     "receivable_days": [
+      5,
+      3,
+      7,
+      5,
+      6
+     ],
+     "inventory_days": [
+      146,
+      136,
+      143,
+      161,
+      152
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "537392",
@@ -2025,7 +4363,157 @@
     23.9
    ],
    "ttm_net_profit": 0.56,
-   "pe_ttm": 2251.39
+   "pe_ttm": 2251.39,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.3,
+       70.4
+      ],
+      "reserves": [
+       -0.2,
+       -11.6
+      ],
+      "total_equity": [
+       7.0,
+       58.8
+      ],
+      "borrowings": [
+       3.2,
+       38.0
+      ],
+      "other_liabilities": [
+       0.6,
+       10.4
+      ],
+      "total_liabilities": [
+       3.8,
+       48.4
+      ],
+      "total_assets": [
+       10.8,
+       107.2
+      ],
+      "fixed_assets": [
+       0.0,
+       2.2
+      ],
+      "investments": [
+       0.0,
+       0.1
+      ],
+      "inventories": [
+       0.0,
+       10.7
+      ],
+      "receivables": [
+       8.4,
+       5.1
+      ],
+      "cash": [
+       1.1,
+       0.4
+      ],
+      "current_assets": [
+       9.5,
+       54.7
+      ],
+      "current_liabilities": [
+       1.5,
+       10.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.0,
+       -0.6
+      ],
+      "financing": [
+       0.9,
+       -0.0
+      ],
+      "net_cash_flow": [
+       0.9,
+       -0.6
+      ],
+      "free_cash_flow": [
+       -0.0,
+       -0.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null
+     ],
+     "finance_costs": [
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      2.1,
+      37.6
+     ],
+     "receivable_days": [
+      null,
+      874
+     ],
+     "inventory_days": [
+      null,
+      1834
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "PATELRMART",
@@ -2145,7 +4633,260 @@
     6.9
    ],
    "ttm_net_profit": 41.41,
-   "pe_ttm": 20.2
+   "pe_ttm": 20.2,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       33.4
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       330.5
+      ],
+      "total_equity": [
+       71.9,
+       94.4,
+       134.6,
+       363.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       123.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       133.0
+      ],
+      "total_liabilities": [
+       231.2,
+       238.6,
+       248.3,
+       256.2
+      ],
+      "total_assets": [
+       303.1,
+       333.0,
+       382.9,
+       620.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       67.4
+      ],
+      "cwip": [
+       null,
+       null,
+       null,
+       0.9
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       259.6
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       161.9
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       4.7
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       475.1
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       211.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -5.6,
+       24.8,
+       27.7,
+       -83.5
+      ],
+      "investing": [
+       -4.9,
+       -11.7,
+       -20.2,
+       -25.8
+      ],
+      "financing": [
+       -0.0,
+       -12.8,
+       -8.4,
+       111.2
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       2.0
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -17.4
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -100.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -34.2,
+      110.1,
+      109.6,
+      -213.8
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      12.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      25.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      1.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      118.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      56
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      90
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "KORE",
@@ -2184,7 +4925,203 @@
     1.8
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       11.1,
+       11.9,
+       12.1
+      ],
+      "reserves": [
+       17.4,
+       54.1,
+       71.6
+      ],
+      "total_equity": [
+       28.5,
+       65.9,
+       83.7
+      ],
+      "borrowings": [
+       46.1,
+       59.7,
+       40.9
+      ],
+      "other_liabilities": [
+       72.2,
+       60.8,
+       77.9
+      ],
+      "total_liabilities": [
+       118.2,
+       120.5,
+       118.8
+      ],
+      "total_assets": [
+       146.7,
+       186.5,
+       202.5
+      ],
+      "fixed_assets": [
+       7.9,
+       8.3,
+       18.4
+      ],
+      "cwip": [
+       0.4,
+       0.0,
+       0.1
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       90.6,
+       90.4,
+       109.6
+      ],
+      "receivables": [
+       9.3,
+       8.1,
+       14.8
+      ],
+      "cash": [
+       0.0,
+       6.9,
+       3.8
+      ],
+      "current_assets": [
+       135.5,
+       170.6,
+       180.3
+      ],
+      "current_liabilities": [
+       77.1,
+       85.2,
+       78.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -23.8,
+       -32.1,
+       20.4
+      ],
+      "investing": [
+       -2.2,
+       -5.1,
+       -11.8
+      ],
+      "financing": [
+       22.6,
+       37.3,
+       -10.6
+      ],
+      "net_cash_flow": [
+       -3.4,
+       0.0,
+       -1.9
+      ],
+      "capex": [
+       -2.8,
+       -1.5,
+       -12.0
+      ],
+      "free_cash_flow": [
+       -26.5,
+       -33.7,
+       8.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -584.8,
+      -513.6,
+      198.4
+     ],
+     "finance_costs": [
+      3.8,
+      3.8,
+      3.3
+     ],
+     "effective_tax_rate_pct": [
+      26.4,
+      26.9,
+      22.4
+     ],
+     "capex_to_revenue_pct": [
+      0.5,
+      0.2,
+      1.4
+     ],
+     "net_debt_cash_only": [
+      46.1,
+      52.8,
+      37.1
+     ],
+     "receivable_days": [
+      6,
+      4,
+      6
+     ],
+     "inventory_days": [
+      61,
+      49,
+      47
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "MAGSON",
@@ -2228,7 +5165,259 @@
     2.4
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       7.8,
+       12.9
+      ],
+      "reserves": [
+       null,
+       null,
+       17.0,
+       72.9
+      ],
+      "total_equity": [
+       9.3,
+       24.4,
+       24.8,
+       85.8
+      ],
+      "borrowings": [
+       null,
+       null,
+       11.1,
+       8.4
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       4.9,
+       16.8
+      ],
+      "total_liabilities": [
+       10.8,
+       6.9,
+       16.0,
+       25.2
+      ],
+      "total_assets": [
+       20.0,
+       31.3,
+       40.8,
+       111.0
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       7.8,
+       14.9
+      ],
+      "investments": [
+       null,
+       null,
+       0.1,
+       -0.1
+      ],
+      "inventories": [
+       null,
+       null,
+       10.3,
+       20.3
+      ],
+      "receivables": [
+       null,
+       null,
+       0.8,
+       1.9
+      ],
+      "cash": [
+       null,
+       null,
+       2.0,
+       0.4
+      ],
+      "current_assets": [
+       null,
+       null,
+       20.6,
+       40.7
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       15.3,
+       24.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.0,
+       -0.3,
+       -10.2,
+       -16.3
+      ],
+      "investing": [
+       -0.8,
+       -0.9,
+       -4.4,
+       -29.7
+      ],
+      "financing": [
+       0.5,
+       9.4,
+       9.7,
+       56.5
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -4.9,
+       10.5
+      ],
+      "capex": [
+       null,
+       null,
+       -4.4,
+       -29.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -14.6,
+       -46.0
+      ],
+      "dividends_paid": [
+       null,
+       null,
+       -0.3,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      39.7,
+      -10.7,
+      -2372.1,
+      -1917.6
+     ],
+     "finance_costs": [
+      null,
+      null,
+      0.2,
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      28.3,
+      31.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      6.5,
+      27.4
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      9.1,
+      8.0
+     ],
+     "receivable_days": [
+      null,
+      null,
+      4,
+      6
+     ],
+     "inventory_days": [
+      null,
+      null,
+      56,
+      68
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "SPENCERS",
@@ -2388,7 +5577,191 @@
     4.8
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       5.7,
+       5.7
+      ],
+      "reserves": [
+       null,
+       null,
+       94.2,
+       104.9
+      ],
+      "total_equity": [
+       51.2,
+       92.0,
+       99.8,
+       110.6
+      ],
+      "borrowings": [
+       null,
+       null,
+       11.0,
+       10.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       19.1,
+       19.0
+      ],
+      "total_liabilities": [
+       38.9,
+       22.2,
+       30.2,
+       29.2
+      ],
+      "total_assets": [
+       90.1,
+       114.2,
+       130.0,
+       139.8
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       21.5,
+       22.8
+      ],
+      "inventories": [
+       null,
+       null,
+       45.6,
+       52.3
+      ],
+      "receivables": [
+       null,
+       null,
+       16.2,
+       18.1
+      ],
+      "cash": [
+       null,
+       null,
+       2.6,
+       1.4
+      ],
+      "current_assets": [
+       null,
+       null,
+       78.5,
+       87.0
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       30.2,
+       27.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       5.0,
+       4.6
+      ],
+      "investing": [
+       -8.6,
+       -5.1
+      ],
+      "financing": [
+       -0.4,
+       -0.5
+      ],
+      "net_cash_flow": [
+       -4.0,
+       -1.1
+      ],
+      "capex": [
+       -4.1,
+       -5.3
+      ],
+      "free_cash_flow": [
+       0.8,
+       -0.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      64.3,
+      42.7
+     ],
+     "finance_costs": [
+      0.4,
+      1.1
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, the tax line is a credit",
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      1.5,
+      1.7
+     ],
+     "net_debt_cash_only": [
+      8.4,
+      8.8
+     ],
+     "receivable_days": [
+      22,
+      21
+     ],
+     "inventory_days": [
+      61,
+      60
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "544514",
@@ -2432,7 +5805,260 @@
     14.4
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       8.9
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       25.6
+      ],
+      "total_equity": [
+       3.1,
+       7.5,
+       13.6,
+       34.5
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       10.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       13.6
+      ],
+      "total_liabilities": [
+       13.7,
+       14.5,
+       13.2,
+       23.8
+      ],
+      "total_assets": [
+       16.8,
+       22.0,
+       26.8,
+       58.2
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       19.2
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       1.9
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       29.9
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       2.5
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       1.9
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       36.3
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       14.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -3.1,
+       -1.7,
+       -3.0,
+       3.1
+      ],
+      "investing": [
+       -1.3,
+       -0.2,
+       -1.0,
+       -17.8
+      ],
+      "financing": [
+       3.9,
+       3.2,
+       2.6,
+       16.2
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       1.6
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -17.8
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -14.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -885.7,
+      -109.7,
+      -109.1,
+      63.7
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      1.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      26.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      24.9
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      8.3
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      13
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      153
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "533400",
@@ -2537,7 +6163,130 @@
     -1.9
    ],
    "ttm_net_profit": -49.42,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25"
+     ],
+     "year_ends": [
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       1198.2
+      ],
+      "reserves": [
+       -1496.2
+      ],
+      "total_equity": [
+       -298.0
+      ],
+      "borrowings": [
+       399.3
+      ],
+      "other_liabilities": [
+       468.9
+      ],
+      "total_liabilities": [
+       868.1
+      ],
+      "total_assets": [
+       570.1
+      ],
+      "fixed_assets": [
+       173.1
+      ],
+      "cwip": [
+       3.4
+      ],
+      "investments": [
+       8.4
+      ],
+      "inventories": [
+       36.3
+      ],
+      "receivables": [
+       12.6
+      ],
+      "cash": [
+       12.3
+      ],
+      "current_assets": [
+       83.0
+      ],
+      "current_liabilities": [
+       783.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25"
+     ],
+     "year_ends": [
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       6.2
+      ],
+      "investing": [
+       19.1
+      ],
+      "financing": [
+       -21.7
+      ],
+      "net_cash_flow": [
+       3.6
+      ],
+      "capex": [
+       -4.1
+      ],
+      "free_cash_flow": [
+       2.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null
+     ],
+     "finance_costs": [
+      60.7
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.9
+     ],
+     "net_debt_cash_only": [
+      387.0
+     ],
+     "receivable_days": [
+      10
+     ],
+     "inventory_days": [
+      30
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "OSIAHYPER",
@@ -2657,7 +6406,222 @@
     5.0
    ],
    "ttm_net_profit": 17.99,
-   "pe_ttm": 1.26
+   "pe_ttm": 1.26,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       10.3,
+       13.3,
+       16.5
+      ],
+      "reserves": [
+       null,
+       102.6,
+       186.1,
+       376.1
+      ],
+      "total_equity": [
+       91.3,
+       112.9,
+       199.3,
+       392.5
+      ],
+      "borrowings": [
+       null,
+       116.2,
+       114.9,
+       181.8
+      ],
+      "other_liabilities": [
+       null,
+       206.4,
+       233.3,
+       264.7
+      ],
+      "total_liabilities": [
+       289.8,
+       322.6,
+       348.2,
+       446.6
+      ],
+      "total_assets": [
+       381.1,
+       435.5,
+       547.5,
+       839.1
+      ],
+      "fixed_assets": [
+       null,
+       65.2,
+       71.9,
+       68.4
+      ],
+      "inventories": [
+       null,
+       269.1,
+       282.0,
+       471.1
+      ],
+      "receivables": [
+       null,
+       43.1,
+       67.9,
+       157.3
+      ],
+      "cash": [
+       null,
+       11.2,
+       43.7,
+       6.9
+      ],
+      "current_assets": [
+       null,
+       362.2,
+       463.5,
+       757.4
+      ],
+      "current_liabilities": [
+       null,
+       183.1,
+       215.8,
+       219.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -38.1,
+       12.7,
+       -230.5
+      ],
+      "investing": [
+       -20.0,
+       -16.5,
+       -7.5
+      ],
+      "financing": [
+       67.3,
+       30.2,
+       201.1
+      ],
+      "net_cash_flow": [
+       9.2,
+       26.4,
+       -36.9
+      ],
+      "capex": [
+       null,
+       -16.5,
+       -7.5
+      ],
+      "free_cash_flow": [
+       null,
+       -3.8,
+       -237.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -401.1,
+      69.4,
+      -1180.8
+     ],
+     "finance_costs": [
+      22.0,
+      33.9,
+      41.1
+     ],
+     "effective_tax_rate_pct": [
+      28.7,
+      37.1,
+      23.8
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      1.4,
+      0.5
+     ],
+     "net_debt_cash_only": [
+      105.0,
+      71.2,
+      174.9
+     ],
+     "receivable_days": [
+      21,
+      22,
+      40
+     ],
+     "inventory_days": [
+      133,
+      90,
+      120
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 20.0: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 20.0: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "FEL",
@@ -2777,7 +6741,198 @@
     -7.4
    ],
    "ttm_net_profit": -2877.44,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY18",
+      "FY19",
+      "FY20",
+      "FY21",
+      "FY22"
+     ],
+     "year_ends": [
+      "2018-03-31",
+      "2019-03-31",
+      "2020-03-31",
+      "2021-03-31",
+      "2022-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       98.7,
+       98.9,
+       114.0,
+       98.9
+      ],
+      "reserves": [
+       null,
+       4188.7,
+       4055.0,
+       2811.6,
+       -361.4
+      ],
+      "total_equity": [
+       4050.6,
+       4287.4,
+       4153.9,
+       2925.7,
+       -262.6
+      ],
+      "borrowings": [
+       null,
+       6544.7,
+       6133.4,
+       5368.4,
+       7412.0
+      ],
+      "other_liabilities": [
+       null,
+       2250.5,
+       5378.6,
+       3561.5,
+       1288.3
+      ],
+      "total_liabilities": [
+       7406.0,
+       8795.2,
+       11512.0,
+       8929.9,
+       8700.3
+      ],
+      "total_assets": [
+       11456.6,
+       13082.6,
+       15665.8,
+       11855.6,
+       8437.7
+      ],
+      "fixed_assets": [
+       null,
+       7206.2,
+       7280.1,
+       3719.9,
+       3170.7
+      ],
+      "cwip": [
+       null,
+       597.5,
+       629.9,
+       92.1,
+       0.0
+      ],
+      "investments": [
+       null,
+       956.7,
+       1135.6,
+       1057.6,
+       760.2
+      ],
+      "inventories": [
+       null,
+       1261.8,
+       1207.2,
+       1086.6,
+       376.4
+      ],
+      "receivables": [
+       null,
+       896.1,
+       2295.6,
+       2766.9,
+       1613.9
+      ],
+      "cash": [
+       null,
+       141.4,
+       7.4,
+       34.2,
+       6.4
+      ],
+      "current_assets": [
+       null,
+       3342.3,
+       4701.3,
+       5157.3,
+       3032.0
+      ],
+      "current_liabilities": [
+       null,
+       1968.5,
+       6019.4,
+       4660.0,
+       8276.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22"
+     ],
+     "year_ends": [
+      "2022-03-31"
+     ],
+     "rows": {
+      "operating": [
+       399.9
+      ],
+      "investing": [
+       36.8
+      ],
+      "financing": [
+       -464.5
+      ],
+      "net_cash_flow": [
+       6.4
+      ],
+      "capex": [
+       -10.0
+      ],
+      "free_cash_flow": [
+       389.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null
+     ],
+     "finance_costs": [
+      762.1
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.5
+     ],
+     "net_debt_cash_only": [
+      7405.6
+     ],
+     "receivable_days": [
+      269
+     ],
+     "inventory_days": [
+      63
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "RETAIL",
@@ -2882,7 +7037,127 @@
     -14.3
    ],
    "ttm_net_profit": -0.91,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       8.2
+      ],
+      "reserves": [
+       17.4
+      ],
+      "total_equity": [
+       25.6
+      ],
+      "minority_interest": [
+       -0.1
+      ],
+      "borrowings": [
+       1.5
+      ],
+      "other_liabilities": [
+       5.5
+      ],
+      "total_liabilities": [
+       7.0
+      ],
+      "total_assets": [
+       32.5
+      ],
+      "fixed_assets": [
+       0.6
+      ],
+      "inventories": [
+       1.0
+      ],
+      "receivables": [
+       0.6
+      ],
+      "cash": [
+       1.0
+      ],
+      "current_assets": [
+       15.9
+      ],
+      "current_liabilities": [
+       3.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.7
+      ],
+      "investing": [
+       -13.8
+      ],
+      "financing": [
+       6.3
+      ],
+      "net_cash_flow": [
+       -6.8
+      ],
+      "capex": [
+       -0.4
+      ],
+      "free_cash_flow": [
+       0.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null
+     ],
+     "finance_costs": [
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      2.5
+     ],
+     "net_debt_cash_only": [
+      0.5
+     ],
+     "receivable_days": [
+      14
+     ],
+     "inventory_days": [
+      23
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "FLFL",
@@ -3008,7 +7283,187 @@
    ],
    "revenue_cagr_4y_pct": -9.7,
    "ttm_net_profit": -2135.07,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY19",
+      "FY20",
+      "FY21",
+      "FY22"
+     ],
+     "year_ends": [
+      "2019-03-31",
+      "2020-03-31",
+      "2021-03-31",
+      "2022-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       38.9,
+       40.4,
+       40.4,
+       40.4
+      ],
+      "reserves": [
+       1788.1,
+       1597.3,
+       660.9,
+       -1921.5
+      ],
+      "total_equity": [
+       1827.0,
+       1637.6,
+       701.2,
+       -1881.2
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       809.6,
+       902.6,
+       1671.3,
+       1728.2
+      ],
+      "other_liabilities": [
+       2423.9,
+       4757.8,
+       3854.2,
+       4616.2
+      ],
+      "total_liabilities": [
+       3233.5,
+       5660.4,
+       5525.5,
+       6344.4
+      ],
+      "total_assets": [
+       5060.6,
+       7298.0,
+       6226.7,
+       4463.3
+      ],
+      "fixed_assets": [
+       1229.5,
+       2485.2,
+       2162.5,
+       657.1
+      ],
+      "cwip": [
+       157.8,
+       178.5,
+       60.8,
+       58.6
+      ],
+      "investments": [
+       349.0,
+       359.1,
+       328.4,
+       31.8
+      ],
+      "inventories": [
+       2031.5,
+       2503.8,
+       1942.1,
+       1481.4
+      ],
+      "receivables": [
+       390.3,
+       381.8,
+       409.4,
+       210.8
+      ],
+      "cash": [
+       116.5,
+       12.4,
+       44.5,
+       56.7
+      ],
+      "current_assets": [
+       3053.3,
+       3804.8,
+       3287.6,
+       2861.6
+      ],
+      "current_liabilities": [
+       2545.1,
+       4486.9,
+       3557.8,
+       4853.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22"
+     ],
+     "year_ends": [
+      "2022-03-31"
+     ],
+     "rows": {
+      "operating": [
+       683.4
+      ],
+      "investing": [
+       26.3
+      ],
+      "financing": [
+       -697.5
+      ],
+      "net_cash_flow": [
+       12.2
+      ],
+      "capex": [
+       -15.5
+      ],
+      "free_cash_flow": [
+       667.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null
+     ],
+     "finance_costs": [
+      321.6
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.5
+     ],
+     "net_debt_cash_only": [
+      1671.5
+     ],
+     "receivable_days": [
+      26
+     ],
+     "inventory_days": [
+      181
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   }
  ],
  "pack": {
@@ -3238,5 +7693,95 @@
     }
    ]
   }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "refreshed": {
+  "statements": "2026-12-23T04:58:11+00:00",
+  "macro": "2026-12-23T04:58:11+00:00",
+  "schemes": "2026-12-23T04:58:11+00:00",
+  "kpis": "2026-12-23T04:58:11+00:00"
  }
 }
