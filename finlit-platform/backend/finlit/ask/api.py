@@ -1312,12 +1312,19 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
-            fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history else None
+            if phrase:      # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
+                fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
+            else:
+                fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
         finally:
             await gw.aclose()
-        await ladder.count(store.redis, reason, fb["rung"], checking=checking)
-        await ladder.count_topic(store.redis, fb, checking=checking)
-        await served(store, "fallback", checking)
+        if fb["rung"] == "clarify":
+            await served(store, "clarify", checking)          # a question back is no failed answer: never in ask:failed
+        else:
+            await ladder.count(store.redis, reason, fb["rung"], checking=checking)
+            await ladder.count_topic(store.redis, fb, checking=checking)
+            await served(store, "fallback", checking)
         counted, lead = False, note
         if count and fb["rung"] == "data":
             n, counted = await count_delivered(store, ctx, question, body, cap, month, kind, checking)
@@ -1326,7 +1333,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         # nothing waits between the count and the text: once counted, the next step hands the text out (delivered)
         yield sse("text", {"text": (lead + "\n\n" if lead else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
-                           "pages": fb["pages"], "engine": ladder.engine_of(fb["rung"]), "fallback": fb["rung"], "reason": reason, "counted": counted,
+                           "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
+                           "fallback": fb["rung"], "reason": reason, "counted": counted,
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
