@@ -63,7 +63,7 @@ def test_an_it_companys_presentation_figure_fills_its_cell_and_the_rest_say_why(
     u = k["utilisation"][0]
     assert u["value"] is None and u["reason"] == "not_printed" and "Many companies stopped printing it" in u["why"]
     assert k["headcount"][1]["reason"] == "no_document"
-    assert t["coverage"]["cells"] == 8 * 5 and t["coverage"]["filled"] == 1
+    assert t["coverage"]["cells"] == 9 * 5 and t["coverage"]["filled"] == 1           # 9 IT KPIs: the BFSI share added (M6-11)
 
 
 # ---------------------------------------------------------------------------------------------------- the routes
@@ -93,8 +93,8 @@ async def test_the_routes_give_an_it_companys_block_and_the_it_table(app):  # no
     async with new_client(app) as out:
         b = (await out.get("/api/kpi-registry/company/ZZIT")).json()
         assert b["industry"] == "IT - Software" and b["company"]["kpis"]["attrition"][0]["valueText"] == "14.1%"
-        assert len(b["kpis"]) == 8
+        assert len(b["kpis"]) == 9                                                   # with the BFSI share (M6-11)
         t = (await out.get("/api/kpi-registry/industry/it-software")).json()
-        assert "ZZIT" in [c["symbol"] for c in t["companies"]] and t["coverage"]["kpis"] == 8
+        assert "ZZIT" in [c["symbol"] for c in t["companies"]] and t["coverage"]["kpis"] == 9
         reg = (await out.get("/api/kpi-registry")).json()
         assert [i["key"] for i in reg["industries"]][:5] == ["banks", "it", "pharma", "cement", "autos"]

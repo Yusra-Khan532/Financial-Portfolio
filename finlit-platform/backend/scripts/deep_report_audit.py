@@ -112,6 +112,11 @@ def is_label(tok: str) -> bool:
 
 def audit_numbers(doc: Dict[str, Any], facts: Any) -> List[str]:
     known = fact_numbers(facts)
+    syms = {c.get("symbol") for c in (facts or {}).get("companies") or []} if isinstance(facts, dict) else set()
+    for row in (fault_lists().get("de_vs_statements") or []) if syms else []:     # C2's dated D/E list: a stored and an own-statement ratio
+        if row and row[0] in syms:                                                 # of a company in this report are FinLit's own figures
+            for v in row[1:3]:
+                known |= variants(abs(float(v)))
     bad: List[str] = []
     for s in doc["sections"]:
         if s["key"] in ("gloss",):
@@ -668,17 +673,26 @@ _COUNT_DATED = re.compile(r"\b(?:data|prices|figures) of\b|\bon \d{1,2} " + MONT
 FAULT_LISTS = Path(__file__).resolve().parents[2] / "docs" / "data-faults" / "2026-12-22-lists.json"
 
 
+FAULT_LISTS_DE = FAULT_LISTS.parent / "2026-12-23-de-lists.json"
+
+
 def fault_lists() -> Dict[str, Any]:
-    """C2's stored-data fault lists (one read of every stored report, 22 Dec 2026). Until C2's data-correctness module is on main this reads
-    the lists file C2 published; switching to the module is this one function."""
-    try:
-        return json.loads(FAULT_LISTS.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+    """C2's stored-data fault lists (one read of every stored report, 22 Dec 2026), with C2's D/E lists of 23 Dec beside them when that file
+    is on the branch. Until C2's data-correctness module is on main this reads the files C2 published; switching is this one function."""
+    out: Dict[str, Any] = {}
+    for path in (FAULT_LISTS, FAULT_LISTS_DE):
+        try:
+            out.update(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    return out
 
 
 _SF_NOTE = re.compile(r"provider's figure|latest balance sheet (?:it|the provider) holds", re.I)
 _SF_NOT_MEANINGFUL = re.compile(r"not meaningful for an insurer|not compared for (?:an )?insurer", re.I)
+_SF_OWN = re.compile(r"disagrees? with|does not match|do not match|contradict|FinLit's own [^.;]{0,60}balance sheet|\bstale\b|"
+                     r"(?:its|an earlier|the) FY\d\d (?:figure|ratio)", re.I)
+_SF_NO_DEBT = re.compile(r"\bno (?:debt|borrowings)\b(?! (?:line|row))|debt[- ]free|zero debt|borrowings (?:of |were |was |at )?₹\s?0(?:\.0+)?\s*Cr", re.I)
 _SF_NEG = re.compile(r"negative equity|equity is negative|equity (?:was|turned) negative", re.I)
 _SF_COPY = re.compile(r"identical|repeats?\b|repeated|same figures|read the same|reads the same|a copy|copies|copied|figure in question", re.I)
 _SF_UNIT = re.compile(r"unit fault|unit error|wrong unit", re.I)
@@ -723,6 +737,10 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
             rules.setdefault(sym, []).append(("ttm_de", float(ttm)))
     for sym, de in lists.get("neg_equity_de") or []:
         rules.setdefault(sym, []).append(("neg_de", float(de)))
+    for sym, stored, _own, _yr in lists.get("de_vs_statements") or []:     # a stored D/E that its own statements of the same year contradict
+        rules.setdefault(sym, []).append(("own_de", float(stored)))
+    for sym, _stored, _yr in lists.get("own_de_unknown_no_borrowings_row") or []:   # no borrowings row: its own D/E is unknown, never "no debt"
+        rules.setdefault(sym, []).append(("own_unknown", None))
     for sym, table, per, _same, *rest in (lists.get("exact_copies") or []) + (lists.get("near_copies") or []):
         if table in ("yearly pl", "quarterly pl"):
             label = per if table == "yearly pl" else f"{_SF_Q.get(per.split()[0], per.split()[0])} {per.split()[-1]}"
@@ -787,22 +805,27 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                 else:                        # a number in the same clause as a D/E word
                                     hit = any(re.search(anynum, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x))
                                 handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
-                            elif kind in ("ttm_de", "neg_de"):
-                                vals = _sf_values(val)
+                            elif kind in ("ttm_de", "neg_de", "own_de"):
+                                vals = _sf_values(val) or (["0.00", "0.0", "0"] if kind == "own_de" else [])   # a stored 0.00 is a figure here
                                 num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\s*%)", t)   # a "%" figure is never a ratio
                                 if where == "table row":     # only the D/E column of a table with one
                                     hit = x in de_cell and any(num(v, de_cell[x]) for v in vals)
                                 else:                        # the figure in the same clause as a D/E word
                                     hit = any(num(v, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x) for v in vals)
-                                    if not hit and kind == "ttm_de":     # or the listed figure written as a bare ratio ("0.76×") that is no other ratio
+                                    if not hit and kind in ("ttm_de", "own_de"):     # or the listed figure written as a bare ratio ("0.76×") that is no other ratio
                                         for v in vals:
                                             for m in re.finditer(r"(?<![\d.])" + re.escape(v) + r"\s*(?:×|x\b|times\b)", x):
                                                 if not _SF_OTHER_AFTER.search(x[m.end():m.end() + 30]) and not _SF_OTHER_BEFORE.search(x[max(0, m.start() - 40):m.start()]):
                                                     hit = True
-                                if kind == "ttm_de":
+                                if kind == "own_de":
+                                    handled, what = bool(_SF_OWN.search(x) or _SF_NOTE.search(x)), "the stored D/E disagrees with the company's own statements: say so, or give the own-statement ratio"   # the two-period note explains it too
+                                elif kind == "ttm_de":
                                     handled, what = bool(_SF_NOTE.search(x)), "the provider's D/E needs the two-period note"
                                 else:
                                     handled, what = bool(_SF_NEG.search(x)), "a negative-equity D/E must say negative equity"
+                            elif kind == "own_unknown":
+                                hit = bool(_SF_NO_DEBT.search(x))
+                                handled, what = False, "no borrowings row in its statements: its own D/E is unknown, never no debt or ₹0 borrowings"
                             elif kind == "copy":
                                 hit = val in x
                                 held_none = re.search(r"\b(?:holds?|has|have)\s+no\s+" + re.escape(val) + r"\s+(?:result|results|figures?)\b", x, re.I)
@@ -817,7 +840,7 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                 hit = bool(_SF_DAYS.search(x))
                                 handled, what = False, "receivable or inventory days of a listed company are not quoted"
                             if hit and not handled and where == "table row":
-                                handled = any(_SF_NOTE.search(y) or _SF_NEG.search(y) or _SF_COPY.search(y) or _SF_UNIT.search(y) or _SF_GAP.search(y)
+                                handled = any(_SF_NOTE.search(y) or _SF_NEG.search(y) or _SF_OWN.search(y) or _SF_COPY.search(y) or _SF_UNIT.search(y) or _SF_GAP.search(y)
                                               or _SF_NOT_MEANINGFUL.search(y) for y in named)
                             if hit and not handled:
                                 out.append(f"{s['key']} {part}: {key} ({sym}): {what} (C2's fault lists, 22 Dec 2026): {x[:140]}")
