@@ -397,6 +397,42 @@ def bases_rest(doc: Dict[str, Any], facts: Any) -> List[str]:
     return out
 
 
+# ------------------------------------------------------------------------------------------------------------------------ filing marks
+# Task #890 (A14; the coordinator's go of 23 Dec 2026): how many of a report's figures can be linked to a company's own results filing. The marks
+# are added when the report is served, from the filings FinLit stores (learn/sourcemarks.py), so the audit counts the figures that CAN take one:
+# a statement figure of one named company for one period, or a company row of a period table. Measured on the 255 reports of 23 Dec 2026: median
+# 55 such figures, 33% of the sections that hold figures have one; the 5th percentile 5 figures and 13%. The floor warns only the really thin.
+MARK_FLOOR_SECTIONS = 2
+MARK_FLOOR_FIGURES = 5
+_FIGURE_RE = re.compile(r"₹\s?\d|\d(?:\.\d+)?\s?%|\d(?:\.\d+)?\s?×|data-lv=\"c:")
+
+
+def mark_coverage_stats(doc: Dict[str, Any], facts: Any) -> Dict[str, int]:
+    """{figure_sections, sections_with_mark, markable}: the sections that hold figures (not the glossary or method notes), those with at least one
+    figure that can take a filing mark, and how many such figures. Pure."""
+    from finlit.learn import sourcemarks
+    names = {c["symbol"]: c["name"] for c in (facts or {}).get("companies") or [] if c.get("symbol") and c.get("name")}
+    secs = doc.get("sections") or []
+    fig = {s["key"] for s in secs if s.get("key") not in sourcemarks.SKIP_SECTIONS
+           and _FIGURE_RE.search((s.get("lead") or "") + (s.get("body_html") or ""))}
+    cands = sourcemarks.candidates(secs, names) if names else []
+    marked = {secs[c["section"]]["key"] for c in cands} & fig
+    return {"figure_sections": len(fig), "sections_with_mark": len(marked), "markable": len(cands)}
+
+
+def mark_coverage(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """A warning when a report is really thin on figures a filing mark can link: fewer than MARK_FLOOR_SECTIONS sections AND fewer than
+    MARK_FLOOR_FIGURES figures. Never an error: a report on companies whose results FinLit does not hold says so in its own words."""
+    st = mark_coverage_stats(doc, facts)
+    if not st["figure_sections"] or st["sections_with_mark"] >= MARK_FLOOR_SECTIONS or st["markable"] >= MARK_FLOOR_FIGURES:
+        return []
+    n = st["markable"]
+    said = (f"no figure in any of its {st['figure_sections']} sections" if not n else
+            f"only {n} figure{'' if n == 1 else 's'} in {st['sections_with_mark']} of {st['figure_sections']} sections")
+    return [f"warn: filing marks: {said} can be linked to a company's results filing (floor: fewer than {MARK_FLOOR_SECTIONS} sections and fewer than {MARK_FLOOR_FIGURES} figures; "
+            "the median report has 55): name each company and its period beside its statement figures, or give them a company table"]
+
+
 def depth_warnings(doc: Dict[str, Any], facts: Any) -> List[str]:
     """Task #766 (the comparison's items 1, 6 and 7; STANDARD.md "Deeper than the comparison's list"): warnings until A3 makes them rules."""
     out = []
@@ -731,6 +767,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
     errors += leftovers(doc)
     warns += depth_warnings(doc, facts)
+    warns += mark_coverage(doc, facts)            # task #890: filing marks a report can carry
     f_errors, f_warns = faults(doc, facts)        # task #872
     errors += f_errors
     warns += f_warns
