@@ -35,7 +35,10 @@ FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\$\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:
 # Task #873 (22 Dec 2026): FinLit's own no-model answers cite each Learn line in round brackets, "(FinLit Learn: Cement › Key highlights ·
 # 22 Dec 2026, finlitventures.com/learn/...)" (ask/ladder.piece_lines); brackets that name FinLit Learn or link a FinLit page name a source
 CITE = re.compile(r"\[[^\]\n]{3,140}\]|^\s*sources?\s*:|\((?:source|data)[^)]*\)|\b(?:according to|reported by|as per)\b"
-                  r"|\([^()\n]{0,200}?(?:\bFinLit Learn:|finlitventures\.com/)[^()\n]{0,200}\)", re.I | re.M)
+                  r"|\([^()\n]{0,200}?(?:\bFinLit Learn:|finlitventures\.com/)[^()\n]{0,200}\)"
+                  # B7's review (23 Dec 2026): a title with its own brackets ("(REITs)", "(part 1)") or a long "?view=full#..." link, anchored
+                  # on the served shape: the opening marker, the "·" date and the closing FinLit link
+                  r"|\(FinLit Learn:[^\n]{1,400}?·[^\n]{1,40}?,\s*finlitventures\.com/[^\s)]*\)", re.I | re.M)
 SITE = re.compile(r"\b(?:[a-z0-9-]+\.)+(?:gov\.in|gov|nic\.in|org|org\.in|in|com|co\.in|int)\b|\b(?:sebi|rbi|nse|bse|amfi|incometax|scores|npci|"
                   r"mospi|imf|world bank|oecd)\b", re.I)
 STEPS = re.compile(r"^\s*(?:\d{1,2}[.)]|step \d)\s+\S", re.I | re.M)
