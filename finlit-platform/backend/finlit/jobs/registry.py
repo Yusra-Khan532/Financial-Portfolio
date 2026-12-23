@@ -424,6 +424,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "ask-cards": "deadline: builds no new card after --max-minutes 20 (limit 30) and records what it built; 500 questions, each read against the Glossary and the Learn library in memory and at most two small database reads; measured 4 s for 500 questions on a copy of the full library",
     "connection-map": "deadline: stops reading passages at --max-minutes (20, limit 30); the companies it finished are kept and the rest stay as they were until the next night",
     "ai-never-dead-end": "measured: 40 questions at five a minute, each a no-model answer of a few seconds (its reads capped at 12 s, a question cut at 45 s): 8 min 16 s measured on 18 Dec 2026 against a 25-minute limit; a run cut short records nothing, so the probe starts tonight's drill again",
+    "ai-recheck": "fixed: ends in a second when not due; when due (only after a deploy or once a week, only 21:30 to 08:30 IST), the owner's recheck set of 9 questions (task #867, ask/recheck867.py SET_ROWS) one at a time 12.5 s apart, each answer cut at 75 s, so at most about 13 minutes (limit 25); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due (only in the quiet hours, 21:30 to 08:30 IST, since B8 grew the set to 100 prompts; 130 since task #873 added the 30 industry prompts of 20 Dec), one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 190 minutes for all 130 and about 105 at the usual 35 s an answer (limit 195); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "trade-policy": "fixed: robots.txt and three DGFT list pages, 4 s apart (CBIC is a static not-covered row, never asked): four requests, each cut at 15 s, so at most about 1.2 minutes (limit 5); each family is stored as it is read, so a run stopped at its limit keeps what it read and the next night reads the lists again",
@@ -787,6 +788,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
                  "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old (then at any hour, 30 min after the last try, while no other check is asking); each prompt's "
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check; starts only 21:30 to 08:30 IST"),
+        # task #867: the owner's recheck set asked by the server after each deploy (finlit/ask/recheckjob.py), on FinLit's own path only (no outside
+        # key), five questions a minute at most, in the quiet hours; ranked after the head-to-head so it waits behind it and every long job. Declared
+        # weight as the head-to-head's (the same path in the same process: the site's own app answering one question at a time), 9 questions instead
+        # of 130; a heavier measured run raises it by itself. Promise 8 days: with no deploy it is due once a week, so a quiet week never reads late
+        Job("ai-recheck", ("run-recheck",), cls="light", priority=76, max_runtime_min=25, weight_mb=300, stall_min=10, windows=(W("NIGHT", 20),),
+            time_rule=QUIET_NIGHTS, sla=Sla("hours", 192), catchup=True, max_attempts=3, probe="ai-recheck", min_gap_min=30,
+            what="FinLit AI's owner recheck set (task #867): the recheck questions that need no member's own data, asked through the site's own "
+                 "question path with the Answer check on (no allowance used, nothing cached or remembered) on FinLit's own path only (no outside "
+                 "key), five a minute at most, each answer graded by code; only after a deploy (the code version changed since its last run) or "
+                 "once a week, only 21:30 to 08:30 IST, while no other check is asking; the result on the scorecard's Owner recheck row and in "
+                 "Console > Answer check"),
         # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
         # light, the night shift; resumable (the companies never built first, then the oldest)
         # weight_mb 200 (was 300): measured weight with margin (for #899, 22 Dec 2026, the coordinator): peak 152 MB x 1.3, one measured run; declared
