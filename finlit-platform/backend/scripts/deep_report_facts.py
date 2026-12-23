@@ -556,6 +556,21 @@ def registry_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> 
     return krep.fact_block(body, base + path, symbols)
 
 
+def ops_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+    """Task #887 (A14): for an industry the KPI registry does not cover, each company's operating figures (installed capacity, production, sales
+    volume, capacity utilisation) read by rules from its own annual report or presentation (/api/kpi-registry/ops/industry/<slug>, public), in
+    the shape of the registry's `companies` rows. None when the route answers nothing (not live yet, or the group is unknown)."""
+    from finlit.kpireg import registry as kreg
+    path = f"/api/kpi-registry/ops/industry/{kreg.slug(name)}"
+    try:
+        body = get(base, path, tries=1)
+    except Exception:   # noqa: BLE001 - not live yet: the older status stands
+        return None
+    rows = [c for c in body.get("companies") or [] if symbols is None or c.get("symbol") in symbols]
+    return {"status": "ok" if rows else "no values read yet", "source": base + path, "reader": body.get("reader"),
+            "measures": body.get("measures") or [], "companies": rows, "rule": body.get("rule")}
+
+
 def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None, group: Optional[str] = None) -> Dict[str, Any]:
     """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
     its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so.
@@ -567,6 +582,9 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
         return reg
     key = KPI_KEY.get(industry)
     if not key:
+        ops = ops_kpis(base, group if level == "sub" and group else industry, symbols)
+        if ops is not None:
+            return ops
         return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
     try:
         got = get(base, f"/api/kpis/industry/{key}", tries=1)
@@ -972,7 +990,10 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         same_all = [r for r in full if r["quarters"] == qp]
         same = [r for r in same_all if r["symbol"] not in left]          # point 6: a company inside another's results is not added twice
         keys = ("revenue", "net_profit") + (("other_income", "total_income") if lender else ())
-        sums = {k: [round(sum((r[k][i] or 0) for r in same), 1) for i in range(5)] for k in keys}
+        def at(r, k, i):    # a company whose other income or total income is not stored (an empty list, e.g. BSE 523465) adds nothing, as a null does
+            v = r.get(k) or []
+            return v[i] if i < len(v) else None
+        sums = {k: [round(sum((at(r, k, i) or 0) for r in same), 1) for i in range(5)] for k in keys}
         def mb(r):      # the margin's base, company by company (task #776: a group of banks and others): a bank's total income
             return r["total_income"] if r.get("lender") and all(x is not None for x in (r.get("total_income") or [None])) else r["revenue"]
         ops = [r for r in same if len(r["operating_profit"]) == 5 and all(x is not None for x in r["operating_profit"]) and len(mb(r)) == 5]

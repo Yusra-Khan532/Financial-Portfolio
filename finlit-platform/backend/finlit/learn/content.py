@@ -41,6 +41,7 @@ ECON_GROUPS = [
     ("Government", ["B18", "B17", "B36", "B37", "B38"]), ("Banks and jobs", ["B15", "B16"]),
     ("World", ["B28", "B26", "B40", "B39", "B27"]),
     ("Whole market", ["B01", "B02", "B29", "B30", "B34"]),
+    ("Rules for investors", ["B44", "B45", "B46", "B47"]),
 ]
 GROUP_OF = {d: g for g, ids in ECON_GROUPS for d in ids}
 

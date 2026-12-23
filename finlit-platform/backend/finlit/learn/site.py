@@ -43,11 +43,9 @@ TEXT_DAYS = ("SELECT doc_id, max(as_of)::date AS day FROM doc_section "
 
 async def sitemap_paths(store) -> Tuple[Tuple[str, Optional[date]], ...]:
     """(address, the day its open text last changed) of every published doc; a doc whose day is not known has None."""
-    try:
-        if not await p2a_flags.public_now(store, FLAG):
+    async with store.pool.acquire() as conn:   # read here, not with p2a_flags.public_now: that counts a busy database as "off", and every doc would leave the sitemap
+        if not await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG):
             return ()
-    except Exception:
-        return ()
     from . import pack
     try:
         async with store.pool.acquire() as conn:
