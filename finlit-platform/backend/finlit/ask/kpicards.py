@@ -84,6 +84,18 @@ WORDS: Dict[str, str] = {
     "debt_equity": r"debt[- ]to[- ]equity(?: ratio)?|debt[- ]equity(?: ratio)?|d ?/? ?e ratio|gearing",
 }
 _RX = {k: re.compile(rf"(?<![a-z0-9])(?:{v})(?![a-z0-9])") for k, v in WORDS.items()}
+# A place or a client group is a revenue share only when the question asks about revenue (BND-03, 23 Dec 2026: "Is the US yield curve
+# inverted?" is not the IT companies' North America revenue share).
+REVENUE_ASK = re.compile(r"\b(?:revenues?|shares?|sales|business(?:es)?|clients?|customers?|geograph\w*|earns?|comes? from|get from)\b")
+NEEDS_REVENUE = ("geo_north_america", "geo_europe", "geo_india", "vertical_bfsi")
+
+
+def _rx_hit(k: str, q: str) -> Optional[Any]:
+    """The KPI's words in the (normalised, space-padded) question, with the revenue condition for a share by place or client group."""
+    rx = _RX.get(k)
+    if rx is None or (k in NEEDS_REVENUE and not REVENUE_ASK.search(q)):
+        return None
+    return rx.search(q)
 ANY = re.compile(r"(?<![a-z0-9])(?:" + "|".join(WORDS.values()) + r")(?![a-z0-9])")
 
 # A question that asks more than the figure: the model answers it (with this same block among its reads).
@@ -115,10 +127,7 @@ def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "", m
     q = f" {names_removed or norm(question)} "
     found: List[Tuple[int, str]] = []
     for k in kpi_ids:
-        rx = _RX.get(k)
-        if rx is None:
-            continue
-        m = rx.search(q)
+        m = _rx_hit(k, q)
         if m:
             found.append((m.start(), k))
             q = q[:m.start()] + " " * (m.end() - m.start()) + q[m.end():]       # each word answers one KPI
@@ -295,10 +304,9 @@ def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
     at: Dict[str, int] = {}
     for ind in R.INDUSTRIES:
         for k in ind.kpis:
-            rx = _RX.get(k.id)
-            if getattr(k, "comparable", True) or rx is None:
+            if getattr(k, "comparable", True):
                 continue
-            m = rx.search(q)
+            m = _rx_hit(k.id, q)
             if m:
                 out.setdefault(k.id, []).append((ind, k))
                 at.setdefault(k.id, m.start())
