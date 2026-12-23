@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1069,6 +1069,75 @@ def turns_lines(out: Any, confirmed: bool = False) -> List[str]:
     return lines
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B4): "What is Reliance Industries' 5-year EPS CAGR from FY21 to FY26,
+# adjusted for the October 2024 1:1 bonus issue?" (Q5) and "Compute ITC's EPS growth from FY24 to FY26 ... Show the working." (S4) got "holds
+# nothing on EPS growth" with no model, while FinLit's financials hold every year's EPS: the company's own reported figure adjusted for each
+# later bonus and split where held, else the provider's, already on today's share count (task #896, ask/growth.py). The growth rate is worked
+# out here, with its working, from those figures alone: (last / first)^(1 / years) - 1, never adjusted again for a bonus.
+_GROWTH_ASK = re.compile(r"\bcagr\b|\bcompound(?:ed)? (?:annual )?growth\b|\bgrowth\b|\bgrows?\b|\bgrew\b|\bgrown\b|\bgrowing\b", re.I)
+_LIKE_FOR_LIKE = re.compile(r"\bexcluding\b|\bex[- ](?!dividend)\w+|\blike[- ]for[- ]like\b|\bwithout the\b", re.I)
+GROWTH_READS = 3
+
+
+def growth_ask(question: str) -> Optional[Tuple[str, int, int]]:
+    """(metric, first FY, last FY) when the question asks a growth rate of EPS, revenue or net profit between two named fiscal years; else
+    None. Pure: tested."""
+    from . import growth
+    q = question or ""
+    if not _GROWTH_ASK.search(q):
+        return None
+    metric = growth._metric(q)
+    years = sorted(set(growth._years(q)))
+    if not metric or len(years) < 2:
+        return None
+    return metric, years[0], years[-1]
+
+
+def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: int, question: str = "") -> List[str]:
+    """A company's growth rate between two fiscal years from its financials (get_financials' data), with the working and the basis of its
+    figures; a year FinLit does not hold is said so, never filled. Pure: tested."""
+    from . import growth
+    rows = growth.series(data)
+    row, basis = rows.get(metric) or {}, ""
+    rep = rows.get("eps_reported") or {} if metric == "eps" else {}
+    if first in rep and last in rep:
+        row, basis = rep, "reported"
+    name = growth.NAME[metric]
+    what = "EPS" if metric == "eps" else name
+    missing = [f"FY{y:02d}" for y in (first, last) if y not in row]
+    src = f"(FinLit's financials, finlitventures.com/stocks/{sym})"
+    if missing:
+        return [f"- {sym} {what}: FinLit's financials hold no figure for {' or '.join(missing)}, so the growth rate is not worked out {src}."]
+    a, b, n = row[first], row[last], last - first
+    amt = (lambda v: f"₹{v:,.2f}") if metric == "eps" else (lambda v: f"₹{v:,.0f} Cr")
+    rate = growth.right_cagr(a, b, n)
+    if rate is None:
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; a loss at either end has no compound growth rate {src}."]
+    else:
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; compound annual growth (CAGR) of {rate:.1f}% a year over {n} "
+               f"year{'s' if n != 1 else ''}, worked as ({b:g} ÷ {a:g})^(1/{n}) − 1 (in all {(b / a - 1) * 100:.1f}%) {src}."]
+    if metric == "eps":
+        if basis == "reported":
+            out.append("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split, so both years are on "
+                       "today's share count.")
+        else:
+            prov = str(((data.get("epsBasis") or {}).get("provider")) or "").strip()
+            out.append("- Basis: FinLit's per-share figures, already on today's share count after every later bonus and split; they are never "
+                       "adjusted again." + (f" {prov}" if prov else ""))
+        if re.search(r"\bbonus\b|\bsplit\b", question or "", re.I):
+            out.append("- The bonus is already in these figures: halving the earlier year's EPS again would count it twice.")
+    if _LIKE_FOR_LIKE.search(question or ""):
+        out.append(f"- These are {sym}'s figures as reported; a like-for-like figure that leaves out one business is not in FinLit's data, so none "
+                   "is given.")
+    return out
+
+
+async def _financials(gw: Any, sym: str) -> Dict[str, Any]:
+    from . import tools as T
+    got = await T.BY_NAME["get_financials"].handler(gw, {"symbol": sym, "period": "annual", "limit": 12})
+    return got.data if isinstance(getattr(got, "data", None), dict) else {}
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -1079,6 +1148,18 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     doc = None if named else industry_doc(question)
     search_args: Dict[str, Any] = {"query": question[:200]}
+    grow = growth_ask(question) if named and hasattr(gw, "json") else None
+
+    async def growth_read() -> Dict[str, Any]:
+        metric, first, last = grow                         # type: ignore[misc]
+        syms = list(dict.fromkeys(x.upper() for x in named if x))[:GROWTH_READS]
+        got = await asyncio.gather(*(_financials(gw, x) for x in syms), return_exceptions=True)
+        lines = [ln for x, d in zip(syms, got) if isinstance(d, dict) and d for ln in growth_lines(x, d, metric, first, last, question)]
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_growth", "data": {"lines": lines}}), "error": False}
+    if grow:
+        jobs.insert(0, ("get_growth", {"metric": grow[0], "from": f"FY{grow[1]:02d}", "to": f"FY{grow[2]:02d}"}, growth_read()))
 
     async def registry() -> Dict[str, Any]:
         got = await kpi_reads(gw, question, named, doc)
@@ -1238,6 +1319,18 @@ async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking:
 _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|insurer|business)'s\b|\bwhat is management guiding\b", re.I)
 
 
+# A line saying a read found nothing or could not be read ("ITC EPS: FinLit's financials hold no figure for FY26 ...", "FinLit could not read
+# its Global Desk right now ...", "FinLit's deals data holds no block deals ..."). When every line an answer has is such a line, it is not a
+# data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
+# becomes the honest reply, with what was found missing said first.
+_NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
+                            r"name\b|The Global Desk is being prepared\b)")
+
+
+class _OnlyNotHeld(Exception):
+    """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
+
+
 class _Unnamed(Exception):
     """Raised inside no_model to go straight to the honest reply."""
 
@@ -1276,6 +1369,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        facts = [x for x in lines if x.startswith("- ")]
+        if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
+            raise _OnlyNotHeld(facts)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
             links = P.page_links(used) if used else []
@@ -1295,6 +1391,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass
+    except _OnlyNotHeld as e:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        said = " ".join(x[2:].strip() for x in e.args[0])
+        return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
