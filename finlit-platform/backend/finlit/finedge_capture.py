@@ -23,12 +23,14 @@ The API key is never stored or logged: params never carry it (get_raw adds it to
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import gzip
 import hashlib
 import json
 import logging
 import os
 import re
+import signal
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -42,6 +44,14 @@ log = logging.getLogger("finlit.finedge_capture")
 IST = ZoneInfo("Asia/Kolkata")
 
 REPORT_LATE = "the database was busy (prism running), so these counts are from the run before; the next run refreshes them"
+# 23 Dec 2026 (for #899; the coordinator: "an attempt that leaves no run, with pending flat at 158,206 since 01:03Z"): the supervisor pauses the
+# capture for a job that needs the memory to itself, or stops it for a move, with SIGTERM (SIGKILL TERM_GRACE_S later). The process had no handler
+# and died before the rate, the day and the summary were written, so every paused run was invisible and the status kept the last clean finish's
+# counts. Now SIGTERM cancels the run (stop_on_term) and the run writes them, its counts refreshed from finedge_plan (one GROUP BY, not the report's
+# scan of finedge_raw), within STOP_WRITE_S; the rest of the report is the last finished run's, marked REPORT_STOPPED.
+STOPPED_TEXT = "stopped by the supervisor (paused for another job, or a move): every answer stored stays, and it continues where it stopped"
+REPORT_STOPPED = "counts from the plan at the stop; the rest from the last finished run (the run was stopped by the supervisor)"
+STOP_WRITE_S = 15.0
 META_LAST = "finedge-capture:last"          # the latest run's summary (flows_meta)
 META_PLAN = "finedge-capture:plan"          # when the plan was last built from /stock-symbols
 META_RECHECK = "finedge-capture:recheck"    # the weekly 1% re-check: when it started and how many came back the same
@@ -1747,6 +1757,12 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 stats["key_refused"] = exc.status
                 async with store.pool.acquire() as conn:
                     await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": exc.status})
+            except asyncio.CancelledError:
+                try:
+                    await asyncio.wait_for(_record_stop(store, stats, clock() - started, now_ist, started_ist, plan_info, recheck, disk), STOP_WRITE_S)
+                except (Exception, asyncio.CancelledError) as exc:   # never hold the stop: the supervisor kills the process after its grace
+                    log.warning("finedge capture: the stopped run's summary was not written: %s", type(exc).__name__)
+                raise
             async with store.pool.acquire() as conn:
                 await record_rate(conn, stats.get("calls", 0), clock() - started, now_ist(), started_ist)
                 await record_day(conn, stats, clock() - started, now_ist())
@@ -1777,6 +1793,35 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     return summary
 
 
+async def _record_stop(store, stats: Dict[str, Any], seconds: float, now_ist, started_ist, plan_info, recheck, disk) -> None:
+    """The rate, the day and the summary of a run the supervisor stopped (STOPPED_TEXT), its totals counted from finedge_plan as they are now."""
+    from .flows import get_meta, set_meta
+    async with store.pool.acquire() as conn:
+        await record_rate(conn, stats.get("calls", 0), seconds, now_ist(), started_ist)
+        await record_day(conn, stats, seconds, now_ist())
+        prev = (await get_meta(conn, META_LAST) or {}).get("report") or {}
+        totals = {"planned": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0}
+        for r in await conn.fetch("SELECT state, count(*) AS n FROM finedge_plan GROUP BY 1"):
+            if r["state"] in totals:
+                totals[r["state"]] += r["n"]
+            totals["planned"] += r["n"]
+        summary = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": STOPPED_TEXT, "seconds": round(seconds), "run": stats,
+                   "plan": plan_info, "recheckStarted": recheck, "disk": disk(), "report": {**prev, "totals": totals, "notRefreshed": REPORT_STOPPED},
+                   "recheck": await get_meta(conn, META_RECHECK)}
+        await set_meta(conn, META_LAST, json.loads(redact(json.dumps(summary, default=str))))
+
+
+@contextlib.contextmanager
+def stop_on_term(task: "asyncio.Future[Any]"):
+    """While the capture runs as a job: SIGTERM (the supervisor's pause or move) cancels the run, so it records itself before the process ends."""
+    loop = asyncio.get_running_loop()
+    loop.add_signal_handler(signal.SIGTERM, task.cancel)
+    try:
+        yield
+    finally:
+        loop.remove_signal_handler(signal.SIGTERM)
+
+
 def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
     """The run's note when FinEdge refused it (its plan ends on 26 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
     if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
@@ -1792,7 +1837,8 @@ def one_line(summary: Dict[str, Any]) -> str:
             f"{t.get('planned', 0)} done (ok {t.get('ok', 0)}, empty {t.get('empty', 0)}, failed {t.get('failed', 0)}), {t.get('pending', 0)} left; "
             f"{(summary.get('report') or {}).get('storedBytes', 0) / 1e6:.0f} MB; stopped: {summary.get('stop')}"
             + (f"; not captured (platform mode): {', '.join(sorted(r['skipped']))}" if r.get("skipped") else "")
-            + ("; counts from the run before (the database was busy)" if (summary.get("report") or {}).get("notRefreshed") else ""))
+            + ("; stopped by the supervisor, counts from the plan at the stop" if (summary.get("report") or {}).get("notRefreshed") == REPORT_STOPPED
+               else "; counts from the run before (the database was busy)" if (summary.get("report") or {}).get("notRefreshed") else ""))
 
 
 # ------------------------------------------------------------------------------------------------ export

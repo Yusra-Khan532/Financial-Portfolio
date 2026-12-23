@@ -3142,7 +3142,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .mf import record_run
                 from .finedge_capture import run_minutes
                 minutes = run_minutes(day=args.max_minutes, night=args.night_max_minutes) if args.night_max_minutes else args.max_minutes
-                res = await capture_run(store, client, max_minutes=minutes)
+                # 23 Dec 2026 (for #899): the supervisor's SIGTERM (a pause or a move) cancels the run, which records itself first (stop_on_term)
+                from .finedge_capture import STOPPED_TEXT, stop_on_term
+                task = asyncio.ensure_future(capture_run(store, client, max_minutes=minutes))
+                try:
+                    with stop_on_term(task):
+                        res = await task
+                except asyncio.CancelledError:
+                    print(f"finedge capture: {STOPPED_TEXT}")
+                    return 0
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
