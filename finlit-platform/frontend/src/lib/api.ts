@@ -134,7 +134,7 @@ export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undef
 export const apiUrl = (path: string) => (path.startsWith("/") ? API_BASE + path : path);
 
 export class ApiError extends Error {
-  constructor(public status: number, public body: { status?: string; detail?: string; retryAfter?: number; plan?: string; done?: number; total?: number; company?: { name?: string | null; sector?: string | null } }) {
+  constructor(public status: number, public body: { status?: string; detail?: string; reason?: string; retryAfter?: number; plan?: string; done?: number; total?: number; company?: { name?: string | null; sector?: string | null } }) {
     super(body.detail || body.status || `HTTP ${status}`);
   }
 }
