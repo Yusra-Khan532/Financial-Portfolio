@@ -12,7 +12,8 @@ results, before either is relied on. This module:
 - `run()` is the server command `results-reader-xbrl-compare`: the kept filings (document_pages) read with the reader, the same filing's XBRL
   fetched through the #2174 route under its conditions (existing route, robots.txt, budget, the first refusal stops the run, no retry). It writes
   nothing to the database or the cache.
-Banks, NBFCs and insurers are A13's: the reader declining one, with its reason, is the expected answer for them.
+Banks and NBFCs are read by their own readers through store.tables_for (A13's, #2461), as in the job; their XBRL uses SEBI's banking
+taxonomy, which the tag map does not hold yet, so their tags show as unmapped.
 """
 from __future__ import annotations
 
@@ -23,7 +24,8 @@ import time
 from datetime import date, datetime
 from typing import Any, Dict, Optional, Sequence
 
-from . import pl as PL
+from . import check as CHK
+from . import store as ST
 from . import xbrl as RX
 
 TAGMAP_CONFIRMED = False
@@ -197,19 +199,20 @@ async def run(store: Any, symbols: Sequence[str], budget: int = 60, max_minutes:
                 doc = await conn.fetchrow("SELECT link, filed FROM document_pages WHERE symbol = $1 AND kind = $2 "
                                           "ORDER BY filed DESC NULLS LAST, link LIMIT 1", sym, KIND)
                 pages = await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", doc["link"]) if doc else None
+                industry = await CHK.industry_of(conn, sym) if doc else None
             if not doc:
                 one["status"] = "no filing kept"
                 continue
             if isinstance(pages, str):
                 pages = json.loads(pages)
-            one["link"], one["filed"] = doc["link"], doc["filed"]
+            one["link"], one["filed"], one["reader"] = doc["link"], doc["filed"], ST.reader_for(industry)
             try:
-                tabs = PL.read(pages or [])
+                tabs = ST.tables_for(industry, pages or [], doc["filed"])     # the way the job reads it
             except Exception as e:      # a reader fault on one filing is reported, never the end of the run
                 one["status"] = f"reader error: {type(e).__name__}"
                 continue
             if not tabs:
-                one["status"] = "the reader found no results table (a bank, NBFC or insurer is A13's; a scan may hold no text)"
+                one["status"] = "no results table read (a scan may hold no text)"
                 continue
             r = await f._get(f"{RX.NSE_RESULTS}?index=equities&symbol={sym}&period=Quarterly", NSE_BROWSER_UA, hdr)
             if r.status_code != 200:

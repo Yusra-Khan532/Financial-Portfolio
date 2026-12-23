@@ -29,6 +29,7 @@ import logging
 import os
 import re
 import time
+import datetime as _dt
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -387,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1900,6 +1901,575 @@ async def etf_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return etf_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI B14 (the coordinator's queue, 23 Dec 2026): what a company said, quoted from its own documents with no model. "What did management say
+# about demand on the last earnings call?" (COM-29), "What is the company's capex plan ... ?" (COM-17), "What guidance did management give for
+# revenue and margins?" (EST-16), "What does the company's BRSR report disclose on water, waste and employees?" (ESG-02) were "not held" for one
+# company, though FinLit keeps its filings, presentations, call transcripts and annual reports, every page searchable. They are found by FinLit's
+# own search (Postgres keywords, and FinLit's own question vector where the server has it; never an outside service, never a reranker), narrowed
+# to that one company (never another), and quoted as filed with document, date and page. Nothing is added, summed up or judged.
+DOC_TOPICS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (     # (pattern, label, words a quoted passage must carry one of)
+    (r"\bdemand\b", "demand", ("demand",)),
+    (r"\bguidance\b|\bguided?\b|\boutlook\b", "guidance and outlook", ("guidance", "guide", "outlook", "expect", "target")),
+    (r"\bcapex\b|\bcapital expenditure\b|\bexpansion plans?\b|\bcapacity (?:addition|expansion)\b", "capex",
+     ("capex", "capital expenditure", "expansion", "capacity")),
+    (r"\border ?book\b|\border inflows?\b|\border pipeline\b", "the order book", ("order book", "orderbook", "order inflow", "orders")),
+    (r"\bmargins?\b", "margins", ("margin",)), (r"\bdebt reduction\b|\bdeleverag\w*\b|\bdebt repayment\b", "debt reduction",
+                                                ("debt", "deleverag", "repay")),
+    (r"\bbrsr\b|\bwater\b|\bwaste\b|\bemissions?\b", "its BRSR disclosures", ("water", "waste", "emission", "employee", "brsr")),
+)
+# the company's own voice: "say" alone is not it ("What do high-frequency indicators say about demand?", ECO-17; "What does TSMC's monthly
+# revenue say about AI demand?", CTY-TW-03: on a company page those are not that company's words)
+_DOC_SAID = re.compile(r"\bmanagement\b|\bthe company\b|\bcompany's\b|\b(?:ceo|cfo|chairman|promoters?)\b|\bcommentary\b|\bguidance\b|"
+                       r"\bguided\b|\bcon-?call\b|\bearnings call\b|\bcall\b|\btranscript\b|\bannual report\b|\bpresentation\b|"
+                       r"\bplans?\b|\bdisclos\w*\b|\bbrsr\b", re.I)
+_DOC_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\btarget price\b|\bfair value\b|\bundervalued\b|\bovervalued\b|\bred flags?\b|\banalysts?\b|"
+                      r"\bconsensus\b|\bforecast\b|\bif\b|\bwould\b|\bcompare\w*\b|\bversus\b|\bvs\b|\bpeers?\b|\bnvidia\b", re.I)
+DOC_SHOWN = 3
+DOC_EXCERPT = 340
+
+
+def doc_ask(question: str, who: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """{"symbol", "label", "words"} for what one company said or disclosed on a topic (demand, guidance, capex, order book, margins, debt
+    reduction, BRSR), to be quoted from its own documents; None for no company or two, advice, a verdict, analysts' views or a comparison.
+    Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    q = " ".join((question or "")[:300].split())
+    if len(syms) != 1 or _DOC_NOT.search(q) or not _DOC_SAID.search(q):
+        return None
+    hit = next(((lab, words) for rx, lab, words in DOC_TOPICS if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    return {"symbol": syms[0], "label": hit[0], "words": list(hit[1])}
+
+
+def _quote(text: str, words: Sequence[str]) -> str:
+    """The stretch of a page from the start of the sentence holding the first of the topic's words, as one line: whitespace collapsed, tags,
+    angle brackets and backticks dropped (a filing's text never becomes markup), at most DOC_EXCERPT characters, cut at word ends. Pure: tested."""
+    t = re.sub(r"[<>`]", "", re.sub(r"<[^<>]{0,80}>", " ", " ".join(str(text or "").split())))     # tags out whole, then stray brackets
+    t = " ".join(t.split())
+    low = t.lower()
+    at = min((low.find(w) for w in words if low.find(w) >= 0), default=-1)
+    if at < 0:
+        return ""
+    sentence = max(t.rfind(". ", 0, at), t.rfind("? ", 0, at), t.rfind("! ", 0, at))
+    whole = sentence >= 0 and at - sentence <= DOC_EXCERPT // 2
+    if whole:
+        start = sentence + 2                                 # the sentence holding the word, from its start (no "…" before a whole sentence)
+    else:
+        start = max(0, at - DOC_EXCERPT // 3)
+        start = t.rfind(" ", 0, start) + 1 if start else 0
+    end = min(len(t), start + DOC_EXCERPT)
+    end = t.find(" ", end) if end < len(t) and t.find(" ", end) > 0 else len(t)
+    return ("…" if start and not whole else "") + t[start:end].strip() + ("…" if end < len(t) else "")
+
+
+def doc_lines(ask: Dict[str, Any], got: Optional[Dict[str, Any]], narrowed: Optional[Dict[str, Any]] = None) -> List[str]:
+    """The company's own words on the topic: up to DOC_SHOWN pages, each quoted as filed with its document, date and page; a widened search said
+    so; none, or a read that failed, said so. Pure: tested."""
+    sym, lab = ask["symbol"], ask["label"]
+    if got is None:
+        return ["- FinLit could not read its kept documents right now, so nothing is quoted; nothing is guessed. Ask again in a few minutes."]
+    out: List[str] = []
+    for p in (got.get("pages") or []):
+        if not isinstance(p, dict) or str(p.get("symbol") or "").upper() != sym:
+            continue                                         # never another company's page
+        q = _quote(str(p.get("text") or ""), ask["words"])
+        if not q:
+            continue                                         # a page found without the topic's words is not quoted
+        doc = str(p.get("title") or p.get("document") or "document").strip()
+        link = str(p.get("link") or "")
+        out.append(f"- \"{q}\" ({doc}, filed {p.get('filed') or 'date not given'}, p.{p.get('page')}"
+                   + (f"; {link}" if link.startswith("https://") else "") + ").")
+        if len(out) >= DOC_SHOWN:
+            break
+    if not out:
+        return [f"- FinLit's kept documents of {sym} hold no passage on {lab}; nothing is guessed (finlitventures.com/documents)."]
+    head = [f"- What {sym} itself said on {lab}, quoted as filed from its own documents (found by FinLit's own search; nothing added, summed up or "
+            "judged; finlitventures.com/documents):"]
+    widened = list((narrowed or {}).get("widened") or [])
+    if widened:
+        asked = " and ".join({"period": "the period asked", "document": "the kind of document asked"}.get(w, w) for w in widened)
+        head.append(f"- Nothing matched within {asked}, so these passages come from other documents of {sym}, each with its own date.")
+    return head + out
+
+
+async def doc_read(gw: Any, ask: Dict[str, Any], question: str) -> List[str]:
+    """The company's kept pages for the question, by FinLit's own search only (no outside key, no reranker), then doc_lines."""
+    from . import docstore, passages
+    store = docstore.store_of(gw)
+    if store is None:
+        return doc_lines(ask, None)
+    try:
+        got, narrowed = await passages.funnel_search(store, question[:300], {"symbol": ask["symbol"]}, key="", k=6, rerank_key="")
+    except Exception:
+        return doc_lines(ask, None)
+    return doc_lines(ask, got, narrowed)
+
+
+# OWN-AI B15 (the coordinator's queue, 23 Dec 2026): world drivers and the brief with no model. "How will the monsoon affect food inflation and
+# rural demand?" (CMD-17), "What does the new US tariff announcement mean for Indian exporters?" (NEW-08) and "What moved global markets
+# overnight?" (NEW-02) were "not held", though the Global Desk keeps a reviewed driver library (each driver's channel rules: "When <driver> ...,
+# companies in <industry> tend to ...", with why, strength and sources) and builds the pre-open brief and evening wrap from FinLit's own
+# figures. They are read from the desk's own routes and described: an exposure map, never a forecast or a call on how India opens.
+WORLD_DRIVERS: Tuple[Tuple[str, str], ...] = (     # (pattern, driver code), the first match wins
+    (r"\bmonsoon\b|\brainfall\b|\bimd\b", "monsoon"), (r"\bcbam\b", "eu-cbam"), (r"\bopec\b", "opec"),
+    (r"\b(?:us|u\.s\.|american|trump'?s?|united states)\b[^.?]{0,40}\btariffs?\b|\btariffs?\b[^.?]{0,40}\b(?:us|u\.s\.|america|united states)\b", "us-tariffs"),
+    (r"\bcrude\b|\boil prices?\b|\bbrent\b", "crude-oil"), (r"\b(?:us )?fed\b|\bfederal reserve\b|\bfomc\b", "us-fed"),
+    (r"\b(?:us|treasury) (?:bond )?yields?\b", "us-yields"), (r"\bdollar index\b|\bdxy\b|\bstrong dollar\b|\bthe dollar\b", "broad-dollar"),
+    (r"\brupee\b", "rupee"), (r"\bfpi\b|\bfii\b|\bforeign (?:portfolio )?(?:investor )?flows\b", "fpi-flows"),
+    (r"\brbi (?:policy|repo|rate)\b|\brepo rate\b", "rbi-policy"), (r"\bunion budget\b", "union-budget"),
+    (r"\bred sea\b|\bhormuz\b|\bshipping (?:routes?|disruption)\b", "shipping-chokepoints"), (r"\busfda\b", "usfda"),
+    (r"\bchina(?:'s)? steel\b|\bsteel dumping\b", "china-steel"), (r"\bpalm oil\b|\bedible oils?\b", "palm-oil"),
+    (r"\blng\b|\bnatural gas\b", "gas-lng"), (r"\bcopper\b|\baluminium\b|\baluminum\b|\bbase metals?\b", "base-metals"),
+    (r"\bgold prices?\b|\bprice of gold\b", "gold"), (r"\bai capex\b", "ai-capex"),
+)
+_WORLD_IMPACT = re.compile(r"\baffect\w*\b|\bimpact\w*\b|\bmeans? for\b|\bhit\b|\bhurt\w*\b|\bhelp\w*\b|\bbenefit\w*\b|\bexpos\w*\b|"
+                           r"\bwhich (?:sectors|industries|companies)\b|\bwho (?:gains|loses)\b", re.I)
+# a sized move ("a $10 rise in crude", "a 25% tariff") asks for a sum the library does not do
+_WORLD_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bif\b|\bwould\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bhow much\b|"
+                        r"[$₹]\s?\d|\d\s?%|\bper ?cent\b", re.I)
+_BRIEF_ASK = re.compile(r"\bovernight\b|\bpre-?open\b|\bglobal cues\b|\bevening wrap\b|\bwhat moved (?:the )?(?:global |world )?markets?\b|"
+                        r"\bhow did (?:india|the (?:indian )?market|the nifty(?: 50)?) close\b", re.I)
+WORLD_RULES_SHOWN = 8
+
+
+def world_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "driver", "code"} for how one world driver reaches Indian companies, or {"kind": "brief", "edition"} for the pre-open brief or
+    evening wrap; None for two drivers, no impact asked, advice, a hypothetical or a forecast. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _WORLD_NOT.search(q):
+        return None
+    if _BRIEF_ASK.search(q):
+        evening = bool(re.search(r"\bevening\b|\bwrap\b|\bclose\b|\bclosed\b", q, re.I))
+        return {"kind": "brief", "edition": "evening" if evening else "morning"}
+    hits = [(m.start(), c) for rx, c in WORLD_DRIVERS for m in [re.search(rx, q, re.I)] if m]
+    codes = list(dict.fromkeys(c for _, c in hits))
+    verb = _WORLD_IMPACT.search(q)
+    which = bool(verb and verb.group(0).lower().startswith(("which", "who")))     # "Which sectors does a strong dollar hurt?": no order
+    if len(codes) != 1 or not verb or (not which and min(at for at, _ in hits) > verb.start()):
+        return None                                      # the driver is what acts ("the monsoon affect ..."), not what is acted on ("affect the rupee")
+    return {"kind": "driver", "code": codes[0], "words": [w for w in re.findall(r"[a-z]{4,}", q.lower())
+                                                          if w not in ("will", "what", "does", "affect", "impact", "mean", "with", "from",
+                                                                       "that", "this", "indian", "india", "companies", "sectors")]}
+
+
+def world_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """One driver's card (what it is, its reading, its channel rules: the ones the question's words name first, strong links before indirect
+    ones) or the brief's headlines, each with its source; the desk closed, nothing stored or a failed read said so. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world)"]
+    if data is None:
+        return ["- FinLit could not read its Global Desk right now, so nothing is given; nothing is guessed. Ask again in a few minutes."]
+    if ask["kind"] == "brief":
+        heads = [h for h in data.get("headlines") or [] if isinstance(h, dict) and h.get("text")]
+        if data.get("empty") or not heads:
+            return [f"- FinLit's Global Desk holds no {('evening wrap' if ask['edition'] == 'evening' else 'pre-open brief')} yet; nothing is "
+                    "guessed (finlitventures.com/world/brief)."]
+        name = data.get("editionName") or ("Evening wrap" if data.get("edition") == "evening" else "Pre-open brief")
+        out = [f"- FinLit's {name} for {data.get('day')}, built from FinLit's own figures ({data.get('label') or 'automated'}); it describes what "
+               "happened, not how India will open or trade (finlitventures.com/world/brief):"]
+        for h in heads[:10]:
+            src = f" ({h['source']})" if h.get("source") else ""
+            out.append(f"- {h.get('title')}: {str(h['text']).rstrip('.')}.{src}" if h.get("title") else f"- {str(h['text']).rstrip('.')}.{src}")
+        return out
+    d = data.get("driver") if isinstance(data.get("driver"), dict) else None
+    if not d:
+        return [f"- FinLit's driver library holds no driver \"{ask['code']}\"; nothing is guessed (finlitventures.com/world/drivers)."]
+    rules = []
+    for ch in d.get("channels") or []:
+        for r in ch.get("rules") or []:
+            if isinstance(r, dict) and r.get("line"):
+                rules.append((ch.get("name") or "", r))
+    words = ask.get("words") or []
+
+    def named(r: Dict[str, Any]) -> bool:
+        text = " ".join(str(r.get(k) or "") for k in ("name", "sector", "industry", "macroSector")).lower()
+        return any(w in text for w in words)
+    rules.sort(key=lambda cr: (not named(cr[1]), {"strong": 0, "moderate": 1, "weak": 2}.get(str(cr[1].get("strength")), 3)))
+    when = f", reviewed by {d['reviewedBy']} on {str(d.get('reviewedAt') or '')[:10]}" if d.get("reviewedBy") else ""
+    out = [f"- How {d.get('name')} reaches Indian companies, from FinLit's driver library{when}: channel rules, an exposure map, not a forecast "
+           f"(finlitventures.com/world/drivers/{d.get('code')}):"]
+    if d.get("what"):
+        out.append(f"- What it is: {str(d['what']).rstrip('.')}.")
+    rd = d.get("reading") if isinstance(d.get("reading"), dict) else None
+    if rd and isinstance(rd.get("latest"), (int, float)):
+        out.append(f"- Latest reading: {rd['latest']:,g} {rd.get('unit') or ''}".rstrip() + (f" ({rd['source']})" if rd.get("source") else "") + ".")
+    for ch, r in rules[:WORLD_RULES_SHOWN]:
+        tag = ", ".join(x for x in (r.get("effectLabel"), r.get("strengthLabel")) if x)
+        out.append(f"- {str(r['line']).rstrip('.')}" + (f" ({tag}; {ch})" if tag else "") + (f": {str(r['why']).rstrip('.')}" if r.get("why") else "") + ".")
+    if d.get("note"):
+        out.append(f"- Note from the library: {str(d['note']).rstrip('.')}.")
+    srcs = [f"{x.get('title')} ({x.get('publisher')})" for x in d.get("sources") or [] if isinstance(x, dict) and x.get("title")][:3]
+    if srcs:
+        out.append("- Sources: " + "; ".join(srcs) + ".")
+    return out
+
+
+async def world_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The desk route for world_ask's answer, then world_lines; the desk closed is said as the desk says it, a failed read is never guessed."""
+    path, params = (("/api/world/brief", {"edition": ask["edition"]}) if ask["kind"] == "brief" else (f"/api/world/drivers/{ask['code']}", None))
+    try:
+        data = await gw.json(path, params, subject="The Global Desk")
+    except Exception as e:                                   # a 403 "desk closed" comes as the gateway's error, in the desk's words
+        return world_lines(ask, None, str(e))
+    return world_lines(ask, data if isinstance(data, dict) else None)
+
+
+# OWN-AI B16 (the coordinator's queue, 23 Dec 2026): world market levels with no model. "What is India's 10-year government bond yield today?"
+# (BND-01), "Is the US yield curve inverted now? What is the 2-year vs 10-year spread?" (BND-03), "What is the Brent crude price today, and why
+# did it move?" (CMD-01), "What drives the gold-silver ratio, and where is it now?" (CMD-11) and "What is the price of Bitcoin now?" (ALT-07)
+# were "not held", though the Global Desk's market screen (/api/world/markets, public) keeps each tile's level, its 1-day, 1-week and 1-month
+# moves, source, delay and as-of. The rupee and India's economy figures stay with the India economy card (ask/cards.py economy_ask), which runs
+# first; gold in rupees per 10 grams is not a tile (FinLit's is US$ an ounce, before Indian duty), so it is not worked out.
+MARKET_TILES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (     # (pattern, tile keys), the first match wins
+    (r"\byield curve\b|\b2[- ]?year\b[^?]{0,20}\b10[- ]?year\b[^?]{0,10}\bspread\b|\b10[- ]?year\b[^?]{0,20}\b2[- ]?year\b[^?]{0,10}\bspread\b",
+     ("us2y", "us10y")),
+    (r"\bgold[- /]silver ratio\b", ("gold", "silver")),
+    (r"\bindia(?:'s|n)? (?:10|ten)[- ]?year\b|\b(?:10|ten)[- ]?year (?:indian |india )?(?:government bond|g-?sec|gilt)s? yield\b|\bg-?sec yield\b",
+     ("in10y",)),
+    (r"\b(?:us|u\.s\.|american|treasury) (?:10|ten)[- ]?year\b|\b(?:10|ten)[- ]?year (?:us |u\.s\. )?treasury\b", ("us10y",)),
+    (r"\b(?:us|u\.s\.|treasury) (?:2|two)[- ]?year\b", ("us2y",)),
+    (r"\bbrent\b", ("brent",)), (r"\bwti\b", ("wti",)), (r"\bbitcoin\b|\bbtc\b", ("btc",)), (r"\bether(?:eum)?\b", ("eth",)),
+    (r"\bsilver\b", ("silver",)), (r"\bgold\b", ("gold",)), (r"\bcopper\b", ("copper",)), (r"\b(?:us )?dollar index\b|\bdxy\b", ("dxy_ice",)),
+    (r"(?<!india )(?<!indian )\b(?:us |cboe )?vix\b", ("usvix",)), (r"\bgift nifty\b", ("giftnifty",)), (r"\bhenry hub\b|\bnatural gas price\b", ("natgas",)),
+)
+_MARKET_NOW = re.compile(r"\bnow\b|\btoday\b|\bcurrent(?:ly)?\b|\blatest\b|\bwhere is\b|\bwhere does\b|\bat the moment\b|\bright now\b|\binverted\b|"
+                         r"\bspread\b|\bwhat is the (?:price|level|yield|rate) of\b|\bhow much is\b", re.I)
+_MARKET_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bexpect\w*\b|\bnext\b|"
+                         r"\brupees?\b|₹|\binr\b|\bper 10 ?g|\b10 grams?\b|\bmcx\b|\bsgb\b|\bfund\b|\betf\b|\bstocks?\b|\bshares?\b|\bvs\.? (?:equit|stock|nifty)",
+                         re.I)
+_MARKET_WHY = re.compile(r"\bwhy\b|\bwhat (?:drives|drove|moved|moves)\b|\bwhat is driving\b|\breason\b", re.I)
+
+
+def market_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"keys": tile keys, "kind": "level" | "spread" | "ratio", "why": the cause is asked too} for where one world market stands now; None
+    for advice, a forecast, a rupee price, a fund or a stock, two markets the screen does not pair, or no "now". Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _MARKET_NOT.search(q) or not _MARKET_NOW.search(q):
+        return None
+    hits = [keys for rx, keys in MARKET_TILES if re.search(rx, q, re.I)]
+    if not hits:
+        return None
+    keys = hits[0]
+    if len(keys) == 1 and any(h != keys and not set(h) & set(keys) for h in hits[1:]):
+        return None                                      # "gold and Bitcoin": two levels at once is left to the written answer
+    kind = "spread" if keys == ("us2y", "us10y") else ("ratio" if keys == ("gold", "silver") else "level")
+    return {"keys": list(keys), "kind": kind, "why": bool(_MARKET_WHY.search(q))}
+
+
+def _ist_of(t: Dict[str, Any]) -> str:
+    """A tile's as-of as a member reads it: a day, or a day and time in IST."""
+    at = str(t.get("asOf") or "")
+    if t.get("asOfKind") == "time" and at:
+        try:
+            when = datetime.fromisoformat(at).astimezone(_dt.timezone(_dt.timedelta(hours=5, minutes=30)))
+            return f"{when.day} {when:%b %Y}, {when:%H:%M} IST"
+        except ValueError:
+            return at
+    try:
+        d = _dt.date.fromisoformat(at[:10])
+        return f"{d.day} {d:%b %Y}"
+    except ValueError:
+        return at
+
+
+def _level(v: float, unit: str) -> str:
+    if unit == "%":
+        return f"{v:.2f}%"
+    if unit.startswith("US$"):
+        rest = unit[3:].lstrip("/")
+        return f"US${v:,.2f}" + (f" a {'barrel' if rest == 'bbl' else ('troy ounce' if rest == 'oz' else ('pound' if rest == 'lb' else rest))}" if rest else "")
+    return f"{v:,.2f}" + (f" {unit}" if unit else "")
+
+
+def _move(v: Any, unit: str) -> Optional[str]:
+    if not isinstance(v, (int, float)):
+        return None
+    return f"{v:+.2f} percentage points" if unit == "%" else f"{v:+.2f}%"
+
+
+def _tile_line(t: Dict[str, Any]) -> str:
+    unit = str(t.get("unit") or "")
+    if not isinstance(t.get("value"), (int, float)):
+        return (f"- FinLit's market screen holds no current {t.get('label') or t.get('key')} figure"
+                + (f": {str(t['why']).rstrip('.')}" if t.get("why") else "") + "; nothing is guessed (finlitventures.com/world/markets).")
+    src = ", ".join(x for x in (str(t.get("source") or ""), f"as of {_ist_of(t)}" if t.get("asOf") else "", str(t.get("delay") or "").lower(),
+                                "market closed" if t.get("state") == "closed" else "") if x)
+    mv = [f"{name} {m}" for name, m in (("1 day", _move(t.get("d1"), unit)), ("1 week", _move(t.get("w1"), unit)), ("1 month", _move(t.get("m1"), unit))) if m]
+    return f"- {t.get('label')}: {_level(float(t['value']), unit)} ({src})" + (f"; moves: {', '.join(mv)}" if mv else "") + "."
+
+
+def market_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The tiles market_ask names, each with its source, delay, as-of and moves; for the yield curve, the 10-year minus the 2-year (a negative
+    gap is what "inverted" means); for the gold-silver ratio, gold's price over silver's, both from the same screen. What moved a price is not
+    on a tile, so it is said as not held. Pure: tested."""
+    if not isinstance(data, dict) or not isinstance(data.get("tiles"), list):
+        return ["- FinLit could not read its world market screen right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+    by = {t.get("key"): t for t in data["tiles"] if isinstance(t, dict)}
+    tiles = [by.get(k) or {"key": k, "label": k, "value": None} for k in ask["keys"]]
+    out = [f"- Where it stands, from FinLit's world market screen (finlitventures.com/world/markets); it describes the latest figures, not where "
+           "they go next:"]
+    out += [_tile_line(t) for t in tiles]
+    vals = [t.get("value") for t in tiles]
+    if ask["kind"] != "level" and all(isinstance(v, (int, float)) for v in vals):
+        if ask["kind"] == "spread":
+            gap = round(float(vals[1]) - float(vals[0]), 2)
+            out.append(f"- The US 10-year yield minus the 2-year: {gap:+.2f} percentage points. A negative gap is what an inverted curve means; on "
+                       f"these figures the curve is {'inverted' if gap < 0 else ('flat' if gap == 0 else 'not inverted')}.")
+        else:
+            out.append(f"- The gold-silver ratio: {float(vals[0]) / float(vals[1]):,.1f}, the ounces of silver one ounce of gold's price buys "
+                       "(gold's price over silver's, both from the tiles above).")
+    if ask.get("why"):
+        out.append("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes; nothing is guessed. The Global Desk's "
+                   "stories are at finlitventures.com/world.")
+    return out
+
+
+async def market_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The public world market screen, then market_lines; a failed read is said, never guessed."""
+    try:
+        data = await gw.json("/api/world/markets", None, subject="FinLit's world market screen")
+    except Exception:
+        data = None
+    return market_lines(ask, data if isinstance(data, dict) else None)
+
+
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "What is the promoter holding, and how much of it is pledged?" (COM-30) on a company's
+# page was "not held" with no model, though FinLit keeps each company's ownership insights (/api/stocks/<SYM>/ownership-insights: the quarterly
+# shareholding table with 1-year changes, and the promoter pledge from the filing's ownership structure, docs/OWNERSHIP.md). Read for one
+# company and described with its quarter; never a verdict on the holders. A change across an index's companies stays with ownership_ask's screen.
+_HOLD_ASK = re.compile(r"\bpromoters?(?:'s?)? (?:holding|stake|shareholding|share|ownership)\b|\bpledg\w*\b|\bshareholding pattern\b|"
+                       r"\bwho owns\b|\bownership (?:pattern|structure|break-?up)\b|\b(?:fii|fpi|dii|foreign|institutional|retail) (?:holding|stake|ownership)\b",
+                       re.I)
+_HOLD_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bforecast\b|\bpredict\w*\b|\brules?\b|\bminimum public\b|"
+                       r"\bregulation\w*\b|\bsebi\b|\bwhy\b|\bcompare\w*\b|\bversus\b|\bvs\.?\b|\bpeers?\b|\bscreen\w*\b|\bwhich (?:stocks|companies)\b|"
+                       r"\bframework\b|\bmargins?\b|\bmechanism\b|\bexplain\b|\bhow (?:does|do|is) [^?]{0,30}\bwork|\bwhat (?:does|is) (?:a |an )?(?:pledg\w*|promoter)", re.I)
+
+
+def holders_ask(question: str, who: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """{"symbol", "pledge"} for who owns one company now (its shareholding pattern, the promoters' stake, their pledge); None for no company or
+    two, the rules (REG-08), a reason, a comparison, a screen across an index or advice. Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    q = " ".join((question or "")[:300].split())
+    if len(syms) != 1 or _HOLD_NOT.search(q) or not _HOLD_ASK.search(q) or ownership_ask(q):
+        return None
+    return {"symbol": syms[0], "pledge": bool(re.search(r"\bpledg", q, re.I))}
+
+
+def _pts_of(v: Any) -> str:
+    return "" if not isinstance(v, (int, float)) else ("no change" if v == 0 else f"{v:+.2f} percentage points")
+
+
+def holders_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The company's shareholding by holder for its latest quarter, each with its change over a year, then the share of the promoters' shares
+    pledged (or why it is not on file). Pure: tested."""
+    sym = ask["symbol"]
+    link = f"finlitventures.com/stocks/{sym}#ownership"
+    rows = [r for r in (data or {}).get("table") or [] if isinstance(r, dict) and isinstance(r.get("now"), (int, float))]
+    if not rows:
+        return [f"- FinLit's ownership records hold no shareholding pattern for {sym}; nothing is guessed ({link})."]
+    facts = data.get("facts") if isinstance(data.get("facts"), dict) else {}     # type: ignore[union-attr]
+    when = data.get("as_of") or facts.get("as_of")                                 # type: ignore[union-attr]
+    ago = facts.get("compared_with")
+    out = [f"- Who owns {sym}, from its shareholding filing for the quarter to {when} (FinLit's ownership records, {link}); changes are against "
+           f"{ago or 'a year earlier'}:"]
+    for r in rows:
+        ch = _pts_of(r.get("change_1y"))
+        out.append(f"- {r.get('label')}: {float(r['now']):.2f}% of shares" + (f" ({ch} in a year)" if ch else "") + ".")
+    pl = facts.get("promoter_pledged_pct")
+    prem = data.get("premium") if isinstance(data.get("premium"), dict) else {}   # type: ignore[union-attr]
+    if isinstance(pl, (int, float)):
+        note = f"; {str(prem['note']).rstrip('.')}" if prem.get("note") else ""
+        out.append(f"- Pledged: {pl:.2f}% of the promoters' shares are pledged as loan collateral, from the filing's ownership structure{note}.")
+    elif ask.get("pledge"):
+        why = str(prem.get("reason") or "the pledge figure is not in FinLit's records for this company").rstrip(".")
+        out.append(f"- Pledged: FinLit's ownership records hold no promoter pledge figure for {sym} ({why}); nothing is guessed.")
+    return out
+
+
+async def holders_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The company's ownership insights, then holders_lines; none kept or a failed read is said, never guessed."""
+    try:
+        data = await gw.json(f"/api/stocks/{ask['symbol']}/ownership-insights", None, subject="FinLit's ownership records")
+    except Exception:
+        data = None
+    return holders_lines(ask, data if isinstance(data, dict) else None)
+
+
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "Which Nifty companies report results this week?" (NEW-13) was "not held" with no model
+# (the page card sends many companies' dates to the results calendar's own page), though FinLit's results calendar (/api/results/quarter,
+# status due, an index and a date range) holds each company's announced results date. Listed by day, with the calendar's own caveat.
+_CAL_ASK = re.compile(r"\b(?:report|reports|reporting|announce|announces|announcing|declare|declares|declaring|release|releases)\b[^?]{0,30}\bresults?\b|"
+                      r"\bresults? (?:are )?(?:due|calendar|dates?)\b|\bdue to (?:report|announce|declare)\b", re.I)
+_CAL_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill (?:beat|miss)\b|\bexpect\w*\b|\bestimates?\b|\bforecast\b|\bpreview\b|\bhow (?:did|were)\b|"
+                      r"\bdeclared\b|\blast\b|\bwhy\b", re.I)
+_CAL_INDEX = ((r"\bnifty ?500\b", "NIFTY500", "Nifty 500"), (r"\bnifty ?100\b", "NIFTY100", "Nifty 100"),
+              (r"\bnifty(?: ?50)?\b|\bsensex\b|\blargest companies\b", "NIFTY50", "Nifty 50"))
+CAL_SHOWN = 40
+
+
+def calendar_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"from", "to", "when", "index", "label"} for which companies are due to report results in a window (today, tomorrow, this week, next week,
+    the coming days), optionally within the Nifty 50, 100 or 500; None for one company, a past window, a preview or a forecast. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _CAL_ASK.search(q) or _CAL_NOT.search(q) or not re.search(r"\bcompanies\b|\bwhich\b|\bwho\b|\bstocks\b|\bcalendar\b", q, re.I):
+        return None
+    day = today or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date()
+    if re.search(r"\bnext week\b", q, re.I):
+        start = day + _dt.timedelta(days=7 - day.weekday())
+        lo, hi, when = start, start + _dt.timedelta(days=6), "next week"
+    elif re.search(r"\bthis week\b", q, re.I):
+        lo, hi, when = day, day + _dt.timedelta(days=6 - day.weekday()), "this week"
+    elif re.search(r"\btomorrow\b", q, re.I):
+        lo = hi = day + _dt.timedelta(days=1)
+        when = "tomorrow"
+    elif re.search(r"\btoday\b", q, re.I):
+        lo, hi, when = day, day, "today"
+    elif re.search(r"\b(?:coming|next (?:few|seven|7)) days\b|\bupcoming\b|\bsoon\b|\bcalendar\b", q, re.I):
+        lo, hi, when = day, day + _dt.timedelta(days=7), "in the next seven days"
+    else:
+        return None
+    idx = next(((code, label) for rx, code, label in _CAL_INDEX if re.search(rx, q, re.I)), None)
+    return {"from": lo.isoformat(), "to": hi.isoformat(), "when": when, "index": idx[0] if idx else "", "label": idx[1] if idx else ""}
+
+
+def calendar_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The companies still due in the window, by day, biggest first within a day as the calendar lists them, with the calendar's caveat. Pure:
+    tested."""
+    who = f"{ask['label']} companies" if ask.get("label") else "companies"
+    if not isinstance(data, dict):
+        return ["- FinLit could not read its results calendar right now, so no dates are given; nothing is guessed. Ask again in a few minutes."]
+    rows = [r for r in data.get("rows") or [] if isinstance(r, dict) and ask["from"] <= str(r.get("date") or "") <= ask["to"]]
+    span = ask["from"] if ask["from"] == ask["to"] else f"{ask['from']} to {ask['to']}"
+    if not rows:
+        return [f"- FinLit's results calendar holds no {who} due to report results {ask['when']} ({span}); nothing is guessed "
+                "(finlitventures.com/results)."]
+    q = data.get("quarter")
+    ql = (q.get("label") if isinstance(q, dict) else None) or ""
+    out = [f"- {who[0].upper()}{who[1:]} due to report{(' ' + ql) if ql else ''} results {ask['when']} ({span}), from FinLit's results calendar "
+           "(board meetings for results as announced to the exchanges; a date can move until the company files) (finlitventures.com/results):"]
+    days: Dict[str, List[str]] = {}
+    for r in rows[:CAL_SHOWN]:
+        days.setdefault(str(r["date"]), []).append(f"{r.get('name') or r.get('symbol')} ({r.get('symbol')})")
+    for d, names in sorted(days.items()):
+        dd = _dt.date.fromisoformat(d)
+        out.append(f"- {dd:%a} {dd.day} {dd:%b}: " + ", ".join(names) + ".")
+    if len(rows) > CAL_SHOWN:
+        out.append(f"- And {len(rows) - CAL_SHOWN} more on the calendar page.")
+    return out
+
+
+async def calendar_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The results calendar for the window, then calendar_lines; a failed read is said, never guessed."""
+    params = {"status": "due", "sort": "date", "dir": "asc", "limit": 100, "from": ask["from"], "to": ask["to"]}
+    if ask.get("index"):
+        params["index"] = ask["index"]
+    try:
+        data = await gw.json("/api/results/quarter", params, subject="The results calendar")
+    except Exception:
+        data = None
+    return calendar_lines(ask, data if isinstance(data, dict) else None)
+
+
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "How much GST did the government collect last month?" (FIS-11), "How does the power demand
+# trend in India look this year?" (M6-26) and "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?" (ECO-17) were
+# "not held" with no model, though FinLit keeps the official monthly releases (/api/alt-data: the GST Network's GST revenue, CEA's generation and
+# peak demand, FADA's vehicle registrations, AMFI's fund flows), each month with its link and its change on the month and the year. Given as
+# published; a figure the question names that FinLit does not keep (e-way bills, fuel sales) is said as not held; which companies gain is not
+# worked out from these figures.
+MONTHLY_TOPICS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (     # (pattern, what, series keys)
+    (r"\bgst\b[^?]{0,40}\b(?:collect\w*|revenue|mop-?up|receipts?)\b|\b(?:collect\w*|revenue|how much)\b[^?]{0,40}\bgst\b", "GST collections",
+     ("gst_gross", "gst_net")),
+    (r"\b(?:power|electricity) (?:demand|generation|consumption|output)\b|\bpeak (?:power |electricity )?demand\b", "power demand",
+     ("cea_gen_total", "cea_gen_total_growth", "cea_gen_ytd_growth", "cea_peak_demand")),
+    (r"\bvehicle (?:sales|registrations?)\b|\bauto (?:retail )?sales\b|\bvahan\b|\bfada\b", "vehicle registrations", ("veh_total", "veh_2w", "veh_pv")),
+    (r"\bmutual fund (?:net )?(?:inflows?|flows?)\b|\b(?:inflows?|flows?) (?:into|to) (?:equity )?(?:mutual )?funds\b|\bamfi\b", "fund flows",
+     ("mf_net_flow", "mf_equity_net_flow")),
+)
+_MONTHLY_MIX = re.compile(r"\bhigh[- ]frequency (?:indicators|data)\b", re.I)
+_MONTHLY_MIX_KEYS = ("gst_gross", "cea_gen_total", "veh_total")
+_MONTHLY_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bforecast\b|\bpredict\w*\b|\bexpect\w*\b|\bcouncil\b|\brates?\b|\bslabs?\b|"
+                          r"\bhow does\b[^?]{0,20}\bwork|\bwhat is (?:a |the )?gst\b|\bsip\b", re.I)
+_MONTHLY_ABSENT = ((r"\be-?way bills?\b", "e-way bills"), (r"\bfuel\b|\bdiesel\b|\bpetrol\b", "fuel sales"), (r"\bupi\b", "UPI"))
+
+
+def monthly_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"keys", "absent", "gains"} for India's official monthly figures a question asks (GST collections, power demand, vehicle registrations,
+    fund flows, or the high-frequency mix), with the ones it names that FinLit does not keep; None for advice, a forecast, GST rates or the
+    council, SIP figures (not in these releases) or a meaning. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _MONTHLY_NOT.search(q):
+        return None
+    keys: List[str] = list(_MONTHLY_MIX_KEYS) if _MONTHLY_MIX.search(q) else []
+    for rx, _what, ks in MONTHLY_TOPICS:
+        if re.search(rx, q, re.I):
+            keys += [k for k in ks if k not in keys]
+    if not keys:
+        return None
+    absent = [name for rx, name in _MONTHLY_ABSENT if re.search(rx, q, re.I)]
+    gains = bool(re.search(r"\bwhich (?:listed )?(?:\w+ )?(?:companies|stocks)\b[^?]{0,30}\b(?:benefit|gain)\w*", q, re.I))
+    return {"keys": keys, "absent": absent, "gains": gains}
+
+
+def _month_of(m: str) -> str:
+    try:
+        d = _dt.date.fromisoformat(f"{m[:7]}-01")
+        return f"{d:%b %Y}"
+    except ValueError:
+        return m
+
+
+def _monthly_value(v: float, unit: str) -> str:
+    if unit == "%":
+        return f"{v:+.2f}%"
+    if unit == "Rs crore":
+        return f"Rs {v:,.0f} crore"
+    return f"{v:,.2f} {unit}" if unit == "BU" else f"{v:,.0f} {unit}"
+
+
+def monthly_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """Each series asked, its latest month as published with its changes on the month and the year and its official link; a series not yet
+    read with its source's reason; the figures asked that FinLit does not keep. Pure: tested."""
+    if not isinstance(data, dict) or not isinstance(data.get("series"), list):
+        return ["- FinLit could not read its official monthly data right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+    by = {s.get("key"): s for s in data["series"] if isinstance(s, dict)}
+    fams = data.get("families") if isinstance(data.get("families"), dict) else {}
+    out = ["- From the official monthly releases FinLit keeps, as published (each with its release); they describe the economy, not where it goes next:"]
+    for k in ask["keys"]:
+        s = by.get(k) or {}
+        last = s.get("latest") if isinstance(s.get("latest"), dict) else None
+        label = s.get("label") or k
+        if not last or not isinstance(last.get("value"), (int, float)):
+            f = fams.get(s.get("family")) or {}
+            why = f" ({str(f['why']).rstrip('.')})" if f.get("why") else ""
+            out.append(f"- {label}: FinLit's official monthly data holds no figure yet{why}; nothing is guessed.")
+            continue
+        unit = str(s.get("unit") or "")
+        ch = [f"{x:+.2f}% {name}" for x, name in ((s.get("mom"), "on the month"), (s.get("yoy"), "on a year")) if isinstance(x, (int, float))]
+        src = (fams.get(s.get("family")) or {}).get("name")
+        tail = "; ".join(x for x in (src, last.get("link")) if x)
+        out.append(f"- {label}: {_monthly_value(float(last['value']), unit)} in {_month_of(str(last.get('month') or ''))}"
+                   + (f" ({', '.join(ch)})" if ch and unit != "%" else "") + (f" ({tail})" if tail else "") + ".")
+    if ask.get("absent"):
+        names = ask["absent"]
+        said = " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
+        out.append(f"- {said[:1].upper()}{said[1:]}: FinLit's official monthly data "
+                   "holds no such series; nothing is guessed.")
+    if ask.get("gains"):
+        out.append("- Which companies gain: not worked out from these figures; FinLit describes the figures, it does not pick companies.")
+    return out
+
+
+async def monthly_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The official monthly data, then monthly_lines; a failed read is said, never guessed."""
+    try:
+        data = await gw.json("/api/alt-data", None, subject="The official monthly data")
+    except Exception:
+        data = None
+    return monthly_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1962,6 +2532,50 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    worldy = world_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def world_job() -> Dict[str, Any]:
+        lines = await world_read(gw, worldy)                  # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_world_driver" if worldy["kind"] == "driver" else "get_world_brief",   # type: ignore[index]
+                                    "data": {"lines": lines}}), "error": False}
+    if worldy:
+        name_ = "get_world_driver" if worldy["kind"] == "driver" else "get_world_brief"
+        jobs.insert(0, (name_, {"code": worldy["code"]} if worldy["kind"] == "driver" else {"edition": worldy["edition"]}, world_job()))
+    markety = market_ask(question) if hasattr(gw, "json") and not named and not worldy else None
+
+    async def market_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_world_markets", "data": {"lines": await market_read(gw, markety)}}),   # type: ignore[arg-type]
+                "error": False}
+    if markety:
+        jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    monthy = monthly_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def month_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_official_monthly_data", "data": {"lines": await monthly_read(gw, monthy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if monthy:
+        jobs.insert(0, ("get_official_monthly_data", {"keys": monthy["keys"]}, month_job()))
+    caly = calendar_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def cal_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_results_calendar", "data": {"lines": await calendar_read(gw, caly)}}),   # type: ignore[arg-type]
+                "error": False}
+    if caly:
+        jobs.insert(0, ("get_results_calendar", {"from": caly["from"], "to": caly["to"]}, cal_job()))
+    holdy = holders_ask(question, named) if hasattr(gw, "json") else None
+
+    async def hold_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_shareholding", "data": {"lines": await holders_read(gw, holdy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if holdy:
+        jobs.insert(0, ("get_shareholding", {"symbol": holdy["symbol"]}, hold_job()))
+    docy = doc_ask(question, named) if hasattr(gw, "json") else None
+
+    async def doc_job() -> Dict[str, Any]:
+        lines = await doc_read(gw, docy, question)            # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "search_company_filings", "data": {"lines": lines}}), "error": False}
+    if docy:
+        jobs.insert(0, ("search_company_filings", {"symbol": docy["symbol"]}, doc_job()))
     etfy = etf_ask(question) if hasattr(gw, "json") and not named else None
 
     async def etf_job() -> Dict[str, Any]:
@@ -2231,6 +2845,46 @@ _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|Fin
                             r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
 
 
+def without_block(lines: Sequence[str], block: Sequence[str]) -> List[str]:
+    """`lines` with the Learn block `block` (its "From FinLit Learn:" heading and its lines, as facts_of wrote it) taken out, and the blank line
+    left before it. Pure: tested."""
+    n = len(block)
+    if not n:
+        return list(lines)
+    for i in range(len(lines) - n + 1):
+        if list(lines[i:i + n]) == list(block):
+            head = lines[:i]
+            if head and not str(head[-1]).strip():
+                head = head[:-1]
+            return list(head) + list(lines[i + n:])
+    return list(lines)
+
+
+def off_topic_search(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], reads: Sequence[Tuple[str, Dict[str, Any], Any]],
+                     question: str, named: str = "") -> Tuple[List[str], List[Tuple[str, Dict[str, Any]]]]:
+    """B7's dry run 3 (23 Dec 2026, the coordinator's train-23 ask): the open search's Learn block, scored on its own by the on-topic test when
+    other reads sit beside it (a risk, KPI or company read). An answer of Learn lines alone goes through the whole-answer guard in no_model, as
+    before; the sections of the industry the question names are built for it and are never scored. Off the question (below ON_TOPIC on every
+    line, N-fx's "Leaving a few of the 1,231 trading days out ..." at 0.00), the block is left out and so is its read, so an answer left with only
+    "could not read" lines becomes the honest reply. Pure apart from the guard's switch: tested."""
+    if not question or any(n == "search_documents" and (a or {}).get("industry_doc") for n, a in used):
+        return lines, used
+    opened = [(n, a) for n, a in used if n == "search_documents"]
+    if not opened or len(opened) == len(used):
+        return lines, used
+    for name, args, text in reads:
+        if name != "search_documents" or not any(a is args or a == args for _, a in opened):
+            continue
+        block, _ = facts_of([(name, args, text)], question)
+        if not block or not any(x.startswith("- ") for x in block):
+            continue
+        score = topic_score(question, "\n".join(block), named)
+        if score is not None and score < _on_topic_min():
+            lines = without_block(lines, block)
+            used = [(n, a) for n, a in used if not (n == name and (a is args or a == args))]
+    return lines, used
+
+
 class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
@@ -2273,6 +2927,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)

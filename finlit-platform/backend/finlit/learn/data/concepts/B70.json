@@ -1,0 +1,136 @@
+{
+ "doc_id": "B70",
+ "path": "/learn/economy/valuing-a-pre-revenue-startup",
+ "title": "Valuing a pre-revenue startup: the methods, and one worked through",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "Why a startup with no revenue cannot be valued on earnings, the methods used instead, and the venture capital method step by step on round figures.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>A method</b>; worked example on stated figures</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Pre-revenue": "A company that has not yet earned revenue from selling its product.",
+  "Post-money valuation": "A company's value just after a funding round: the pre-money value plus the new money.",
+  "Pre-money valuation": "A company's value just before a funding round.",
+  "Exit": "A sale of the company or a listing, when early investors can sell their shares.",
+  "Dilution": "The fall in an existing holder's percentage when the company issues new shares."
+ },
+ "questions": [
+  "How do I value a pre-revenue startup?",
+  "What is the difference between pre-money and post-money valuation?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How do I value a pre-revenue startup?",
+   "a": "Work back from a value at a future sale: FinLit's example, ₹200.0 crore in year 5 divided by 7.59 (50% a year), gives ₹26.3 crore post-money. Others compare similar rounds or milestones.",
+   "src": "From Valuing a pre-revenue startup › The venture capital method · FinLit"
+  },
+  {
+   "q": "What is the difference between pre-money and post-money valuation?",
+   "a": "Post-money is pre-money plus the new investment.",
+   "src": "From Valuing a pre-revenue startup › The venture capital method · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A <span class=\"kd-term\">Pre-revenue</span><button type=\"button\" class=\"kd-i\" data-g=\"Pre-revenue\" aria-label=\"What is Pre-revenue?\">i</button> startup is valued from a possible future value and the risk of reaching it; FinLit's worked example gives a post-money value of ₹26.3 crore.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Revenue in the exit year</small><b>₹50.0 crore</b><span>Example, year 5</span></div><div class=\"kd-tile\"><small>Sales multiple</small><b>4×</b><span>Example</span></div><div class=\"kd-tile\"><small>Value at exit</small><b>₹200.0 crore</b><span>Revenue × multiple</span></div><div class=\"kd-tile\"><small>Return asked</small><b>50% a year</b><span>7.59× over 5 years</span></div><div class=\"kd-tile\"><small>Post-money today</small><b>₹26.3 crore</b><span>Exit value ÷ growth</span></div><div class=\"kd-tile\"><small>₹5.0 crore buys</small><b>19.0%</b><span>Investment ÷ post-money</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The methods",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Without earnings, valuations rest on a future value worked back to today, on prices paid for similar startups, or on progress made.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Method</th><th>What it uses</th></tr></thead><tbody><tr><td>Venture capital method</td><td>A value at a future <span class=\"kd-term\">Exit</span><button type=\"button\" class=\"kd-i\" data-g=\"Exit\" aria-label=\"What is Exit?\">i</button>, divided by the return the investor asks for over the years to get there</td></tr><tr><td>Comparable rounds</td><td>Prices paid in recent funding rounds of similar startups</td></tr><tr><td>Milestones</td><td>Value added as steps are reached: a product built, first customers, a licence</td></tr><tr><td>Cost to rebuild</td><td>What it would cost to recreate the product and team</td></tr><tr><td>Discounted cash flow</td><td>Projected cash flows discounted to today; hard with no revenue yet (<a class=\"kd-lk2\" href=\"/learn/tools/dcf-valuation-calculator\">DCF valuation calculator</a>)</td></tr></tbody></table></div><p>Each rests on assumptions about the future, so two investors can reach very different values for the same startup.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 105
+  },
+  {
+   "no": 3,
+   "key": "vc",
+   "title": "The venture capital method",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "In FinLit's worked example, a ₹200.0 crore exit value in year 5, divided by 7.59 for a 50% yearly return, gives a <span class=\"kd-term\">Post-money valuation</span><button type=\"button\" class=\"kd-i\" data-g=\"Post-money valuation\" aria-label=\"What is Post-money valuation?\">i</button> of ₹26.3 crore.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td>1. Revenue in the exit year</td><td>Year 5</td><td>₹50.0 crore</td></tr><tr><td>2. Value at exit</td><td>₹50.0 crore × 4 times sales</td><td>₹200.0 crore</td></tr><tr><td>3. Growth asked</td><td>(1 + 50%) to the power 5</td><td>7.59×</td></tr><tr><td>4. Post-money value today</td><td>₹200.0 crore ÷ 7.59</td><td>₹26.3 crore</td></tr><tr><td>5. Share bought</td><td>₹5.0 crore ÷ ₹26.3 crore</td><td>19.0%</td></tr><tr><td>6. <span class=\"kd-term\">Pre-money valuation</span><button type=\"button\" class=\"kd-i\" data-g=\"Pre-money valuation\" aria-label=\"What is Pre-money valuation?\">i</button></td><td>₹26.3 crore − ₹5.0 crore</td><td>₹21.3 crore</td></tr></tbody></table></div><p>The figures are round and stated, not any company's. The return asked is set high to allow for the chance that the startup fails; the method puts that risk into one rate.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 98
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "What changes the answer",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Later rounds dilute early holders: if only 70% of the stake survives them, the same exit supports a post-money value of ₹18.4 crore today, not ₹26.3 crore.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Assumption</th><th>Effect on today's value</th></tr></thead><tbody><tr><td>Higher exit revenue or multiple</td><td>Raises it</td></tr><tr><td>Higher return asked</td><td>Lowers it</td></tr><tr><td>More years to exit</td><td>Lowers it</td></tr><tr><td><span class=\"kd-term\">Dilution</span><button type=\"button\" class=\"kd-i\" data-g=\"Dilution\" aria-label=\"What is Dilution?\">i</button> from later rounds</td><td>Lowers it: 19.0% needed becomes 27.1% at entry</td></tr></tbody></table></div><p>How private funds charge for this risk: <a class=\"kd-lk2\" href=\"/learn/economy/private-fund-fees-hurdle-and-carried-interest\">Private fund fees, the hurdle rate and carried interest</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on valuing a startup with no revenue.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do I value a pre-revenue startup?</summary><div><p>With no revenue there are no earnings to multiply, so valuations rest on what the startup might be worth later and on how risky getting there is. One common method, the venture capital method, starts from a value at a future sale and works back: in FinLit's worked example, revenue of ₹50.0 crore in year 5 at 4 times sales gives ₹200.0 crore; dividing by 7.59, a 50% yearly return over 5 years, gives a post-money value of ₹26.3 crore today. Other methods compare recent rounds of similar startups or value milestones reached. FinLit values no real company.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between pre-money and post-money valuation?</summary><div><p>Pre-money is the value before the new investment; post-money is pre-money plus the investment. In FinLit's example, ₹5.0 crore into a post-money value of ₹26.3 crore buys 19.0% and implies a pre-money value of ₹21.3 crore.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 150
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The methods and the arithmetic are FinLit's, on stated round figures, written in Dec 2026; the doc values no real company.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: the methods and worked example, Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 8
+  }
+ ]
+}

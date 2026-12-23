@@ -25,6 +25,23 @@ def _quarter_key(label: str):
     return parsed
 
 
+def _year_ago_index(columns: List[str]) -> Optional[int]:
+    """The filing a year before the latest, found by date: the newest column on or before the same month a year earlier,
+    and less than a quarter before it. "Four columns back" was wrong when FinEdge sends an off-quarter pattern (PTC
+    Industries' "Oct 2026", filed after an allotment) or skips a quarter (#899)."""
+    if len(columns) < 2:
+        return None
+    last = _quarter_key(columns[-1])
+    target = last.year * 12 + last.month - 12
+    best = None
+    for i, col in enumerate(columns[:-1]):
+        d = _quarter_key(col)
+        months = d.year * 12 + d.month
+        if target - 3 < months <= target:
+            best = i
+    return best
+
+
 def shareholding(payload: Any, limit: Optional[int] = None) -> dict:
     """Every quarter the provider reports (FinEdge sends Jun 2016 onwards, about 41 quarters: roughly 5 small series of
     numbers, ~2 KB, so nothing is dropped). Pass `limit` to keep only the last N quarters."""
@@ -44,10 +61,20 @@ def shareholding(payload: Any, limit: Optional[int] = None) -> dict:
             if value is None:
                 continue
             series[bucket][i] = round((series[bucket][i] or 0) + float(value), 2)
+    # A filing with zero (or nothing) in every category is a missing filing, not 0% for everyone (Venky's June 2026, #899):
+    # its values become None, and one at the end is dropped so the latest is the newest real filing.
+    for i in range(len(columns)):
+        if all(not series[b][i] for b in BUCKETS):
+            for b in BUCKETS:
+                series[b][i] = None
+    while columns and all(series[b][-1] is None for b in BUCKETS):
+        columns = columns[:-1]
+        for b in BUCKETS:
+            series[b] = series[b][:-1]
     series = {k: v for k, v in series.items() if any(x not in (None, 0) for x in v)}
 
     latest_index = len(columns) - 1
-    year_ago_index = latest_index - 4 if latest_index >= 4 else None
+    year_ago_index = _year_ago_index(columns)
     latest = []
     for bucket, values in series.items():
         now = values[latest_index] if columns else None

@@ -21,6 +21,8 @@ from finlit.ask import docstore, ownvec as OV, passages as DP
 from finlit.jobs.registry import LIMIT_POLICY, build_jobs
 from test_integration import ingested, store  # noqa: F401
 
+pytestmark = pytest.mark.usefixtures("learn_measure_sample")   # the Learn part of passages.evaluate on a sample: see tests/conftest.py
+
 pg = pytest.mark.integration
 
 TOPICS = ["margin", "deposit", "order", "capex", "guidance", "loan", "gnpa", "cement", "export", "dividend"]
@@ -127,17 +129,30 @@ async def _bring_back_learn_vectors(store):
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM own_vectors WHERE src = 'learn' AND model = $1)", FakeEncoder.version):
             return                                                    # the old drop-and-migrate store (TEST_DB_TEMPLATE=0) kept them already
-        key = await conn.fetchval("SELECT md5(coalesce(string_agg(piece_id || ':' || coalesce(embed_sha, ''), ',' ORDER BY piece_id), '')) "
-                                  "FROM ai_piece")
-        rows = _KEPT_LEARN_VECTORS.get(key)
+        rows = _KEPT_LEARN_VECTORS.get(await _pieces_key(conn))
         if rows:
             await conn.copy_records_to_table("own_vectors", records=rows, columns=["src", "ref", "win", "model", "sha", "emb"])
             await conn.execute("ANALYZE own_vectors")   # a new copy's statistics say the table is empty: without this, pending_learn's
             return                                      # NOT EXISTS reads the whole table once per piece and passes asyncpg's time limit
     await OV.run(store, enc=FakeEncoder(), free=lambda: 4000, limit=1_000_000)   # no passages are left (deleted above): only the Learn pieces
+    await _remember_learn_vectors(store)
+
+
+async def _pieces_key(conn):
+    """The fingerprint of the Learn pieces the loader wrote (every piece's id and embed_sha); the tests' own T759 pieces are left out."""
+    return await conn.fetchval("SELECT md5(coalesce(string_agg(piece_id || ':' || coalesce(embed_sha, ''), ',' ORDER BY piece_id), '')) "
+                               "FROM ai_piece WHERE doc_id <> 'T759'")
+
+
+async def _remember_learn_vectors(store):
+    """Keeps, for the session, the fake encoder's rows of the loader's Learn pieces once OV.run has made every one of them from no vectors (in
+    _bring_back_learn_vectors, or in the job test below, which runs first in this file: one build of every piece fewer per shard)."""
     async with store.pool.acquire() as conn:
-        _KEPT_LEARN_VECTORS[key] = [tuple(r) for r in await conn.fetch(
-            "SELECT src, ref, win, model, sha, emb FROM own_vectors WHERE src = 'learn' AND model = $1", FakeEncoder.version)]
+        key = await _pieces_key(conn)
+        if key not in _KEPT_LEARN_VECTORS:
+            _KEPT_LEARN_VECTORS[key] = [tuple(r) for r in await conn.fetch(
+                "SELECT v.src, v.ref, v.win, v.model, v.sha, v.emb FROM own_vectors v JOIN ai_piece p ON p.piece_id = v.ref AND p.embed_sha = v.sha "
+                "WHERE v.src = 'learn' AND v.model = $1 AND p.doc_id <> 'T759'", FakeEncoder.version)]
 
 
 async def _learn(store, piece_id, text):
@@ -173,6 +188,7 @@ async def test_the_job_makes_learn_then_passages_remakes_a_rewritten_section_and
     res = await OV.run(store, enc=enc, free=lambda: 4000, limit=100_000)
     assert res["status"] == "ok" and res["made"]["learn"] == sections and res["made"]["passage"] == 3 and not res["moreToDo"]
     assert res["totals"]["passages_done"] == 3 and res["totals"]["learn_done"] == sections and not await OV.has_work(store)
+    await _remember_learn_vectors(store)                                                     # every piece was made from no vectors: kept
     again = await OV.run(store, enc=enc, free=lambda: 4000)
     assert again["made"] == {"learn": 0, "passage": 0, "windows": 0}                       # nothing is made twice
     await _learn(store, "T759:full#bs~1", "Rewritten: capex guidance of the banks")         # the loader rewrote the piece

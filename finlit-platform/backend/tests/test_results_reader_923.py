@@ -375,6 +375,10 @@ class _Conn:
             return [{"symbol": "LT", "n": len(self.docs), "last": None}]
         return [{"link": d["link"], "filed": d["filed"]} for d in self.docs]
 
+    async def fetchrow(self, sql, *args):
+        assert sql.lstrip().upper().startswith("SELECT") and "company_classification" in sql, sql
+        return None                                                      # no classification: read by pl.read
+
     async def fetchval(self, sql, *args):
         assert sql.lstrip().upper().startswith("SELECT"), sql
         return json.dumps(next(d["pages"] for d in self.docs if d["link"] == args[0]))
