@@ -506,6 +506,13 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 |---|---|---|---|
 | `doc_facts` (migration 260): each Learn doc with a Full report, its facts worked out every night from FinLit's own database (`finlit/learn/nightfacts.py`), the fingerprint of the figures a report writes in words, and what moved | new table; one row per doc (227 at most), a few KB of JSON each (not measured live yet: read `GET /api/admin/learn/facts` after the first night); the step runs inside `learn-docs` with a 4-minute budget, the docs worked out longest ago first | the database | drop the table and remove migration 260 with the PR (nothing else reads it) |
 
+**Task #720** (new Redis keys and one row, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `mg:day:YYYY-MM-DD` and `mg:seen:YYYY-MM-DD:<kind>` (`finlit/guardcount.py`): how often the model guard turned a reader away, by kind of reader and reason, and a HyperLogLog estimate of how many addresses; no address can be read back | new keys, written only when somebody is refused; each expires 100 days after its last write; at most 10 fields and five estimates of 12 KB a day (Redis's fixed largest size), so 100 days is at most about 6 MB, and far less while few are refused | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
+| `feature_flags` row `guard_visitor_room` (migration 338), off | one new row | the database | delete the row with the PR's revert |
+
 **23 Dec 2026, task #899** (FinEdge renewed to 22 Jan 2027: more files in the FinEdge export folder; nothing removed or moved by this change, no migration):
 
 | What | Done | Where it is now | Undo |
