@@ -115,6 +115,14 @@ The prune of 21 Dec 21:10:04 UTC (old code: top 500, no guard) removed the only 
 before. The copy is `finlit-2026-12-21_210834.dump` (pg_dump started 90 s before the prune; its snapshot is taken at its start), on the other
 server only; the fallback is `finlit-2026-12-20_204417.dump`. The script runs inside the backup container; the exact commands are in its header.
 
+- **The host first (23 Dec 2026):** before anything is read from a dump or written, `check` and `run` print the host's MemAvailable and swap,
+  then refuse:
+  - outside the quiet gap 16:00 to 17:30 UTC (21:30 to 23:00 IST). `FORCE=yes` overrides the time only, and says so;
+  - when the host has under 400 MB available (`MIN_AVAIL_MB`), with no override;
+  - while a long job (bulk or audit class) is running, read from the database's `job_runs` (never from the site), with no override.
+  The script, and every `pg_restore` and `psql` it starts, then runs at the lowest CPU priority, and in the idle disk class where `ionice` exists.
+  The database server's own work isn't lowered by that: the gap and the two refusals are the protection. (On 23 Dec about 01:30 UTC the site
+  stopped answering on a swapping host; a scratch restore reads the dump twice and writes the table and its WAL, so it waits for a quiet host.)
 - **Which dump:** the newest whose name (its UTC start) is strictly before the cutoff (default `2026-12-21T21:10:00Z`). A later dump is never used.
 - **check:** lists the dumps here and on the other server (`OFFSITE_DUMPS`, from `backup-offsite.sh status`). If the dump to use is only there,
   it prints the room needed (the dump plus twice the snapshots table) against the free disk and the exact command, then stops:
