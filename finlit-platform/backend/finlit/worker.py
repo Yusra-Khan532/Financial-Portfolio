@@ -1542,6 +1542,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_br = sub.add_parser("brsr", help="a company's ESG figures from the BRSR in its annual report (task #888; finlit/kpireg/brsr.py): kept annual reports read by rules, no model, newest first")
+    p_br.add_argument("--limit", type=int, default=120, help="annual reports read in this run")
+    p_br.add_argument("--max-minutes", type=float, default=10.0, help="start no new report after this many minutes; the next run continues")
     p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
     p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
     p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
@@ -3053,6 +3056,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await kpimix.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "brsr":
+            from .kpireg import esg as kpiesg
+            from .mf import record_run
+            try:
+                res = await kpiesg.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
