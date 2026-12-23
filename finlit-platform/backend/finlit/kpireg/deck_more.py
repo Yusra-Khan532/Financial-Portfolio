@@ -135,12 +135,59 @@ RETAIL_SPECS: Tuple[Spec, ...] = (
          skip=_p(_GUIDE)),
 )
 
+# ---------------------------------------------------------------------------------------------------- six more (23 Dec 2026)
+_NOT_RS = r"|₹|\brs\.?\b|\binr\b|crore|\bcr\b"
+OIL_SPECS: Tuple[Spec, ...] = (
+    Spec("crude_mt", _p(r"crude\s+(?:oil\s+)?production|oil\s+production"), "mt", 0.01, 60.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|reserves?|price|realis"), implied="mt"),
+    Spec("gas_bcm", _p(r"(?:natural\s+)?gas\s+production"), "bcm", 0.01, 60.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|reserves?|price"),
+         implied="bcm"),
+    Spec("oil_realisation", _p(r"(?:crude\s+(?:oil\s+)?)?price\s+realis(?:ed|ation)|(?:crude\s+(?:oil\s+)?)?realis(?:ed\s+price|ation)"),
+         "usd_bbl", 10.0, 200.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|\bgas\b|mmbtu" + _NOT_RS), implied="usd_bbl"),
+)
+PETROLEUM_SPECS: Tuple[Spec, ...] = (
+    Spec("throughput_mt", _p(r"(?:crude|refinery)\s+throughput|crude\s+(?:oil\s+)?processed|\bthroughput\b"), "mt", 0.1, 100.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|utili[sz]ation|pipeline"), implied="mt"),
+    Spec("grm", _p(r"gross\s+refining\s+margins?|refining\s+margins?|\bgrms?\b"), "usd_bbl", -10.0, 30.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|benchmark|singapore|marketing\s+margin" + _NOT_RS), implied="usd_bbl"),
+    Spec("sales_mt", _p(r"(?:domestic|total|product)\s+sales(?:\s+volumes?)?|sales\s+volumes?"), "mt", 0.1, 120.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|value" + _NOT_RS), implied="mt"),
+)
+GAS_SPECS: Tuple[Spec, ...] = (
+    Spec("transmission_mmscmd", _p(r"(?:gas\s+)?transmission\s+(?:volumes?|throughput)|volumes?\s+transmitted"), "mmscmd", 0.1, 500.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|tariff|lpg|tmt" + _NOT_RS), implied="mmscmd"),
+    Spec("gas_sales_mmscmd", _p(r"(?:gas|total)\s+sales(?:\s+volumes?)?|gas\s+marketing\s+volumes?|\bsales\s+volumes?"), "mmscmd", 0.1, 500.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|transmission|lpg|tmt|tonnes|revenue" + _NOT_RS), implied="mmscmd"),
+)
+COAL_SPECS: Tuple[Spec, ...] = (
+    Spec("coal_mt", _p(r"(?:raw\s+)?coal\s+production|\bproduction\b"), "mt", 1.0, 1000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|value|cost|per\s+tonne|\bobr\b|overburden" + _NOT_RS), implied="mt"),
+    Spec("coal_offtake_mt", _p(r"(?:raw\s+)?coal\s+off-?take|\boff-?take\b|coal\s+(?:despatch|dispatch)(?:es)?"), "mt", 1.0, 1000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|value|rakes?|per\s+tonne" + _NOT_RS), implied="mt"),
+)
+HOSPITAL_SPECS: Tuple[Spec, ...] = (
+    Spec("arpob", _p(r"\barpob\b|average\s+revenue\s+per\s+occupied\s+bed(?:\s+(?:per\s+)?day)?"), "rs", 5_000.0, 300_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|us\$|usd"), implied="rs"),
+    Spec("occupancy_beds", _p(r"(?:bed\s+)?occupancy(?:\s+rate)?"), "%", 10.0, 100.0, skip=_p(_GUIDE + r"|change|bps|basis\s+points|\balos\b")),
+    Spec("beds", _p(r"(?:operational|operating|total|census|installed)\s+beds|bed\s+capacity|\bbeds\b"), "count", 10.0, 100_000.0,
+         skip=_p(r"addition|added|planned|pipeline|upcoming|under\s+construction|occupan|revenue|per\s+|days?\b|" + _MOVE + r"|" + _GUIDE)),
+)
+TRANSPORT_INFRA_SPECS: Tuple[Spec, ...] = (
+    Spec("cargo_mt", _p(r"cargo\s+(?:handled|volumes?|throughput)|total\s+cargo|\bcargo\b"), "mt", 0.1, 1000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|container|\bteus?\b|capacity|revenue|air\s+cargo|realis" + _NOT_RS), implied="mt"),
+    Spec("airport_pax", _p(r"(?:airport\s+)?passengers?(?:\s+(?:traffic|handled|footfall))?|\bpax\b(?:\s+traffic)?"), "count", 1000.0, 500_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|per\s+|load\s+factor|capacity|yield|aircraft" + _NOT_RS)),
+)
+
 # (registry key, reader version, specs)
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
     ("steel", "steel-deck-1", STEEL_SPECS), ("nonferrous", "nonferrous-deck-1", NONFERROUS_SPECS), ("fmcg", "fmcg-deck-1", FMCG_SPECS),
     ("chemicals", "chemicals-deck-1", CHEMICALS_SPECS), ("realty", "realty-deck-1", REALTY_SPECS), ("capgoods", "capgoods-deck-1", CAPGOODS_SPECS),
     ("airlines", "airlines-deck-1", AIRLINE_SPECS), ("hotels", "hotels-deck-1", HOTEL_SPECS), ("retail", "retail-deck-1", RETAIL_SPECS),
+    ("oil", "oil-deck-1", OIL_SPECS), ("petroleum", "petroleum-deck-1", PETROLEUM_SPECS), ("gas", "gas-deck-1", GAS_SPECS),
+    ("coal", "coal-deck-1", COAL_SPECS), ("hospitals", "hospitals-deck-1", HOSPITAL_SPECS),
+    ("transport_infra", "transport-infra-deck-1", TRANSPORT_INFRA_SPECS),
 )
 SPECS = {key: specs for key, _, specs in SETS}
 READER = {key: rid for key, rid, _ in SETS}

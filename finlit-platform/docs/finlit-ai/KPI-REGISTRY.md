@@ -179,3 +179,20 @@ embedded-value assumptions) and the VNB margin (VNB as a % of APE). The insuranc
 insurers only; VNB and its margin are not comparable across insurers. `kpireg/life_deck.py` (reader `life-deck-1`) reads them with A14's
 `read_deck`, unchanged. Growth, sensitivity, market-share and guidance lines are skipped, and an amount with no rupee unit printed is dropped.
 Premium growth is the APE of a quarter against the same quarter a year before: two cited values, not a figure of its own.
+
+## Six more industries (23 Dec 2026, the coordinator: UPGRADE-PLAN layer 1)
+
+| Industry (NSE) | KPIs | Basic industries they apply to |
+|---|---|---|
+| Oil | crude oil production (mt), natural gas production (bcm), crude price realised (US$/bbl, not comparable) | Oil Exploration & Production |
+| Petroleum Products | crude throughput (mt), gross refining margin (US$/bbl, not comparable), product sales (mt) | Refineries & Marketing |
+| Gas | transmission volume (mmscmd), sales volume (mmscmd) | pipeline owners; gas sellers and city gas |
+| Consumable Fuels | coal production (mt), coal offtake (mt) | Coal |
+| Healthcare Services | ARPOB (Rs, not comparable), bed occupancy (%, not comparable), operational beds | Hospital (never a diagnostics lab) |
+| Transport Infrastructure | cargo handled (mt), airport passengers | Port & Port services; Airport & Airport services |
+
+These use the same A14 presentation reader, with one label set for each industry in `kpireg/deck_more.py` (readers `oil-deck-1`,
+`petroleum-deck-1`, `gas-deck-1`, `coal-deck-1`, `hospitals-deck-1`, `transport-infra-deck-1`). The new units are `usd_bbl`, `mmscmd`
+and `bcm` (ask/kpis.UNITS; `"mmt"` reads as million tonnes). The unit words `mmt`, `bcm`, `mmscmd` and `US$/bbl` let a row's own unit
+win over a "Rs crore" elsewhere on the page. A margin or price printed in rupees is dropped, never converted to dollars. The six NSE
+industries also join ask/kpis.INDUSTRY, so the capped model reader (write-doc-kpis) can fill what the rules miss, within its daily cap.
