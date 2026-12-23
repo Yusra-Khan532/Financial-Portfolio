@@ -85,6 +85,9 @@ from .store import Store, code_version, refused_key
 from .background import etag_matches, spawn
 from . import ready as ready_mod
 
+# The module's logger for the route handlers inside create_app (23 Dec 2026): the price route's two candle fallbacks called log.exception, but
+# `log` was only defined inside install_error_handlers, so the fallback itself raised NameError (a 500).
+log = logging.getLogger("finlit.api")
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 FIN_BATCH_MAX = 150     # task #660 (A1c): companies per /api/batch/stocks/financials call (a portfolio and its watchlists)
 CACHE_STOCK = "public, max-age=60, stale-while-revalidate=600"
