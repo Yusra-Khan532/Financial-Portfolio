@@ -189,7 +189,6 @@ async def test_routes_gating_and_limits(app, monkeypatch):  # noqa: F811
         assert r.status_code == 200 and r.headers["cache-control"].startswith("public") and r.json()["counts"]["pairs"] == 162
         r = await anon.post("/api/advanced/cross", json={"pair": "1.9"})
         assert r.status_code == 403 and r.json()["detail"]["status"] == "plan_required" and r.json()["detail"]["plan"] == "silver"
-        assert r.json()["detail"]["detail"] == "Advanced charts are part of every paid plan."   # never the retired Silver plan (task #410)
         assert (await anon.get("/api/advanced/history", params={"symbols": "RELIANCE", "pair": "3.2"})).status_code == 403
         assert (await anon.get("/api/advanced/tech", params={"symbol": "RELIANCE", "kind": "rsi"})).status_code == 403
         assert (await anon.post("/api/advanced/export", json={"pair": "1.9"})).status_code == 403

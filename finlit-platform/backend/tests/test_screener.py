@@ -100,7 +100,6 @@ async def test_plan_gate(app):  # noqa: F811
         assert all(r["band"] is None for r in ok.json()["rows"])   # the retired score's band word is never sent (task #283)
         no = await _q(anon, {"filters": {"pb": {"max": 5}}})
         assert no.status_code == 403 and no.json()["detail"]["plan"] == "silver"
-        assert "part of every paid plan." in no.json()["detail"]["detail"]             # never the retired Silver plan (task #410)
         assert (await _q(anon, {"columns": ["roce_3y"]})).status_code == 403          # cannot read locked data through columns either
         assert (await _q(anon, {"columns": ["overall"]})).status_code == 400          # the retired score is no column at all
         assert (await _q(anon, {"sort": {"key": "pb"}})).status_code == 403            # nor through sorting

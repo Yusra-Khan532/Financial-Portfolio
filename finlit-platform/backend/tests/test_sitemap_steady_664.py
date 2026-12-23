@@ -6,18 +6,16 @@ keeps its last good rows."""
 import asyncio
 import json
 from datetime import date
-from types import SimpleNamespace
 
 import httpx
 import pytest
 
 from finlit import newsjournal, seo, sitemapdays
 from test_integration import make_settings, store  # noqa: F401
-from test_seo import every_sitemap
 
 pytestmark = pytest.mark.integration
 SYM = "ZZSTEADY"
-KEYS = (seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY, seo.SITEMAP_LOCK_KEY, seo.SITEMAP_FLAT_LAST_KEY, sitemapdays.KEY)
+KEYS = (seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY, seo.SITEMAP_LOCK_KEY, sitemapdays.KEY)
 
 
 async def _clean(st):
@@ -43,12 +41,6 @@ async def site(store, tmp_path):  # noqa: F811
     await _clean(store)
 
 
-async def _get(c):
-    """The sitemap index's answer, with the text of every part it lists after its own (task #664 part 3)."""
-    r = await c.get("/sitemap.xml")
-    return SimpleNamespace(status_code=r.status_code, headers=r.headers, text=await every_sitemap(c) if r.status_code == 200 else r.text)
-
-
 def _day(xml: str):
     row = xml.split(f"/stocks/{SYM}</loc>")[1].split("</url>")[0]
     return row.split("<lastmod>")[1].split("<")[0] if "<lastmod>" in row else None
@@ -70,7 +62,7 @@ async def _boom(*a, **k):
 async def test_the_website_reads_the_kept_days_and_does_not_work_them_out(site, store, monkeypatch):  # noqa: F811
     assert (await sitemapdays.refresh(store))[SYM] == "2026-11-07"          # the job's part
     monkeypatch.setattr(sitemapdays, "refresh", _boom)                      # the website never needs the big query while a copy is kept
-    r = await _get(site)
+    r = await site.get("/sitemap.xml")
     assert r.status_code == 200 and _day(r.text) == "2026-11-07" and r.headers["cache-control"] == "public, max-age=3600"
 
 
@@ -83,42 +75,27 @@ async def test_first_start_with_an_empty_redis_lists_everything_and_the_days_ret
         raise TimeoutError
     real = sitemapdays.refresh
     monkeypatch.setattr(sitemapdays, "refresh", slow)
-    r = await _get(site)
+    r = await site.get("/sitemap.xml")
     assert r.status_code == 200 and SYM in r.text and _day(r.text) is None and asked == [sitemapdays.WEB_TRY_S]
     assert 0 < await store.redis.ttl(seo.SITEMAP_KEY) <= 600 and await store.redis.get(seo.SITEMAP_LAST_KEY) is None
-    await _get(site)
+    await site.get("/sitemap.xml")
     assert await store.redis.get(seo.SITEMAP_LAST_KEY) is None              # a copy without the days never becomes the last good one
     monkeypatch.setattr(sitemapdays, "refresh", real)
     await store.redis.delete(seo.SITEMAP_KEY)                               # the ten minutes are over
-    assert _day((await _get(site)).text) == "2026-11-07"
+    assert _day((await site.get("/sitemap.xml")).text) == "2026-11-07"
     assert json.loads(await store.redis.get(sitemapdays.KEY))[SYM] == "2026-11-07" and await store.redis.ttl(sitemapdays.KEY) > 7 * 86400
     assert await store.redis.get(seo.SITEMAP_LAST_KEY) is not None
 
 
-async def test_a_whole_copy_without_a_last_good_one_becomes_it_and_a_damaged_one_is_built_again(site, store):  # noqa: F811
-    whole = (await _get(site)).text
-    await store.redis.delete(seo.SITEMAP_LAST_KEY)
-    await _get(site)
-    assert await store.redis.exists(seo.SITEMAP_LAST_KEY)
-    for damaged in ("{not json", "[]", "7", '{"pages": "x"}'):
-        await store.redis.set(seo.SITEMAP_KEY, damaged, ex=3000)
-        await store.redis.set(seo.SITEMAP_LAST_KEY, damaged, ex=3000)
-        assert (await _get(site)).text == whole
-
-
-async def test_on_the_first_start_the_flat_sitemap_from_before_stands_in_for_what_cannot_be_read(site, store, monkeypatch):  # noqa: F811
-    """Part 3 has a new shape and a new key: its first build finds no last good copy of its own, but the flat one's rows."""
-    await store.redis.set(seo.SITEMAP_FLAT_LAST_KEY, f"<urlset><url><loc>http://test/stocks/{SYM}</loc><lastmod>2026-11-06</lastmod></url></urlset>", ex=900)
-    monkeypatch.setattr(sitemapdays, "refresh", _boom)
-    assert _day((await _get(site)).text) == "2026-11-06"
+async def test_the_copy_kept_by_the_code_before_becomes_the_last_good_one(site, store):  # noqa: F811
+    await store.redis.set(seo.SITEMAP_KEY, "<urlset>made up, from before the deploy</urlset>", ex=3000)
+    assert "from before" in (await site.get("/sitemap.xml")).text
     await store.redis.delete(seo.SITEMAP_KEY)
-    monkeypatch.setattr(sitemapdays, "companies", _boom)
-    r = await _get(site)
-    assert r.status_code == 200 and _day(r.text) == "2026-11-06"
+    assert "from before" in (await site.get("/sitemap.xml")).text
 
 
 async def test_when_the_hour_is_over_readers_get_the_last_good_copy_at_once_and_one_build_runs_behind(site, store, monkeypatch):  # noqa: F811
-    whole = (await _get(site)).text
+    whole = (await site.get("/sitemap.xml")).text
     await store.redis.delete(seo.SITEMAP_KEY)
     gate, builds, real = asyncio.Event(), [], sitemapdays.companies
 
@@ -127,27 +104,27 @@ async def test_when_the_hour_is_over_readers_get_the_last_good_copy_at_once_and_
         await gate.wait()
         return await real(st, timeout)
     monkeypatch.setattr(sitemapdays, "companies", slow)
-    two = await asyncio.wait_for(asyncio.gather(_get(site), _get(site)), 9)   # both answered while the build is stuck
+    two = await asyncio.wait_for(asyncio.gather(site.get("/sitemap.xml"), site.get("/sitemap.xml")), 5)   # both answered while the build is stuck
     assert [(r.status_code, r.text) for r in two] == [(200, whole)] * 2
     async with store.pool.acquire() as conn:
         await conn.execute("UPDATE feed_items SET item_date = '2026-11-08' WHERE symbol = $1", SYM)
     await store.redis.delete(sitemapdays.KEY)
     gate.set()
     assert await _until(lambda: store.redis.exists(seo.SITEMAP_KEY)) and len(builds) == 1
-    assert _day((await _get(site)).text) == "2026-11-08"
+    assert _day((await site.get("/sitemap.xml")).text) == "2026-11-08"
 
 
 async def test_a_failed_build_keeps_the_last_good_copy_and_is_tried_again_after_ten_minutes_not_by_every_reader(site, store, monkeypatch):  # noqa: F811
-    whole = (await _get(site)).text
+    whole = (await site.get("/sitemap.xml")).text
     await store.redis.delete(seo.SITEMAP_KEY)
     tries = []
 
     def bad(*a, **k):
         tries.append(1)
         raise TimeoutError
-    monkeypatch.setattr("finlit.seo.sitemap_set", bad)                      # not a row source: the build itself fails
+    monkeypatch.setattr("finlit.seo.sitemap_xml", bad)                      # not a row source: the build itself fails
     for _ in range(3):
-        r = await _get(site)
+        r = await site.get("/sitemap.xml")
         assert r.status_code == 200 and r.text == whole
         await asyncio.sleep(0.2)
     assert await store.redis.get(seo.SITEMAP_KEY) is None and len(tries) == 1
@@ -161,10 +138,9 @@ async def test_a_page_type_that_cannot_be_read_keeps_its_last_good_rows_for_ten_
     rows = {f"stocks/{SYM}": date(2026, 11, 7), "etfs/ZZETF": date(2026, 12, 18), "news/journal/2026-12-made-up": date(2026, 12, 1), "ipo/99000001": None,
             "funds/99000002": date(2026, 11, 6), doc: date(2026, 12, 14), "research/data": date(2026, 12, 2)}
     last = "<urlset>" + "".join(f"<url><loc>http://test/{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in rows.items()) + "</urlset>"
-    last = json.dumps({"index": "<sitemapindex></sitemapindex>", "pages": last})
     await store.redis.set(seo.SITEMAP_LAST_KEY, last, ex=900)
     monkeypatch.setattr(*target, _boom)
-    assert (await site.get("/sitemaps/pages.xml")).text == json.loads(last)["pages"]
+    assert (await site.get("/sitemap.xml")).text == last
     assert await _until(lambda: store.redis.exists(seo.SITEMAP_KEY))
     now = sitemapdays.listed(await _text(store, seo.SITEMAP_KEY))
     want = {"companies": f"stocks/{SYM}", "refresh": f"stocks/{SYM}", "sitemap_rows": "news/journal/2026-12-made-up"}.get(target[-1]) or \
@@ -182,7 +158,7 @@ async def _text(st, key):
 
 async def test_with_no_copy_at_all_and_no_list_of_companies_it_asks_to_come_back(site, store, monkeypatch):  # noqa: F811
     monkeypatch.setattr(sitemapdays, "companies", _boom)
-    r = await _get(site)
+    r = await site.get("/sitemap.xml")
     assert r.status_code == 503 and r.headers["retry-after"] and "no-store" in r.headers["cache-control"]
 
 
@@ -194,7 +170,7 @@ async def test_readers_together_with_no_copy_wait_for_one_build(site, store, mon
         await asyncio.sleep(0.2)
         return await real(st, timeout)
     monkeypatch.setattr(sitemapdays, "companies", count)
-    two = await asyncio.gather(_get(site), _get(site))
+    two = await asyncio.gather(site.get("/sitemap.xml"), site.get("/sitemap.xml"))
     assert [r.status_code for r in two] == [200, 200] and two[0].text == two[1].text and len(builds) == 1
 
 

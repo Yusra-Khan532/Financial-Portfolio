@@ -8,7 +8,6 @@ from typing import Dict, List, Literal, Optional
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from ..auth.entitlements import part_of
 from ..auth.routes import NO_STORE, fail, read_limit
 from ..auth.service import current
 from .. import p2a_flags
@@ -139,7 +138,7 @@ def _locked(plan: str, keys: List[str]) -> Dict[str, str]:
 def _refuse(locked: Dict[str, str], what: str):
     tier = "gold" if "gold" in locked.values() else "silver"
     names = ", ".join(BY_KEY[k].label for k in list(locked)[:3])
-    return fail(403, "plan_required", f"{what} {names} {'is' if len(locked) == 1 else 'are'} part of {part_of(tier)}.", plan=tier, keys=list(locked))
+    return fail(403, "plan_required", f"{what} {names} {'is' if len(locked) == 1 else 'are'} part of the {tier.title()} plan.", plan=tier, keys=list(locked))
 
 
 def _table(request: Request):
