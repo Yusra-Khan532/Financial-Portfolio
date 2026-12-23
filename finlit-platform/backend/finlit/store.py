@@ -646,6 +646,20 @@ class Store:
 
     # ------------------------------------------------------------ NSE classification (task #192, finlit/taxonomy.py)
 
+    # 23 Dec 2026 (for #899; A3-auto: TITAGARH, JWL, ORIRAIL "Railway Wagons" on 18 Dec, null after; taxonomy.VERSION 2 of 22 Dec placed every
+    # company again from stored data, and a company whose report had gone was placed from its screener row, one level up): a placement that is
+    # SHALLOWER than the stored one and agrees with it on every level it names never replaces it. The stored levels stay, with their source, note
+    # and date, until a source names a different basic industry or a different level above it. Fixed SQL (code constants only).
+    _DEPTH_NEW = ("((EXCLUDED.macro_sector IS NOT NULL)::int + (EXCLUDED.sector IS NOT NULL)::int + (EXCLUDED.industry IS NOT NULL)::int "
+                  "+ (EXCLUDED.basic_industry IS NOT NULL)::int)")
+    _DEPTH_OLD = ("((company_classification.macro_sector IS NOT NULL)::int + (company_classification.sector IS NOT NULL)::int "
+                  "+ (company_classification.industry IS NOT NULL)::int + (company_classification.basic_industry IS NOT NULL)::int)")
+    KEEP_KNOWN = (f"({_DEPTH_NEW} < {_DEPTH_OLD} "
+                  "AND (EXCLUDED.macro_sector IS NULL OR EXCLUDED.macro_sector = company_classification.macro_sector) "
+                  "AND (EXCLUDED.sector IS NULL OR EXCLUDED.sector = company_classification.sector) "
+                  "AND (EXCLUDED.industry IS NULL OR EXCLUDED.industry = company_classification.industry) "
+                  "AND (EXCLUDED.basic_industry IS NULL OR EXCLUDED.basic_industry = company_classification.basic_industry))")
+
     async def _classify(self, conn, items: List[tuple], only_new: bool = False) -> int:
         """Place each (symbol, basic, industry, sector, macro) in NSE's four levels and store it with the company's ISIN. Only full report builds
         and classify_all() call this; a quote patch never does. With only_new, a company already placed keeps its place (a score-only save knows
@@ -666,9 +680,16 @@ class Store:
                ON CONFLICT (symbol) DO NOTHING""" if only_new else
             """INSERT INTO company_classification(symbol, isin, macro_sector, sector, industry, basic_industry, source, note, rule_version, updated_at)
                VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, now())
-               ON CONFLICT (symbol) DO UPDATE SET isin = COALESCE(EXCLUDED.isin, company_classification.isin), macro_sector = EXCLUDED.macro_sector,
-                 sector = EXCLUDED.sector, industry = EXCLUDED.industry, basic_industry = EXCLUDED.basic_industry, source = EXCLUDED.source,
-                 note = EXCLUDED.note, rule_version = EXCLUDED.rule_version, updated_at = now()""", rows)
+               ON CONFLICT (symbol) DO UPDATE SET isin = COALESCE(EXCLUDED.isin, company_classification.isin),
+                 macro_sector = CASE WHEN {keep} THEN company_classification.macro_sector ELSE EXCLUDED.macro_sector END,
+                 sector = CASE WHEN {keep} THEN company_classification.sector ELSE EXCLUDED.sector END,
+                 industry = CASE WHEN {keep} THEN company_classification.industry ELSE EXCLUDED.industry END,
+                 basic_industry = CASE WHEN {keep} THEN company_classification.basic_industry ELSE EXCLUDED.basic_industry END,
+                 source = CASE WHEN {keep} THEN company_classification.source ELSE EXCLUDED.source END,
+                 note = CASE WHEN {keep} THEN company_classification.note ELSE EXCLUDED.note END,
+                 rule_version = EXCLUDED.rule_version,
+                 updated_at = CASE WHEN {keep} THEN company_classification.updated_at ELSE now() END""".format(keep=self.KEEP_KNOWN),  # nosec B608 - code constants only
+            rows)
         return len(rows)
 
     async def classify_all(self, force: bool = False) -> Dict[str, int]:
@@ -689,12 +710,44 @@ class Store:
                                       ORDER BY (s.statement = 'consolidated') DESC LIMIT 1) sc ON true
                    LEFT JOIN company_classification k ON k.symbol = c.symbol
                    WHERE $1 OR k.symbol IS NULL OR k.rule_version < $2""", force, taxonomy.VERSION)
+            # 23 Dec 2026 (for #899; A3-auto: TITAGARH, JWL, ORIRAIL lost "Railway Wagons"): a company with no stored report has no sub-industry
+            # in its screener row; the FinEdge capture keeps every company's profile answer (5,862 of 5,887 on 23 Dec), so its fields are read there
+            captured = await self._captured_profiles(conn, [r["symbol"] for r in rows if not r["basic"]])
+            items = []
+            for r in rows:
+                cap = captured.get(r["symbol"]) or {}
+                items.append((r["symbol"], r["basic"] or cap.get("subIndustry"), r["industry"] or cap.get("industry"), r["sector"] or cap.get("sector"),
+                              r["macro"] or cap.get("macroSector")))
             done = 0
-            for i in range(0, len(rows), 500):
+            for i in range(0, len(items), 500):
                 async with conn.transaction():
-                    done += await self._classify(conn, [(r["symbol"], r["basic"], r["industry"], r["sector"], r["macro"]) for r in rows[i:i + 500]])
+                    done += await self._classify(conn, items[i:i + 500])
             by = await conn.fetch("SELECT COALESCE(source, 'not_classified') AS k, count(*) AS n FROM company_classification GROUP BY 1")
         return {"placed": done, **{r["k"]: r["n"] for r in by}}
+
+    async def _captured_profiles(self, conn, symbols: List[str]) -> Dict[str, dict]:
+        """23 Dec 2026 (for #899): the newest answered company profile the FinEdge capture holds for each of `symbols` (finedge_raw), read as the
+        report reads it (normalize.market.profile): symbol -> its fields. Never raises: an unreadable answer is skipped."""
+        if not symbols:
+            return {}
+        import gzip
+        from .normalize import market
+        out: Dict[str, dict] = {}
+        try:
+            rows = await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body_gz FROM finedge_raw WHERE endpoint = 'company-profile' AND http_status = 200 "
+                                    "AND symbol = ANY($1::text[]) ORDER BY symbol, fetched_at DESC", [s.upper() for s in symbols])
+        except Exception:
+            log.exception("classification: the captured company profiles could not be read; placed from stored data alone")
+            return out
+        for r in rows:
+            try:
+                body = json.loads(gzip.decompress(bytes(r["body_gz"])))
+                if isinstance(body, list):
+                    body = body[0] if body and isinstance(body[0], dict) else {}
+                out[r["symbol"]] = market.profile(body)
+            except Exception:   # nosec B112 - one unreadable answer never stops the placement of the others
+                continue
+        return out
 
     async def classification(self, symbol: str) -> Optional[dict]:
         async with self.pool.acquire() as conn:
@@ -985,11 +1038,24 @@ class Store:
             row = await conn.fetchrow("SELECT * FROM companies WHERE symbol = $1", symbol.upper())
         return dict(row) if row else None
 
+    async def timed_out(self, statement: str, symbols: Sequence[str]) -> set:
+        """23 Dec 2026 (for #899): of `symbols`, those whose LAST ingest run was cut at ingest-all's per-company cap (errors.error "timed out
+        after ..."): the next run gives them worker.INGEST_COMPANY_TIMEOUT_LONG_S."""
+        if not symbols:
+            return set()
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT s.symbol FROM unnest($2::text[]) AS s(symbol) CROSS JOIN LATERAL (SELECT errors FROM ingest_runs x WHERE x.symbol = s.symbol "
+                "AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) la WHERE la.errors ->> 'error' LIKE 'timed out after %'",
+                statement, [x.upper() for x in symbols])
+        return {r["symbol"] for r in rows}
+
     async def log_run(self, symbol: str, statement: str, status: str, calls: int, duration_ms: int, errors: dict):
         async with self.pool.acquire() as conn:
             await conn.execute(
-                """INSERT INTO ingest_runs(symbol, statement, status, calls, duration_ms, errors, finished_at)
-                   VALUES($1, $2, $3, $4, $5, $6::jsonb, now())""",
+                # 23 Dec 2026 (for #899): started_at is the run's start (finished_at less its duration), not the moment the row is written
+                """INSERT INTO ingest_runs(symbol, statement, status, calls, duration_ms, errors, started_at, finished_at)
+                   VALUES($1, $2, $3, $4, $5, $6::jsonb, now() - make_interval(secs => $5::int / 1000.0), now())""",
                 symbol.upper(), statement, status, calls, duration_ms, json.dumps(errors))
 
     # ------------------------------------------------------------ queue
@@ -1366,8 +1432,9 @@ class Store:
     PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
-        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
-        "report". Never raises for the report part (logged; the other two still hold)."""
+        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results",
+        "report", "cited" (23 Dec 2026: a live deep report links it) or "no-copy". Never raises for the report or cited parts (logged; the others
+        still hold)."""
         if not symbols:
             return {}
         mcap = self.PRUNE_KEEP_MCAP_CR if keep_mcap_cr is None else keep_mcap_cr
@@ -1397,6 +1464,18 @@ class Store:
                         kept.setdefault(sym, "report")
             except Exception:
                 log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            # 23 Dec 2026 (for #899; the coordinator: NEOGEN, RANEHOLDIN, MANIPALHOS and VINATIORGA built "ok" and then gone): a company a live deep
+            # report cites (learn/cited.py) is kept too; the rebuild order takes it first (pending_symbols first=), so dropping it undid that work
+            try:
+                from .learn import cited
+                links = set(await cited.live_cited(conn, timeout=timeout or 30))
+                for sym in rest:
+                    if sym in links:
+                        kept.setdefault(sym, "cited")
+            except Exception:
+                log.exception("prune guard: the companies the deep reports cite could not be read; the other reasons still hold")
         rest = [s for s in symbols if s not in kept]
         if rest:
             # 22 Dec 2026 (for #899, the owner's rule "no delete without a verified copy", the coordinator after the 21 Dec prune): a company's stored

@@ -14,9 +14,14 @@ When the server does not answer (23 Dec 2026: 1.5 minutes without the site durin
 Cloudflare to use a copy that is past its five minutes, so a kept page failed with the server. Cloudflare reads its own header first, ignores
 Cache-Control when that one is there, and does not pass it on to browsers; EDGE says what Cloudflare may do with an older copy, for a limited time.
 Because it wins over `private`, it must never be on any other answer: only SharedCacheGuard writes it. Sources: docs/launch-readiness/EDGE-CACHE.md.
+
+The figures behind a page (task #720). API_ROUTES is the whole list of /api addresses Cloudflare may keep, for a minute and nothing older. Every other
+/api answer tells Cloudflare "no-store" in that same header, also the many that say `public` for browsers: nobody has checked those for a shared cache.
+By itself this changes nothing: Cloudflare keeps no /api answer until the owner adds a second cache rule, and browsers never see the header.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, List, Tuple
 
 from . import seo
@@ -31,6 +36,20 @@ BEHIND_SECONDS = 600
 ERROR_SECONDS = 3600
 EDGE_HEADER = b"cloudflare-cdn-cache-control"
 EDGE = f"public, max-age={EDGE_SECONDS}, stale-while-revalidate={BEHIND_SECONDS}, stale-if-error={ERROR_SECONDS}"
+# /api answers that are the same for everyone, by address and exact query (task #720). An address belongs here only when its route never looks at who
+# is asking: tests/test_edge_api_720.py calls each one with the member lookup and the cookies set to fail. No prices: /api/search/live is left out.
+# /leadership looks for an administrator while its switch is off, and then answers `private`, which keeps it out (see _kept_api).
+API_SECONDS = 60
+_SYMBOL = r"[A-Za-z0-9&_\-]{1,24}"          # no dot: an address with a dot is outside both cache rules
+API_ROUTES: Tuple[Tuple[Any, bytes], ...] = tuple((re.compile(rx), q) for rx, q in (
+    (rf"/api/stocks/{_SYMBOL}/(?:answers|financials|trading|leadership|milestones|ownership-insights)", b""),
+    (r"/api/stocks/search-index", b""),
+    (rf"/api/taxonomy/company/{_SYMBOL}", b""),
+    (rf"/api/batch/stocks/{_SYMBOL}/sections", b"names=events,ownership"),
+    (r"/api/mf/[0-9]{1,7}(?:/facts|/portfolio|/aum-watch|/ai-swot)?", b""),
+))
+API_EDGE = f"public, max-age={API_SECONDS}, stale-if-error=0"     # without the last part Cloudflare may show an older copy after an error, for as long as it has one
+API_NEVER = "no-store"
 # Never in a shared cache. The browser may hold the page for Back and Forward, but asks before using it again: the HTML has nothing personal in it.
 PRIVATE = "private, no-cache"
 NEVER = "private, no-store"        # an answer that sets a cookie: not even in the browser
@@ -74,6 +93,22 @@ def _kept_page(scope: dict, message: dict, headers: List[Tuple[bytes, bytes]]) -
             and b"set-cookie" not in names and b"x-robots-tag" not in names)
 
 
+def api_route(path: str, query: bytes) -> bool:
+    """An /api address on the list. `path` decoded, `query` as sent."""
+    return any(rx.fullmatch(path) and query == q for rx, q in API_ROUTES)
+
+
+def _kept_api(scope: dict, path: str, message: dict, headers: List[Tuple[bytes, bytes]]) -> bool:
+    """An answer on the list, to a request with nothing of a person in it, that the route itself calls public. A 304 counts: it is how the server tells
+    Cloudflare that its copy is still right."""
+    asked = {k.lower() for k, _ in scope.get("headers") or ()}
+    names = [k.lower() for k, _ in headers]
+    cache = [v.lower() for k, v in headers if k.lower() == b"cache-control"]
+    return (message.get("status") in (200, 304) and scope.get("method") in ("GET", "HEAD") and api_route(path, scope.get("query_string") or b"")
+            and not asked & {b"cookie", b"authorization", b"origin"} and b"set-cookie" not in names
+            and len(cache) == 1 and cache[0].startswith(b"public"))
+
+
 def _public(value: bytes) -> bool:
     v = value.lower()
     return b"public" in v or b"s-maxage" in v
@@ -81,7 +116,8 @@ def _public(value: bytes) -> bool:
 
 class SharedCacheGuard:
     """Pure ASGI middleware: turns `public` into `private, no-store` on an answer that sets a cookie, and into `private, no-cache` on
-    HTML answered to a signed-in request. Then EDGE goes on a kept page, and any header of that kind comes off every other answer."""
+    HTML answered to a signed-in request. Then EDGE goes on a kept page, API_EDGE on a listed /api answer and API_NEVER on
+    every other one, and any header of that kind comes off all the rest."""
 
     def __init__(self, app: Any) -> None:
         self.app = app
@@ -90,6 +126,8 @@ class SharedCacheGuard:
         if scope.get("type") != "http":
             return await self.app(scope, receive, send)
         signed = _signed(scope.get("headers") or ())
+        path = scope.get("path") or ""                       # read now: a retired symbol's address is rewritten further in
+        api = path.startswith("/api/") and "." not in path     # a file (a logo) is kept by its ending, as before
 
         async def guarded(message: dict) -> None:
             if message.get("type") == "http.response.start":
@@ -103,6 +141,8 @@ class SharedCacheGuard:
                 headers = [(k, v) for k, v in headers if k.lower() not in (EDGE_HEADER, b"cdn-cache-control")]
                 if not signed and _kept_page(scope, message, headers):
                     headers.append((EDGE_HEADER, EDGE.encode()))
+                elif api:
+                    headers.append((EDGE_HEADER, (API_EDGE if _kept_api(scope, path, message, headers) else API_NEVER).encode()))
                 message = {**message, "headers": headers}
             await send(message)
 

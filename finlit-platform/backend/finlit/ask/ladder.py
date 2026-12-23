@@ -2501,12 +2501,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         jobs.insert(0, ("get_sector_history", dict(turn), turns()))
 
     async def pieces() -> Dict[str, Any]:
-        got = None
+        got = opened = None
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
-            got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
-            if (got or {}).get("pieces"):
-                search_args["industry_doc"] = doc       # read for the industry the question names (no_model: not for the on-topic guard)
-        if not (got or {}).get("pieces"):
+            # AI-CONTENT (23 Dec 2026, h2h M6-14): a Learn answer written for this very question (a concept doc's FAQ whose heading is the
+            # member's question, word for word) comes before the industry doc: "Which Indian pharma companies received USFDA warning letters
+            # ...?" names pharma, and the Pharmaceuticals doc's pieces, none on warning letters, hid the USFDA doc's answer. Both reads run
+            # together (OWN-AI's review: a slow second read must not lose the doc's pieces at `until`), and the choice is made before the
+            # marker: industry_doc is set only when the doc's own pieces are kept, so open-search pieces always go through the on-topic guard
+            doc_read, open_read = await asyncio.gather(
+                gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES}),
+                gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES}), return_exceptions=True)
+            opened = open_read if isinstance(open_read, dict) else None
+            if any(written_for(p, question) for p in (opened or {}).get("pieces") or []):
+                got = opened
+            else:
+                got = doc_read if isinstance(doc_read, dict) else None
+                if (got or {}).get("pieces"):
+                    search_args["industry_doc"] = doc       # read for the industry the question names (no_model: not for the on-topic guard)
+                else:
+                    got = opened    # the doc had nothing: the open read already made is the open search (a doc is set only with no company named)
+        if not (got or {}).get("pieces") and not (doc and opened is not None):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
     topics = section_topics(question) if not named else []
@@ -2548,6 +2562,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
             if isinstance(r, dict) and not r.get("error"):
                 out.append((name, args, r.get("text")))
     return out
+
+
+def written_for(piece: Any, question: str) -> bool:
+    """A Learn piece written as the answer to this question: a FAQ whose heading is the question, word for word (case and spacing aside). Pure: tested."""
+    def norm(x: Any) -> str:
+        return " ".join(str(x or "").lower().split()).rstrip("?").strip()
+    return isinstance(piece, dict) and bool(norm(question)) and norm(piece.get("heading")) == norm(question)
 
 
 def engine_of(rung: str) -> str:

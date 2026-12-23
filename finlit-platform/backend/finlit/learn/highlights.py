@@ -9,7 +9,8 @@ Five to seven figures (eight in a bank box, with its net interest income), each 
     five quarters, each against the same quarter a year earlier; for banks, also their combined net interest income (interest earned less
     interest expended) over the same banks and quarters, with any bank left out named (M6-07, 23 Dec 2026: a bank box may then hold eight).
 A figure a store does not hold is left out; while the night's facts are missing, the median 1-year return fills the fifth place; the box needs at least five, else it is not shown (the written Key highlights section stays the
-report's summary). Describes, never advises.
+report's summary). A group of 1 to 4 listed companies (the coordinator, 23 Dec 2026) gets a box of 3 figures or more, with only what such a group
+really has: no five-largest share, no "how many rose" count (its median return instead), and for one company its own P/E and return. Describes, never advises.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from . import figures, measures, pack
 log = logging.getLogger(__name__)
 
 MIN_ITEMS, MAX_ITEMS = 5, 7
+SMALL_GROUP, SMALL_MIN_ITEMS = 4, 3   # a group of 1 to 4 listed companies: a box of 3 figures or more (the coordinator, 23 Dec 2026)
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 SRC_VALUE = figures.SOURCE
 SRC_RESULTS = "FinLit data: each company's quarterly results as filed with the exchanges (consolidated where filed)"
@@ -72,9 +74,12 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
         items.append({"key": key, "label": label, "value": value, "period": period, "source": source})
 
     n, total = g.get("companies"), _n(g.get("total_value_cr"))
+    small = bool(n) and n <= SMALL_GROUP          # 1 to 4 companies: only the figures such a group really has
+    one = n == 1
     if n and total:
-        add("size", "Listed companies and their market value", f"{n} companies, ₹{figures.inr(total)} Cr", prices, SRC_VALUE)
-    if _n(g.get("top5_share_pct")) is not None:
+        add("size", "Listed company and its market value" if one else "Listed companies and their market value",
+            f"{n} {'company' if one else 'companies'}, ₹{figures.inr(total)} Cr", prices, SRC_VALUE)
+    if _n(g.get("top5_share_pct")) is not None and not small:      # with five or fewer, the five largest hold it all: says nothing
         add("top5", "Share of that value with the five largest", f"{_n(g['top5_share_pct']):.1f}%", prices, SRC_VALUE)
 
     qs = (facts or {}).get("quarter_sums") or {}
@@ -87,15 +92,19 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
             if len(v) == 5 and _n(v[-1]) is not None:
                 yoy = _pct(_n(v[-1]), _n(v[0]))
                 value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
-                add(key, label, value, f"{quarter_words(qp[-1])}, the {k} largest with five quarters of results", SRC_RESULTS)
+                who = ("its results" if k == 1 else f"the {k} companies with five quarters of results") if small else f"the {k} largest with five quarters of results"
+                add(key, label, value, f"{quarter_words(qp[-1])}, {who}", SRC_RESULTS)
             if key == "revenue" and lender == "all":
                 nii_line(qs, qp, k, add)
 
     pe, with_pe = _n(g.get("median_pe_ttm")), g.get("with_pe_ttm")
     if pe is not None and with_pe:
-        add("pe", "Median P/E (last four quarters' profit attributable to shareholders)", f"{pe:.1f}×", f"{prices}, {with_pe} companies with four quarters and a profit", SRC_VALUE)
+        if with_pe == 1 and one:
+            add("pe", "P/E (last four quarters' profit attributable to shareholders)", f"{pe:.1f}×", f"{prices}, its last four quarters", SRC_VALUE)
+        else:
+            add("pe", "Median P/E (last four quarters' profit attributable to shareholders)", f"{pe:.1f}×", f"{prices}, {with_pe} companies with four quarters and a profit", SRC_VALUE)
     rose, of = g.get("rose_1y"), g.get("with_return_1y")
-    if rose is not None and of:
+    if rose is not None and of and not small:      # "1 of 3 rose" says little of so few: their median return below instead
         add("rose", "Companies whose share price rose over the past year", f"{rose} of {of}", f"Year to {on}, companies worth ₹100 Cr or more" if on else "Past year", SRC_VALUE)
     below, with_pb = g.get("below_book"), g.get("with_pb")
     if lender and below is not None and with_pb:
@@ -103,11 +112,14 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
     # launch check, 21 Dec 2026: a report whose nightly facts are not worked out yet has no quarter lines, so a non-lender had 4 figures and no
     # box; the group's median 1-year share-price return (the same night's figures) fills the fifth place only then
     med = _n(g.get("median_return_1y"))
-    if len(items) < MIN_ITEMS and med is not None and of:
-        add("median_ret", "Median share-price return over the past year", _signed(med),
-            f"Year to {on}, the {of} companies worth ₹100 Cr or more with a year of prices" if on else "Past year", SRC_VALUE)
+    if (small or len(items) < MIN_ITEMS) and med is not None and of:
+        if one:
+            add("median_ret", "Share-price return over the past year", _signed(med), f"Year to {on}" if on else "Past year", SRC_VALUE)
+        else:
+            add("median_ret", "Median share-price return over the past year", _signed(med),
+                f"Year to {on}, the {of} companies worth ₹100 Cr or more with a year of prices" if on else "Past year", SRC_VALUE)
     cap = MAX_ITEMS + 1 if any(i["key"] == "nii" for i in items) else MAX_ITEMS   # a bank box keeps its below-book line beside its NII
-    return items[:cap] if len(items) >= MIN_ITEMS else []
+    return items[:cap] if len(items) >= (SMALL_MIN_ITEMS if small else MIN_ITEMS) else []
 
 
 def nii_line(qs: Dict[str, Any], qp: List[str], k: Any, add) -> None:

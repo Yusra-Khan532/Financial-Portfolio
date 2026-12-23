@@ -1,0 +1,135 @@
+{
+ "doc_id": "B62",
+ "path": "/learn/economy/esg-ratings-why-providers-differ",
+ "title": "ESG ratings: why two providers give different scores",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "Why ESG ratings of the same company differ between providers, and what SEBI does and does not set for ESG rating providers in India.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI FAQs on ESG rating providers</b>, Jan 2025</span><span>Next release <b>When SEBI amends the rules</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "ESG rating": "A score or rating of a company's environmental, social and governance performance or risks.",
+  "ESG Rating Provider": "A firm registered with SEBI to issue ESG ratings in India (an ERP).",
+  "BRSR Core": "A set of key ESG figures in a listed company's Business Responsibility and Sustainability Report that a third party assures.",
+  "Weightage": "How much each factor counts in the final score."
+ },
+ "questions": [
+  "Why do two ESG rating agencies give the same company very different scores?",
+  "What is a Core ESG Rating?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Why do two ESG rating agencies give the same company very different scores?",
+   "a": "Each provider picks its own factors, weights and data; SEBI prescribes no methodology and set no weights, asking for disclosure instead.",
+   "src": "From ESG ratings › Why scores differ · SEBI"
+  },
+  {
+   "q": "What is a Core ESG Rating?",
+   "a": "A rating based only on third-party assured data, drawing on the BRSR Core of India's 1,000 largest listed companies.",
+   "src": "From ESG ratings › What SEBI sets · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "ESG rating agencies give the same company different scores because each chooses its own factors, weights and data; SEBI asks for disclosure, not one method.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Methodology</small><b>Each provider's own</b><span>SEBI · 2023</span></div><div class=\"kd-tile\"><small>Factor weights</small><b>Not prescribed</b><span>SEBI · 2023</span></div><div class=\"kd-tile\"><small>Minimum parameters</small><b>14 E, S, G</b><span>SEBI · 2023</span></div><div class=\"kd-tile\"><small>Core ESG Rating</small><b>Assured data only</b><span>SEBI · 2025</span></div><div class=\"kd-tile\"><small>Score updates</small><b>Website, 10 days</b><span>SEBI · 2025</span></div><div class=\"kd-tile\"><small>ESG ratings in FinLit</small><b>Not held</b><span>FinLit</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 47
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Why scores differ",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two ESG rating agencies' scores for the same company differ in four places: what they measure, the weights, the data and the judgement applied.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where two providers can differ</th><th>What SEBI says</th></tr></thead><tbody><tr><td>Which factors they measure</td><td>A minimum of 14 India-specific E, S, G parameters; providers can assess more (memorandum, para 5.1.3.4)</td></tr><tr><td>The <span class=\"kd-term\">Weightage</span><button type=\"button\" class=\"kd-i\" data-g=\"Weightage\" aria-label=\"What is Weightage?\">i</button> of each factor</td><td>Not set: asked to prescribe weightages, SEBI did not, as \"the Board does not prescribe rating methodologies\" (para 5.1.3.3)</td></tr><tr><td>The data used</td><td>A Core ESG Rating uses only third-party assured data; other ratings may use more (FAQ Q11)</td></tr><tr><td>Rules or judgement</td><td>Both rule-based scores and ratings with judgement count as ESG ratings (FAQ Q5)</td></tr><tr><td>Indian or international frame</td><td>Providers may offer ratings on international frameworks too (FAQ Q10)</td></tr></tbody></table></div><p>Sources: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/meetingfiles/apr-2023/1681703013916_1.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>, SEBI board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, Apr 2023; <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/jan-2025/1737114577492.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>, SEBI, FAQs on ESG Rating Providers, Jan 2025.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 128
+  },
+  {
+   "no": 3,
+   "key": "sebi",
+   "title": "What SEBI sets",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An <span class=\"kd-term\">ESG Rating Provider</span><button type=\"button\" class=\"kd-i\" data-g=\"ESG Rating Provider\" aria-label=\"What is ESG Rating Provider?\">i</button> serving Indian users on Indian securities registers with SEBI, publishes its ratings and offers a Core ESG Rating on assured data.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rules for ESG rating providers (SEBI, FAQs on ESG Rating Providers, Jan 2025)</th><th>Q</th></tr></thead><tbody><tr><td>Providers rating Indian securities for users in India register with SEBI; an overseas provider does so through a local company</td><td>6, 7</td></tr><tr><td>Final ratings are published on the provider's website; score updates within 10 days</td><td>13</td></tr><tr><td>The rationale names the main factors that drive a rating (the 80/20 principle)</td><td>1</td></tr><tr><td>A Core ESG Rating rests on third-party assured data, from the <span class=\"kd-term\">BRSR Core</span><button type=\"button\" class=\"kd-i\" data-g=\"BRSR Core\" aria-label=\"What is BRSR Core?\">i</button> of the 1,000 largest listed companies, assured over four years from FY 2023-24</td><td>11</td></tr></tbody></table></div><p>An <span class=\"kd-term\">ESG rating</span><button type=\"button\" class=\"kd-i\" data-g=\"ESG rating\" aria-label=\"What is ESG rating?\">i</button> from a registered provider is therefore comparable on its disclosed method, not on a common scale. FinLit does not hold ESG ratings.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 118
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read two ratings",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "To compare two ratings, read each provider's disclosed methodology and rationale, and check whether either is a Core ESG Rating.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>The rating rationale</td><td>Which factors moved the score</td></tr><tr><td>Factor weights</td><td>What the provider counts most</td></tr><tr><td>Core or not</td><td>Whether the data was assured</td></tr><tr><td>Date of the score</td><td>Updates come within 10 days</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 37
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about ESG ratings and why they differ.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do two ESG rating agencies give the same company very different scores?</summary><div><p>Because each provider chooses what to measure, how much weight to give it and which data to trust, and no rule makes them choose alike. SEBI does not prescribe ESG rating methodologies, and it declined to set the weights of the factors when asked; it sets a minimum of India-specific parameters and asks for disclosure instead (SEBI board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, Apr 2023, para 5.1.3.3). Providers can add their own parameters, use rule-based scores or judgement, and offer ratings on international frameworks alongside Indian ones (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q5 and Q10). A score built on a company's own reported figures can also differ from one built on figures checked by a third party, which is what SEBI's Core ESG Rating uses (Q11).</p></div></details><details class=\"kd-dd\"><summary>What is a Core ESG Rating?</summary><div><p>A Core ESG Rating is one that SEBI-registered ESG rating providers base only on third-party assured data, drawing on the BRSR Core that India's 1,000 largest listed companies must have assured over a four-year glide path from FY 2023-24 (SEBI, FAQs on ESG Rating Providers, Jan 2025, Q11).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 200
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rules are SEBI's, from its FAQs on ESG rating providers and its 2023 board memorandum, each dated.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/jan-2025/1737114577492.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: FAQs on ESG Rating Providers (ERPs), Jan 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/meetingfiles/apr-2023/1681703013916_1.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Board memorandum, Balanced Framework for ESG Disclosures, Ratings and Investing, posted Apr 2023, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 33
+  }
+ ]
+}
