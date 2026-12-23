@@ -428,7 +428,7 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
             if company_timeout_s is None:
                 return await ingest_one(client, store, symbol, statement, slim=slim)
             cap = company_timeout_s
-            calls_before, t0 = client.calls, time.perf_counter()
+            calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
             try:
                 return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
             except asyncio.TimeoutError:
@@ -438,7 +438,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
                 log.warning("%s: no answer within %g s, tried again next run", symbol, cap)
                 errors = {"error": reason}
                 try:
-                    await store.log_run(symbol, statement, "failed", client.calls - calls_before, int((time.perf_counter() - t0) * 1000), errors)
+                    await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
+                                        errors)
                 except Exception:   # the run's row is a record; never a reason to stop the batch
                     log.exception("ingest %s: the timed-out run's row was not written", symbol)
                 return {"symbol": symbol, "status": "failed", "error": reason, "errors": errors}
