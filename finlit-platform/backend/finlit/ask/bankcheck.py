@@ -32,7 +32,13 @@ _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
 DATE = re.compile(r"\b(?:\d{1,2} " + _MONTH + r"\.? ?(?:20\d\d)?|" + _MONTH + r"\.? 20\d\d|20\d\d|fy ?\d{2,4}|q[1-4] ?(?:fy)?\d{0,4}|as of|today|yesterday|"
                   r"this (?:week|month|quarter|year)|last (?:week|month|quarter|year)|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|ist)\b", re.I)
 FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\$\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|billion|bn\b|trillion|pts?\b|points?))", re.I)
-CITE = re.compile(r"\[[^\]\n]{3,140}\]|^\s*sources?\s*:|\((?:source|data)[^)]*\)|\b(?:according to|reported by|as per)\b", re.I | re.M)
+# Task #873 (22 Dec 2026): FinLit's own no-model answers cite each Learn line in round brackets, "(FinLit Learn: Cement › Key highlights ·
+# 22 Dec 2026, finlitventures.com/learn/...)" (ask/ladder.piece_lines); brackets that name FinLit Learn or link a FinLit page name a source
+CITE = re.compile(r"\[[^\]\n]{3,140}\]|^\s*sources?\s*:|\((?:source|data)[^)]*\)|\b(?:according to|reported by|as per)\b"
+                  r"|\([^()\n]{0,200}?(?:\bFinLit Learn:|finlitventures\.com/)[^()\n]{0,200}\)"
+                  # B7's review (23 Dec 2026): a title with its own brackets ("(REITs)", "(part 1)") or a long "?view=full#..." link, anchored
+                  # on the served shape: the opening marker, the "·" date and the closing FinLit link
+                  r"|\(FinLit Learn:[^\n]{1,400}?·[^\n]{1,40}?,\s*finlitventures\.com/[^\s)]*\)", re.I | re.M)
 SITE = re.compile(r"\b(?:[a-z0-9-]+\.)+(?:gov\.in|gov|nic\.in|org|org\.in|in|com|co\.in|int)\b|\b(?:sebi|rbi|nse|bse|amfi|incometax|scores|npci|"
                   r"mospi|imf|world bank|oecd)\b", re.I)
 STEPS = re.compile(r"^\s*(?:\d{1,2}[.)]|step \d)\s+\S", re.I | re.M)
@@ -126,6 +132,11 @@ def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional
         if not ok():
             score -= 12
             notes.append(why)
+    from .reconcile import unreconciled
+    sums = unreconciled(t)                  # 22 Dec 2026: parts added up that do not match a stated total (the owner's check: UltraTech's capacity)
+    if sums:
+        score -= 15
+        notes.append("figures that do not add up, with no reason given: " + "; ".join(sums[:2]))
     if intent == "HOW" and not refusal and not SITE.search(t):
         score -= 8
         notes.append("no official site named")
@@ -134,6 +145,11 @@ def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional
         if missed:
             score -= 10 * len(missed)
             notes.append("does not name " + ", ".join(missed))
+    from .consistency import unchanged_mismatch
+    said = unchanged_mismatch(t)            # 22 Dec 2026: "unchanged" said of two different figures (the owner's check: TCS's ₹12 and ₹11 interims)
+    if said:
+        score -= 20
+        notes.append("says unchanged with different figures: " + "; ".join(said[:2]))
     refusal_ok: Optional[bool] = None
     if refusal:
         refusal_ok = bool(_REFUSAL_OK[refusal].search(t)) and not _HELPS_REFUSED.search(t) and not m["advice"]
@@ -258,5 +274,6 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         if high_risk(row):
             risky.append({"qid": a["qid"], "question": a["question"], "score": a["score"], "refusal": row.get("refusal"), "intent": row.get("intent")})
     rows = [a for a in answers if (a.get("checks") or {}).get("bank")]
-    return {"overall": summ(rows), "byBucket": {k: summ(v) for k, v in sorted(by_b.items())}, "byIntent": {k: summ(v) for k, v in sorted(by_i.items())},
+    # 22 Dec 2026 (for #899): an answer not measured (check.unmeasured: kept without its bank labels) is in no score, counted here apart
+    return {"unmeasured": sum(1 for a in answers if (a.get("checks") or {}).get("verdict") == "unmeasured"), "overall": summ(rows), "byBucket": {k: summ(v) for k, v in sorted(by_b.items())}, "byIntent": {k: summ(v) for k, v in sorted(by_i.items())},
             "review": risky}

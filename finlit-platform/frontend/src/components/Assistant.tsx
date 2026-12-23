@@ -13,7 +13,8 @@ import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbac
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
-import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
+import { AskChart } from "./AskChart";
+import { ProviderPageNote } from "./ProviderMark";   // task #923   // task #779 (D17): charts from the figures the answer read
 import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
 import { AskActionCard, AskClarifyChips } from "./AskActionCard";   // task #775 (D16): actions from chat and asking back
 import { isChatCommand, safeAction, safeClarify, type AskAction, type AskClarify } from "../lib/askActions";
@@ -30,6 +31,7 @@ import {
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
 import { writtenAnswersInPlan } from "../lib/askPlan";
+import { aiQuestionsText } from "../lib/planLimits";   // task #875: the enforced figures, one source
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
 import { AskChatItem } from "./AskChatMenu";
 import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
@@ -269,13 +271,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const qc = useQueryClient();
   const quota = useAskQuota(open);
   const qd = quota.data;
-  const aiOn = !!qd?.enabled;                                   // written answers are switched on (ANTHROPIC_API_KEY on the server)
+  // OWN-AI PR0 (22 Dec 2026): FinLit answers a typed question with or without an outside key ("answers"; with none, from its own data), so the
+  // question is sent either way; only an older server that says neither keeps the listed questions
+  const aiOn = !!(qd?.enabled || qd?.answers);
   const aiPlan = aiOn && (!user || quota.data?.limit === 0);           // a visitor or a Basic member: written answers are part of Silver and Gold
   // Task #621 (rework): a member whose plan has written answers (landing/goliveData.js) is never put in the Free listed-questions mode only because
   // the month's count is still loading or could not be read (a slow or restarting server): their own question goes to the server, which answers an
   // advice question with the fixed reply (never counted) and, with the month used up, says so with the day it renews. Only a count that says
   // written answers are switched off keeps the listed questions.
-  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && qd?.enabled !== false;
+  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && (qd?.enabled !== false || !!qd?.answers);
   const aiReady = (aiOn && !!user && (quota.data?.left ?? 0) > 0) || (aiPaid && !(qd && qd.left !== undefined && qd.left <= 0));   // questions left (or not yet known)
   const aiSend = aiReady || aiPaid;                                     // a typed question not listed goes to the server
   // task #827 (FinLit AI E1): with the Console switch on, a visitor's or Free member's own question gets an answer card (no model) before the listed
@@ -470,7 +474,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
-      setMsgs((m) => [...m, { role: "assistant", content: "Written answers to your own questions are part of the combined plan (60 a month), Gold (100 a month) and Platinum (300 a month). The listed questions answer at once on every plan." + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
+      setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of the combined plan (${aiQuestionsText("combined")} a month), Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
       return;
     }
     if (!found) {
@@ -619,8 +623,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             <button type="button" className="aif-va" onClick={() => setView("home")}>View all <Icon name="arrow" /></button>
             {/* task #628 (issue 11): the meter and the plan card are pinned to the menu's bottom edge, whole, however long the lists above */}
             <div className="aif-side-ft">
-            {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="Written answers left this month">
-              <span>Answers left <b>{qd.left} of {qd.limit}</b></span>
+            {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="FinLit AI questions left this month">
+              <span>Questions left <b>{qd.left} of {qd.limit}</b></span>
               {qd.summary && <small>Prism card summaries are counted apart ({qd.summary.limit} a month)</small>}
               <i aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round(((qd.left ?? 0) / (qd.limit || 1)) * 100)))}%` }} /></i>
               {qd.resets && <small>Renews on {dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}</small>}</div>}
@@ -788,6 +792,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
                 {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
+                {!!m.charts?.length && <ProviderPageNote />}{/* task #923: charts read stored company figures */}
                 {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
@@ -822,17 +827,17 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           {remembered && big && <AskMemoryNotice onLeave={() => setOpen(false)} />}
           </div>
           {/* Task #628 (issues 3, 6, 8, 10): one footer line in every mode: the disclaimer of the latest answer (by what it is about: a company, the
-              market, a fund, a concept), the written answers left, and ⓘ for the rest (the full disclaimer, the 180-day note in the small panel,
+              market, a fund, a concept), the questions left, and ⓘ for the rest (the full disclaimer, the 180-day note in the small panel,
               the renewal date). */}
           <div className="ai-fine aif-foot">
             <p className="aif-foot-l"><span className="aif-fdisc" title={footDisc}>{big ? footDisc : footShort}</span>
-              {quotaOn && qd && <span className="aif-left" title={`FinLit AI: ${qd.left} of ${qd.limit} written answers left this month${renews}`}>{big
-                ? `FinLit AI: ${qd.left} of ${qd.limit} written answers left this month${qd.left === 0 ? renews : ""}.` : `${qd.left} of ${qd.limit} answers left${qd.left === 0 ? renews : ""}`}</span>}
+              {quotaOn && qd && <span className="aif-left" title={`FinLit AI: ${qd.left} of ${qd.limit} questions left this month${renews}`}>{big
+                ? `FinLit AI: ${qd.left} of ${qd.limit} questions left this month${qd.left === 0 ? renews : ""}.` : `${qd.left} of ${qd.limit} questions left${qd.left === 0 ? renews : ""}`}</span>}
               <button type="button" className="aif-finfo" aria-expanded={footOpen} aria-controls="aif-fpop" aria-label="About FinLit AI's answers" title="About these answers"
                 onClick={() => setFootOpen((o) => !o)}><Icon name="info" /></button></p>
             {footOpen && <div id="aif-fpop" className="aif-fpop" role="note">
               <p>{footDisc}</p>
-              {quotaOn && qd && <p>FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</p>}
+              {quotaOn && qd && <p>FinLit AI: {qd.left} of {qd.limit} questions left this month{qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</p>}
               {/* task #660 (13-ab7): the AI summaries of a FinLit Prism card are a second allowance, counted apart from these questions */}
               {quotaOn && qd?.summary && <p className="aif-sum">AI summaries of a FinLit Prism card are counted apart: {qd.summary.left} of {qd.summary.limit} left this month.</p>}
               {remembered && !big && <AskMemoryNotice onLeave={() => setOpen(false)} />}

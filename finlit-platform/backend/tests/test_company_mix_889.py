@@ -4,6 +4,7 @@ The filings below are made up for the tests (their layout follows SEBI's Reg 33 
 from datetime import date
 
 from finlit.kpireg import segments as SG
+from own_cpu import own_cpu
 
 HEAD_Q2 = """XYZ Consultancy Services Limited
 Statement of Consolidated Audited Financial Results for the quarter and six months ended September 30, 2026
@@ -164,9 +165,9 @@ def test_unit_words_and_place_names():
 def test_a_hostile_line_is_read_in_linear_time():
     import time
     junk = HEAD_Q2 + "Segment revenue\n" + ("1 " * 60000) + "x\nTotal 1 2 3 4 5 6\n"
-    t = time.perf_counter()
-    SG.read([junk], None)
-    assert time.perf_counter() - t < 1.0
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        SG.read([junk], None)
+    assert took() < 1.0
 
 
 # ---------------------------------------------------------------------------------------------------- the table and its reasons (pure)
