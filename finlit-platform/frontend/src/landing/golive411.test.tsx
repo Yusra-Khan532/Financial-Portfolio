@@ -48,7 +48,7 @@ const PACK_COMBINED: Record<string, string> = {
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
   "Concall monitor": "Y", "IPO": "Y", "News & filings": "Y", "News Journal": "Y",
-  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N",
+  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "No FinLit Prism",   // 23 Dec 2026: free to install, term cards for everyone; the company card has FinLit Prism on Gold and Platinum (backend ext_api)
   // 21 Dec 2026 (the owner): Connect AI assistants is for administrators only until its plan is decided, so it is in no plan and off the table
 };
 
