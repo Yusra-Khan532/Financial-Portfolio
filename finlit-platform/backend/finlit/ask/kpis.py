@@ -75,7 +75,8 @@ BASIC = {"Airline": "airlines", "Hotels & Resorts": "hotels"}
 # task #887 (A13, 23 Dec 2026): six more NSE industries in the registry
 INDUSTRY.update({"Oil": "oil", "Petroleum Products": "petroleum", "Gas": "gas", "Consumable Fuels": "coal", "Healthcare Services": "hospitals",
                  "Transport Infrastructure": "transport_infra"})
-INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers"})
+INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers",
+                 "Minerals & Mining": "minerals"})
 BASIC.update({"Logistics Solution Provider": "logistics", "Film Production, Distribution & Exhibition": "cinemas", "Restaurants": "restaurants"})
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
 INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
@@ -263,6 +264,10 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
     "restaurants": (
         Measure("stores", "Stores", "count", "restaurants at the end of the period"),
         Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
+    "minerals": (
+        Measure("ore_production_mt", "Ore production", "mt", "iron, manganese or other ore produced in the period, million tonnes"),
+        Measure("ore_sales_mt", "Ore sales", "mt", "ore sold in the period, million tonnes"),
     ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),

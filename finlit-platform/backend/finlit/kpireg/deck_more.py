@@ -216,6 +216,13 @@ RESTAURANT_SPECS: Tuple[Spec, ...] = (
          skip=_p(_GUIDE)),
 )
 
+MINERAL_SPECS: Tuple[Spec, ...] = (
+    Spec("ore_production_mt", _p(r"(?:(?:iron|manganese|chrome|bauxite)\s+)?ore\s+production|production\s+of\s+(?:iron\s+)?ore|\bproduction\b"),
+         "mt", 0.01, 100.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|cost|value|pellet|steel|per\s+tonne" + _NOT_RS), implied="mt"),
+    Spec("ore_sales_mt", _p(r"(?:(?:iron|manganese|chrome|bauxite)\s+)?ore\s+sales|sales\s+of\s+(?:iron\s+)?ore|\bsales\s+volumes?|\bsales\b"),
+         "mt", 0.01, 100.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|value|price|realis|per\s+tonne" + _NOT_RS), implied="mt"),
+)
+
 # (registry key, reader version, specs)
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
@@ -228,6 +235,7 @@ SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("construction", "construction-deck-1", CAPGOODS_SPECS), ("capmarkets", "capmarkets-deck-1", CAPMARKET_SPECS),
     ("fertilizers", "fertilizers-deck-1", FERTILIZER_SPECS), ("logistics", "logistics-deck-1", LOGISTICS_SPECS),
     ("cinemas", "cinemas-deck-1", CINEMA_SPECS), ("restaurants", "restaurants-deck-1", RESTAURANT_SPECS),
+    ("minerals", "minerals-deck-1", MINERAL_SPECS),
 )
 SPECS = {key: specs for key, _, specs in SETS}
 READER = {key: rid for key, rid, _ in SETS}

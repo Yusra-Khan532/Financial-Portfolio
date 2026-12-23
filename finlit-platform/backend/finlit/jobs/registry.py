@@ -936,9 +936,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a), no model, database only: each kept results "
                  "filing of a bank, insurer and NBFC read for the ratios its regulator's format makes it print (capital adequacy, CET1, NPA, RoA; "
                  "solvency, persistency; Stage 3, CRAR, provision coverage), and each kept results filing, presentation, investor day and call of "
-                 "the other 27 registry industries for their operating KPIs (IT, Pharma, Cement: A14's readers; Autos, Power, Telecom, metals, "
+                 "the other 28 registry industries for their operating KPIs (IT, Pharma, Cement: A14's readers; Autos, Power, Telecom, metals, "
                  "FMCG, Chemicals, Realty, Capital goods, Airlines, Hotels, Retail, Oil, Petroleum products, Gas, Coal, Hospitals, Ports and "
-                 "airports, Construction, Capital markets, Fertilisers, Logistics, Cinemas, Restaurants: A13's), each value kept with its page "
+                 "airports, Construction, Capital markets, Fertilisers, Logistics, Cinemas, Restaurants, Minerals: A13's), each value kept with its page "
                  "and line; newest first; "
                  "the per-company tables at /api/kpi-registry; resumable"),
         Job("company-mix", ("company-mix", "--max-minutes", "10", "--limit", "300"), cls="light", priority=65, max_runtime_min=15, weight_mb=180,
