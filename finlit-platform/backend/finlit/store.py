@@ -29,6 +29,9 @@ from .snapshot import LENDER_OP, LENDER_RULE, SNAPSHOT_VERSION
 from .normalize.statements import LENDER_SECTORS
 
 LENDER_SECTORS_SQL = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(LENDER_SECTORS))   # code constants only
+# 23 Dec 2026 (for #899): from this moment (FinEdge ended: 26 Dec 23:59 IST) a flagged lender-kind report built before lenderRule 2 is rebuilt
+# also outside the top set (Store.LENDER_FLAGGED_KIND); until then only inside it and among the reports members use or opened
+LENDER_ALL_FROM = datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)
 from .config import Settings, get_settings
 
 
@@ -1166,12 +1169,21 @@ class Store:
                     f"OR ((s.body::jsonb -> 'profile' ->> 'sector') IN ({LENDER_SECTORS_SQL}) "
                     "AND NOT coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
                     f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderRule')::int, 0) < {LENDER_RULE}))")
+    # 23 Dec 2026 (for #899, A3-odd-2: SBI Card and Viji Finance missed #2288's rebuild): a FLAGGED lender (interest earned at least half of
+    # revenue) of a lender kind, built before the lender-by-kind rule. LENDER_STALE's branch 2 took only an unflagged one, and branch 1 only a report
+    # built before #1845; a rebuild strikes such a company's operating profit after interest (the build marks a lender kind's rows) and stamps
+    # lenderRule 2, so it is asked once. Inside the top set and the reports members use it is in REBUILD (first, whatever its age); outside them only
+    # from LENDER_ALL_FROM (pending_symbols). The read-time restatement (lender_basis.stale, by_kind) is unchanged: never restated twice.
+    LENDER_FLAGGED_KIND = (f"((s.body::jsonb -> 'profile' ->> 'sector') IN ({LENDER_SECTORS_SQL}) "  # nosec B608 - fixed SQL (code constants only)
+                           "AND coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
+                           f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderRule')::int, 0) < {LENDER_RULE} "
+                           "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))")
     REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "  # nosec B608 - fixed SQL (code constants only)
                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
-               f"OR {LENDER_STALE})")
+               f"OR {LENDER_STALE} OR {LENDER_FLAGGED_KIND})")
 
     async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None,
-                              keep: Optional[int] = None, first: Optional[Sequence[str]] = None) -> List[str]:
+                              keep: Optional[int] = None, first: Optional[Sequence[str]] = None, now: Optional[datetime] = None) -> List[str]:
         """The companies to load or refresh, most important first: members of the NIFTY index lists (NIFTY 50 ... NIFTY 500, midcap and
         smallcap lists), then by market cap. `limit` is the size of that whole set (INGEST_LIMIT): only its companies are ever loaded by
         the bulk jobs. Order (21 Dec 2026): the code-driven rebuilds (REBUILD), then the rest oldest first by the later of its build and its last
@@ -1192,7 +1204,7 @@ class Store:
                 "ORDER BY x.started_at DESC LIMIT 1) la ON true "   # the last attempt (ingest_runs_symbol_idx)
                 # task #789 (21 Dec 2026, the coordinator's option b): a lender's report built before #1845 is rebuilt even outside the top set (about
                 # 406 of the 571 Finance companies are outside the top 2,500), once each, after the whole top set (ordered first below)
-                f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE}) "
+                f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND ({self.LENDER_STALE} OR ($7::boolean AND {self.LENDER_FLAGGED_KIND}))) "
                 "OR ((r.rn <= $5 OR r.symbol = ANY($6::text[])) AND (s.symbol IS NULL OR f.held IS NULL))) "   # 22 Dec 2026: unbuilt up to prune's kept rank, or cited by a live deep report
                 "AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
@@ -1212,18 +1224,22 @@ class Store:
                 # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
                 "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
                 "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
-                statement, older_than_hours, limit or 100000, pinned, keep or 0, list(first or ()))
+                statement, older_than_hours, limit or 100000, pinned, keep or 0, list(first or ()),
+                (now or datetime.now(timezone.utc)) >= LENDER_ALL_FROM)
         return [r["symbol"] for r in rows]
 
-    async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None) -> Dict[str, int]:
+    async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None,
+                                      now: Optional[datetime] = None) -> Dict[str, int]:
         """Task #789: how many non-bank lenders' stored reports are still on the basis before #1845 (no lenderOp), inside the top set (the first
         `limit` by rank) and outside it: ingest-all logs it before and after each run, so the morning check reads a count."""
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
-                f"SELECT count(*) FILTER (WHERE r.rn <= $2) AS top, count(*) FILTER (WHERE r.rn > $2) AS outside FROM ranked r "
-                f"JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' WHERE {self.LENDER_STALE}",
-                statement, limit or 100000)
+                # 23 Dec 2026 (for #899): the flagged lender-kind reports too, outside the top set only from LENDER_ALL_FROM (as pending_symbols)
+                f"SELECT count(*) FILTER (WHERE r.rn <= $2 AND ({self.LENDER_STALE} OR {self.LENDER_FLAGGED_KIND})) AS top, "
+                f"count(*) FILTER (WHERE r.rn > $2 AND ({self.LENDER_STALE} OR ($3::boolean AND {self.LENDER_FLAGGED_KIND}))) AS outside FROM ranked r "
+                "JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary'",
+                statement, limit or 100000, (now or datetime.now(timezone.utc)) >= LENDER_ALL_FROM)
         return {"top": int(row["top"] or 0), "outside": int(row["outside"] or 0)}
 
     async def financials_missing(self, statement: str = "consolidated", limit: Optional[int] = None) -> int:
