@@ -466,11 +466,15 @@ TOPICS: List[Tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in (
     ("pol", r"\b(?:government )?(?:polic(?:y|ies)|regulations?|rules?|regulators?)\b(?: and (?:polic(?:y|ies)|regulations?|rules?))?"),
     ("changed", r"\bwhat(?:'s| has| have)? changed\b|\b(?:recent|latest) changes\b"),
     ("demand", r"\bmarket size\b|\bhow big is\b|\bsize of (?:the )?market\b"),
-    ("cal", r"\bdates ahead\b|\bupcoming (?:events|dates)\b|\bevent calendar\b"),
-    ("ind", r"\bindicators? to watch\b|\bkey indicators\b|\bwhat to watch\b"),
+    ("cal", r"\bdates ahead\b|\bupcoming (?:events|dates)\b|\bevent calendar\b|\b(?:key |important |upcoming )?dates\b|\bcalendar\b|"
+            r"\b(?:data |economic )?releases?(?: dates?)?\b|\bwhat(?:'s| is) due\b|\bdue dates?\b"),
+    ("ind", r"\bindicators? to watch\b|\bkey indicators\b|\bwhat to watch\b|\bwatch\b"),
     ("gloss", r"\b(?:key |the )?terms used\b|\bjargon\b"),
     ("cos", r"\b(?:which|what) companies\b|\b(?:key|major|main|biggest|largest|top) (?:companies|players)\b|\bwho are the (?:players|companies)\b"),
 )]
+# The words around what to watch and when, removed with the topic (M6-29: "What should an investor watch in the next three months ...").
+WATCH_WORDS = re.compile(r"\b(?:should |must |can )?(?:an? |the )?investors?\b|\bshould\b|\b(?:in |over )?(?:the )?(?:next|coming) (?:few |one |two |three |"
+                         r"four |six |\d+ )?(?:days|weeks|months|quarters?)\b|\bdata\b|\bmatters?\b", re.I)
 SECTION_LEAD = re.compile(r"^(?:what|which|who|how)\b|^(?:explain|list|describe|summari[sz]e|tell me about|give me)\b", re.I)
 
 
@@ -481,10 +485,14 @@ def section_ask(question: str, lib: Library) -> Optional[Tuple[str, Doc]]:
         return None
     found = [(k, rx.search(q)) for k, rx in TOPICS]
     found = [(k, m) for k, m in found if m]
+    if [k for k, _ in found] == ["cal", "ind"]:          # M6-29: what to watch and its dates: the dates ahead (B3, 23 Dec 2026)
+        found = found[:1]
     if len(found) != 1:
         return None
     key, rx = found[0][0], dict(TOPICS)[found[0][0]]
     rest = rx.sub(" ", q)
+    if key in ("cal", "ind"):
+        rest = dict(TOPICS)["ind"].sub(" ", WATCH_WORDS.sub(" ", rest))
     words = content(rest)
     doc = one_doc(words, lib)
     if doc is None:
