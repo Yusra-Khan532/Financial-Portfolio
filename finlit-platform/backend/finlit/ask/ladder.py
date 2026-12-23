@@ -383,7 +383,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1274,6 +1274,63 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
     return risk_lines("beta", data, [h["symbol"] for h in holdings])
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B6): "Why did Adani group stocks fall sharply today?" (NEW-03) and "What did
+# SEBI change at its latest board meeting?" (NEW-10) got "not held" with no model, while FinLit's Global Desk stores the day's stories (headline,
+# outlets, first seen, lead link; never an article's text; ask/world.py get_world_stories). The no-key ladder reads the stories naming the
+# subject and quotes each as its outlet's headline, with when and its links. A cause is only ever the outlet's own headline, never inferred;
+# no story naming it is said so by name.
+_MOVER = re.compile(r"\bwhy (?:did|is|are|was|were|have|has) (?:the )?(?P<who>[A-Za-z&.' -]{2,40}?)(?: group)?(?: stocks?| shares?)? "
+                    r"(?:fall|fell|falling|drop|dropped|dropping|slump\w*|crash\w*|tank\w*|plunge\w*|sink|sank|rise|rose|rising|rall\w+|jump\w*|"
+                    r"surge\w*|soar\w*|gain\w*)\b", re.I)
+_MARKET_WORDS = re.compile(r"^(?:stock )?markets?$|^(?:nifty|sensex|indian market|stocks|shares|it|they|this stock|the stock)$", re.I)
+_REGULATOR = re.compile(r"\b(?P<who>sebi|rbi|irdai|pfrda)\b[^?]{0,60}\b(?:board meeting|chang\w*|announc\w*|circular|new rules?|decid\w*|approv\w*)\b|"
+                        r"\b(?:chang\w*|announc\w*|decid\w*|approv\w*)\b[^?]{0,40}\b(?P<who2>sebi|rbi|irdai|pfrda)\b", re.I)
+_TODAY = re.compile(r"\btoday\b|\btoday's\b|\bthis morning\b|\bnow\b", re.I)
+# the desk keeps the last 72 hours: only a question about now is asked of it ("What RBI rules changed in 2026", "when did the repo rate last
+# change", "Why did Maruti's margins fall this quarter" are not)
+_RECENT = re.compile(r"\btoday\b|\btoday's\b|\byesterday\b|\bthis (?:morning|week)\b|\bovernight\b|\blatest\b|\bjust\b|\brecently\b|"
+                     r"\bboard meeting\b", re.I)
+STORIES_SHOWN = 5
+
+
+def news_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"words", "hours", "who"} for a question asking why a named company or group moved, or what a regulator changed; else None. Pure:
+    tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _RECENT.search(q):
+        return None
+    m = _MOVER.search(q)
+    if m:
+        who = re.sub(r"(?i)\b(?:group|stocks?|shares?)\b", "", m.group("who")).strip(" .'")
+        if who and "'" not in who and not _MARKET_WORDS.match(who):          # "Maruti's margins" is a figure, not a share's move
+            return {"words": who, "hours": 24 if _TODAY.search(q) else 72, "who": f"{who} group" if " group" in m.group(0).lower() else who}
+        return None
+    m = _REGULATOR.search(q)
+    if m:
+        who = (m.group("who") or m.group("who2")).upper()
+        return {"words": who, "hours": 24 if _TODAY.search(q) else 72, "who": who}
+    return None
+
+
+def news_lines(ask: Dict[str, Any], data: Dict[str, Any]) -> List[str]:
+    """The Global Desk's stories naming the subject, each as its outlet's headline with when and its links; none said so. Pure: tested."""
+    rows = [r for r in data.get("stories") or [] if r.get("title")][:STORIES_SHOWN]
+    window = "the last 24 hours" if ask["hours"] == 24 else f"the last {ask['hours']} hours"
+    if not rows:
+        return [f"- FinLit's Global Desk holds no story naming {ask['who']} in {window}, so no reason is given; nothing is guessed "
+                "(finlitventures.com/world)."]
+    out = [f"- FinLit's Global Desk stories naming {ask['who']} in {window}, as their outlets headlined them; the reason is only what a "
+           "headline itself says, never added by FinLit:"]
+    for r in rows:
+        who = r.get("leadOutlet") or "an outlet"
+        when = f", first reported {r['firstReported']}" if r.get("firstReported") else ""
+        many = f", {r['outlets']}" if r.get("outlets") else ""
+        off = f", official release: {r['officialSource']}" if r.get("official") and r.get("officialSource") else ""
+        link = f"; {r['leadUrl']}" if r.get("leadUrl") else ""
+        out.append(f"- {who}: \"{r['title']}\"{when}{many}{off} (finlitventures.com{r.get('page') or '/world'}{link}).")
+    return out
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -1294,6 +1351,19 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_risk", "data": {"lines": lines}}), "error": False}
     if risky:
         jobs.insert(0, ("get_risk", {"kind": risky["kind"]}, risk_job()))
+    newsy = news_ask(question) if hasattr(gw, "json") else None
+
+    async def news_job() -> Dict[str, Any]:
+        got = await T.run(gw, "get_world_stories", {"hours": newsy["hours"], "words": newsy["words"][:80], "limit": STORIES_SHOWN})  # type: ignore[index]
+        if got.get("error"):
+            return {"error": True}                          # a desk not read is never "no story"
+        try:
+            data = json.loads(got["text"]).get("data") or {}
+        except (ValueError, TypeError):
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": news_lines(newsy, data)}}), "error": False}  # type: ignore[arg-type]
+    if newsy:
+        jobs.insert(0, ("get_desk_stories", {"words": newsy["words"]}, news_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
