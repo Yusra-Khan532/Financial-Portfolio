@@ -1,7 +1,7 @@
 """Task #923 step 3: `results-reader-check`, the proof run on the server's own filings (docs/finlit-ai/RESULTS-READER.md).
 
 Read-only: it reads the results filings FinLit already keeps (document_pages, filled by doc-history and filing-day; no fetch of its own), reads
-each with the rule reader (pl.read), and puts the reader's quarters beside the stored financials section's (proof.compare). It writes nothing to
+each the way the job does (store.tables_for: a bank's by the bank reader, a lender's by Division III, any other's by pl.read), and puts the reader's quarters beside the stored financials section's (proof.compare). It writes nothing to
 the database or the cache and calls no outside service. One filing's pages are in memory at a time; the peak memory is measured and reported.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from . import pl as PL
 from . import proof
+from . import store as ST
 
 KIND = "Results filing"
 
@@ -26,6 +27,12 @@ async def _symbols(conn: Any, limit: int) -> List[str]:
     rows = await conn.fetch("SELECT symbol, count(*) AS n, max(filed) AS last FROM document_pages WHERE kind = $1 AND symbol IS NOT NULL "
                             "GROUP BY symbol ORDER BY count(*) DESC, max(filed) DESC NULLS LAST, symbol LIMIT $2", KIND, limit)
     return [r["symbol"] for r in rows]
+
+
+async def industry_of(conn: Any, symbol: str) -> Optional[str]:
+    """The company's NSE industry (company_classification), which picks its reader; None (no row) reads by pl.read."""
+    row = await conn.fetchrow("SELECT industry FROM company_classification WHERE symbol = $1", symbol)
+    return row["industry"] if row else None
 
 
 async def _section(store: Any, symbol: str) -> Optional[Dict[str, Any]]:
@@ -44,6 +51,7 @@ async def check_company(store: Any, symbol: str, filings: int = 6, quarters: int
     if section is None:
         return {"symbol": symbol, "skipped": "no stored financials section"}
     async with store.pool.acquire() as conn:
+        industry = await industry_of(conn, symbol)
         docs = await conn.fetch("SELECT link, filed FROM document_pages WHERE symbol = $1 AND kind = $2 ORDER BY filed DESC NULLS LAST, link LIMIT $3",
                                 symbol, KIND, filings)
     readings: List[Dict[str, Any]] = []
@@ -54,13 +62,13 @@ async def check_company(store: Any, symbol: str, filings: int = 6, quarters: int
         if isinstance(pages, str):
             pages = json.loads(pages)
         try:
-            tables = PL.read(pages or [])
+            tables = ST.tables_for(industry, pages or [], d["filed"])
         except Exception as e:      # a reader fault on one filing is reported, never the end of the run
             tables = []
             read_log.append({"link": d["link"], "error": f"{type(e).__name__}: {str(e)[:200]}"})
         pages = None
         readings.append({"link": d["link"], "filed": str(d["filed"] or ""), "tables": tables})
-        read_log.append({"link": d["link"], "filed": str(d["filed"] or ""),
+        read_log.append({"link": d["link"], "filed": str(d["filed"] or ""), "reader": ST.reader_for(industry),
                          "tables": [{"basis": t["basis"], "page": t.get("page"), "kept": t["counts"]["kept"], "dropped": t["counts"]["dropped"],
                                      "labelInferred": t["counts"].get("labelInferred", 0)} for t in tables]})
     res = proof.compare(symbol, readings, section, quarters=quarters)
