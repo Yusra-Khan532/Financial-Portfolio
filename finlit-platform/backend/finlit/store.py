@@ -981,6 +981,18 @@ class Store:
             row = await conn.fetchrow("SELECT * FROM companies WHERE symbol = $1", symbol.upper())
         return dict(row) if row else None
 
+    async def timed_out(self, statement: str, symbols: Sequence[str]) -> set:
+        """23 Dec 2026 (for #899): of `symbols`, those whose LAST ingest run was cut at ingest-all's per-company cap (errors.error "timed out
+        after ..."): the next run gives them worker.INGEST_COMPANY_TIMEOUT_LONG_S."""
+        if not symbols:
+            return set()
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT s.symbol FROM unnest($2::text[]) AS s(symbol) CROSS JOIN LATERAL (SELECT errors FROM ingest_runs x WHERE x.symbol = s.symbol "
+                "AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) la WHERE la.errors ->> 'error' LIKE 'timed out after %'",
+                statement, [x.upper() for x in symbols])
+        return {r["symbol"] for r in rows}
+
     async def log_run(self, symbol: str, statement: str, status: str, calls: int, duration_ms: int, errors: dict):
         async with self.pool.acquire() as conn:
             await conn.execute(

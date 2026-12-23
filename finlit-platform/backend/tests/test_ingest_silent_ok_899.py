@@ -104,3 +104,88 @@ async def test_a_cited_unbuilt_company_whose_last_runs_said_ok_and_partial_comes
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM ingest_runs WHERE symbol = $1", sym)
+
+
+class _Throttled(_Client):
+    def __init__(self, pace):
+        super().__init__()
+        self.pace, self.throttled = pace, 3 if pace else 0
+
+
+async def test_a_company_whose_last_run_timed_out_gets_the_long_cap(store, monkeypatch):  # noqa: F811
+    async def slow(client, store_, symbol, statement="consolidated", slim=False, low=False):
+        await asyncio.sleep(0.6)
+        return {"symbol": symbol, "status": "ok", "errors": {}}
+    monkeypatch.setattr(worker, "ingest_one", slow)
+    got = await worker.ingest_many(_Client(), store, [("ZZBIG", "consolidated"), ("ZZPLAIN2", "consolidated")], parallel=2,
+                                   company_timeout_s=0.3, long_for={"ZZBIG"}, long_timeout_s=2.0)
+    assert {g["symbol"]: g["status"] for g in got} == {"ZZBIG": "ok", "ZZPLAIN2": "failed"}
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ingest_runs WHERE symbol IN ('ZZBIG', 'ZZPLAIN2')")
+
+
+async def test_the_store_names_the_companies_whose_last_run_timed_out(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ingest_runs WHERE symbol LIKE 'ZZT_'")
+        rows = [("ZZT1", "failed", {"error": "timed out after 150 s"}, timedelta(hours=2)),
+                ("ZZT2", "failed", {"error": "timed out after 150 s"}, timedelta(hours=3)), ("ZZT2", "ok", {}, timedelta(hours=1)),
+                ("ZZT3", "failed", {"error": "TimeoutError"}, timedelta(hours=1))]
+        for sym, status, err, ago in rows:
+            await conn.execute("INSERT INTO ingest_runs (symbol, statement, status, errors, started_at, finished_at) "
+                               "VALUES ($1, 'consolidated', $2, $3::jsonb, now() - $4::interval, now() - $4::interval)", sym, status, json.dumps(err), ago)
+    try:
+        assert await store.timed_out("consolidated", ["ZZT1", "ZZT2", "ZZT3", "ZZT4"]) == {"ZZT1"}   # only a LAST run cut at the cap
+        assert await store.timed_out("standalone", ["ZZT1"]) == set()
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM ingest_runs WHERE symbol LIKE 'ZZT_'")
+
+
+async def test_ingest_all_gives_the_long_cap_and_logs_throttles_and_pace(monkeypatch, caplog):
+    seen = {}
+
+    class S:
+        async def pending_symbols(self, *a, **k):
+            return ["A", "B"]
+
+        async def timed_out(self, statement, symbols):
+            return {"B"}
+
+        async def invalidate_search(self):
+            pass
+
+    async def many(client, store_, items, **kw):
+        seen.update(kw)
+        return [{"symbol": s, "status": "ok"} for s, _ in items]
+    monkeypatch.setattr(worker, "ingest_many", many)
+    monkeypatch.setattr(worker, "_cited", lambda store_: asyncio.sleep(0, result=[]))
+    import logging
+    with caplog.at_level(logging.INFO, logger="finlit.worker"):
+        out = await worker.ingest_all(_Throttled(2.5), S(), limit=500, max_minutes=5)
+    assert seen["long_for"] == {"B"} and seen["long_timeout_s"] == worker.INGEST_COMPANY_TIMEOUT_LONG_S == 240.0
+    assert seen["company_timeout_s"] == worker.INGEST_COMPANY_TIMEOUT_S == 150.0
+    assert "3 throttled, pace 2.5 s, stood aside for visitors 0 s in 0 waits" in caplog.text and out["throttled"] == 3 and out["stoodAsideS"] == 0
+
+
+
+async def test_a_wait_for_a_visitor_is_counted_for_the_run_log(store):  # noqa: F811
+    worker.STEPPED_ASIDE.update(seconds=0.0, times=0)
+    await store.redis.set(store.READER_FLAG, 1, ex=60)
+    try:
+        await worker._step_aside(store, patience=4.0)                        # the flag never drops: the cap ends the wait
+    finally:
+        await store.redis.delete(store.READER_FLAG)
+    await worker._step_aside(store, patience=4.0)                            # no visitor: no wait, nothing counted
+    assert worker.STEPPED_ASIDE == {"seconds": 4.0, "times": 1}
+
+
+def test_a_throttle_is_logged_with_its_pace_and_retry_after(caplog):
+    import logging
+    from finlit.finedge import FinEdgeClient
+    from test_integration import make_settings
+    c = FinEdgeClient(make_settings())
+    with caplog.at_level(logging.WARNING, logger="finlit.finedge"):
+        c._slow_down(None)
+        c._slow_down(5.0)
+    assert "FinEdge asked this client to slow down (throttle 1): calls now 0.5 s apart" in caplog.text
+    assert "(throttle 2): calls now 1.0 s apart, Retry-After 5 s" in caplog.text
