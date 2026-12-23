@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import coverage
+from . import candles, coverage
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -32,6 +32,7 @@ from .report_format import day_text
 # rebuilds those of lenders that are not banks (NBFCs, financial institutions, housing finance), in its own batches, without a SNAPSHOT_VERSION
 # bump that would rebuild every company (store.pending_symbols).
 LENDER_OP = 1
+LENDER_RULE = 2   # 22 Dec 2026 (#899): built with the lender-by-kind rule (statements.financier); normalize/lender_basis.py keeps the same number
 SNAPSHOT_VERSION = 6   # 6: weekly candles with open, high and low on 3Y, 5Y and MAX, and the 9-day and 20-day average series on every range (task 64, 12 Nov): reports built before are rebuilt when opened and by the nightly refresh. 5: FinEdge's own market cap (quote, else profile: one on the whole page), P/E, P/B, P/S and P/FCF are shown as sent; ours only as a labelled fallback. 4: since-listing return, profitability ratios filled on the provider's definitions, discontinued-operations profit kept out of P/E, ROE and margins. 3: profit and equity attributable to shareholders, lender handling, calendar return windows, one EV. Older reports are rebuilt first.
 SECTIONS = ("summary", "financials", "ratios", "price", "ownership", "events", "segments", "peers", "stats")
 # Chart ranges are cut at ingest time so the API only ever streams stored bytes.
@@ -88,16 +89,25 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     # ---------------------------------------------------------------- statements
     pl_rows = _rows(bundle.get("pl_annual"))
+    pl_q_rows = _rows(bundle.get("pl_quarterly"))
+    # 22 Dec 2026 (for #899): a lender by its kind (IRFC: lease income, not "interest earned") has its rows marked, so its operating profit is
+    # struck after interest like any lender's (statements.financier, lender_row)
+    if statements.financier(((bundle.get("profile") or {}) if isinstance(bundle.get("profile"), dict) else {}).get("sector"), pl_rows or pl_q_rows):
+        pl_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_rows]
+        pl_q_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_q_rows]
     pl = statements.profit_and_loss(pl_rows, "yearly")
     bs = statements.balance_sheet(_rows(bundle.get("bs_annual")), "yearly")
     bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
-    pl_q = statements.profit_and_loss(_rows(bundle.get("pl_quarterly")), "quarterly")
+    pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
 
     # ---------------------------------------------------------------- market
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
-    live = market.quote(bundle.get("quote"), symbol)
     history = market.price_history(bundle.get("daily_quotes"))
+    # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
+    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
+    if quote_from:
+        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
@@ -170,6 +180,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month, year_labels=year_labels,
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
+    payout_history(ratio_view, events.dividends_by_fiscal_year(actions, years=PAYOUT_HISTORY_YEARS), pl)   # #899: one value a year, one definition
     _roe_sign(ratio_view, pl, bs)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
     _pe_basis(ratio_view, pl_q, statement, pl)
@@ -234,7 +245,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         logging.getLogger("finlit.snapshot").warning("consolidated vs standalone revenue differ >1%% for %s: %s", symbol, quality["basisGaps"])
 
     meta = {"symbol": symbol, "statement": statement, "generatedAt": generated_at,
-            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP}
+            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP, "lenderRule": LENDER_RULE}
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)
@@ -316,6 +327,17 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
     summary["dataQuality"]["coverage"] = coverage.assess(bundle, sections)   # what the provider sent against what this report shows
+    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after 26 Dec 2026 are not in the data, and each fall in the
+    # company's own closes after that date that no recorded action explains, named (candles.unadjusted_after)
+    when = (now or datetime.now(timezone.utc))
+    if when.astimezone(timezone.utc).date() > candles.ACTIONS_SOURCE_ENDS:
+        events_section["actionsNote"] = candles.ACTIONS_NOTE
+    flagged = candles.unadjusted_after(symbol, official.get("t") or [], official.get("c") or [])
+    if flagged:
+        events_section["unadjustedFalls"] = flagged
+        summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), *(
+            f"The price fell {f['fall']}% on {f['day']} and no split or bonus is on record for it: if it was one, the prices before it are not "
+            "adjusted yet" for f in flagged)]
     if bundle.get("_source"):
         summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), "Some figures come from our secondary data source."]
         summary["dataQuality"]["coverage"]["reasons"].append("complete via secondary source: " + ", ".join(sorted(bundle["_source"])))
@@ -894,6 +916,30 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
 
 GLOSSARY_LABELS = {"market_cap": "Market cap", "pe": "P/E", "pb": "P/B", "ps": "P/S", "pfcf": "Price to free cash flow",
                    "ev_ebitda": "EV/EBITDA", "dividend_yield": "Dividend yield"}
+
+
+PAYOUT_HISTORY_YEARS = 12   # the declared dividends read for the history row (the row shows at most ten years)
+PAYOUT_NOTE = ("Dividend payout is the dividend declared for each year (including the final dividend recommended after the year end) divided "
+               "by that year's EPS, in the latest figure and in every year of the history; a year with no declared dividend on record is blank.")
+
+
+def payout_history(ratio_view: dict, dividends_fy: dict, pl: dict) -> None:
+    """22 Dec 2026 (for #899, B3): the history row of dividend payout by FinLit's own definition, the one the latest figure and the glossary
+    use (_payout: dividend declared for the year over the same year's EPS). FinEdge's row was the dividend paid IN the year, a year behind
+    (RELIANCE FY26: 16.98% beside the latest 18.52%), so it is replaced in full: a year with no declared dividend on record is blank, never the
+    provider's figure. No row is added when there is nothing to show. Pure: tested."""
+    hist = ratio_view.get("history") or {}
+    periods, rows = hist.get("periods") or [], hist.get("rows")
+    if rows is None:
+        return
+    values = [_payout(dividends_fy, pl, p) for p in periods]
+    if all(v is None for v in values):
+        if "dividend_payout" in rows:
+            rows["dividend_payout"] = values
+            ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
+        return
+    rows["dividend_payout"] = values
+    ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
 
 
 def _payout(dividends_fy: dict, pl: dict, fy: Optional[str]) -> Optional[float]:

@@ -3,6 +3,7 @@
 // opened; the server (rightly) says "not found", and the page used to stop with "Something went wrong". Now a failed page-file load is retried,
 // and if it is still missing the tab reloads once to pick up the new release. Real errors are sent to the server log so they can be fixed.
 import { lazy, type ComponentType } from "react";
+import { freshReload } from "./freshReload";
 
 const RELOAD_KEY = "finlit-reload-at";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -20,7 +21,7 @@ export function reloadOnce(now = Date.now()): boolean {
     if (now - last < 30_000) { window.dispatchEvent(new Event("finlit:stale-assets")); return false; }   // already reloaded a moment ago: let the banner ask the member instead
     sessionStorage.setItem(RELOAD_KEY, String(now));
   } catch { /* storage blocked: reloading once without a guard could loop, so do not */ return false; }
-  location.reload();
+  freshReload();
   return true;
 }
 
