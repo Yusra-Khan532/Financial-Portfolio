@@ -7,7 +7,6 @@
  "eb": "Sector · Deep report",
  "sub": "India's 44 listed telecom companies, from mobile operators and tower owners to fibre and network equipment makers: the two industries compared, the Jul–Sep 2026 results, TRAI's figures and the largest companies side by side.",
  "as_of": "2026-12-20",
- "standard": 2,
  "reviewed": null,
  "facts": "docs/learn-deep/facts/A-S-telecommunication.json",
  "type": "full",
@@ -35,7 +34,7 @@
     "fund",
     "new"
    ],
-   "words": 221
+   "words": 227
   },
   {
    "no": 2,
@@ -173,7 +172,7 @@
     "analyst",
     "fund"
    ],
-   "words": 537
+   "words": 538
   },
   {
    "no": 10,
@@ -540,5 +539,6 @@
    "status": "no_data",
    "reason": "FinLit does not yet hold the companies' BRSR operating measures"
   }
- }
+ },
+ "standard": 2
 }
