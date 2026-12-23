@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
     "B63": {"PFT-03": "How much do I need to retire at 50, given my expenses and inflation?"},
     "B62": {"ESG-03": "Why do two ESG rating agencies give the same company very different scores?"},
     "B61": {"TRD-17": "Why do option sellers lose money in a sudden spike in volatility?"},
@@ -75,6 +76,7 @@ NEXT_RELEASE = {
     "B56": date(2027, 1, 12),    # NBS China prices for December, January 2027 (November's came on 10 Dec 2026; refresh with the release)
     "B57": date(2027, 1, 8),     # Taiwan's trade figures for December (Ministry of Finance, 16:00 Taipei)
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
+    "B64": date(2027, 1, 1),    # December's GST, power and UPI figures (fuel and vehicle sales follow in early January)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)

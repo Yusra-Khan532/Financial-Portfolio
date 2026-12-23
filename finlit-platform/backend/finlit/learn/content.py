@@ -35,7 +35,7 @@ AD = "A-I-capital-goods--aerospace-defense"
 ECON_GROUPS = [
     ("RBI and rates", ["B03", "B04", "B42", "B43"]), ("Inflation", ["B05", "B06", "B48", "B63"]),
     ("Growth and activity", ["B07", "B08", "B09", "B10", "B11", "B35"]),
-    ("Spending and demand", ["B19", "B21", "B22", "B20", "B23"]),
+    ("Spending and demand", ["B19", "B21", "B22", "B20", "B23", "B64"]),
     ("Money flows", ["B24", "B25", "B41", "B31", "B32"]),
     ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51"]),
     ("Government", ["B18", "B17", "B36", "B37", "B38"]), ("Banks and jobs", ["B15", "B16", "B49"]),
