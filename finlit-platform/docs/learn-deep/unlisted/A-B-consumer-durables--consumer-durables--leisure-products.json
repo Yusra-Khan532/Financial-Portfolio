@@ -1,0 +1,96 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--leisure-products",
+ "checked_on": "2026-12-23",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "qco_age_limit",
+   "label": "Age below which a product designed or intended for play is a toy under the Toys (Quality Control) Order, 2020 (Toys (Quality Control) Order, 2020, DPIIT, S.O. 853(E) of 25 Feb 2020, as published on BIS's site; read 23 Dec 2026 14:39 IST)",
+   "period": "25 Feb 2020",
+   "value": 14,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://bis.gov.in/wp-content/uploads/2020/03/Toy_QC_order.pdf",
+   "page": 2,
+   "quote": "for use in play by children under 14 years of age"
+  },
+  {
+   "measure": "qco_standards",
+   "label": "Indian Standards for the safety of toys that the Toys QCO makes mandatory (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+   "period": "30 Apr 2023",
+   "value": 7,
+   "unit": "standards",
+   "source_kind": "regulator_table",
+   "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+   "page": 1,
+   "quote": "makes it mandatory for children’s toys to conform to 7 Indian Standards"
+  },
+  {
+   "measure": "bis_samples_tested",
+   "label": "Toy samples drawn from factories and markets and tested by BIS until January 2023 (nearly) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+   "period": "to Jan 2023",
+   "value": 2500,
+   "unit": "samples",
+   "source_kind": "regulator_table",
+   "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+   "page": 1,
+   "quote": "BIS has tested nearly 2500 samples of toys drawn from factories and markets until January, 2023"
+  },
+  {
+   "measure": "bis_samples_pass_pct",
+   "label": "Share of those toy samples found to meet Indian Standards (around) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+   "period": "to Jan 2023",
+   "value": 83,
+   "unit": "% of samples",
+   "source_kind": "regulator_table",
+   "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+   "page": 1,
+   "quote": "The majority of these samples (around 83%) have been found to be meeting Indian Standards"
+  },
+  {
+   "measure": "bis_samples_fail_pct",
+   "label": "Share of those toy samples that failed certain constructional and labelling requirements (around) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+   "period": "to Jan 2023",
+   "value": 17,
+   "unit": "% of samples",
+   "source_kind": "regulator_table",
+   "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+   "page": 1,
+   "quote": "only around 17% have failed to meet certain requirements related to constructional and labelling parameters"
+  },
+  {
+   "measure": "bis_toy_categories",
+   "label": "Categories in BIS's grouping guidelines for toy certification (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+   "period": "16 Sep 2020",
+   "value": 7,
+   "unit": "categories",
+   "source_kind": "regulator_table",
+   "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+   "page": 11,
+   "quote": "These guidelines classifies toys into 7 Categories and 146 SubCategories"
+  },
+  {
+   "measure": "bis_toy_subcategories",
+   "label": "Sub-categories in BIS's grouping guidelines for toy certification (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+   "period": "16 Sep 2020",
+   "value": 146,
+   "unit": "sub-categories",
+   "source_kind": "regulator_table",
+   "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+   "page": 11,
+   "quote": "These guidelines classifies toys into 7 Categories and 146 SubCategories"
+  },
+  {
+   "measure": "bis_electric_requirements",
+   "label": "Requirements of the electric toy standard, of which 3 may not be subcontracted to recognised labs (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+   "period": "16 Sep 2020",
+   "value": 13,
+   "unit": "requirements",
+   "source_kind": "regulator_table",
+   "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+   "page": 14,
+   "quote": "and 3 of the 13 requirements IS"
+  }
+ ]
+}
