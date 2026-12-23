@@ -6,7 +6,8 @@ Five to seven figures, each with its period and source, from two stores the nigh
     report's own basis (last four quarters' profit attributable to shareholders), how many rose over a year, and, for lenders, how many trade
     below book value. Prices of the figures' date.
   - `doc_facts` (learn/nightfacts.py): the latest quarter's summed revenue (a bank's: interest earned) and net profit of the largest companies with
-    five quarters, each against the same quarter a year earlier.
+    five quarters, each against the same quarter a year earlier; for banks, also their combined net interest income (interest earned less
+    interest expended) over the same banks and quarters, with any bank left out named (M6-07, 23 Dec 2026: a bank box may then hold eight).
 A figure a store does not hold is left out; while the night's facts are missing, the median 1-year return fills the fifth place; the box needs at least five, else it is not shown (the written Key highlights section stays the
 report's summary). Describes, never advises.
 """
@@ -87,6 +88,8 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
                 yoy = _pct(_n(v[-1]), _n(v[0]))
                 value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
                 add(key, label, value, f"{quarter_words(qp[-1])}, the {k} largest with five quarters of results", SRC_RESULTS)
+            if key == "revenue" and lender == "all":
+                nii_line(qs, qp, k, add)
 
     pe, with_pe = _n(g.get("median_pe_ttm")), g.get("with_pe_ttm")
     if pe is not None and with_pe:
@@ -103,7 +106,21 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
     if len(items) < MIN_ITEMS and med is not None and of:
         add("median_ret", "Median share-price return over the past year", _signed(med),
             f"Year to {on}, the {of} companies worth ₹100 Cr or more with a year of prices" if on else "Past year", SRC_VALUE)
-    return items[:MAX_ITEMS] if len(items) >= MIN_ITEMS else []
+    cap = MAX_ITEMS + 1 if any(i["key"] == "nii" for i in items) else MAX_ITEMS   # a bank box keeps its below-book line beside its NII
+    return items[:cap] if len(items) >= MIN_ITEMS else []
+
+
+def nii_line(qs: Dict[str, Any], qp: List[str], k: Any, add) -> None:
+    """M6-07 (run 6, 23 Dec 2026): the banks' combined net interest income (interest earned less interest expended) in the latest quarter, over
+    the same banks and quarters as the interest earned line, against the same quarter a year earlier; a bank left out is named."""
+    v, n, out = qs.get("net_interest_income") or [], qs.get("nii_companies") or 0, qs.get("nii_left_out") or []
+    if len(v) != 5 or not n or _n(v[-1]) is None:
+        return
+    yoy = _pct(_n(v[-1]), _n(v[0]))
+    value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
+    period = (f"{quarter_words(qp[-1])}, the same {n} banks as the interest earned line" if not out else
+              f"{quarter_words(qp[-1])}, {n} of the {k} banks in the interest earned line (left out, interest expended not filed: {', '.join(out)})")
+    add("nii", "Net interest income in the latest quarter (interest earned less interest expended)", value, period, SRC_RESULTS)
 
 
 async def for_doc(conn, d: Dict[str, Any]) -> Optional[Dict[str, Any]]:

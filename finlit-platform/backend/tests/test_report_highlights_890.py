@@ -82,3 +82,66 @@ def test_for_doc_only_for_deep_reports():
     got = asyncio.run(highlights.for_doc(FakeConn(figs, facts), {"doc_id": "A-I-financial-services--banks", "industry": "Banks"}))
     assert got["as_of"] == "2026-12-17" and len(got["items"]) == 7
     assert asyncio.run(highlights.for_doc(FakeConn(figs, facts), {"doc_id": "A-I-not-a-deep-report"})) is None
+
+
+# ---------------------------------------------------------------- M6-07 (run 6, 23 Dec 2026): the banks' combined net interest income
+# Five banks' standalone results as FinLit holds them (live, read 23 Dec 2026), in Rs Cr: revenue is a bank's interest earned, finance costs its
+# interest expended. Interest earned less interest expended is each bank's NII as the bank itself publishes it for Jul-Sep 2025 (HDFC Bank
+# 31,551; SBI 42,984; ICICI Bank 21,529; Axis Bank 13,745; Kotak Mahindra Bank 7,311).
+BANK_Q = ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+BANKS = {
+    "HDFCBANK": ([76690.7, 76751.16, 76610.02, 79362.78, 83426.6], [45139.2, 44136.16, 43528.45, 45828.83, 48807.42]),
+    "SBIN": ([119653.93, 122556.12, 123097.67, 127896.46, 132018.55], [76669.87, 77365.76, 78717.67, 80904.02, 82875.7]),
+    "ICICIBANK": ([41757.95, 41965.84, 43275.39, 45670.78, 49110.0], [20228.49, 20033.6, 20296.32, 21286.43, 23771.31]),
+    "AXISBANK": ([30970.23, 32274.4, 32724.09, 33985.63, 36418.77], [17225.68, 17987.84, 18266.91, 19339.53, 21047.35]),
+    "KOTAKBANK": ([13649.41, 13903.25, 14174.77, 14477.49, 15947.73], [6338.67, 6338.68, 6299.3, 6549.06, 7488.76]),
+}
+
+
+def bank_results(missing_costs=()):
+    q = {s: {"periods": BANK_Q, "rows": {"revenue": rev, "net_profit": [1000.0] * 5, "finance_costs": None if s in missing_costs else fc}}
+         for s, (rev, fc) in BANKS.items()}
+    return [nightfacts.results_of(s, q[s]) for s in BANKS]
+
+
+def test_a_banks_results_keep_its_interest_expended():
+    r = bank_results()[0]
+    assert r["finance_costs"] == BANKS["HDFCBANK"][1]
+    assert round(r["revenue"][0] - r["finance_costs"][0], 1) == 31551.5          # HDFC Bank's own Jul-Sep 2025 NII: Rs 31,551 Cr
+
+
+def test_the_quarter_sums_hold_the_same_banks_net_interest_income():
+    qs = nightfacts.quarter_sums(bank_results(), [])
+    nii = [round(sum(rev[i] - fc[i] for rev, fc in BANKS.values()), 1) for i in range(5)]
+    assert qs["net_interest_income"] == nii and qs["nii_companies"] == 5 and qs["nii_left_out"] == []
+    assert nii[0] == 117120.3                                                    # 31,551.5 + 42,984.1 + 21,529.5 + 13,744.6 + 7,310.7
+
+
+def test_a_bank_without_interest_expended_is_left_out_of_the_nii_only_and_named():
+    qs = nightfacts.quarter_sums(bank_results(missing_costs=("KOTAKBANK",)), [])
+    assert qs["companies"] == 5                                                  # interest earned and profit still sum all five
+    assert qs["nii_companies"] == 4 and qs["nii_left_out"] == ["KOTAKBANK"]
+    assert qs["net_interest_income"][0] == round(117120.3 - 7310.74, 1)
+    none = nightfacts.quarter_sums(bank_results(missing_costs=tuple(BANKS)), [])
+    assert none["net_interest_income"] is None and none["nii_companies"] == 0
+
+
+def test_the_banks_box_shows_the_combined_nii_after_interest_earned():
+    figs, _ = stores("A-I-financial-services--banks")
+    items = highlights.build(figs, {"quarter_sums": nightfacts.quarter_sums(bank_results(), [])}, "all")
+    keys = [i["key"] for i in items]
+    assert keys == ["size", "top5", "revenue", "nii", "profit", "pe", "rose", "book"]   # a lender keeps its below-book line: eight figures
+    nii = items[3]
+    assert nii["label"] == "Net interest income in the latest quarter (interest earned less interest expended)"
+    assert nii["value"] == "₹1,32,931 Cr, +13.5% on a year earlier"             # 132,931.1 against 117,120.3 (Jul-Sep 2025)
+    assert nii["period"] == "Jul–Sep 2026, the same 5 banks as the interest earned line" and nii["source"] == highlights.SRC_RESULTS
+
+
+def test_the_nii_line_names_a_bank_left_out_and_is_never_shown_for_a_non_lender():
+    figs, _ = stores("A-I-financial-services--banks")
+    qs = nightfacts.quarter_sums(bank_results(missing_costs=("KOTAKBANK",)), [])
+    nii = {i["key"]: i for i in highlights.build(figs, {"quarter_sums": qs}, "all")}["nii"]
+    assert nii["period"] == "Jul–Sep 2026, 4 of the 5 banks in the interest earned line (left out, interest expended not filed: KOTAKBANK)"
+    for lender in ("", "some"):
+        assert "nii" not in [i["key"] for i in highlights.build(figs, {"quarter_sums": nightfacts.quarter_sums(bank_results(), [])}, lender)]
+    assert len(highlights.build(*stores("A-I-construction-materials--cement-cement-products"), "")) <= highlights.MAX_ITEMS == 7
