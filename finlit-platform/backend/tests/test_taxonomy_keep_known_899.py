@@ -87,3 +87,44 @@ async def test_a_company_without_a_stored_report_takes_its_sub_industry_from_the
         async with store.pool.acquire() as conn:
             for t in ("company_classification", "finedge_raw", "companies"):
                 await conn.execute(f"DELETE FROM {t} WHERE symbol = $1", sym)  # nosec B608 - fixed table names
+
+
+async def test_the_version_3_re_place_changes_no_level_and_empties_nothing(store):  # noqa: F811
+    """The coordinator's check before train 21: the next start places every company again (rule_version < VERSION). With the guard on, no company
+    already placed loses a level or goes to NULL, even one whose stored report is gone (as on 22 Dec); a level only moves deeper (the field rule,
+    the captured profile) or to what a source names."""
+    from finlit import taxonomy
+    from finlit.finedge import FinEdgeClient
+    from finlit import worker
+    from test_integration import make_settings
+    async with FinEdgeClient(make_settings()) as client:
+        await worker.refresh_universe(client, store)
+        await worker.ingest_one(client, store, "RELIANCE")
+        await worker.ingest_one(client, store, "TCS")
+    async with store.pool.acquire() as conn:
+        saved = await conn.fetch("SELECT * FROM company_classification")
+        await conn.execute("DELETE FROM company_classification")
+    try:
+        await store.classify_all(force=True)                                              # placed by the rules, reports stored
+        async with store.pool.acquire() as conn:
+            before = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, macro_sector, sector, industry, basic_industry FROM company_classification")}
+            assert before["RELIANCE"]["basic_industry"] and len(before) > 100
+            await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", ["RELIANCE", "TCS"])   # their reports gone, as on 22 Dec
+            # and no basic industry in their screener rows or the company list either (ORIRAIL's "Capital Goods"): placed from the rest, one level up
+            await conn.execute("UPDATE scores SET sector = NULL, industry = NULL WHERE symbol = ANY($1::text[])", ["RELIANCE", "TCS"])
+            await conn.execute("UPDATE companies SET sector = NULL, industry = NULL WHERE symbol = ANY($1::text[])", ["RELIANCE", "TCS"])
+            await conn.execute("UPDATE company_classification SET rule_version = $1", taxonomy.VERSION - 1)
+        await store.classify_all()                                                        # the next start
+        async with store.pool.acquire() as conn:
+            after = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, macro_sector, sector, industry, basic_industry, rule_version FROM company_classification")}
+        levels = ("macro_sector", "sector", "industry", "basic_industry")
+        emptied = [(s, k) for s, b in before.items() for k in levels if b[k] is not None and after[s][k] is None]
+        shallower = [s for s, b in before.items() if sum(after[s][k] is not None for k in levels) < sum(b[k] is not None for k in levels)]
+        assert emptied == [] and shallower == []
+        assert after["RELIANCE"]["basic_industry"] == before["RELIANCE"]["basic_industry"]   # kept, though its report is gone
+        assert all(r["rule_version"] == taxonomy.VERSION for r in after.values()) and set(after) == set(before)
+    finally:
+        async with store.pool.acquire() as conn, conn.transaction():
+            await conn.execute("DELETE FROM company_classification")
+            if saved:
+                await conn.copy_records_to_table("company_classification", records=[tuple(r.values()) for r in saved], columns=list(saved[0].keys()))
