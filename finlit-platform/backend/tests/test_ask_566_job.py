@@ -119,7 +119,8 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
     p = body["prompts"][0]
     assert p["verdict"] in irischeck.VERDICTS and p["baseline"] in irischeck.VERDICTS and p["change"] in ("better", "same", "worse")
     assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6", "gaps", "cards", "handRead",
-                                   "comparison"}   # B8: the bank prompts apart; #873: M6; 22 Dec: honest gaps, cards, the hand-read check; 23 Dec: what it compares
+                                   "unmeasured", "comparison"}   # B8: the bank prompts apart; #873: M6; 22 Dec: honest gaps, cards, the hand-read check; #899: not measured; 23 Dec: what it compares
+    assert body["totals"]["unmeasured"] == {"now": 0, "bank": 0, "m6": 0}   # every prompt answered here: none not measured
     assert body["totals"]["comparison"]["kind"] == "model" and body["totals"]["comparison"]["againstRun"] is None    # task #873: a model's run, against 20 Dec
     assert body["totals"]["cards"] == {"now": 0, "bank": 0, "m6": 0}                       # a model's run never takes a card
     assert len(body["totals"]["handRead"]["sample"]) == 20 and body["totals"]["handRead"]["rate"] is None         # nothing read: not measured
