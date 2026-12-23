@@ -31,7 +31,7 @@ def _got(key, text, filed=F):
 
 # ---------------------------------------------------------------------------------------------------- the registry
 def test_the_six_industries_are_in_the_registry_at_their_nse_level_with_one_vocabulary():
-    assert len(R.INDUSTRIES) == 31 and len({i.key for i in R.INDUSTRIES}) == 31          # and six more (test_kpi_registry_887_services)
+    assert len(R.INDUSTRIES) == 36 and len({i.key for i in R.INDUSTRIES}) == 36          # and six, one and five more (_services, _minerals, _five)
     want = {"oil": "Oil", "petroleum": "Petroleum Products", "gas": "Gas", "coal": "Consumable Fuels", "hospitals": "Healthcare Services",
             "transport_infra": "Transport Infrastructure"}
     for ind in SIX:
