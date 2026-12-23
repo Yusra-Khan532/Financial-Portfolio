@@ -1024,6 +1024,23 @@
       166.4,
       null
      ],
+     "finance_costs": [
+      0.3,
+      0.5,
+      0.2,
+      0.5,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      24.4,
+      17.2,
+      18.8,
+      24.2,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       0.3,
       1.0,
@@ -1254,6 +1271,12 @@
      "cash_conversion_pct": [
       -3750.0
      ],
+     "finance_costs": [
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      27.3
+     ],
      "capex_to_revenue_pct": [
       0.0
      ],
@@ -1392,6 +1415,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-22T12:28:29+00:00"
+  "statements": "2026-12-23T12:31:16+00:00"
  }
 }
