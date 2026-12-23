@@ -198,3 +198,37 @@ describe("task #750: the 52-week range takes in today's price", () => {
     expect(r2.container.textContent).toContain("High ₹1,006.30");
   });
 });
+
+describe("follow-up of task #879: what a screen reader is told of the panel", () => {
+  const ids = (c: HTMLElement) => (c.querySelector(".gsp-q")!.getAttribute("aria-controls") || "").split(" ");
+  it("each section's rows are a listbox named after it, holding choices only; the search box names every one of them", async () => {
+    const { container: c } = open();
+    await typeQ(c, "hdfc");
+    const lists = [...c.querySelectorAll('[role="listbox"]')];
+    expect(lists.length).toBeGreaterThan(0);
+    expect(ids(c)).toEqual(lists.map((l) => l.id));
+    expect(lists[0].getAttribute("aria-label")).toBe("Companies");
+    for (const l of lists) for (const x of l.children) expect(x.getAttribute("role")).toBe("option");
+    expect([...c.querySelectorAll('[role="option"]')].every((o) => o.closest('[role="listbox"]'))).toBe(true);
+    const on = c.querySelector(".gsp-q")!.getAttribute("aria-activedescendant")!;
+    expect(c.querySelector("#" + on)!.closest('[role="listbox"]')).toBeTruthy();
+  });
+  it("the star stays a button on every row: the keyboard and a screen reader reach it there, also where the panel has no details beside it", async () => {
+    const { container: c } = open();
+    await typeQ(c, "hdfc");
+    const stars = [...c.querySelectorAll<HTMLButtonElement>(".gsp-row .gsp-rstar")];
+    expect(stars.length).toBe(c.querySelectorAll(".gsp-row.t-stock").length);
+    for (const b of stars) { expect(b.tagName).toBe("BUTTON"); expect(b.tabIndex).toBe(0); expect(b.getAttribute("aria-label")).toMatch(/^Add .+ to watchlist$/); }
+    fireEvent.click(stars[0]);
+    expect(screen.getByTestId("where").textContent).toBe("/dashboard");      // the star never opens the company
+    expect(c.querySelector(".gsp-row .gsp-rstar")!.getAttribute("aria-pressed")).toBe("true");
+  });
+  it("everything in the tab list is a tab, the coming one switched off; with nothing found the box names no list that is not there", async () => {
+    const { container: c } = open();
+    for (const x of c.querySelector('[role="tablist"]')!.children) expect(x.getAttribute("role")).toBe("tab");
+    expect((c.querySelector(".t-gl") as HTMLButtonElement).disabled).toBe(true);
+    await typeQ(c, "zzzq");
+    expect(c.querySelector('[role="listbox"]')).toBeNull();
+    for (const id of ids(c)) expect(c.querySelector("#" + id)).toBeTruthy();
+  });
+});
