@@ -518,10 +518,10 @@ def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dic
                               "worked out from the company's own stored statements only. A bank's cash flow moves with its deposits and loans, so no "
                               "conversion ratio or working capital is shown for it.</p>") if lender else
                         ("<p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash "
-                         "from operations over net profit; receivable and inventory days are the year-end balance over the year's revenue, times "
-                         "the days in the year; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments. Each is worked out from the "
+                         "from operations over net profit; receivable and inventory days are the year-end balance as "
+                         "days of the year's revenue; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments.</p><p>Each is worked out from the "
                          "company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as "
-                         "not the company's own).</p>")))
+                         "not the company's own).</p>")))      # two paragraphs: one was 85 words, over the 75-word cap of #890's Quick view rule
     return blocks, ev
 
 
