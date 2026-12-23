@@ -226,7 +226,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 Caddy trusts `CF-Connecting-IP` only from Cloudflare's published ranges (#515) and overwrites any `X-Forwarded-For` a visitor sends, so the login lock-out and per-visitor limits count real visitors and the address cannot be faked (verified 24 Nov). Keep true:
 - SSL mode must be "Full (strict)" (checked in the Cloudflare dashboard; not visible from outside).
 - `/api` must not be cached at the edge. Verified 24 Nov: `/api` answers come back `cf-cache-status: DYNAMIC` with `cache-control: no-store`.
-- Public pages may be kept at the edge for 5 minutes once the owner adds the cache rule (task #673, `docs/launch-readiness/EDGE-CACHE.md`); which pages is decided only in `backend/finlit/edgecache.py`, never for a request with the session cookie.
+- Public pages are kept at the edge for 5 minutes since 23 Dec 2026, by the owner's Cloudflare cache rule (task #673, `docs/launch-readiness/EDGE-CACHE.md`); which pages is decided only in `backend/finlit/edgecache.py`, never for a request with the session cookie.
 - The EC2 security group (sg-047e835589b07f531) accepts ports 80/443 **only from Cloudflare's 15 IPv4 ranges** (24 Nov 2026), so nobody can reach Caddy directly by the server's address. If Cloudflare publishes new ranges (https://www.cloudflare.com/ips-v4/), add them for 80 and 443 (and to `trusted_proxies` in the Caddyfile).
 - **SSH (22) only from EC2 Instance Connect** (`13.239.158.0/29`, Sydney; 25 Nov 2026): use AWS console → EC2 → finlit → Connect → EC2 Instance Connect. To SSH from a PC, add that PC's public IPv4 as a `/32` rule on port 22; never re-open `0.0.0.0/0`. Nothing automated uses SSH (deploys are pulled by the server).
 
