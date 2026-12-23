@@ -126,3 +126,56 @@ presentation, the investor day and the call transcript (`DECK_KINDS`).
   says per tonne.
 - **Skipped lines:** lines about growth, shares, guidance, plans or targets are skipped where they would pass for the KPI. A count is never
   read from a line naming money, and a rupee rate never from a dollar line.
+
+## The M6 gaps (23 Dec 2026, from the nightly answer check's fails, #873)
+
+- **Cost per tonne (cement, M6-04).** `cost_per_tonne` is the company's total operating cost per tonne as it prints it. When it does not print
+  one, and one reader read both its realisation per tonne and its EBITDA per tonne from ONE document for ONE quarter, in one unit and on one
+  basis, it is that realisation less that EBITDA per tonne (`service.derive_cost`): source `derived`, the basis says so, and the quote holds both
+  lines with their pages. A printed figure always comes first. Realisation and cost per tonne stay **not comparable across companies**: the
+  tonnes are cement only or cement and clinker, freight is in or out, and the figure is for grey cement in India or the whole group. A FinLit
+  "revenue ÷ volume" would mix in other businesses, so none is made. A question naming the companies can still show each company's own figure
+  side by side, each with its basis; a question asking for a ranking cannot.
+- **BFSI share (IT, M6-11).** TCS and Infosys report their Reg 33 segments by industry vertical, so `vertical_bfsi` is that segment's share of
+  the segments' total, from the results filing's segment table that the company-mix job keeps (#889, `company_segment_values`). It is taken only
+  when the whole printed segment name is BFSI's ("Banking, Financial Services and Insurance", "BFSI", "Financial Services", "Financial services
+  and insurance"); two rows in one filing that could each be it give none. For this KPI a results filing counts as read only once the segment
+  reader has read it (`company_segment_reads`, kept in the read map as `seg:<link>`). Companies whose segments are places or service lines
+  (Wipro, HCLTech) give the reason. The share in their investor presentation needs a deck reader spec (A14's reader).
+- North America and Europe shares stay with A14's IT deck reader (`it-deck-1`). It had not run live when the gap was measured (0 files).
+
+## Bank presentations (23 Dec 2026, #873 M6-05)
+
+SEBI's analytical ratios in a bank's results filing have no CASA ratio, net interest margin, provision coverage ratio, credit cost or return on
+equity. Banks print those in the quarterly investor presentation. Until now no rule reader read a bank's presentation, so the private banks'
+CASA cells were 0 of 95 live (55 kept but not read). `kpireg/bank_deck.py` (reader `bank-deck-1`) gives A14's presentation reader
+(`deck_results.read_deck`, unchanged) the bank labels. The job reads a bank's presentations (`Investor presentation`, `Investor day`) with it.
+Each label keeps to the registry's definition:
+- CASA: the ratio at quarter end. Average CASA, CASA deposits in rupees and growth lines are skipped.
+- NIM, credit cost, RoE: as printed. Guidance and target lines are skipped; for RoE, tangible-equity lines are skipped too.
+- PCR: as the bank labels it, with write-offs when both are printed. The "excluding" line is skipped, so the two never clash.
+
+The run now reads every reader's results filings first, newest first, then the presentations and calls (`service.order`). So a bank's
+required ratios never wait behind its decks.
+
+Known gap (A14's head reader): a head of periods that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") reads the unit as one more column, so
+its rows are dropped ("3 figures for 4 columns"), never misread. Sent to A14.
+
+## Lenders' staging (23 Dec 2026, the run 6 gap S10)
+
+Under Ind AS a lender sorts its loans into Stage 1 (performing), Stage 2 (a significant rise in credit risk) and Stage 3 (credit-impaired),
+and holds an expected credit loss (ECL) against them. The results filing gives gross and net Stage 3 and the coverage (`nbfc-results`). The
+Stage 1 and Stage 2 shares and the total ECL are printed only in the presentation. The lenders' registry now holds `stage1_pct`,
+`stage2_pct` and `ecl_pct` (ECL not comparable: loans or AUM as the base, each lender its own). `kpireg/nbfc_deck.py` (reader `nbfc-deck-1`)
+reads them, plus the presentation's gross and net Stage 3 and Stage 3 coverage, from the lenders' presentations, with A14's
+`read_deck` unchanged. Lines in rupees are skipped, and so are a coverage of Stage 1 or Stage 2 and guidance. A results filing's Stage 3
+figures come before the presentation's.
+
+## Life insurers' new business (23 Dec 2026, the run 6 gap S3)
+
+IRDAI's results format gives a life insurer's solvency ratio, persistency and expense ratio (`insurance-results`). Its new business is printed
+only in the presentation: the APE (regular premium plus a tenth of single premium), the value of new business (VNB, on the insurer's own
+embedded-value assumptions) and the VNB margin (VNB as a % of APE). The insurance registry now holds `ape`, `vnb` and `vnb_margin`, for life
+insurers only; VNB and its margin are not comparable across insurers. `kpireg/life_deck.py` (reader `life-deck-1`) reads them with A14's
+`read_deck`, unchanged. Growth, sensitivity, market-share and guidance lines are skipped, and an amount with no rupee unit printed is dropped.
+Premium growth is the APE of a quarter against the same quarter a year before: two cited values, not a figure of its own.

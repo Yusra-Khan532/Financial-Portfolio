@@ -110,6 +110,7 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("capacity", "Installed capacity", "mtpa", "installed cement grinding capacity"),
         Measure("ebitda_per_tonne", "EBITDA per tonne", "rs_t", "EBITDA per tonne sold"),
         Measure("realisation", "Realisation per tonne", "rs_t", "net sales realisation per tonne"),
+        Measure("cost_per_tonne", "Cost per tonne", "rs_t", "total operating cost per tonne sold, as printed"),
     ),
     "it": (
         Measure("cc_growth", "Revenue growth in constant currency", "%", "revenue growth in constant currency (on the quarter or the year, as printed)"),
@@ -120,6 +121,7 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("geo_north_america", "Revenue share: North America", "%", "share of revenue from North America (or the Americas, or the US)"),
         Measure("geo_europe", "Revenue share: Europe", "%", "share of revenue from Europe (with the UK when printed together)"),
         Measure("geo_india", "Revenue share: India", "%", "share of revenue from India"),
+        Measure("vertical_bfsi", "Revenue share: BFSI", "%", "share of revenue from banking, financial services and insurance (BFSI) clients"),
     ),
     "pharma": (
         Measure("us_revenue", "US revenue", "cr", "revenue from the US or North America formulations"),
