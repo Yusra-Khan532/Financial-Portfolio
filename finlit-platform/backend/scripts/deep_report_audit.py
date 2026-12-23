@@ -621,6 +621,7 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
     # task #834: a warning until every deep report (both A3 queues) passes, then an error
     warns += ["warn: " + w for w in bare_counts(doc, facts)]
     warns += ["warn: " + w for w in stored_faults(doc, facts)]   # the coordinator, 22 Dec 2026: a warning until every live report is fixed
+    warns += ["warn: " + w for w in live_mark_faults(doc, facts)]   # A12b's finding, 22 Dec 2026: a warning until every stored report is fixed
     for k, texts in marks.items():
         if len(texts) > 1:
             errs.append(f"one figure written two ways: {k} reads {sorted(texts)}")
@@ -682,10 +683,23 @@ _SF_NEG = re.compile(r"negative equity|equity is negative|equity (?:was|turned) 
 _SF_COPY = re.compile(r"identical|repeats?\b|repeated|same figures|read the same|reads the same|a copy|copies|copied|figure in question", re.I)
 _SF_UNIT = re.compile(r"unit fault|unit error|wrong unit", re.I)
 _SF_GAP = re.compile(r"skips|does not hold its FY|without FY|missing FY|no FY\d\d|gap in", re.I)
-_SF_DE = re.compile(r"debt\b.{0,40}?(?:×|times).{0,30}?equity|debt[- ]to[- ]equity|debt to equity|debt / equity|d/e", re.I)
+_SF_DE = re.compile(r"debt\b.{0,40}?(?:×|times).{0,30}?equity|debt[- ]to[- ]equity|debt to equity|debt / equity|d/e|leverage|gearing", re.I)
+_SF_DE_HEAD = re.compile(r"debt|d/e|leverage|gearing", re.I)
 _SF_DAYS = re.compile(r"\b(?:receivable|debtor|inventory|inventories)\b[^.;]{0,30}\bdays\b|\bdays of (?:receivables|inventory|sales)", re.I)
 _SF_GROWTH = re.compile(r"a year over|five years|5 years|five-year|CAGR|% a year", re.I)
 _SF_Q = {"Mar": "Jan–Mar", "Jun": "Apr–Jun", "Sep": "Jul–Sep", "Dec": "Oct–Dec"}
+# a bare ratio ("0.76×") that is another ratio: book, earnings, sales and the like after it, or P/E, P/B, EV before it
+_SF_OTHER_AFTER = re.compile(r"^\s*(?:its\s+|the\s+)?(?:book|earnings|sales|revenue|ebitda|profit|net worth|cash|times\s+(?:book|earnings|sales))", re.I)
+_SF_OTHER_BEFORE = re.compile(r"(?:p/e|p/b|ev/|price|valued|trades? at|trading at|multiple|times its)\W{0,3}(?:\w+\W+){0,3}$", re.I)
+_SF_INSURER = re.compile(r"insurance|insurer|assurance", re.I)
+_SF_NOT_INSURER = re.compile(r"distribut|brok|agent|aggregator", re.I)
+
+
+def is_insurer(c: Dict[str, Any]) -> bool:
+    """A company is an insurer by its own sector or industry data (the coordinator, 22 Dec 2026: not by a list): its basic industry or
+    FinLit's industry says insurance, and it is not a distributor or broker of insurance."""
+    vals = [str(c.get(k) or "") for k in ("basic_industry", "cls_industry", "industry", "nse_industry", "sector")]
+    return any(_SF_INSURER.search(v) for v in vals) and not any(_SF_NOT_INSURER.search(v) for v in vals)
 
 
 def _sf_values(v: float) -> List[str]:
@@ -698,13 +712,15 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
     """The coordinator's data-quality sweep (22 Dec 2026): a sentence that quotes a company's figure which C2's fault lists mark as wrong must
     carry the handling agreed for its class (tests/test_deep_report_stored_faults.py lists them). A table row is covered when its section
     states the handling for that company in a sentence."""
-    lists = fault_lists() if lists is None else lists
-    if not lists:
-        return []
+    lists = (fault_lists() if lists is None else lists) or {}
     comps = {c["symbol"]: c for c in (facts or {}).get("companies") or [] if c.get("symbol")}
     rules: Dict[str, List[Tuple[str, Any]]] = {}
+    for sym, c in comps.items():                         # every insurer, on a list or not: its D/E is never quoted as a plain ratio
+        if is_insurer(c):
+            rules.setdefault(sym, []).append(("ins_de", None))
     for sym, ttm, _own, _yr, _nc in lists.get("ttm_de_vs_year") or []:
-        rules.setdefault(sym, []).append(("ttm_de", float(ttm)))
+        if not (sym in comps and is_insurer(comps[sym])):    # an insurer's D/E is caught by ins_de, whatever its value
+            rules.setdefault(sym, []).append(("ttm_de", float(ttm)))
     for sym, de in lists.get("neg_equity_de") or []:
         rules.setdefault(sym, []).append(("neg_de", float(de)))
     for sym, table, per, _same, *rest in (lists.get("exact_copies") or []) + (lists.get("near_copies") or []):
@@ -730,13 +746,25 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
         for part in ("lead", "body_html"):
             h = s.get(part) or ""
             prose = text_of(re.sub(r"<table[\s\S]*?</table>", " ", h))
-            rows = [text_of(r) for t in re.findall(r"<table[\s\S]*?</table>", h) for r in re.findall(r"<tr[\s\S]*?</tr>", t)]
+            rows: List[str] = []
+            de_cell: Dict[str, str] = {}             # a row's D/E cell, when its table has a D/E column
+            for t in re.findall(r"<table[\s\S]*?</table>", h):
+                trs = re.findall(r"<tr[\s\S]*?</tr>", t)
+                cells = [[text_of(c) for c in re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", tr)] for tr in trs]
+                col = next((i for i, c in enumerate(cells[0]) if _SF_DE_HEAD.search(c)), None) if cells else None
+                for tr, cs in zip(trs[1:], cells[1:]):
+                    rt = text_of(tr)
+                    rows.append(rt)
+                    if col is not None and col < len(cs):
+                        de_cell[rt] = cs[col]
             sents = [x for x in re.split(r"(?<=[.;!?])\s", prose) if x.strip()]
             for sym, rl in present.items():
                 c = comps[sym]
-                key = " ".join(_short(c.get("name") or sym).split()[:2])
-                if key.lower() in industries:            # "General Insurance" (Corporation of India) is also a group's name
-                    key = _short(c.get("name") or sym)
+                words = _short(c.get("name") or sym).split()
+                n = 2
+                while n < len(words) and " ".join(words[:n]).lower() in industries:    # "General Insurance" and "Life Insurance" are also groups' names:
+                    n += 1                                                              # the next word makes it the company ("Life Insurance Corporation")
+                key = " ".join(words[:n])
                 kre = re.compile(r"(?<![\w])" + re.escape(key) + r"(?![\w])", re.I)
                 longer = [_short(o.get("name") or "") for o2, o in comps.items() if o2 != sym and kre.search(_short(o.get("name") or ""))]
 
@@ -748,23 +776,37 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                 named_rows = [x for x in rows if names_it(x)]
                 if not named and not named_rows:
                     continue
-                insurer = "insurance" in (c.get("basic_industry") or "").lower()
                 for kind, val in rl:
                     for where, items in (("sentence", named), ("table row", named_rows)):
                         for x in items:
                             hit, handled, what = False, False, ""
-                            if kind in ("ttm_de", "neg_de"):
+                            if kind == "ins_de":
+                                anynum = r"(?<![\d.,₹])\d{1,3}(?:\.\d+)?(?![\d%,])(?!\s*%)(?!\s*(?:Cr|lakh|crore|bps))"
+                                if where == "table row":     # an insurer's figure in a D/E column
+                                    hit = x in de_cell and bool(re.search(anynum, de_cell[x]))
+                                else:                        # a number in the same clause as a D/E word
+                                    hit = any(re.search(anynum, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x))
+                                handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
+                            elif kind in ("ttm_de", "neg_de"):
                                 vals = _sf_values(val)
-                                hit = bool(_SF_DE.search(x) or where == "table row") and any(re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d])", x) for v in vals)
-                                if kind == "ttm_de" and insurer:
-                                    handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
-                                elif kind == "ttm_de":
+                                num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\s*%)", t)   # a "%" figure is never a ratio
+                                if where == "table row":     # only the D/E column of a table with one
+                                    hit = x in de_cell and any(num(v, de_cell[x]) for v in vals)
+                                else:                        # the figure in the same clause as a D/E word
+                                    hit = any(num(v, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x) for v in vals)
+                                    if not hit and kind == "ttm_de":     # or the listed figure written as a bare ratio ("0.76×") that is no other ratio
+                                        for v in vals:
+                                            for m in re.finditer(r"(?<![\d.])" + re.escape(v) + r"\s*(?:×|x\b|times\b)", x):
+                                                if not _SF_OTHER_AFTER.search(x[m.end():m.end() + 30]) and not _SF_OTHER_BEFORE.search(x[max(0, m.start() - 40):m.start()]):
+                                                    hit = True
+                                if kind == "ttm_de":
                                     handled, what = bool(_SF_NOTE.search(x)), "the provider's D/E needs the two-period note"
                                 else:
                                     handled, what = bool(_SF_NEG.search(x)), "a negative-equity D/E must say negative equity"
                             elif kind == "copy":
                                 hit = val in x
-                                handled, what = bool(_SF_COPY.search(x)), f"{val} copies an earlier period: name the copy"
+                                held_none = re.search(r"\b(?:holds?|has|have)\s+no\s+" + re.escape(val) + r"\s+(?:result|results|figures?)\b", x, re.I)
+                                handled, what = bool(_SF_COPY.search(x) or held_none), f"{val} copies an earlier period: name the copy"   # or say FinLit holds no result for it (the builder blanks a copy)
                             elif kind == "unit":                 # the faulted year next to the company's name, not another company's year
                                 hit = bool(re.search(re.escape(key) + r"[^.;]{0,60}?\b" + val + r"\b|\b" + val + r"\b[^.;]{0,30}?" + re.escape(key), x, re.I))
                                 handled, what = bool(_SF_UNIT.search(x)), f"{val} carries a unit fault: name it"
@@ -779,6 +821,140 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                               or _SF_NOT_MEANINGFUL.search(y) for y in named)
                             if hit and not handled:
                                 out.append(f"{s['key']} {part}: {key} ({sym}): {what} (C2's fault lists, 22 Dec 2026): {x[:140]}")
+    return out
+
+
+# a live company mark's field and the words that must stand beside it (in its sentence, or in its table column's header): the nightly fill
+# writes that company's field into the mark, so a mark in a sentence about another company or another figure would be overwritten wrongly
+_LV_FIELD = {
+    "pe_ttm": re.compile(r"p/e|earnings|profit", re.I),
+    "pb": re.compile(r"p/b|book", re.I),
+    "market_cap": re.compile(r"worth|market value|valued|value|market cap|₹|crore|\bcr\b", re.I),
+    "dividend_yield": re.compile(r"yield|dividend", re.I),
+    "pct_from_high": re.compile(r"high|peak|below|off\b", re.I),
+}
+_LV_COMMON = {"india", "indian", "bharat", "hindustan", "national", "gujarat", "bombay", "delhi", "madras", "kerala", "bengal", "punjab", "rajasthan",
+              "tamil", "maharashtra", "andhra", "karnataka", "asian", "global", "international", "united", "general", "shree", "shri", "sri", "royal",
+              "premier", "super", "star", "universal", "first", "new", "great", "modern", "standard", "central", "eastern", "western", "southern"}
+_LV_BARE_PE = re.compile(r"^[^\s×]*\s*(?:×|times\b)(?!\s*(?:its\s+|the\s+)?(?:book|sales|revenue|ebitda|equity|net worth))", re.I)   # "trades at 33.1×": the house P/E
+_LV_MARK = re.compile(r'<span class="lv" data-lv="c:([^:"]+):([a-z_0-9]+)(?::[^"]*)?">([^<]*)</span>')
+
+
+def live_mark_faults(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """A live company mark (c:SYMBOL:field) must sit in a sentence, or a table row, that names that company, and beside the words of its
+    field (P/B beside "P/B" or "book", in its sentence or its column's header); A12b's writers found JSW Steel's net debt wrapped in Tata
+    Steel's P/B mark (the coordinator, 22 Dec 2026). Fields without a fixed wording (returns, shares of value) are checked for the company only."""
+    comps = {c["symbol"]: c for c in (facts or {}).get("companies") or [] if c.get("symbol")}
+    industries = {(c.get("basic_industry") or "").lower() for c in comps.values()} | {(c.get("cls_industry") or "").lower() for c in comps.values()}
+
+    pats: Dict[str, Any] = {}
+    alltext = " ".join(text_of((s.get("lead") or "") + " " + (s.get("body_html") or "")) for s in doc.get("sections") or [])
+    links: Dict[str, set] = {}
+    for s in doc.get("sections") or []:                  # the report's own links name a company the way the report writes it ("GIC Re")
+        for sym, txt in re.findall(r'href="/stocks/([^"?#]+)"[^>]*>([^<]{2,60})</a>', (s.get("lead") or "") + (s.get("body_html") or "")):
+            named = re.match(r"\s*Open the (.+?) company report", txt, re.I)       # "Open the IndiGo company report"
+            if named:
+                links.setdefault(sym, set()).add(named.group(1).strip())
+            elif not re.search(r"report|page|open|here", txt, re.I):
+                links.setdefault(sym, set()).add(text_of(txt).strip())
+
+    def pat(sym: str):
+        if sym not in pats:
+            c = comps.get(sym) or {}
+            words = _short(c.get("name") or sym).split()
+            n = 2 if len(words) > 1 else 1
+            while n < len(words) and " ".join(words[:n]).lower() in industries:
+                n += 1
+            alt = re.sub(r"\s+(?:India|Industries|Corporation|Company|Enterprises|Limited)$", "", _short(c.get("name") or ""), flags=re.I)
+            keys = {k for k in (" ".join(words[:n]), alt) if k} | links.get(sym, set())
+            if sym.isalpha() and len(sym) >= 4:            # the symbol in the company's own casing: "IndiGo" (INDIGO), "Paytm", "Nykaa", "KFintech"
+                keys.add(sym)
+            if words and len(words[0]) == 3 and words[0].isupper() and words[0].isalpha():
+                keys.add(words[0])                        # "HEG" (Advanced Materials)
+            if (words and len(words[0]) > 3 and words[0].lower() not in industries and words[0].lower() not in _LV_COMMON
+                    and sum(1 for o in comps.values() if _short(o.get("name") or "").split()[:1] == words[:1]) == 1
+                    and not re.search(r"\b" + re.escape(words[0].lower()) + r"\b", alltext)):
+                keys.add(words[0])                        # a first word the report never writes in lower case is a name ("Kajaria"), not a word ("garment")
+            for w in words[1:]:                           # so is a later word of the name that no other company shares ("Airtel", "Hexacom")
+                if (len(w) > 3 and w[:1].isupper() and w.lower() not in _LV_COMMON and w.lower() not in industries
+                        and w.lower() not in ("india", "industries", "corporation", "company", "enterprises", "limited", "services", "finance", "bank", "energy", "power")
+                        and sum(1 for o in comps.values() if w in _short(o.get("name") or "").split()) == 1
+                        and not re.search(r"\b" + re.escape(w.lower()) + r"\b", alltext)):
+                    keys.add(w)
+            base = re.sub(r"\s+of\s+India\b.*$", "", c.get("name") or "", flags=re.I)           # "National Stock Exchange of India" is "NSE"
+            caps = [w for w in re.findall(r"[A-Za-z][\w']*|&", base) if w == "&" or (w[0].isupper() and w.lower() not in ("of", "the", "and"))]
+            ini = "".join(w if w == "&" else w[0] for w in caps if w.lower() not in ("ltd", "limited"))
+            acr = ({ini, ini + "L", ini.replace("&", "")} if "&" in ini else {ini, ini + "L"}) if len(ini.replace("&", "")) >= 2 else set()
+            full = "".join(w[0] for w in re.findall(r"[A-Za-z][\w']*", c.get("name") or "") if w[0].isupper() and w.lower() not in ("of", "the", "and", "ltd", "limited"))
+            if len(full) >= 3:
+                acr.add(full)                             # "SBI" (State Bank of India)
+            acr = {x for x in acr if len(x.replace("&", "")) >= 3 or "&" in x}    # "NSDL", "NSE", "L&T" in capitals; never "IT" or "ROE"-like words
+            ci = re.compile(r"(?<![\w&])(?:" + "|".join(sorted((re.escape(k) for k in keys if k), key=len, reverse=True)) + r")(?![\w&])", re.I) if keys else None
+            cs = re.compile(r"(?<![\w&])(?:" + "|".join([re.escape(sym)] + sorted((re.escape(k) for k in acr), key=len, reverse=True)) + r")(?![\w&])")
+            pats[sym] = (ci, cs)
+        return pats[sym]
+
+    def spans(sym: str, x: str) -> List[int]:
+        ci, cs = pat(sym)                            # a name is written with a capital ("a state bank" is not State Bank of India)
+        return sorted([m.start() for m in ci.finditer(x) if any(ch.isupper() for ch in m.group(0)) or not m.group(0)[:1].isalpha()] if ci else []) + \
+            [m.start() for m in cs.finditer(x)]
+
+    def hit(sym: str, x: str) -> bool:
+        return bool(spans(sym, x))
+
+    def names(sym: str, x: str) -> bool:           # a company outside the fact file is not this check's to judge; in a one-company report every mark is its
+        return sym not in comps or len(comps) == 1 or hit(sym, x)
+
+    out: List[str] = []
+    for s in doc.get("sections") or []:
+        for part in ("lead", "body_html"):
+            h = s.get(part) or ""
+            for t in re.findall(r"<table[\s\S]*?</table>", h):           # a table: the row names the company, the column header the field
+                trs = re.findall(r"<tr[\s\S]*?</tr>", t)
+                if not trs:
+                    continue
+                head = [text_of(c) for c in re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", trs[0])]
+                for tr in trs[1:]:
+                    raw = re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", tr)
+                    row = text_of(tr)
+                    for j, cell in enumerate(raw):
+                        for m in _LV_MARK.finditer(cell):
+                            sym, field = html.unescape(m.group(1)), m.group(2)
+                            if not names(sym, row) and any(hit(o, row) for o in comps):    # a row that names another company; a one-company table names none
+                                out.append(f"{s['key']} {part}: live mark c:{sym}:{field} in a table row that does not name {sym}: {row[:120]}")
+                            elif (field in _LV_FIELD and j < len(head) and head[j] and not _LV_FIELD[field].search(head[j])
+                                  and any(f != field and r.search(head[j]) for f, r in _LV_FIELD.items())):    # a column of another figure; "Latest" belongs to none
+                                out.append(f"{s['key']} {part}: live mark c:{sym}:{field} under the column {head[j]!r}: {row[:120]}")
+            prose = re.sub(r"<table[\s\S]*?</table>", " ", h)
+            heading = ""
+            for block in re.split(r"(?=<h[1-6][\s>])|</p>|</li>|</h[1-6]>", prose):     # a paragraph, a list item or a heading
+                if re.match(r"\s*<h[1-6]", block):
+                    heading = text_of(block)
+                    continue
+                marks: List[Tuple[str, str]] = []
+
+                def tok(m):
+                    marks.append((html.unescape(m.group(1)), m.group(2)))
+                    return f" \u27e6{len(marks) - 1}\u27e7{m.group(3)} "
+                t = text_of(_LV_MARK.sub(tok, block))
+                if not marks:
+                    continue
+                context = heading + " " + re.sub(r"\u27e6\d+\u27e7", "", t)
+                prev = ""
+                for sent in re.split(r"(?<=[.;!?])\s", t):
+                    for m in re.finditer(r"\u27e6(\d+)\u27e7", sent):
+                        sym, field = marks[int(m.group(1))]
+                        plain = re.sub(r"\u27e6\d+\u27e7", "", sent)
+                        near = prev + " " + plain           # its sentence, or the paragraph before it ("On P/E and P/B: A at 9× and 2×; B at ...")
+                        after = re.sub(r"\u27e6\d+\u27e7", "", sent[m.end():m.end() + 60])
+                        # its sentence, its paragraph or the heading above names the mark's company ("It trades at ..." under "8. United
+                        # Spirits"); JSW Steel's net debt in Tata Steel's mark, in a paragraph about JSW Steel, names neither
+                        ok = names(sym, plain) or names(sym, context)
+                        if not ok:
+                            out.append(f"{s['key']} {part}: live mark c:{sym}:{field} in a sentence that does not name {sym}: {plain[:140]}")
+                        elif field in _LV_FIELD and not _LV_FIELD[field].search(near) and not (field == "pe_ttm" and _LV_BARE_PE.match(after)):
+                            out.append(f"{s['key']} {part}: live mark c:{sym}:{field} beside words of another figure: {plain[:140]}")
+                    prev = prev + " " + re.sub(r"\u27e6\d+\u27e7", "", sent)
     return out
 
 

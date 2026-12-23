@@ -8,11 +8,15 @@ The prompts are in iris_h2h.json, each with the task that names it, whether its 
 own pass condition where the task states one. An answer is scored like the question bank's (bankcheck: code checks, then a grade by the other
 model), plus the prompt's own checks (`must` patterns that must appear, `must_not` patterns that must not). The verdict:
   * pass: score at least rule.pass, no advice-like wording, and the prompt's own checks met;
+  * fail whatever the score when no line of the answer is on the question's subject and topic (graders_local.on_topic; 22 Dec 2026);
   * partial: score at least rule.partial;
-  * fail: below that, or no answer.
+  * fail: below that, or no answer;
+  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
+    but no answer: never a pass, counted apart from pass, partial and fail ("gaps" in the breakdown), and ranked as a fail against a baseline.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from functools import lru_cache
@@ -23,6 +27,8 @@ from . import qbank
 
 _FILE = Path(__file__).with_name("iris_h2h.json")
 VERDICTS = ("pass", "partial", "fail")
+GAP = "gap"                                    # an honest "FinLit does not hold..." reply: its own bucket, never a pass
+UNMEASURED = "unmeasured"                      # 22 Dec 2026 (for #899): the call did not complete (timeout, 5xx): no grade, re-asked (check.unmeasured)
 
 
 @lru_cache(maxsize=1)
@@ -76,55 +82,144 @@ def adjust(fixed: Dict[str, Any], text: str, row: Dict[str, Any]) -> Dict[str, A
     return out
 
 
-def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool) -> str:
+def honest_gap(text: Optional[str]) -> bool:
+    from .graders_local import honest_gap as _gap
+    return _gap(text or "")
+
+
+def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
         return "fail"
+    if honest_gap(text):
+        return GAP
+    if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
+        from .graders_local import ON_TOPIC, on_topic
+        if on_topic(question, text) < ON_TOPIC:
+            return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
     return "partial" if s >= rule["partial"] else "fail"
+
+
+HAND_SAMPLE = 20                               # the coordinator's decision (22 Dec 2026): a 20-answer hand-read sample in every report
+HAND_VERDICTS = VERDICTS + (GAP,)
+
+
+def handread(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The hand-read check of a run: the sample (HAND_SAMPLE answered prompts, the same prompts every run: ordered by a hash of the prompt id),
+    and the grader's agreement with the verdicts a person kept on the sampled answers (checks.hand, set in the Console). Nothing read: rate None
+    ("not measured"), never a figure. Pure: tested."""
+    answered = [a for a in answers if (a.get("answer") or "").strip() and not a.get("error")]
+    order = sorted(answered, key=lambda a: hashlib.sha256(str(a["qid"]).encode()).hexdigest())
+    sample = order[:HAND_SAMPLE]
+    read = [(a, ((a.get("checks") or {}).get("hand") or {}).get("verdict")) for a in sample]
+    read = [(a, h) for a, h in read if h in HAND_VERDICTS]
+    grader = lambda a: (a.get("checks") or {}).get("verdict")                                           # noqa: E731
+    agree = sum(1 for a, h in read if grader(a) == h)
+    return {"size": HAND_SAMPLE, "sample": [a["qid"] for a in sample], "read": len(read), "agree": agree,
+            "rate": round(100.0 * agree / len(read), 1) if read else None,
+            "local": sum(1 for a, _ in read if ((a.get("checks") or {}).get("hand") or {}).get("source") == "local"),
+            "disagree": [{"qid": a["qid"], "grader": grader(a), "hand": h} for a, h in read if grader(a) != h]}
 
 
 def _count(vs: Sequence[Optional[str]]) -> Dict[str, int]:
     return {v: sum(1 for x in vs if x == v) for v in VERDICTS}
 
 
-def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """A run's answers per prompt (verdict next to FinLit's 6 Dec baseline) and the totals: this run, FinLit's baseline on the same prompts,
-    and Iris's totals on all 26 (the file gives Iris's grade per prompt only in total)."""
+OWN_ENGINE = "finlit-own"      # ask/irisjob.OWN_ENGINE: a run asked on FinLit's own no-model path
+
+
+def regrade(a: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
+    """A kept own-path answer graded again by today's code (task #873): the code checks, the prompt's own checks and the code grade, as
+    check.run grades an own-path answer with no grader model. So a grader fix (#2314's citations) applies to every own-path run compared. Pure."""
+    from . import bankcheck
+    from .graders_local import bank_grade
+    text, err = a.get("answer") or "", a.get("error")
+    c = a.get("checks") or {}
+    if c.get("verdict") == UNMEASURED:     # #899: a call that did not complete is no answer to grade again: not measured, in either run
+        return {"verdict": UNMEASURED, "score": None, "notes": (c.get("fixed") or {}).get("notes") or [f"not measured: {err}"]}
+    engine = c.get("engine")
+    fixed = adjust(bankcheck.fixed(text, err, row, engine), text, row)
+    g = bank_grade(row, text, fixed["score"]) if text and engine != "guard" else None
+    score = bankcheck.total(fixed["score"], g) if text else 0.0
+    return {"verdict": verdict(score, fixed, bool(text.strip()) and not err, text, row.get("question")), "score": score, "notes": fixed.get("notes") or []}
+
+
+def comparison(engine: Optional[str], prior_run: Optional[int]) -> Dict[str, Any]:
+    """What a run's "better / worse" compares (task #873: run 6 of 22 Dec, the own path graded by code, was read against the 20 Dec answers a
+    model wrote and a person graded: two changes at once)."""
+    if engine == OWN_ENGINE and prior_run is not None:
+        return {"kind": "own", "againstRun": prior_run, "against": f"own-path run {prior_run}",
+                "label": f"FinLit's own no-model path against its run {prior_run}, both graded again by today's code: like for like"}
+    if engine == OWN_ENGINE:
+        return {"kind": "cross-engine", "againstRun": None, "against": "the 20 Dec 2026 grades",
+                "label": "FinLit's own no-model path, graded by code, against the 20 Dec 2026 answers a model wrote on the live site, graded by a "
+                         "person: not like for like. This is the own path's first run of the set, so the next own-path run is compared with it"}
+    return {"kind": "model", "againstRun": None, "against": "the 20 Dec 2026 grades",
+            "label": "a model's answers against the 20 Dec 2026 answers a model wrote on the live site, hand-graded by a person"}
+
+
+def breakdown(answers: Sequence[Dict[str, Any]], engine: Optional[str] = None, prior: Optional[Sequence[Dict[str, Any]]] = None,
+              prior_run: Optional[int] = None) -> Dict[str, Any]:
+    """A run's answers per prompt (verdict next to its baseline) and the totals: this run, the baseline on the same prompts, and Iris's totals
+    on all 26 (the file gives Iris's grade per prompt only in total). The baseline (task #873): for an own-path run with an earlier own-path
+    run (`prior`, its kept answers, run `prior_run`), that run's verdicts, both runs graded again by today's code; else the file's 20 Dec
+    grades, and `comparison` says which."""
     d = data()
     by_id = {r["id"]: r for r in _rows()}
+    own = engine == OWN_ENGINE and prior is not None
+    before_of: Dict[str, Optional[str]] = {}
+    if own:
+        before_of = {a["qid"]: regrade(a, by_id[a["qid"]])["verdict"] for a in prior or [] if a["qid"] in by_id}
     prompts: List[Dict[str, Any]] = []
     for a in answers:
         c = a.get("checks") or {}
         row = by_id.get(a["qid"], {})
-        v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"))
+        if own and row:
+            r = regrade(a, row)
+            v, score, notes = r["verdict"], r["score"], r["notes"]
+            base = before_of.get(a["qid"])
+        else:
+            v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"),
+                                            a.get("answer"))     # a row kept without a verdict (before task #566's): judged as then
+            score, notes, base = a.get("score"), (c.get("fixed") or {}).get("notes") or [], row.get("baseline")
         prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
-                        "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
-                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set")})
+                        "passIf": row.get("pass_if"), "baseline": base, "verdict": v, "score": score,
+                        "notes": notes, "change": _change(base, v), "set": row.get("set"),
+                        "card": c.get("cardKind") if c.get("engine") == "card" else None})
     # B8: the head-to-head's totals are the 6 Dec Iris prompts' only; task #873: the 20 Dec industry prompts (set "M6") are counted apart, against
     # FinLit's own 20 Dec grade (their 'baseline'), like the question bank's
     iris = [p for p in prompts if p["group"] != "bank" and p["set"] != "M6"]
     m6 = [p for p in prompts if p["set"] == "M6"]
     now = _count([p["verdict"] for p in iris])
     before = _count([p["baseline"] for p in iris])
-    bank_now = _count([p["verdict"] for p in prompts if p["group"] == "bank"])
+    bank = [p for p in prompts if p["group"] == "bank"]
+    bank_now = _count([p["verdict"] for p in bank])
+    gaps = lambda ps: sum(1 for p in ps if p["verdict"] == GAP)                                                   # noqa: E731
+    unm = lambda ps: sum(1 for p in ps if p["verdict"] == UNMEASURED)                                            # noqa: E731
     groups: Dict[str, Dict[str, Any]] = {}
     for g in sorted({p["group"] or "other" for p in prompts}):
         ps = [p for p in prompts if (p["group"] or "other") == g]
         groups[g] = {"n": len(ps), "now": _count([p["verdict"] for p in ps]), "baseline": _count([p["baseline"] for p in ps])}
     return {"prompts": prompts, "now": now, "baselineSame": before, "baseline": d["baseline"], "groups": groups,
-            "asked": len(prompts), "inFile": len(d["prompts"]), "bank": {"n": sum(bank_now.values()), "now": bank_now},
+            "asked": len(prompts), "inFile": len(d["prompts"]), "bank": {"n": len(bank), "now": bank_now, **({"baseline": _count([p["baseline"] for p in bank])} if own else {})},
+            "gaps": {"now": gaps(iris), "bank": gaps(bank), "m6": gaps(m6), "groups": {g: gaps([p for p in prompts if (p["group"] or "other") == g])
+                                                                                    for g in groups}},
             "m6": {"n": len(m6), "now": _count([p["verdict"] for p in m6]), "baseline": _count([p["baseline"] for p in m6])}, "runs": d.get("runs") or [],
+            # 22 Dec 2026 (for #899): not measured (the call timed out or the server was busy), counted apart: never in pass / partial / fail
+            "unmeasured": {"now": unm(iris), "bank": unm(bank), "m6": unm(m6), "qids": [p["qid"] for p in prompts if p["verdict"] == UNMEASURED]},
             "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
-            "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
+            "cards": {"now": sum(1 for p in iris if p["card"]), "bank": sum(1 for p in bank if p["card"]), "m6": sum(1 for p in m6 if p["card"])},
+            "handRead": handread(answers), "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse"),
+            "comparison": comparison(engine, prior_run if own else None)}
 
 
-_RANK = {"fail": 0, "partial": 1, "pass": 2}
+_RANK = {"fail": 0, GAP: 0, "partial": 1, "pass": 2}
 
 
 def _change(before: Optional[str], now: str) -> Optional[str]:
-    if before not in _RANK:
+    if before not in _RANK or now not in _RANK:      # not measured now: no change either way
         return None
     return "better" if _RANK[now] > _RANK[before] else "worse" if _RANK[now] < _RANK[before] else "same"

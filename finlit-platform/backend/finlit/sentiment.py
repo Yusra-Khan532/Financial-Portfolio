@@ -7,8 +7,8 @@ items can be re-banded or re-scored later. The bands are the plan's draft:
     +0.1 to +0.5 mildly positive           -0.5 to -0.1   mildly negative       -1 to -0.5   clearly negative
 It describes the wording of what was published, nothing more: it is not a view on the share and not advice.
 
-The model (scripts/export_sentiment_model.py) is an int8 ONNX file read with onnxruntime alone, one thread, batches of 32 headlines of at most
-128 tokens, so it fits the jobs container (about 300 MB while scoring). The text is the headline plus the start of the summary (the plan's
+The model (scripts/export_sentiment_model.py) is an int8 ONNX file read with onnxruntime alone, one thread, one text of at most 128 tokens per call
+(22 Dec 2026, BATCH below), about 160 MB loaded and scoring. The text is the headline plus the start of the summary (the plan's
 "headline plus lead"). When the model file is missing (a local run, the demo) every call returns None and nothing is stored."""
 
 from __future__ import annotations
@@ -23,7 +23,25 @@ from typing import Any, Dict, List, Optional, Sequence
 
 MODEL_DIR = Path(os.environ.get("SENTIMENT_MODEL_DIR", "/app/models/sentiment"))
 MAX_TOKENS = 128
-BATCH = 32
+# 22 Dec 2026 (for #899; tests/test_sentiment_one_at_a_time_899.py): one text per call. The int8 model quantizes activations with one scale for the
+# whole batch, so in batches of 32 a headline's score depended on its batch-mates (8 of 256 headlines changed band, one moved 1.83); read alone,
+# a text always gets the same score. With the memory arena and pattern off (session_options) the peak of 100 texts of 128 tokens fell from 492 MB
+# to 174 MB, and a text is read faster than in a padded batch (1,000 texts in 35.8 s on one thread).
+BATCH = 1
+
+
+def session_options():
+    """onnxruntime's options for the model: one thread, and no memory arena or memory pattern (they kept the largest batch's buffers for the
+    whole process: market-mood's measured p95 was 465 MB)."""
+    import onnxruntime as ort
+
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = int(os.environ.get("SENTIMENT_THREADS", "1"))
+    opts.inter_op_num_threads = 1
+    from .ortopts import apply as _ort_apply
+    _ort_apply(opts)                    # the memory arena off (finlit/ortopts.py, 22 Dec 2026; ORT_CPU_ARENA=on switches it back)
+    opts.enable_mem_pattern = False
+    return opts
 
 
 @dataclass(frozen=True)
@@ -78,10 +96,7 @@ class Model:
         self.version: str = meta["version"]
         labels = [x.lower() for x in meta["labels"]]
         self._i = (labels.index("positive"), labels.index("neutral"), labels.index("negative"))
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = int(os.environ.get("SENTIMENT_THREADS", "1"))
-        opts.inter_op_num_threads = 1
-        self._s = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
+        self._s = ort.InferenceSession(str(folder / "model.onnx"), session_options(), providers=["CPUExecutionProvider"])
         self._t = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self._t.enable_truncation(MAX_TOKENS)
         self._t.enable_padding(pad_id=self._t.token_to_id("<pad>") or 1, pad_token="<pad>")

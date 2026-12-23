@@ -1,0 +1,551 @@
+{
+ "doc_id": "A-B-consumer-services--other-consumer-services--e-learning",
+ "path": "/learn/sectors/consumer-services/other-consumer-services/e-learning",
+ "title": "E-Learning",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed education companies earn from students, online and in classrooms: PhysicsWallah's 96.2% of the value, the Jul–Sep 2026 results, the exam seasons, centres and the unlisted learning companies.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-services--other-consumer-services--e-learning.json",
+ "type": "full",
+ "questions": [
+  "Why did PhysicsWallah lose money in Apr–Jun 2026 and earn ₹146 Cr in Jul–Sep 2026?",
+  "Is online learning growing faster than classroom coaching?",
+  "Which large education companies are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The E-Learning companies teach"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain is short"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are one large test-preparation company worth"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official body in FinLit's sources publishes the size of India's coaching or online-learning market, so the organised and listed share cannot be given; it waits for an official market measure from the Ministry of Education or MoSPI."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "this is one of the most concentrated groups in FinLit's data"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Online revenue was ₹694 Cr in Jul–Sep 2026, up 26.4% on a year earlier"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official body in FinLit's sources publishes the size or growth of India's coaching or online-learning market; the companies' own revenues are given instead, and an official measure waits for Ministry of Education or MoSPI data in FinLit."
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The four companies' operating margin fell from 22.9% in Oct–Dec 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "losses each year from FY22 to FY25"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "PhysicsWallah ran 370 offline centres at end-September 2026"
+  },
+  "inputs": {
+   "status": "not_applicable",
+   "reason": "A coaching or online-learning company buys no raw materials to turn into a product; its costs are teachers, rent, marketing and technology, discussed under costs in the margins section."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's data does not split these companies' operating costs into staff, rent, power and advertising, so their shares of revenue cannot be given; it waits for expense lines from the companies' filings."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin still widened to 22.2% in Jul–Sep 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations (course fees, the sales line) was ₹1,242 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no revenue per student, fee per course or paid-enrolment count for the listed companies, so revenue or profit per student cannot be given; it waits for enrolment figures from the companies' filings."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its yearly operating margin was −52.8% in FY22"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or deferred-revenue figures for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings."
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "PhysicsWallah opened 56 centres in the year to September 2026"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The two with the most debt against their equity are G-TEC Jainx Education, at 2.97 times"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹1,382 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "PhysicsWallah's operating margin was 17.2% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose at 2 of the 4 companies and fell at 2"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "It said it plans 25–30 new centres a year over the next two years"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "PhysicsWallah is the only large company"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FinLit holds two quarters of results: revenue of ₹23 Cr in Apr–Jun 2026"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of the four companies' revenue grew over the year"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's fact file and the team's notes hold no dated merger, demerger, acquisition or offer filing for these companies, so no deal is described; it waits for the exchanges' corporate-action filings in FinLit's data."
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At 30 Sep 2026 PhysicsWallah's promoters held 71.17%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Manipal Global Education Services' operating income of ₹252.9 Cr in FY23"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The Ministry of Education issued guidelines in 2024"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official page on a central scheme that pays or supports these companies, so none is described; it waits for ministry and Budget data on education schemes."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST that applies to coaching fees and online courses; it waits for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no global price, demand or listed-peer figures for education companies, so the companies are not compared with peers abroad; it waits for official international data in FinLit."
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the median debt to equity is 0.0, so interest-rate moves matter little"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so the median, 15.1 times, is across those three"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "1 rose and 3 fell over the year to 21 Dec 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 10.68% (−1.21 points)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "from recorded lectures to live online classes"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; staff, safety and energy figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "PhysicsWallah and Jaro Institute, whose revenue moved between ₹60 Cr and ₹88 Cr"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "PhysicsWallah ran 370 offline centres at end-September 2026 against 314 a year earlier"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "E-Learning is one of the basic industries NSE uses inside the Other Consumer Services industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "its online revenue was ₹694 Cr (+26.4%) and its offline revenue ₹541 Cr (+9%)"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "it ran 370 centres in September 2026"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; staff, safety, energy and waste figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of centres and enrolments for five quarters cannot be shown; the centre and enrolment figures FinLit holds are in the text."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Online grew faster than classrooms."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 11 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts 11 listed E-Learning companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; PhysicsWallah is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of that value, and its Jul–Sep 2026 revenue rose 18.2% to ₹1,242 Cr.",
+   "body_html": "<ul><li><b>One company is nearly all the value.</b> The 11 listed companies of the E-Learning sub-industry are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a> is worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr, <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the total, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.4</span>%.</li><li><b>The leader's quarter.</b> PhysicsWallah's revenue from operations rose 18.2% to ₹1,242 Cr in Jul–Sep 2026 and its net profit attributable to shareholders rose 101.3% to ₹146 Cr, against ₹72 Cr a year earlier; its operating margin widened to 22.2% from 17.2%.</li><li><b>Online grew faster than classrooms.</b> PhysicsWallah's online revenue rose 26.4% to ₹694 Cr and its offline revenue 9% to ₹541 Cr in Jul–Sep 2026; it ran 370 offline centres at end-September against 314 a year earlier (its results of 4 Nov 2026).</li><li><b>A seasonal business.</b> PhysicsWallah lost ₹78 Cr in Apr–Jun 2026 on FinLit's figures, when its operating margin was −5.4%, before the Jul–Sep admission season lifted it to 22.2%.</li><li><b>Four companies, five quarters.</b> The four companies with five quarters of results in FinLit's data earned revenue of ₹1,382 Cr in Jul–Sep 2026, up 9.7% on a year earlier, with an operating margin of 22.6% against 20.2%.</li><li><b>Shares mostly fell.</b> Of the 4 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>% over the year.</li><li><b>Unlisted learning companies are smaller.</b> The Times Group's TimesPro earned total operating income of ₹166.03 Cr in FY24 and Manipal Global Education Services ₹252.9 Cr in FY23, by their rating rationales.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 247
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts 11 listed E-Learning companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; PhysicsWallah alone is ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr, <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the value, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.4</span>%.",
+   "body_html": "<p>The E-Learning companies teach. Most of their money comes from students who pay a fee for a course, and most of those courses prepare students for an entrance examination: JEE for engineering colleges and NEET-UG for medical colleges, both run by the National Testing Agency under the Ministry of Education. PhysicsWallah, the largest, teaches through low-priced online courses and its YouTube channels and runs offline centres (Vidyapeeth, Pathshala) in many cities. FinLit's notes and the filings read for this report do not describe the smaller listed companies' businesses, so this report gives their figures only. The customers are students and their families, and, at the unlisted executive-education companies, working professionals and the companies that buy training for their staff.</p><p>The value chain is short. Teachers and content teams write courses and record lectures; the company sells them online through its own app and site, or in a classroom it rents or owns; free videos bring students to paid courses; and the student pays, usually in advance. Exam agencies set the calendar that drives admissions, and the Ministry of Education sets the rules for coaching centres. There are no raw materials: the costs are teachers, rent, marketing and technology.</p><p><b>Where this sub-industry sits.</b> E-Learning is one of the basic industries NSE uses inside the Other Consumer Services industry, and holds 11 of its listed companies in FinLit's classification. The <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-services/other-consumer-services\">Other Consumer Services industry report</a> covers the industry as a whole; this report goes deeper into the education companies, their seasons, their money and each listed and large unlisted player, and does not repeat that report.</p><p><b>Shape.</b> FinLit counts 11 listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. 6 of them are worth ₹100 Cr or more, and every median and rose/fell count in this report is across those 6, each median over those with the figure. <a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a> is worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr, <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the total; <a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a> is worth ₹<span class=\"lv\" data-lv=\"c:JARO:market_cap:0\">877</span> Cr, <span class=\"lv\" data-lv=\"c:JARO:share_of_value_pct:1\">2.0</span>%; and the other nine together are under 2% (prices of 21 Dec 2026). So the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.4</span>% of the value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%: this is one of the most concentrated groups in FinLit's data. No company here is inside another's results on FinLit's overlap list, and no listing is counted twice.</p><p><b>Parts and their weights.</b> NSE places all eleven companies in one basic industry, so there is no official split below this sub-industry; the 11 companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are one large test-preparation company worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr (PhysicsWallah) and ten smaller companies. Seven of the ten (Robokidz Eduventures, Fusion Klassroom Edutech, Sodhani Academy, Jetking Infotrain, Docmode Health Technologies, Addictive Learning Technology and Usha Martin Education &amp; Solutions) lack five consecutive quarters of results in FinLit's data, so the quarter's sums cover four companies.</p><p><b>Product split: online against offline.</b> The one product split a filing gives is PhysicsWallah's: in Jul–Sep 2026 its online revenue was ₹694 Cr (+26.4%) and its offline revenue ₹541 Cr (+9%), so online was the larger part and grew about three times as fast. Its online NEET enrolments rose over 30%. The other listed companies do not split their revenue by channel in FinLit's data.</p><p><b>Organised and listed shares.</b> No official body publishes the size of India's coaching or online-learning market in FinLit's sources, so the listed share of the market cannot be given. Three education companies FinLit keeps without a sub-industry (NIIT Learning Systems, Aptech and CL Educate) are not counted here, and the largest private coaching chains (Allen, Aakash, Unacademy) are not listed; two unlisted learning companies with published figures are in \"Scale and peers\".</p><p><b>Operating environment.</b> The year to December 2026 brought strong growth at the leader, PhysicsWallah, with revenue up 18.2% in Jul–Sep 2026, and weaker share prices across the smaller companies: of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>%. Household budgets, which pay the fees, faced consumer price inflation of 6.09% in October 2026 (MoSPI).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">11</td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry E-Learning</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed companies only; PhysicsWallah is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>%</td></tr><tr><td>Top-five share of value</td><td class=\"kd-r\">99.4%</td><td>21 Dec 2026</td><td>the five largest companies' share of the total</td></tr><tr><td>Four companies' revenue</td><td class=\"kd-r\">₹1,382 Cr</td><td>Jul–Sep 2026</td><td>+9.7% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>PhysicsWallah online revenue</td><td class=\"kd-r\">₹694 Cr</td><td>Jul–Sep 2026</td><td>+26.4% on a year earlier (company)</td></tr><tr><td>PhysicsWallah offline centres</td><td class=\"kd-r\">370</td><td>Sep 2026</td><td>314 a year earlier (company)</td></tr><tr><td>Consumer price inflation</td><td class=\"kd-r\">6.09%</td><td>Oct 2026</td><td>household budgets that pay the fees (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 671
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah's online revenue rose 26.4% to ₹694 Cr in Jul–Sep 2026 and its offline revenue 9% to ₹541 Cr, while its online NEET enrolments rose over 30% and its centres grew to 370 from 314.",
+   "body_html": "<p>Demand for these companies comes from two groups of students that the sources describe. The largest, by revenue, is school students preparing for the engineering and medical entrance examinations, JEE and NEET-UG; that is where PhysicsWallah earns most of its money. The second is working professionals who pay for executive education and certificates, the market of the unlisted TimesPro and Manipal Global Education Services, whose figures are in \"Scale and peers\". The smaller listed companies' segments are not described in FinLit's notes or the filings read for this report.</p><p><b>End markets: online and classroom.</b> The clearest figures on segments come from PhysicsWallah's results of 4 Nov 2026. Online revenue was ₹694 Cr in Jul–Sep 2026, up 26.4% on a year earlier; offline revenue was ₹541 Cr, up 9%. Online NEET enrolments rose over 30%. So the low-priced online courses grew faster than the classrooms, even though classrooms charge higher fees per student. PhysicsWallah's total revenue from operations, ₹1,242 Cr, was 18.2% higher than in Jul–Sep 2025 and 17.9% higher than in Apr–Jun 2026.</p><p><b>Capacity and its use.</b> For a coaching company the capacity that can be counted is its classrooms. PhysicsWallah ran 370 offline centres at end-September 2026, against 314 a year earlier, 56 more in a year, and it has said it plans 25–30 new centres a year over the next two years. New centres take about two years to break even, the team's notes say, so a fast-growing network carries young centres that earn less. Online capacity has no such limit: the cost of one more student is small. FinLit holds no seat counts or utilisation figures for any company here.</p><p><b>Market size.</b> No official body in FinLit's sources publishes the size or growth of India's coaching or online-learning market, so this report does not give one. The nearest measures are the companies' own revenues. PhysicsWallah's revenue was ₹3,900 Cr in FY26 on FinLit's figures. Jaro Institute's revenue rose from ₹125 Cr in FY23 to ₹274 Cr in FY26, and Veranda Learning Solutions' from ₹75 Cr in FY22 to ₹482 Cr in FY26, a yearly growth rate of 59.2% over four years. Among unlisted players, TimesPro's executive-education enrolments rose to 6,381 in FY24 from 3,240 in FY23, its rating rationale says.</p><p><b>What pays for it.</b> Fees come out of household budgets. Consumer price inflation was 6.09% in October 2026 and wholesale price inflation 12.29% (MoSPI; Office of the Economic Adviser). FinLit's data does not link these figures to enrolments, so this report draws no line between them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand measures FinLit holds</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>PhysicsWallah revenue</td><td class=\"kd-r\">₹1,242 Cr (+18.2%)</td><td>Jul–Sep 2026</td><td>the admission season</td></tr><tr><td>Online revenue</td><td class=\"kd-r\">₹694 Cr (+26.4%)</td><td>Jul–Sep 2026</td><td>digital demand</td></tr><tr><td>Offline revenue</td><td class=\"kd-r\">₹541 Cr (+9%)</td><td>Jul–Sep 2026</td><td>classroom demand</td></tr><tr><td>Offline centres</td><td class=\"kd-r\">370</td><td>Sep 2026</td><td>314 a year earlier</td></tr><tr><td>Online NEET enrolments</td><td class=\"kd-r\">over 30% more</td><td>Jul–Sep 2026</td><td>medical entrance demand</td></tr><tr><td>TimesPro executive-education enrolments</td><td class=\"kd-r\">6,381</td><td>FY24</td><td>3,240 in FY23 (CareEdge rationale)</td></tr><tr><td>Consumer price inflation</td><td class=\"kd-r\">6.09%</td><td>Oct 2026</td><td>household budgets (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 419
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah turned ₹1,242 Cr of Jul–Sep 2026 revenue into ₹276 Cr of operating profit, a 22.2% margin, and ₹146 Cr of net profit attributable to shareholders after other income of ₹92 Cr.",
+   "body_html": "<p>A coaching company collects its fees upfront and recognises them as revenue over the length of the course. Its main costs are teachers' pay, the rent and running of its classrooms, marketing to win students, and the technology that carries its online classes. Online courses cost little per student, so they earn well once enough students pay; classrooms charge higher fees but cost more to run, and a new centre takes about two years to break even. Free videos act as marketing: they bring students to paid courses. The money is therefore made on volume online and on full classrooms offline, and lost in the quarters when few students are paying.</p><p><b>A worked example: PhysicsWallah, Jul–Sep 2026.</b> FinLit's figures from its results show how a quarter's revenue turned into profit:</p><ul><li>Revenue from operations (course fees, the sales line) was ₹1,242 Cr, 18.2% more than in Jul–Sep 2025.</li><li>Operating profit (revenue less teachers, rent, marketing and other operating costs, before interest, depreciation, other income and tax) was ₹276 Cr, a margin of 22.2%, against 17.2% a year earlier.</li><li>Other income, mostly interest on the cash it holds, was ₹92 Cr, so total income was ₹1,335 Cr, up 21.5%.</li><li>After depreciation of its centres and equipment, interest and tax, net profit attributable to shareholders was ₹146 Cr, against ₹72 Cr a year earlier, up 101.3%.</li></ul><p>PhysicsWallah's own release of 4 Nov 2026 gave a profit of ₹144 Cr against ₹70 Cr; FinLit's figure is the profit attributable to shareholders, the basis earnings per share are quoted on, and the two differ slightly. The same company lost money in the two quarters before: its operating margin was 3.1% in Jan–Mar 2026 and −5.4% in Apr–Jun 2026, when its loss attributable to shareholders was ₹78 Cr on FinLit's figures (₹88 Cr in its own release). Over FY26 as a whole its revenue was ₹3,900 Cr, its operating profit ₹370 Cr (a 9.5% margin) and its net result a loss of ₹22 Cr.</p><p><b>A smaller company: Jaro Institute.</b> Jaro Institute earned revenue of ₹88 Cr in Jul–Sep 2026, up 9.1%, an operating profit of ₹26 Cr (29.6%) and a net profit of ₹19 Cr, up 8.9%. Its FY26 operating margin was 26.3%, well above PhysicsWallah's 9.5% for the year, and its profit was positive in each of the five quarters, from ₹7 Cr in Oct–Dec 2025 to ₹21 Cr in Jan–Mar 2026.</p><p><b>Unit economics.</b> FinLit holds no revenue per student, fee per course or paid-enrolment count for the listed companies, so revenue or profit per student cannot be given. The only enrolment figure with revenue beside it is the unlisted TimesPro's: 6,381 executive-education enrolments in FY24, a year in which its total operating income was ₹166.03 Cr and executive education about 97% of revenue (CareEdge).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>PhysicsWallah, Jul–Sep 2026: from revenue to profit (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">1,051</td><td class=\"kd-r\">1,242</td><td class=\"kd-r\"><span class=\"kd-up\">+18.2%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">181</td><td class=\"kd-r\">276</td><td class=\"kd-r\"><span class=\"kd-up\">+52.3%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">22.2%</td><td class=\"kd-r\">wider</td></tr><tr><td>Other income</td><td class=\"kd-r\">47</td><td class=\"kd-r\">92</td><td class=\"kd-r\">higher</td></tr><tr><td>Total income</td><td class=\"kd-r\">1,098</td><td class=\"kd-r\">1,335</td><td class=\"kd-r\"><span class=\"kd-up\">+21.5%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">72</td><td class=\"kd-r\">146</td><td class=\"kd-r\"><span class=\"kd-up\">+101.3%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 460
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The four E-Learning companies with five quarters of results earned revenue of ₹1,382 Cr in Jul–Sep 2026, up 9.7% on a year earlier and 8.3% on Apr–Jun 2026, with an operating margin of 22.6% against 20.2%.",
+   "body_html": "<p>Four of the listed companies have five quarters of results in FinLit's data: PhysicsWallah, Jaro Institute, Veranda Learning Solutions and G-TEC Jainx Education. Together they earned revenue of ₹1,382 Cr in Jul–Sep 2026, 9.7% more than in Jul–Sep 2025 (₹1,260 Cr) and 8.3% more than in Apr–Jun 2026 (₹1,276 Cr). Their combined operating margin was 22.6%, against 20.2% a year earlier and 0.8% in the quarter before. The other seven companies lack five consecutive quarters of results in FinLit's data and are left out of the sums.</p><p><b>The profit sum needs care.</b> The four companies' summed net profit attributable to shareholders reads ₹1,247 Cr for Jul–Sep 2026 in FinLit's data, against ₹185 Cr a year earlier, a rise of 572.4%. Almost all of that sum is one stored figure: Veranda Learning Solutions' profit for the quarter, which FinLit's data holds at many times its revenue of ₹51 Cr for the same quarter. The filings read for this report do not say what the figure includes, so this report does not treat it as an operating result. FinLit's P/E basis, which leaves out a material gain or loss from discontinued operations, puts Veranda's last four quarters' profit at ₹52.17 Cr. Without that one figure, the summed profit is far smaller; the leader's own profit, ₹146 Cr, is the better guide to the quarter.</p><p><b>Who grew and who fell.</b> Revenue rose at 2 of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies and fell at 2. PhysicsWallah's revenue rose 18.2% and Jaro Institute's 9.1%; Veranda's fell 60.1% to ₹51 Cr and G-TEC Jainx's fell 22.0% to ₹2 Cr. On profit, FinLit counts 3 of the 4 with higher profit than a year earlier (PhysicsWallah up 101.3%, Jaro up 8.9% and Veranda) and 1 with lower profit; 1 company, G-TEC Jainx, was in a loss in the quarter.</p><p><b>What explains the spread.</b> PhysicsWallah carries the revenue sum: it was ₹1,242 Cr of the ₹1,382 Cr. Its online revenue rose 26.4% and offline 9%, it said. Veranda's revenue had been ₹150 Cr in Apr–Jun 2026 and fell 66.2% in one quarter; FinLit's data and the filings read for this report do not say why, so this report gives no cause.</p><p><b>What management said.</b> PhysicsWallah's results of 4 Nov 2026 reported revenue of ₹1,242 Cr (+18.2%), a profit of ₹144 Cr against ₹70 Cr, online revenue of ₹694 Cr (+26.4%) and offline revenue of ₹541 Cr (+9%), with 370 centres against 314 a year earlier. It said it plans 25–30 new centres a year over the next two years. Those are the company's words; FinLit makes no forecast.</p><p><b>Seasonality.</b> The five quarters show the exam calendar. The four companies' operating margin fell from 22.9% in Oct–Dec 2025 to 8.5% in Jan–Mar 2026 and 0.8% in Apr–Jun 2026, then rose to 22.6% in Jul–Sep 2026; their summed profit was negative in Jan–Mar 2026 (−₹46 Cr) and Apr–Jun 2026 (−₹37 Cr). Admissions peak after exam results, so Jul–Sep is strong and Apr–Jun weak, the team's notes say. Five quarters are a short record, so this is history, not a rule.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter in numbers: four companies with five quarters of results (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">1,260</td><td class=\"kd-r\">185</td><td class=\"kd-r\">20.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">1,261</td><td class=\"kd-r\">117</td><td class=\"kd-r\">22.9%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">1,126</td><td class=\"kd-r\"><span class=\"kd-dn\">−46</span></td><td class=\"kd-r\">8.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">1,276</td><td class=\"kd-r\"><span class=\"kd-dn\">−37</span></td><td class=\"kd-r\">0.8%</td></tr><tr><td><b>Jul–Sep 2026</b></td><td class=\"kd-r\"><b>1,382</b></td><td class=\"kd-r\"><b>1,247</b> (see the note on Veranda)</td><td class=\"kd-r\"><b>22.6%</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and profit by company, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a></td><td class=\"kd-r\">1,242</td><td class=\"kd-r\"><span class=\"kd-up\">+18.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+17.9%</span></td><td class=\"kd-r\">146</td><td class=\"kd-r\"><span class=\"kd-up\">+101.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a></td><td class=\"kd-r\">88</td><td class=\"kd-r\"><span class=\"kd-up\">+9.1%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+24.0%</span></td><td class=\"kd-r\">19</td><td class=\"kd-r\"><span class=\"kd-up\">+8.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a></td><td class=\"kd-r\">51</td><td class=\"kd-r\"><span class=\"kd-dn\">−60.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−66.2%</span></td><td class=\"kd-r\">stored figure extreme</td><td class=\"kd-r\">not comparable</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">G-TEC Jainx Education</a></td><td class=\"kd-r\">2</td><td class=\"kd-r\"><span class=\"kd-dn\">−22.0%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−25.8%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−0.2</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−250.0%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 508
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah is worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the sub-industry, and trades at 447.5 times its last four quarters' profit; the unlisted Manipal Global Education Services earned ₹252.9 Cr of operating income in FY23.",
+   "body_html": "<p>The peer table shows the 11 listed companies in order of market value on 21 Dec 2026. P/E is the market value over the last four quarters' profit attributable to shareholders; a dash means FinLit holds no figure or the company lost money over those quarters, or has fewer than four quarters of results. The ratios are trailing-year figures from FinLit's data.</p><p><b>What it shows.</b> PhysicsWallah is the only large company: worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr, it trades at 447.5 times earnings and 8.78 times book value, with a return on equity of 2.0% and on capital employed of 4.82%, because its FY26 profit was small after the Apr–Jun and Jan–Mar losses. Jaro Institute, at ₹877 Cr, trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.1</span> times earnings with an ROE of 14.68% and ROCE of 18.9%, and pays a dividend yield of 1.27%. Veranda's stored ROE of 218.28% and G-TEC Jainx's price-to-book of 66.27 times are extreme figures, the result of small or negative equity, and are not a guide to their returns (prices of 21 Dec 2026).</p><p><b>Share moves.</b> PhysicsWallah's revenue rose 18.2% in Jul–Sep 2026 while the four companies' summed revenue rose 9.7%, so its share of the four companies' revenue grew over the year; Veranda's fell 60.1% and its share shrank. FinLit holds no market-share figure on an official industry total.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: every listed E-Learning company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a></td><td class=\"kd-r\">41,896</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:pe_ttm:1\">447.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:pb:2\">8.78</span>×</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">4.82%</td><td class=\"kd-r\">7.69%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:return_1y:2s\">+8.97</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a></td><td class=\"kd-r\">877</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:pe_ttm:1\">15.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:pb:2\">2.32</span>×</td><td class=\"kd-r\">14.68%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">25.77%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:return_1y:2s\">−22.77</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544940\">Robokidz Eduventures</a></td><td class=\"kd-r\">181</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544940:pb:2\">7.22</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544856\">Fusion Klassroom Edutech</a></td><td class=\"kd-r\">164</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a></td><td class=\"kd-r\">154</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:pe_ttm:1\">3.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:pb:2\">0.32</span>×</td><td class=\"kd-r\">extreme</td><td class=\"kd-r\">17.75%</td><td class=\"kd-r\">26.54%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:return_1y:2s\">−30.05</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544257\">Sodhani Academy of Fintech Enablers</a></td><td class=\"kd-r\">107</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544257:pb:2\">7.48</span>×</td><td class=\"kd-r\">37.13%</td><td class=\"kd-r\">44.75%</td><td class=\"kd-r\">82.06%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544257:return_1y:2s\">−27.18</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/517063\">Jetking Infotrain</a></td><td class=\"kd-r\">63</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:517063:pb:2\">1.28</span>×</td><td class=\"kd-r\">−5.51%</td><td class=\"kd-r\">−4.69%</td><td class=\"kd-r\">−10.16%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:517063:return_1y:2s\">−29.51</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADDICTIVE\">Addictive Learning Technology</a></td><td class=\"kd-r\">62</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADDICTIVE:pb:1\">0.8</span>×</td><td class=\"kd-r\">−2.51%</td><td class=\"kd-r\">−2.88%</td><td class=\"kd-r\">−2.92%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADDICTIVE:return_1y:2s\">−63.56</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">G-TEC Jainx Education</a></td><td class=\"kd-r\">33</td><td class=\"kd-r\">–</td><td class=\"kd-r\">extreme</td><td class=\"kd-r\">extreme</td><td class=\"kd-r\">−46.77%</td><td class=\"kd-r\">−15.26%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GTECJAINX:return_1y:2s\">+36.09</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UMESLTD\">Usha Martin Education &amp; Solutions</a></td><td class=\"kd-r\">11</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:pe_ttm:1\">31.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:pb:2\">4.42</span>×</td><td class=\"kd-r\">13.59%</td><td class=\"kd-r\">14.97%</td><td class=\"kd-r\">47.88%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:return_1y:2s\">−15.66</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DHTL\">Docmode Health Technologies</a></td><td class=\"kd-r\">5</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHTL:pb:2\">0.85</span>×</td><td class=\"kd-r\">−1.72%</td><td class=\"kd-r\">7.71%</td><td class=\"kd-r\">3.06%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHTL:return_1y:2s\">−75.14</span>%</td></tr></tbody></table></div><p><b>Unlisted players.</b> The largest coaching chains, such as Allen, Aakash and Unacademy, are not listed, and FinLit found no free, allowed filing with their recent figures, so they are named but not sized. Two unlisted learning companies publish figures through their rating rationales. They have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted learning companies: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Times Edutech and Events (TimesPro)</td><td>Bennett, Coleman and Company (Times Group), 100%</td><td class=\"kd-r\">₹166.03 Cr total operating income</td><td class=\"kd-r\">₹8.16 Cr</td><td>FY24</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf\">CareEdge rationale, 13 May 2025</a></td></tr><tr><td>Times Edutech and Events (TimesPro)</td><td>the year before</td><td class=\"kd-r\">₹119.72 Cr</td><td class=\"kd-r\">₹2.61 Cr</td><td>FY23</td><td>CareEdge rationale, 13 May 2025</td></tr><tr><td>Manipal Global Education Services</td><td>Manipal Academic Services International, 94.3%</td><td class=\"kd-r\">₹252.9 Cr operating income</td><td class=\"kd-r\">₹29.5 Cr</td><td>FY23</td><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/123745\">ICRA rationale, 27 Nov 2023</a></td></tr><tr><td>Manipal Global Education Services</td><td>the year before</td><td class=\"kd-r\">₹188.1 Cr</td><td class=\"kd-r\">₹44.6 Cr</td><td>FY22</td><td>ICRA rationale, 27 Nov 2023</td></tr></tbody></table></div><p>Manipal Global Education Services' operating income of ₹252.9 Cr in FY23 and TimesPro's ₹166.03 Cr in FY24 are smaller than PhysicsWallah's ₹1,242 Cr in a single quarter, and larger than any of the listed companies below Veranda Learning Solutions. Their figures are older than the listed companies' because rating agencies publish once a year.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 341
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah's operating margin swung from 21.8% in Oct–Dec 2025 to −5.4% in Apr–Jun 2026 and back to 22.2% in Jul–Sep 2026; Jaro Institute's held between 17.5% and 33.0%.",
+   "body_html": "<p>Margins in this sub-industry follow the exam calendar more than costs. The table gives five quarters for the four companies with full results. PhysicsWallah's operating margin was 17.2% in Jul–Sep 2025, 21.8% in Oct–Dec 2025, 3.1% in Jan–Mar 2026, −5.4% in Apr–Jun 2026 and 22.2% in Jul–Sep 2026. Its net profit attributable to shareholders moved from ₹72 Cr to ₹101 Cr, then to losses of ₹75 Cr and ₹78 Cr, and back to a profit of ₹146 Cr. The swing is the admission season: revenue is recognised as courses run, while teachers, rent and marketing are paid all year.</p><p>Jaro Institute's margin moved less, from 33.0% in Jul–Sep 2025 to 17.5% in Oct–Dec 2025 and 29.6% in Jul–Sep 2026, and it stayed profitable every quarter. Veranda Learning Solutions' margin was steady at 34.7% to 36.4% for four quarters, then fell to 21.5% in Jul–Sep 2026 when its revenue fell to ₹51 Cr. G-TEC Jainx, the smallest of the four, moved between 14.7% and −43.9%.</p><p><b>Margins over five years.</b> Veranda Learning Solutions has the longest record: its yearly operating margin was −52.8% in FY22 and −44.8% in FY23, turned to 14.9% in FY24, fell to 7.6% in FY25 and rose to 34.6% in FY26, as its revenue grew from ₹75 Cr to ₹482 Cr. Its net result was a loss in each year from FY22 to FY25 (the loss was ₹247 Cr in FY25) and a profit of ₹106 Cr in FY26. Jaro Institute's FY26 operating margin was 26.3% and its net profit grew from ₹12 Cr in FY23 to ₹53 Cr in FY26. Addictive Learning Technology's margin was 22.3% in FY25 and 16.4% in FY26. PhysicsWallah's FY26 margin was 9.5%.</p><p><b>Costs.</b> The companies buy no raw materials; their costs are people, space and marketing. FinLit's data does not split operating costs into staff, rent and advertising for these companies, so their shares of revenue cannot be given. Wholesale prices rose 12.29% in October 2026 (Office of the Economic Adviser), but a coaching company buys few goods, so that measure says little about its costs.</p><p><b>Pricing power.</b> PhysicsWallah built its business on low prices: its online courses are priced low for very large numbers of students. Its operating margin still widened to 22.2% in Jul–Sep 2026 from 17.2% a year earlier, as revenue rose 18.2% and operating profit 52.3%. That is history from one company's results, not a measure of what fees the market will bear.</p><p><b>Entry barriers.</b> Starting an online course costs little, so many small companies enter; what keeps them small is brand, a teacher base and the money to open classrooms. PhysicsWallah's free videos bring students to paid courses, it ran 370 centres in September 2026, and a new centre takes about two years to break even, so a challenger needs years of losses to match its network. Coaching centres must also follow the Ministry of Education's 2024 guidelines on registration and student welfare.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of operating margin and profit (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a> margin</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\"><span class=\"kd-dn\">−5.4%</span></td><td class=\"kd-r\">22.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a> profit</td><td class=\"kd-r\">72</td><td class=\"kd-r\">101</td><td class=\"kd-r\"><span class=\"kd-dn\">−75</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−78</span></td><td class=\"kd-r\">146</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a> margin</td><td class=\"kd-r\">33.0%</td><td class=\"kd-r\">17.5%</td><td class=\"kd-r\">29.0%</td><td class=\"kd-r\">21.4%</td><td class=\"kd-r\">29.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a> profit</td><td class=\"kd-r\">17</td><td class=\"kd-r\">7</td><td class=\"kd-r\">21</td><td class=\"kd-r\">11</td><td class=\"kd-r\">19</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a> margin</td><td class=\"kd-r\">36.4%</td><td class=\"kd-r\">36.0%</td><td class=\"kd-r\">35.5%</td><td class=\"kd-r\">34.7%</td><td class=\"kd-r\">21.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">G-TEC Jainx Education</a> margin</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\"><span class=\"kd-dn\">−29.3%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−43.9%</span></td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\"><span class=\"kd-dn\">−13.8%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a></td><td class=\"kd-r\"><span class=\"kd-dn\">−52.8%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−44.8%</span></td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">34.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">9.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">26.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADDICTIVE\">Addictive Learning Technology</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">22.3%</td><td class=\"kd-r\">16.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">G-TEC Jainx Education</a></td><td class=\"kd-r\"><span class=\"kd-dn\">−78.0%</span></td><td class=\"kd-r\">17.3%</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\"><span class=\"kd-dn\">−39.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−8.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 486
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Most E-Learning companies carry almost no debt: the median debt to equity across the 6 companies worth ₹100 Cr or more is 0.0, while G-TEC Jainx's is 2.97 and Veranda's 0.28.",
+   "body_html": "<p>Coaching companies are paid in advance, rent most of their classrooms and need little machinery, so they carry little debt. The median debt to equity across the 6 companies worth ₹100 Cr or more with the figure is 0.0, and PhysicsWallah, Jaro Institute and Sodhani Academy report none. The two with the most debt against their equity are G-TEC Jainx Education, at 2.97 times, and Docmode Health Technologies, at 0.9; Veranda Learning Solutions' is 0.28. PhysicsWallah's other income of ₹92 Cr in Jul–Sep 2026, larger than a year earlier (₹47 Cr), comes mostly from interest on the cash it holds.</p><p><b>Returns on capital.</b> The median return on capital employed across the companies worth ₹100 Cr or more with the figure is 18.3%, and the median return on equity 25.9%. Those medians hide a wide range: Sodhani Academy's ROCE is 44.75% and Jaro Institute's 18.9%, while PhysicsWallah's is 4.82%, because its FY26 profit was small against a large capital base. G-TEC Jainx's ROCE is −46.77% and Jetking Infotrain's −4.69%.</p><p><b>Capital spending.</b> The money these companies spend on growth goes mostly into classrooms. PhysicsWallah opened 56 centres in the year to September 2026, reaching 370, and has said it plans 25–30 new centres a year over the next two years. FinLit's fact file holds no cash-flow statements, so the rupee amount spent is not shown.</p><p><b>Cash conversion.</b> Fees collected ahead are held as deferred revenue and recognised as the course runs, so cash arrives before profit in the admission season. FinLit holds no cash-flow or deferred-revenue figures for these companies, so how much of their profit turns into cash cannot be shown.</p><p><b>The sub-industry's own measures.</b> The consumer services family's measures are stores or rooms, same-store growth, revenue per square foot or room and occupancy; for a coaching company the nearest are its centres and its enrolments. PhysicsWallah ran 370 offline centres at end-September 2026 against 314 a year earlier, and its online NEET enrolments rose over 30%; the unlisted TimesPro reported 6,381 executive-education enrolments in FY24. FinLit's Industry KPI registry does not yet hold these measures for every company for five quarters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and quality (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">4.82%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:pb:2\">8.78</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">14.68%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:pb:2\">2.32</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a></td><td class=\"kd-r\">0.28</td><td class=\"kd-r\">extreme</td><td class=\"kd-r\">17.75%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:pb:2\">0.32</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544257\">Sodhani Academy of Fintech Enablers</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">37.13%</td><td class=\"kd-r\">44.75%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544257:pb:2\">7.48</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/517063\">Jetking Infotrain</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">−5.51%</td><td class=\"kd-r\">−4.69%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:517063:pb:2\">1.28</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADDICTIVE\">Addictive Learning Technology</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">−2.51%</td><td class=\"kd-r\">−2.88%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADDICTIVE:pb:1\">0.8</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">G-TEC Jainx Education</a></td><td class=\"kd-r\">2.97</td><td class=\"kd-r\">extreme</td><td class=\"kd-r\">−46.77%</td><td class=\"kd-r\">extreme</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UMESLTD\">Usha Martin Education &amp; Solutions</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">13.59%</td><td class=\"kd-r\">14.97%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:pb:2\">4.42</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DHTL\">Docmode Health Technologies</a></td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">−1.72%</td><td class=\"kd-r\">7.71%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHTL:pb:2\">0.85</span>×</td></tr><tr><td>Median, companies worth ₹100 Cr or more</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">25.9%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">7.2</span>×</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 351
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah's online revenue rose 26.4% and its centres grew to 370 from 314 in the year to September 2026: enrolments, online reach, classrooms and the exam calendar drive this sub-industry.",
+   "body_html": "<h3>Enrolments for the entrance examinations</h3><p>The largest source of revenue is students preparing for JEE and NEET-UG. PhysicsWallah's online NEET enrolments rose over 30% in Jul–Sep 2026, and its revenue rose 18.2% to ₹1,242 Cr. Every year a new group of school students sits these examinations, and the National Testing Agency sets their dates, so enrolments follow the calendar: JEE Main's first session is expected in January 2027. FinLit holds no official count of candidates, so the size of the pool is not given here; the companies' own enrolment figures are the evidence. A change in exam dates moves the quarter in which students pay.</p><h3>Online reach at low prices</h3><p>PhysicsWallah's online revenue was ₹694 Cr in Jul–Sep 2026, up 26.4%, faster than the 9% growth of its classrooms. Its low-priced courses and free YouTube videos reach students in small towns who would not pay classroom fees, and each extra online student costs little to serve. That is why online growth can lift margins: PhysicsWallah's operating margin rose to 22.2% from 17.2% a year earlier as revenue grew. The same reach is open to any rival with a brand and teachers, so the evidence is one company's quarter, not a lasting rule.</p><h3>Classrooms and their maturity</h3><p>PhysicsWallah ran 370 offline centres at end-September 2026, 56 more than a year earlier, and its offline revenue rose 9% to ₹541 Cr. It plans 25–30 new centres a year over the next two years, a slower pace than before, it said on 4 Nov 2026. New centres take about two years to break even, so the share of mature centres rises as openings slow. Veranda Learning Solutions, whose revenue grew from ₹75 Cr in FY22 to ₹482 Cr in FY26, turned an operating margin of −52.8% into 34.6% over the same years.</p><h3>Cycles, deals and new listings</h3><p>This is a young group with short histories. Veranda's record shows the cycle of a growing education company: losses each year from FY22 to FY25, the largest ₹247 Cr in FY25, and a profit of ₹106 Cr in FY26. G-TEC Jainx's revenue stayed at about ₹8 Cr a year from FY23 to FY26. Five of the listed companies (Robokidz Eduventures, Fusion Klassroom Edutech, Sodhani Academy, Jetking Infotrain and Docmode Health Technologies) have no quarterly results in FinLit's data. FinLit's file holds no dated merger, demerger or offer filing for these companies, so deals are not described. New technology, from recorded lectures to live online classes, is the main change in how these companies teach.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 418
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Ministry of Education's 2024 guidelines set rules for the registration and student welfare of coaching centres, and the National Testing Agency runs JEE Main and NEET-UG, whose next session is expected in January 2027.",
+   "body_html": "<p>Education companies in India answer to the Ministry of Education. Three sets of rules matter most to the listed companies here.</p><p><b>Coaching centres.</b> The Ministry of Education issued guidelines in 2024 for the registration of coaching centres and the welfare of their students. They apply to every classroom a company runs, so PhysicsWallah's 370 offline centres and the learning centres of the smaller companies fall under them. FinLit's data does not hold the text of the conditions or any company's statement of their cost, so this report gives no figure for their effect.</p><p><b>The examination calendar.</b> JEE Main and NEET-UG are run by the National Testing Agency under the ministry. The agency sets the dates, and the dates set the season in which students pay: JEE Main's first session is expected in January 2027. A change in the pattern or timing of an examination moves revenue between quarters.</p><p><b>Advertising claims.</b> Consumer protection rules cover what coaching companies may claim in their advertising, such as results and ranks. They apply to every company that markets courses to students.</p><p><b>Prices and budgets.</b> MoSPI publishes consumer price inflation each month (6.09% in October 2026), the measure of the household budgets that pay fees. The Union Budget on 1 Feb 2027 sets central spending on education. FinLit's file holds no figure on the GST that applies to coaching fees or on central schemes that pay these companies, so neither is described here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and dates that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Guidelines for registration and student welfare of coaching centres (Ministry of Education)</td><td>2024</td><td>every company with classrooms: PhysicsWallah's 370 centres and the smaller centre operators</td></tr><tr><td>JEE Main and NEET-UG schedules (National Testing Agency)</td><td>JEE Main first session expected Jan 2027</td><td>test-preparation companies, PhysicsWallah most</td></tr><tr><td>Consumer protection rules on advertising claims</td><td>in force</td><td>every company that advertises courses</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>education spending and taxes</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 238
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E across the 3 E-Learning companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.1</span> times; PhysicsWallah trades at 447.5 times, and the median one-year move is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>%.",
+   "body_html": "<p><b>Earnings multiples.</b> P/E here is the market value over the last four quarters' profit attributable to shareholders. Only 3 of the 6 companies worth ₹100 Cr or more have four quarters of results in FinLit's data and a profit over them, so the median, <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.1</span> times, is across those three. PhysicsWallah trades at 447.5 times its last four quarters' profit of ₹93.63 Cr, Jaro Institute at <span class=\"lv\" data-lv=\"c:JARO:pe_ttm:1\">15.1</span> times its ₹58.07 Cr and Veranda Learning Solutions at <span class=\"lv\" data-lv=\"c:VERANDA:pe_ttm:1\">3.0</span> times its ₹52.17 Cr on FinLit's basis (prices of 21 Dec 2026). PhysicsWallah's multiple is high because two of its last four quarters were losses in the off-season, so its four-quarter profit is small against a market value of ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr; Jaro's is close to the median.</p><p><b>Book value.</b> The median price-to-book across the companies worth ₹100 Cr or more with the figure is <span class=\"lv\" data-lv=\"a:median_pb:1\">7.2</span> times. PhysicsWallah trades at 8.78 times its book value, Sodhani Academy at 7.48 and Robokidz Eduventures at 7.22, while Veranda trades at 0.32 times, below its book value (prices of 21 Dec 2026). The median dividend yield is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%. Jaro Institute pays a yield of 1.27% and Sodhani Academy 0.4%.</p><p><b>Returns and breadth.</b> Of the 4 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>%. PhysicsWallah rose 8.97% over the year and 17.57% over six months, and is 9.47% below its 52-week high. Jaro Institute fell 22.77%, Sodhani Academy 27.18% and Veranda 30.05%; among the smaller companies, Addictive Learning Technology fell 63.56% and Docmode Health Technologies 75.14%, while G-TEC Jainx rose 36.09%.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 PhysicsWallah's promoters held 71.17% (1.13 points less than a year earlier), foreign institutions 10.68% (−1.21 points) and domestic institutions 14.89% (+1.89 points), FinLit's shareholding data shows. So over the year domestic institutions added to their holding in the sub-industry's largest company while foreign institutions reduced theirs. FinLit holds no shareholding history for the smaller companies in this file.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation of the companies with a P/E (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">Four-quarter profit ₹ Cr</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PWL\">PhysicsWallah</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:pe_ttm:1\">447.5</span>×</td><td class=\"kd-r\">93.63</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:pb:2\">8.78</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PWL:return_1y:2s\">+8.97</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JARO\">Jaro Institute</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:pe_ttm:1\">15.1</span>×</td><td class=\"kd-r\">58.07</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:pb:2\">2.32</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:dividend_yield:2\">1.27</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JARO:return_1y:2s\">−22.77</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Veranda Learning Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:pe_ttm:1\">3.0</span>×</td><td class=\"kd-r\">52.17</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:pb:2\">0.32</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VERANDA:return_1y:2s\">−30.05</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UMESLTD\">Usha Martin Education &amp; Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:pe_ttm:1\">31.2</span>×</td><td class=\"kd-r\">0.35</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:pb:2\">4.42</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UMESLTD:return_1y:2s\">−15.66</span>%</td></tr><tr><td>Median, companies worth ₹100 Cr or more</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.1</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">7.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 337
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the sub-industry's value and lost ₹78 Cr in Apr–Jun 2026: exam dates, coaching rules, competition, centre expansion and the concentration of value would show first at the leader.",
+   "body_html": "<h3>The exam calendar and the off-season</h3><p>Revenue follows admissions, which follow the exam results. PhysicsWallah's operating margin fell to −5.4% in Apr–Jun 2026 and its loss attributable to shareholders was ₹78 Cr, before the Jul–Sep season lifted the margin to 22.2%. A change in exam dates or patterns by the National Testing Agency moves the quarter in which students pay. PhysicsWallah and Jaro Institute, whose revenue moved between ₹60 Cr and ₹88 Cr across the five quarters, are the most exposed per the data.</p><h3>Rules on coaching centres</h3><p>The Ministry of Education's 2024 guidelines on registration and student welfare apply to every classroom. Companies with the most centres carry the most exposure: PhysicsWallah ran 370 at end-September 2026. Stricter rules on hours, fees or advertising would show first in offline revenue, which grew 9% at PhysicsWallah in Jul–Sep 2026 against 26.4% online.</p><h3>Competition and price cuts</h3><p>Online courses are cheap to launch, and the largest unlisted chains compete for the same students. A price cut by a rival would show first in enrolments and margins. The smaller listed companies are the most exposed: Addictive Learning Technology's operating margin is −2.92% and Jetking Infotrain's −10.16% on trailing figures, and Addictive's shares <span class=\"lv\" data-lv=\"w:c:ADDICTIVE:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ADDICTIVE:return_1y:2\">63.56</span>% over the year while Jetking's <span class=\"lv\" data-lv=\"w:c:517063:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:517063:return_1y:2\">29.51</span>%.</p><h3>Centre expansion and young centres</h3><p>New centres take about two years to break even. PhysicsWallah added 56 centres in the year to September 2026 and plans 25–30 a year for the next two years, so a share of its classrooms are still young. If enrolments slow, the cost of those centres stays. Its ROCE of 4.82% and FY26 net loss of ₹22 Cr show how thin the year's profit was.</p><h3>Concentration, debt and the rupee</h3><p>PhysicsWallah is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the value, so any shock to one company moves the whole sub-industry's figures. Debt is a small risk for most: the median debt to equity is 0.0, so interest-rate moves matter little, but G-TEC Jainx's 2.97 times is high. The companies sell in India in rupees, and FinLit's data shows no foreign-currency revenue or debt for them.</p><p><b>Sustainability disclosures.</b> FinLit does not yet hold these companies' business responsibility and sustainability reports, so their staff, safety and energy measures are not given.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 369
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results are due by 14 Feb 2027, JEE Main's first session is expected in January 2027 and the Union Budget is on 1 Feb 2027; each will show whether PhysicsWallah's 18.2% revenue growth holds.",
+   "body_html": "<p>The numbers below will show where the sub-industry is heading. They are indicators and dates, not a forecast.</p><ul><li><b>Oct–Dec 2026 results</b>, due by 14 Feb 2027: whether PhysicsWallah's revenue keeps growing after its 18.2% rise in Jul–Sep 2026, and whether Veranda's revenue recovers from ₹51 Cr.</li><li><b>Enrolments and centres</b>: PhysicsWallah's centre count (370 at end-September 2026) against its plan of 25–30 new centres a year, and its online enrolments.</li><li><b>JEE Main, first session</b>, expected in January 2027 (National Testing Agency): the start of the next exam season.</li><li><b>Union Budget</b>, 1 Feb 2027: education spending and taxes.</li><li><b>Consumer prices</b>: MoSPI's monthly CPI (6.09% in October 2026), the measure of the budgets that pay fees.</li><li><b>Results of the smaller listings</b>: the first quarterly results FinLit holds for Robokidz Eduventures, Fusion Klassroom Edutech, Sodhani Academy, Jetking Infotrain and Docmode Health Technologies.</li></ul><p>Insider-trading and substantial-acquisition disclosures from the exchanges are not yet in FinLit's data; they come with plan A10.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>revenue growth and the off-season margin</td><td>by 14 Feb 2027</td></tr><tr><td>JEE Main, first session</td><td>the start of the exam season (National Testing Agency)</td><td>Jan 2027</td></tr><tr><td>Union Budget</td><td>education spending and taxes</td><td>1 Feb 2027</td></tr><tr><td>PhysicsWallah centre count</td><td>classroom growth against the plan of 25–30 a year</td><td>with each quarter's results</td></tr><tr><td>Consumer price inflation</td><td>household budgets (MoSPI)</td><td>monthly, around the 12th</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 162
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PhysicsWallah, worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr (prices of 21 Dec 2026), earned ₹146 Cr attributable to shareholders in Jul–Sep 2026; among unlisted players, Manipal Global Education Services earned ₹252.9 Cr of operating income in FY23.",
+   "body_html": "<p>All 11 listed companies follow in order of market value on 21 Dec 2026, then the two unlisted learning companies with published figures. Each snapshot gives what the company does, its latest results in FinLit's data and its ratios; market values and returns are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p><h3>1. PhysicsWallah</h3><p>PhysicsWallah teaches students for the JEE and NEET entrance examinations through low-priced online courses and its YouTube channels, and runs offline centres (Vidyapeeth, Pathshala) in many cities. Worth ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr, it is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the sub-industry. In Jul–Sep 2026 its revenue rose 18.2% to ₹1,242 Cr, operating profit was ₹276 Cr (a 22.2% margin) and net profit attributable to shareholders ₹146 Cr, up 101.3%. Online revenue rose 26.4% and offline 9%; it ran 370 centres. It trades at 447.5 times earnings and 8.78 times book, with an ROE of 2.0%; its shares rose 8.97% over the year. What stands out is the swing between seasons: a loss of ₹78 Cr in Apr–Jun 2026. <a class=\"kd-lk2\" href=\"/stocks/PWL\">Open the company report</a></p><h3>2. Jaro Institute of Technology Management &amp; Research</h3><p>Jaro Institute is the second-largest company here by value (prices of 21 Dec 2026). Worth ₹<span class=\"lv\" data-lv=\"c:JARO:market_cap:0\">877</span> Cr, <span class=\"lv\" data-lv=\"c:JARO:share_of_value_pct:1\">2.0</span>% of the sub-industry, it earned revenue of ₹88 Cr in Jul–Sep 2026, 9.1% more than a year earlier and 24.0% more than in Apr–Jun, with an operating margin of 29.6% and net profit of ₹19 Cr, up 8.9%. Its revenue grew from ₹125 Cr in FY23 to ₹274 Cr in FY26 and its profit from ₹12 Cr to ₹53 Cr. It trades at <span class=\"lv\" data-lv=\"c:JARO:pe_ttm:1\">15.1</span> times earnings and <span class=\"lv\" data-lv=\"c:JARO:pb:2\">2.32</span> times book, with an ROE of 14.68%, and pays a dividend yield of <span class=\"lv\" data-lv=\"c:JARO:dividend_yield:2\">1.27</span>%. Its shares <span class=\"lv\" data-lv=\"w:c:JARO:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JARO:return_1y:2\">22.77</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/JARO\">Open the company report</a></p><h3>3. Robokidz Eduventures</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:544940:market_cap:0\">181</span> Cr, it is <span class=\"lv\" data-lv=\"c:544940:share_of_value_pct:1\">0.4</span>% of the sub-industry and trades at <span class=\"lv\" data-lv=\"c:544940:pb:2\">7.22</span> times its book value. FinLit holds no quarterly or yearly results for it yet, so its revenue, profit and P/E on FinLit's basis are not given, and it has no one-year return in FinLit's data. Its price is <span class=\"lv\" data-lv=\"c:544940:pct_from_high:2\">28.57</span>% below its 52-week high. What stands out is the gap in data: it is one of the largest companies here by value but one of the few with no results in FinLit's file. <a class=\"kd-lk2\" href=\"/stocks/544940\">Open the company report</a></p><h3>4. Fusion Klassroom Edutech</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:544856:market_cap:0\">164</span> Cr, it is <span class=\"lv\" data-lv=\"c:544856:share_of_value_pct:1\">0.4</span>% of the sub-industry. FinLit holds no results, P/E or price-to-book for it yet, and it has no one-year return in FinLit's data; its shares <span class=\"lv\" data-lv=\"w:c:544856:ret_3m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:544856:ret_3m:2\">1.41</span>% over three months and are <span class=\"lv\" data-lv=\"c:544856:pct_from_high:2\">21.43</span>% below their 52-week high. What stands out is that, like Robokidz Eduventures, it is worth more than ₹100 Cr and so counts in the sub-industry's medians, yet adds no results to the quarter's sums. <a class=\"kd-lk2\" href=\"/stocks/544856\">Open the company report</a></p><h3>5. Veranda Learning Solutions</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:VERANDA:market_cap:0\">154</span> Cr, it is <span class=\"lv\" data-lv=\"c:VERANDA:share_of_value_pct:1\">0.4</span>% of the sub-industry. Its revenue grew from ₹75 Cr in FY22 to ₹482 Cr in FY26 and its yearly result turned from losses to a profit of ₹106 Cr in FY26. In Jul–Sep 2026 its revenue fell 60.1% to ₹51 Cr and its operating margin to 21.5%; FinLit's stored profit for that quarter is extreme against its revenue, and the filings read here do not explain it. On FinLit's basis it trades at <span class=\"lv\" data-lv=\"c:VERANDA:pe_ttm:1\">3.0</span> times its last four quarters' profit of ₹52.17 Cr and <span class=\"lv\" data-lv=\"c:VERANDA:pb:2\">0.32</span> times book. Its shares <span class=\"lv\" data-lv=\"w:c:VERANDA:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:VERANDA:return_1y:2\">30.05</span>% over the year and are 62.75% below their high. <a class=\"kd-lk2\" href=\"/stocks/VERANDA\">Open the company report</a></p><h3>6. Sodhani Academy of Fintech Enablers</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:544257:market_cap:0\">107</span> Cr, it is <span class=\"lv\" data-lv=\"c:544257:share_of_value_pct:1\">0.2</span>% of the sub-industry. FinLit holds no quarterly results for it, but its trailing ratios are the strongest here: an operating margin of 82.06%, ROE of 37.13% and ROCE of 44.75%, with no debt. Its sales grew 2.82% a year on average over five years. It trades at <span class=\"lv\" data-lv=\"c:544257:pb:2\">7.48</span> times book and pays a <span class=\"lv\" data-lv=\"c:544257:dividend_yield:1\">0.4</span>% dividend yield. Its shares <span class=\"lv\" data-lv=\"w:c:544257:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:544257:return_1y:2\">27.18</span>% over the year but <span class=\"lv\" data-lv=\"w:c:544257:ret_3m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:544257:ret_3m:2\">44.48</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/544257\">Open the company report</a></p><h3>7. Jetking Infotrain</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:517063:market_cap:0\">63</span> Cr, it is <span class=\"lv\" data-lv=\"c:517063:share_of_value_pct:1\">0.1</span>% of the sub-industry. FinLit holds no quarterly results for it; on trailing figures its operating margin is −10.16%, ROE −5.51% and ROCE −4.69%, with debt to equity of 0.02. Its sales grew 22.48% a year on average over five years. It trades at <span class=\"lv\" data-lv=\"c:517063:pb:2\">1.28</span> times book, and its shares <span class=\"lv\" data-lv=\"w:c:517063:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:517063:return_1y:2\">29.51</span>% over the year and are <span class=\"lv\" data-lv=\"c:517063:pct_from_high:2\">43.85</span>% below their 52-week high. What stands out is growth in sales without a profit. <a class=\"kd-lk2\" href=\"/stocks/517063\">Open the company report</a></p><h3>8. Addictive Learning Technology</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:ADDICTIVE:market_cap:0\">62</span> Cr, it is <span class=\"lv\" data-lv=\"c:ADDICTIVE:share_of_value_pct:1\">0.1</span>% of the sub-industry. FinLit holds two quarters of results: revenue of ₹23 Cr in Apr–Jun 2026 and ₹25 Cr in Jul–Sep 2026, with net profit of ₹0.3 Cr and ₹2.3 Cr. Its yearly revenue rose from ₹34 Cr in FY23 to ₹83 Cr in FY25, then fell to ₹76 Cr in FY26, when its operating margin was 16.4% against 22.3%. It trades at 0.8 times book, and its shares fell 63.56% over the year, the second-largest fall here (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/ADDICTIVE\">Open the company report</a></p><h3>9. G-TEC Jainx Education</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:GTECJAINX:market_cap:0\">33</span> Cr, it is <span class=\"lv\" data-lv=\"c:GTECJAINX:share_of_value_pct:1\">0.1</span>% of the sub-industry. Its revenue was ₹2 Cr in Jul–Sep 2026, 22.0% less than a year earlier, with a small loss; its yearly revenue has been about ₹8 Cr since FY23 and its last four quarters' result is a loss of ₹1.12 Cr. Its debt to equity is 2.97, the highest here, and its price-to-book is extreme because its equity is small. Its shares <span class=\"lv\" data-lv=\"w:c:GTECJAINX:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:GTECJAINX:return_1y:2\">36.09</span>% over the year, the largest rise among the smaller companies (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/GTECJAINX\">Open the company report</a></p><h3>10. Usha Martin Education &amp; Solutions</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:UMESLTD:market_cap:0\">11</span> Cr, it is a very small company: its quarterly revenue is under ₹1 Cr and its last four quarters' profit ₹0.35 Cr, so it trades at <span class=\"lv\" data-lv=\"c:UMESLTD:pe_ttm:1\">31.2</span> times earnings and <span class=\"lv\" data-lv=\"c:UMESLTD:pb:2\">4.42</span> times book. Its stored quarters are not consecutive (Jun 2025, then Dec 2025 to Sep 2026), so FinLit gives no year-on-year growth for it. Its ROE is 13.59% and its shares <span class=\"lv\" data-lv=\"w:c:UMESLTD:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:UMESLTD:return_1y:2\">15.66</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/UMESLTD\">Open the company report</a></p><h3>11. Docmode Health Technologies</h3><p>FinLit's data and the filings read for this report do not describe its business, so this snapshot gives its figures only. Worth ₹<span class=\"lv\" data-lv=\"c:DHTL:market_cap:0\">5</span> Cr, it is the smallest company here (prices of 21 Dec 2026). FinLit holds yearly results only: revenue of ₹42 Cr in FY25 and ₹26 Cr in FY26, with an operating margin of −1.3% in FY26; its sales fell 38.9% a year on average over five years. Its debt to equity is 0.9, and its shares fell 75.14% over the year, the largest fall in the sub-industry, and are 78.22% below their 52-week high (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/DHTL\">Open the company report</a></p><h3>Unlisted: Manipal Global Education Services</h3><p>Manipal Global Education Services, a Manipal Education and Medical Group company 94.3% held by Manipal Academic Services International of Mauritius, provides professional executive skill training, corporate training for banking, financial services and technology firms, education assessment services and MedAce, a product for medical students. Its standalone operating income rose to ₹252.9 Cr in FY23 from ₹188.1 Cr in FY22, with an operating margin of 28.33%, while its profit after tax fell to ₹29.5 Cr from ₹44.6 Cr; it reported revenue of ₹151.8 Cr in the first half of FY24. It is not listed, so it has no market value or P/E. Source: <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/123745\">ICRA rating rationale, 27 Nov 2023</a>.</p><h3>Unlisted: Times Edutech and Events (TimesPro)</h3><p>Times Edutech and Events, which trades as TimesPro, is wholly owned by Bennett, Coleman and Company, the Times Group. It offers executive education, certification programmes and early-career courses with institutes such as IIMs and IITs on a revenue-sharing model, through learning centres and digital platforms. Its total operating income rose to ₹166.03 Cr in FY24 from ₹119.72 Cr in FY23, and its profit after tax to ₹8.16 Cr from ₹2.61 Cr; its executive-education enrolments rose to 6,381 from 3,240, and executive education was about 97% of revenue. In the first ten months of FY25 its income was ₹136.76 Cr (provisional). It is not listed. Source: <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf\">CareEdge rating rationale, 13 May 2025</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1514
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: PhysicsWallah is <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>% of the sub-industry's value and its Jul–Sep 2026 revenue rose 18.2%.",
+   "body_html": "<details><summary>What do E-Learning companies do, and how big is the group?</summary><p>They teach students for entrance examinations, professional courses and skills, online and in classrooms. FinLit counts 11 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">43,554</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; PhysicsWallah is ₹<span class=\"lv\" data-lv=\"c:PWL:market_cap:0g\">41,896</span> Cr of that, <span class=\"lv\" data-lv=\"c:PWL:share_of_value_pct:1\">96.2</span>%, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.4</span>%.</p></details><details><summary>How did the sub-industry do in Jul–Sep 2026?</summary><p>The four companies with five quarters of results earned revenue of ₹1,382 Cr, up 9.7% on a year earlier, with an operating margin of 22.6% against 20.2%. PhysicsWallah's revenue rose 18.2% and its profit attributable to shareholders 101.3% to ₹146 Cr; the summed profit is distorted by one extreme stored figure at Veranda.</p></details><details><summary>Is this business seasonal, and why did PhysicsWallah lose money in Apr–Jun?</summary><p>Yes. Admissions peak after exam results, so Jul–Sep is strong and Apr–Jun weak. PhysicsWallah's operating margin was −5.4% in Apr–Jun 2026 and its loss ₹78 Cr on FinLit's figures (₹88 Cr in its own release), before the margin rose to 22.2% in Jul–Sep.</p></details><details><summary>How many centres does PhysicsWallah run, and is online growing faster?</summary><p>It ran 370 offline centres at end-September 2026, against 314 a year earlier, and plans 25–30 new centres a year over the next two years. Its online revenue rose 26.4% to ₹694 Cr in Jul–Sep 2026, against 9% for offline revenue of ₹541 Cr.</p></details><details><summary>What is the sub-industry's P/E, and how did the shares do?</summary><p>Across the 3 companies worth ₹100 Cr or more with a profit over four quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.1</span> times; PhysicsWallah trades at 447.5 times because two of its last four quarters were losses. Of the 4 such companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.0</span>%.</p></details><details><summary>Who owns PhysicsWallah, and are institutions buying?</summary><p>At 30 Sep 2026 its promoters held 71.17%, foreign institutions 10.68% (−1.21 points in a year) and domestic institutions 14.89% (+1.89 points). Domestic institutions added to their holding over the year while foreign institutions reduced theirs.</p></details><details><summary>Which large education companies are not listed?</summary><p>The biggest coaching chains, such as Allen, Aakash and Unacademy, are not listed and publish no free figures FinLit could use. Two unlisted learning companies do, through rating rationales: Manipal Global Education Services earned ₹252.9 Cr of operating income in FY23 and TimesPro ₹166.03 Cr in FY24.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 384
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from revenue from operations and operating margin to offline centres and deferred revenue, explained in plain English.",
+   "body_html": "<dl><dt>Revenue from operations</dt><dd>The money a company earns from its main business, here mostly course fees; other income is not in it.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Operating margin</dt><dd>Operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests: the profit that belongs to the company's own shareholders, on which earnings per share are quoted.</dd><dt>Price-to-earnings ratio (P/E)</dt><dd>The market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Price-to-book ratio (P/B)</dt><dd>The market value divided by the company's net worth (book value).</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit after depreciation as a share of the money invested in the business, debt and equity together.</dd><dt>Return on equity (ROE)</dt><dd>Profit as a share of shareholders' equity.</dd><dt>Offline centres</dt><dd>Physical classrooms where students attend coaching in person; they cost more to run than online classes but charge higher fees.</dd><dt>Deferred revenue</dt><dd>Fees collected ahead of a course and recognised as revenue only as the course runs.</dd><dt>Year on year (YoY) and quarter on quarter (QoQ)</dt><dd>Growth against the same quarter a year earlier, and against the quarter just before.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 215
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; PhysicsWallah's segments from its results of 4 Nov 2026; unlisted players from CareEdge and ICRA rating rationales.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 11 listed companies FinLit's classification table (NSE Indices, July 2023) places in the E-Learning sub-industry of the Other Consumer Services industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the 6 companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales, here mostly course fees); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure: PhysicsWallah's results of 4 Nov 2026 reported a profit of ₹144 Cr for Jul–Sep 2026, where FinLit's figure attributable to shareholders is ₹146 Cr.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations, for every company and for the median (across the 3 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters. The screener's stored P/E is not used.</li><li>Quarter sums cover the four companies with five quarters of results in FinLit's data (PhysicsWallah, Jaro Institute, Veranda Learning Solutions, G-TEC Jainx Education). Veranda's stored profit for Jul–Sep 2026 is extreme against its revenue, and the summed profit is described with that caution. No company is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice. Stored ratios that are extreme because equity is small or negative (Veranda's ROE, G-TEC Jainx's ROE and price-to-book) are shown as \"extreme\", not as figures.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for all its companies).</li><li>PhysicsWallah's online and offline revenue, centres, enrolments and plans, the coaching rules, the exam calendar and the CPI, WPI and IIP figures are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named; they cite PhysicsWallah's results of 4 Nov 2026.</li><li><b>Unlisted players</b>: figures from their published credit rating rationales (CareEdge and ICRA, SEBI-registered rating agencies), each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. The largest coaching chains (Allen, Aakash, Unacademy) publish no figures through the allowed free sources FinLit uses, so they are named without figures.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Other Consumer Services industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-services/other-consumer-services\">Other Consumer Services industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf\">CareEdge rating rationale on Times Edutech and Events</a>, 13 May 2025</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/123745\">ICRA rating rationale on Manipal Global Education Services</a>, 27 Nov 2023</li><li>PhysicsWallah's results for Jul–Sep 2026 (4 Nov 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.education.gov.in\">Ministry of Education</a>: guidelines for the registration of coaching centres, 2024; National Testing Agency schedules for JEE Main and NEET-UG (January 2027 session)</li><li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a> (CPI, IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official body in FinLit's sources publishes the size of India's coaching or online-learning market, so the organised and listed share cannot be given; it waits for an official market measure from the Ministry of Education or MoSPI.</li><li><b>Market size and growth</b>: No official body in FinLit's sources publishes the size or growth of India's coaching or online-learning market; the companies' own revenues are given instead, and an official measure waits for Ministry of Education or MoSPI data in FinLit.</li><li><b>Raw materials and input costs</b>: A coaching or online-learning company buys no raw materials to turn into a product; its costs are teachers, rent, marketing and technology, discussed under costs in the margins section.</li><li><b>Energy, labour and logistics</b>: FinLit's data does not split these companies' operating costs into staff, rent, power and advertising, so their shares of revenue cannot be given; it waits for expense lines from the companies' filings.</li><li><b>Unit economics</b>: FinLit holds no revenue per student, fee per course or paid-enrolment count for the listed companies, so revenue or profit per student cannot be given; it waits for enrolment figures from the companies' filings.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements or deferred-revenue figures for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings.</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's fact file and the team's notes hold no dated merger, demerger, acquisition or offer filing for these companies, so no deal is described; it waits for the exchanges' corporate-action filings in FinLit's data.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no official page on a central scheme that pays or supports these companies, so none is described; it waits for ministry and Budget data on education schemes.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST that applies to coaching fees and online courses; it waits for GST Council, CBIC and Budget data.</li><li><b>The world</b>: FinLit's file holds no global price, demand or listed-peer figures for education companies, so the companies are not compared with peers abroad; it waits for official international data in FinLit.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; staff, safety and energy figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; staff, safety, energy and waste figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of centres and enrolments for five quarters cannot be shown; the centre and enrolment figures FinLit holds are in the text.</li><li><b>Named mid-size companies</b>: The sub-industry has only 11 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name.</li><li><b>Exports and imports</b>: retail, hotels and services are sold in India; foreign visitors are under end markets</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1209
+  }
+ ]
+}

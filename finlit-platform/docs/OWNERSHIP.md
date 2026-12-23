@@ -21,6 +21,7 @@ The page NEVER calls the premium fundamentals endpoint (40 s or more for a compa
    * pass 2, the slow call: `GET {SITE_API_URL}/api/stocks/admin/fundamentals?query=SYM` with the gateway token (as `finlit/premium.py` and Prism do), 3 at a time (`--concurrency`), 120 a run (`--limit`), nothing new started after 20 minutes (`--max-minutes`). Companies a visitor opened without a premium part (Redis `ownership:wanted`) go first, then companies with none, then those with a newer filing than the kept figures, then those older than 25 days. A failed call is tried again after 6 hours. Resumable: the next run continues with what is missing.
    * `ownership.pack_from_site(ownership_json, premium_json)` builds the pack; only its `structure` and `holders` are kept (`extra`), so a row can be rebuilt with no call.
 3. `GET /api/stocks/SYM/ownership-insights` reads the row. If the stored shareholding has a newer filing than the row, or there is no row, it builds one at once from the stored shareholding (pure, cheap), saves a missing row and queues the company in `ownership:wanted`. A page is never empty and never waits for the provider.
+   A company with only one quarterly filing (a new listing) has nothing to compare: the route answers `available: false` with that reason (404), the page shows it, and the job passes the company by (`one_filing` in its result).
 4. Data-freshness dataset `ownership`: the last completed run of the job (under 40 h fresh, 96 h stale).
 
 ## Blanks and their reasons
@@ -37,6 +38,28 @@ Per field: shareholders, pledge, share count, lock-in come from `ownershipStruct
 ## Page rules kept from the handover
 
 Group colours are the five fixed hexes; everything else uses the design tokens. Tone is icon plus word. Bought/Sold only when the share count for the two filings is known and moved less than 0.5%; otherwise Up/Down with a note; a missing count says so. Every chart label is page text (no text inside an SVG). Line charts: own y-scale, at least 4 pts tall, 8% padding, ticks every 1, 2, 5 or 10 (first step with at most four), hollow start dot, filled end dot, Government not charted (the note gives its share). No buy, sell or hold calls. Code: `frontend/src/stock/own/`, `frontend/src/lib/ownView.ts`.
+
+## After FinEdge's feed ends (22 Jan 2027, tasks #923 and #899)
+
+The end is one setting, `backend/finlit/finedge_end.py` (`ENDS`; the website's copy is `FEED_LAST_DAY` in `frontend/src/lib/providerMark.ts`, and a test
+compares the two): 22 Jan 2027 23:59 IST since the renewal of 23 Dec 2026 (provisional; before it 20 Dec, then 26 Dec 2026).
+
+Both parts above come from FinEdge: the quarterly shareholding (ingest's part `shareholding`, `/shareholdings/pattern/{sym}`) and the premium
+details (pass 2). FinLit keeps no shareholding filings of its own yet, so after that instant the copy held keeps serving, honestly
+(`backend/finlit/provider_end.py`):
+
+* **The quarterly series.** Reg 31(1)(b) gives a quarter's pattern 21 days after its end, so the Dec 2026 quarter is due by 21 Jan 2027, the
+  first one the copy will not have. From the day after a quarter is due and missing, the ownership section is served with a `provider` block
+  (`asOf` and `note` name the day the figures served were fetched, "provider figures as of 9 Jan 2027", read from the stored section's `meta.providerAsOf`
+  or `meta.generatedAt`; when that day is not known, "provider figures fetched by 22 Jan 2027"; `lastQuarter`, `missingQuarters`, `text`), added when served
+  (`api.py serve_hit`), the stored section left as it is. FinLit AI's `get_shareholding` puts that text first in its notes ("say this before
+  any figure"), and the index screen (`/api/ownership/screen`, `screen_shareholding`) leads its notes with it when no quarter was asked for.
+  Before the end, or while no quarter is due, nothing changes.
+* **The premium details** (shareholders, pledge, share count, lock-in, named holders). After the end the job makes no premium call (it could
+  only fail; `premium: "ended"` in its result). Figures kept from before stay, shown with the date they were fetched: the block gains `asOf`
+  and `note` "provider figures as of <that date>". A company that never had them says why (`REASON_ENDED`): never a blank, never an error.
+* **Deadline.** A source of FinLit's own (the exchanges' Reg 31 shareholding XBRL, over the route task #923's probe checks) must be live by
+  about 21 Jan 2027 for no quarter to go missing.
 
 ## Across an index (task #561)
 

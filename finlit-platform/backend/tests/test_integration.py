@@ -30,8 +30,56 @@ def make_settings(**overrides):
                        "redis_url": TEST_REDIS, "rate_limit_per_minute": 100_000, "ondemand_wait_seconds": 0.0, **overrides})
 
 
+# The test database for each test (CI speed, 22 Dec 2026): about 2,030 tests use `store`, and each used to drop 21 tables (schema_migrations among
+# them) and re-run every migration, about 1.3 s a test. Now the first `store` of a process migrates a fresh database once and keeps a copy of it as a
+# template that nothing may connect to; every test then gets a new database copied from that template (CREATE DATABASE ... TEMPLATE, about 0.5 s).
+# Each test starts with EVERY table as migrate() leaves it, not only the 21: stricter isolation (all 6,428 tests of the 415 files that use it passed
+# this way at one commit before it was switched on). TEST_DB_TEMPLATE=0 keeps the old way (drop the 21 tables and migrate), e.g. for a database
+# user that may not create databases; a template that cannot be made fails the test with that hint rather than skipping it.
+_TEMPLATE = {"ready": False}
+
+
+def _template_mode() -> bool:
+    return os.getenv("TEST_DB_TEMPLATE", "1") != "0"
+
+
+async def _clone_test_database():
+    from urllib.parse import urlsplit, urlunsplit
+    parts = urlsplit(TEST_DB)
+    db = parts.path.lstrip("/")
+    tmpl = f"{db}_tmpl"
+    try:
+        admin = await asyncpg.connect(urlunsplit(parts._replace(path="/postgres")))
+    except Exception as exc:  # pragma: no cover - no database server here: the tests skip, as they always did
+        pytest.skip(f"postgres/redis not available: {exc}")
+    try:
+        if not _TEMPLATE["ready"]:
+            await admin.execute(f'ALTER DATABASE "{tmpl}" WITH IS_TEMPLATE false') if await admin.fetchval(
+                "SELECT 1 FROM pg_database WHERE datname = $1", tmpl) else None
+            await admin.execute(f'DROP DATABASE IF EXISTS "{tmpl}" WITH (FORCE)')
+            await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+            await admin.execute(f'CREATE DATABASE "{db}"')
+            s = await Store.connect(make_settings())
+            await s.migrate()
+            await s.close()
+            await admin.execute(f'CREATE DATABASE "{tmpl}" TEMPLATE "{db}"')
+            # nothing may connect to the template (TimescaleDB's background scheduler would, and a template in use cannot be copied)
+            await admin.execute(f'ALTER DATABASE "{tmpl}" WITH ALLOW_CONNECTIONS false IS_TEMPLATE true')
+            _TEMPLATE["ready"] = True
+        await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{db}" TEMPLATE "{tmpl}"')
+    finally:
+        await admin.close()
+
+
 @pytest.fixture
 async def store():
+    if _template_mode():
+        try:
+            await _clone_test_database()
+        except (OSError, asyncpg.exceptions.PostgresError) as exc:     # the server answered but the copy failed: fail, never skip
+            pytest.fail(f"the test database could not be copied from its template ({type(exc).__name__}: {exc}); "
+                        "set TEST_DB_TEMPLATE=0 to use the old drop-and-migrate way")
     settings = make_settings()
     try:
         s = await Store.connect(settings)
@@ -42,7 +90,7 @@ async def store():
     except Exception as exc:  # pragma: no cover
         await s.close()
         pytest.skip(f"redis not available: {exc}")
-    for attempt in range(5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
+    for attempt in range(0 if _template_mode() else 5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
         try:
             async with s.pool.acquire() as conn:
                 # Timescale refuses to drop a hypertable in the same statement as other tables.
@@ -61,6 +109,11 @@ async def store():
     async with s.pool.acquire() as conn:   # tables the drop list above does not cover but tests here write to
         await conn.execute("DELETE FROM index_members")
         await conn.execute("DELETE FROM feedback")        # test_feedback counts every row: a second run on the same database saw the first run's too
+        # Outside AI is off by default since 22 Dec 2026 (the owner; migration 334). The tests script the outside engines (FakeClient) and were
+        # written with it on, so the shared test database runs with it on, marked as set by the tests (migration 334 never switches such a row
+        # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
+        await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
+                           "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
     yield s
     await s.close()
 
@@ -275,12 +328,12 @@ async def test_health_shows_no_internals_outside_development(ingested):
         assert (await c.get("/api/health")).json() == {"ok": True, "version": "unknown"}
 
 
-async def test_queue_limit_per_client(ingested):
-    app, transport = await _client(ingested, queue_limit_per_hour=1)
+async def test_no_hourly_limit_per_client(ingested):
+    """Task #916 (the owner, 22 Dec 2026): no hourly limit of any kind on new reports; one visitor's new companies are all queued."""
+    app, transport = await _client(ingested)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as c:
-        assert (await c.get("/api/stocks/TCS")).status_code == 202
-        r = await c.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
+        for sym in ("TCS", "INFY", "WIPRO", "HDFCBANK"):
+            assert (await c.get(f"/api/stocks/{sym}")).status_code == 202
 
 
 async def test_untrusted_host_rejected(ingested):
@@ -313,8 +366,16 @@ async def test_rejected_data_is_never_published(ingested, monkeypatch):
     assert after == before  # last good snapshot still served
 
 
-async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store):
+async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store, monkeypatch):
     # The recorded fixtures only cover RELIANCE, so the other companies fail upstream; the run must carry on past them.
+    # 22 Dec 2026 (for #899): the top set alone here; the unbuilt companies up to prune's kept rank and those a live deep report cites are added
+    # after it (tests/test_ingest_unbuilt_day_899.py covers both)
+    monkeypatch.setenv("PRUNE_KEEP", "5")
+    monkeypatch.delenv("INGEST_LIMIT", raising=False)
+
+    async def no_cited(_store):
+        return []
+    monkeypatch.setattr(worker, "_cited", no_cited)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")

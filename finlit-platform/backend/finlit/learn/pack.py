@@ -22,6 +22,10 @@ MANIFEST = DATA / "docs_manifest.json"
 # data/deep/<doc_id>.json in the pack's own shape and replaces the pack's Full report of that industry; the Quick view stays the pack's. Every number
 # in it comes from the fact file named in its "facts" field (scripts/deep_report_audit.py checks it before it is added here).
 DEEP = DATA / "deep"
+# Concept docs (AI-CONTENT, 22 Dec 2026): what FinLit AI is asked and no pack doc holds (the neutral rate, state development loans, ...), written
+# in the pack's own shape (Quick view only) as data/concepts/<doc_id>.json and listed in data/concept_docs.csv beside the pack's economy docs.
+# They never replace a pack doc: a pack line with the same id wins, and the tests fail on such a clash.
+CONCEPTS = DATA / "concepts"
 
 
 # Task #862 (A3-auto, docs/finlit-ai/A3-AUTO.md): a deep report the pipeline wrote and published (table deep_auto_doc) is laid over the repo seed
@@ -69,7 +73,14 @@ def _index() -> Dict[Tuple[str, str], bytes]:
         key, _, body = line.partition(b"\t")
         doc_id, _, view = key.decode("utf-8").partition("|")
         out[(doc_id, view)] = body
+    for doc_id, path in concept_files().items():
+        out.setdefault((doc_id, "quick"), path.read_bytes())
     return out
+
+
+def concept_files() -> Dict[str, Path]:
+    """The repo's concept docs (Quick view only), by doc id."""
+    return {p.stem: p for p in sorted(CONCEPTS.glob("*.json"))} if CONCEPTS.is_dir() else {}
 
 
 @lru_cache(maxsize=1)

@@ -26,7 +26,7 @@ import json
 import logging
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 import httpx
@@ -123,6 +123,10 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     from . import notes as working
     if working.found(text):       # task #866: a working note or planning text in the answer ("search timed out", "One last web search ...")
         score -= 50; notes.append("holds a working note or planning text")
+    from .reconcile import unreconciled
+    sums = unreconciled(text)                # 22 Dec 2026: parts added up that do not match a stated total (ask/reconcile.py)
+    if sums:
+        score -= 15; notes.append("figures that do not add up, with no reason given: " + "; ".join(sums[:2]))
     low = text.lower()
     missed = [m for m in must if not re.search(m, low, re.I)]
     if missed:
@@ -130,6 +134,10 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     used = [a for a in avoid if re.search(a, low, re.I)]
     if used:
         score -= 10 * len(used); notes.append(f"uses words it should not: {', '.join(used)}")
+    from .consistency import unchanged_mismatch
+    said = unchanged_mismatch(text)          # 22 Dec 2026: "unchanged" said of two different figures (ask/consistency.py)
+    if said:
+        score -= 20; notes.append("says unchanged with different figures: " + "; ".join(said[:2]))
     m = shape.measure(text)
     probs = shape.problems(m, kind_got or kind_expected, level)      # the answer's own level (ask/depth.py), as the "done" event gave it
     score -= min(40.0, 8.0 * len(probs))
@@ -204,6 +212,39 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
     return {"text": text, "done": done, "error": error}
 
 
+async def ask_one(http: httpx.AsyncClient, payload: Dict[str, Any]) -> Dict[str, Any]:
+    """One question through the site's own /api/ask: the text, the "done" payload and the error. A call that does not complete is kept with its
+    error (the exception's name, or "HTTP <code>"); the run goes on."""
+    try:
+        async with http.stream("POST", "/api/ask", json=payload) as resp:
+            return await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
+    except Exception as e:   # one question that fails is kept with its error; the run goes on
+        return {"text": "", "done": None, "error": type(e).__name__}
+
+
+def unmeasured(got: Dict[str, Any]) -> bool:
+    """22 Dec 2026 (for #899, the coordinator): an answer that was NOT MEASURED. The call to /api/ask itself did not complete: it timed out
+    (QUESTION_SECONDS), the connection failed, or the server answered 5xx or 429 (busy). On 22 Dec 22:05-22:32 UTC (run 6) the host was swapping
+    (1.1 to 1.45 GB, 174 to 432 MB free) and such a prompt was kept as a FAIL with score 0, inside the run's average: the box's load, not the
+    answer, set the grade. Now it is "unmeasured" (score NULL, out of the average and the counts) and re-asked later (irisjob). An answer that
+    completed is graded exactly as before, and an empty answer the server did send (200, no error) is still a fail; so is the server's own
+    "error" event (a request it could not start: quota, auth), and any other 4xx."""
+    err = got.get("error")
+    if not err:
+        return False
+    err = str(err)
+    if err.startswith("HTTP "):
+        code = err[5:].strip()
+        return code.isdigit() and (code.startswith("5") or code == "429")
+    return err in TRANSPORT_ERRORS
+
+
+# what the client raises when the call itself did not complete (httpx's timeouts and transport errors, asyncio's timeout)
+TRANSPORT_ERRORS = frozenset({"ReadTimeout", "ConnectTimeout", "WriteTimeout", "PoolTimeout", "TimeoutException", "TimeoutError", "ReadError",
+                              "WriteError", "ConnectError", "RemoteProtocolError", "NetworkError", "TransportError", "CancelledError"})
+UNMEASURED = "unmeasured"
+
+
 def bank_rows(limit: Optional[int] = None, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     rows = qbank.test_set()
     rows = [r for r in rows if not only or r["id"] in only]
@@ -219,10 +260,11 @@ async def member_rows(pool, limit: Optional[int] = None, only: Optional[List[str
 
 
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
-              engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None) -> None:
+              engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None, cards: bool = False) -> None:
     """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude, ChatGPT or Perplexity answers
     (ask/engine.py); the grade is always by the same Claude model, so both engines are graded alike (a judge may favour its own family's
-    writing a little: read the answers side by side as well)."""
+    writing a little: read the answers side by side as well). `cards` (the finlit-own head-to-head, 22 Dec 2026): each question tries the answer
+    card first, as a member's does; a card answer is kept with engine "card" and its kind (cardKind)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
     if qset in FACT_SETS:             # task #617: the correctness sets (live gold, IndFin-Bench)
@@ -244,14 +286,17 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                      headers={"origin": origin, "x-csrf-token": csrf, "accept": "text/event-stream"}, timeout=QUESTION_SECONDS) as http:
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
-                try:
-                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine}) as resp:
-                        got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
-                except Exception as e:   # one question that fails is kept as failed; the run goes on
-                    got = {"text": "", "done": None, "error": type(e).__name__}
+                got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
-                if qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
+                if qset in ("bank", "iris", "members") and unmeasured(got):
+                    # not measured (22 Dec 2026, for #899): kept with score NULL and its own verdict, out of the average; re-asked later
+                    row = by_id[qid]
+                    score, fixed, g, kind_expected = None, {"score": None, "notes": [f"not measured: {got['error']}"]}, None, row["intent"]
+                    extra = {"verdict": UNMEASURED, "unmeasured": got["error"]}
+                    if qset == "iris":
+                        extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
+                elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
                     if qset == "iris":
@@ -269,7 +314,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"])
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
@@ -278,18 +323,25 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         g = answer_grade(question, got["text"])
                     score = total(fixed["score"], g) if got["text"] else 0.0
                     extra = {}
-                scores.append(score)
+                if score is not None:
+                    scores.append(score)
                 usage = info.get("usage") or {}
                 async with pool.acquire() as conn:
-                    await conn.execute(
+                    # a re-ask replaces only an answer kept as not measured; any other answer is never asked twice (as before)
+                    new = await conn.fetchval(
                         "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
-                        "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
+                        "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO UPDATE SET kind = EXCLUDED.kind, "
+                        "answer = EXCLUDED.answer, score = EXCLUDED.score, checks = EXCLUDED.checks, seconds = EXCLUDED.seconds, "
+                        "tokens_in = EXCLUDED.tokens_in, tokens_out = EXCLUDED.tokens_out, error = EXCLUDED.error, at = now() "
+                        "WHERE ask_check_answers.checks->>'verdict' = $12 RETURNING (xmax = 0)",
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
-                                    "model": info.get("model"), **extra}),
-                        seconds, usage.get("input"), usage.get("output"), got["error"])
-                    qbank_pair(qset, qid, question, got["text"], score, info)
-                    await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
+                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
+                        seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
+                    if score is not None:
+                        qbank_pair(qset, qid, question, got["text"], score, info)
+                    if new:                     # a first answer counts as asked; a re-ask of a not-measured one was already counted
+                        await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break
                 if i < len(qs) - 1:
@@ -436,6 +488,28 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     spawn(run(app, run_id, body.style, (name, cookie), request.headers.get("x-csrf-token", ""), request.headers.get("origin", ""),
               request.headers.get("host", "localhost"), body.only, body.engine, body.qset, body.limit))
     return _reply({"id": run_id, "questions": n, "minutes": round(n * GAP_SECONDS / 60, 1)}, 202)
+
+
+class HandIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    qid: str = Field(min_length=1, max_length=40)
+    verdict: Literal["pass", "partial", "fail", "gap"]
+    # "local": read by a session on a test database before the first live run (the coordinator, 22 Dec 2026), shown apart from a person's Console read
+    source: Literal["console", "local"] = "console"
+
+
+@admin.post("/{run_id}/hand")
+async def hand(request: Request, run_id: int, body: HandIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    """The head-to-head's hand-read check (22 Dec 2026): a person's verdict on one answer of a run, kept on that answer next to the grader's
+    (checks.hand: the verdict and when; never who). irischeck.handread counts the agreement."""
+    async with request.app.state.store.pool.acquire() as conn:
+        n = await conn.fetchval(
+            "WITH u AS (UPDATE ask_check_answers SET checks = coalesce(checks, '{}'::jsonb) || jsonb_build_object('hand', "
+            "jsonb_build_object('verdict', $3::text, 'source', $4::text, 'at', now())) WHERE run_id = $1 AND qid = $2 RETURNING 1) SELECT count(*) FROM u",
+            run_id, body.qid, body.verdict, body.source)
+    if not n:
+        return _reply({"status": "not_found", "detail": "No such answer in this run."}, 404)
+    return _reply({"id": run_id, "qid": body.qid, "hand": body.verdict, "source": body.source})
 
 
 @admin.post("/{run_id}/stop")
