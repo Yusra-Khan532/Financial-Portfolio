@@ -1483,6 +1483,13 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
   and page alone.
 
+- **The reading order, measured** (22 Dec 2026, B3; `ask/owncheck.py`, applied by the check run after the fixed checks): when FinLit holds what a question asks, its own industry report
+  (the Learn doc ownreports reads first) or filed KPI registry values for the company asked about (a page company in the answer check, filed cells
+  only), an answer that uses neither loses 15 points per thing missed (at most two) in the answer check's code checks (`bankcheck.fixed`,
+  `check.fixed_score`), with the reason named ("FinLit's own report on Textiles & Apparels was not used"; "FinLit's filed Gross NPA for
+  CENTRALBK (2.39%, Q2 FY27) was not used"). Used means the report cited (FinLit Learn) or one of the KPI's last filed values in the text. A
+  fixed reply (guard, advice, no estimates) is never marked down for what it did not read; a store that cannot be read costs nothing.
+
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
 With no model key at all, `POST /api/ask` kind "summary" writes the FinLit Prism summary from the card by rules (`finlit/ask/prism_local.py`):
