@@ -56,11 +56,11 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | PR | What | When |
 |---|---|---|
-| #2379 | The search panel's lists and tabs for screen readers (#918) | 24 Dec, before 15:00 IST (green) |
-| #2383 | The browser extension's description, short enough for the Chrome Web Store (#677) | 24 Dec, before 15:00 IST (green) |
-| #2373 | More room for visitors who share one address, a switch that is off; a count of refusals (#720) | 24 Dec, before 15:00 IST (green) |
-| #2366 | The public figures a company page asks for, kept for a minute (#720) | 24 Dec, before 15:00 IST (green); then the owner's Cloudflare rule in `EDGE-CACHE.md` |
-| #2357 | The weekly audit asks one page at a time | Before Monday 28 Dec, 08:11 IST |
+| #2379 | The search panel's lists and tabs for screen readers (#918) | merged 23 Dec, 19:40 IST; live with the next release |
+| #2383 | The browser extension's description, short enough for the Chrome Web Store (#677) | merged 23 Dec, 19:40 IST; live with the next release |
+| #2373 | More room for visitors who share one address, a switch that is off; a count of refusals (#720) | merged 23 Dec, 19:40 IST; live with the next release |
+| #2366 | The public figures a company page asks for, kept for a minute (#720) | merged 23 Dec, 19:40 IST; live with the next release; then the owner's Cloudflare rule in `EDGE-CACHE.md` |
+| #2357 | The weekly audit asks one page at a time (about 70 minutes), so it starts earlier on Mondays | 26 Dec, before Monday 28 Dec |
 | #2152, #2159, #2369, #2370 | A page per fund house and per year of IPOs; related links; one address per page (#921, #917) | From 26 Dec, in this order; #2370 outside market hours |
 | #2310 | Discover's theme pages; sectors and industries follow | From 26 Dec |
 | #2278 | Moving the server to Mumbai: a page for the owner's decision, docs only (#670) | From 26 Dec |
@@ -89,13 +89,13 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Duplicates: 299 without a chosen address, 211 where Google chose another | First 25 of the 299 were CSV download links; kept out of search since 22 Dec (#2132, #2148) | P12 measures |
 | Search Console's HTTPS note and sitemap error (P1-C) | Done 18 Dec (P1-E: not reproduced, closed) | |
 | Old build files 404 after a deploy (#682) | Done | |
-| Weekly live audit (`seo-audit.yml`) | Done, runs weekly | |
+| Weekly live audit (`seo-audit.yml`, #915) | Done, runs weekly. Full run of 23 Dec, 21:35 to 22:43 IST, version a58483b: 0 errors, 0 warnings, 8 wording notes that all describe; 94 pages, 1,458 addresses all 200, company facts 40 of 40 | #2357 before the run of Monday 28 Dec |
 
 ## B. What each page says (on-page SEO and AEO)
 
 | Item | Status | Next |
 |---|---|---|
-| Facts block on every company page (S3, #663) | Parts 1 and 2 live 13 Dec | **23 Dec:** re-measure 40 random pages with `seo_audit.py`; the aim is 38 of 40 |
+| Facts block on every company page (S3, #663) | Done 23 Dec (#1543, #2118): 40 of 40 random company pages carry it (38 needed; 32 on 22 Dec, 8 on 13 Dec) | The weekly audit prints the count |
 | Each page's own text first, shorter shared block (S5, #665) | Done 13 Dec (#1622) | |
 | Tool pages, `/methodology`, `/mcp` crawler page (S5) | Done | |
 | Markdown copies of public pages (S10) | Done | |
@@ -138,7 +138,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Knowledge panel | Later (none yet, 18 Dec) | P12 checks; the founder claims it when one appears |
 | Google auto-corrects "finlitventures" to another company's name; Bing ranks FinLit #6 for "FinLit" | Later | Grows with the entity signals above, outreach and mentions; P12 measures |
 | Wikidata | Later | Only after independent press coverage |
-| Extension icons and store pictures on the new logo (S9, #677) | Site download live 22 Dec, version 1.6.0 (#1763) | Chrome Web Store refused the package on 23 Dec: its description had 178 characters, 132 allowed. Corrected (#2383) and with the founder for a new upload |
+| Extension icons and store pictures on the new logo (S9, #677) | Site download live 22 Dec, version 1.6.0 (#1763) | Chrome Web Store refused the package on 23 Dec: its description had 178 characters, 132 allowed. Corrected (#2383); the founder keeps the upload on hold until the evening of 25 Dec |
 | Website pictures and videos on the 28 Nov logo or the retired FinLit IQ name (#849) | Nine clips recorded again (#2286 and #2316, live and checked) | Market events needs a member session: its own item |
 
 ## E. Named and cited by AI (GEO, AIO)
@@ -178,7 +178,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Two of three aims met (#1773, #1792, #2134, #2304): company page 60 requests or fewer, layout shift under 0.1. Open: home under 2.5 s. Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Home: what is left is mostly the site's one style sheet; unused rules are removed only with the owner's yes. #2329 from 26 Dec; real visitors' figures in P12 |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | Done 23 Dec: the first mail was received and a test report was counted; the first list's four faults are fixed in #2352 |
 | Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Done: about 0.35 s to the first byte before, 0.13 s now (`docs/launch-readiness/EDGE-CACHE.md`, #2332). Next: Cloudflare shows its last copy while the server does not answer |
-| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 live and checked 23 Dec; #2379 (search panel, screen readers) on 24 Dec |
+| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 live and checked 23 Dec; #2379 (search panel, screen readers) merged 23 Dec, live check open |
 | Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST. The same day, 12:06 IST: no answer for about 90 seconds, the website restarted by itself, cause not proven (memory work: #912); 15:46 to 15:48 IST: no answer for nearly two minutes during a version switch |
 | Server in Mumbai (L4, #670) | Founder decision | |
 
