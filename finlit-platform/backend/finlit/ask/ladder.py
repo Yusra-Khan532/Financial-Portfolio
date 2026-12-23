@@ -321,13 +321,21 @@ _NEEDS_QUESTION = re.compile(r"^(?:(?:it|its|they|their|them|these|those|this|th
                              re.I)
 
 
-def piece_text(p: Dict[str, Any]) -> str:
-    """A Learn piece's text as a line opens: the section's intro left out, and an answer that needs its question led by it. Pure: tested."""
+def piece_text(p: Dict[str, Any], question: str = "") -> str:
+    """A Learn piece's text as a line opens: the section's intro left out, and an answer that needs its question led by it. A FAQ whose question
+    is the member's (learn.search.is_asked, the rule the search leads it by) is led by it too (AI-CONTENT's finding, 23 Dec 2026: BNK-17,
+    PRT-17, MKT-24, PEQ-17, MAC-10 and CTY-EU-02 had their own doc's FAQ as the top piece and got "not held": an answer that stands alone,
+    "In the Nifty 50's last five years ...", never says "how often", so the on-topic guard read it as off the question). Pure: tested."""
     text = " ".join(str(p.get("text") or "").split())
     bare = _FAQ_INTRO.sub("", text)
     heading = " ".join(str(p.get("heading") or "").split())
-    if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip() and _NEEDS_QUESTION.match(bare):
-        return f"**{heading}** {bare}"
+    if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip():
+        if _NEEDS_QUESTION.match(bare):
+            return f"**{heading}** {bare}"
+        if question:
+            from ..learn.search import is_asked
+            if is_asked(question, heading):
+                return f"**{heading}** {bare}"
     return bare
 
 
@@ -337,7 +345,7 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = piece_text(p).split()
+        words = piece_text(p, question).split()
         if not words:
             continue
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
@@ -2135,7 +2143,7 @@ MARKET_TILES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (     # (pattern, tile k
     (r"(?<!india )(?<!indian )\b(?:us |cboe )?vix\b", ("usvix",)), (r"\bgift nifty\b", ("giftnifty",)), (r"\bhenry hub\b|\bnatural gas price\b", ("natgas",)),
 )
 _MARKET_NOW = re.compile(r"\bnow\b|\btoday\b|\bcurrent(?:ly)?\b|\blatest\b|\bwhere is\b|\bwhere does\b|\bat the moment\b|\bright now\b|\binverted\b|"
-                         r"\bspread\b|\bwhat is the (?:price|level|yield|rate) of\b|\bhow much is\b", re.I)
+                         r"\bspread\b|\bwhat is the (?:price|level|yield|rate) of\b|\bhow much is\b|\bthis week\b", re.I)   # BND-02: the week's move (w1)
 _MARKET_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bexpect\w*\b|\bnext\b|"
                          r"\brupees?\b|₹|\binr\b|\bper 10 ?g|\b10 grams?\b|\bmcx\b|\bsgb\b|\bfund\b|\betf\b|\bstocks?\b|\bshares?\b|\bvs\.? (?:equit|stock|nifty)",
                          re.I)

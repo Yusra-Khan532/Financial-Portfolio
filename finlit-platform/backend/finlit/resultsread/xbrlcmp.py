@@ -12,7 +12,8 @@ results, before either is relied on. This module:
 - `run()` is the server command `results-reader-xbrl-compare`: the kept filings (document_pages) read with the reader, the same filing's XBRL
   fetched through the #2174 route under its conditions (existing route, robots.txt, budget, the first refusal stops the run, no retry). It writes
   nothing to the database or the cache.
-Banks, NBFCs and insurers are A13's: the reader declining one, with its reason, is the expected answer for them.
+Banks and NBFCs are read by their own readers through store.tables_for (A13's, #2461), as in the job; their XBRL uses SEBI's banking
+taxonomy, which the tag map does not hold yet, so their tags show as unmapped.
 """
 from __future__ import annotations
 
@@ -211,7 +212,7 @@ async def run(store: Any, symbols: Sequence[str], budget: int = 60, max_minutes:
                 one["status"] = f"reader error: {type(e).__name__}"
                 continue
             if not tabs:
-                one["status"] = "the reader found no results table (a bank, NBFC or insurer is A13's; a scan may hold no text)"
+                one["status"] = "no results table read (a scan may hold no text)"
                 continue
             r = await f._get(f"{RX.NSE_RESULTS}?index=equities&symbol={sym}&period=Quarterly", NSE_BROWSER_UA, hdr)
             if r.status_code != 200:

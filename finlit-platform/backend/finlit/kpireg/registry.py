@@ -581,9 +581,53 @@ MINERALS = Industry(
           _k("ore_sales_mt", "Ore sales", "Ore sold in the quarter, million tonnes.", "mt", "How much ore customers took.")),
 )
 
+# ---------------------------------------------------------------------------------------------------- and five more (A13, 23 Dec 2026)
+# The NSE industries with no registry entry that print an operating figure. Shipping, paper and IT-enabled services are read at their NSE basic
+# industry: their industries also hold the airline and the logistics companies (Transport Services), forest and jute products, and nothing
+# printed alike; a company is read by one reader only (kpi_rule_reads is keyed by the document).
+_JEWELLERY_FOOTWEAR, _PAINTS = ("Gems, Jewellery And Watches", "Footwear"), ("Paints",)
+DURABLES = Industry(
+    key="durables", name="Consumer Durables",
+    note="Jewellers and footwear chains print their store count, and paint makers their volume growth, in the presentation.",
+    levels=(("industry", "Consumer Durables"), ("basic_industry", "Paints"), ("basic_industry", "Gems, Jewellery And Watches"),
+            ("basic_industry", "Footwear"), ("basic_industry", "Consumer Electronics"), ("basic_industry", "Household Appliances")),
+    kpis=(_k("stores", "Stores", "Stores at the end of the quarter.", "count", "The size of the store network.",
+             "Only jewellers and footwear chains that run their own stores print it.", applies=_JEWELLERY_FOOTWEAR),
+          _k("volume_growth", "Volume growth", "Growth in volume sold over a year ago, as the company defines it (decorative paints, often).", "%",
+             "Growth from selling more, not from price.", "Only paint makers print it.", comparable=False, applies=_PAINTS)),
+)
+SHIPPING = Industry(
+    key="shipping", name="Shipping", note="Shipping companies print their fleet in the presentation.",
+    levels=(("basic_industry", "Shipping"),),
+    kpis=(_k("vessels", "Vessels in the fleet", "Vessels the company owns or operates at the end of the quarter, as it counts them.", "count",
+             "The size of the fleet."),),
+)
+PAPER = Industry(
+    key="paper", name="Paper & Paper Products", note="Paper makers print the tonnes they sold and produced in the presentation.",
+    levels=(("basic_industry", "Paper & Paper Products"),),
+    kpis=(_k("paper_sales_mt", "Paper sales volume", "Paper and board sold in the quarter, million tonnes.", "mt", "How much paper customers took."),
+          _k("paper_production_mt", "Paper production", "Paper and board produced in the quarter, million tonnes.", "mt",
+             "How much the mills made.")),
+)
+FINTECH = Industry(
+    key="fintech", name="Financial Technology (Fintech)",
+    note="Payment platforms print the value of payments processed (GMV) and their monthly transacting users in the presentation.",
+    levels=(("industry", "Financial Technology (Fintech)"),),
+    kpis=(_k("gmv", "Gross merchandise value", "Value of payments processed in the quarter, Rs crore, as the company defines it.", "cr",
+             "How much money moved through the platform.", "Only payment platforms print it.", comparable=False),
+          _k("mtu", "Monthly transacting users", "Users who made at least one payment in a month, averaged over the quarter as the company "
+             "defines it.", "count", "How many people use the platform to pay.", "Only payment platforms print it.", comparable=False)),
+)
+ITES = Industry(
+    key="ites", name="IT Enabled Services", note="Business process and knowledge services companies print their headcount in the presentation.",
+    levels=(("basic_industry", "IT Enabled Services"),),
+    kpis=(_k("headcount", "Employees", "Employees at the end of the quarter.", "count", "How many people the company employs."),),
+)
+
 INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
                                     REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL, OIL, PETROLEUM, GAS, COAL, HOSPITALS, TRANSPORT_INFRA,
-                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS, MINERALS)
+                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS, MINERALS,
+                                    DURABLES, SHIPPING, PAPER, FINTECH, ITES)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
 PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry
