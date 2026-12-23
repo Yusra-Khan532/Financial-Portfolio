@@ -237,7 +237,8 @@ UNITS: Dict[str, Dict[str, float]] = {
     "mt": {"mt": 1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
            "tonnes": 1e-6, "tons": 1e-6, "t": 1e-6, "'000 tonnes": 1e-3, "000 tonnes": 1e-3, "thousand tonnes": 1e-3},
     "mtpa": {"mtpa": 1, "mt": 1, "mn t": 1, "million tonnes": 1, "million tonnes per annum": 1, "mnt": 1, "lakh tonnes": 0.1, "lakh tpa": 0.1},
-    "rs_t": {"rs/t": 1, "rs/tonne": 1, "rs per tonne": 1, "rs/ton": 1, "inr/t": 1, "inr/tonne": 1, "inr per tonne": 1, "per tonne": 1, "/t": 1},
+    "rs_t": {"rs": 1, "inr": 1, "rs/t": 1,   # a bare ₹ on a per-tonne line ("EBITDA/t (₹)"): the label says per tonne
+             "rs/tonne": 1, "rs per tonne": 1, "rs/ton": 1, "inr/t": 1, "inr/tonne": 1, "inr per tonne": 1, "per tonne": 1, "/t": 1},
     "rs": {"rs": 1, "inr": 1, "rs lakh": 1e5, "lakh": 1e5, "lakhs": 1e5, "rs per vehicle": 1, "per vehicle": 1, "per unit": 1, "rs/unit": 1},
     "units": {"units": 1, "unit": 1, "nos": 1, "vehicles": 1, "numbers": 1, "": 1, "lakh units": 1e5, "lakh": 1e5, "'000 units": 1e3, "000 units": 1e3,
               "thousand units": 1e3, "k": 1e3, "mn units": 1e6, "million units": 1e6},
