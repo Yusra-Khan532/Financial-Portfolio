@@ -130,6 +130,56 @@ async def test_a_kept_document_is_searchable_by_keyword_at_once(store):
 
 
 @pg
+async def test_equal_scores_list_in_reading_order_wherever_postgres_stored_the_rows(store, monkeypatch):
+    # The flake of the test above (OWN-AI, 22 Dec 2026): "GNPA ratio" finds page 2 (GNPA) and page 3 (ratio), each word on one page, so both
+    # score the same; their order was Postgres's physical order of the rows, which follows where the free space of earlier deletes lets
+    # them land (autovacuum's timing). Rows stored in the opposite order (the later page first, as reused space can place them) must list
+    # the same: equal scores in reading order, page 2 first, every assertion of the test above kept.
+    real = DP.index_document
+
+    async def stored_backwards(conn, link, symbol, kind, filed, pages):
+        rows = DP.split(pages)
+        async with conn.transaction():
+            await conn.execute("DELETE FROM doc_passages WHERE link = $1", link)
+            for p, n, t in reversed(rows):                       # the later page's row stored first, so it comes first in a scan
+                await conn.execute("INSERT INTO doc_passages (link, symbol, kind, filed, page, part, text) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+                                   link, (symbol or "").upper(), kind, filed, p, n, t)
+            await conn.execute("UPDATE document_pages SET passages_at = now() WHERE link = $1", link)
+        return len(rows)
+
+    monkeypatch.setattr(DP, "index_document", stored_backwards)
+    await test_a_kept_document_is_searchable_by_keyword_at_once(store)
+    async with store.pool.acquire() as conn:                    # the injection took effect: page 3's row is ahead of page 2's in the table
+        order = [r["page"] for r in await conn.fetch("SELECT page FROM doc_passages WHERE link = 'https://test615/hdfc-q2' ORDER BY ctid")]
+    assert order == [3, 2, 1]
+    monkeypatch.setattr(DP, "index_document", real)
+
+
+@pg
+async def test_on_a_same_day_tie_the_document_read_last_is_the_latest(store):
+    """The search reads the newest document of each company and kind (task #618). Two filed the same day (a presentation and its revised copy;
+    in the suite, another test's HDFCBANK presentation of 18 Oct 2026 left in the table) tied, and Postgres returned either: the search then read
+    the other one and found nothing, so test_a_kept_document_is_searchable_by_keyword_at_once failed now and then (22 Dec 2026). The one read
+    last wins the tie, as the one just kept is the one meant."""
+    await _clean(store)
+    async with store.pool.acquire() as conn:
+        # other tests' HDFCBANK documents (tests 618, 620, 622, 623 keep decks and call transcripts of their own) are the newest of their kind
+        # whenever one of those files ran first in the same database: this test is about its own same-day copies, so it starts without them
+        # (OWN-AI, 22 Dec 2026: it failed on main cc79c44 after test_ask_618, "test618/hdfc-q2-call" listed first)
+        await conn.execute("DELETE FROM document_pages WHERE symbol = 'HDFCBANK' AND link NOT LIKE 'https://test615/%'")
+        for i in range(6):                     # older copies of the same day, read earlier, without passages (as _clean leaves other tests' ones)
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages, read_at, passages_at) VALUES ($1, 'HDFCBANK', "
+                               "'Investor presentation', 'old', '2026-10-18', '[\"x\"]'::jsonb, now() - interval '1 day', now())",
+                               f"https://test615/older-{i}")
+    await _keep(store, "https://test615/hdfc-q2", "HDFCBANK", "Investor presentation", date(2026, 10, 18),
+                ["Cover page of the presentation for the quarter", "Asset quality: GNPA was 1.24% and NNPA 0.42% at the end of the quarter, Q2 FY27"])
+    async with store.pool.acquire() as conn:
+        assert await DP.latest_links(conn, ["HDFCBANK"], None) == ["https://test615/hdfc-q2"]
+    got = await DP.search(store, "GNPA ratio", symbols=["HDFCBANK"])
+    assert got["keyword"] >= 1 and got["pages"][0]["link"] == "https://test615/hdfc-q2"
+
+
+@pg
 async def test_documents_kept_before_get_their_passages_from_the_job(store):
     await _clean(store)
     async with store.pool.acquire() as conn:

@@ -1,0 +1,552 @@
+{
+ "doc_id": "A-B-forest-materials--paper-forest-jute-products--forest-products",
+ "path": "/learn/sectors/forest-materials/paper-forest-jute-products/forest-products",
+ "title": "Forest Products",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "The three listed forest products companies, worth ₹236 Cr in all: The Indian Wood Products Company's katha business, Jul–Sep 2026 results and five-year record, India's official wood supply, and the unlisted timber importers and sawmills beside them, from FinLit data, the Forest Survey of India, the company's annual report and CareEdge's rationales.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-forest-materials--paper-forest-jute-products--forest-products.json",
+ "type": "full",
+ "questions": [
+  "How did The Indian Wood Products Company do in Jul–Sep 2026?",
+  "What is katha, and where does its wood come from?",
+  "Which unlisted timber businesses are there, and how large are they?"
+ ],
+ "standard": 2,
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies make up Forest Products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); The Indian Wood Products Company, a katha maker, holds <span class=\"lv\" data-lv=\"c:IWP:share_of_value_pct:1\">89.3</span>% of that value, and its Jul–Sep 2026 revenue fell 23.5% to ₹42.3 Cr.",
+   "body_html": "<p><b>The listed data here is thin.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in Forest Products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr in all on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit holds four quarters of results for one of them, The Indian Wood Products Company. The financial statements of the other two, Pratik Panels and National Plywood Industries, were not stored on FinLit when the fact file was built on 21 Dec 2026: FinLit's nightly store had dropped them, and they return once it is refilled. Not stored is not the same as having no results. Every quarterly figure, sum and P/E in this report is therefore one company's; the rest of the picture comes from that company's own annual report, the Forest Survey of India and the rating rationales of unlisted timber firms.</p><ol class=\"kd-kf\"><li><b>Size.</b> <span>The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a> holds <span class=\"lv\" data-lv=\"c:IWP:share_of_value_pct:1\">89.3</span>% of that value, <a class=\"kd-lk2\" href=\"/stocks/526490\">Pratik Panels</a> <span class=\"lv\" data-lv=\"c:526490:share_of_value_pct:1\">8.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/516062\">National Plywood Industries</a> <span class=\"lv\" data-lv=\"c:516062:share_of_value_pct:1\">2.5</span>%.</span></li><li><b>The latest quarter.</b> <span>The Indian Wood Products Company's revenue from operations was ₹42.3 Cr in Jul–Sep 2026, down 23.5% on a year earlier and 35.1% on Apr–Jun 2026; its net profit attributable to shareholders was ₹1.1 Cr, down 49.6%.</span></li><li><b>Five years.</b> <span>Its revenue grew from ₹178 Cr in FY22 to ₹229 Cr in FY26, 6.5% a year, and it went from a ₹1 Cr loss to a ₹5 Cr profit; its operating margin was 5.1% in FY22 and 6.7% in FY26.</span></li><li><b>Valuation.</b> <span>The Indian Wood Products Company trades at <span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>× its last four quarters' profit of ₹4.78 Cr and <span class=\"lv\" data-lv=\"c:IWP:pb:2\">0.58</span>× its book value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its ROE is 1.3%.</span></li><li><b>India's wood.</b> <span>Trees outside forests could yield 91.51 million cubic metres of industrial wood a year, up from 69.04 million in the 2017 estimate, and India's growing stock of wood is 6,429.64 million cubic metres (Forest Survey of India, ISFR 2023).</span></li><li><b>Unlisted timber firms.</b> <span>Neo Wood Products, a Kutch sawmill, reported total operating income of ₹269.25 Cr in FY25 and bought about 90% of its timber abroad; Gupta Timbertrader reported ₹89.66 Cr in FY24 (CareEdge rationales).</span></li><li><b>Ownership.</b> <span>Promoters held 71.26% of The Indian Wood Products Company in Jun 2026, unchanged from Mar 2026; domestic institutions held 0.32% and foreign institutions none.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 383
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Forest Products holds <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>): a katha maker, The Indian Wood Products Company, is <span class=\"lv\" data-lv=\"c:IWP:share_of_value_pct:1\">89.3</span>% of that value, beside unlisted timber importers and sawmills such as Neo Wood Products (₹269.25 Cr of FY25 income).",
+   "body_html": "<p>Forest products covers timber, sawn wood, logs and veneer before they become plywood, furniture or paper, FinLit's Quick view of 11 Dec 2026 explains; India imports much of its timber, and most traders and sawmills are private. Listed plywood, laminate and panel makers are covered under Plywood Boards, and paper makers under Paper. In practice the sub-industry holds two quite different wood businesses: the extraction of katha and cutch from the khair tree, done at scale by the largest listed company, and the import, sawing and trading of timber logs, done mostly by private firms.</p><p><b>Katha.</b> The Indian Wood Products Company makes katha (catechu) and its by-product cutch, a business it has run since 1919 according to its own profile. Katha is extracted from the heartwood of the khair tree, Acacia catechu, by crystallisation in cold water; the process takes weeks, and climate is controlled for colour and quality, the company's annual report for FY26 explains. Katha is a principal ingredient of paan, the betel-leaf chew, and is used in Ayurvedic medicine; cutch is a vegetable tanning material and an additive to oil-drilling mud and preservatives. The company runs plants at Izatnagar in Bareilly (Uttar Pradesh), Asoj in Vadodara (Gujarat) and Samba (Jammu &amp; Kashmir), and reports a single business segment, katha, sold in India.</p><p><b>Timber.</b> Rating rationales of the unlisted firms show the other chain. Logs come in by sea from New Zealand, Germany, Australia, Argentina, Malaysia, the USA and Myanmar; they are sawn to size at mills around Kandla port in Kutch, which, CareEdge notes, has one of the largest stockyards of imported timber in Asia; and the cut wood goes to plywood makers, wholesalers, builders, furniture makers and packaging. Neo Wood Products bought about 90% of its timber abroad in FY25 and Gupta Timbertrader 75% in FY24.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a> is worth ₹<span class=\"lv\" data-lv=\"c:IWP:market_cap:0g\">211</span> Cr, <span class=\"lv\" data-lv=\"c:IWP:share_of_value_pct:1\">89.3</span>% of the value; <a class=\"kd-lk2\" href=\"/stocks/526490\">Pratik Panels</a> is worth ₹<span class=\"lv\" data-lv=\"c:526490:market_cap:0g\">19</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/516062\">National Plywood Industries</a> ₹<span class=\"lv\" data-lv=\"c:516062:market_cap:0g\">6</span> Cr. The largest five are therefore the whole group, <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%. Only The Indian Wood Products Company is worth ₹100 Cr or more, so every median in this report covers one company and is that company's own figure.</p><p><b>Where it sits.</b> Forest Products is one of NSE's three basic industries inside Paper, Forest &amp; Jute Products, beside Paper &amp; Paper Products and Jute &amp; Jute Products. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/forest-materials/paper-forest-jute-products?view=full\">Paper, Forest &amp; Jute Products deep report</a> compares the three; this report does not repeat it. Its <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the forest-products part of that industry, and the industry report counts The Indian Wood Products Company among its next largest companies.</p><p><b>Listed and unlisted.</b> FinLit holds no official count of India's katha makers, timber traders and sawmills, so the listed share of the business is not measured. The unlisted firms with published figures are comparable in size to the largest listed company: Neo Wood Products reported ₹269.25 Cr of total operating income in FY25 and Agarwalla Teak International ₹154.46 Cr in FY24, against The Indian Wood Products Company's revenue of ₹226 Cr in FY25 and ₹192 Cr in FY24. CareEdge places Gupta Timbertrader and Deekay Impex in Forest Products, Neo Wood Products under Plywood Boards and Agarwalla Teak International under Trading &amp; Distributors; all four trade or saw timber logs. Sums, shares of value and medians cover listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">3</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr</td><td>21 Dec 2026</td><td>Listed companies only</td></tr><tr><td>Companies with four quarters of results</td><td>1</td><td>21 Dec 2026</td><td>The Indian Wood Products Company</td></tr><tr><td>The Indian Wood Products Company's revenue</td><td>₹42.3 Cr</td><td>Jul–Sep 2026</td><td>−23.5% on a year earlier</td></tr><tr><td>Its FY26 revenue</td><td>₹229 Cr</td><td>FY26</td><td>6.5% a year since FY22</td></tr><tr><td>Industrial wood potential from trees outside forests</td><td>91.51 million m³ a year</td><td>ISFR 2023</td><td>Forest Survey of India</td></tr><tr><td>Growing stock of wood</td><td>6,429.64 million m³</td><td>ISFR 2023</td><td>Forest Survey of India</td></tr><tr><td>Neo Wood Products' income (unlisted)</td><td>₹269.25 Cr</td><td>FY25</td><td>CareEdge, 18 Mar 2026</td></tr><tr><td>FPI holdings, Forest Materials sector</td><td>₹973 Cr</td><td>15 Dec 2026</td><td>NSDL; the whole sector, not this sub-industry</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 582
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's trees outside forests could yield 91.51 million cubic metres of industrial wood a year (ISFR 2023), up 22.47 million on the 2017 estimate; katha demand rests on paan and Ayurvedic medicine, timber demand on plywood and building.",
+   "body_html": "<p>Demand reaches this sub-industry along its two chains. For katha, the company's annual report for FY26 describes a mass-consumption product: paan is eaten across the country, most of all in Assam, West Bengal, Bihar and Odisha, and widely in Andhra Pradesh, Tamil Nadu, Karnataka and Maharashtra, and katha with slaked lime gives it its colour and taste. Ayurvedic and wellness uses add a second base. For timber, the rationales name plywood makers, wholesalers, builders, interior and furniture makers, transport and packaging as buyers. FinLit holds no official series of katha consumption or of India's timber use, so neither market's size in rupees can be given.</p><p><b>The supply of wood, officially.</b> The Forest Survey of India's State of Forest Report 2023 puts the country's growing stock of wood at 6,429.64 million cubic metres: 4,478.89 million inside recorded forest areas and 1,950.75 million outside them, in trees on farms, homesteads, roadsides and plantations. The total rose by 262.32 million cubic metres, or 4.25%, since the 2021 report. Trees outside forests matter most to industry, because felling inside forests is restricted: their annual potential production of industrial wood is estimated at 91.51 million cubic metres, against 69.04 million in ISFR 2017 and 42.77 million in ISFR 2011. That is the official measure of how much home-grown wood the sawmills, plywood and paper makers could draw on each year.</p><p><b>The raw material for katha.</b> Khair forest is a small part of most States' recorded forest: 3.05% in Uttar Pradesh, 1.29% in Gujarat and 15.66% in Punjab, ISFR 2023's crop composition tables show. The Indian Wood Products Company names constraints in the availability of quality raw material as the reason its katha sales volume fell slightly in FY26, while its cutch sales rose.</p><p><b>What the revenue record shows.</b> The Indian Wood Products Company's revenue was ₹178 Cr in FY22, ₹182 Cr in FY23, ₹192 Cr in FY24, ₹226 Cr in FY25 and ₹229 Cr in FY26, growth of 6.5% a year; its annual report attributes the FY26 rise to better realisations. Among the timber firms, Neo Wood Products' income grew from ₹204.54 Cr in FY24 to ₹269.25 Cr in FY25, while Gupta Timbertrader's fell from ₹97.95 Cr to ₹89.66 Cr and Deekay Impex's from ₹50.50 Cr to ₹44.46 Cr between FY23 and FY24. They cover different products and years, so this report does not join them into one market trend.</p><p><b>Capacity.</b> Neo Wood Products' sawmill has 26 machines of 400 cubic metres a month each, and Deekay Impex 25,000 cubic metres a year of sawing capacity, their rationales state. No listed company's capacity or its use is in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's wood, Forest Survey of India (million cubic metres)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">ISFR 2011</th><th class=\"kd-r\">ISFR 2017</th><th class=\"kd-r\">ISFR 2023</th></tr></thead><tbody><tr><td>Industrial wood potential from trees outside forests, a year</td><td class=\"kd-r\">42.77</td><td class=\"kd-r\">69.04</td><td class=\"kd-r\">91.51</td></tr><tr><td>Growing stock inside recorded forests</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">4,478.89</td></tr><tr><td>Growing stock outside recorded forests</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1,950.75</td></tr><tr><td>Total growing stock</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">6,429.64</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue of the wood businesses with published figures (₹ Cr)</caption><thead><tr><th>Company</th><th>Listed?</th><th class=\"kd-r\">Earlier year</th><th class=\"kd-r\">Latest year</th><th>Years</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a></td><td>Listed</td><td class=\"kd-r\">226</td><td class=\"kd-r\">229</td><td>FY25, FY26</td><td>FinLit results data</td></tr><tr><td>Neo Wood Products</td><td>Unlisted</td><td class=\"kd-r\">204.54</td><td class=\"kd-r\">269.25</td><td>FY24, FY25</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf\">CareEdge, 18 Mar 2026</a></td></tr><tr><td>Agarwalla Teak International</td><td>Unlisted</td><td class=\"kd-r\">153.74</td><td class=\"kd-r\">154.46</td><td>FY23, FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf\">CareEdge, 3 Dec 2024</a></td></tr><tr><td>Gupta Timbertrader</td><td>Unlisted</td><td class=\"kd-r\">97.95</td><td class=\"kd-r\">89.66</td><td>FY23, FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf\">CareEdge, 19 Nov 2024</a></td></tr><tr><td>Deekay Impex</td><td>Unlisted</td><td class=\"kd-r\">50.50</td><td class=\"kd-r\">44.46</td><td>FY23, FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf\">CareEdge, 1 Oct 2025</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 435
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Indian Wood Products Company turned ₹42.3 Cr of Jul–Sep 2026 revenue into ₹2.8 Cr of operating profit, a 6.7% margin, and ₹1.1 Cr of net profit attributable to shareholders; timber traders earn 2.02% to 8.09%.",
+   "body_html": "<p>The two chains earn in different ways. A katha maker buys khair wood, extracts and crystallises katha over weeks, and sells it, with cutch as a by-product, to paan, pharmaceutical and industrial buyers; its margin depends on wood cost and on the price katha fetches. The Indian Wood Products Company's annual report for FY26 says turnover rose on better average realisations despite a slight fall in katha volume, and that more cutch sales helped, while higher input and operating costs and a changed product mix pressed its operating profit. A timber firm earns the gap between imported log costs and the price of cut wood, plus sawing and drying charges, the Quick view explains: a high-volume, low-margin trade.</p><p><b>A worked example: The Indian Wood Products Company, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹42.3 Cr, against ₹55.3 Cr a year earlier and ₹65.2 Cr in Apr–Jun 2026. After operating costs, operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹2.8 Cr, an operating margin of 6.7%, against ₹3.9 Cr and 7.1% a year earlier. Other income, earnings outside the main business, was ₹0.1 Cr, so total income was ₹42.3 Cr. After interest, depreciation and tax, net profit attributable to shareholders was ₹1.1 Cr, against ₹2.3 Cr a year earlier.</p><p><b>How little reaches profit.</b> Of each ₹100 of revenue in FY26, about ₹6.7 was operating profit, and the year's net profit of ₹5 Cr was small beside revenue of ₹229 Cr. Interest and depreciation take much of the gap: FinLit's trailing ROE for the company is 1.31% and its ROCE 2.39%.</p><p><b>The timber traders' arithmetic.</b> The rating rationales show thinner margins still. Neo Wood Products' operating margin (PBILDT, profit before interest, lease, depreciation and tax) was 2.02% in FY25 on ₹269.25 Cr of income, leaving a profit after tax of ₹1.89 Cr. Agarwalla Teak International earned 4.86% in FY24 and ₹2.10 Cr after tax on ₹154.46 Cr; Gupta Timbertrader 3.94% and ₹0.59 Cr on ₹89.66 Cr; Deekay Impex, which saws more of what it sells, 8.09% and ₹0.70 Cr on ₹44.46 Cr. CareEdge ties the low margins to the little value a trader adds and to the industry's competition.</p><p><b>Unit economics.</b> Revenue or profit per tonne of katha or per cubic metre of timber needs volumes from the companies' filings on FinLit's figures, which FinLit does not hold for the listed companies; The Indian Wood Products Company reports its katha and cutch volumes in its annual report, but they are not yet in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The Indian Wood Products Company, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">55.3</td><td class=\"kd-r\">42.3</td><td class=\"kd-r\"><span class=\"kd-dn\">−23.5%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">3.9</td><td class=\"kd-r\">2.8</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">7.1%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">2.3</td><td class=\"kd-r\">1.1</td><td class=\"kd-r\"><span class=\"kd-dn\">−49.6%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 422
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 The Indian Wood Products Company, the one company with stored results, had revenue of ₹42.3 Cr, down 23.5% on a year earlier and 35.1% on Apr–Jun, and net profit of ₹1.1 Cr, down 49.6%.",
+   "body_html": "<p>Of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in FinLit's data of 21 Dec 2026, only The Indian Wood Products Company has its quarterly results stored. The quarter's figures below are therefore one company's, not the sub-industry's; the sub-industry's quarterly sum holds that company alone. The unlisted timber firms publish no quarterly figures in the sources FinLit may use.</p><p><b>The quarter.</b> Revenue was ₹42.3 Cr in Jul–Sep 2026, against ₹55.3 Cr a year earlier (−23.5%) and ₹65.2 Cr in Apr–Jun 2026 (−35.1%). Operating profit was ₹2.8 Cr against ₹3.9 Cr a year earlier and ₹3.8 Cr in Apr–Jun, and the operating margin 6.7% against 7.1% and 5.9%. So the margin was wider than in Apr–Jun even as revenue fell by a third, because operating costs fell faster than sales. Net profit attributable to shareholders was ₹1.1 Cr against ₹2.3 Cr a year earlier, a fall of 49.6% on the company's own line. The fact file's quarterly sum, which adds this one company's rounded lines, records the fall as 52.2% and the margin as 6.6%; the two readings differ in the data, and this report quotes the company's own line. The company was not in a loss in any of the five quarters.</p><p><b>Five quarters.</b> Revenue ran ₹55.3 Cr, ₹53.3 Cr, ₹68.5 Cr, ₹65.2 Cr and ₹42.3 Cr from Jul–Sep 2025 to Jul–Sep 2026; net profit ₹2.3 Cr, ₹1.0 Cr, ₹0.1 Cr, ₹2.5 Cr and ₹1.1 Cr. Jan–Mar 2026 had the highest revenue and the lowest profit, with a margin of 4.6%; Jul–Sep 2026 the lowest revenue. Other income stayed small, ₹0.5 Cr at most, so the swings come from the main business. One company's five quarters are too few to call a seasonal pattern; the data does not say what moved the quarter's sales, and the company's annual report for FY26 names limited availability of quality raw material as the constraint on its katha output in that year.</p><p><b>Who grew and who fell.</b> Profit fell at the one company with both quarters stored; Pratik Panels' and National Plywood Industries' quarters are not in FinLit's stored data, so no wider spread can be shown. No company statement on the Jul–Sep 2026 quarter is in FinLit's sources for this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The Indian Wood Products Company, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">55.3</td><td class=\"kd-r\">3.9</td><td class=\"kd-r\">7.1%</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">2.3</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">53.3</td><td class=\"kd-r\">4.2</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">1.0</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">68.5</td><td class=\"kd-r\">3.2</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\">0.1</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">65.2</td><td class=\"kd-r\">3.8</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">2.5</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">42.3</td><td class=\"kd-r\">2.8</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">1.1</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 365
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Indian Wood Products Company is worth ₹211 Cr, Pratik Panels ₹19 Cr and National Plywood Industries ₹6 Cr (prices of 21 Dec 2026); only The Indian Wood Products Company has a P/E here.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies side by side (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis, market value over the last four quarters' net profit attributable to shareholders; Pratik Panels and National Plywood Industries have none because their results were not stored. ROE, ROCE, operating margin, five-year sales growth and debt to equity are FinLit's trailing figures, which FinLit holds even where the quarterly statements are not stored.</p><p><b>What the figures show.</b> On FinLit's trailing figures Pratik Panels earns the most on its capital, an ROE of 19.42% and an ROCE of 28.28% with no debt, against 1.31% and 2.39% at The Indian Wood Products Company; its trailing operating margin is 19.49% against 4.78%. Its five-year sales growth reads 226.5% a year, on a base FinLit's data does not show. National Plywood Industries has an ROCE of 16.51% and an operating margin of 2.78%, with no ROE or P/B in FinLit's data. Revenue shares cannot be compared, because only one company's revenue is stored.</p><p><b>The unlisted firms beside them.</b> Four unlisted timber firms have published accounts in CareEdge's rationales. Neo Wood Products reported total operating income of ₹269.25 Cr in FY25 and a profit after tax of ₹1.89 Cr; Agarwalla Teak International ₹154.46 Cr and ₹2.10 Cr in FY24; Gupta Timbertrader ₹89.66 Cr and ₹0.59 Cr; Deekay Impex ₹44.46 Cr and ₹0.70 Cr. By income, Neo Wood Products is larger than The Indian Wood Products Company, whose FY25 revenue was ₹226 Cr. None has a share price, and none is in any sum, share of value or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IWP:market_cap:0g\">211</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IWP:pb:2\">0.58</span>×</td><td class=\"kd-r\">1.3%</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">0.17</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526490\">Pratik Panels</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526490:market_cap:0g\">19</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526490:pb:2\">2.30</span>×</td><td class=\"kd-r\">19.4%</td><td class=\"kd-r\">28.3%</td><td class=\"kd-r\">19.5%</td><td class=\"kd-r\">226.5%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526490:return_1y:1s\">−66.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/516062\">National Plywood Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:516062:market_cap:0g\">6</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">16.5%</td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:516062:return_1y:1s\">−0.8</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted timber firms with published figures (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Op. margin</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Neo Wood Products</td><td class=\"kd-r\">269.25</td><td class=\"kd-r\">1.89</td><td class=\"kd-r\">2.02%</td><td>FY25</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf\">CareEdge, 18 Mar 2026</a></td></tr><tr><td>Agarwalla Teak International</td><td class=\"kd-r\">154.46</td><td class=\"kd-r\">2.10</td><td class=\"kd-r\">4.86%</td><td>FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf\">CareEdge, 3 Dec 2024</a></td></tr><tr><td>Gupta Timbertrader</td><td class=\"kd-r\">89.66</td><td class=\"kd-r\">0.59</td><td class=\"kd-r\">3.94%</td><td>FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf\">CareEdge, 19 Nov 2024</a></td></tr><tr><td>Deekay Impex</td><td class=\"kd-r\">44.46</td><td class=\"kd-r\">0.70</td><td class=\"kd-r\">8.09%</td><td>FY24</td><td><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf\">CareEdge, 1 Oct 2025</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 262
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Indian Wood Products Company's operating margin was 5.1% in FY22, 7.4% in FY24 and 6.7% in FY26, and ran from 4.6% to 7.8% over the five quarters to Jul–Sep 2026.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. The Indian Wood Products Company's ran at 7.1% in Jul–Sep 2025, 7.8% in Oct–Dec 2025, 4.6% in Jan–Mar 2026, 5.9% in Apr–Jun 2026 and 6.7% in Jul–Sep 2026. Its net profit followed the margin down in Jan–Mar 2026, to ₹0.1 Cr, and recovered to ₹2.5 Cr in Apr–Jun.</p><p><b>Five years.</b> Over FY22 to FY26 the margin was 5.1%, 5.6%, 7.4%, 7.0% and 6.7%; operating profit went from ₹9 Cr to ₹10 Cr, ₹14 Cr, ₹16 Cr and ₹15 Cr, and net profit from a ₹1 Cr loss to ₹2 Cr, ₹4 Cr, ₹5 Cr and ₹5 Cr. The margin widened to FY24 and has eased since, while revenue kept rising. The company's annual report for FY26 gives the reasons for the FY26 dip in its own words: higher input costs, higher operating expenses and a change in product mix.</p><p><b>Input costs and pricing power.</b> Khair wood is the katha maker's main input, and log prices, freight and the rupee the timber firms'. FinLit holds no official price series for khair wood or imported logs, so the margin itself is the only dated measure of cost pressure here. The record shows a narrow band: in five years The Indian Wood Products Company's operating margin stayed between 5.1% and 7.4%. In FY26 its annual report credits better realisations, a higher price per tonne, for lifting turnover while volume fell, which is some evidence that it could pass on part of its costs; the data does not show how much.</p><p><b>Entry barriers.</b> They differ by chain. CareEdge describes timber trading as a high-volume, low-margin business with numerous players, the result of low entry barriers, in its rationales for Gupta Timbertrader, whose margin was 3.94% in FY24, and Agarwalla Teak International. Katha needs a supply of khair wood, which is covered by State forest laws and transit fees, and a long extraction process; The Indian Wood Products Company's own profile says the manufacture needs no sophisticated technology, so access to wood is the barrier rather than plant.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The Indian Wood Products Company by year (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">178</td><td class=\"kd-r\">9</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">−1</td></tr><tr><td>FY23</td><td class=\"kd-r\">182</td><td class=\"kd-r\">10</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">2</td></tr><tr><td>FY24</td><td class=\"kd-r\">192</td><td class=\"kd-r\">14</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">4</td></tr><tr><td>FY25</td><td class=\"kd-r\">226</td><td class=\"kd-r\">16</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">5</td></tr><tr><td>FY26</td><td class=\"kd-r\">229</td><td class=\"kd-r\">15</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 350
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Indian Wood Products Company's debt is 0.17 times its equity and its ROCE 2.39% on FinLit's trailing figures; Pratik Panels reports no debt; the unlisted timber firms run on bank lines and letters of credit.",
+   "body_html": "<p><b>Debt and returns.</b> The Indian Wood Products Company's debt is 0.17 times its equity on FinLit's trailing figures, with an ROE of 1.31% and an ROCE of 2.39%; the sub-industry's median debt to equity, over the one company worth ₹100 Cr or more, is the same 0.2. Pratik Panels' debt to equity is 0.00. National Plywood Industries has no debt-to-equity figure in FinLit's data. The Indian Wood Products Company's long-term debt is rated IVR BBB- with a stable outlook by Infomerics Valuation and Rating, its annual report for FY26 states.</p><p><b>Cash and capital spending.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of the profit turns into cash and what each spends on plant is not measured. The rationales describe the timber firms as working-capital intensive: logs are bought abroad on letters of credit, held as inventory for weeks and sold on credit at home, and the firms lean on bank borrowing to bridge the gap. Their operating cycles show how long cash is tied up: Gupta Timbertrader's operating cycle was 65 days in FY24, and Neo Wood Products' 52 days in FY25 against 55 days in FY24, CareEdge reports. The katha maker has its own long cycle, since extraction takes weeks and the wood must be bought ahead.</p><p><b>The sub-industry's KPIs.</b> A forest products company is judged by the paper family's measures, volumes, realisation and wood cost, and by the checks the Quick view names: log costs, volumes, inventory, debt and imports. FinLit's KPI registry does not read them from the listed companies' filings yet. The Indian Wood Products Company states its katha and cutch sales volumes in its annual report; for the timber firms, Neo Wood Products' 26 sawmill machines of 400 cubic metres a month and Deekay Impex's 25,000 cubic metres a year are the capacity measures in FinLit's sources.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns (FinLit's trailing figures)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Profit growth 5y</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a></td><td class=\"kd-r\">0.17</td><td class=\"kd-r\">1.3%</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">17.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IWP:dividend_yield:2\">0.61</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526490\">Pratik Panels</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">19.4%</td><td class=\"kd-r\">28.3%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/516062\">National Plywood Industries</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">16.5%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.00%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes (tonnes of katha, cubic metres of timber)</td><td>Paper family</td><td>Not read yet: the KPI registry does not cover Forest Products; the katha maker states its volumes in its annual report</td></tr><tr><td>Realisation (price per unit)</td><td>Paper family</td><td>Not read yet: the KPI registry does not cover Forest Products</td></tr><tr><td>Pulp and wood cost</td><td>Paper family</td><td>Not read yet; no official khair wood or log price series in FinLit's sources</td></tr><tr><td>Sawing capacity</td><td>Rating rationales</td><td>Unlisted: Neo Wood Products, 26 machines of 400 m³ a month; Deekay Impex, 25,000 m³ a year</td></tr><tr><td>Share of wood imported</td><td>Quick view of 11 Dec 2026</td><td>Unlisted: Neo Wood Products about 90% (FY25); Gupta Timbertrader 75% (FY24)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 309
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Wood supply, imports, paan and building demand drive forest products: trees outside forests could yield 91.51 million cubic metres a year (ISFR 2023), and Neo Wood Products bought about 90% of its timber abroad in FY25.",
+   "body_html": "<h3>Home-grown wood and the forest rules</h3><p>Forest rules limit felling in India, so imports and plantation timber supply much of the wood used, the Quick view of 11 Dec 2026 notes. The official measure of the home-grown supply is rising: the Forest Survey of India estimates the annual potential production of industrial wood from trees outside forests at 91.51 million cubic metres in ISFR 2023, against 69.04 million in ISFR 2017 and 42.77 million in ISFR 2011. Growing stock outside recorded forests is 1,950.75 million cubic metres. For katha the supply question is narrower, the khair tree, and The Indian Wood Products Company names limited availability of quality raw material as what held back its katha output in FY26.</p><h3>Imported logs and the world</h3><p>The timber firms buy most of their wood abroad: Neo Wood Products about 90% in FY25, from New Zealand, Australia, Germany and Argentina; Gupta Timbertrader 75% in FY24, from New Zealand, Germany, Australia, Ukraine and Austria; Jagdamba Timbers from Malaysia, Canada and Russia; Friends Timber teak logs from Yangon in Myanmar, CareEdge's rationales state. Prices and supply in those countries, and sea freight, therefore reach Indian sawmills directly. FinLit holds no official series of India's timber imports, so the scale of that trade is shown only by these firms' own figures.</p><h3>Paan, medicine, building and plywood</h3><p>Katha's demand rests on paan and on Ayurvedic and wellness products, which the company's annual report expects the growing preference for natural products to support. Timber's rests on plywood and board makers, builders, furniture makers and packaging. The Indian Wood Products Company's revenue grew 6.5% a year from FY22 to FY26, to ₹229 Cr, and Neo Wood Products' income rose from ₹204.54 Cr to ₹269.25 Cr between FY24 and FY25, while Deekay Impex's fell 11.96% in FY24 on muted domestic demand, its rationale states.</p><h3>Past cycles, deals and change</h3><p>The listed record is short. The Indian Wood Products Company lost ₹1 Cr in FY22, with an operating margin of 5.1%, then earned ₹2 Cr, ₹4 Cr, ₹5 Cr and ₹5 Cr as its margin rose to 7.4% in FY24; this is history, not a guide to the next turn. The one corporate tie named in FinLit's sources for FY26 is abroad: The Indian Wood Products Company has an overseas joint venture, Agro and Spice Trading of Singapore, which trades spices, and whose subsidiary PT Sumatra Resources International makes catechins from gambier, a plant the Forest Research Institute has used as a katha source, its annual report states. The change in how the work is done is where the wood comes from, plantations, farms and imports in place of forests, and the cluster of sawmills at Kandla port that cuts freight on a bulky material.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 454
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Felling and transit rules, timber import duties, BIS standards and GST shape forest products; the Supreme Court's order of 15 Sep 2017 on Uttar Pradesh's transit fee on katha and khair wood still leaves a refund pending for The Indian Wood Products Company.",
+   "body_html": "<p>The rules that reach these businesses are forest, trade, standards and tax rules rather than one rule of their own. FinLit's Quick view of 11 Dec 2026 lists four: felling and transit rules from the Ministry of Environment, Forest and Climate Change and the States, which limit how much wood comes from forests and how it moves; timber import duties from the Ministry of Commerce; wood product standards from the Bureau of Indian Standards; and GST on wood. It gives no rate in force for any of them, and this report adds none.</p><p><b>The transit fee on katha.</b> Katha and cutch and their raw materials, khair wood and the semi-processed lugdi, are covered by the U.P. Forest Act, and a transit fee is paid on every movement, The Indian Wood Products Company's annual report for FY26 explains. Uttar Pradesh raised the fee by amendment, first to a charge per cubic metre and then to an ad valorem rate; the Supreme Court in an interim order of 26 Apr 2016 let the State collect the higher fee in a separate account, and by its final order of 15 Sep 2017 directed it to collect only the original charge per tonne and refund the excess with interest. The company has applied for its refund, which is still in process and will be accounted for when received, the report states.</p><p><b>Why it matters.</b> Because felling is limited, the timber firms depend on imports, Neo Wood Products for about 90% of its wood in FY25, so import duty and freight reach their costs directly. As listed companies, the three file quarterly results with the exchanges; the unlisted firms are rated by CareEdge, whose rationales are published under SEBI's rules for rating agencies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Felling and transit rules (MoEFCC and the States)</td><td>Named in the Quick view of 11 Dec 2026</td><td>Everyone cutting or moving Indian wood</td></tr><tr><td>U.P. Forest Act transit fee on katha, cutch and khair wood</td><td>Supreme Court orders of 26 Apr 2016 and 15 Sep 2017</td><td>Katha makers in Uttar Pradesh</td></tr><tr><td>Timber import duties (Ministry of Commerce)</td><td>Named in the Quick view of 11 Dec 2026</td><td>Importers and sawmills</td></tr><tr><td>Wood product standards (BIS)</td><td>Named in the Quick view of 11 Dec 2026</td><td>Makers of wood products</td></tr><tr><td>GST on wood</td><td>Named in the Quick view of 11 Dec 2026</td><td>All sellers</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 288
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Indian Wood Products Company trades at <span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>× its last four quarters' profit of ₹4.78 Cr and <span class=\"lv\" data-lv=\"c:IWP:pb:2\">0.58</span>× book (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the other two have no P/E here, and promoters held 71.26% of it in Jun 2026.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026). Only <a class=\"kd-lk2\" href=\"/stocks/IWP\">The Indian Wood Products Company</a> has four quarters of results in FinLit's stored data, so it is the only company with a P/E: <span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), on a four-quarter profit of ₹4.78 Cr. A median over one company is that company's own figure, so no wider group median is given.</p><p><b>Book value and dividends.</b> The Indian Wood Products Company trades at <span class=\"lv\" data-lv=\"c:IWP:pb:2\">0.58</span>× its book value, so its market value is below the equity on its books, and <a class=\"kd-lk2\" href=\"/stocks/526490\">Pratik Panels</a> at <span class=\"lv\" data-lv=\"c:526490:pb:2\">2.30</span>×; National Plywood Industries has no P/B in FinLit's data. The Indian Wood Products Company's dividend yield is <span class=\"lv\" data-lv=\"c:IWP:dividend_yield:2\">0.61</span>%. Against those figures it earns an ROE of 1.3% with five-year profit growth of 17.0% a year; these are comparisons of the figures, not a view on the share.</p><p><b>Returns and breadth.</b> The Indian Wood Products Company has no one-year price record in FinLit's data; over three months it moved <span class=\"lv\" data-lv=\"c:IWP:ret_3m:1s\">−2.8</span>% and over six months <span class=\"lv\" data-lv=\"c:IWP:ret_6m:1s\">−2.9</span>%, and it is <span class=\"lv\" data-lv=\"c:IWP:pct_from_high:1\">22.8</span>% below its 52-week high. The two smaller companies both fell over the year: Pratik Panels −66.5% and National Plywood Industries −0.8% (prices of 21 Dec 2026). No company worth ₹100 Cr or more has a one-year return, so the fact file's rose and fell counts are both zero.</p><p><b>Ownership and flows.</b> Promoters held 71.26% of The Indian Wood Products Company in both Mar 2026 and Jun 2026, domestic institutions 0.32%, foreign institutions none and the public 28.43%; none of the promoters' shares is pledged. FinLit holds no shareholding filing for the other two. Foreign portfolio investors sold a net ₹129 Cr of Forest Materials shares over the six fortnights to 15 Dec 2026, selling in five and buying in one, and held ₹973 Cr at the end, against ₹1,244 Cr at 30 Sep 2026, NSDL's figures show; those are the whole sector's figures, mostly paper makers, not this sub-industry's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns The Indian Wood Products Company (% of shares)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Mar 2026</th><th class=\"kd-r\">Jun 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">71.26</td><td class=\"kd-r\">71.26</td><td class=\"kd-r\">0.00</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.00</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">0.32</td><td class=\"kd-r\">0.32</td><td class=\"kd-r\">0.00</td></tr><tr><td>Public</td><td class=\"kd-r\">28.43</td><td class=\"kd-r\">28.43</td><td class=\"kd-r\">0.00</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 339
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Wood supply, log prices and the rupee, demand, and small size are the risks: The Indian Wood Products Company's Jul–Sep 2026 revenue fell 23.5%, and Neo Wood Products bought about 90% of its timber abroad in FY25.",
+   "body_html": "<h3>Wood supply</h3><p>The katha maker depends on khair wood, a small part of most States' forests (3.05% of Uttar Pradesh's recorded forest area, ISFR 2023). The Indian Wood Products Company names constraints in the availability of quality raw material as the reason its katha volume fell in FY26. It is the most exposed listed company, since katha is its only business segment.</p><h3>Log prices, freight and the rupee</h3><p>Importers pay in foreign currency and sell in rupees. CareEdge names foreign exchange risk for Gupta Timbertrader, which bought 75% of its logs abroad in FY24 and hedges only part of its payables, for Neo Wood Products, at about 90%, and for Agarwalla Teak International, which does not hedge regularly. With margins of 2.02% to 4.86%, they have little room to absorb a move. FinLit holds no official exchange rate series, and the listed companies' currency exposure is not in FinLit's data.</p><h3>Demand</h3><p>Slow housing demand would show in timber volumes, the Quick view notes; Deekay Impex's income fell 11.96% in FY24 on muted domestic demand, CareEdge states. For katha, demand hangs on paan, so any change in how paan products are sold or taxed would reach it; FinLit's sources name no such dated rule. The Indian Wood Products Company's revenue fell 35.1% from Apr–Jun to Jul–Sep 2026, and the data does not say why.</p><h3>Policy and dues</h3><p>Forest rules decide how much wood may be cut and moved. The Indian Wood Products Company's refund of excess transit fee from Uttar Pradesh, ordered by the Supreme Court on 15 Sep 2017, is still being processed, and its annual report lists disputed sales tax and GST demands among its contingent liabilities.</p><h3>Small size and thin data</h3><p>The whole sub-industry is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Pratik Panels' share price moved <span class=\"lv\" data-lv=\"c:526490:return_1y:1s\">−66.5</span>% over the year and <span class=\"lv\" data-lv=\"c:526490:ret_6m:1s\">−55.0</span>% over six months, and two of the three companies' statements are not stored on FinLit, so a reader sees one company's results. FinLit does not yet hold the companies' BRSR sustainability reports, which SEBI requires of the largest listed companies by value; none of these is near that size.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 358
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027; then whether Pratik Panels' and National Plywood Industries' statements return to FinLit's store, the transit fee refund, and NSDL's fortnightly FPI figures.",
+   "body_html": "<p>The numbers that will show where the sub-industry is heading are The Indian Wood Products Company's next results, the return of the other two companies' statements and the unlisted firms' next rationales. Its Oct–Dec 2026 results, due by 14 Feb 2027 will show whether revenue recovers from ₹42.3 Cr in Jul–Sep 2026 and whether the margin holds near 6.7%. Its next annual report will give the year's katha and cutch volumes and any word on the Uttar Pradesh refund. The Forest Survey of India's next State of Forest Report will update the 91.51 million cubic metres of industrial wood potential. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> The shareholding filing will show whether promoters still hold 71.26% and whether institutions, at 0.32%, add to their stake. CareEdge's next reviews would give the timber firms' later accounts, Neo Wood Products' after ₹269.25 Cr of income in FY25 and Gupta Timbertrader's after FY24, and so whether their growth or decline continued. NSDL's fortnightly figures will show whether foreign investors keep selling Forest Materials shares after a net ₹129 Cr over the six fortnights to 15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Revenue and margin after a 23.5% fall</td><td>By 14 Feb 2027</td></tr><tr><td>Pratik Panels and National Plywood Industries statements</td><td>Two of the three companies' results</td><td>When FinLit's store is refilled</td></tr><tr><td>Shareholding filing for Dec 2026</td><td>Promoter holding, 71.26% in Jun 2026</td><td>Within weeks of the quarter's end</td></tr><tr><td>NSDL fortnightly FPI figures</td><td>Foreign flows into Forest Materials</td><td>Every fortnight</td></tr><tr><td>CareEdge rationales</td><td>The unlisted firms' next accounts</td><td>At each rating review</td></tr><tr><td>India State of Forest Report</td><td>Wood supply from trees outside forests</td><td>At its next edition (Forest Survey of India)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 197
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Three listed companies, largest first, then the unlisted timber firms: The Indian Wood Products Company, a katha maker since 1919 and worth ₹211 Cr and earned ₹229 Cr of revenue in FY26 (prices of 21 Dec 2026).",
+   "body_html": "<p>Every listed company of the sub-industry is profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the unlisted timber firms with published figures and those named without them.</p><h3>The Indian Wood Products Company</h3><p>A Kolkata-based maker of katha (catechu) and its by-product cutch since 1919. It has plants at Izatnagar (Bareilly), Asoj (Vadodara) and Samba (Jammu &amp; Kashmir), its profile states. In Jul–Sep 2026 its revenue was ₹42.3 Cr (−23.5% on a year earlier), its operating margin 6.7% and its net profit ₹1.1 Cr (−49.6%). FY26 revenue was ₹229 Cr and net profit ₹5 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:IWP:market_cap:0g\">211</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/E of <span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>×, a P/B of <span class=\"lv\" data-lv=\"c:IWP:pb:2\">0.58</span>×, an ROE of 1.3% and debt to equity of 0.17. Promoters held 71.26% in Jun 2026. <a class=\"kd-lk2\" href=\"/stocks/IWP\">Open The Indian Wood Products Company report</a></p><p><b>The business.</b> The company buys khair wood, extracts katha by a long crystallisation process, tests each batch in its own laboratories and sells under the IWP brand across India; exports are not material, while it imports some raw material, its annual report for FY26 states. In FY26 its katha volume fell slightly on limited raw material, its cutch sales rose, and better realisations lifted turnover, while higher input and operating costs and a changed product mix pressed its operating profit. Its overseas joint venture in Singapore trades spices and, through PT Sumatra Resources International, makes catechins from gambier.</p><p><b>The record.</b> Revenue rose every year from ₹178 Cr in FY22 to ₹229 Cr in FY26, and the company moved from a ₹1 Cr loss to a ₹5 Cr profit. Its quarters are uneven: revenue peaked at ₹68.5 Cr in Jan–Mar 2026, the quarter of its lowest profit, ₹0.1 Cr. Other income is small, ₹0.5 Cr at most in a quarter. Its long-term debt is rated IVR BBB- (stable) by Infomerics. Over six months the share moved <span class=\"lv\" data-lv=\"c:IWP:ret_6m:1s\">−2.9</span>%, and it is <span class=\"lv\" data-lv=\"c:IWP:pct_from_high:1\">22.8</span>% below its 52-week high.</p><h3>Pratik Panels</h3><p>FinLit's classification places Pratik Panels in Forest Products; what it makes is not described in FinLit's data or in the sources this report read, so it is described here by its figures. Its financial statements were not stored on FinLit when the fact file was built, so no quarter and no P/E are given, and they return once the store is refilled. It is worth ₹<span class=\"lv\" data-lv=\"c:526490:market_cap:0g\">19</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:526490:share_of_value_pct:1\">8.3</span>% of the sub-industry's value, at a P/B of <span class=\"lv\" data-lv=\"c:526490:pb:2\">2.30</span>×. FinLit's trailing figures give an ROE of 19.42%, an ROCE of 28.28%, an operating margin of 19.49%, no debt, and five-year sales growth of 226.5% a year. The share moved <span class=\"lv\" data-lv=\"c:526490:return_1y:1s\">−66.5</span>% over the year, <span class=\"lv\" data-lv=\"c:526490:ret_3m:1s\">−37.1</span>% over three months and <span class=\"lv\" data-lv=\"c:526490:ret_6m:1s\">−55.0</span>% over six; it is <span class=\"lv\" data-lv=\"c:526490:pct_from_high:1\">65.8</span>% below its 52-week high. FinLit holds no shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/526490\">Open the Pratik Panels report</a></p><h3>National Plywood Industries</h3><p>FinLit's classification places National Plywood Industries in Forest Products; its products are likewise not described in FinLit's sources, and its statements were not stored on FinLit at the build date, so no quarter and no P/E are given. It is worth ₹<span class=\"lv\" data-lv=\"c:516062:market_cap:0g\">6</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:516062:share_of_value_pct:1\">2.5</span>% of the sub-industry's value. FinLit's trailing figures give an ROCE of 16.51% and an operating margin of 2.78%, with no ROE, P/B or debt-to-equity figure. The share moved <span class=\"lv\" data-lv=\"c:516062:return_1y:1s\">−0.8</span>% over the year, <span class=\"lv\" data-lv=\"c:516062:ret_3m:1s\">−7.8</span>% over three months and <span class=\"lv\" data-lv=\"c:516062:ret_6m:1s\">−11.9</span>% over six, and it is <span class=\"lv\" data-lv=\"c:516062:pct_from_high:1\">62.9</span>% below its 52-week high. FinLit holds no shareholding filing for it, and its last pledge figure on file is from Jun 2020. <a class=\"kd-lk2\" href=\"/stocks/516062\">Open the National Plywood Industries report</a></p><h3>Neo Wood Products (unlisted)</h3><p>A partnership firm set up in 2020 that processes and trades imported timber logs at its own sawmill in Kutch, near Kandla port, with 26 machines of 400 cubic metres a month each, and supplies cut sizes to dealers across North India. It bought about 90% of its timber abroad in FY25. Its total operating income was ₹269.25 Cr in FY25 against ₹204.54 Cr in FY24, its operating margin 2.02% and its profit after tax ₹1.89 Cr. CareEdge classifies it under Plywood Boards. <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf\">CareEdge rationale, 18 Mar 2026</a></p><h3>Agarwalla Teak International (unlisted)</h3><p>A family-run wholesale trader of pine, hardwood and teak timber, logs and timber products, a private company since 2005 and with a processing facility in Gandhidham, Gujarat. Its total operating income was ₹154.46 Cr in FY24 against ₹153.74 Cr in FY23, its operating margin 4.86% and its profit after tax ₹2.10 Cr. CareEdge classifies it under Trading &amp; Distributors. <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf\">CareEdge rationale, 3 Dec 2024</a></p><h3>Gupta Timbertrader (unlisted)</h3><p>A Delhi-based family company, set up in 1976 as a proprietorship and a private company since November 2010. It trades and processes timber logs at a facility in Kutch, Gujarat, and sells to plywood makers and wholesalers across India. It bought 75% of its logs abroad in FY24. Its total operating income was ₹89.66 Cr in FY24 against ₹97.95 Cr in FY23, its operating margin 3.94% and its profit after tax ₹0.59 Cr. <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf\">CareEdge rationale, 19 Nov 2024</a></p><h3>Deekay Impex (unlisted)</h3><p>A proprietorship firm of the family-owned Deekay Group, set up in 1997 in Gandhidham-Kutch, that imports round logs from New Zealand, South Africa and the USA, saws them to size under the Costaa woods brand and trades timber logs, with sawing capacity of 25,000 cubic metres a year at 31 Mar 2024. Its total operating income was ₹44.46 Cr in FY24 against ₹50.50 Cr in FY23, its operating margin 8.09% and its profit after tax ₹0.70 Cr; CareEdge reviewed its rating on 1 Oct 2025 without the firm's cooperation. <a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf\">CareEdge rationale, 1 Oct 2025</a></p><h3>Other timber firms named</h3><p>Three more timber firms appear in CareEdge's rationales without current figures: Friends Timber of Nagpur, which imports teak logs from Myanmar, saws them and sells to wholesalers in Maharashtra and abroad (<a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202410121027_Friends_Timber_Private_Limited.pdf\">Oct 2024</a>); Jagdamba Timbers of Karnal, which imports logs from Malaysia, Canada and Russia and saws them at Gandhidham (<a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202505120552_Jagdamba_Timbers_Private_Limited.pdf\">May 2025</a>); and Shiv Gorakh Timber, which trades timber at facilities in Haryana, Gujarat and Punjab (<a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412131248_Shiv_Gorakh_Timber_Private_Limited.pdf\">30 Dec 2024</a>). Their rationales give no financial figures, so they are named only.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1038
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Seven short answers, each with its figure: the sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).",
+   "body_html": "<details><summary>What does the Forest Products sub-industry cover?</summary><p>Timber, sawn wood, logs and veneer before they become plywood, furniture or paper, and katha, extracted from the khair tree. Its <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">236</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); plywood makers are covered under Plywood Boards.</p></details><details><summary>What is katha?</summary><p>An extract of the khair tree's heartwood, used in paan and Ayurvedic medicine; cutch is its by-product. The Indian Wood Products Company, which makes both, had revenue of ₹229 Cr in FY26.</p></details><details><summary>How did The Indian Wood Products Company do in Jul–Sep 2026?</summary><p>Revenue fell 23.5% to ₹42.3 Cr and net profit 49.6% to ₹1.1 Cr; the operating margin was 6.7% against 7.1% a year earlier.</p></details><details><summary>Why are the other two companies' results missing?</summary><p>Pratik Panels' and National Plywood Industries' statements were not stored on FinLit when the fact file was built on 21 Dec 2026; FinLit's nightly store had dropped them, and they return once it is refilled.</p></details><details><summary>What is the P/E here?</summary><p>The Indian Wood Products Company trades at <span class=\"lv\" data-lv=\"c:IWP:pe_ttm:1\">44.0</span>× its last four quarters' profit of ₹4.78 Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The other two have no P/E, so no wider median is given.</p></details><details><summary>How much wood does India grow for industry?</summary><p>Trees outside forests could yield 91.51 million cubic metres of industrial wood a year, the Forest Survey of India estimates in ISFR 2023; timber firms still import most of their logs, Neo Wood Products about 90% in FY25.</p></details><details><summary>Who are the unlisted players?</summary><p>Most timber traders and sawmills are private. Those with published figures include Neo Wood Products (₹269.25 Cr of income in FY25), Agarwalla Teak International (₹154.46 Cr in FY24), Gupta Timbertrader and Deekay Impex (CareEdge).</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 285
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms used in this report, each in plain words; P/E here is market value over the last four quarters' profit.",
+   "body_html": "<dl><dt>Katha (catechu)</dt><dd>An extract crystallised from the heartwood of the khair tree, used in paan and Ayurvedic medicine.</dd><dt>Cutch</dt><dd>The by-product of katha making, used in vegetable tanning, oil-drilling mud and preservatives.</dd><dt>Khair</dt><dd>Acacia catechu, the tree whose heartwood gives katha.</dd><dt>Sawn timber</dt><dd>Logs cut to planks and beams of set sizes at a sawmill.</dd><dt>Trees outside forests (TOF)</dt><dd>Trees on farms, homesteads, roadsides and plantations outside recorded forest areas.</dd><dt>Growing stock</dt><dd>The volume of standing wood in trees, in cubic metres.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>PBILDT</dt><dd>A rating agency's operating profit: profit before interest, lease, depreciation and tax.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>Market value divided by the book value of shareholders' equity.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 151
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies, results to Jul–Sep 2026 for one of them; official wood figures from the Forest Survey of India; unlisted figures from CareEdge's rationales; words from the katha maker's annual report.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 3 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Forest Products, in FinLit's data of 21 Dec 2026: The Indian Wood Products Company, Pratik Panels and National Plywood Industries. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 1 company worth ₹100 Cr or more, The Indian Wood Products Company, so each median is that company's own figure: the median P/E is over that one company with a four-quarter profit, and no company worth ₹100 Cr or more has a one-year return, so there is no median return and no rose or fell count. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results and none has stopped trading.</p><p><b>The thin data.</b> FinLit holds four quarters of results for one of the three companies. Pratik Panels' and National Plywood Industries' financial statements were not stored on FinLit when the fact file was built on 21 Dec 2026: FinLit's nightly store had dropped them, and they return once it is refilled. Their results are in no sum and they have no P/E; their trailing ratios and prices are given as FinLit holds them. The quarterly sums and the five-year record are therefore The Indian Wood Products Company's alone.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. For The Indian Wood Products Company that four-quarter profit is ₹4.78 Cr. A company without four quarters of stored results has no P/E here.</p><p><b>Results and words.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; yearly figures are FY22 to FY26. A quarter label names the quarter's last month. The fact file's quarterly sum adds the one company's rounded lines, and its net profit change (−52.2%) and margins differ slightly from the company's own line (−49.6%); this report quotes the company's line. The description of katha, the company's plants, its joint venture, its credit rating and the transit fee case are from The Indian Wood Products Company's own profile page and its annual report for FY26 on its own site, read on 22 Dec 2026 at 04:15 IST; the report's own volumes and rupee figures are not quoted, because they are not yet in FinLit's data. Descriptions of costs and rules are also from FinLit's Quick view of 11 Dec 2026, which names the official bodies but gives no figures or dates for their rules.</p><p><b>Official figures.</b> India's growing stock of wood, the potential production of industrial wood from trees outside forests and the khair forest shares are from the Forest Survey of India's India State of Forest Report 2023, Volume 1 (PDF pages 17, 18, 206, 287, 288 and 289), read on 22 Dec 2026 at 04:20 IST.</p><p><b>Unlisted firms.</b> The four unlisted firms' figures are reported figures from CareEdge Ratings' published rationales, a SEBI-registered rating agency, read on 22 Dec 2026 between 04:07 and 04:18 IST with plain requests: Gupta Timbertrader (19 Nov 2024, pages 2 and 3), Deekay Impex (1 Oct 2025, pages 1 and 3), Neo Wood Products (18 Mar 2026, pages 1 and 3) and Agarwalla Teak International (3 Dec 2024, pages 2 and 3). CareEdge places the first two in Forest Products, Neo Wood Products under Plywood Boards and Agarwalla Teak International under Trading &amp; Distributors; all four trade or saw timber logs, so they are shown here beside the listed companies. Deekay Impex's rating was reviewed without its cooperation, so its latest figures are for FY24. Friends Timber, Jagdamba Timbers and Shiv Gorakh Timber are named without figures because their rationales give none. No unlisted firm is in any sum, share of value or median, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf\">Forest Survey of India</a>: India State of Forest Report 2023, Volume 1 (published Dec 2024)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnights 16–30 Sep 2026 to 1–15 Dec 2026</li><li><a href=\"https://www.iwpkatha.com/files/annual_report/IWP%202026%20AR%20WEB.pdf\">The Indian Wood Products Company</a>: Annual Report FY26 (2025-26), on its own site</li><li><a href=\"https://www.iwpkatha.com/profile.html\">The Indian Wood Products Company</a>: company profile, read 22 Dec 2026</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf\">CareEdge Ratings</a>: press release on Neo Wood Products LLP, 18 Mar 2026</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Agarwalla Teak International Private Limited, 3 Dec 2024</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Gupta Timbertrader Private Limited, 19 Nov 2024</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf\">CareEdge Ratings</a>: press release on Deekay Impex, 1 Oct 2025</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202410121027_Friends_Timber_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Friends Timber Private Limited, Oct 2024</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202505120552_Jagdamba_Timbers_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Jagdamba Timbers Private Limited, May 2025</li><li><a href=\"https://www.careratings.com/upload/CompanyFiles/PR/202412131248_Shiv_Gorakh_Timber_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Shiv Gorakh Timber Private Limited, 30 Dec 2024</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding to Jun 2026; Quick view of 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 3 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count of India's katha makers, timber traders and sawmills, so the listed and organised share of the business is not measured</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the sub-industry's revenue between katha, cutch, logs, sawn timber and other wood products on FinLit's figures</li><li><b>Exports and imports:</b> FinLit does not yet hold official trade data (DGCI&S) on India's timber, log and katha imports and exports; only the unlisted firms' import shares are in its sources</li><li><b>Seasonality:</b> One company's five quarters in FinLit's stored results are too few to show which quarters are usually strong or weak</li><li><b>Who grew and who fell:</b> Only one of the three listed companies has stored results for the quarter (Pratik Panels' and National Plywood Industries' were not stored when the fact file was built), so how many grew and fell cannot be shown</li><li><b>Management's own words:</b> No company statement on the Jul–Sep 2026 quarter is in FinLit's sources for this sub-industry, and FinLit does not yet hold the companies' result releases</li><li><b>Market-share moves:</b> With two of the three listed companies' results not stored, their shares of revenue cannot be compared from FinLit's figures</li><li><b>Raw materials and input costs:</b> FinLit holds no official price series for khair wood, timber logs or freight, so input costs are not shown with their figures</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split power, staff or freight costs out of the companies' operating costs</li><li><b>Unit economics:</b> FinLit does not yet hold volumes, realisation or profit per tonne or cubic metre from the listed companies' filings; its KPI registry does not cover Forest Products</li><li><b>Capital spending:</b> FinLit's data holds neither the companies' cash-flow statements nor any capital spending plan they report on its figures</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Forest Products yet, so no per-company table of volumes, realisation and wood cost for five quarters can be shown; the fact file's kpis hold no rows for this family</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes:</b> FinLit's sources for this report name no central scheme for katha makers, timber traders or sawmills, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties:</b> FinLit's sources name GST on wood and timber import duties but give no rates in force, and FinLit does not yet hold the GST Council's rate tables</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Named mid-size companies:</b> The sub-industry has only three listed companies, all profiled in full; there are no companies beyond the largest 15 to name</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1482
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "listed companies are worth"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Katha is extracted from the heartwood of the khair tree"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Logs come in by sea from New Zealand"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five are therefore the whole group"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the forest-products part of that industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "katha with slaked lime gives it its colour and taste"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "their annual potential production of industrial wood is estimated at 91.51 million cubic metres"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Neo Wood Products' sawmill has 26 machines of 400 cubic metres a month each"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹42.3 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was ₹42.3 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue ran ₹55.3 Cr, ₹53.3 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "an ROE of 19.42% and an ROCE of 28.28%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Neo Wood Products reported total operating income of ₹269.25 Cr in FY25"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Over FY22 to FY26 the margin was 5.1%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The record shows a narrow band"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the result of low entry barriers"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "debt is 0.17 times its equity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "are the capacity measures in FinLit's sources"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Neo Wood Products about 90% in FY25, from New Zealand"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The Indian Wood Products Company lost ₹1 Cr in FY22"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "has an overseas joint venture, Agro and Spice Trading of Singapore"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The change in how the work is done is where the wood comes from"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "by its final order of 15 Sep 2017 directed it to collect only the original charge per tonne"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so it is the only company with a P/E"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The two smaller companies both fell over the year"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 71.26% of The Indian Wood Products Company in both Mar 2026 and Jun 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign portfolio investors sold a net ₹129 Cr of Forest Materials shares"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "With margins of 2.02% to 4.86%, they have little room to absorb a move"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "% of the sub-industry's value, at a P/B of"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 3 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count of India's katha makers, timber traders and sawmills, so the listed and organised share of the business is not measured"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the sub-industry's revenue between katha, cutch, logs, sawn timber and other wood products on FinLit's figures"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold official trade data (DGCI&S) on India's timber, log and katha imports and exports; only the unlisted firms' import shares are in its sources"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "One company's five quarters in FinLit's stored results are too few to show which quarters are usually strong or weak"
+  },
+  "spread": {
+   "status": "no_data",
+   "reason": "Only one of the three listed companies has stored results for the quarter (Pratik Panels' and National Plywood Industries' were not stored when the fact file was built), so how many grew and fell cannot be shown"
+  },
+  "mgmt_words": {
+   "status": "no_data",
+   "reason": "No company statement on the Jul–Sep 2026 quarter is in FinLit's sources for this sub-industry, and FinLit does not yet hold the companies' result releases"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "With two of the three listed companies' results not stored, their shares of revenue cannot be compared from FinLit's figures"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit holds no official price series for khair wood, timber logs or freight, so input costs are not shown with their figures"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, staff or freight costs out of the companies' operating costs"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold volumes, realisation or profit per tonne or cubic metre from the listed companies' filings; its KPI registry does not cover Forest Products"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Gupta Timbertrader's operating cycle was 65 days in FY24"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's data holds neither the companies' cash-flow statements nor any capital spending plan they report on its figures"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Forest Products yet, so no per-company table of volumes, realisation and wood cost for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for katha makers, timber traders or sawmills, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources name GST on wood and timber import duties but give no rates in force, and FinLit does not yet hold the GST Council's rate tables"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "CareEdge names foreign exchange risk for Gupta Timbertrader"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "The sub-industry has only three listed companies, all profiled in full; there are no companies beyond the largest 15 to name"
+  }
+ }
+}
