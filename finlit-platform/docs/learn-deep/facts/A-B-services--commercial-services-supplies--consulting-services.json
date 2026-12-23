@@ -1,0 +1,4538 @@
+{
+ "doc_id": "A-B-services--commercial-services-supplies--consulting-services",
+ "industry": "Commercial Services & Supplies",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:12:31+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Consulting Services",
+  "column": "basic_industry",
+  "value": "Consulting Services",
+  "industry": "Commercial Services & Supplies",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Consulting Services",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "501261",
+    "name": "Lords Mark Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 79.84,
+      "to": 75.3,
+      "change": -4.54
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 1.3,
+      "change": 1.3
+     },
+     "dii": {
+      "from": 0.42,
+      "to": 0.39,
+      "change": -0.03
+     },
+     "public": {
+      "from": 19.74,
+      "to": 23.01,
+      "change": 3.27
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "501370",
+    "name": "Walchand Peoplefirst Ltd",
+    "holders": {
+     "promoter": {
+      "from": 57.56,
+      "to": 57.56,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.32,
+      "to": 0.32,
+      "change": 0.0
+     },
+     "public": {
+      "from": 42.11,
+      "to": 42.11,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "503641",
+    "name": "Zodiac Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "509917",
+    "name": "Technojet Consultants Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "511585",
+    "name": "Befound Movement Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.81,
+      "to": 2.81,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 97.19,
+      "to": 97.19,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "511716",
+    "name": "Invigorated Business Consulting Ltd",
+    "holders": {
+     "promoter": {
+      "from": 68.08,
+      "to": 68.08,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 31.92,
+      "to": 31.92,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "513295",
+    "name": "Imec Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 68.89,
+      "change": 68.89
+     }
+    }
+   },
+   {
+    "symbol": "517044",
+    "name": "International Data Managements Ltd",
+    "holders": {
+     "promoter": {
+      "from": 23.53,
+      "to": 23.53,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.06,
+      "to": 0.06,
+      "change": 0.0
+     },
+     "public": {
+      "from": 76.41,
+      "to": 76.41,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "523151",
+    "name": "Otco International Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.22,
+      "to": 74.22,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.78,
+      "to": 25.78,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531203",
+    "name": "Tradewell Holdings Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531297",
+    "name": "Artefact Projects Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531364",
+    "name": "Ekansh Concepts Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 12.82,
+      "to": 12.82,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 87.17,
+      "to": 87.17,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "538496",
+    "name": "Tarini International Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "539149",
+    "name": "Integrated Capital Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539927",
+    "name": "Likhami Consulting Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "540144",
+    "name": "Dra Consultants Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "540703",
+    "name": "Pro Clb Global Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "540903",
+    "name": "Crp Risk Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2025 to Sep 2025)"
+     }
+    }
+   },
+   {
+    "symbol": "540945",
+    "name": "Focus Suites Solutions & Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "541151",
+    "name": "Ridings Consulting Engineers India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "541196",
+    "name": "Lex Nimble Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2019 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "542446",
+    "name": "Jonjua Overseas Ltd",
+    "holders": {
+     "promoter": {
+      "from": 29.67,
+      "to": 29.67,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 70.33,
+      "to": 70.33,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "543305",
+    "name": "Navoday Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2026 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543372",
+    "name": "Getalong Enterprise Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543410",
+    "name": "Dmr Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543991",
+    "name": "Techknowgreen Solutions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544453",
+    "name": "Monarch Surveyors & Engineering Consultants Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544834",
+    "name": "Gulf Lloyds (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "AAATECH",
+    "name": "AAA Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 34.38,
+      "to": 34.78,
+      "change": 0.4
+     },
+     "fii": {
+      "from": 36.31,
+      "to": 36.83,
+      "change": 0.52
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.31,
+      "to": 28.39,
+      "change": -0.92
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DHRUV",
+    "name": "Dhruv Consultancy Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.44,
+      "to": 49.44,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.17,
+      "to": 1.96,
+      "change": -0.21
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 48.38,
+      "to": 48.6,
+      "change": 0.22
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "EKI",
+    "name": "EKI Energy Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2022 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "IIRM",
+    "name": "Iirm Holdings India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MARC",
+    "name": "Marc Technocrats Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "MIEL",
+    "name": "Manglam Infra & Engineering Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "MITCON",
+    "name": "MITCON Consultancy & Engineering Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 10,
+    "rose": 1,
+    "fell": 1,
+    "held": 8,
+    "medianChange": 0.0,
+    "noData": 25
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 10,
+    "rose": 2,
+    "fell": 1,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 25
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 10,
+    "rose": 0,
+    "fell": 1,
+    "held": 9,
+    "medianChange": 0.0,
+    "noData": 25
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 10,
+    "rose": 2,
+    "fell": 1,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 25
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 20,
+    "rose": 1,
+    "fell": 0,
+    "held": 19,
+    "medianChange": 0.0,
+    "noData": 15,
+    "withPledge": 1,
+    "ofWithFigures": 20,
+    "medianPledgeAmongPledged": 68.89,
+    "largest": [
+     {
+      "symbol": "513295",
+      "name": "Imec Services Ltd",
+      "pledgedPctOfPromoterShares": 68.89
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 68.54,
+    "to": 64.95,
+    "change": -3.58,
+    "companies": 10
+   },
+   "fii": {
+    "from": 2.66,
+    "to": 3.7,
+    "change": 1.05,
+    "companies": 10
+   },
+   "dii": {
+    "from": 0.34,
+    "to": 0.31,
+    "change": -0.02,
+    "companies": 10
+   },
+   "public": {
+    "from": 28.47,
+    "to": 31.03,
+    "change": 2.56,
+    "companies": 10
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "513295",
+   "name": "Imec Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "531203",
+   "name": "Tradewell Holdings Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "531297",
+   "name": "Artefact Projects Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "539149",
+   "name": "Integrated Capital Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "539927",
+   "name": "Likhami Consulting Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "540703",
+   "name": "Pro Clb Global Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "541196",
+   "name": "Lex Nimble Solutions Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543991",
+   "name": "Techknowgreen Solutions Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544453",
+   "name": "Monarch Surveyors & Engineering Consultants Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544834",
+   "name": "Gulf Lloyds (India) Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "EKI",
+   "name": "EKI Energy Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "IIRM",
+   "name": "Iirm Holdings India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MARC",
+   "name": "Marc Technocrats Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MITCON",
+   "name": "MITCON Consultancy & Engineering Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-services--commercial-services-supplies--consulting-services",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "tcel",
+    "name": "Tata Consulting Engineers Limited",
+    "cin": null,
+    "basic_industry": "Consulting Services",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons Private Limited",
+    "what": "Multidisciplinary engineering consultancy, a wholly owned subsidiary of Tata Sons, with delivery centres in seven Indian cities and a US subsidiary.",
+    "aliases": [
+     "TCE",
+     "TCEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "vspl",
+    "name": "Voyants Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Consulting Services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Gurugram-based multi-disciplinary infrastructure consultancy for transport, roads, bridges, railways, architecture, energy, ports and water.",
+    "aliases": [
+     "Voyants",
+     "VSPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "lasa",
+    "name": "LEA Associates South Asia Private Limited",
+    "cin": null,
+    "basic_industry": "Consulting Services",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "LEA Group Holding Inc, Canada",
+    "what": "Design consultancy and construction supervision for highways, bridges, railways and urban transport, with branch offices in many countries.",
+    "aliases": [
+     "LASA",
+     "LEA Associates"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "tcel",
+    "measure": "total_income",
+    "label": "Consolidated operating income (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2834.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 4,
+    "quote": "2,036.2 270.5 19.8% 13.3% 1.0 2,834.0 154.6 11.5% 5.5% 0.9"
+   },
+   {
+    "company": "tcel",
+    "measure": "total_income",
+    "label": "Consolidated operating income (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2036.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 4,
+    "quote": "2,036.2 270.5 19.8% 13.3% 1.0 2,834.0 154.6 11.5% 5.5% 0.9"
+   },
+   {
+    "company": "tcel",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 154.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 4,
+    "quote": "2,036.2 270.5 19.8% 13.3% 1.0 2,834.0 154.6 11.5% 5.5% 0.9"
+   },
+   {
+    "company": "tcel",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 270.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 4,
+    "quote": "2,036.2 270.5 19.8% 13.3% 1.0 2,834.0 154.6 11.5% 5.5% 0.9"
+   },
+   {
+    "company": "tcel",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDITA over operating income; 19.8% in FY25) (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11.5,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 4,
+    "quote": "2,036.2 270.5 19.8% 13.3% 1.0 2,834.0 154.6 11.5% 5.5% 0.9"
+   },
+   {
+    "company": "tcel",
+    "measure": "order_book",
+    "label": "Order book as the company and ICRA define it (about 1.8 times FY26 operating income) (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 5056,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 1,
+    "quote": "(~Rs. 5,056 crore as on March 31, 2026; OB/OI of 1.8 times"
+   },
+   {
+    "company": "tcel",
+    "measure": "order_book",
+    "label": "Order book, a year earlier (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 4258,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 2,
+    "quote": "from ~Rs. 4,258 crore as on March 31, 2025"
+   },
+   {
+    "company": "tcel",
+    "measure": "top5_order_share",
+    "label": "Top five projects' share of the unexecuted order book (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 16,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 2,
+    "quote": "the top five projects accounting for only ~16% of the unexecuted order book"
+   },
+   {
+    "company": "tcel",
+    "measure": "acquisition_debt",
+    "label": "Debt for the January 2025 acquisition of CDI Engineering Solutions (now Tata Consulting Engineers USA), a bullet repayment due October 2027 (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 242.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 1,
+    "quote": "(Rs. 242.1 crore outstanding as of March 2026)"
+   },
+   {
+    "company": "tcel",
+    "measure": "working_capital_intensity",
+    "label": "Net working capital over operating income (33.2% in FY25) (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 29.2,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 1,
+    "quote": "(29.2% from 33.2% in FY2025)"
+   },
+   {
+    "company": "tcel",
+    "measure": "cash",
+    "label": "Free cash and liquid investments (ICRA rationale of 3 Aug 2026; read 22 Dec 2026 04:15 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 122,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144781",
+    "page": 1,
+    "quote": "free cash and liquid investments of ~Rs. 122 crore as on March 31, 2026"
+   },
+   {
+    "company": "vspl",
+    "measure": "total_income",
+    "label": "Operating income (provisional) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 245.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "total_income",
+    "label": "Operating income (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 228.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "total_income",
+    "label": "Operating income (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 189.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "net_profit",
+    "label": "Profit after tax (provisional) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 24.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "net_profit",
+    "label": "Profit after tax (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT over operating income, provisional) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 13.1,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 4,
+    "quote": "Operating income 189.1 228.1 245.5 PAT 15.3 23.5 24.1 OPBDIT/OI 11.6% 13.4% 13.1%"
+   },
+   {
+    "company": "vspl",
+    "measure": "order_book",
+    "label": "Order book as the company and ICRA define it (about 3.0 times operating income) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 743,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 1,
+    "quote": "order book (OB) position of around Rs. 743 crore as on March 31, 2026"
+   },
+   {
+    "company": "vspl",
+    "measure": "working_capital_intensity",
+    "label": "Working capital intensity (23% in FY25) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 1,
+    "quote": "working capital intensity increasing to around 34% in FY2026 from 23% in FY2025"
+   },
+   {
+    "company": "vspl",
+    "measure": "design_share",
+    "label": "Design contracts' share of revenues (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 35,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 1,
+    "quote": "design contracts which accounted for nearly 35% of revenues"
+   },
+   {
+    "company": "vspl",
+    "measure": "encumbered_cash",
+    "label": "Encumbered cash and bank balances held as margin for performance guarantees (₹30.1 crore a year earlier) (ICRA rationale of 30 Jun 2026; read 22 Dec 2026 04:16 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 47.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144006",
+    "page": 2,
+    "quote": "Rs. 47.9 crore as on March 31, 2026"
+   },
+   {
+    "company": "lasa",
+    "measure": "total_income",
+    "label": "Operating income (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 452.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 4,
+    "quote": "422.7 17.8 452.9 12.3"
+   },
+   {
+    "company": "lasa",
+    "measure": "total_income",
+    "label": "Operating income (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 422.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 4,
+    "quote": "422.7 17.8 452.9 12.3"
+   },
+   {
+    "company": "lasa",
+    "measure": "net_profit",
+    "label": "Profit after tax (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 4,
+    "quote": "422.7 17.8 452.9 12.3"
+   },
+   {
+    "company": "lasa",
+    "measure": "net_profit",
+    "label": "Profit after tax (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 17.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 4,
+    "quote": "422.7 17.8 452.9 12.3"
+   },
+   {
+    "company": "lasa",
+    "measure": "op_margin",
+    "label": "Operating margin (OPBDIT over operating income, after shareholder bonuses booked as employee costs; 2.5% in FY24) (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 4,
+    "quote": "2.5% 4.2% 0.7 0.6 2.4 8.0 3.7% 2.7%"
+   },
+   {
+    "company": "lasa",
+    "measure": "adjusted_margin_low",
+    "label": "Operating margin before shareholder bonuses, 13-16% over the past few years (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "past few years to FY25",
+    "period_end": "2025-03-31",
+    "value": 13,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 1,
+    "quote": "remained healthy at 13-16% over the past few years"
+   },
+   {
+    "company": "lasa",
+    "measure": "order_book_cover",
+    "label": "Order book over operating income, as ICRA works it out (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 1,
+    "quote": "order book/operating income of 2.8 times as on December 31, 2025"
+   },
+   {
+    "company": "lasa",
+    "measure": "cash",
+    "label": "Free cash balances (ICRA rationale of 26 Mar 2026; read 22 Dec 2026 04:23 IST)",
+    "period": "11 Mar 2026",
+    "period_end": "2026-03-11",
+    "value": 94,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141879",
+    "page": 1,
+    "quote": "free cash balances of Rs. 94 crore as on March 11, 2026"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 35,
+  "companies_100cr_plus": 9,
+  "total_value_cr": 5403,
+  "total_value_text": "5,403",
+  "top5_share_pct": 77.1,
+  "top10_share_pct": 90.7,
+  "median_pe": 20.9,
+  "median_pb": 3.1,
+  "median_roe": 8.9,
+  "median_roce": 12.4,
+  "median_operating_margin": 14.9,
+  "median_sales_cagr": 3.7,
+  "median_profit_cagr": 58.7,
+  "median_return_1y": 2.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 41.6,
+  "with_pe_ttm": 2,
+  "rose_1y": 4,
+  "fell_1y": 2,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    64.4,
+    191.0,
+    516.5,
+    341.7,
+    449.1
+   ],
+   "net_profit": [
+    2.5,
+    -19.7,
+    37.2,
+    31.5,
+    47.0
+   ],
+   "revenue_text": [
+    "64",
+    "191",
+    "516",
+    "342",
+    "449"
+   ],
+   "net_profit_text": [
+    "2",
+    "−20",
+    "37",
+    "32",
+    "47"
+   ],
+   "revenue_yoy_pct": 597.4,
+   "revenue_qoq_pct": 31.4,
+   "net_profit_yoy_pct": 1780.0,
+   "net_profit_qoq_pct": 49.2,
+   "op_margin_pct": [
+    6.5,
+    -3.1,
+    9.2,
+    14.3,
+    16.8
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "501261",
+   "isin": "INE567L01025",
+   "name": "Lords Mark Industries Ltd",
+   "market_cap": 2468.01,
+   "pe": 18.36,
+   "pb": 2.24,
+   "roe": 12.22,
+   "roce": 15.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 14.92,
+   "return_1y": null,
+   "ret_3m": -38.1,
+   "ret_6m": null,
+   "pct_from_high": 41.57,
+   "sector": "Services",
+   "market_cap_text": "2,468",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": 134.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.36,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 45.7
+  },
+  {
+   "symbol": "IIRM",
+   "isin": "INE670C01026",
+   "name": "Iirm Holdings India Ltd",
+   "market_cap": 724.89,
+   "pe": 29.94,
+   "pb": 3.14,
+   "roe": 10.54,
+   "roce": 15.37,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 19.08,
+   "profit_cagr": 6.65,
+   "operating_margin": 17.6,
+   "return_1y": 46.35,
+   "ret_3m": -28.08,
+   "ret_6m": -13.27,
+   "pct_from_high": 31.51,
+   "sector": "Services",
+   "market_cap_text": "725",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.4
+  },
+  {
+   "symbol": "544453",
+   "isin": "INE0V0L01028",
+   "name": "Monarch Surveyors & Engineering Consultants Ltd",
+   "market_cap": 336.92,
+   "pe": 5.55,
+   "pb": 1.49,
+   "roe": 26.76,
+   "roce": 30.75,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.05,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 36.77,
+   "return_1y": 0.31,
+   "ret_3m": -8.85,
+   "ret_6m": 10.29,
+   "pct_from_high": 28.11,
+   "sector": "Services",
+   "market_cap_text": "337",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.2
+  },
+  {
+   "symbol": "531364",
+   "isin": "INE005E01013",
+   "name": "Ekansh Concepts Ltd",
+   "market_cap": 328.19,
+   "pe": null,
+   "pb": 7.17,
+   "roe": -10.13,
+   "roce": 4.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.87,
+   "sales_cagr": -12.23,
+   "profit_cagr": null,
+   "operating_margin": 10.31,
+   "return_1y": 5.55,
+   "ret_3m": 8.29,
+   "ret_6m": 0.63,
+   "pct_from_high": 19.65,
+   "sector": "Services",
+   "market_cap_text": "328",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": -4.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.1
+  },
+  {
+   "symbol": "539927",
+   "isin": "INE920T01011",
+   "name": "Likhami Consulting Ltd",
+   "market_cap": 307.46,
+   "pe": 965.63,
+   "pb": 8.74,
+   "roe": 0.91,
+   "roce": 0.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.71,
+   "profit_cagr": 83.08,
+   "operating_margin": 39.06,
+   "return_1y": -1.81,
+   "ret_3m": 2.32,
+   "ret_6m": -16.6,
+   "pct_from_high": 28.31,
+   "sector": "Services",
+   "market_cap_text": "307",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.7
+  },
+  {
+   "symbol": "MARC",
+   "isin": "INE0TD401015",
+   "name": "Marc Technocrats Ltd",
+   "market_cap": 214.69,
+   "pe": 20.9,
+   "pb": 3.1,
+   "roe": 15.26,
+   "roce": 20.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 50.2,
+   "profit_cagr": 58.74,
+   "operating_margin": 19.27,
+   "return_1y": null,
+   "ret_3m": -11.98,
+   "ret_6m": 73.31,
+   "pct_from_high": 23.9,
+   "sector": "Services",
+   "market_cap_text": "215",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.0
+  },
+  {
+   "symbol": "EKI",
+   "isin": "INE0CPR01018",
+   "name": "EKI Energy Services Ltd",
+   "market_cap": 190.84,
+   "pe": null,
+   "pb": 0.54,
+   "roe": -9.74,
+   "roce": -7.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -53.18,
+   "profit_cagr": null,
+   "operating_margin": -52.77,
+   "return_1y": null,
+   "ret_3m": 0.94,
+   "ret_6m": null,
+   "pct_from_high": 37.19,
+   "sector": "Services",
+   "market_cap_text": "191",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "MITCON",
+   "isin": "INE828O01033",
+   "name": "MITCON Consultancy & Engineering Services Ltd",
+   "market_cap": 132.35,
+   "pe": 8.89,
+   "pb": 0.79,
+   "roe": 8.95,
+   "roce": 12.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.55,
+   "sales_cagr": 4.22,
+   "profit_cagr": 66.21,
+   "operating_margin": 13.9,
+   "return_1y": 9.88,
+   "ret_3m": -5.04,
+   "ret_6m": -6.2,
+   "pct_from_high": 18.16,
+   "sector": "Services",
+   "market_cap_text": "132",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.4
+  },
+  {
+   "symbol": "AAATECH",
+   "isin": "INE0D0U01013",
+   "name": "AAA Technologies Ltd",
+   "market_cap": 109.08,
+   "pe": 64.93,
+   "pb": 3.52,
+   "roe": 5.42,
+   "roce": 7.03,
+   "dividend_yield": 1.18,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -3.95,
+   "profit_cagr": -10.46,
+   "operating_margin": 12.93,
+   "return_1y": -14.61,
+   "ret_3m": -9.69,
+   "ret_6m": -11.99,
+   "pct_from_high": 33.56,
+   "sector": "Consulting Services",
+   "market_cap_text": "109",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": 1.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 64.93,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "543991",
+   "isin": "INE0P4P01011",
+   "name": "Techknowgreen Solutions Ltd",
+   "market_cap": 89.71,
+   "pe": 7.83,
+   "pb": 2.44,
+   "roe": 31.24,
+   "roce": 41.02,
+   "dividend_yield": 0.41,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 24.49,
+   "profit_cagr": 27.7,
+   "operating_margin": 31.71,
+   "return_1y": 2.45,
+   "ret_3m": -12.23,
+   "ret_6m": -19.86,
+   "pct_from_high": 23.44,
+   "sector": "Services",
+   "market_cap_text": "90",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7
+  },
+  {
+   "symbol": "523151",
+   "isin": "INE910B01036",
+   "name": "Otco International Ltd",
+   "market_cap": 85.59,
+   "pe": 825.0,
+   "pb": 30.41,
+   "roe": 3.51,
+   "roce": 3.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.43,
+   "sales_cagr": -44.32,
+   "profit_cagr": -42.96,
+   "operating_margin": 27.01,
+   "return_1y": 94.98,
+   "ret_3m": 5.6,
+   "ret_6m": 36.22,
+   "pct_from_high": 4.18,
+   "sector": "Services",
+   "market_cap_text": "86",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": 0.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 855.9,
+   "pe_stored_vs_ttm_pct": -3.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "DHRUV",
+   "isin": "INE506Z01015",
+   "name": "Dhruv Consultancy Services Ltd",
+   "market_cap": 47.42,
+   "pe": null,
+   "pb": 0.74,
+   "roe": -61.9,
+   "roce": -64.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": -19.52,
+   "profit_cagr": null,
+   "operating_margin": -125.69,
+   "return_1y": -50.18,
+   "ret_3m": 19.33,
+   "ret_6m": -8.83,
+   "pct_from_high": 52.06,
+   "sector": "Consulting Services",
+   "market_cap_text": "47",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": -39.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "543410",
+   "isin": "INE07L501010",
+   "name": "Dmr Engineering Ltd",
+   "market_cap": 37.42,
+   "pe": 15.03,
+   "pb": 3.1,
+   "roe": 15.29,
+   "roce": 22.61,
+   "dividend_yield": 0.39,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 42.0,
+   "profit_cagr": 22.05,
+   "operating_margin": 19.16,
+   "return_1y": -16.22,
+   "ret_3m": 6.76,
+   "ret_6m": 10.8,
+   "pct_from_high": 22.14,
+   "sector": "Services",
+   "market_cap_text": "37",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "541196",
+   "isin": "INE860Y01019",
+   "name": "Lex Nimble Solutions Ltd",
+   "market_cap": 36.45,
+   "pe": 23.9,
+   "pb": 2.19,
+   "roe": 9.14,
+   "roce": 12.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.61,
+   "profit_cagr": 15.02,
+   "operating_margin": 22.61,
+   "return_1y": null,
+   "ret_3m": 2.35,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Services",
+   "market_cap_text": "36",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "531297",
+   "isin": "INE885B01014",
+   "name": "Artefact Projects Ltd",
+   "market_cap": 34.61,
+   "pe": 7.16,
+   "pb": 0.51,
+   "roe": 7.07,
+   "roce": 10.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 0.1,
+   "profit_cagr": 5.9,
+   "operating_margin": 22.79,
+   "return_1y": -22.52,
+   "ret_3m": -2.8,
+   "ret_6m": -8.16,
+   "pct_from_high": 30.79,
+   "sector": "Services",
+   "market_cap_text": "35",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "501370",
+   "isin": "INE695D01021",
+   "name": "Walchand Peoplefirst Ltd",
+   "market_cap": 30.87,
+   "pe": 7.03,
+   "pb": 0.98,
+   "roe": 13.15,
+   "roce": 17.24,
+   "dividend_yield": 0.94,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 32.88,
+   "profit_cagr": null,
+   "operating_margin": 14.28,
+   "return_1y": -21.23,
+   "ret_3m": -16.66,
+   "ret_6m": -23.53,
+   "pct_from_high": 33.56,
+   "sector": "Consulting Services",
+   "market_cap_text": "31",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": 4.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.03,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "MIEL",
+   "isin": "INE0R3101011",
+   "name": "Manglam Infra & Engineering Ltd",
+   "market_cap": 27.45,
+   "pe": 11.2,
+   "pb": 0.47,
+   "roe": 4.15,
+   "roce": 6.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": -22.82,
+   "profit_cagr": 7.17,
+   "operating_margin": 9.11,
+   "return_1y": -25.71,
+   "ret_3m": 26.83,
+   "ret_6m": 19.08,
+   "pct_from_high": 27.1,
+   "sector": "Services",
+   "market_cap_text": "27",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "531203",
+   "isin": "INE819G01012",
+   "name": "Tradewell Holdings Ltd",
+   "market_cap": 27.28,
+   "pe": null,
+   "pb": 3.98,
+   "roe": -19.83,
+   "roce": 0.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.4,
+   "sales_cagr": -21.34,
+   "profit_cagr": null,
+   "operating_margin": 1.15,
+   "return_1y": null,
+   "ret_3m": 76.4,
+   "ret_6m": 105.32,
+   "pct_from_high": 11.69,
+   "sector": "Services",
+   "market_cap_text": "27",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "511716",
+   "isin": "INE359A01012",
+   "name": "Invigorated Business Consulting Ltd",
+   "market_cap": 25.56,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -5.59,
+   "profit_cagr": 85.25,
+   "operating_margin": -64.92,
+   "return_1y": 2.42,
+   "ret_3m": -36.44,
+   "ret_6m": -8.24,
+   "pct_from_high": 47.26,
+   "sector": "Services",
+   "market_cap_text": "26",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": -0.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "540703",
+   "isin": "INE438C01010",
+   "name": "Pro Clb Global Ltd",
+   "market_cap": 23.7,
+   "pe": 12.73,
+   "pb": 1.06,
+   "roe": 8.32,
+   "roce": 9.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.41,
+   "profit_cagr": 18.28,
+   "operating_margin": 18.49,
+   "return_1y": 26.98,
+   "ret_3m": 65.8,
+   "ret_6m": 47.69,
+   "pct_from_high": 8.84,
+   "sector": "Services",
+   "market_cap_text": "24",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "540144",
+   "isin": "INE746V01016",
+   "name": "Dra Consultants Ltd",
+   "market_cap": 17.55,
+   "pe": 5.1,
+   "pb": 0.48,
+   "roe": 9.44,
+   "roce": 13.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.07,
+   "profit_cagr": 12.37,
+   "operating_margin": 15.31,
+   "return_1y": -18.58,
+   "ret_3m": -10.47,
+   "ret_6m": -15.72,
+   "pct_from_high": 23.81,
+   "sector": "Services",
+   "market_cap_text": "18",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "544834",
+   "isin": "INE1WDC01012",
+   "name": "Gulf Lloyds (India) Ltd",
+   "market_cap": 15.02,
+   "pe": 3.62,
+   "pb": 1.1,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -3.65,
+   "ret_6m": null,
+   "pct_from_high": 69.4,
+   "sector": "Services",
+   "market_cap_text": "15",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "539149",
+   "isin": "INE682B01023",
+   "name": "Integrated Capital Services Ltd",
+   "market_cap": 14.17,
+   "pe": null,
+   "pb": 1.79,
+   "roe": -10.68,
+   "roce": 0.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 5.26,
+   "profit_cagr": null,
+   "operating_margin": 7.11,
+   "return_1y": -5.56,
+   "ret_3m": 19.38,
+   "ret_6m": -7.61,
+   "pct_from_high": 29.18,
+   "sector": "Services",
+   "market_cap_text": "14",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "513295",
+   "isin": "INE611C01020",
+   "name": "Imec Services Ltd",
+   "market_cap": 12.24,
+   "pe": 2.31,
+   "pb": 0.45,
+   "roe": 19.6,
+   "roce": -5.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -0.85,
+   "profit_cagr": null,
+   "operating_margin": -265.04,
+   "return_1y": -60.59,
+   "ret_3m": -24.06,
+   "ret_6m": -47.21,
+   "pct_from_high": 83.7,
+   "sector": "Services",
+   "market_cap_text": "12",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "543372",
+   "isin": "INE0H1201020",
+   "name": "Getalong Enterprise Ltd",
+   "market_cap": 11.17,
+   "pe": 14.27,
+   "pb": 1.12,
+   "roe": 7.76,
+   "roce": 11.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": -60.32,
+   "profit_cagr": -12.05,
+   "operating_margin": 68.99,
+   "return_1y": -34.0,
+   "ret_3m": 0.96,
+   "ret_6m": 13.55,
+   "pct_from_high": 34.81,
+   "sector": "Services",
+   "market_cap_text": "11",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "542446",
+   "isin": "INE793Z01027",
+   "name": "Jonjua Overseas Ltd",
+   "market_cap": 10.85,
+   "pe": 1.04,
+   "pb": 0.2,
+   "roe": 18.75,
+   "roce": 21.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 61.68,
+   "profit_cagr": 63.87,
+   "operating_margin": 41.04,
+   "return_1y": -42.91,
+   "ret_3m": -5.33,
+   "ret_6m": 11.44,
+   "pct_from_high": 45.39,
+   "sector": "Services",
+   "market_cap_text": "11",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "540903",
+   "isin": null,
+   "name": "Crp Risk Management Ltd",
+   "market_cap": 10.81,
+   "pe": null,
+   "pb": 0.18,
+   "roe": -2.05,
+   "roce": -1.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": -30.6,
+   "profit_cagr": null,
+   "operating_margin": -25.66,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 38.45,
+   "sector": "Services",
+   "market_cap_text": "11",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "538496",
+   "isin": "INE849M01017",
+   "name": "Tarini International Ltd",
+   "market_cap": 9.94,
+   "pe": 6.02,
+   "pb": 0.37,
+   "roe": 6.09,
+   "roce": 2.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 14.97,
+   "profit_cagr": 5.42,
+   "operating_margin": 21.89,
+   "return_1y": -32.89,
+   "ret_3m": -3.16,
+   "ret_6m": -10.0,
+   "pct_from_high": 38.65,
+   "sector": "Services",
+   "market_cap_text": "10",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "503641",
+   "isin": "INE945J01027",
+   "name": "Zodiac Ventures Ltd",
+   "market_cap": 9.01,
+   "pe": 9.0,
+   "pb": 0.22,
+   "roe": 2.49,
+   "roce": 8.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": -22.68,
+   "profit_cagr": 88.42,
+   "operating_margin": 37.54,
+   "return_1y": -41.21,
+   "ret_3m": -26.88,
+   "ret_6m": -32.37,
+   "pct_from_high": 59.63,
+   "sector": "Services",
+   "market_cap_text": "9",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "517044",
+   "isin": "INE649R01010",
+   "name": "International Data Managements Ltd",
+   "market_cap": 5.28,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 2.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 9.25,
+   "operating_margin": -2138.33,
+   "return_1y": -11.63,
+   "ret_3m": null,
+   "ret_6m": -26.58,
+   "pct_from_high": 36.81,
+   "sector": "Services",
+   "market_cap_text": "5",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543305",
+   "isin": null,
+   "name": "Navoday Enterprises Ltd",
+   "market_cap": 4.39,
+   "pe": 51.73,
+   "pb": 0.5,
+   "roe": 0.97,
+   "roce": 1.28,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -49.95,
+   "profit_cagr": -13.4,
+   "operating_margin": 1.89,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 50.52,
+   "sector": "Services",
+   "market_cap_text": "4",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "511585",
+   "isin": "INE425F01028",
+   "name": "Befound Movement Ltd",
+   "market_cap": 3.56,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 95.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 42.38,
+   "profit_cagr": null,
+   "operating_margin": -13.2,
+   "return_1y": -21.93,
+   "ret_3m": null,
+   "ret_6m": -0.56,
+   "pct_from_high": 29.78,
+   "sector": "Services",
+   "market_cap_text": "4",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "509917",
+   "isin": "INE881P01013",
+   "name": "Technojet Consultants Ltd",
+   "market_cap": 0.25,
+   "pe": null,
+   "pb": 0.94,
+   "roe": -53.76,
+   "roce": -50.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -15.59,
+   "profit_cagr": 28.66,
+   "operating_margin": -329.89,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 87.4,
+   "sector": "Services",
+   "market_cap_text": "0",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "540945",
+   "isin": null,
+   "name": "Focus Suites Solutions & Services Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": null,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Consulting Services",
+   "market_cap_text": null,
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "541151",
+   "isin": null,
+   "name": "Ridings Consulting Engineers India Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 5.69,
+   "roce": 96.76,
+   "dividend_yield": null,
+   "debt_to_equity": 6.39,
+   "sales_cagr": -35.7,
+   "profit_cagr": null,
+   "operating_margin": 36.92,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": null,
+   "sector": "Consulting Services",
+   "market_cap_text": null,
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Commercial Services & Supplies",
+   "nse_industry": "Commercial Services & Supplies",
+   "basic_industry": "Consulting Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "501261",
+   "name": "Lords Mark Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.6,
+    180.9,
+    491.2,
+    307.7,
+    411.1
+   ],
+   "operating_profit": [
+    -2.4,
+    24.9,
+    59.6,
+    49.2,
+    73.7
+   ],
+   "net_profit": [
+    -2.1,
+    12.9,
+    39.5,
+    33.2,
+    48.8
+   ],
+   "other_income": [
+    0.7,
+    5.1,
+    2.7,
+    5.0,
+    3.7
+   ],
+   "total_income": [
+    13.4,
+    186.0,
+    493.9,
+    312.7,
+    414.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3152.3,
+   "revenue_qoq_pct": 33.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -19.2,
+    13.8,
+    12.1,
+    16.0,
+    17.9
+   ],
+   "revenue_text": [
+    "13",
+    "181",
+    "491",
+    "308",
+    "411"
+   ],
+   "net_profit_text": [
+    "−2",
+    "13",
+    "40",
+    "33",
+    "49"
+   ],
+   "other_income_text": [
+    "1",
+    "5",
+    "3",
+    "5",
+    "4"
+   ],
+   "total_income_text": [
+    "13",
+    "186",
+    "494",
+    "313",
+    "415"
+   ],
+   "total_income_yoy_pct": 3002.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    685
+   ],
+   "net_profit_yearly": [
+    -7,
+    49
+   ],
+   "operating_profit_yearly": [
+    null,
+    85
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    12.5
+   ],
+   "ttm_net_profit": 134.42,
+   "pe_ttm": 18.36
+  },
+  {
+   "symbol": "IIRM",
+   "name": "Iirm Holdings India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544453",
+   "name": "Monarch Surveyors & Engineering Consultants Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531364",
+   "name": "Ekansh Concepts Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.0,
+    1.7,
+    3.4,
+    5.0,
+    5.8
+   ],
+   "operating_profit": [
+    2.3,
+    -3.0,
+    -2.6,
+    1.4,
+    2.3
+   ],
+   "net_profit": [
+    1.3,
+    -3.3,
+    -1.7,
+    0.3,
+    0.1
+   ],
+   "other_income": [
+    0.5,
+    0.7,
+    2.5,
+    1.0,
+    1.0
+   ],
+   "total_income": [
+    15.5,
+    2.4,
+    5.9,
+    6.0,
+    6.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -61.6,
+   "revenue_qoq_pct": 15.2,
+   "net_profit_yoy_pct": -96.1,
+   "op_margin_pct": [
+    15.0,
+    -177.3,
+    -77.4,
+    28.9,
+    40.4
+   ],
+   "revenue_text": [
+    "15",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "net_profit_text": [
+    "1",
+    "−3",
+    "−2",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "3",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "16",
+    "2",
+    "6",
+    "6",
+    "7"
+   ],
+   "total_income_yoy_pct": -56.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    50,
+    67,
+    43,
+    39,
+    27
+   ],
+   "net_profit_yearly": [
+    7,
+    7,
+    -3,
+    2,
+    -3
+   ],
+   "operating_profit_yearly": [
+    -5,
+    7,
+    -3,
+    0,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -10.2,
+    10.9,
+    -7.6,
+    0.4,
+    -8.6
+   ],
+   "revenue_cagr_4y_pct": -14.3,
+   "ttm_net_profit": -4.65,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539927",
+   "name": "Likhami Consulting Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MARC",
+   "name": "Marc Technocrats Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EKI",
+   "name": "EKI Energy Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MITCON",
+   "name": "MITCON Consultancy & Engineering Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AAATECH",
+   "name": "AAA Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8.0,
+    4.8,
+    3.4,
+    3.8,
+    3.9
+   ],
+   "operating_profit": [
+    1.2,
+    0.6,
+    -0.9,
+    0.7,
+    0.6
+   ],
+   "net_profit": [
+    1.2,
+    0.4,
+    -0.3,
+    0.9,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.1,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "total_income": [
+    8.4,
+    4.8,
+    3.9,
+    4.2,
+    4.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -50.9,
+   "revenue_qoq_pct": 4.0,
+   "net_profit_yoy_pct": -37.9,
+   "op_margin_pct": [
+    15.1,
+    13.2,
+    -27.8,
+    18.9,
+    14.3
+   ],
+   "revenue_text": [
+    "8",
+    "5",
+    "3",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "−0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "8",
+    "5",
+    "4",
+    "4",
+    "4"
+   ],
+   "total_income_yoy_pct": -47.9,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    23,
+    24,
+    25,
+    20
+   ],
+   "net_profit_yearly": [
+    3,
+    3,
+    4,
+    2
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    4,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    15.4,
+    17.9,
+    14.1,
+    8.1
+   ],
+   "ttm_net_profit": 1.68,
+   "pe_ttm": 64.93
+  },
+  {
+   "symbol": "543991",
+   "name": "Techknowgreen Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "523151",
+   "name": "Otco International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    null,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "operating_profit": [
+    -0.2,
+    -0.1,
+    -0.0,
+    -0.1,
+    0.1
+   ],
+   "net_profit": [
+    -0.2,
+    -0.1,
+    0.1,
+    -0.0,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": 22.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    null,
+    -18.8,
+    -144.4,
+    45.5
+   ],
+   "revenue_text": [
+    null,
+    null,
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2,
+    1,
+    2,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -1.7,
+    -5.5,
+    7.0,
+    8.9,
+    -72.7
+   ],
+   "revenue_cagr_4y_pct": -41.0,
+   "ttm_net_profit": 0.1,
+   "pe_ttm": 855.9
+  },
+  {
+   "symbol": "DHRUV",
+   "name": "Dhruv Consultancy Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    19.2,
+    -5.7,
+    8.3,
+    15.6,
+    18.0
+   ],
+   "operating_profit": [
+    1.9,
+    -29.5,
+    -8.7,
+    -3.6,
+    -2.5
+   ],
+   "net_profit": [
+    1.0,
+    -31.0,
+    -0.1,
+    -4.8,
+    -3.6
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.3,
+    0.4,
+    0.2
+   ],
+   "total_income": [
+    19.4,
+    -5.4,
+    8.6,
+    15.9,
+    18.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.6,
+   "revenue_qoq_pct": 15.5,
+   "net_profit_yoy_pct": -461.4,
+   "op_margin_pct": [
+    10.1,
+    518.1,
+    -104.4,
+    -23.2,
+    -14.1
+   ],
+   "revenue_text": [
+    "19",
+    "−6",
+    "8",
+    "16",
+    "18"
+   ],
+   "net_profit_text": [
+    "1",
+    "−31",
+    "−0",
+    "−5",
+    "−4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "19",
+    "−5",
+    "9",
+    "16",
+    "18"
+   ],
+   "total_income_yoy_pct": -6.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    82,
+    82,
+    102,
+    43
+   ],
+   "net_profit_yearly": [
+    5,
+    6,
+    7,
+    -28
+   ],
+   "operating_profit_yearly": [
+    null,
+    14,
+    14,
+    -33
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    17.0,
+    13.9,
+    -76.9
+   ],
+   "ttm_net_profit": -39.49,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543410",
+   "name": "Dmr Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2021",
+    "Sep 2023",
+    "Jun 2024",
+    "Sep 2024"
+   ],
+   "revenue": [
+    0.7,
+    3.2,
+    4.2,
+    4.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.2,
+    0.6,
+    0.9,
+    0.8
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4,
+    7,
+    12,
+    13
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    2,
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    26.9,
+    28.6,
+    22.4,
+    21.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "541196",
+   "name": "Lex Nimble Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531297",
+   "name": "Artefact Projects Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "501370",
+   "name": "Walchand Peoplefirst Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9.6,
+    9.2,
+    10.1,
+    9.5,
+    10.2
+   ],
+   "operating_profit": [
+    1.3,
+    1.1,
+    0.3,
+    1.2,
+    1.4
+   ],
+   "net_profit": [
+    1.2,
+    1.4,
+    -0.1,
+    2.0,
+    1.1
+   ],
+   "other_income": [
+    0.4,
+    0.8,
+    -0.2,
+    1.4,
+    0.4
+   ],
+   "total_income": [
+    10.1,
+    10.0,
+    9.8,
+    10.9,
+    10.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.9,
+   "revenue_qoq_pct": 7.3,
+   "net_profit_yoy_pct": -8.3,
+   "op_margin_pct": [
+    13.4,
+    11.9,
+    3.2,
+    12.6,
+    13.3
+   ],
+   "revenue_text": [
+    "10",
+    "9",
+    "10",
+    "10",
+    "10"
+   ],
+   "net_profit_text": [
+    "1",
+    "1",
+    "−0",
+    "2",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "−0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "10",
+    "10",
+    "11",
+    "11"
+   ],
+   "total_income_yoy_pct": 5.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    20,
+    26,
+    31,
+    37
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    3,
+    2,
+    3
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    2,
+    0,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    8.2,
+    3.9,
+    6.3,
+    -0.3,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 19.7,
+   "ttm_net_profit": 4.39,
+   "pe_ttm": 7.03
+  },
+  {
+   "symbol": "MIEL",
+   "name": "Manglam Infra & Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.9,
+    76.2,
+    11.5
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    -3.4,
+    10.2,
+    -1.8
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    45,
+    35
+   ],
+   "net_profit_yearly": [
+    3,
+    3
+   ],
+   "operating_profit_yearly": [
+    5,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    11.3,
+    15.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531203",
+   "name": "Tradewell Holdings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "511716",
+   "name": "Invigorated Business Consulting Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.0,
+   "revenue_qoq_pct": 0.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -250.0,
+    -160.0,
+    -160.0,
+    -160.0,
+    -180.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 25.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -250.0,
+    -315.8,
+    -142.3,
+    -97.1,
+    -170.0
+   ],
+   "revenue_cagr_4y_pct": 13.6,
+   "ttm_net_profit": -0.22,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540703",
+   "name": "Pro Clb Global Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540144",
+   "name": "Dra Consultants Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    15,
+    20,
+    21,
+    26
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "operating_profit_yearly": [
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    17.3,
+    17.1,
+    17.3,
+    18.4,
+    16.4
+   ],
+   "revenue_cagr_4y_pct": 14.0,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544834",
+   "name": "Gulf Lloyds (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539149",
+   "name": "Integrated Capital Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513295",
+   "name": "Imec Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543372",
+   "name": "Getalong Enterprise Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31,
+    1,
+    2,
+    2,
+    1
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    -2,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    -1,
+    0,
+    1,
+    2,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -2.4,
+    50.7,
+    74.1,
+    77.9,
+    39.5
+   ],
+   "revenue_cagr_4y_pct": -60.3,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "RITES' revenue rose 1.5% in Jul–Sep 2026 and profit fell 11%, with an order book of ₹9,388 Cr; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 34 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name RITES Engineering consultancy Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "RITES' profit fell 11% to ₹97 Cr as some project milestones slipped into Oct–Dec; it won ₹446 Cr of new orders.",
+     "text": "4 Nov RITES : revenue ₹557 Cr (+1.5%); profit ₹97 Cr against ₹109 Cr; order book i ₹9,388 Cr; second interim dividend ₹1.90 a share. 4 Nov RITES secured more than 130 orders worth over ₹446 Cr in the quarter and kept its aim of double-digit revenue growth in FY27."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Firms that design, plan, supervise and inspect projects for governments and companies: railways, roads, buildings, ports and energy.",
+     "text": "RITES, a railway ministry company, does consultancy, inspection, export of rolling stock and turnkey building work. Ceinsys does geospatial and engineering services; MITCON does project and environmental consulting. Revenue depends on winning tenders and on the order book i . Engineers India is classed under civil construction in FinLit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 34 consulting firms; FinLit keeps them without a sub-industry. RITES, the largest, is checked against its reported results.",
+     "text": "Main listed consulting firms, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures RITES ₹557 Cr, +1.5% ₹97 Cr, −11% Railway and infrastructure consultancy 4 Nov Ceinsys Tech ₹158 Cr, +0.8% ₹31 Cr, −2.2% Geospatial and engineering services FinLit MITCON Consultancy ₹87 Cr, +194.6% ₹6 Cr, +553.8% Project and environmental consulting FinLit Sources: RITES results, 4 Nov 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Capital goods output rose 22.5% in October 2026; RITES' order book stood at ₹9,388 Cr at end-September.",
+     "text": "Measure Latest Period What it tells you Capital goods output (IIP) +22.5% Oct 2026 Project activity RITES order book ₹9,388 Cr Sep 2026 Work to come RITES new orders ₹446 Cr Jul–Sep 2026 130+ orders RITES revenue ₹557 Cr (+1.5%) Jul–Sep 2026 Milestones slipped Cement output +15.4% Oct 2026 Construction Sources: MoSPI ; Office of the Economic Adviser (AIR) ; RITES."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Consultancies earn fees for design, supervision and inspection; the order book i turns into revenue as milestones are met.",
+     "text": "Fees. Paid per project stage or per inspection. Turnkey work. Bigger contracts at lower margins. Exports. Rolling stock and consultancy abroad. People. Engineers are the main cost."
+    },
+    {
+     "key": "read",
+     "title": "How to read a consultancy",
+     "lead": "Read the order book, new orders, revenue mix and margins first; milestone timing moves quarters.",
+     "text": "Check What it tells you Order book Revenue to come New orders Growth Mix Consultancy vs turnkey Margins Pricing Exports Lumpy"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will RITES' milestones catch up? Revenue grew 1.5% as some project milestones slipped into Oct–Dec.",
+     "text": "Supporting Pressuring Order book ₹9,388 Cr No export bookings this quarter Double-digit growth aim kept Turnkey margins lower Railway spending Tender competition What would answer it: RITES' revenue in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "RITES grew 1.5% with ₹9,388 Cr of orders in hand: government spending, rail projects, exports and turnkey work drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Government spending Railways, roads, buildings Capital goods +22.5% Rail projects Inspection, design Order book Exports Rolling stock abroad None booked in Jul–Sep Turnkey work Buildings for institutions Lower margins"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "RITES aims for double-digit revenue growth in FY27 and a ₹10,000 Cr order book.",
+     "text": "Company What management said When RITES Double-digit consolidated revenue growth in FY27; order book target ₹10,000 Cr; about one new order a day. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Government project spending and tender rules decide most of this group's work.",
+     "text": "Rule What it does Source Railways Railway projects and spending. Ministry of Railways Procurement Central public tenders. Central Public Procurement Portal Industrial output Monthly IIP. MoSPI Construction Core industries. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower government spending, tender competition and milestone delays would show first.",
+     "text": "Risk The number that would show it early Government spending Orders Competition Fees Milestone delays Revenue Exports Lumpy income"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget, with railway spending, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did RITES do in Jul–Sep 2026? Revenue +1.5% to ₹557 Cr; profit −11% to ₹97 Cr. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. What is an order book? Work won but not yet billed."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Railways MoSPI : IIP, October 2026 RITES results and call for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

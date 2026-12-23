@@ -1,0 +1,554 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--multi-utilities",
+ "path": "/learn/sectors/utilities/other-utilities/multi-utilities",
+ "title": "Multi Utilities",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "Multi Utilities is one listed company, Rajesh Power Services, a power transmission and distribution contractor: what it builds and for whom, its half-year results, order book, returns, valuation and the gaps in FinLit's data.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-utilities--other-utilities--multi-utilities.json",
+ "type": "full",
+ "questions": [
+  "Which companies are in Multi Utilities?",
+  "How did Rajesh Power Services do in Apr–Sep 2026?",
+  "Why does FinLit show no quarterly results for this sub-industry?"
+ ],
+ "standard": 2,
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Multi Utilities is one listed company, <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a>, worth ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; its revenue rose 46% to ₹929 Cr in Apr–Sep 2026 and its share price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year.",
+   "body_html": "<p><b>What FinLit's data hold, and what they do not.</b> This sub-industry is one listed company. FinLit holds its market value, price returns and screener ratios (P/B, ROE, ROCE, debt to equity, operating margin, sales and profit growth, dividend yield) of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit's stored data hold no quarterly results for Rajesh Power Services, so it is counted in the sub-industry but there are no quarter sums, five-quarter tables, five-year tables or results comparisons, and no P/E on the report's basis (market value over the last four quarters' profit attributable to shareholders). The company reports every six months, not every quarter. Its Apr–Sep 2026 figures below are those it reported, as carried in FinLit's Quick view of 11 Dec 2026. Its own filings, read for this report, give what the company does, its customers, its subsidiaries and its management's statements; figures from those filings that FinLit's data do not yet hold are left out and named as gaps where they matter: the company's yearly results, the split of its order book, its cash-flow amounts and receivable days, its capital spending, the shares of materials, staff and depreciation in its revenue, and its shareholding in per cent (these wait for FinLit's balance-sheet and cash-flow data). FinLit also holds no official size of the T&amp;D contracting market, no GST or customs rates for this work, no insider-trading records and no BRSR measures; no unlisted player of note was found.</p><ul><li><b>One company.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Multi Utilities: <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a>, worth ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:544291:share_of_value_pct:1\">100.0</span>% of the sub-industry's value. Its own filings describe it as an engineering, procurement and construction (EPC) contractor for power transmission and distribution.</li><li><b>Half-year results.</b> Revenue rose 46% to ₹929 Cr in Apr–Sep 2026 on a year earlier and profit rose 35% to ₹79.2 Cr, as the company reported (its results of 2 Nov 2026, carried in FinLit's Quick view of 11 Dec 2026).</li><li><b>Order book.</b> The company put its order book at about ₹4,000 Cr in November 2026, most of it in Gujarat; management expects the share of orders from other states to rise towards about 20% (results call, 2 Nov 2026).</li><li><b>Returns on capital.</b> FinLit's screener figures of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> give a return on equity of 40.3%, a return on capital employed of 49.6% and an operating margin of 11.9%, with debt at 0.31× equity.</li><li><b>Growth.</b> Sales grew at a compound 47.0% a year and profit at 53.4% a year on FinLit's screener figures of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</li><li><b>Price.</b> The shares trade at <span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>× book value with a dividend yield of <span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>%; they moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year, <span class=\"lv\" data-lv=\"c:544291:ret_6m:1s\">−15.5</span>% over six months and <span class=\"lv\" data-lv=\"c:544291:ret_3m:1s\">−3.4</span>% over three months, and stand <span class=\"lv\" data-lv=\"c:544291:pct_from_high:1\">41.2</span>% below their 52-week high (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</li><li><b>Foreign investors.</b> FPIs, NSDL reports, sold a net ₹135 Cr of shares in the Utilities sector as a whole from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 fortnight and selling in 5; these are the sector's figures, not this sub-industry's.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 516
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "One listed company, <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a>, worth ₹1,316 Cr (prices of 21 Dec 2026), makes up Multi Utilities; it builds substations, cables and lines for power companies, mostly in Gujarat.",
+   "body_html": "<p><b>What NSE's label means here.</b> Multi Utilities is one of the basic industries NSE uses inside the Other Utilities industry of the Utilities sector. FinLit follows NSE's classification table (NSE Indices, July 2023) without changing it, and that table places one listed company here. The name suggests a company that supplies more than one utility service, such as power, water and gas. The one company in it does something narrower and different: it does not own a utility or sell power, water or gas to customers. It builds and maintains the networks that power utilities own. Readers who want the businesses that sell electricity will find them in FinLit's power reports; this report is about the one company NSE places here, as its filings describe it.</p><p><b>What the company does.</b> <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a> calls itself a turnkey EPC company in power transmission and distribution (T&amp;D), established in 1971 and based in Ahmedabad, in its annual report for FY26. It builds substations, both air-insulated (AIS) and gas-insulated (GIS), lays extra-high-voltage (EHV) underground cables and builds transmission lines, and builds and converts distribution networks for state distribution companies (discoms), including turning overhead lines into underground ones in Gujarat's cities. It also runs operations and maintenance contracts for discoms, covering whole areas of a city, and offers design, consultancy and cable testing. Its results for Apr–Sep 2026 state that it has one reportable segment, EPC, and that all its revenue comes from projects in India.</p><p><b>Who the customers are.</b> The annual report names state transmission and distribution utilities, private discoms and industrial companies among its customers: GETCO (Gujarat's state transmission company), RRVPNL (Rajasthan's), Torrent Power, GIFT City, and industrial clients such as Grasim, IOCL, SRF, UPL, Saint-Gobain and NDDB. FinLit's Quick view of 11 Dec 2026 describes it as a contractor that builds substations and lines for state transmission and distribution companies, mostly in Gujarat.</p><p><b>The value chain.</b> Power reaches users in three steps: power stations generate it, transmission companies carry it at high voltage over long distances, and distribution companies take it the last mile to homes and businesses. Each step needs lines, cables and substations. The utilities that own these networks plan the work, invite tenders and pay for it; contractors such as Rajesh Power design the job, purchase the equipment and materials from makers of cables, transformers and switchgear, build it and hand it over. After handover some utilities hire the same contractors to maintain the network. The contractor's money therefore comes from the utilities' spending on their networks, not from the price of electricity.</p><p><b>Shape and concentration.</b> With one company, the sub-industry's value is that company's value: ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, so the top company holds <span class=\"lv\" data-lv=\"c:544291:share_of_value_pct:1\">100.0</span>% of it. The medians in FinLit's figures cover the companies worth ₹100 Cr or more, here that one company, so each median is its own figure. There is no split below this level: a basic industry is NSE's lowest level.</p><p><b>Where this report sits.</b> The Other Utilities industry holds the Utilities sector's water, waste and other utility companies, and FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/utilities?view=full\">Utilities deep report</a> compares its parts; Multi Utilities, at ₹1,316 Cr (prices of 21 Dec 2026), is one of them. The companies that build and own power networks at a larger scale are in the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-transmission?view=full\">Power Transmission</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-distribution\">Power Distribution</a> reports, the customers whose spending this company depends on.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td>1</td><td>21 Dec 2026</td><td>Rajesh Power Services only</td></tr><tr><td>Market value</td><td>₹1,316 Cr</td><td>21 Dec 2026</td><td>The whole sub-industry's value</td></tr><tr><td>Revenue, half year</td><td>₹929 Cr (+46%)</td><td>Apr–Sep 2026</td><td>As the company reported</td></tr><tr><td>Profit, half year</td><td>₹79.2 Cr (+35%)</td><td>Apr–Sep 2026</td><td>As the company reported</td></tr><tr><td>Order book</td><td>About ₹4,000 Cr</td><td>Nov 2026</td><td>Work still to be done</td></tr><tr><td>Capital goods output (IIP)</td><td>+22.5%</td><td>Oct 2026</td><td>Equipment demand in the economy (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 562
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The company's order book of about ₹4,000 Cr (November 2026) is mostly in Gujarat; capital goods output rose 22.5% in October 2026 (MoSPI). FinLit holds no official size of the T&D contracting market.",
+   "body_html": "<p>For a T&amp;D contractor, demand means the work utilities put out to tender: new substations, new lines and cables, and the upgrading of old networks. It does not rise and fall with electricity use from month to month, but with the utilities' spending plans, which follow power demand, government schemes and their own finances over years.</p><p><b>The order book.</b> The best measure of demand for one contractor is its order book, the value of contracts won but not yet executed. Rajesh Power put its order book at about ₹4,000 Cr in November 2026 (FinLit's Quick view of 11 Dec 2026, from the company's results announcement). Against revenue of ₹929 Cr in Apr–Sep 2026, that is work equal to a little over four half-years at that pace, a ratio of figures this report works out and not a forecast of how fast the orders will be executed.</p><p><b>Where the orders come from.</b> Most of the orders are in Gujarat, and management expects other states to rise to about a fifth of them, towards about 20% (results call, 2 Nov 2026). The annual report for FY26 says the company is registered as a Class AA electrical contractor in Gujarat, Class A in Rajasthan and Madhya Pradesh, and approved in Maharashtra and Karnataka. Its orders come from two kinds of buyer, which the annual report describes: distribution work for government and private discoms, including schemes such as the Revamped Distribution Sector Scheme (RDSS) and maintenance contracts, and transmission work for state transmission utilities and industrial companies needing EHV connections. The annual report gives the split between the two; FinLit's data do not hold it yet, so it is not quoted here.</p><p><b>The economy behind it.</b> Two official series in FinLit's Quick view point to the spending around this business. Capital goods output in the Index of Industrial Production rose 22.5% in October 2026 on a year earlier (MoSPI), and steel output among the core industries rose 7.3% (Office of the Economic Adviser). Neither measures this company's market; they show that equipment and materials production was growing in the economy the company buys from and builds for.</p><p><b>Market size, as the official figures show it.</b> FinLit does not hold an official figure for the size of India's T&amp;D contracting market or for the utilities' total spending, so no market size or share is given; the Ministry of Power's site could not be read on 21 Dec 2026. The Central Electricity Authority (CEA) does publish the work finished each month. In March 2026, the last month of FY26, substations of 220 kV and above with a capacity of 21,605 MVA were commissioned or made ready across India: 12,500 MVA by central-sector agencies, 7,605 MVA by state-sector agencies and 1,500 MVA by private ones (CEA, via the National Power Portal). GETCO, Gujarat's state transmission company and one of the company's named customers, is among the state-sector agencies on that list, mostly with augmentations of existing substations. These figures measure the transmission work utilities finished, not what contractors earned for it, and they leave out distribution work, which the annual report for FY26 shows to be most of this company's order book.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Substations of 220 kV and above commissioned in March 2026 (CEA)</caption><thead><tr><th>Sector</th><th class=\"kd-r\">Capacity MVA</th></tr></thead><tbody><tr><td>Central sector</td><td class=\"kd-r\">12,500</td></tr><tr><td>State sector</td><td class=\"kd-r\">7,605</td></tr><tr><td>Private sector</td><td class=\"kd-r\">1,500</td></tr><tr><td>Total</td><td class=\"kd-r\">21,605</td></tr></tbody></table></div><p><b>Capacity.</b> A contractor's capacity is its people, equipment and the number of sites it can run at once, not a plant. The company's filings describe its execution record in kilometres of cable and numbers of substations, but FinLit's data do not hold those figures, so capacity and its use are not measured here.</p><p><b>Exports.</b> The company's results for Apr–Sep 2026 state that all its revenue comes from EPC projects in India's domestic market. It incorporated a wholly owned subsidiary in New Zealand in August 2026 (its filing of that month), but its results so far show no revenue from outside India.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>Rajesh Power revenue</td><td>₹929 Cr (+46%)</td><td>Apr–Sep 2026</td><td>Execution of orders</td></tr><tr><td>Rajesh Power order book</td><td>About ₹4,000 Cr</td><td>Nov 2026</td><td>Work to come</td></tr><tr><td>Orders outside Gujarat</td><td>Towards about 20% (expected)</td><td>Results call, 2 Nov 2026</td><td>How concentrated the orders are</td></tr><tr><td>Capital goods output (IIP)</td><td>+22.5%</td><td>Oct 2026</td><td>Equipment production (MoSPI)</td></tr><tr><td>Steel output (core industries)</td><td>+7.3%</td><td>Oct 2026</td><td>A main material (Office of the Economic Adviser)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 626
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A T&D contractor earns on fixed-price contracts paid in stages; Rajesh Power reported ₹929 Cr of revenue and ₹79.2 Cr of profit in Apr–Sep 2026, and FinLit's screener puts its operating margin at 11.9%.",
+   "body_html": "<p><b>How the money comes in.</b> A contractor wins a contract, usually through a tender, at a price fixed for the whole job. The utility pays in stages as work is done and certified, so revenue is recognised as the project progresses, not when it is handed over. FinLit's Quick view sums the model in four parts: contracts (substations and lines for utilities), stage payments (paid as work is done), materials (the largest cost) and collections (state utilities can pay late).</p><p><b>How the money goes out.</b> Most of the price goes on materials and equipment: cables, conductors, transformers, switchgear and steel structures, bought from their makers, and on the subcontractors and staff who build on site. What is left after these operating costs is the operating profit. Because the price is fixed when the contract is signed, a rise in material costs during the job narrows the margin unless the contract has a clause that passes it on; FinLit does not hold the terms of the company's contracts.</p><p><b>Where the cash sits.</b> A contractor pays its suppliers and workers before the utility pays it, and utilities often keep back a part of each bill until the work is finished. So profit turns into cash with a delay, and the money tied up in bills not yet paid can be large. This is why the Quick view says collecting cash on time matters as much as winning orders, and why management set positive cash flow for the year as an aim (results call, 2 Nov 2026).</p><p><b>A worked example: Rajesh Power's Apr–Sep 2026.</b> FinLit holds no quarterly or half-yearly results for the company, so the worked example uses what the company reported, as carried in FinLit's Quick view. Revenue was ₹929 Cr, 46% more than in Apr–Sep 2025. Profit was ₹79.2 Cr, 35% more. Profit grew more slowly than revenue, so the profit kept from each rupee of revenue was lower than a year earlier; the company's figures as FinLit holds them do not split the change into material costs, staff, interest or tax, so no cause is given. The profit here is the company's own reported profit; FinLit's usual basis, net profit attributable to shareholders, needs its stored results, which it does not hold for this company. On FinLit's screener figures of 21 Dec 2026, its operating margin, operating profit before interest, depreciation, other income and tax as a share of revenue, is 11.9%.</p><p><b>Returns on capital.</b> A contractor needs little fixed capital compared with a utility, because it owns equipment and offices but not the networks it builds. That is why its returns on capital can be high while its margins are modest. FinLit's screener puts Rajesh Power's return on equity at 40.3% and its return on capital employed at 49.6% (21 Dec 2026). The money it needs is mostly working capital, which the balance sheet section covers.</p><p><b>Unit economics: a gap.</b> A contractor's unit measures are revenue per kilometre of cable or per substation, or margin per contract. The company's filings give its cumulative record in kilometres and substations, but not revenue per unit, and FinLit's data hold neither, so unit economics are not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rajesh Power Services: from revenue to profit (as reported)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Apr–Sep 2026</th><th class=\"kd-r\">Change on a year earlier</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹929 Cr</td><td class=\"kd-r\">+46%</td></tr><tr><td>Profit (as the company reported)</td><td class=\"kd-r\">₹79.2 Cr</td><td class=\"kd-r\">+35%</td></tr><tr><td>Operating margin (FinLit screener, 21 Dec 2026)</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 526
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "FinLit's stored data hold no quarterly results for Rajesh Power Services, so there is no Jul–Sep 2026 quarter sum; the company reports half-yearly, and its Apr–Sep 2026 revenue rose 46% to ₹929 Cr.",
+   "body_html": "<p><b>No quarter sums.</b> FinLit's stored data hold no quarterly results for Rajesh Power Services, so it is counted among the companies but is not in the quarter sums, the five-quarter tables or the results comparisons. With it being the sub-industry's only company, there is no Jul–Sep 2026 quarter for the sub-industry at all. The reason is the company's reporting: it reports every six months, not every quarter, so its latest figures cover Apr–Sep 2026, which includes the Jul–Sep 2026 quarter but does not show it separately.</p><p><b>The half year instead.</b> The company's board approved its results for the half year to 30 Sep 2026 on 2 Nov 2026, and they are dated 3 Nov 2026 in FinLit's Quick view. Revenue rose 46% to ₹929 Cr on Apr–Sep 2025 and profit rose 35% to ₹79.2 Cr. The results were prepared under Indian Accounting Standards (Ind AS), reviewed by the audit committee, and give standalone and consolidated statements.</p><p><b>Who grew and who fell.</b> With one company there is no spread to show: revenue and profit rose at the one company in Apr–Sep 2026, as the company reported. No company in the sub-industry reported a loss.</p><p><b>Seasonality: a gap.</b> Construction work in India usually slows in the monsoon months and speeds up before the financial year ends in March, but FinLit has no quarterly results for this company to show whether its revenue follows that pattern, so seasonality is not measured. In its results call of April 2026 (the call on its Oct 2025–Mar 2026 half), management said its receivables at the year's end were higher because billing in March was very high, and that no customer was delaying payment.</p><p><b>Management's own words.</b> At the results call of 2 Nov 2026, as FinLit's Quick view carries it, management said it was targeting positive cash flow for the year and expected the share of orders from outside Gujarat to rise towards about 20%. The Quick view notes that FinLit reports these statements and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What FinLit holds for the latest period</caption><thead><tr><th>Item</th><th>Held</th><th>Note</th></tr></thead><tbody><tr><td>Jul–Sep 2026 quarter results</td><td>No</td><td>The company reports half-yearly</td></tr><tr><td>Apr–Sep 2026 half-year results</td><td>As reported</td><td>Revenue ₹929 Cr (+46%); profit ₹79.2 Cr (+35%)</td></tr><tr><td>Quarter sums for the sub-industry</td><td>No</td><td>No stored quarterly results</td></tr><tr><td>Market value and ratios</td><td>Yes</td><td>FinLit screener, 21 Dec 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 332
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a> is the only listed company (₹1,316 Cr, prices of 21 Dec 2026), with a return on equity of 40.3% and debt at 0.31× equity on FinLit's screener figures.",
+   "body_html": "<p><b>The listed company.</b> <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a> is worth ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. On FinLit's screener figures of the same date its return on equity (ROE, net profit over shareholders' funds) is 40.3%, its return on capital employed (ROCE, operating profit before interest and tax over all the capital used) 49.6%, its operating margin 11.9% and its debt 0.31× its equity. Its sales grew at a compound 47.0% a year and its profit at 53.4% a year on the same figures.</p><p><b>No P/E on the report's basis.</b> FinLit's deep reports quote one P/E, the market value over the last four quarters' profit attributable to shareholders. FinLit's stored data hold no quarters for this company, so that P/E cannot be worked out and none is given; the screener's stored P/E comes from a data provider on its own basis and date and is not quoted.</p><p><b>Listed peers elsewhere.</b> Other listed T&amp;D contractors are classed by NSE in other industries, such as construction and electrical equipment, so they are not in this sub-industry and are not compared here; a comparison across classifications would mix groups FinLit keeps apart.</p><p><b>Unlisted players.</b> None of note in this sub-industry with figures from a source this report may use. No unlisted company supplying several utility services was found with published figures, and the unlisted T&amp;D contractors that compete with Rajesh Power for tenders publish their figures mainly through rating rationales, which could not be read for this report on 21 Dec 2026. The company's own associate, HKRP Innovations, a technology company, and its subsidiaries are inside its group and are not separate players.</p><p><b>Market-share moves.</b> With one listed company and no official market total, no share of the market and no change in share can be shown.</p><p>No company worth ₹10,000 Cr or more is in this sub-industry, so there is no table of the next largest companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Sales growth %</th><th class=\"kd-r\">1 year %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span></td><td class=\"kd-r\">40.3</td><td class=\"kd-r\">49.6</td><td class=\"kd-r\">11.9</td><td class=\"kd-r\">0.31</td><td class=\"kd-r\">47.0</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 315
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Rajesh Power's operating margin is 11.9% on FinLit's screener figures of 21 Dec 2026; in Apr–Sep 2026 its profit rose 35% against revenue growth of 46%, as reported.",
+   "body_html": "<p><b>Five quarters and five years: a gap.</b> FinLit's stored data hold no quarterly or yearly results for Rajesh Power Services, so this report cannot show five quarters of operating margin or five years of revenue and margins. The company's annual reports and half-year results on its own website give those figures; FinLit's data do not yet hold them, so they are not quoted.</p><p><b>What FinLit holds.</b> The screener's operating margin of 11.9% (21 Dec 2026) is a trailing figure: operating profit before interest, depreciation, other income and tax, as a share of revenue. In Apr–Sep 2026 profit grew 35% while revenue grew 46%, as the company reported, so profit grew more slowly than revenue in that half year; the figures held do not say why, so no cause is named.</p><p><b>Inputs.</b> The main inputs are materials: cables, conductors, transformers, switchgear and steel structures. FinLit's Quick view names materials as the largest cost. Steel output rose 7.3% in October 2026 (Office of the Economic Adviser), a measure of supply, not of price; FinLit's sources for this report give no price series for copper, aluminium or cable, so input costs are not tracked against the margin here.</p><p><b>Pricing power, as the model shows it.</b> A contractor that wins work through tenders does not set its price alone: the lowest qualified bid usually wins. Its margin depends on how it bids and how well it executes, and on whether its contracts let it pass on material price rises. The screener's operating margin of 11.9% is what that left on a trailing basis; FinLit holds no history of the margin to show how it moved when costs rose.</p><p><b>Entry barriers.</b> What keeps a new contractor out is mostly track record and registration. Utilities' tenders ask for past work of similar size and voltage, and states register electrical contractors by class. The company was established in 1971; its annual report for FY26 says it is a Class AA contractor in Gujarat and Class A in Rajasthan and Madhya Pradesh. Working capital is the other barrier: a contractor must fund materials and wages before it is paid. The capital it needs is modest beside a utility's, which the ROCE of 49.6% reflects.</p><p><b>Energy, labour and other costs.</b> FinLit's data do not split the company's costs, but its standalone statement of profit and loss for FY26 in the annual report does, in words: materials consumed are by far its largest cost, employee benefits a small part, and depreciation smaller still, the cost structure of a contractor that buys most of what it installs and owns little plant. Finance costs were lower in FY26 than in FY25 even as revenue grew. The rupee amounts and the exact shares of revenue are in the annual report and wait for FinLit's balance-sheet and cash-flow data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Margins and growth FinLit holds</caption><thead><tr><th>Measure</th><th>Figure</th><th>Period or basis</th></tr></thead><tbody><tr><td>Operating margin</td><td>11.9%</td><td>FinLit screener, 21 Dec 2026 (trailing)</td></tr><tr><td>Revenue growth</td><td>+46%</td><td>Apr–Sep 2026, as reported</td></tr><tr><td>Profit growth</td><td>+35%</td><td>Apr–Sep 2026, as reported</td></tr><tr><td>Sales growth (compound, yearly)</td><td>47.0%</td><td>FinLit screener, 21 Dec 2026</td></tr><tr><td>Profit growth (compound, yearly)</td><td>53.4%</td><td>FinLit screener, 21 Dec 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 465
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Rajesh Power owes 0.31× its equity and earns a 49.6% return on capital employed on FinLit's screener figures of 21 Dec 2026; its order book was about ₹4,000 Cr in November 2026.",
+   "body_html": "<p><b>Debt.</b> FinLit's screener puts Rajesh Power's debt at 0.31× its shareholders' funds (21 Dec 2026). For a contractor, borrowing usually funds working capital, the materials and wages paid before the utility pays, rather than plant; bank guarantees given to utilities for bids and performance are a second call on its banks that does not show as debt. FinLit does not hold the guarantees.</p><p><b>Returns.</b> The return on capital employed is 49.6% and the return on equity 40.3% on the same figures. These high returns rest on little fixed capital; they also depend on how fast the company collects its bills, since slow collections raise the capital employed.</p><p><b>Working capital and cash.</b> FinLit's results data do not yet hold the company's cash-flow statements or receivable days, but its own statements show the direction. Its cash-flow statement for FY26 shows cash used in, not generated by, operating activities, as in FY25: the growth in work in progress and receivables took more cash than the year's profit brought in. In Apr–Sep 2026 the consolidated cash-flow statement in its half-year results shows operating activities generating cash, against cash used in Apr–Sep 2025. Management set positive cash flow for the year as a target (results call, 2 Nov 2026), and in April 2026 it explained higher year-end receivables by very high billing in March, saying no customer was delaying payment (results call transcript). The amounts are in the filings and not yet in FinLit's data, so receivable days are not worked out.</p><p><b>Capital spending.</b> FinLit holds no capital-spending figure for the company. Its consolidated cash-flow statement for Apr–Sep 2026 shows purchases of property, plant and equipment that were small beside the cash its operations generated in the half year, and its FY26 depreciation was small beside revenue, so the business needs little fixed capital; the exact amounts wait for FinLit's cash-flow data. In FY26 it entered battery energy storage (BESS) with a project in Gujarat for GUVNL, Gujarat's state power company, backed by a 12-year agreement, its annual report says; at the April 2026 call management said it did not plan to bid for more BESS projects as an owner, but to bid for BESS construction (EPC) work.</p><p><b>The sub-industry's own measures.</b> FinLit's aspect map lists capacity, generation, plant load factor and receivables days for power companies; for a T&amp;D contractor the measures that matter are the order book, order inflow, execution (revenue against the order book), the share of orders by state and receivable days. The Industry KPI registry does not read them for this sub-industry yet. Of them, FinLit holds the order book of about ₹4,000 Cr (November 2026) and the expected non-Gujarat share of about 20%; order inflow, receivable days and the state split are not read yet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns (FinLit screener, 21 Dec 2026)</caption><thead><tr><th>Measure</th><th>Figure</th><th>What it means</th></tr></thead><tbody><tr><td>Debt / equity</td><td>0.31×</td><td>Borrowing against shareholders' funds</td></tr><tr><td>Return on equity</td><td>40.3%</td><td>Profit over shareholders' funds</td></tr><tr><td>Return on capital employed</td><td>49.6%</td><td>Operating profit before interest and tax over all capital</td></tr><tr><td>Dividend yield</td><td><span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>%</td><td>Last year's dividends over the share price</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The contractor's measures</caption><thead><tr><th>Measure</th><th>Rajesh Power Services</th><th>Period</th></tr></thead><tbody><tr><td>Order book</td><td>About ₹4,000 Cr</td><td>Nov 2026</td></tr><tr><td>Orders outside Gujarat (expected)</td><td>Towards about 20%</td><td>Results call, 2 Nov 2026</td></tr><tr><td>Order inflow</td><td>Not read yet</td><td>–</td></tr><tr><td>Receivable days</td><td>Not read yet</td><td>–</td></tr><tr><td>Revenue, half year</td><td>₹929 Cr</td><td>Apr–Sep 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 456
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the company's work: utilities' spending on networks (order book about ₹4,000 Cr in November 2026), new states (towards about 20% of orders), new lines of work such as storage, and collections.",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds or the company's own filings state. None is a forecast.</p><h3>Utilities' spending on their networks</h3><p>The company is paid from the money state transmission and distribution companies spend on substations, cables and lines. Its order book of about ₹4,000 Cr in November 2026 is the measure of that spending reaching it. The annual report for FY26 says its distribution orders include work under the Revamped Distribution Sector Scheme (RDSS), a central scheme for discoms, and the conversion of overhead networks to underground ones in Ahmedabad, Vadodara, Surat, Rajkot, Vapi and GIFT City. Revenue grew 46% in Apr–Sep 2026, as reported, as those orders were executed.</p><h3>New states</h3><p>Most orders are in Gujarat. Management expects the share from other states to rise towards about 20% (results call, 2 Nov 2026), and the annual report lists its contractor registrations in Rajasthan, Madhya Pradesh, Maharashtra and Karnataka. In February 2026 it formed a joint venture, RPSL-VITS JV, with VITS Total Power Solutions to build a transmission line and line bays for East Central Railway's Danapur project, its filing of 12 Feb 2026 says, with Rajesh Power as the lead member. Wins outside Gujarat are the evidence the Quick view names for this question.</p><h3>New lines of work</h3><p>The company entered battery energy storage in FY26 with a project in Gujarat for GUVNL under a 12-year agreement (annual report for FY26); management said in April 2026 that its aim is BESS construction work, where the substation it knows is a large part of the job. It holds a minority stake in HKRP Innovations, a company that makes SCADA and Internet of Things (IoT) systems for power networks, an associate it describes as its smart-energy technology arm, and it formed a wholly owned subsidiary, Rajesh Power Projects, in February 2026 and another, Rajesh Power Services NZ, in New Zealand in August 2026 (its filings).</p><h3>Collections and the cycle</h3><p>Growth needs cash: each new order ties up working capital until the utility pays. Management's target of positive cash flow for the year (2 Nov 2026) is the measure to read beside the order book. FinLit holds no yearly results for the company, so how its revenue and margins moved through past downturns in utility spending is not shown. Its listing is recent enough that its share price record covers little more than a year, over which the price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 410
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Utilities' schemes and budgets set the work; the company files under SEBI's listing regulations of 2015 and reports half-yearly; the Union Budget on 1 Feb 2027 sets central spending.",
+   "body_html": "<p>A T&amp;D contractor is not regulated like a utility: no commission sets its prices. The rules that matter to it are those that shape its customers' spending and those that govern it as a listed company.</p><p><b>Schemes that fund the work.</b> The Revamped Distribution Sector Scheme (RDSS) funds state discoms' network upgrades; the scheme's guidelines, issued by REC, its nodal agency, and dated 22 Sep 2023, give an outlay of ₹3,03,758 Cr, with estimated gross budgetary support from the Central Government of ₹97,631 Cr; the guidelines' own record shows their first version in July 2021 while the date of the scheme's approval is not stated on that page. The company's annual report for FY26 says its distribution orders include RDSS contracts in Gujarat. FinLit's sources for this report give no later figure on the scheme's sanctions or progress, because the Ministry of Power's site could not be read on 21 Dec 2026.</p><p><b>Contractor registration.</b> States license electrical contractors by class, which sets the size of work a contractor may bid for; the company is Class AA in Gujarat and Class A in Rajasthan and Madhya Pradesh (annual report for FY26).</p><p><b>Listing rules.</b> As a listed company it discloses material events under Regulation 30 of SEBI's Listing Obligations and Disclosure Requirements Regulations of 2015 (as its filings of February and August 2026 on its joint venture and subsidiaries show), and files its results under Regulation 33 of the same regulations every six months; its latest, for the half year to 30 Sep 2026, were approved on 2 Nov 2026.</p><p><b>Accounting.</b> The company adopted Indian Accounting Standards (Ind AS) from 1 Apr 2025 according to its press release of April 2026, so figures before and after that date are on different bases.</p><p><b>Budget.</b> The Union Budget on 1 Feb 2027 sets central spending on power schemes (FinLit's Quick view).</p><p><b>Taxes: a gap.</b> The GST Council's answers of 3 Sep 2025 on its latest rate changes, read for this report, give no rate for works contracts on power networks, and FinLit's sources give no customs duty on the equipment the company buys, so taxes are not covered.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape the company</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Revamped Distribution Sector Scheme (RDSS), funds of ₹3,03,758 Cr</td><td>Guidelines from July 2021; outlay per REC's guidelines of 22 Sep 2023</td><td>State discoms and their contractors</td></tr><tr><td>SEBI listing regulations (LODR), Regulations 30 and 33</td><td>2015</td><td>Rajesh Power's disclosures and half-yearly results</td></tr><tr><td>Ind AS adopted by the company</td><td>1 Apr 2025</td><td>How its accounts are prepared</td></tr><tr><td>State contractor registration</td><td>Annual report for FY26</td><td>The size of tenders it can bid for</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>Central power spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 354
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Rajesh Power trades at <span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>× book value with a dividend yield of <span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; its share price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year, and no P/E on the report's basis can be worked out.",
+   "body_html": "<p><b>The one valuation.</b> <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a> is worth ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its price to book value is <span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>× and its dividend yield, the last year's dividends over the share price, <span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>%. With one company worth ₹100 Cr or more, the sub-industry's medians are its own figures: the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">3.2</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>%, rounded to one decimal.</p><p><b>No P/E.</b> FinLit's one P/E basis is the market value over the last four quarters' profit attributable to shareholders. FinLit's stored data hold no quarters for this company, so no P/E on that basis exists and none is quoted, and the sub-industry has no median P/E.</p><p><b>Against its own returns and growth.</b> The price to book sits beside a return on equity of 40.3%, a return on capital employed of 49.6% and compound sales growth of 47.0% a year on FinLit's screener figures. FinLit describes these figures side by side and makes no judgement on them.</p><p><b>Price moves.</b> The share price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:544291:ret_6m:1s\">−15.5</span>% over six months and <span class=\"lv\" data-lv=\"c:544291:ret_3m:1s\">−3.4</span>% over three months, and stands <span class=\"lv\" data-lv=\"c:544291:pct_from_high:1\">41.2</span>% below its 52-week high; these are price changes without dividends. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> listed company with a price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell over the year, and the median one-year move is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−29.9</span>%.</p><p><b>Ownership.</b> FinLit's data hold no shareholding filing for this company yet. The company's own shareholding pattern at 30 Sep 2026 shows its holders in two groups, the promoter and promoter group and the public, and states that no promoter shares were pledged or otherwise encumbered; the holdings in per cent are in that filing and not yet in FinLit's data.</p><p><b>Insider and SAST disclosures.</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition records. The company's promoters filed their yearly declaration under Regulation 31(4) of SEBI's takeover regulations on 3 Apr 2025 and stated in it that they had made no encumbrance of their shares during the year to 31 Mar 2025; the company has a code under SEBI's insider-trading rules to regulate trading by insiders, its annual report for FY26 says.</p><p><b>Foreign flows.</b> NSDL reports foreign portfolio investors' (FPI) flows by sector only, so these are the figures of the whole Utilities sector, of which Multi Utilities is a part, never this company's own. FPIs sold a net ₹135 Cr of Utilities shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 fortnight and selling in 5, and their holdings fell by ₹504 Cr to ₹2,467 Cr, a fall that includes price moves. No official source reports domestic institutions' flows by sector.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rajesh Power's valuation and price moves (prices of 21 Dec 2026)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Figure</th></tr></thead><tbody><tr><td>Market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr</td></tr><tr><td>P/E (last four quarters)</td><td class=\"kd-r\">Not available: no stored results</td></tr><tr><td>Price to book</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>×</td></tr><tr><td>Dividend yield</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>%</td></tr><tr><td>1 year</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>%</td></tr><tr><td>6 months</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:ret_6m:1s\">−15.5</span>%</td></tr><tr><td>3 months</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:ret_3m:1s\">−3.4</span>%</td></tr><tr><td>Below 52-week high</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:pct_from_high:1\">41.2</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>FPI flows into the Utilities sector (NSDL)</caption><thead><tr><th>Fortnight</th><th class=\"kd-r\">Net investment ₹ Cr</th><th class=\"kd-r\">Holdings ₹ Cr</th></tr></thead><tbody><tr><td>1–15 Dec 2026</td><td class=\"kd-r\">−4</td><td class=\"kd-r\">2,467</td></tr><tr><td>16–30 Nov 2026</td><td class=\"kd-r\">−52</td><td class=\"kd-r\">2,443</td></tr><tr><td>1–15 Nov 2026</td><td class=\"kd-r\">+15</td><td class=\"kd-r\">2,823</td></tr><tr><td>16–31 Oct 2026</td><td class=\"kd-r\">−27</td><td class=\"kd-r\">2,529</td></tr><tr><td>1–15 Oct 2026</td><td class=\"kd-r\">−34</td><td class=\"kd-r\">2,725</td></tr><tr><td>16–30 Sep 2026</td><td class=\"kd-r\">−33</td><td class=\"kd-r\">2,971</td></tr><tr><td>All six fortnights</td><td class=\"kd-r\">−135</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 452
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Late payments, one-state concentration, material costs, execution and a short public record are the main risks; most of the company's order book of about ₹4,000 Cr is in Gujarat.",
+   "body_html": "<p>Each risk below names the figure that would show it early. With one company, Rajesh Power Services is the one exposed to each. None is a forecast.</p><h3>Late payments</h3><p>State utilities can pay late, FinLit's Quick view notes, and a contractor funds the work until it is paid. With revenue growing 46% in Apr–Sep 2026, more money is tied up in unpaid bills as the business grows. The company's debt is 0.31× its equity, so slow collections would show first in cash flow and borrowing. Management's target of positive cash flow for the year (2 Nov 2026) is the measure to read.</p><h3>One state</h3><p>Most of the order book of about ₹4,000 Cr is in Gujarat, and management expects other states only to rise towards about 20%. A slowdown in one state's utility spending, or a change in its tenders, would reach most of the company's work. The share of orders outside Gujarat is the figure that shows it.</p><h3>Material costs</h3><p>Materials are the largest cost and contracts are priced when they are won. A rise in cable, conductor or steel prices during a job would narrow the operating margin, 11.9% on FinLit's screener figures, unless the contract passes it on; FinLit holds neither the contract terms nor a material price series for this report.</p><h3>Execution</h3><p>Revenue depends on finishing jobs on time across many sites. A growing order book in new states and in new kinds of work, such as battery storage, stretches the people and suppliers that execute it. Revenue against the order book is the figure that shows execution.</p><h3>A short record and a thin market</h3><p>FinLit holds no quarterly or yearly results for the company and its share price record is short. The price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and stands <span class=\"lv\" data-lv=\"c:544291:pct_from_high:1\">41.2</span>% below its 52-week high, so its moves have been large. Readers have fewer figures to judge the company by than for a company with many years of quarterly results in FinLit's data.</p><p><b>Rates and currency.</b> Its annual report for FY26 shows no foreign exchange earnings and a small foreign exchange outgo for the year, so the rupee touches it little so far. Its bank borrowings carry floating rates, linked to Union Bank of India's external benchmark lending rate and, at HDFC Bank, to the repo rate, the annual report says, so a change in the RBI's rate reaches its interest cost; with debt at 0.31× equity, the effect is limited by the size of the borrowing. <b>ESG.</b> The annual report for FY26 carries no Business Responsibility and Sustainability Report (BRSR), and FinLit does not yet hold BRSR disclosures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 440
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Rajesh Power's Oct 2026–Mar 2027 results with its full-year accounts (by May 2027), new order wins outside Gujarat and the Union Budget on 1 Feb 2027 will show where the company is heading.",
+   "body_html": "<p>These are the numbers and dates to read; they are indicators, not forecasts. The next results are for the half year from Oct 2026 to Mar 2027, with the full-year accounts for FY27, due by May 2027 (FinLit's Quick view). They will show whether revenue kept growing and whether cash flow for the year turned positive, as management targeted. Order announcements show whether wins outside Gujarat lift that share towards about 20%. The Union Budget on 1 Feb 2027 sets central spending on power schemes. FinLit's own data will add the company's results and shareholding once its stored data hold them; the quarter sums of this report then fill.</p><p><b>What each indicator would show.</b> The full-year accounts bring the cash-flow statement, the one place where the gap between profit and cash shows, and the balance sheet's receivables; together they answer the question the Quick view puts first for a T&amp;D contractor, whether it collects as fast as it bills. The order book announced with the results, set against revenue, shows how many half-years of work are in hand; the about ₹4,000 Cr of November 2026 is the base to compare with. Monthly capital goods output from MoSPI, +22.5% in October 2026, and steel output from the Office of the Economic Adviser, +7.3%, show whether the economy's equipment and materials production keeps growing. NSDL's fortnightly sector figures show whether foreign investors keep selling Utilities shares, as they did in 5 of the 6 fortnights to 1–15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct 2026–Mar 2027 results and FY27 accounts</td><td>Revenue, profit, cash flow, order book</td><td>By May 2027</td></tr><tr><td>Order wins outside Gujarat</td><td>The state mix, towards about 20%</td><td>As announced</td></tr><tr><td>Union Budget</td><td>Central power spending</td><td>1 Feb 2027</td></tr><tr><td>Shareholding pattern</td><td>Promoter and public holdings</td><td>Each half year</td></tr><tr><td>Capital goods output (MoSPI)</td><td>Equipment demand in the economy</td><td>Monthly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 247
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a> (₹1,316 Cr, prices of 21 Dec 2026) is the only listed company; no unlisted player of note was found with figures from a source this report may use.",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, so every listed company has a snapshot. Market value and ratios are FinLit's of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are as the company reported them, since FinLit's stored data hold none.</p><h3>Rajesh Power Services</h3><p><b>What it does.</b> An EPC contractor in power transmission and distribution, established in 1971 and based in Ahmedabad, as its annual report for FY26 and its filings describe it. It builds AIS and GIS substations, EHV underground cables and transmission lines, and distribution networks for discoms, including overhead-to-underground conversion in Gujarat's cities; it runs area-based operations and maintenance contracts for discoms, and offers design, consultancy and cable testing. Its results describe one segment, EPC, with all revenue from India.</p><p><b>Its latest results.</b> Revenue rose 46% to ₹929 Cr and profit 35% to ₹79.2 Cr in Apr–Sep 2026 (results approved on 2 Nov 2026). Its order book was about ₹4,000 Cr in November 2026, mostly in Gujarat.</p><p><b>Its ratios.</b> Worth ₹<span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span> Cr (<span class=\"lv\" data-lv=\"c:544291:share_of_value_pct:1\">100.0</span>% of the sub-industry); P/B <span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>×, ROE 40.3%, ROCE 49.6%, operating margin 11.9%, debt/equity 0.31, dividend yield <span class=\"lv\" data-lv=\"c:544291:dividend_yield:2\">0.14</span>%; 1 year <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>%. No P/E on the report's basis, as FinLit holds no quarters of its results.</p><p><b>Its group.</b> It holds a minority stake in HKRP Innovations, an associate that makes SCADA and IoT systems for power networks; it formed the wholly owned Rajesh Power Projects in February 2026 and Rajesh Power Services NZ in New Zealand in August 2026, and leads the RPSL-VITS JV for a railway transmission line (filing of 12 Feb 2026). These entities are inside its group, not separate players.</p><p><b>How it works with its customers.</b> Its annual report describes three kinds of work. For state transmission utilities and industrial companies it builds EHV substations, GIS and AIS, and underground cable links, taking a job from route survey and design through purchase, civil works, laying, jointing and commissioning, including crossings of rivers and highways by horizontal directional drilling. For discoms it builds and upgrades distribution networks, including the conversion of overhead lines to underground cables in Ahmedabad, Vadodara, Surat, Rajkot, Vapi and GIFT City, some of it under the RDSS. And for discoms it runs area-based operations and maintenance contracts, a model it says it began, in Ahmedabad, Gandhinagar and Mumbai, which bring recurring work after a network is built. Its named customers include GETCO, RRVPNL, Torrent Power, GIFT City, Grasim, IOCL, SRF, UPL, Saint-Gobain and NDDB.</p><p><b>Its accounts.</b> The company adopted Ind AS from 1 Apr 2025 according to its press release of April 2026, and it reports standalone and consolidated results every six months under SEBI's listing regulations. Its FY25 figures were the first on a consolidated basis, the same release explains, because HKRP Innovations, earlier a limited liability partnership in which it was a partner, became a public limited company in July 2024. Its results for Apr–Sep 2026 report one segment, EPC, and revenue only from India. The Managing Director is Kurang Panchal, who signs its annual report's message.</p><p><b>What management has said.</b> At the results call of 2 Nov 2026 management targeted positive cash flow for the year and a rising share of orders outside Gujarat, towards about 20% (FinLit's Quick view). At the April 2026 call it said higher year-end receivables came from heavy billing in March with no payment delays, that it would not bid for more battery storage projects as an owner but would bid for battery storage construction work, and that it expected that work to earn margins like its transmission work, because much of a battery storage site is a substation. These are the company's statements, which FinLit reports without forecasting.</p><p><b>What it says about itself.</b> The annual report for FY26 describes the company as one of India's largest turnkey EPC providers of medium-voltage covered conductor (MVCC) networks, overhead lines with insulated conductors that discoms use to cut faults and power theft, and as one of Gujarat's largest providers of EHV underground cable networks. It says that over the last three financial years most of its projects were completed and commissioned ahead of their scheduled dates. These are the company's own claims; FinLit holds no official ranking of contractors to test them against.</p><p><b>Where it may bid.</b> Its registrations set the size of tender it can bid for in each state: it is a Class AA electrical contractor in Gujarat, Class A in Rajasthan and Madhya Pradesh, and an approved contractor in Maharashtra and Karnataka (annual report for FY26). Its registered office is in Navrangpura, Ahmedabad, as its filings state, and Gujarat's utilities remain the source of most of its orders.</p><p><b>Its new work.</b> Battery storage is the newest line: a project in Gujarat for GUVNL, Gujarat's state power company, backed by a 12-year agreement, which the annual report calls its entry into utility-scale storage. Outside Gujarat, its joint venture with VITS Total Power Solutions, in which it is the lead member, is to design, supply, erect and commission a transmission line and line bays for East Central Railway's Danapur project (filing of 12 Feb 2026). Its New Zealand subsidiary was incorporated in August 2026; the filing names it but gives no business figures, and FinLit holds none.</p><p><b>Its owners.</b> Its shareholding pattern at 30 Sep 2026 shows the promoter and promoter group and the public as its holders and no promoter shares pledged or encumbered; FinLit's data do not hold the holdings in per cent yet.</p><p><b>What stands out.</b> High returns on modest capital, fast reported growth and a heavy reliance on one state's utilities; and a short record in FinLit's data, with no stored results yet. <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services company report</a></p><h3>Unlisted players</h3><p>None of note. No unlisted company supplying several utility services was found with figures from a source this report may use, and the unlisted T&amp;D contractors that compete for the same tenders publish their figures mainly through rating rationales, which could not be read for this report on 21 Dec 2026. The sub-industry has 15 or fewer companies, so there are no mid-size companies beyond the top 15 to name.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th>Revenue, Apr–Sep 2026</th><th>Profit, Apr–Sep 2026</th><th>What it does</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544291:market_cap:0g\">1,316</span></td><td>₹929 Cr (+46%)</td><td>₹79.2 Cr (+35%)</td><td>Power T&amp;D EPC contractor</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1013
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Rajesh Power's revenue rose 46% to ₹929 Cr in Apr–Sep 2026; eight common questions on the sub-industry's one company, its business, results and valuation.",
+   "body_html": "<details><summary>Which companies are in Multi Utilities?</summary><p>One listed company, <a class=\"kd-lk2\" href=\"/stocks/544291\">Rajesh Power Services</a>, worth ₹1,316 Cr (prices of 21 Dec 2026). NSE's classification places it here; its filings describe it as a contractor that builds power substations, cables and lines, not a utility selling power, water or gas.</p></details><details><summary>How did it do in the latest results?</summary><p>It reports every six months. In Apr–Sep 2026 its revenue rose 46% to ₹929 Cr and its profit 35% to ₹79.2 Cr, as it reported; FinLit's stored data hold no quarterly results for it, so there is no Jul–Sep 2026 quarter.</p></details><details><summary>How does the company make money?</summary><p>It wins fixed-price contracts from power utilities and industrial companies, usually by tender, and is paid in stages as work is done. Materials are its largest cost; its operating margin is 11.9% on FinLit's screener figures of 21 Dec 2026.</p></details><details><summary>How much work does it have, and where?</summary><p>Its order book was about ₹4,000 Cr in November 2026, mostly in Gujarat; management expects orders from other states to rise towards about 20% (results call, 2 Nov 2026).</p></details><details><summary>How much debt does it carry, and what does it earn on its capital?</summary><p>Debt is 0.31× equity, return on equity 40.3% and return on capital employed 49.6%, on FinLit's screener figures of 21 Dec 2026.</p></details><details><summary>What is its P/E and how has the share price moved?</summary><p>FinLit holds no quarters of its results, so no P/E on the report's basis exists. It trades at <span class=\"lv\" data-lv=\"c:544291:pb:2\">3.25</span>× book value; the price moved <span class=\"lv\" data-lv=\"c:544291:return_1y:1s\">−29.9</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p></details><details><summary>Are foreign investors buying the sector?</summary><p>NSDL reports only the Utilities sector as a whole: FPIs sold a net ₹135 Cr from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 fortnight and selling in 5.</p></details><details><summary>Which big companies here are not listed?</summary><p>None of note was found with figures from a source this report may use; the company's associate and subsidiaries are inside its own group.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 330
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from EPC and T&D to order book, operating margin and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Engineering, procurement and construction (EPC)</dt><dd>A contract under which one company designs a project, buys its equipment and builds it, handing over a finished asset.</dd><dt>Transmission and distribution (T&amp;D)</dt><dd>The networks that carry power: high-voltage transmission over long distances, and distribution over the last mile to users.</dd><dt>Substation (AIS and GIS)</dt><dd>A site that changes the voltage of power; air-insulated (AIS) ones use open-air equipment, gas-insulated (GIS) ones compact sealed equipment.</dd><dt>Extra high voltage (EHV)</dt><dd>The highest voltages used to carry power, in lines and underground cables between substations.</dd><dt>Discom</dt><dd>A distribution company, which supplies power to homes and businesses in its area.</dd><dt>Order book</dt><dd>The value of contracts won but not yet carried out: work still to come.</dd><dt>Battery energy storage system (BESS)</dt><dd>Batteries connected to the grid that store power and release it when needed.</dd><dt>Operating margin</dt><dd>Operating profit (revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest and tax over all the capital a company uses, debt and equity together.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet.</dd><dt>Foreign portfolio investor (FPI)</dt><dd>A foreign fund or investor buying listed Indian shares; NSDL reports their flows by sector.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 213
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the one listed company, which has no stored quarterly results; its Apr–Sep 2026 results are as it reported them, and its filings were read on 21 Dec 2026.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Multi Utilities, in FinLit's data of 21 Dec 2026: Rajesh Power Services (BSE 544291). Its market value, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. ROE, ROCE, debt to equity, operating margin and sales and profit growth are FinLit's screener figures of the same date. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here that one company, so each median equals its figure. No company sits inside another's results and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>Companies without stored results.</b> FinLit's stored data hold no quarterly results for Rajesh Power Services, so it is counted among the companies but is not in the quarter sums, the five-quarter tables or the results comparisons; with it the only company, the sub-industry has no Jul–Sep 2026 quarter sum. The company reports half-yearly.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. FinLit's net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on; FinLit holds no such figure for this company, so its Apr–Sep 2026 profit is the company's own reported figure, as carried in FinLit's Quick view of 11 Dec 2026.</p><p><b>P/E.</b> FinLit's P/E is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations. With no stored quarters it cannot be worked out for this company, so no P/E and no median P/E are given; the screener's stored P/E is a data provider's own and is not quoted.</p><p><b>Company filings.</b> What the company does, its customers, registrations, subsidiaries, joint venture, accounting basis, segment and shareholding categories are from its own documents on its website, read on 21 Dec 2026, and are given as its statements. Figures in those documents that FinLit's data do not yet hold (yearly results, the order book split, cash flow, shareholding percentages) are not quoted and are named as gaps. The Ministry of Power's site could not be read on 21 Dec 2026; the official figures used are CEA's substations commissioned in March 2026 and the RDSS outlay from REC's scheme guidelines, held in the sub-industry's file of official totals.</p><p><b>Unlisted players.</b> None of note, so the sub-industry's unlisted file holds official totals only: no unlisted multi-utility company was found with figures from an allowed source, and the unlisted T&amp;D contractors' figures are in rating rationales that could not be read on 21 Dec 2026.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Annual-Report-Rajesh-Power-2025-26-Final.pdf\">Rajesh Power Services, annual report for FY26</a> (published 2026; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Unaudited%20Financial%20Results%20for%20half%20year%20ended%20on%2030.09.2026.pdf\">Rajesh Power Services, results for the half year ended 30 Sep 2026</a> (approved 2 Nov 2026; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Share%20Holding%20Pattern%20_%2030.09.2026.pdf\">Rajesh Power Services, shareholding pattern at 30 Sep 2026</a> (read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Transcription-H2FY26-Earnings-Call-on-23.04.2026.pdf\">Rajesh Power Services, results call transcript, April 2026</a> and <a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Press-Release-H2FY26-RPSL.pdf\">press release, April 2026</a> (read 21 Dec 2026)</li><li>Company filings on its joint venture (<a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/20260212_JV%20Intimation%20_RPSL%20and%20VITS.pdf\">12 Feb 2026</a>), its subsidiary Rajesh Power Projects (<a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/20260228_New%20Co%20Subsidairy%20_%20BSE%20Intimation_Comments_.pdf\">February 2026</a>) and its New Zealand subsidiary (<a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/New%20Foreign%20Subsidairy%20Company.pdf\">August 2026</a>) (read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf\">Central Electricity Authority, via the National Power Portal</a>: substations of 220 kV and above commissioned in March 2026 (as on 31 Mar 2026; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://ipds.gov.in/webappdocs/RDSS_Docs/RDSS_Guidelines_dt_22_Sep_2023.pdf\">REC (RDSS nodal agency), on the RDSS portal</a>: RDSS guidelines, page 7 (dated 22 Sep 2023; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf\">GST Council</a>: answers on its rate decisions (3 Sep 2025; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.rajeshpower.com/img/Regulation_31(4)_SAST_2025.pdf\">Rajesh Power Services, promoters' declaration under Regulation 31(4)</a> (3 Apr 2025; read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnights 16–30 Sep 2026 to 1–15 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: Index of Industrial Production, October 2026; <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: core industries, October 2026 (both as carried in FinLit's Quick view of 11 Dec 2026)</li><li>FinLit company data: market value, ratios and returns <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; FinLit's Quick view of 11 Dec 2026 for the company's Apr–Sep 2026 results, order book and statements</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company is profiled in full</li><li><b>Named mid-size companies</b>: The sub-industry has 15 or fewer companies (one listed company, with a full snapshot), so there are no companies beyond the top 15 to name</li><li><b>Organised against unorganised</b>: FinLit holds no official split of India's T&D contracting market between listed, unlisted and unorganised contractors, so the listed share is not worked out</li><li><b>Seasonality</b>: FinLit's stored data hold no quarterly results for Rajesh Power Services, which reports half-yearly, so the strong and weak quarters cannot be shown</li><li><b>Cyclicality and past cycles</b>: FinLit's stored data hold no yearly results for Rajesh Power Services, so how its revenue and margins moved through past downturns cannot be shown</li><li><b>Capacity and its use</b>: A contractor's capacity is its people, equipment and sites; the company's execution record is in its filings but not yet in FinLit's data</li><li><b>Unit economics</b>: Neither FinLit's data nor the company's filings read for this report give revenue or margin per kilometre, substation or contract</li><li><b>Margins over five years</b>: FinLit's stored data hold no yearly results for Rajesh Power Services, so five years of operating and net margins cannot be shown</li><li><b>Five quarters</b>: FinLit's stored data hold no quarterly results for Rajesh Power Services, which reports every six months, so there are no five quarters to show</li><li><b>Market-share moves</b>: With one listed company and no official market total, no share of revenue or value and no change in share can be shown</li><li><b>Unlisted and foreign-owned players</b>: None of note: no unlisted multi-utility company was found with figures from an allowed source, and the unlisted T&D contractors' figures are in rating rationales that could not be read on 21 Dec 2026</li><li><b>Taxes and duties</b>: The GST Council's answers of 3 Sep 2025 on its latest rate changes give no rate for works contracts on power networks, and FinLit's sources give no customs duty on the equipment the company buys</li><li><b>The world</b>: FinLit's sources for this report give no global price series for copper, aluminium or cable, and the company has no revenue abroad yet</li><li><b>Sustainability and ESG disclosures</b>: The company's annual report for FY26 carries no BRSR, and FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures</li><li><b>Product split within the industry</b>: The company's annual report splits its order book between transmission and distribution, but FinLit's data do not yet hold that split or a revenue split by product</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover this family yet, so no per-company table of five quarters of order book, inflow and receivable days can be shown</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1244
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It builds substations, both air-insulated (AIS) and gas-insulated (GIS)"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Power reaches users in three steps"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the top company"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Multi Utilities, at ₹1,316 Cr"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Half-year results."
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Most of the orders are in Gujarat, and management expects other states"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "state that all its revenue comes from EPC projects in India's domestic market"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue was ₹929 Cr, 46% more than in Apr–Sep 2025"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose 46% to ₹929 Cr on Apr–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "revenue and profit rose at the one company in Apr–Sep"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "At the results call of 2 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its return on equity"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Steel output rose 7.3% in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The screener's operating margin of 11.9% is what that left"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "a Class AA contractor in Gujarat"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "FinLit's screener puts Rajesh Power's debt at 0.31×"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "FinLit holds the order book of about ₹4,000 Cr"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "it formed a joint venture, RPSL-VITS JV"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "SCADA and Internet of Things (IoT) systems for power networks"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Regulation 30 of SEBI's Listing Obligations"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "give an outlay of ₹3,03,758 Cr"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Its price to book value is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "listed company with a price record"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "no promoter shares were pledged"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FPIs sold a net ₹135 Cr of Utilities shares"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Most of the order book of about ₹4,000 Cr is in Gujarat"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Union Budget on 1 Feb 2027 sets central spending"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "of the sub-industry); P/B"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company is profiled in full"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 15 or fewer companies (one listed company, with a full snapshot), so there are no companies beyond the top 15 to name"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official split of India's T&D contracting market between listed, unlisted and unorganised contractors, so the listed share is not worked out"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "substations of 220 kV and above with a capacity of 21,605 MVA"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "FinLit's stored data hold no quarterly results for Rajesh Power Services, which reports half-yearly, so the strong and weak quarters cannot be shown"
+  },
+  "cycles": {
+   "status": "no_data",
+   "reason": "FinLit's stored data hold no yearly results for Rajesh Power Services, so how its revenue and margins moved through past downturns cannot be shown"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "A contractor's capacity is its people, equipment and sites; the company's execution record is in its filings but not yet in FinLit's data"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "materials consumed are by far its largest cost"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "Neither FinLit's data nor the company's filings read for this report give revenue or margin per kilometre, substation or contract"
+  },
+  "margins_5y": {
+   "status": "no_data",
+   "reason": "FinLit's stored data hold no yearly results for Rajesh Power Services, so five years of operating and net margins cannot be shown"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "shows cash used in, not generated by, operating"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "shows purchases of property, plant and equipment"
+  },
+  "five_quarters": {
+   "status": "no_data",
+   "reason": "FinLit's stored data hold no quarterly results for Rajesh Power Services, which reports every six months, so there are no five quarters to show"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "With one listed company and no official market total, no share of revenue or value and no change in share can be shown"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "None of note: no unlisted multi-utility company was found with figures from an allowed source, and the unlisted T&D contractors' figures are in rating rationales that could not be read on 21 Dec 2026"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "they had made no encumbrance of their shares"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "The GST Council's answers of 3 Sep 2025 on its latest rate changes give no rate for works contracts on power networks, and FinLit's sources give no customs duty on the equipment the company buys"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no global price series for copper, aluminium or cable, and the company has no revenue abroad yet"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "shows no foreign exchange earnings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The company's annual report for FY26 carries no BRSR, and FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "The company's annual report splits its order book between transmission and distribution, but FinLit's data do not yet hold that split or a revenue split by product"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover this family yet, so no per-company table of five quarters of order book, inflow and receivable days can be shown"
+  }
+ }
+}
