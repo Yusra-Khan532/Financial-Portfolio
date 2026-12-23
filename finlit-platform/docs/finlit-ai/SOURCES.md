@@ -37,6 +37,19 @@ Every figure the fact builder emits can carry a `src`:
 - **Page (A14):** `frontend/src/learn/FigureSources.tsx` numbers each marked figure in a section, and lists its sources under the section as text:
   label, date, page, and a link where there is one. That covers phones (no hover) and screen readers.
 
+- **Filing marks when a deep report is served (A14, 22 Dec 2026, `backend/finlit/learn/sourcemarks.py`):** a statement figure the report wrote
+  without a mark gets one when its sentence names exactly one company of the report's group, exactly one period and the figure right after a
+  statement word (revenue, profit, margin, EBITDA ...), and FinLit stores that company's results filing for that exact period. The mark links
+  the exchange's own file (FinLit's kept copy `/filing/<id>/1` only when the filing history found the file gone, HTTP 404 or 410), and its label
+  is "<company>: check in the company's results for <period>, filed <date>" (no page: the figure's page is not known). The figure's text is never
+  changed; a figure already inside a mark or a live figure is left alone. The rules that keep a mark off another's figure (a group's total,
+  another company's possessive, the far end of a comparison or a range, a half-year, four quarters added up, a forecast) are in the module and
+  its tests (`tests/test_learn_890_sourcemarks.py`). Marks are added to the served text only (nothing is written to the report files), so a
+  filing that arrives later shows its mark with no rebuild; the work on the text is cached by the sections' own text, and the filings are read
+  in one query per report view. Any error serves the report unmarked (fail-open) and is counted at `GET /api/admin/learn/source-marks`.
+  A3-auto's new reports are served through the same path and get the same marks; a writer's own `sources.mark` comes first (a marked figure is
+  never marked again).
+
 ## The label
 `sources.label(src)`: "HDFC Bank, results for Jul–Sep 2026, 18 Oct 2026, page 5". It names the document and never says what to do.
 

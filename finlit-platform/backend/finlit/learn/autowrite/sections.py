@@ -422,7 +422,9 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                               aspects=("working_capital", "capex")))]
     ev: Dict[str, str] = {}
     if L:
-        fy = next((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")) if f.get("results_top") else None
+        # a fact file built before yearly results were stored (pig iron, insurance distributors: results_top without "years") has no
+        # year to name: the table says "last year" instead of stopping the whole report (StopIteration, found 22 Dec 2026)
+        fy = next(((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")), None)
         rows = []
         for x in L:
             s = x["symbol"]

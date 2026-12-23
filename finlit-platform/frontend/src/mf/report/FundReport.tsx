@@ -17,7 +17,7 @@ import { categoryShort, etfAddress, navFull, navText, rememberName } from "../..
 import { displayName } from "../../lib/displayName";
 import { useFundWishlist, WISH_MAX } from "../../lib/fundWishlist";
 import { croreOfText, croreText, glancePoints, ordinal, pctOfText, pctS, pctU, romLevel, toneOf } from "../../lib/mfReport";
-import { AumAlert, AumWatchPanel } from "../AumWatch";
+import { AumAlert, AumWatchPanel, useAumWatch } from "../AumWatch";
 import { SwotStrip } from "../../swot/SwotBits";
 import { AiSwotCard } from "./AiSwot751";
 import { AmcMark } from "../SimilarFunds";
@@ -131,6 +131,7 @@ function Report({ r }: { r: Report }) {
   const barRef = useRef<HTMLElement>(null);
   useEffect(() => { const b = barRef.current?.querySelector<HTMLElement>(".on"); const p = barRef.current; if (b && p && p.scrollWidth > p.clientWidth) p.scrollLeft = b.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2; }, [on]);
 
+  const aumWait = useAumWatch(r.d.code).isPending;   // task #918: the panel's room is kept while it loads (mfreport546.css .is-wait)
   const f = figures(r);
   const peeks: Record<SecKey, string> = {
     score: peekScore(r), trend: peekTrend(r), returns: (f.idcw ? "Growth option: " : "") + peekReturns(r), risk: peekRisk(r), cost: peekCost(r),
@@ -148,7 +149,7 @@ function Report({ r }: { r: Report }) {
       <Notes r={r} />
       <Glance r={r} go={go} />
       <SwotStrip code={r.d.code} />{/* task #551: "In your portfolio", the member's own AI summary lines about this fund */}
-      <div className="msr-aum"><AumWatchPanel code={r.d.code} /></div>{/* task #497: an unusual AUM move is shown directly on the report (unchanged) */}
+      <div className={"msr-aum" + (aumWait ? " is-wait" : "")}><AumWatchPanel code={r.d.code} /></div>{/* task #497: an unusual AUM move is shown directly on the report (unchanged) */}
       <AiSwotCard code={r.d.code} />{/* task #751 A1: the AI summary (SWOT), read from the nightly job's store; hidden when there is none */}
       <nav className="msr-secbar" aria-label="All sections" ref={barRef}>
         {SECS.map((s, i) => <button type="button" key={s.k} className={on === s.k ? "on" : ""} aria-current={on === s.k ? "true" : undefined} onClick={() => go(s.k)}><i>{String(i + 1).padStart(2, "0")}</i>{s.short}</button>)}
@@ -209,8 +210,10 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>
             <li><span className="msr-chip">{d.schemeType}</span></li>
-            {typeof bench.v === "string" && <li><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
             <li><Link className="msr-chip" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
+            {typeof bench.v === "string" && <li className="msr-chipline"><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
+            {!r.factsLoading && typeof bench.v !== "string" && <li className="msr-chipline"><span className="msr-chip" {...tip("Benchmark", bench.why)}>{r.facts ? "Benchmark: not on file" : "Benchmark: could not be loaded"}</span></li>}
+            {r.factsLoading && <li className="msr-chipline room-kept" aria-hidden="true"><span className="msr-chip">Benchmark: NIFTY 500 TRI</span></li>}{/* task #918: its own line, last, from the first paint: a short, long or missing name moves nothing above it and no other chip */}
           </ul>
           <div className="msr-price"><b title={navFull(d.nav)}>{navText(d.nav)}</b><span>NAV{d.navDate ? <>, <NavDate as="span" date={d.navDate} latest={d.navLatest} active={d.active} /></> : ""}</span></div>
           {ch ? <span className="msr-chg"><b className={"msr-" + (toneOf(ch.pct) || "muted")}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctS(ch.pct)})</b> <span>on {d.navDate ? dateIN(d.navDate) : "the latest NAV"}, against {ch.since ? dateIN(ch.since, { day: "numeric", month: "short" }) : "the NAV before it"}</span></span>
@@ -289,7 +292,9 @@ function Glance({ r, go }: { r: Report; go: (k: string) => void }) {
     downCapture: f.dc, ter: f.ter, terMedian: r.peers?.ter ?? null, plan: r.d.plan, fall: r.me?.fall3y ?? null, fallMedian: r.peers?.fall ?? null,
     r3: f.ret("3y"), r3Median: r.peers?.r3y ?? null, r5: f.ret("5y"), r5Median: r.peers?.r5y ?? null, r1: f.ret("1y"), r1Peers: sim.items.slice(0, 5).map((x) => x.r1y),
   }), [r, f, sim.items]);   // eslint-disable-line react-hooks/exhaustive-deps
-  if (!pts.length) return r.ownLoading || sim.loading ? null : <p className="msr-tiny msr-mt12">At a glance: none of this fund's figures stands far from similar funds' medians.</p>;
+  // task #918: while the medians load, one row of tiles keeps the room (a fund has one to three; the row is as tall with one)
+  if (!pts.length && (r.ownLoading || sim.loading)) return <div className="msr-glance room-kept" aria-hidden="true"><button type="button" tabIndex={-1}><span className="msr-ic">✓</span><span><b>Expense ratio</b><small>Below the median of similar funds, by the same plan</small></span></button></div>;
+  if (!pts.length) return <p className="msr-tiny msr-mt12">At a glance: none of this fund's figures stands far from similar funds' medians.</p>;
   return (
     <div className="msr-glance" aria-label="At a glance">
       {pts.map((p) => (

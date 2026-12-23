@@ -1,0 +1,551 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/oil/offshore-support-solution-drilling",
+ "title": "Offshore Support Solution Drilling",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed offshore drilling and oilfield service companies earn from rigs, divers and field equipment, mostly for ONGC: the Jul–Sep 2026 results, five years of margins, ONGC's spending, debt, Aban Offshore's insolvency process and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling.json",
+ "type": "full",
+ "questions": [
+  "How do offshore drilling companies like Jindal Drilling make money?",
+  "How dependent are these companies on ONGC?",
+  "How did offshore drilling companies do in Jul–Sep 2026?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); their Jul–Sep 2026 revenue rose 26.5% to ₹503 Cr and net profit attributable to shareholders was ₹118 Cr, against a loss of ₹165 Cr a year earlier.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> is <span class=\"lv\" data-lv=\"c:DOLPHIN:share_of_value_pct:1\">56.4</span>% of that and <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> <span class=\"lv\" data-lv=\"c:JINDRILL:share_of_value_pct:1\">36.4</span>%.</span></li><li><b>The quarter.</b> <span>Revenue of the five was ₹503 Cr in Jul–Sep 2026, 26.5% more than a year earlier and 15.3% less than in Apr–Jun; net profit attributable to shareholders was ₹118 Cr against a combined loss of ₹165 Cr in Jul–Sep 2025.</span></li><li><b>The largest rig owner.</b> <span>Jindal Drilling's revenue rose 20.1% to ₹286 Cr in Jul–Sep 2026 but its profit fell to ₹65.8 Cr from ₹132.5 Cr; it reported a refurbished rig back at work, ONGC contracts secured and an order book of about ₹1,652 Cr.</span></li><li><b>Five years.</b> <span>Jindal Drilling's revenue grew from ₹420 Cr in FY22 to ₹997 Cr in FY26, while Aban Offshore's net loss narrowed from ₹2,177 Cr to ₹529 Cr.</span></li><li><b>The customer's spending.</b> <span>ONGC's capital expenditure was ₹34,939 Cr in FY26 against ₹61,110 Cr in FY25, with a plan of ₹30,000 Cr for FY27 (PPAC).</span></li><li><b>Crude.</b> <span>The Indian basket of crude averaged $119.91 a barrel in October 2026 against $65.08 a year earlier, while India's own crude output fell to 15.9 million tonnes in Apr–Oct 2026 from 16.5 million tonnes (PPAC).</span></li><li><b>Valuation.</b> <span>The median P/E of the 3 companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">17.4</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); over the year <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of those <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 241
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), drill wells and serve oil and gas fields with rigs, divers and field equipment; <a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> (<span class=\"lv\" data-lv=\"c:DOLPHIN:share_of_value_pct:1\">56.4</span>%) and <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> (<span class=\"lv\" data-lv=\"c:JINDRILL:share_of_value_pct:1\">36.4</span>%) hold most of the value.",
+   "body_html": "<p>The companies here sell services to the companies that produce oil and gas. They do not own oil fields. They hire out drilling rigs and crews, dive and work under water, lay cables and pipe, repair rigs and ships, and keep onshore wells running. Their customers are the producers, above all the state-owned ONGC, which FinLit's Quick view names as the main customer of the offshore rig owners. A rig earns a day rate only while it is on contract, so the business turns on winning contracts, keeping rigs at work and the time a rig spends in refurbishment between jobs.</p><p><b>The value chain.</b> An oil company holds the block and decides to drill; it hires a drilling contractor and its rig, and support contractors for diving, subsea work, vessels and maintenance; the oil and gas then flow to refiners and gas buyers. The companies here sit in the middle, between the producer's spending plan and the field. Their demand is the producers' capital spending, not the price of a barrel directly.</p><p><b>The shape.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in Offshore Support Solution Drilling, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). It is concentrated: <a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> is <span class=\"lv\" data-lv=\"c:DOLPHIN:share_of_value_pct:1\">56.4</span>% of the value and <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> <span class=\"lv\" data-lv=\"c:JINDRILL:share_of_value_pct:1\">36.4</span>%; the other three, <a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a>, <a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a> and <a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a>, are <span class=\"lv\" data-lv=\"c:ALPHAGEO:share_of_value_pct:1\">3.4</span>%, <span class=\"lv\" data-lv=\"c:ABAN:share_of_value_pct:1\">1.9</span>% and <span class=\"lv\" data-lv=\"c:AAKASH:share_of_value_pct:1\">1.8</span>%. Three of the five are worth ₹100 Cr or more. Not all of them work offshore: by its own description, Aakash Exploration provides workover rigs and field services on land, while Jindal Drilling and Aban Offshore run offshore jack-up rigs.</p><p><b>The businesses.</b> Jindal Drilling hires out offshore jack-up rigs and does directional drilling and mud logging, largely for ONGC (FinLit's Quick view). Aban Offshore's fleet page lists four jack-up rigs, three of them operating for ONGC off India's west coast. Dolphin Offshore calls itself a provider of underwater services to the Indian oil and gas industry since 1979 and lists diving, remotely operated vehicle (ROV) services on drill ships since 1995 and subsea and marine projects, rig and ship repairs and EPC work. Aakash Exploration, based in Ahmedabad, lists workover rigs and mobile pumping, steaming and hot-oil units for ONGC, Vedanta and GSPC fields. FinLit's sources for this report do not describe Alphageo's business, and its site refused the request.</p><p><b>Where it sits.</b> The sub-industry is the services part of the Oil industry, and three of the five are worth ₹100 Cr or more. The producers themselves, ONGC and Oil India among them, are in the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production?view=full\">Oil Exploration &amp; Production report</a>, and the industry's own figures in the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil?view=full\">Oil industry deep report</a>, which this report links to and does not repeat. Deep Industries, often grouped with these companies, is classed under Oil Equipment &amp; Services (<a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil/oil-equipment-services\">Oil Equipment &amp; Services report</a>).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">5</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Three worth ₹100 Cr or more</td></tr><tr><td>Combined value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Two companies hold most of it</td></tr><tr><td>Revenue of the five</td><td class=\"kd-r\">₹503 Cr (+26.5%)</td><td>Jul–Sep 2026</td><td>Against a year earlier</td></tr><tr><td>Net profit of the five</td><td class=\"kd-r\">₹118 Cr</td><td>Jul–Sep 2026</td><td>A loss of ₹165 Cr a year earlier</td></tr><tr><td>ONGC capital expenditure</td><td class=\"kd-r\">₹34,939 Cr</td><td>FY26</td><td>The main customer's spending (PPAC)</td></tr><tr><td>Indian crude basket</td><td class=\"kd-r\">$119.91 a barrel</td><td>Oct 2026</td><td>$65.08 a year earlier (PPAC)</td></tr><tr><td>India's crude output</td><td class=\"kd-r\">15.9 million tonnes</td><td>Apr–Oct 2026</td><td>16.5 million tonnes a year earlier (PPAC)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 480
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC spent ₹34,939 Cr of capital in FY26 against ₹61,110 Cr in FY25, with a ₹30,000 Cr plan for FY27 and ₹18,120 Cr spent in Apr–Oct 2026; India's crude output fell to 15.9 million tonnes in Apr–Oct 2026 (PPAC).",
+   "body_html": "<p>Demand for these companies is the oil and gas producers' spending on wells and fields. PPAC, the oil ministry's data office, publishes the capital expenditure of the public sector oil companies. ONGC, the main customer FinLit's Quick view names for the offshore rig owners, spent ₹34,551 Cr in FY24, ₹61,110 Cr in FY25 and ₹34,939 Cr in FY26, with a plan of ₹30,000 Cr for FY27, of which ₹18,120 Cr was spent in Apr–Oct 2026 (provisional). Oil India spent ₹7,624 Cr in FY25 and ₹11,623 Cr in FY26, and ₹6,718 Cr in Apr–Oct 2026. These totals include investment in joint ventures and subsidiaries, so they are wider than drilling alone; PPAC does not split them by offshore and onshore work.</p><p><b>Production.</b> India's own crude oil and condensate output was 28.7 million tonnes in FY25 and 28.0 million tonnes in FY26, and 15.9 million tonnes in Apr–Oct 2026 against 16.5 million tonnes a year earlier. About 78.7% of October 2026's output came from nomination fields, the older fields given to the national companies without bidding. Total domestic oil and gas production was 62.7 million tonnes of oil equivalent in FY26 against 64.8 in FY25.</p><p><b>The price of crude.</b> The Indian basket averaged $119.91 a barrel in October 2026, against $116.09 in September and $65.08 a year earlier, and Brent $124.77. A higher price raises producers' revenue, but the companies here are paid by contract, not by the barrel, so the price reaches them only through what the producers decide to spend. FinLit's data does not show how fast that link worked in past cycles for these companies.</p><p><b>What the companies say.</b> Jindal Drilling reported in Nov 2026 that it had finished refurbishing a rig, secured ONGC contracts and had an order book of about ₹1,652 Cr (as of Sep 2026, its own figure). FinLit holds no official count of offshore rigs or wells in this report's sources; DGH's site, which publishes them, could not be read for this report because of a certificate fault on its side.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The customers' spending and output (PPAC)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">FY27</th></tr></thead><tbody><tr><td>ONGC capital expenditure (₹ Cr)</td><td class=\"kd-r\">34,551</td><td class=\"kd-r\">61,110</td><td class=\"kd-r\">34,939</td><td class=\"kd-r\">30,000 plan; 18,120 Apr–Oct</td></tr><tr><td>Oil India capital expenditure (₹ Cr)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">7,624</td><td class=\"kd-r\">11,623</td><td class=\"kd-r\">6,718 Apr–Oct</td></tr><tr><td>PSU oil companies, all capital expenditure (₹ Cr)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1,62,537</td><td class=\"kd-r\">1,36,721</td><td class=\"kd-r\">–</td></tr><tr><td>India's crude oil and condensate (million tonnes)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">28.7</td><td class=\"kd-r\">28.0</td><td class=\"kd-r\">15.9 Apr–Oct</td></tr><tr><td>Domestic oil and gas (million tonnes of oil equivalent)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">64.8</td><td class=\"kd-r\">62.7</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 336
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jindal Drilling turned ₹286 Cr of Jul–Sep 2026 revenue into ₹131.5 Cr of operating profit (46.0%) and ₹65.8 Cr of net profit: a rig on contract earns a day rate, and an idle or refurbishing rig earns nothing.",
+   "body_html": "<p>A drilling contractor's revenue is the day rate on each rig under contract times the days it works. Its costs are largely fixed: crews, maintenance, insurance and the depreciation of an expensive rig. So revenue and margins move with how many rigs are on hire, and a rig that leaves one contract for refurbishment before the next stops earning while its costs go on. Support companies earn per project or per day for divers, vessels and equipment. FinLit's Quick view names four parts: day rates, multi-year contracts mostly with ONGC, utilisation and refurbishment.</p><p><b>A worked example: Jindal Drilling in Jul–Sep 2026.</b> Revenue from operations, the rig hire and drilling services, was ₹285.9 Cr, 20.1% more than a year earlier and 3.8% more than in Apr–Jun. After operating costs it kept ₹131.5 Cr of operating profit, before interest, depreciation, other income and tax, an operating margin of 46.0% against 38.9% a year earlier. Other income added ₹7.8 Cr. After interest, depreciation and tax, net profit attributable to shareholders was ₹65.8 Cr, down from ₹132.5 Cr a year earlier. The year-earlier quarter carried ₹109.0 Cr of other income, and Oct–Dec 2025 carried other income of -₹80.5 Cr; FinLit's data does not say what those items were, and this report does not guess.</p><p><b>The other models.</b> Dolphin Offshore earned ₹43.7 Cr of revenue in Jul–Sep 2026 and kept ₹27.4 Cr as operating profit, a 62.7% margin. Aban Offshore's ₹124.0 Cr of revenue gave ₹40.5 Cr of operating profit (32.7%). Aakash Exploration, with land rigs and field equipment, earned ₹27.1 Cr at a 10.3% margin. Alphageo's revenue swung from ₹82.1 Cr in Apr–Jun 2026 to ₹22.1 Cr in Jul–Sep.</p><p><b>Per rig.</b> No source allowed for this report gives a day rate or revenue per rig for any of the companies, so revenue per rig is not worked out. Aban Offshore's fleet page lists four rigs, three operating for ONGC; Jindal Drilling's order book was about ₹1,652 Cr in Sep 2026, on its own definition.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jindal Drilling's quarter, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">238.0</td><td class=\"kd-r\">285.9</td><td class=\"kd-r\"><span class=\"kd-up\">+20.1%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">92.6</td><td class=\"kd-r\">131.5</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">38.9%</td><td class=\"kd-r\">46.0%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">109.0</td><td class=\"kd-r\">7.8</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit (attributable to shareholders)</td><td class=\"kd-r\">132.5</td><td class=\"kd-r\">65.8</td><td class=\"kd-r\"><span class=\"kd-dn\">−50.3%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 330
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five listed companies earned ₹503 Cr of revenue in Jul–Sep 2026, 26.5% more than a year earlier and 15.3% less than in Apr–Jun; net profit was ₹118 Cr against a ₹165 Cr loss, and 26.7% below Apr–Jun.",
+   "body_html": "<p>FinLit's quarter sums add each company's own lines from its stored results; all five companies had five quarters stored, so the sums cover the 5 listed companies in FinLit's data of 21 Dec 2026. Revenue was ₹503 Cr in Jul–Sep 2026, 26.5% more than the ₹397 Cr of Jul–Sep 2025 and 15.3% less than the ₹594 Cr of Apr–Jun 2026. Net profit attributable to shareholders was ₹118 Cr, against a combined loss of ₹165 Cr a year earlier, so no growth rate is given, and 26.7% below Apr–Jun's ₹160 Cr. The combined operating margin was 41.3%, against 27.8% a year earlier.</p><p><b>Who grew and who fell.</b> Revenue rose at all five on a year earlier: Alphageo by 325.4% from a small base, Dolphin Offshore by 77.6%, Jindal Drilling by 20.1%, Aban Offshore by 18.3% and Aakash Exploration by 9.1%. Profit is a different picture: Dolphin Offshore's rose 20.2%; Jindal Drilling's fell and Aakash Exploration's turned into a loss of ₹0.3 Cr; Alphageo and Aban Offshore moved from losses a year earlier to profits of ₹2.4 Cr and ₹30.8 Cr. Of the five, 1 grew its profit, 2 had a lower profit and 1 was in loss.</p><p><b>The swing a year earlier.</b> The combined loss of Jul–Sep 2025 came mostly from Aban Offshore's loss of ₹307.4 Cr that quarter. FinLit's data does not say what caused it.</p><p><b>Seasonality.</b> The combined revenue rose in each quarter from Jul–Sep 2025 to Apr–Jun 2026 and fell in Jul–Sep 2026. Alphageo moves most: its revenue was ₹5.2 Cr in Jul–Sep 2025 and ₹82.1 Cr in Apr–Jun 2026. Five quarters are too few to call a season.</p><p><b>Management's words.</b> Jindal Drilling reported on 13 Nov 2026 revenue of ₹286 Cr (+20.1%) and profit of ₹65.9 Cr against ₹132.5 Cr, and said its rig refurbishment was completed and ONGC contracts secured, with an order book of about ₹1,652 Cr (FinLit's Quick view).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter by company, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue change on a year</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit change on a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></td><td class=\"kd-r\">285.9</td><td class=\"kd-r\"><span class=\"kd-up\">+20.1%</span></td><td class=\"kd-r\">65.8</td><td class=\"kd-r\"><span class=\"kd-dn\">−50.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></td><td class=\"kd-r\">124.0</td><td class=\"kd-r\"><span class=\"kd-up\">+18.3%</span></td><td class=\"kd-r\">30.8</td><td class=\"kd-r\">from a loss</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></td><td class=\"kd-r\">43.7</td><td class=\"kd-r\"><span class=\"kd-up\">+77.6%</span></td><td class=\"kd-r\">18.8</td><td class=\"kd-r\"><span class=\"kd-up\">+20.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></td><td class=\"kd-r\">27.1</td><td class=\"kd-r\"><span class=\"kd-up\">+9.1%</span></td><td class=\"kd-r\">−0.3</td><td class=\"kd-r\">into a loss</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></td><td class=\"kd-r\">22.1</td><td class=\"kd-r\"><span class=\"kd-up\">+325.4%</span></td><td class=\"kd-r\">2.4</td><td class=\"kd-r\">from a loss</td></tr><tr><td><b>Total of the five</b></td><td class=\"kd-r\">502.8</td><td class=\"kd-r\"><span class=\"kd-up\">+26.5%</span></td><td class=\"kd-r\">117.5</td><td class=\"kd-r\">from a loss</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 315
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> (₹2,207 Cr) and <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> (₹<span class=\"lv\" data-lv=\"c:JINDRILL:market_cap:0g\">1,425</span> Cr) are the largest by value (prices of 21 Dec 2026); Jindal Drilling has the largest revenue, ₹286 Cr in Jul–Sep 2026, and Dolphin an ROE of 18.6%.",
+   "body_html": "<p>The peer table puts the five side by side on FinLit's figures. P/E is the market value over the last four quarters' profit attributable to shareholders; ROE, ROCE, operating margin and five-year sales growth are FinLit's trailing figures.</p><p>Dolphin Offshore combines the largest value with an ROE of 18.6% and an operating margin of 47.5%; its five-year sales growth of 324.2% a year reflects revenue rising from ₹6 Cr in FY24 to ₹116 Cr in FY26. Jindal Drilling, the largest by revenue, has a lower ROE of 6.5% and almost no debt (0.03 times equity). Alphageo and Aakash Exploration have single-digit returns. Aban Offshore has no P/B or ROE in FinLit's data, and its P/E is low because four quarters of profit, ₹145.87 Cr, exceed its market value; its NCLT case is in the risks section.</p><p><b>Share moves.</b> Jindal Drilling's revenue was ₹286 Cr of the five's ₹503 Cr in Jul–Sep 2026; a year earlier it was ₹238 Cr of ₹397 Cr, so its share fell as Dolphin's and Alphageo's revenue rose faster.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The five listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Sales growth (5 yr a year)</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:market_cap:0g\">2,207</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:pb:2\">5.74</span>×</td><td class=\"kd-r\">18.6%</td><td class=\"kd-r\">15.3%</td><td class=\"kd-r\">47.5%</td><td class=\"kd-r\">324.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:return_1y:1s\">+34.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:market_cap:0g\">1,425</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:pb:2\">0.73</span>×</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">20.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:return_1y:1s\">−2.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:market_cap:0g\">133</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:pe_ttm:1\">17.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:pb:2\">0.50</span>×</td><td class=\"kd-r\">2.9%</td><td class=\"kd-r\">4.3%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">−4.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:return_1y:1s\">−1.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:market_cap:0g\">74</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:pe_ttm:1\">0.5</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−0.6%</td><td class=\"kd-r\">30.8%</td><td class=\"kd-r\">−17.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:return_1y:1s\">−46.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:market_cap:0g\">71</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:pe_ttm:1\">24.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:pb:2\">1.12</span>×</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:return_1y:1s\">−20.1</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 173
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five's combined operating margin rose from 27.8% in Jul–Sep 2025 to 41.3% in Jul–Sep 2026; Jindal Drilling's widened from 38.9% to 46.0% and Dolphin Offshore's narrowed from 89.4% to 62.7%.",
+   "body_html": "<p>Operating margins in this business move with rig use and contract mix. Over the five quarters to Jul–Sep 2026 the combined margin of the five went from 27.8% to 27.5%, 23.4%, 40.4% and 41.3%. Jindal Drilling's went from 38.9% to 29.7% in Oct–Dec 2025 and Jan–Mar 2026, then 37.6% and 46.0%, the quarters after it reported its refurbished rig back at work. Dolphin Offshore's margins were the highest but fell, from 89.4% to 62.7%, as revenue grew. Aban Offshore turned a -3.0% margin a year earlier into 32.7%. Alphageo's margin was negative for three quarters and 24.2% in Jul–Sep 2026.</p><p><b>Five years.</b> Jindal Drilling's revenue grew from ₹420 Cr in FY22 to ₹997 Cr in FY26, 24.1% a year, and its operating margin moved from 25.3% to 35.0%; net profit went from ₹64 Cr to ₹211 Cr. Aban Offshore's revenue fell from ₹598 Cr to ₹410 Cr, but its operating margin went from -163.9% to 17.7% and its net loss narrowed from ₹2,177 Cr to ₹529 Cr. Alphageo's revenue fell from ₹155 Cr to ₹112 Cr and its margin from 21.4% to -7.4%. Aakash Exploration's revenue rose from ₹77 Cr to ₹112 Cr while its margin fell from 19.9% to 13.4%. Dolphin Offshore's revenue rose from ₹6 Cr in FY24 to ₹116 Cr in FY26, with margins of 62.0% and 62.2% in the last two years.</p><p><b>Pricing power.</b> Day rates are set in ONGC's tenders and contracts; FinLit holds no day rate from an allowed source, so pricing power is read only from margins: Jindal Drilling's margin held between 28.7% and 35.0% over FY23 to FY26 while its revenue nearly doubled.</p><p><b>Entry barriers.</b> A jack-up rig is a large capital asset and contracts come through the producers' tenders; Aban Offshore's rigs were built between 1974 and 2008 by its fleet page, and three were refurbished in 2011. FinLit holds no figure for what a new rig costs.</p><p><b>Inputs, energy and labour.</b> FinLit's results data does not split staff, fuel, repairs and other costs out of operating costs, so the cost lines are not given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (FinLit's results)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></td><td class=\"kd-r\">38.9%</td><td class=\"kd-r\">29.7%</td><td class=\"kd-r\">29.7%</td><td class=\"kd-r\">37.6%</td><td class=\"kd-r\">46.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></td><td class=\"kd-r\">−3.0%</td><td class=\"kd-r\">22.4%</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">53.7%</td><td class=\"kd-r\">32.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></td><td class=\"kd-r\">89.4%</td><td class=\"kd-r\">74.9%</td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\">59.1%</td><td class=\"kd-r\">62.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">16.3%</td><td class=\"kd-r\">8.0%</td><td class=\"kd-r\">10.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></td><td class=\"kd-r\">−78.3%</td><td class=\"kd-r\">−33.8%</td><td class=\"kd-r\">−1.9%</td><td class=\"kd-r\">23.8%</td><td class=\"kd-r\">24.2%</td></tr><tr><td><b>All five</b></td><td class=\"kd-r\">27.8%</td><td class=\"kd-r\">27.5%</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">40.4%</td><td class=\"kd-r\">41.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and net profit, FY22 to FY26 (₹ Cr)</caption><thead><tr><th>Company and line</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Jindal Drilling: revenue</td><td class=\"kd-r\">420</td><td class=\"kd-r\">512</td><td class=\"kd-r\">617</td><td class=\"kd-r\">828</td><td class=\"kd-r\">997</td></tr><tr><td>Jindal Drilling: net profit</td><td class=\"kd-r\">64</td><td class=\"kd-r\">97</td><td class=\"kd-r\">51</td><td class=\"kd-r\">216</td><td class=\"kd-r\">211</td></tr><tr><td>Aban Offshore: revenue</td><td class=\"kd-r\">598</td><td class=\"kd-r\">397</td><td class=\"kd-r\">400</td><td class=\"kd-r\">476</td><td class=\"kd-r\">410</td></tr><tr><td>Aban Offshore: net profit</td><td class=\"kd-r\">−2,177</td><td class=\"kd-r\">−1,091</td><td class=\"kd-r\">−1,318</td><td class=\"kd-r\">−889</td><td class=\"kd-r\">−529</td></tr><tr><td>Alphageo: revenue</td><td class=\"kd-r\">155</td><td class=\"kd-r\">66</td><td class=\"kd-r\">99</td><td class=\"kd-r\">126</td><td class=\"kd-r\">112</td></tr><tr><td>Aakash Exploration: revenue</td><td class=\"kd-r\">77</td><td class=\"kd-r\">93</td><td class=\"kd-r\">92</td><td class=\"kd-r\">98</td><td class=\"kd-r\">112</td></tr><tr><td>Dolphin Offshore: revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">6</td><td class=\"kd-r\">74</td><td class=\"kd-r\">116</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 344
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jindal Drilling owes 0.03× its equity and Dolphin Offshore 0.42×; Aban Offshore has no book-based ratio in FinLit's data and has been in an insolvency process since 1 Sep 2025; FinLit's KPI registry does not cover this sub-industry yet.",
+   "body_html": "<p>Balance sheets here are about the rigs and vessels and the debt taken to buy them. On FinLit's trailing figures, Jindal Drilling's debt is 0.03 times its equity, Dolphin Offshore's 0.42 times, Aakash Exploration's 0.53 times and Alphageo's nil. Aban Offshore has no debt-to-equity, P/B or ROE in FinLit's data. The National Company Law Tribunal at Chennai admitted Punjab National Bank's petition against Aban Offshore and started a corporate insolvency resolution process on 1 Sep 2025, the order on Aban's own site shows. Returns on capital employed are 15.3% at Dolphin, 7.7% at Jindal Drilling and Aakash, 4.3% at Alphageo and -0.6% at Aban.</p><p><b>Cash and capital spending.</b> FinLit does not hold these companies' cash-flow statements in this fact file, so cash conversion and capital spending are not measured; Jindal Drilling's refurbished rig, reported in Nov 2026, is the one capital project named in FinLit's sources. Aban Offshore's CIRP page lists a list of creditors' claims as on 12 Nov 2025; FinLit takes no figure from it, because the claims are what creditors filed, not what the company's balance sheet shows.</p><p><b>The KPIs.</b> The Oil and Gas family's KPIs in FinLit's aspect map are throughput, refining and marketing margins, production and volumes, which describe producers and refiners; FinLit's Quick view names the ones for a rig owner: order book, rig utilisation, day rates, margins and capital spending on overhauls. The table gives each with the figure an allowed source states, such as Jindal Drilling's order book of about ₹1,652 Cr. Order books are each company's own definition and are not ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Figure</th><th>Company and period</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Order book</td><td>About ₹1,652 Cr</td><td>Jindal Drilling, Sep 2026 (its own definition)</td><td>From the company's results call; the registry has not read it</td></tr><tr><td>Rigs in the fleet and at work</td><td>Four jack-ups, three operating for ONGC</td><td>Aban Offshore, its fleet page (page read 22 Dec 2026)</td><td>From the company's site</td></tr><tr><td>Rig utilisation</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Offshore Support Solution Drilling yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Day rates</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Offshore Support Solution Drilling yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Operating margin</td><td>46.0%; 62.7%; 32.7%</td><td>Jindal; Dolphin; Aban, Jul–Sep 2026</td><td>From FinLit's results</td></tr><tr><td>Capital spending on overhauls</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Offshore Support Solution Drilling yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Production</td><td>15.9 million tonnes of crude</td><td>India, Apr–Oct 2026 (PPAC)</td><td>The customers' output, not the companies'</td></tr><tr><td>Throughput, refining and marketing margins</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Offshore Support Solution Drilling yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 261
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the group: ONGC's spending (₹34,939 Cr in FY26), rigs at work (Jindal's refurbished rig back on contract), the price of crude ($119.91 a barrel in October 2026) and contract renewals.",
+   "body_html": "<h3>The producers' spending</h3><p>ONGC's capital expenditure jumped from ₹34,551 Cr in FY24 to ₹61,110 Cr in FY25, fell back to ₹34,939 Cr in FY26, and has a ₹30,000 Cr plan for FY27, with ₹18,120 Cr spent in Apr–Oct 2026 (PPAC). The public sector oil companies together spent ₹1,62,537 Cr in FY25 and ₹1,36,721 Cr in FY26; those totals include refining and pipelines. Over the same years Jindal Drilling's revenue rose each year, from ₹617 Cr in FY24 to ₹997 Cr in FY26, so its revenue did not follow ONGC's fall in FY26; FinLit's data does not show why, and the contracts it reports, not the year's budget, set a rig owner's revenue. Oil India's spending rose from ₹7,624 Cr to ₹11,623 Cr.</p><h3>Rigs at work and refurbishment</h3><p>A rig earns only on contract. Jindal Drilling's revenue went from ₹238.0 Cr in Jul–Sep 2025 to ₹285.9 Cr in Jul–Sep 2026, and its margin from 38.9% to 46.0%, after it reported its rig refurbishment completed. Aban Offshore's fleet page lists three of its four rigs operating for ONGC. Technology enters through the rigs and services: Dolphin Offshore lists ROV services on drill ships and saturation diving, and Aban's newest rig, built in 2008 by its fleet page, is the only one not shown as refurbished.</p><h3>The price of crude and past cycles</h3><p>The Indian basket averaged $119.91 a barrel in October 2026 against $65.08 a year earlier. FinLit's five-year results show how unevenly the companies came through the last years: Aban Offshore's net loss narrowed from ₹2,177 Cr in FY22 to ₹529 Cr in FY26, Alphageo's revenue fell from ₹155 Cr to ₹66 Cr in FY23 before recovering to ₹126 Cr in FY25, and Jindal Drilling's profit fell from ₹97 Cr in FY23 to ₹51 Cr in FY24 before reaching ₹216 Cr in FY25. That is history, not a guide to what comes next.</p><h3>Contracts, renewals and corporate events</h3><p>Multi-year contracts, mostly with ONGC, give revenue for their length; when one ends, the rig needs a new one. Jindal Drilling reported ONGC contracts secured and an order book of about ₹1,652 Cr in Nov 2026. Aakash Exploration's site lists awards from ONGC's Mehsana, Ankleshwar and Ahmedabad assets and from Vedanta and GSPC. The largest corporate event in the group is Aban Offshore's insolvency process, admitted on 1 Sep 2025 by NCLT Chennai on a petition filed on 21 Aug 2024; its fleet page still shows three rigs operating for ONGC.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 408
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Exploration licensing by the oil ministry and DGH, and ONGC's offshore plans, shape demand; Aban Offshore has been in an NCLT insolvency process since 1 Sep 2025 under section 7 of the Insolvency and Bankruptcy Code, 2016.",
+   "body_html": "<p>The rules that touch these companies come through their customers. The Ministry of Petroleum and Natural Gas sets exploration and production policy; the Directorate General of Hydrocarbons (DGH) runs licensing and keeps blocks and production data; PPAC publishes crude prices; the Ministry of Commerce records equipment imports (FinLit's Quick view). PPAC's figures show how much of India's crude comes from each licensing regime: in October 2026 about 78.7% came from nomination fields, the national companies' older fields.</p><p><b>Insolvency law.</b> The Insolvency and Bankruptcy Code, 2016 lets a lender start a resolution process against a company that has defaulted. Under its section 7, NCLT Chennai admitted Punjab National Bank's petition against Aban Offshore on 1 Sep 2025 and appointed an interim resolution professional; Aban's CIRP page lists the appointment of a resolution professional, creditors' committee meetings and a list of claims as on 12 Nov 2025.</p><p><b>Who is affected.</b> The licensing rules reach every company here through the producers' contracts; the insolvency process reaches only Aban Offshore, its lenders and its shareholders, while its three operating rigs remain at work for ONGC by its fleet page.</p><p><b>Taxes and schemes.</b> FinLit's sources for this report give no tax rate or central scheme specific to drilling and offshore services; the Union Budget of 1 Feb 2027 is the next dated event for taxes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and events that shape the group</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Exploration and production policy (Ministry of Petroleum and Natural Gas)</td><td>Standing</td><td>Producers, and so every contractor here</td></tr><tr><td>Licensing and production data (DGH)</td><td>Standing</td><td>Producers; demand for rigs and services</td></tr><tr><td>Aban Offshore admitted to insolvency process (NCLT Chennai, IBC section 7)</td><td>1 Sep 2025</td><td>Aban Offshore and its lenders</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>1 Feb 2027</td><td>Taxes and public spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 220
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the 3 companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">17.4</span>× and their median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Dolphin Offshore trades at <span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>× and Jindal Drilling at <span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>×.",
+   "body_html": "<p>Across the 3 companies worth ₹100 Cr or more with a profit over the last four quarters, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">17.4</span>× and the median price to book <span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:DOLPHIN:pb:2\">5.74</span>× its book value, with an ROE of 18.6%; <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> at <span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>× and <span class=\"lv\" data-lv=\"c:JINDRILL:pb:2\">0.73</span>× book, with an ROE of 6.5%; <a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a> at <span class=\"lv\" data-lv=\"c:ALPHAGEO:pe_ttm:1\">17.4</span>× and <span class=\"lv\" data-lv=\"c:ALPHAGEO:pb:2\">0.50</span>× book. Of the two below ₹100 Cr, <a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a> trades at <span class=\"lv\" data-lv=\"c:AAKASH:pe_ttm:1\">24.3</span>× and <a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a> at <span class=\"lv\" data-lv=\"c:ABAN:pe_ttm:1\">0.5</span>×, a figure that reflects four quarters of profit larger than its market value, not a comparison with the others.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−1.0</span>%. Dolphin Offshore's price moved <span class=\"lv\" data-lv=\"c:DOLPHIN:return_1y:1s\">+34.5</span>%, Jindal Drilling's <span class=\"lv\" data-lv=\"c:JINDRILL:return_1y:1s\">−2.4</span>% and Alphageo's <span class=\"lv\" data-lv=\"c:ALPHAGEO:return_1y:1s\">−1.0</span>%; Aban Offshore's moved <span class=\"lv\" data-lv=\"c:ABAN:return_1y:1s\">−46.1</span>%.</p><p><b>Ownership.</b> Promoters held 74.99% of Dolphin Offshore, 66.78% of Jindal Drilling, 66.54% of Aakash Exploration, 46.00% of Aban Offshore and 45.93% of Alphageo at 30 Sep 2026. Promoters had pledged 19.37% of their Aban Offshore shares and 9.6% of their Alphageo shares. Weighted by value, promoters held 70.31% of the five and foreign institutions 2.81%.</p><p><b>Flows.</b> Between Jun and Sep 2026 domestic institutions raised their holding in Jindal Drilling from 0.01% to 0.44% and foreign institutions theirs in Dolphin Offshore from 4.57% to 4.63%; foreign institutions raised their holding in 3 companies and cut it in 1. Mutual funds alone are not in FinLit's data yet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:pb:2\">5.74</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:return_1y:1s\">+34.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DOLPHIN:ret_6m:1s\">+41.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:pb:2\">0.73</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:dividend_yield:2\">0.20</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:return_1y:1s\">−2.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JINDRILL:ret_6m:1s\">−16.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:pe_ttm:1\">17.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:pb:2\">0.50</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:dividend_yield:2\">2.39</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:return_1y:1s\">−1.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALPHAGEO:ret_6m:1s\">+1.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:pe_ttm:1\">0.5</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:return_1y:1s\">−46.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ABAN:ret_6m:1s\">−12.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:pe_ttm:1\">24.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:pb:2\">1.12</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:return_1y:1s\">−20.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AAKASH:ret_6m:1s\">−22.9</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding, 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Pledged (% of promoter shares)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></td><td class=\"kd-r\">66.54%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></td><td class=\"kd-r\">46.00%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.05%</td><td class=\"kd-r\">19.37%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></td><td class=\"kd-r\">45.93%</td><td class=\"kd-r\">0.97%</td><td class=\"kd-r\">0.03%</td><td class=\"kd-r\">9.60%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></td><td class=\"kd-r\">74.99%</td><td class=\"kd-r\">4.63%</td><td class=\"kd-r\">0.31%</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></td><td class=\"kd-r\">66.78%</td><td class=\"kd-r\">0.46%</td><td class=\"kd-r\">0.44%</td><td class=\"kd-r\">0.00%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 277
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Idle rigs, one main customer (ONGC), contract renewals, crude prices and Aban Offshore's insolvency process are the main risks; Jindal Drilling's ₹1,652 Cr order book and ONGC's ₹30,000 Cr FY27 plan frame the first three.",
+   "body_html": "<h3>Idle rigs</h3><p>A rig between contracts or in refurbishment earns nothing while its costs continue. Jindal Drilling's margin fell to 29.7% in Oct–Dec 2025 and Jan–Mar 2026 before its refurbished rig returned and the margin reached 46.0% in Jul–Sep 2026. Jindal Drilling and Aban Offshore, the rig owners, are the most exposed; FinLit holds no utilisation figure for either.</p><h3>One main customer</h3><p>FinLit's Quick view names ONGC as the main customer of the offshore rig owners, and Aban Offshore's fleet page lists ONGC as the customer of all three operating rigs. ONGC's capital expenditure fell from ₹61,110 Cr in FY25 to ₹34,939 Cr in FY26 (PPAC). Jindal Drilling and Aban Offshore are the most exposed by their own descriptions.</p><h3>Contract renewals</h3><p>Revenue is visible only for the length of a contract. Jindal Drilling's order book of about ₹1,652 Cr in Sep 2026 is its own figure; the others publish none in FinLit's sources. Aakash Exploration's site lists contracts of months to years with ONGC assets, Vedanta and GSPC.</p><h3>Crude prices</h3><p>Producers set budgets with the price of crude in mind: the Indian basket was $119.91 a barrel in October 2026 against $65.08 a year earlier, and India's output fell to 15.9 million tonnes in Apr–Oct 2026 from 16.5 million tonnes (PPAC). The effect on contractors comes through spending, with a lag FinLit's data does not measure.</p><h3>Insolvency and leverage</h3><p>Aban Offshore has been in a corporate insolvency resolution process since 1 Sep 2025, with net losses every year from FY22 to FY26 (₹529 Cr in FY26) and 19.37% of promoter shares pledged; its shareholders' position depends on the process. Aakash Exploration owes 0.53 times its equity and Dolphin Offshore 0.42 times.</p><h3>Safety and sustainability</h3><p>The companies work on offshore platforms and onshore fields where safety and spills matter. Aban Offshore's site states a commitment to reduce emissions and discharges and to zero incidents, and Aakash Exploration lists environmental and safety certifications on its site; FinLit does not yet hold their BRSR sustainability reports, so no measure is given with its year. Of the five, 3 are worth ₹100 Cr or more.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 351
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, the Union Budget on 1 Feb 2027, PPAC's monthly crude output and spending data, ONGC's capital spending against its ₹30,000 Cr FY27 plan and Aban Offshore's insolvency process.",
+   "body_html": "<p>The numbers that will show where the group is heading are the companies' quarterly revenue and margins, the producers' spending, India's crude output and price, and the course of Aban Offshore's resolution process. None of these is a forecast; each is a date or a monthly series.</p><p><b>What each will show.</b> The Oct–Dec 2026 results will show whether Jindal Drilling's revenue keeps above the ₹285.9 Cr of Jul–Sep 2026 with its refurbished rig at work, and whether Dolphin Offshore's revenue keeps rising from ₹43.7 Cr. PPAC's monthly snapshot gives ONGC's spending against its ₹30,000 Cr plan (₹18,120 Cr by October) and India's crude output against 15.9 million tonnes in Apr–Oct 2026. Aban Offshore's CIRP page shows the resolution process's filings as they are made; the next quarterly results show the companies' margins against the combined 41.3% of Jul–Sep 2026, and the shareholding filing for Oct–Dec 2026 whether promoters' pledges at Aban Offshore (19.37%) and Alphageo (9.6%) change.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results (companies)</td><td>Rig use, margins and profit</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Taxes and public sector spending</td><td>1 Feb 2027</td></tr><tr><td>PPAC monthly snapshot</td><td>Crude output, crude price and PSU capital spending</td><td>Monthly</td></tr><tr><td>ONGC's capital spending against its FY27 plan</td><td>The main customer's demand</td><td>Monthly in PPAC's snapshot</td></tr><tr><td>Aban Offshore's insolvency process (its CIRP page)</td><td>The outcome for the company and its shareholders</td><td>As filed</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 157
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a> (₹2,207 Cr, prices of 21 Dec 2026) and <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a> (₹1,425 Cr) lead; Alphageo, Aban Offshore and Aakash Exploration follow, each under ₹150 Cr; all five are profiled.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are profiled, largest first by value; their business descriptions are from FinLit's Quick view and their own sites, and their figures from FinLit's data.</p><h3><a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises</a></h3><p><b>What it does.</b> Dolphin Offshore calls itself a provider of underwater services to India's oil and gas industry since 1979: air, mixed-gas and saturation diving, ROV services on drill ships since 1995 and subsea and marine projects, fabrication and installation, rig and ship repairs and EPC work, with its services certified by the American Bureau of Shipping. Its featured project laid composite submarine power and communication cables to connect process platforms with unmanned wellhead platforms.</p><p><b>Figures.</b> Worth ₹<span class=\"lv\" data-lv=\"c:DOLPHIN:market_cap:0g\">2,207</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹43.7 Cr of revenue in Jul–Sep 2026 (+77.6%) and ₹18.8 Cr of net profit (+20.2%), at a 62.7% operating margin, down from 89.4% a year earlier. Its revenue grew from ₹6 Cr in FY24 to ₹116 Cr in FY26 and its profit to ₹69 Cr. It trades at <span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>× profit and <span class=\"lv\" data-lv=\"c:DOLPHIN:pb:2\">5.74</span>× book, with an ROE of 18.6% and debt of 0.42 times equity; promoters held 74.99% at 30 Sep 2026 and foreign institutions 4.63%.</p><p><b>Five quarters.</b> Revenue went from ₹24.6 Cr in Jul–Sep 2025 to ₹30.0 Cr, ₹45.4 Cr, ₹42.9 Cr and ₹43.7 Cr; Jan–Mar 2026 also carried ₹11.7 Cr of other income, when net profit was ₹28.3 Cr. Its price moved <span class=\"lv\" data-lv=\"c:DOLPHIN:return_1y:1s\">+34.5</span>% over the year and <span class=\"lv\" data-lv=\"c:DOLPHIN:ret_6m:1s\">+41.0</span>% over six months, the only one of the three worth ₹100 Cr or more to rise. <a class=\"kd-lk2\" href=\"/stocks/DOLPHIN\">Dolphin Offshore Enterprises company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries</a></h3><p><b>What it does.</b> Jindal Drilling hires out offshore jack-up rigs and does directional drilling and mud logging, largely for ONGC (FinLit's Quick view). In Nov 2026 it reported a rig refurbishment completed, ONGC contracts secured and an order book of about ₹1,652 Cr.</p><p><b>Figures.</b> Worth ₹<span class=\"lv\" data-lv=\"c:JINDRILL:market_cap:0g\">1,425</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it is the group's largest by revenue: ₹285.9 Cr in Jul–Sep 2026, up 20.1%, with operating profit of ₹131.5 Cr (46.0%). Net profit fell to ₹65.8 Cr from ₹132.5 Cr, when the year-earlier quarter carried ₹109.0 Cr of other income. Revenue rose from ₹420 Cr in FY22 to ₹997 Cr in FY26 and profit from ₹64 Cr to ₹211 Cr. It trades at <span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>× profit and <span class=\"lv\" data-lv=\"c:JINDRILL:pb:2\">0.73</span>× book, with almost no debt (0.03 times equity); promoters held 66.78% and domestic institutions raised their holding from 0.01% to 0.44% between Jun and Sep 2026.</p><p><b>Five quarters.</b> Revenue rose every quarter, from ₹238.0 Cr to ₹241.6 Cr, ₹262.9 Cr, ₹275.4 Cr and ₹285.9 Cr. Net profit was more uneven: a loss of ₹33.4 Cr in Oct–Dec 2025, when other income was -₹80.5 Cr, then ₹45.4 Cr, ₹47.1 Cr and ₹65.8 Cr. FinLit's data does not name the items behind the other income. Its price moved <span class=\"lv\" data-lv=\"c:JINDRILL:return_1y:1s\">−2.4</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/JINDRILL\">Jindal Drilling & Industries company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India)</a></h3><p><b>What it does.</b> FinLit's sources for this report do not describe Alphageo's business, and its own site refused the request, so only its figures are given.</p><p><b>Figures.</b> Worth ₹<span class=\"lv\" data-lv=\"c:ALPHAGEO:market_cap:0\">133</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹22.1 Cr of revenue in Jul–Sep 2026, against ₹5.2 Cr a year earlier and ₹82.1 Cr in Apr–Jun 2026, with a net profit of ₹2.4 Cr after three quarters of losses. Over five years its revenue fell from ₹155 Cr in FY22 to ₹112 Cr in FY26 and it lost ₹14 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:ALPHAGEO:pe_ttm:1\">17.4</span>× profit and <span class=\"lv\" data-lv=\"c:ALPHAGEO:pb:2\">0.50</span>× book, with a dividend yield of <span class=\"lv\" data-lv=\"c:ALPHAGEO:dividend_yield:2\">2.39</span>% and no debt; promoters held 45.93% and had pledged 9.6% of their shares.</p><p><b>Five quarters.</b> Revenue went ₹5.2 Cr, ₹16.8 Cr, ₹49.3 Cr, ₹82.1 Cr and ₹22.1 Cr, and net profit from losses of ₹5.7 Cr, ₹5.9 Cr and ₹3.1 Cr to profits of ₹14.3 Cr and ₹2.4 Cr; its return on capital employed is 4.3% and its operating margin over five years fell from 21.4% in FY22 to -7.4% in FY26. <a class=\"kd-lk2\" href=\"/stocks/ALPHAGEO\">Alphageo (India) company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore</a></h3><p><b>What it does.</b> Aban Offshore provides offshore drilling services; its fleet page lists four jack-up rigs, Aban II, III, IV and VIII, three of them operating for ONGC off the west coast. NCLT Chennai admitted Punjab National Bank's insolvency petition against it on 1 Sep 2025, and its site carries the process's filings.</p><p><b>Figures.</b> Worth ₹<span class=\"lv\" data-lv=\"c:ABAN:market_cap:0\">74</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹124.0 Cr of revenue in Jul–Sep 2026 (+18.3%) and a net profit of ₹30.8 Cr, against a loss of ₹307.4 Cr a year earlier. It lost money in every year from FY22 to FY26, ₹529 Cr in FY26. Its P/E is <span class=\"lv\" data-lv=\"c:ABAN:pe_ttm:1\">0.5</span>× and it has no P/B in FinLit's data; its price moved <span class=\"lv\" data-lv=\"c:ABAN:return_1y:1s\">−46.1</span>% over the year, and promoters had pledged 19.37% of their shares.</p><p><b>The insolvency process.</b> Punjab National Bank filed its petition under section 7 of the Insolvency and Bankruptcy Code on 21 Aug 2024; the tribunal's order of 1 Sep 2025 appointed Headway Resolution and Insolvency Services as interim resolution professional, and Aban's page then lists a resolution professional's appointment, creditors' committee meetings and a list of claims as on 12 Nov 2025. Its operating margin was 32.7% in Jul–Sep 2026, against -163.9% for FY22. <a class=\"kd-lk2\" href=\"/stocks/ABAN\">Aban Offshore company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services</a></h3><p><b>What it does.</b> Aakash Exploration Services, based in Ahmedabad, provides oil and gas field services on land: workover rigs, mobile pumping, air, steaming and hot-oil units and sucker-rod pumping, with awards listed on its site from ONGC's Mehsana, Ankleshwar and Ahmedabad assets, Vedanta at Barmer and GSPC.</p><p><b>Figures.</b> Worth ₹<span class=\"lv\" data-lv=\"c:AAKASH:market_cap:0\">71</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹27.1 Cr of revenue in Jul–Sep 2026 (+9.1%) at a 10.3% margin and a loss of ₹0.3 Cr. Revenue rose from ₹77 Cr in FY22 to ₹112 Cr in FY26 while its margin fell from 19.9% to 13.4%. It trades at <span class=\"lv\" data-lv=\"c:AAKASH:pe_ttm:1\">24.3</span>× profit and <span class=\"lv\" data-lv=\"c:AAKASH:pb:2\">1.12</span>× book, with debt of 0.53 times equity; promoters held 66.54%.</p><p><b>Five quarters.</b> Revenue went ₹24.8 Cr, ₹31.1 Cr, ₹32.6 Cr, ₹27.9 Cr and ₹27.1 Cr, and its operating margin from 11.7% to a high of 16.3% in Jan–Mar 2026 and 10.3% in Jul–Sep; its return on capital employed is 7.7%. It is the only one of the five that works on land by its own description. Its price moved <span class=\"lv\" data-lv=\"c:AAKASH:return_1y:1s\">−20.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/AAKASH\">Aakash Exploration Services company report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1071
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Jindal Drilling's revenue rose 20.1% in Jul–Sep 2026; eight common questions on these companies, ONGC, rigs, results, debt and valuation.",
+   "body_html": "<details><summary>Which offshore drilling and support companies are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies in Offshore Support Solution Drilling: Dolphin Offshore Enterprises, Jindal Drilling &amp; Industries, Alphageo (India), Aban Offshore and Aakash Exploration Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,909</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Deep Industries is classed under Oil Equipment &amp; Services.</p></details><details><summary>How do offshore drilling companies make money?</summary><p>They hire out rigs and crews at a day rate while a rig is on contract, mostly with ONGC; an idle or refurbishing rig earns nothing. Jindal Drilling turned ₹285.9 Cr of Jul–Sep 2026 revenue into ₹131.5 Cr of operating profit, a 46.0% margin.</p></details><details><summary>How did these companies do in Jul–Sep 2026?</summary><p>Together the five earned ₹503 Cr of revenue, 26.5% more than a year earlier, and ₹118 Cr of net profit attributable to shareholders, against a loss of ₹165 Cr. Revenue rose at all five; profit rose at Dolphin Offshore, fell at Jindal Drilling, turned into a loss at Aakash Exploration, and turned from losses to profits at Alphageo and Aban Offshore.</p></details><details><summary>How dependent are they on ONGC?</summary><p>FinLit's Quick view names ONGC as the main customer of the offshore rig owners, and Aban Offshore's fleet page lists ONGC for all three operating rigs. No source gives a revenue share by customer. ONGC's capital expenditure was ₹34,939 Cr in FY26 against ₹61,110 Cr in FY25 (PPAC).</p></details><details><summary>What is Jindal Drilling's order book?</summary><p>About ₹1,652 Cr in Sep 2026, on its own definition, after it completed a rig refurbishment and secured ONGC contracts. The other companies publish no order book in FinLit's sources, so no comparison is made.</p></details><details><summary>What is happening with Aban Offshore?</summary><p>NCLT Chennai admitted Punjab National Bank's petition and started a corporate insolvency resolution process on 1 Sep 2025. Aban's net loss narrowed from ₹2,177 Cr in FY22 to ₹529 Cr in FY26, and it earned ₹30.8 Cr in Jul–Sep 2026.</p></details><details><summary>How much debt do they carry?</summary><p>On FinLit's trailing figures Jindal Drilling owes 0.03 times its equity, Dolphin Offshore 0.42 times, Aakash Exploration 0.53 times and Alphageo nil; Aban Offshore has no book-based ratio in FinLit's data.</p></details><details><summary>What P/E do these stocks trade at?</summary><p>The median P/E of the 3 worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">17.4</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>): Dolphin Offshore <span class=\"lv\" data-lv=\"c:DOLPHIN:pe_ttm:1\">30.5</span>×, Jindal Drilling <span class=\"lv\" data-lv=\"c:JINDRILL:pe_ttm:1\">11.4</span>× and Alphageo <span class=\"lv\" data-lv=\"c:ALPHAGEO:pe_ttm:1\">17.4</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 395
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from jack-up rig and day rate to workover rig, ROV, order book, CIRP and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Jack-up rig</dt><dd>A drilling platform whose legs stand on the seabed, lifting the hull above the waves.</dd><dt>Day rate</dt><dd>What an oil company pays each day a rig and crew are on contract.</dd><dt>Refurbishment</dt><dd>An overhaul of a rig between contracts, during which it earns nothing.</dd><dt>Workover rig</dt><dd>A smaller rig that repairs or restarts producing wells, mostly on land.</dd><dt>Remotely operated vehicle (ROV)</dt><dd>An unmanned underwater machine run from the surface for subsea work.</dd><dt>Saturation diving</dt><dd>Deep diving in which divers live under pressure for days to work at depth.</dd><dt>Order book</dt><dd>The value of contracted work not yet done, as each company defines it.</dd><dt>Nomination fields</dt><dd>Oil fields given to the national companies without bidding.</dd><dt>Corporate insolvency resolution process (CIRP)</dt><dd>The process under the Insolvency and Bankruptcy Code in which a resolution professional runs a defaulting company while creditors decide its future.</dd><dt>Operating margin</dt><dd>Operating profit (revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 179
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, results to Jul–Sep 2026; official figures from PPAC's snapshot of Nov 2026; business descriptions from the companies' own sites.",
+   "body_html": "<p><b>The gaps first.</b> FinLit has only a Quick view for this sub-industry. All five companies' results were stored, so every sum covers the group. Three sources could not be read: DGH's site (a certificate fault on its side, so official rig and well counts are missing), Jindal Drilling's site (the connection was reset) and Alphageo's site (it refused the request), so Alphageo's business is not described. No unlisted company is included, because none publishes figures on an allowed page in FinLit's sources.</p><p><b>What the figures cover.</b> This report covers the 5 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Offshore Support Solution Drilling, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 3 companies worth ₹100 Cr or more, each median over those with the figure. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax; the operating margin is operating profit over revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Jindal Drilling's own release figure of ₹65.9 Cr for Jul–Sep 2026 is quoted only as the company's.</p><p><b>P/E.</b> Every P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations; the median counts the 3 companies worth ₹100 Cr or more with a profit. It can differ from the P/E on a company's stock page.</p><p><b>Results and ownership.</b> Quarterly figures are FinLit's results for the five quarters to Jul–Sep 2026; yearly figures FY22 to FY26 (Dolphin Offshore's revenue from FY24). Shareholding is each company's filing for Jun and Sep 2026 as FinLit stores it.</p><p><b>Official and company sources.</b> Crude output, prices and the PSU oil companies' capital expenditure are from PPAC's Snapshot of India's Oil &amp; Gas data for Nov 2026 (data for October 2026), read on 22 Dec 2026. Business descriptions are from Dolphin Offshore's, Aban Offshore's and Aakash Exploration's own sites, and Aban's fleet and NCLT order from its site, all read on 22 Dec 2026; no figure is taken from them except the count of rigs. Jindal Drilling's description, order book and statements are from FinLit's Quick view of 11 Dec 2026.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC</a>: Snapshot of India's Oil &amp; Gas data, Nov 2026 (data for October 2026; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://abanoffshore.com/wp-content/uploads/2025/09/ORDER.pdf\">NCLT Chennai</a>: order in Punjab National Bank v Aban Offshore Ltd, on Aban's site (1 Sep 2025)</li><li><a class=\"kd-lk2\" href=\"https://abanoffshore.com/fleet-status-report/\">Aban Offshore</a>: Fleet Status Report (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://dolphinoffshore.com/\">Dolphin Offshore</a>: home page (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.aakashexploration.com/\">Aakash Exploration Services</a>: home page (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Jindal Drilling, results for Jul–Sep 2026 (13 Nov 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; FinLit's Quick view, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one</li><li><b>Named mid-size companies</b>: The sub-industry has 5 listed companies in FinLit's data of 21 Dec 2026, every one with its own snapshot, so there are none beyond the top 15 to name</li><li><b>Mid-size and new listings</b>: No company in the sub-industry listed recently in FinLit's sources; the smaller three are profiled with the rest</li><li><b>Organised against unorganised</b>: FinLit holds no official count or market total for drilling and offshore service contractors, so the listed share is not measured</li><li><b>Unlisted and foreign-owned players</b>: No unlisted drilling or offshore service contractor publishes figures on an official page or its own site in FinLit's sources for this report, so none is given</li><li><b>Capacity and its use</b>: FinLit holds no rig utilisation figure for any company, and DGH's pages, which carry official rig and well counts, could not be read for this report (a certificate fault on its site); Aban Offshore's four rigs are named in the KPI table</li><li><b>Raw materials and input costs</b>: FinLit's results data does not split the companies' operating costs, and no official price series for their inputs is in this report's sources</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split staff, fuel and logistics costs out of the companies' operating costs</li><li><b>Unit economics</b>: No allowed source gives a day rate or revenue per rig or vessel for any company, so revenue per unit is not worked out</li><li><b>Working capital and cash conversion</b>: FinLit does not yet hold the companies' cash-flow statements or receivable days</li><li><b>Capital spending</b>: FinLit does not yet hold the companies' cash-flow statements or their spending on rigs from filings; ONGC's own spending is given as demand</li><li><b>Product split within the industry</b>: FinLit's sources give no split of the sub-industry's revenue between drilling, diving, vessels and field services for one period</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry does not cover Offshore Support Solution Drilling yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10; they reach the fact files after task #2082)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central government scheme for drilling and offshore service companies</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no tax or duty rate specific to drilling and offshore services</li><li><b>Exports and imports</b>: FinLit's sources for this report give no figure for rigs or offshore equipment imported or services exported by these companies</li><li><b>The world</b>: FinLit's sources give the Brent price but no foreign day rates or foreign drilling peers' figures</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series for this report, nor the companies' foreign-currency earnings or borrowings from filings</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, fuel, water, waste and safety), so none is given with its year</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1134
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue of the five was ₹503 Cr in Jul–Sep 2026"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The companies here sell services to the companies that produce oil and gas"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "An oil company holds the block and decides to drill"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It is concentrated"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "and three of the five are worth ₹100 Cr or more"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "spent ₹34,551 Cr in FY24, ₹61,110 Cr in FY25"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "About 78.7% of October 2026's output came from nomination"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations, the rig hire and drilling services, was ₹285.9 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was ₹503 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose at all five on a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its revenue was ₹5.2 Cr in Jul–Sep 2025"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jindal Drilling reported on 13 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Dolphin Offshore combines the largest value with an ROE of 18.6%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share fell as Dolphin's and Alphageo's revenue rose faster"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Jindal Drilling's went from 38.9% to 29.7%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its operating margin moved from 25.3% to 35.0%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Jindal Drilling's margin held between 28.7% and 35.0%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "built between 1974 and 2008 by its fleet page"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Jindal Drilling's debt is 0.03 times its equity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as Jindal Drilling's order book of about ₹1,652 Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Aban Offshore's net loss narrowed from ₹2,177 Cr in FY22"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology enters through the rigs and services"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "admitted on 1 Sep 2025 by NCLT Chennai on a petition filed on 21 Aug 2024"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "NCLT Chennai admitted Punjab National Bank's petition against Aban Offshore on 1 Sep 2025"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 74.99% of Dolphin Offshore"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions theirs in Dolphin Offshore from 4.57% to 4.63%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "ONGC's capital expenditure fell from ₹61,110 Cr in FY25"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Of the five, 3 are worth ₹100 Cr or more"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "By 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 5 listed companies in FinLit's data of 21 Dec 2026, every one with its own snapshot, so there are none beyond the top 15 to name"
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "No company in the sub-industry listed recently in FinLit's sources; the smaller three are profiled with the rest"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count or market total for drilling and offshore service contractors, so the listed share is not measured"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No unlisted drilling or offshore service contractor publishes figures on an official page or its own site in FinLit's sources for this report, so none is given"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit holds no rig utilisation figure for any company, and DGH's pages, which carry official rig and well counts, could not be read for this report (a certificate fault on its site); Aban Offshore's four rigs are named in the KPI table"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split the companies' operating costs, and no official price series for their inputs is in this report's sources"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split staff, fuel and logistics costs out of the companies' operating costs"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "No allowed source gives a day rate or revenue per rig or vessel for any company, so revenue per unit is not worked out"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements or receivable days"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements or their spending on rigs from filings; ONGC's own spending is given as demand"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of the sub-industry's revenue between drilling, diving, vessels and field services for one period"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Offshore Support Solution Drilling yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10; they reach the fact files after task #2082)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central government scheme for drilling and offshore service companies"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no tax or duty rate specific to drilling and offshore services"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no figure for rigs or offshore equipment imported or services exported by these companies"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources give the Brent price but no foreign day rates or foreign drilling peers' figures"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series for this report, nor the companies' foreign-currency earnings or borrowings from filings"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, fuel, water, waste and safety), so none is given with its year"
+  }
+ },
+ "standard": 2
+}

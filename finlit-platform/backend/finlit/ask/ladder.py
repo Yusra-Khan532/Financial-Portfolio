@@ -26,6 +26,7 @@ import asyncio
 import html
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime
@@ -63,8 +64,13 @@ REASONS = {
 FALLBACK_SECONDS = 12.0          # the whole no-model rung (its quick reads included) finishes within this
 RETRY_PAUSE = 1.5                # the pause before the same engine is asked once more (a passing fault, no stand-in)
 ALERT_EVERY = 6 * 3600           # a refused key raises the alert at most this often per engine (the Notifier also de-duplicates)
-CARD_READS = 2                   # companies read for a no-model answer when nothing was read yet
+# companies read for a no-model answer when nothing was read yet: every one the question names, up to 5 (the Learn pieces route's own most);
+# 2 read only two of the three cement makers M6-04 asks about (A12b's #873 analysis). The reads run together, each a small page read, within
+# the answer's time left; one not done in time is left out.
+CARD_READS = 5
 PIECES = 3                       # FinLit Learn pieces in a no-model answer
+SECTION_LINES = 5                # FinLit Learn section leads in a no-model answer, from the industry docs the question names (OWN-AI, #873 M6)
+SECTION_DOCS = 4                 # Learn docs read for their section leads: the sub-industries named, the industry, its sub-industries (3 at most)
 TEXT_WORDS = 70                  # words of one Learn piece shown
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
 DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
@@ -241,6 +247,10 @@ def card_lines(data: Dict[str, Any], as_of: Any = None) -> List[str]:
     score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
     if score is not None and prism.get("label"):
         out.append(f"- FinLit Prism: {_fmt(score)} of 100 ({prism['label']})")
+    # every line with a figure names its source beside it, as a Learn line does (A12b's #873 analysis, 22 Dec 2026: a source on the
+    # closing line only left each figure above it unsourced to a reader or grader)
+    cite = f" (FinLit's {sym} company page, finlitventures.com/stocks/{sym})"
+    out = out[:1] + [x + cite for x in out[1:]]
     day = _day(as_of)
     out.append(f"Source: FinLit's {sym} company page (finlitventures.com/stocks/{sym})" + (f", as of {day}" if day else "") + ".")
     return out if len(out) > 2 else []
@@ -297,17 +307,53 @@ def anchors_of(question: str) -> set:
     return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026): a Learn "questions people ask" piece is stored as its section's intro ("Short answers to what
+# investors ask most about foreign and domestic flows.") then the answer, which often opens on a pronoun ("They bought a net ₹1,35,911.86 Cr in
+# November 2026"). Pasted as it was, its first sentence was the intro, so the line read as about nothing: the on-topic guard and the grader
+# (both read a line by its first sentence) scored MKT-17's exact answer 0 and the member got "not held". The intro is dropped and the piece's
+# question leads, as the signed-in answer writes it (research.learn_lines), when the answer cannot stand without it: one that opens on a pronoun
+# or on a word or three ("They bought ...", "Not directly.", "Mostly from prices."): "**Did foreign investors buy or sell in November 2026?** They
+# bought ...". An answer that names its own subject keeps its own lead, so a question that only shares words with the member's ("What is WPI
+# inflation now?" against "What do inflation expectation surveys show?") lends it no topic it does not have.
+_FAQ_INTRO = re.compile(r"^\s*(?:\d+\s+)?short answers\b[^.]*\.\s*", re.I)
+_NEEDS_QUESTION = re.compile(r"^(?:(?:it|its|they|their|them|these|those|this|that|he|she|both|neither|none|yes|no)\b|(?:\S+\s+){0,2}\S+[.!:](?:\s|$))",
+                             re.I)
+
+
+def piece_text(p: Dict[str, Any]) -> str:
+    """A Learn piece's text as a line opens: the section's intro left out, and an answer that needs its question led by it. Pure: tested."""
+    text = " ".join(str(p.get("text") or "").split())
+    bare = _FAQ_INTRO.sub("", text)
+    heading = " ".join(str(p.get("heading") or "").split())
+    if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip() and _NEEDS_QUESTION.match(bare):
+        return f"**{heading}** {bare}"
+    return bare
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = str(p["text"]).split()
+        words = piece_text(p).split()
+        if not words:
+            continue
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def piece_lines_all(pieces: Sequence[Dict[str, Any]]) -> List[str]:
+    """Pieces as Learn lines in their own order, every one (the caller has capped them). Pure: tested."""
+    out: List[str] = []
+    for p in pieces:
+        if isinstance(p, dict) and piece_text(p):
+            link = str(p.get("link") or "")
+            cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading")) if x)
+            out.append(f"- {piece_text(p)} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
     return out
 
 
@@ -329,6 +375,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
     lines: List[str] = []
     used: List[Tuple[str, Dict[str, Any]]] = []
     seen_cards: set = set()
+    sections_shown = False
     for name, args, text in reads:
         env = _env(text)
         if not env or not isinstance(env.get("data"), dict):
@@ -340,7 +387,36 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name == "search_documents" and isinstance(data.get("learn"), list):
+        elif name == "get_kpis" and data.get("lines"):
+            # the Industry KPI registry's figures, each with its filing, date and page: first, as read
+            lines += ([""] if lines else []) + ["From FinLit's KPI registry (company filings, each with its document and page):"] + \
+                [str(x) for x in data["lines"]]
+            used.append((name, args))
+        elif name == "search_documents" and data.get("sections"):
+            # the leads of the sections the question's topic names, from the docs of the industry it names: built for the question, so they
+            # are not filtered by its words as the open search's pieces are
+            got = piece_lines_all(data["sections"])
+            # B7's dry run (23 Dec 2026, M6-01): a section picked only because its lead carries one of the question's words ("capacity" in the
+            # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
+            # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
+            # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            first = []
+            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+                for n2, a2, t2 in reads:
+                    e2 = _env(t2)
+                    d2 = e2.get("data") if e2 else None
+                    if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
+                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        if first:
+                            used.append((n2, a2))
+                        break
+            if got:
+                shown = set(first)
+                lines += ([""] if lines else []) + ["From FinLit Learn:"] + first + [x for x in got if x not in shown]
+                used.append((name, args))
+                sections_shown = True
+        elif name == "search_documents" and isinstance(data.get("learn"), list) and not sections_shown:
+            # (when the sections of the industry the question names answered it, the open search's nearest pieces are not added beside them)
             # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
             # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
             got = piece_lines(relevant(plain_pieces(data["learn"]), question), question or str((args or {}).get("query") or ""))
@@ -368,6 +444,9 @@ SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)
     ("solvency ratio", r"\bsolvency\b"),
     ("realisation per tonne", r"\breali[sz]ations?\b|\bper tonne\b"),
     ("electric vehicle share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+    # OWN-AI (#873 M6-14, M6-15): the sections an industry question reads may carry other figures; these measures are named when none carries them
+    ("US FDA warning letters or import alerts", r"\bwarning letters?\b|\bimport alerts?\b"),
+    ("the PLI scheme", r"\bpli\b|\bproduction[- ]linked incentives?\b"),
 ))
 UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
 
@@ -402,13 +481,18 @@ HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about
 HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answers from the figures it holds."
 
 
-def have_text(question: str, named: Sequence[str], written: bool = True) -> Tuple[str, List[Dict[str, str]]]:
+def have_text(question: str, named: Sequence[str], written: bool = True,
+              nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
-    with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
+    with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
+    pages the question's words point to, Learn). Never empty. Pure: tested."""
     from . import site_pages
     links: List[Dict[str, str]] = []
     for s in list(dict.fromkeys(x.upper() for x in named if x))[:3]:
         links.append({"to": f"/stocks/{s}", "label": f"{s} company report"})
+    for x in [y for y in nearest if str(y.get("to") or "").startswith("/learn")][:2]:
+        if not any(z["to"] == x["to"] for z in links):
+            links.append({"to": str(x["to"]), "label": str(x.get("label") or "FinLit Learn")})
     for p in site_pages.pages_for(question, 3):
         to = site_pages.link_of(p, {})
         if not any(x["to"] == to for x in links):
@@ -433,18 +517,306 @@ _CENTRAL_BANK = re.compile(r"\b(?:central\s+banks?|reserve\s+bank(?:\s+of\s+\w+)
                            r"(?:asian|african|new)\s+development\s+bank|rbi|fed|fomc|ecb|boj|boe|pboc|mpc|imf)\b", re.I)
 
 
+# A question about another country's economy is not about an Indian industry (AI-CONTENT's routing check, 22 Dec 2026: "How deep is China's
+# property crisis, and how exposed are banks and local governments?" read India's Banks doc ahead of the China doc). "US" counts only in
+# capitals ("us" is a word); a question that also names India ("US tariffs on Indian textiles") keeps its industry.
+_ABROAD = re.compile(r"\b(?:china|chinese|taiwan(?:ese)?|japan(?:ese)?|korea(?:n)?|hong kong|singapore(?:an)?|united states|america(?:n)?|"
+                     r"euro ?(?:area|zone)|europe(?:an)?|germany|german|france|french|britain|british|united kingdom|brazil(?:ian)?|"
+                     r"russia(?:n)?|indonesia(?:n)?|vietnam(?:ese)?|australia(?:n)?|canada|canadian|mexico|mexican|saudi|uae|turkey|turkish|"
+                     r"argentin\w*|south africa(?:n)?|silicon valley|wall street)\b", re.I)
+_ABROAD_CAPS = re.compile(r"\b(?:US|U\.S\.|USA|UK|EU)\b")
+_INDIA = re.compile(r"\b(?:india|indian|indians|nse|bse|sensex|nifty|rbi|sebi|₹|rupees?|crore|lakh)\b", re.I)
+
+
+def abroad_only(question: str) -> bool:
+    """True when the question names another country or region and nothing Indian. Pure: tested."""
+    q = question or ""
+    return bool((_ABROAD.search(q) or _ABROAD_CAPS.search(q)) and not _INDIA.search(q))
+
+
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
-    industry, or two, or no doc published). A central bank's name does not name the Banks industry. Pure: tested."""
+    industry, or two, or no doc published). A central bank's name does not name the Banks industry, and a question about another country
+    and nothing Indian names no Indian industry (abroad_only). Pure: tested."""
     from . import ownreports
     from ..learn import tree
-    hit = ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
+    hit = None if abroad_only(question) else ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
     if not hit:
         return None
     d = tree.by_id().get(hit[0])
     if not d or d.get("phase") != 1 or not d.get("slug"):
         return None
     return str(d["slug"])
+
+
+# OWN-AI (A12b's analysis of ai-h2h-check run 6, #873, 22 Dec 2026): an industry question with no model read 3 pieces of the industry's
+# doc, 2 at most from a section, and never its sub-industries' docs, so a figure the docs hold did not reach the answer: steel's five risks
+# (M6-22), cement's margins and fuel costs (M6-03), five years of IT margins (M6-09, in the consulting sub-industry's doc), the electric share
+# of two-wheelers (M6-17, in the 2/3 Wheelers doc), RBI's 2026 changes and the banks' dates ahead (M6-08, M6-29). Each section of a deep
+# report opens with a lead line that states its figure; the question's topic names the section, so its lead is read, from every doc named.
+SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re.compile(p, re.I)) for keys, p in (
+    (("risk",), r"\brisks?\b|\bthreats?\b|\bmost exposed\b"),
+    (("policy", "pol"), r"\brules?\b|\bregulat(?:ion|ions|ory|or|ors)\b|\bpolic(?:y|ies)\b|\bcirculars?\b|\bnorms\b|\bguidelines?\b|\bduty\b|"
+                        r"\bduties\b|\bschemes?\b|\bgst\b"),
+    (("watch", "ind"), r"\bwatch\b|\bdata releases?\b|\bupcoming\b|\bdates?\b|\bcalendar\b|\bnext (?:few|two|three|six|\d+) months\b"),
+    (("profit",), r"\bmargins?\b|\bprofitab\w*"),
+    (("quarter", "res"), r"\b(?:latest|last|this|recent|previous) quarter\b|\bgrew (?:revenue|sales|profit)\b"),
+    (("demand",), r"\bmarket size\b|\bhow big\b|\bdemand\b|\bvolumes?\b|\bexports?\b|\bimports?\b(?! alerts?)|\bsales\b|\belectric\b|"
+                  r"\bev share\b"),
+    (("money",), r"\b(?:make|makes|earn|earns) (?:their |its )?money\b|\bbusiness model\b|\bhow do\b[^?]{0,40}\bearn\b"),
+    (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
+    (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
+    (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+))
+# a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
+_SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
+# sub-industry docs a question names in other words than their titles
+_SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, re.I)) for slug_end, p in (
+    ("2-3-wheelers", r"\b(?:two|three|2|3)[- ]?wheelers?\b|\bscooters?\b|\bmotorcycles?\b"),
+    ("passenger-cars-utility-vehicles", r"\bpassenger (?:vehicles?|cars?)\b|\butility vehicles?\b|\bsuvs?\b"),
+    ("tractors", r"\btractors?\b"),
+    ("private-sector-bank", r"\bprivate(?:[- ]sector)? banks?\b"),
+    ("public-sector-bank", r"\b(?:public[- ]sector|state[- ]owned|state|psu|government[- ]owned) banks?\b"),
+))
+
+
+def section_topics(question: str) -> List[str]:
+    """The Learn section keys the question's topic names, in the order of the topics (empty: none). Pure: tested."""
+    out: List[str] = []
+    for keys, rx in SECTION_TOPICS:
+        if rx.search(question or ""):
+            out += [k for k in keys if k not in out]
+    return out
+
+
+def _name_words(name: str) -> List[str]:
+    return [w.rstrip("s") for w in re.findall(r"[a-z]{3,}", (name or "").lower()) if w not in {"and", "other", "the", "products"}]
+
+
+_SPAN = re.compile(r"\b(?:two|three|four|five|ten|several|\d{1,2}) years\b|\bover the years\b|\byear by year\b|\bfy ?\d{2}\b", re.I)
+
+
+def sub_docs(question: str, industry: Optional[str]) -> List[str]:
+    """The addresses of the Learn docs whose section leads answer an industry question: the sub-industries the question names (by their title's
+    words or their plain names; one whose title the industry named already holds is that industry), then the industry named, then, for a span
+    of years (the yearly series are in the sub-industries' reports, M6-09), its sub-industries when it has three or fewer. SECTION_DOCS at most.
+    Pure: tested."""
+    from ..learn import tree
+    q = " ".join((question or "").lower().split())
+    words = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", q)}
+    parent = next((d for d in tree.phase1() if industry and d.get("slug") == industry), None)
+    held = set(_name_words(str((parent or {}).get("name") or "")))
+    named: List[str] = []
+    for d in tree.phase1():
+        if d.get("level") != "sub" or not d.get("slug") or d.get("canonical"):
+            continue
+        slug = str(d["slug"])
+        nw = _name_words(str(d.get("name") or ""))
+        if nw and set(nw) <= held:
+            continue                                     # "Fertilizers" inside "Fertilizers & Agrochemicals": the industry's doc is read
+        if (nw and all(w in words for w in nw)) or any(slug.endswith("/" + end) and rx.search(q) for end, rx in _SUB_WORDS):
+            named.append(slug)
+    out = list(dict.fromkeys(named))
+    if industry:
+        out.append(industry)
+        if not named and parent and _SPAN.search(q):
+            kids = [str(k["slug"]) for k in tree.phase1() if k.get("parent_id") == parent.get("doc_id") and k.get("slug") and not k.get("canonical")]
+            if len(kids) <= 3:
+                out += kids
+    return list(dict.fromkeys(out))[:SECTION_DOCS]
+
+
+LOCKED_NOTE = " (this is the section's opening line; the full section opens on a paid plan)"
+MONTHLY_NOTE = " (a monthly figure; the question asks about a quarter)"
+_ASKS_QUARTER = re.compile(r"\bquarters?\b|\bq[1-4]\b", re.I)
+_A_MONTH = re.compile(r"\b(?:in|for) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b")
+_A_QUARTER = re.compile(r"\b(?:Jan|Apr|Jul|Oct)\w*\s*[–-]\s*(?:Mar|Jun|Sep|Dec)\w* \d{4}\b|\bQ[1-4]\b")
+
+
+def monthly(lead: str, question: str) -> bool:
+    """A lead whose figure is one month's (\"registered in November 2026\") given for a question about a quarter (the coordinator, #873 M6-16:
+    monthly data must say it is monthly). Pure: tested."""
+    return bool(_ASKS_QUARTER.search(question or "") and _A_MONTH.search(lead) and not _A_QUARTER.search(lead))
+
+
+def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], question: str = "") -> List[Dict[str, Any]]:
+    """The leads of the sections the question's topic names (and of any section whose lead carries one of its words: exports, electric, ...)
+    from FinLit AI's read of each doc (/api/learn/ai), as Learn pieces, SECTION_LINES at most. A section this member's plan does not open
+    gives the line the page shows every plan, said so (the launch point: never a bare gap, never more than the page shows). Pure: tested."""
+    asked = {m.group(0).lower().rstrip("s") for m in _SECTION_WORDS.finditer(question or "")}
+    out: List[Dict[str, Any]] = []
+    seen: set = set()
+    for doc in reads:
+        if not isinstance(doc, dict) or not doc.get("found"):
+            continue
+        secs = [s for s in doc.get("sections") or [] if isinstance(s, dict) and str(s.get("answer_line") or "").strip()]
+        by_key = {str(s.get("key")): s for s in secs}
+        picked = [by_key[k] for k in topics if k in by_key]
+        by_topic = len(picked)
+        picked += [s for s in secs if s not in picked and asked and any(w in str(s["answer_line"]).lower() for w in asked)]
+        for i, s in enumerate(picked):
+            lead = " ".join(html.unescape(str(s["answer_line"])).split())
+            if lead in seen:
+                continue
+            seen.add(lead)
+            day = _day(doc.get("as_of"))
+            note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
+            out.append({"text": lead + note, "doc": doc.get("doc"), "heading": s.get("section"),
+                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link"),
+                        **({"by_word": True} if i >= by_topic else {})})
+            if len(out) >= SECTION_LINES:
+                return out
+    return out
+
+
+# OWN-AI (the coordinator's go, 23 Dec 2026; #873): the Industry KPI registry (task #763/#887: each company's KPIs from its filings, each value
+# with its filing, date and page) answers "which private banks have the highest CASA ratio" exactly, once filled. With no model it was never
+# read. When the question names a registry measure and companies or one industry with a registry table, the figures come first, cited.
+KPI_ASK: Tuple[Tuple[str, re.Pattern], ...] = tuple((key, re.compile(p, re.I)) for key, p in (
+    ("casa", r"\bcasa\b|\bcurrent (?:and|&) savings"),
+    ("nim", r"\bnims?\b|\bnet interest margins?\b"),
+    ("gnpa", r"\bgross npas?\b|\bgnpa\b|\bgross non[- ]performing"),
+    ("nnpa", r"\bnet npas?\b|\bnnpa\b|\bnet non[- ]performing"),
+    ("pcr", r"\bprovision(?:ing)? coverage\b|\bpcr\b"),
+    ("credit_cost", r"\bcredit costs?\b"),
+    ("car", r"\bcapital adequacy\b|\bcrar\b"),
+    ("cet1", r"\bcet\s*1\b|\bcommon equity tier\b"),
+    ("realisation", r"\breali[sz]ations?\b"),
+    ("ebitda_per_tonne", r"\bebitda per tonne\b"),
+    ("steel_ebitda_t", r"\bebitda per tonne\b"),
+    ("cc_growth", r"\bconstant currency\b"),
+    ("deal_wins", r"\bdeal wins?\b|\btcv\b|\btotal contract value\b"),
+    ("attrition", r"\battrition\b"),
+    ("headcount", r"\bheadcount\b"),
+    ("anda_filed", r"\bandas?\b"),
+    ("anda_pending", r"\bandas?\b"),
+    ("rnd_pct", r"\br&d\b|\bresearch and development\b"),
+    ("us_revenue", r"\bus (?:revenue|sales|generics)\b"),
+    ("ev_share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+    ("plf", r"\bplant load factor\b|\bplf\b"),
+    ("arpu", r"\barpu\b|\baverage revenue per user\b"),
+    ("churn", r"\bchurn\b"),
+    ("order_book", r"\border books?\b"),
+    ("order_inflow", r"\border inflows?\b"),
+    ("presales", r"\bpre[- ]?sales\b|\bbookings\b"),
+    ("occupancy", r"\boccupancy\b"),
+    ("revpar", r"\brevpar\b"),
+    ("ssg", r"\bsame[- ]store\b"),
+    ("load_factor", r"\bload factor\b"),
+    ("export_share", r"\bexport share\b|\bdepend\w* (?:most )?on exports\b"),
+))
+KPI_TOP = 10                     # companies in a ranking from the registry's industry table
+KPI_SERIES = 3                   # of them, read for their periods when the question asks how a measure changed
+_KPI_TREND = re.compile(r"\bchang\w*\b|\btrend\b|\bover the (?:last|past)\b|\bmoved\b|\bgrew\b|\bfell\b|\brose\b", re.I)
+_KPI_LOW = re.compile(r"\blowest\b|\bsmallest\b|\bleast\b|\bweakest\b", re.I)
+_PERIODS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_PERIODS_ASKED = re.compile(r"\b(?:last|past) (two|three|four|five|six|[2-6]) (?:quarters|years|periods)\b", re.I)
+
+
+def kpi_measures(question: str) -> List[str]:
+    """The registry measures the question names, in the registry's order. Pure: tested."""
+    return [k for k, rx in KPI_ASK if rx.search(question or "")]
+
+
+def kpi_periods(question: str) -> int:
+    """How many periods of each measure to give: those asked ("the last four quarters"), else 4 when it asks how it changed, else 1. Pure."""
+    m = _PERIODS_ASKED.search(question or "")
+    if m:
+        w = m.group(1).lower()
+        return int(w) if w.isdigit() else _PERIODS[w]
+    return 4 if _KPI_TREND.search(question or "") else 1
+
+
+def doc_symbols(slug: str) -> List[str]:
+    """The listed companies a packaged Learn report links to (its /stocks/<symbol> links): a sub-industry's members ("private banks"). Pure
+    over the packaged reports."""
+    from pathlib import Path
+    from ..learn import tree
+    d = next((x for x in tree.phase1() if x.get("slug") == slug), None)
+    f = Path(__file__).resolve().parents[1] / "learn" / "data" / "deep" / f"{(d or {}).get('doc_id')}.json"
+    try:
+        text = html.unescape(f.read_text(encoding="utf-8").replace("\\u0026", "&"))      # "J&amp;KBANK" is J&KBANK
+        return sorted(set(re.findall(r"/stocks/([A-Z][A-Z0-9&-]{1,19})(?![A-Za-z0-9&-])", text)))
+    except OSError:
+        return []
+
+
+def _kpi_value(v: Dict[str, Any]) -> str:
+    from . import kpis
+    try:
+        return kpis.said(v)
+    except Exception:
+        return ""
+
+
+def kpi_company_lines(body: Dict[str, Any], keys: Sequence[str], periods: int) -> List[str]:
+    """One line per measure asked for a company: its latest `periods` values, each with its filing, date and page. Pure: tested."""
+    sym = str(body.get("symbol") or "").upper()
+    out: List[str] = []
+    for m in body.get("measures") or []:
+        if not isinstance(m, dict) or m.get("measure") not in keys:
+            continue
+        vals = [x for x in (_kpi_value(v) for v in (m.get("values") or [])[:periods]) if x]
+        if vals:
+            out.append(f"- {sym}, {m.get('label')}: " + "; ".join(vals) + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})")
+    return out
+
+
+def kpi_ranking_lines(body: Dict[str, Any], key: str, low: bool = False, only: Sequence[str] = ()) -> Tuple[List[str], List[str]]:
+    """The registry's industry table ranked by one measure (highest first, or lowest), KPI_TOP at most, among `only` when given; each value with
+    its period, filing and page; a company whose latest period is older than most is said so. Returns (lines, symbols ranked). Pure: tested."""
+    rows = []
+    for c in body.get("companies") or []:
+        v = ((c or {}).get("values") or {}).get(key) if isinstance(c, dict) else None
+        if isinstance(v, dict) and isinstance(v.get("value"), (int, float)) and (not only or c.get("symbol") in only):
+            rows.append((str(c.get("symbol")), v))
+    if not rows:
+        return [], []
+    rows.sort(key=lambda r: r[1]["value"], reverse=not low)
+    rows = rows[:KPI_TOP]
+    common = max(set(v.get("period") for _, v in rows), key=lambda p: sum(1 for _, v in rows if v.get("period") == p))
+    label = next((m.get("label") for m in body.get("measures") or [] if isinstance(m, dict) and m.get("measure") == key), key)
+    out = [f"- {i}. {sym}, {label}: {_kpi_value(v)}" + (f" (an earlier period than {common})" if v.get("period") != common else "")
+           + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})" for i, (sym, v) in enumerate(rows, 1)]
+    return out, [s for s, _ in rows]
+
+
+async def kpi_reads(gw: Any, question: str, named: Sequence[str], industry: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The registry's figures for the measures the question names: the companies named (their tables), or the industry named (its table,
+    ranked; for a question about change, the periods of the first KPI_SERIES), or None when nothing is asked or held. Signed-in members only,
+    the same for every plan (the routes' own rule)."""
+    from . import kpis
+    keys = kpi_measures(question)
+    if not keys or not hasattr(gw, "json"):
+        return None
+    periods = kpi_periods(question)
+    lines: List[str] = []
+    syms = list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]
+    ranked: List[str] = []
+    if not syms and industry:
+        from ..learn import tree
+        doc = next((d for d in tree.phase1() if d.get("slug") == industry), None)
+        key = kpis.INDUSTRY.get(str((doc or {}).get("name") or ""))
+        if not key:
+            return None
+        body = await gw.json(f"/api/kpis/industry/{key}", {})
+        held = {m.get("measure") for m in (body or {}).get("measures") or [] if isinstance(m, dict)}
+        subs = [d for d in sub_docs(question, industry) if d != industry]
+        only = sorted({s for d in subs for s in doc_symbols(d)})
+        for k in [k for k in keys if k in held]:
+            got, order = kpi_ranking_lines(body or {}, k, bool(_KPI_LOW.search(question)), only)
+            if got:
+                scope = f" among {', '.join(str(next((d.get('name') for d in tree.phase1() if d.get('slug') == x), x)) for x in subs)}" if only else ""
+                lines += [f"Ranked by {next(m.get('label') for m in body['measures'] if m.get('measure') == k)}{scope}, latest period each:"] + got
+                ranked += [s for s in order if s not in ranked]
+        if periods > 1:
+            syms = ranked[:KPI_SERIES]
+    if syms:
+        got = await asyncio.gather(*(gw.json(f"/api/kpis/company/{s}", {}) for s in syms), return_exceptions=True)
+        for body in got:
+            if isinstance(body, dict):
+                lines += kpi_company_lines(body, keys, periods)
+    return {"lines": lines} if lines else None
 
 
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
@@ -456,16 +828,40 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
 
     doc = None if named else industry_doc(question)
+    search_args: Dict[str, Any] = {"query": question[:200]}
+
+    async def registry() -> Dict[str, Any]:
+        got = await kpi_reads(gw, question, named, doc)
+        if not got:
+            return {"error": True}                       # nothing asked or held: left out, and the measure's honest line comes from unheld()
+        return {"text": json.dumps({"tool": "get_kpis", "data": got}), "error": False}
+    if kpi_measures(question) and hasattr(gw, "json"):
+        jobs.insert(0, ("get_kpis", {"query": question[:200]}, registry()))
 
     async def pieces() -> Dict[str, Any]:
         got = None
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
+            if (got or {}).get("pieces"):
+                search_args["industry_doc"] = doc       # read for the industry the question names (no_model: not for the on-topic guard)
         if not (got or {}).get("pieces"):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
+    topics = section_topics(question) if not named else []
+    docs = sub_docs(question, doc) if topics or (not named and _SECTION_WORDS.search(question or "")) else []
+
+    async def sections() -> Dict[str, Any]:
+        # the docs' sections as this member's plan shows them; the question is never sent (it would be kept in the docs' question log), the
+        # sections are picked here by its topic
+        got = await asyncio.gather(*(gw.json("/api/learn/ai", {"id": d, "q": ""}) for d in docs), return_exceptions=True)
+        leads = section_pieces([g for g in got if isinstance(g, dict)], topics, question)
+        if not leads:
+            return {"error": True}                       # nothing to add: the read is left out, as a read that failed is
+        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": [], "sections": leads}}), "error": False}
     if len(question.strip()) >= 2 and hasattr(gw, "json"):
-        jobs.append(("search_documents", {"query": question[:200]}, pieces()))
+        if docs:         # first: facts_of shows the sections' leads before (and, when they answer, in place of) the open search's pieces
+            jobs.append(("search_documents", {"query": question[:200], "industry_doc": docs[0], "sections": len(docs)}, sections()))
+        jobs.append(("search_documents", search_args, pieces()))
     if not jobs:
         return []
     tasks = [asyncio.ensure_future(j) for _, _, j in jobs]
@@ -501,12 +897,65 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
         return None
 
 
+ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (default on)
+ON_TOPIC_KEY = "ask:ontopic:{day}"
+
+
+def _on_topic_min() -> float:
+    from .ontopic import ON_TOPIC
+    return ON_TOPIC
+
+
+_LEARN_CITE = re.compile(r"\(FinLit Learn: ([^›·()]+?) ›[^()]*?,\s*finlitventures\.com(/learn/[^\s()]+)\)")
+
+
+def learn_pages(lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The Learn pages a no-model answer's lines cite, in order, once each: {"to", "label"}. Pure: tested."""
+    out: List[Dict[str, str]] = []
+    for line in lines:
+        for doc, to in _LEARN_CITE.findall(line or ""):
+            if not any(x["to"] == to for x in out):
+                out.append({"to": to, "label": f"FinLit Learn: {doc.strip()}"})
+    return out
+
+
+def topic_score(question: str, text: str, named: str = "") -> Optional[float]:
+    """OWN-AI, the coordinator's decision of 22 Dec 2026 ("an off-topic excerpt is worse than an honest 'not held'"): how far the best line of a
+    no-model data answer is on the question's subject and topic, by B7's strict test (ask/ontopic.on_topic, the one the head-to-head grades
+    with). None when the guard is off or the test fails, so the answer is served as before. Only the data rung's list of figures and Learn
+    lines goes through it, and only when it holds Learn lines alone: answer cards, our own writer, Learn FAQ answers and a named company's
+    figures are built for their question. Pure apart from the switch: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return None
+    try:
+        from . import ontopic
+        return float(ontopic.on_topic(question, text, named))
+    except Exception:
+        log.warning("ask ladder: the on-topic test failed; the answer is served as it is", exc_info=True)
+        return None
+
+
+async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking: bool = False) -> None:
+    """Today's guard counts (`ask:ontopic:<day>`: tested, hidden), so a week of member questions gives the hide rate. No question text."""
+    if checking or redis is None or not ("onTopic" in res or "offTopic" in res):
+        return
+    try:
+        key = ON_TOPIC_KEY.format(day=_today(tz))
+        await redis.hincrby(key, "tested", 1)
+        if "offTopic" in res:
+            await redis.hincrby(key, "hidden", 1)
+        await redis.expire(key, KEEP_DAYS * 86400)
+    except Exception:
+        log.warning("ask ladder: the on-topic count could not be kept", exc_info=True)
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
     try:
         if card_hook is not None:                  # B3: the answer cards, when they are in
             try:
@@ -534,8 +983,22 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            text = "\n".join(head + lines).strip()
+            # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
+            # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
+            # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
+            learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
+            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            if score is None or score >= _on_topic_min():
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                        **({"onTopic": round(score, 3)} if score is not None else {})}
+            hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
+    if hidden:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
+        if hidden.get("gap"):                    # it said what FinLit holds nothing on: keep that, without "the nearest facts follow"
+            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
     text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}

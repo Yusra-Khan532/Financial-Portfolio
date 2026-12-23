@@ -51,12 +51,6 @@
 .gs-row.best .gs-t { font-size: var(--fs-16); }
 .gs-row.k-news { grid-template-columns: auto minmax(0, 1fr) auto; }
 
-.gs-logo { flex: none; display: grid; place-items: center; overflow: hidden; }
-.gs-logo-img { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px -2px rgba(0,0,0,.25); padding: 4px; box-sizing: border-box; }
-.gs-logo-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.gs-logo-txt { color: #fff; font-family: var(--sans); font-weight: 700; letter-spacing: .02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-.gs-logo-news { background: var(--info-soft); color: var(--info); } .gs-logo-news svg { width: 24px; height: 24px; --flic-w: 1.75px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-
 .gs-main { min-width: 0; display: grid; gap: 3px; }
 .gs-t { font: 600 var(--fs-16) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
 .k-news .gs-t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-weight: 500; line-height: 1.35; }
@@ -195,16 +189,6 @@
   .gs, .gs-scrim, .gs-pre, .gs-row.on::before, .gs-pil em, .gs-globe, .gs-dot, .gs-spin, .gs-sk i, .gs-sk b, .gs-sk em, .gs-sk u { animation: none !important; }
   .gs-tabs button, .gs-ring-fg, .gs-open { transition: none; }
 }
-
-
-/* Logos in company headers and tiles (task 71): the logo fills the tile the initials used to sit in; in tables and lists it sits beside the name at 24px */
-.badge .gs-logo, .biz-av .gs-logo, .mhbar-bd .gs-logo, .ec-badge .gs-logo, .pr-row .gs-logo { width: 100% !important; height: 100% !important; border-radius: inherit !important; }
-.pr-row > .gs-logo { width: 32px !important; height: 32px !important; border-radius: var(--r-ctl) !important; }
-.badge:has(.gs-logo-img), .biz-av:has(.gs-logo-img), .mhbar-bd:has(.gs-logo-img), .ec-badge:has(.gs-logo-img) { padding: 0; overflow: hidden; background: none; border: 0; box-shadow: none; }
-td.stick .co > .gs-logo, .cb-item .gs-logo, .psx-co > .gs-logo { flex: none; }
-td.stick .co { display: inline-flex; align-items: center; gap: 10px; }
-.cc-h > .gs-logo { margin-right: 4px; }
-.cl-in { display: inline-flex; vertical-align: middle; margin-right: 8px; flex: none; } .cl-in .gs-logo { box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); padding: 2px; }
 
 /* ---- task #287: the Mutual Fund Score in its own column of the fund rows (Gold), between the NAV and the 1Y return ---- */
 .gs-row.k-mf.fsc { grid-template-columns: auto minmax(0, 1fr) auto 64px 92px 58px; }
