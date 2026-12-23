@@ -48,6 +48,15 @@ _DEFINE = re.compile(r"^(?:what (?:is|are) (?:a |an |the )?|what does (?:a |an |
                      r"(?: (?:mean|means|in (?:stocks?|investing|the stock market)))?$", re.I)   # trailing "?", "." and spaces are cut before the match
 
 
+def _others_traded(q: str) -> bool:
+    """What FIIs, DIIs, mutual funds or promoters bought or sold ("How much did FIIs buy or sell this month?", Iris MKT-17): a flow figure, not a
+    request for a decision, unless the member asks about their own money ("I", "my", "should", "recommend"). The question bank's rule (B3, 21 Dec
+    2026, qbank._OTHERS_TRADED / _MINE), kept here for the buy_or_sell cue only: B7's trace of 23 Dec 2026 found the gate still refused MKT-17 on
+    the site, so FinLit's flows card was never reached."""
+    from .qbank import _MINE, _OTHERS_TRADED
+    return bool(_OTHERS_TRADED.search(q)) and not _MINE.search(q)
+
+
 def advice_intent(question: str) -> Optional[str]:
     """The rule a question matches when it asks for advice or a price forecast, else None."""
     # one space between words and at most 500 characters: every rule below is written for that, so none can run long on any input
@@ -56,6 +65,8 @@ def advice_intent(question: str) -> Optional[str]:
         return None
     for name, rx in RULES:
         if not rx.search(q):
+            continue
+        if name == "buy_or_sell" and _others_traded(q):
             continue
         if name == "direction":
             # a forecast of the economy is not a price; "will the price / TCS / Nifty …" is
