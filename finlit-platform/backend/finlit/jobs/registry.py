@@ -1102,8 +1102,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
         # 30 Nov 2026 (owner, for the platform's loader): each tier is exported as soon as it has nothing left to capture, with its own manifest, so the
         # export goes before the capture in the audit lane (88): a tier export is rare (once, then at most daily when it holds newer answers) and short.
+        # 23 Dec 2026 (for #899, the coordinator: "every job completes every day"): the export had not run for 62 hours. At night the capture
+        # (first_off_market) took every boundary of the audit lane, the starved-past-the-bound rule leaves a due_by job out, and by day the
+        # run-alone turns held it. With the capture-first hours too, its own order applies inside the night group (starved, then priority 88
+        # before the capture's 90): it takes the lane at the capture's next boundary, and the capture continues after it. Nothing is stopped.
         Job("finedge-export", ("export-finedge-capture", "--if-due", "--max-minutes", "40"), cls="audit", priority=88, max_runtime_min=55, weight_mb=150,
-            stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"), due_by=FINEDGE_ENDS,
+            stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"), due_by=FINEDGE_ENDS, first_off_market=True,
             what="writes each FinEdge capture tier to the exports volume (gzipped NDJSON parts and the tier's own manifest) as soon as the tier has nothing left to capture; continues where it stopped"),
         # Part 13 (30 Nov 2026): the nightly shadow comparison for the FinEdge -> FinLit Data platform switch. Quiet unless the platform key is set
         # and a dataset is in shadow mode (Console > Data source); then once a night, 00:00-07:00 IST, ahead of the capture (it asks the platform
