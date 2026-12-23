@@ -1,0 +1,109 @@
+{
+ "note": "The concept docs' FAQ pieces (Questions people ask) as /api/learn/pieces returns them on main 4dab3de8, 23 Dec 2026; AI-CONTENT's B49-B75.",
+ "rows": [
+  {
+   "id": "BNK-17",
+   "question": "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+   "piece": {
+    "doc": "Why banks fail: Silicon Valley Bank and India's safeguards",
+    "heading": "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers to what investors ask about bank failures and India's safeguards. The Federal Reserve's review of 28 Apr 2023 found that Silicon Valley Bank failed because its board and management did not manage their risks: it had tripled in size in 2019–21 on largely uninsured deposits from technology firms, put them into long-term securities that lost value as rates rose, and lost over $40 billion of deposits in one day, 9 Mar 2023. The review also faulted the Federal Reserve's own supervision. India's rules differ in ways that bear on those causes: the RBI sets a liquidity coverage ratio for banks (Indian private banks were at 122.1% at end-September 2025), and the DICGC insures each depositor up to ₹5 lakh per bank, paid within 90 days of RBI restrictions. No rule rules out a failure; these are the safeguards, not a forecast.",
+    "cite": "FinLit Learn: Why banks fail: Silicon Valley Bank and India's safeguards › Questions people ask › What caused past bank failures like Silicon Valley Bank, and could it happen here? · 23 Dec 2026",
+    "link": "/learn/economy/bank-failures-and-safeguards#faq"
+   }
+  },
+  {
+   "id": "PRT-17",
+   "question": "What happens to returns if you miss the 10 best days in the market?",
+   "piece": {
+    "doc": "Missing the market's best days: what five years of the Nifty 50 show",
+    "heading": "What happens to returns if you miss the 10 best days in the market?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers to what investors ask about the market's best and worst days. In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.",
+    "cite": "FinLit Learn: Missing the market's best days: what five years of the Nifty 50 show › Questions people ask › What happens to returns if you miss the 10 best days in the market? · 23 Dec 2026",
+    "link": "/learn/economy/missing-the-markets-best-days#faq"
+   }
+  },
+  {
+   "id": "MKT-24",
+   "question": "How often does the market fall 10% or more in a year?",
+   "piece": {
+    "doc": "How often the market falls 10% or more: five years of the Nifty 50",
+    "heading": "How often does the market fall 10% or more in a year?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers on how often the market falls. In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.",
+    "cite": "FinLit Learn: How often the market falls 10% or more: five years of the Nifty 50 › Questions people ask › How often does the market fall 10% or more in a year? · 23 Dec 2026",
+    "link": "/learn/economy/how-often-the-market-falls-10-percent#faq"
+   }
+  },
+  {
+   "id": "PEQ-17",
+   "question": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+   "piece": {
+    "doc": "Listed private-markets managers: how they make money, and the measures used to value them",
+    "heading": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers on how listed private-markets managers earn and are valued. Mostly from fees on the money they manage, plus a share of gains when investments are sold. In 2025 Blackstone earned $8.0 bn of management and advisory fees and $2.8 bn of realized performance revenues; its fee related earnings were $5.7 bn, 81% of its distributable earnings of $7.1 bn. KKR's fee related earnings were $3.7 bn. Both report these measures, and the steadier fee earnings and the less predictable gains are read separately, often per share against the share price (Blackstone and KKR annual reports for 2025, filed 27 Feb 2026). FinLit gives no view on either share.",
+    "cite": "FinLit Learn: Listed private-markets managers: how they make money, and the measures used to value them › Questions people ask › How do listed managers like Blackstone and KKR make money, and how are they valued? · 23 Dec 2026",
+    "link": "/learn/economy/listed-private-markets-managers#faq"
+   }
+  },
+  {
+   "id": "MAC-10",
+   "question": "Are emerging markets expected to do better than developed markets next year?",
+   "piece": {
+    "doc": "Emerging and developed economies next year: what the IMF projects",
+    "heading": "Are emerging markets expected to do better than developed markets next year?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers on emerging and developed economies next year. For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.",
+    "cite": "FinLit Learn: Emerging and developed economies next year: what the IMF projects › Questions people ask › Are emerging markets expected to do better than developed markets next year? · 23 Dec 2026",
+    "link": "/learn/economy/emerging-vs-developed-markets-outlook#faq"
+   }
+  },
+  {
+   "id": "CTY-EU-02",
+   "question": "Why are European stocks cheaper than US stocks?",
+   "piece": {
+    "doc": "European and US share valuations: what the ECB says, and how sector mix sets a market's P/E",
+    "heading": "Why are European stocks cheaper than US stocks?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers on European and US share valuations. The ECB's November 2026 Financial Stability Review gives two reasons the gap appears: euro area markets hold less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, while US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit holds no index P/E for either market and gives no view on either.",
+    "cite": "FinLit Learn: European and US share valuations: what the ECB says, and how sector mix sets a market's P/E › Questions people ask › Why are European stocks cheaper than US stocks? · 23 Dec 2026",
+    "link": "/learn/economy/european-vs-us-share-valuations#faq"
+   }
+  },
+  {
+   "id": "CUR-17",
+   "question": "What is purchasing power parity, and does it predict exchange rates?",
+   "piece": {
+    "doc": "Purchasing power parity: what it measures and whether it has predicted the rupee",
+    "heading": "What is purchasing power parity, and does it predict exchange rates?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers on purchasing power parity and the rupee. Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees. It has not predicted the rupee: from 2015 to 2025 the market rate rose 35.9% while the PPP rate moved 4.4%, so the gap widened from 3.36 times to 4.37 times (World Bank, World Development Indicators, updated 16 Dec 2026). The IMF notes that PPP rates are relatively stable while market rates are more volatile. PPP compares price levels; it is not a forecast, and FinLit makes none.",
+    "cite": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › Questions people ask › What is purchasing power parity, and does it predict exchange rates? · 23 Dec 2026",
+    "link": "/learn/economy/purchasing-power-parity#faq"
+   }
+  },
+  {
+   "id": "PRT-03",
+   "question": "How much international exposure should an Indian investor have, and why?",
+   "piece": {
+    "doc": "Investing outside India: the routes and the limits",
+    "heading": "How much international exposure should an Indian investor have, and why?",
+    "section": "Questions people ask",
+    "as_of": "2026-12-23T20:44:30.775923+00:00",
+    "text": "Short answers to what investors ask about investing outside India and the ETFs that track foreign indices. No Indian rule or regulator sets a share of savings to hold abroad. What holding abroad changes is what returns depend on: the rupee's exchange rate, and companies and industries that India's market holds little of. The rules limit the routes: a resident individual can send up to US$250,000 a financial year abroad under the RBI's Liberalised Remittance Scheme (RBI LRS FAQ), and Indian mutual funds together can invest up to US$7 billion overseas, at most US$1 billion each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19). The share is each investor's own decision.",
+    "cite": "FinLit Learn: Investing outside India: the routes and the limits › Questions people ask › How much international exposure should an Indian investor have, and why? · 23 Dec 2026",
+    "link": "/learn/economy/investing-outside-india-routes-and-limits#faq"
+   }
+  }
+ ]
+}
