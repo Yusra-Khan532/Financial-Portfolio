@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2604,6 +2604,94 @@ async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
                 [f"- FinLit could not read its index history right now, so no return is given; nothing is guessed. Ask again in a few minutes."])
 
 
+# OWN-AI (train 25, 23 Dec 2026): "Which data releases are due this week, and what is expected?" (ECO-20) and "What are the big market events
+# this week (data, central banks, results, expiries)?" (NEW-12) were "not held" with no model, though the Global Desk's economic calendar
+# (/api/world/calendar, behind the desk switch) lists each release with its IST time, country, importance for India, the forecast cell as its
+# source publishes it, and the prior; and FinLit's results calendar holds the Nifty 50's results dates (calendar_read). Listed by time; an
+# expected figure is the calendar's published consensus or nowcast with its source, never FinLit's view; F&O expiries are not in either
+# calendar and are said as not held.
+_EVENTS_ASK = re.compile(r"\bdata releases?\b|\beconomic (?:data|calendar|events?|releases?)\b|\bmarket events?\b|\b(?:big|key|major) events?\b|"
+                         r"\bmacro (?:data|events?|calendar)\b|\bcentral bank meetings?\b", re.I)
+_EVENTS_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bhow will\b|\bwould\b|\bif\b|\bimpact\w*\b|\baffect\w*\b|\bmean for\b|\bwhy\b|\blast week\b|"
+                         r"\bhistor\w*\b|\breacted\b", re.I)
+EVENTS_SHOWN = 15
+
+
+def events_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"from", "to", "when", "results", "expiry", "expected"} for the week's (or a day's) scheduled releases and events; None for an impact,
+    a reason, a past week, history or advice. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _EVENTS_ASK.search(q) or _EVENTS_NOT.search(q):
+        return None
+    day = today or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date()
+    if re.search(r"\bnext week\b", q, re.I):
+        lo = day + _dt.timedelta(days=7 - day.weekday())
+        hi, when = lo + _dt.timedelta(days=6), "next week"
+    elif re.search(r"\btomorrow\b", q, re.I):
+        lo = hi = day + _dt.timedelta(days=1)
+        when = "tomorrow"
+    elif re.search(r"\btoday\b", q, re.I):
+        lo, hi, when = day, day, "today"
+    elif re.search(r"\bthis week\b|\bcoming days\b|\bupcoming\b|\bdue\b", q, re.I):
+        lo, hi, when = day, day + _dt.timedelta(days=6 - day.weekday()), "this week"
+    else:
+        return None
+    return {"from": lo.isoformat(), "to": hi.isoformat(), "when": when, "results": bool(re.search(r"\bresults?\b|\bearnings\b", q, re.I)),
+            "expiry": bool(re.search(r"\bexpir\w*\b", q, re.I)), "expected": bool(re.search(r"\bexpected\b|\bconsensus\b|\bforecasts?\b", q, re.I))}
+
+
+def events_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """The window's releases of high importance for India, by IST time, with country, the published forecast cell (when asked) and the prior.
+    Pure: tested."""
+    from .world import CLOSED
+    span = ask["from"] if ask["from"] == ask["to"] else f"{ask['from']} to {ask['to']}"
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world/calendar)"]
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        return ["- FinLit could not read its economic calendar right now, so no events are given; nothing is guessed. Ask again in a few minutes."]
+    evs = sorted((e for e in data["events"] if isinstance(e, dict) and ask["from"] <= str(e.get("day") or "") <= ask["to"] and e.get("importance") == 3),
+                 key=lambda e: str(e.get("at") or ""))
+    if not evs:
+        return [f"- FinLit's economic calendar holds no release of high importance for India {ask['when']} ({span}); nothing is guessed "
+                "(finlitventures.com/world/calendar)."]
+    out = [f"- Releases and meetings of high importance for India {ask['when']} ({span}), from the Global Desk's economic calendar, times in IST "
+           "(finlitventures.com/world/calendar)" + ("; an expected figure is the calendar's published consensus or nowcast with its source, not "
+                                                    "FinLit's view" if ask.get("expected") else "") + ":"]
+    for e in evs[:EVENTS_SHOWN]:
+        try:
+            dd = _dt.date.fromisoformat(str(e["day"]))
+            when = f"{dd:%a} {dd.day} {dd:%b}" + (f", {e['time']}" if e.get("time") else "")
+        except (ValueError, KeyError):
+            when = str(e.get("ist") or e.get("day"))
+        bits = []
+        fc = e.get("forecast") if isinstance(e.get("forecast"), dict) else None
+        if ask.get("expected") and fc and fc.get("value") not in (None, ""):
+            bits.append(f"{fc.get('label') or 'Forecast'} ({fc.get('source') or 'source not named'}) {fc['value']}")
+        if e.get("prior") not in (None, ""):
+            bits.append(f"prior {e['prior']}")
+        if e.get("actual") not in (None, ""):
+            bits.append(f"actual {e['actual']}")
+        out.append(f"- {when}: {e.get('countryName') or e.get('country')}, {e.get('title')}" + (f"; {'; '.join(bits)}" if bits else "") + ".")
+    if len(evs) > EVENTS_SHOWN:
+        out.append(f"- And {len(evs) - EVENTS_SHOWN} more of high importance on the calendar page.")
+    return out
+
+
+async def events_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The economic calendar for the window (the desk closed is said in its words), then, when results are asked, the Nifty 50's results due in
+    the same window, and the F&O expiries said as not held."""
+    try:
+        data = await gw.json("/api/world/calendar", {"from": ask["from"], "to": ask["to"]}, subject="The Global Desk's economic calendar")
+        out = events_lines(ask, data if isinstance(data, dict) else None)
+    except Exception as e:
+        out = events_lines(ask, None, str(e))
+    if ask.get("results"):
+        out += await calendar_read(gw, {"from": ask["from"], "to": ask["to"], "when": ask["when"], "index": "NIFTY50", "label": "Nifty 50"})
+    if ask.get("expiry"):
+        out.append("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed.")
+    return out
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2682,6 +2770,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    eventy = events_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def events_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_week_events", "data": {"lines": await events_read(gw, eventy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if eventy:
+        jobs.insert(0, ("get_week_events", {"from": eventy["from"], "to": eventy["to"]}, events_job()))
     indexy = index_ask(question) if hasattr(gw, "json") and not named else None
 
     async def index_job() -> Dict[str, Any]:
@@ -2696,7 +2791,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if monthy:
         jobs.insert(0, ("get_official_monthly_data", {"keys": monthy["keys"]}, month_job()))
-    caly = calendar_ask(question) if hasattr(gw, "json") and not named else None
+    caly = calendar_ask(question) if hasattr(gw, "json") and not named and not eventy else None   # the week's events carry it themselves
 
     async def cal_job() -> Dict[str, Any]:
         return {"text": json.dumps({"tool": "get_results_calendar", "data": {"lines": await calendar_read(gw, caly)}}),   # type: ignore[arg-type]
