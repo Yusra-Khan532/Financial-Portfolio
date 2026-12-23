@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1380,6 +1380,90 @@ def news_lines(ask: Dict[str, Any], data: Dict[str, Any]) -> List[str]:
     return out
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B9): "Which companies raised money through QIPs and block deals this
+# quarter?" (DEA-17) got "not held" with no model, while FinLit keeps NSE's block and bulk deals (get_bulk_block_deals, market_deals) and the
+# exchange filings in which a company announces a QIP (get_news_and_filings). Both are read for the period asked. A block deal is a trade of
+# existing shares between holders, not money the company raised, and is labelled so; either store empty is said so by name.
+_DEALS_ASK = re.compile(r"\b(?P<qip>qips?|qualified institutional placements?)\b|\b(?P<kind>block|bulk) deals?\b", re.I)
+_DEALS_PERIOD = ((re.compile(r"\btoday\b", re.I), "today"), (re.compile(r"\bthis week\b|\blast 7 days\b", re.I), "week"),
+                 (re.compile(r"\bthis month\b|\blast 30 days\b", re.I), "month"), (re.compile(r"\bthis quarter\b|\blast 3 months\b", re.I), "quarter"),
+                 (re.compile(r"\bthis year\b|\blast 12 months\b", re.I), "year"))
+DEALS_SHOWN = 8
+
+
+def deals_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"qip", "deals" (block, bulk or None), "since" (a date), "period" (words)} for a question about QIPs or block/bulk deals over a period it
+    names; None for a question about what a term means, or with no period. Pure: tested."""
+    from datetime import date, timedelta
+    q = " ".join((question or "")[:300].split())
+    hits = list(_DEALS_ASK.finditer(q))
+    if not hits or _CONCEPT_ASK.search(q):
+        return None
+    period = next((v for rx, v in _DEALS_PERIOD if rx.search(q)), None)
+    if not period:
+        return None
+    d = today or date.today()
+    since = {"today": d, "week": d - timedelta(days=6), "month": d.replace(day=1), "quarter": date(d.year, 3 * ((d.month - 1) // 3) + 1, 1),
+             "year": date(d.year, 4, 1) if d.month >= 4 else date(d.year - 1, 4, 1)}[period]
+    words = {"today": "today", "week": "the last 7 days", "month": "this month", "quarter": f"this quarter (since {since.day} {since:%b %Y})",
+             "year": f"this financial year (since {since.day} {since:%b %Y})"}[period]
+    kinds = {m.group("kind").lower() for m in hits if m.group("kind")}
+    return {"qip": any(m.group("qip") for m in hits), "deals": ("block" if kinds == {"block"} else "bulk" if kinds == {"bulk"} else "all") if kinds else None,
+            "since": since, "days": max(1, (d - since).days + 1), "period": words}
+
+
+def _deal_cr(v: Any) -> str:
+    return f"₹{v:,.0f} Cr" if isinstance(v, (int, float)) and v >= 10 else (f"₹{v:,.2f} Cr" if isinstance(v, (int, float)) else "")
+
+
+def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: Optional[Dict[str, Any]]) -> List[str]:
+    """The deals and the QIP filings for the period, each with its date and source; a store read and empty said so; a store not read said as
+    not read right now.
+    Pure: tested."""
+    out: List[str] = []
+    if ask.get("deals") and deals is None:                 # a store not read is said as not read, never as empty
+        out.append("- FinLit could not read its deals data right now, so no deal is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("deals") and deals is not None:
+        kind = {"block": "Block deals", "bulk": "Bulk deals"}.get(ask["deals"], "Bulk and block deals")
+        rows = (deals.get("deals") or [])[:DEALS_SHOWN]
+        if rows:
+            out.append(f"- {kind} on NSE {ask['period']}, largest first, from FinLit's deals data (finlitventures.com/markets/block-bulk-deals). These "
+                       "are trades of existing shares between holders, not money the company raised:")
+            for r in rows:
+                who = " ".join(x for x in (str(r.get("client") or ""), str(r.get("side") or "").lower()) if x)
+                pct = f", {r['pctEquity']}% of its equity" if isinstance(r.get("pctEquity"), (int, float)) else ""
+                out.append(f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who} {r.get('qty'):,} shares at ₹{r.get('price')}, "
+                           f"{_deal_cr(r.get('valueCr'))}{pct}." if isinstance(r.get("qty"), (int, float)) else
+                           f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who}, {_deal_cr(r.get('valueCr'))}{pct}.")
+        else:
+            out.append(f"- FinLit's deals data holds no {kind.lower()} {ask['period']}; nothing is guessed (finlitventures.com/markets/block-bulk-deals).")
+    if ask.get("qip") and filings is None:
+        out.append("- FinLit could not read its News & filings right now, so no QIP filing is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("qip") and filings is not None:
+        since = ask["since"].isoformat()
+        rows = [r for r in filings.get("items") or [] if str(r.get("date") or "")[:10] >= since
+                and re.search(r"\bqip\b|qualified institution", f"{r.get('title') or ''} {r.get('category') or ''}", re.I)][:DEALS_SHOWN]
+        if rows:
+            out.append(f"- Exchange filings about a QIP {ask['period']}, from FinLit's News & filings (finlitventures.com/news), each in the company's "
+                       "own words:")
+            out += [f"- {str(r.get('date'))[:10]}: {r.get('company') or r.get('symbol')} ({r.get('symbol')}): \"{r.get('title')}\""
+                    + (f" ({r['link']})" if r.get("link") else "") + "." for r in rows]
+        else:
+            out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
+    return out
+
+
+async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    from . import tools as T
+    got = await T.run(gw, name, args)
+    if got.get("error"):
+        return None
+    try:
+        return json.loads(got["text"]).get("data") or {}
+    except (ValueError, TypeError):
+        return None
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -1417,6 +1501,20 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": news_lines(newsy, data)}}), "error": False}  # type: ignore[arg-type]
     if newsy:
         jobs.insert(0, ("get_desk_stories", {"words": newsy["words"]}, news_job()))
+    dealy = deals_ask(question) if hasattr(gw, "json") else None
+
+    async def deals_job() -> Dict[str, Any]:
+        ask: Dict[str, Any] = dealy                          # type: ignore[assignment]
+        deals, filings = await asyncio.gather(
+            _data_of(gw, "get_bulk_block_deals", {"days": min(365, ask["days"]), "kind": ask["deals"], "limit": DEALS_SHOWN}) if ask["deals"]
+            else asyncio.sleep(0, None),
+            _data_of(gw, "get_news_and_filings", {"kind": "news", "query": "QIP", "limit": 30}) if ask["qip"] else asyncio.sleep(0, None))
+        lines = deals_lines(ask, deals, filings)
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
+    if dealy:
+        jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
