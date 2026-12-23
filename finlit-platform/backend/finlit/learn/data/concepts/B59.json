@@ -1,0 +1,134 @@
+{
+ "doc_id": "B59",
+ "path": "/learn/economy/missing-the-markets-best-days",
+ "title": "Missing the market's best days: what five years of the Nifty 50 show",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How much of the Nifty 50's five-year rise came on a handful of days, worked out by FinLit from the index's daily closes.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Nifty 50 close</b>, 22 Dec 2026</span><span>Next release <b>A fixed five-year window</b></span><span>Source: FinLit, from the Nifty 50's daily closes</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Trading day": "A day the stock exchange is open; the Nifty 50 had 1,231 in these five years, about 246 a year.",
+  "Price index": "An index that tracks share prices alone; dividends are left out, so a total return index rises more.",
+  "Annualised return": "The steady yearly rate that would give the same total return over the period."
+ },
+ "questions": [
+  "What happens to returns if you miss the 10 best days in the market?",
+  "Are the best and worst days in the market close together?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What happens to returns if you miss the 10 best days in the market?",
+   "a": "Nifty 50, 22 Dec 2021 to 22 Dec 2026: +50.2% in all; +11.3% without its 10 best days; -10.2% without its 20 best.",
+   "src": "From Missing the market's best days › The figures · FinLit"
+  },
+  {
+   "q": "Are the best and worst days in the market close together?",
+   "a": "Six of the Nifty 50's 10 best days in five years came within five trading days of one of its 10 worst.",
+   "src": "From Missing the market's best days › The best and worst days · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Nifty 50 rose 50.2% in the five years to 22 Dec 2026; without its 10 best days, 11.3%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>All 1,231 days</small><b>+50.2%</b><span>Nifty 50 · FinLit</span></div><div class=\"kd-tile\"><small>Without the 5 best</small><b>+26.8%</b><span>FinLit</span></div><div class=\"kd-tile\"><small>Without the 10 best</small><b>+11.3%</b><span>FinLit</span></div><div class=\"kd-tile\"><small>Without the 20 best</small><b>-10.2%</b><span>FinLit</span></div><div class=\"kd-tile\"><small>Without the 10 worst</small><b>+111.3%</b><span>FinLit</span></div><div class=\"kd-tile\"><small>Best days near worst</small><b>6 of 10</b><span>Within 5 trading days</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The figures",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Leaving a few of the 1,231 <span class=\"kd-term\">Trading day</span><button type=\"button\" class=\"kd-i\" data-g=\"Trading day\" aria-label=\"What is Trading day?\">i</button>s out changes the five-year result a great deal, in both directions.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Nifty 50, 22 Dec 2021 to 22 Dec 2026</th><th>Total change</th><th><span class=\"kd-term\">Annualised return</span><button type=\"button\" class=\"kd-i\" data-g=\"Annualised return\" aria-label=\"What is Annualised return?\">i</button></th><th>₹1,00,000 became</th></tr></thead><tbody><tr><td>Every trading day</td><td>+50.2%</td><td>8.5%</td><td>₹1,50,189</td></tr><tr><td>Without the 5 best days</td><td>+26.8%</td><td>4.9%</td><td>₹1,26,777</td></tr><tr><td>Without the 10 best days</td><td>+11.3%</td><td>2.2%</td><td>₹1,11,319</td></tr><tr><td>Without the 20 best days</td><td>-10.2%</td><td>-2.1%</td><td>₹89,754</td></tr><tr><td>Without the 10 worst days</td><td>+111.3%</td><td>16.1%</td><td>₹2,11,303</td></tr><tr><td>Without the 10 best and the 10 worst</td><td>+56.6%</td><td>9.4%</td><td>₹1,56,617</td></tr></tbody></table></div><p>The Nifty 50 is a <span class=\"kd-term\">Price index</span><button type=\"button\" class=\"kd-i\" data-g=\"Price index\" aria-label=\"What is Price index?\">i</button>, so these figures leave out dividends. FinLit worked them out from the index's 1,232 daily closes, 22 Dec 2021 to 22 Dec 2026, compounding each day's change and leaving out the days named. More on the index: <a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 114
+  },
+  {
+   "no": 3,
+   "key": "days",
+   "title": "The best and worst days",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "6 of the 10 best days came within five trading days of one of the 10 worst: the largest rises came in the most turbulent weeks.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>10 best days</th><th>Change</th></tr></thead><tbody><tr><td>12 May 2025</td><td>+3.82%</td></tr><tr><td>8 Apr 2026</td><td>+3.78%</td></tr><tr><td>5 Jun 2024</td><td>+3.36%</td></tr><tr><td>3 Jun 2024</td><td>+3.25%</td></tr><tr><td>15 Feb 2022</td><td>+3.03%</td></tr><tr><td>20 May 2022</td><td>+2.89%</td></tr><tr><td>17 May 2022</td><td>+2.63%</td></tr><tr><td>30 Aug 2022</td><td>+2.58%</td></tr><tr><td>3 Feb 2026</td><td>+2.55%</td></tr><tr><td>25 Feb 2022</td><td>+2.53%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>10 worst days</th><th>Change</th></tr></thead><tbody><tr><td>4 Jun 2024</td><td>-5.93%</td></tr><tr><td>24 Feb 2022</td><td>-4.78%</td></tr><tr><td>19 Mar 2026</td><td>-3.26%</td></tr><tr><td>7 Apr 2025</td><td>-3.24%</td></tr><tr><td>14 Feb 2022</td><td>-3.06%</td></tr><tr><td>5 Aug 2024</td><td>-2.68%</td></tr><tr><td>24 Jan 2022</td><td>-2.66%</td></tr><tr><td>19 May 2022</td><td>-2.65%</td></tr><tr><td>13 Jun 2022</td><td>-2.64%</td></tr><tr><td>23 Mar 2026</td><td>-2.60%</td></tr></tbody></table></div><p>The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best days. Source: FinLit, from the Nifty 50's daily closes, 22 Dec 2021 to 22 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 127
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "The result depends on the window and the index chosen, and on dividends, which a price index leaves out.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>The window</td><td>Another five years gives other days</td></tr><tr><td>Price or total return</td><td>Dividends add to every figure</td></tr><tr><td>Best days next to worst</td><td>Leaving the market in a fall often meant missing the rebound</td></tr><tr><td>Both ends</td><td>Missing the worst days changes the result as much</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about the market's best and worst days.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What happens to returns if you miss the 10 best days in the market?</summary><div><p>In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.</p></div></details><details class=\"kd-dd\"><summary>Are the best and worst days in the market close together?</summary><div><p>Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 158
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every figure is FinLit's, worked out from the Nifty 50's daily closes over the five years to 22 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: Nifty 50 daily closes, 22 Dec 2021 to 22 Dec 2026 (1,232 closes, read 23 Dec 2026); best and worst days and the returns without them are FinLit's arithmetic</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  }
+ ]
+}
