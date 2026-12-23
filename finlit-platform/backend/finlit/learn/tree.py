@@ -28,7 +28,7 @@ RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "sea
 
 # Task #640 Phase 1 published 15 economy docs and a 10-sub-industry pilot; since task #723 every doc the pack has written is published.
 # Concept docs (data/concept_docs.csv, pack.CONCEPTS): economy docs B42 onwards written in the repo for what FinLit AI is asked and the pack holds.
-EXPECTED_FAMILIES = {"A": 290, "B": 51, "C": 7, "D": 45}
+EXPECTED_FAMILIES = {"A": 290, "B": 52, "C": 7, "D": 45}
 
 # Rule O (spec section 4, templates.json order_driven_industries): the order-driven industries among NSE's 59.
 ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "Industrial Manufacturing", "Transport Infrastructure"}
