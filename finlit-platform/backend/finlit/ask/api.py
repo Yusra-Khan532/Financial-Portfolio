@@ -1306,7 +1306,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 named = [body.symbol] if body.symbol else []
             else:
                 try:
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, 2), DATA_NAMED_SECONDS))
+                    # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
+                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
