@@ -47,6 +47,8 @@ CHANGE = re.compile(r"\bhow (?:has|have|did) .*\b(?:chang\w*|mov\w*|trend\w*)\b|
 SIZE = re.compile(r"\b(?:the )?(?:(top|largest|biggest) (two|three|four|five|six|2|3|4|5|6)|(two|three|four|five|six|2|3|4|5|6) (?:largest|biggest))\b")
 HIGH = re.compile(r"\b(?:highest|best|top|strongest|leading|most)\b")
 LOW = re.compile(r"\b(?:lowest|weakest|least|worst)\b")
+# "Rank private banks by gross NPA" (B3's launch pass, 23 Dec 2026): ordered by the newest filed figure, highest first (the card says so).
+RANK = re.compile(r"\b(?:rank|ranked|ranking|order|ordered|sort|sorted)\b")
 # Anything that asks more than the figures: the written answer (with the same rows among its reads).
 OTHER = re.compile(r"\b(?:why|how come|reasons?|explain|because|causes?|should|buy|sell|hold|invest|worth|good|bad|safe|risky|forecast|predict|"
                    r"expect\w*|outlook|guidance|target|will|going to|next (?:quarter|year)|impact|affect\w*|mean|means|meaning|define|definition|"
@@ -56,7 +58,8 @@ ALLOWED = set("""what which who is are was were the a an of for in on over acros
 comparison show give list tell me table their its each all every as at ratio ratios figure figures number numbers level levels value values
 latest last past previous recent most current this quarter quarters q1 q2 q3 q4 fy25 fy26 fy27 how has have did changed change changes moved
 trend over time highest lowest top largest biggest best strongest weakest least worst leading two three four five six 2 3 4 5 6 banks bank
-companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's""".split())
+companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's
+rank ranked ranking order ordered sort sorted first""".split())
 MOST_COMPANIES = 6
 DEFAULT_GROUP = 5
 
@@ -96,7 +99,7 @@ def order_asked(question: str) -> Tuple[str, Optional[int]]:
         return "size", NUMBER[m.group(2) or m.group(3)]
     if LOW.search(q):
         return "low", None
-    if HIGH.search(q):
+    if HIGH.search(q) or RANK.search(q):
         return "high", None
     return "named", None
 
@@ -119,7 +122,8 @@ def asks_table(question: str) -> bool:
     q = norm(question)
     if not q or len(question) > 200 or KC.ANY.search(q) is None or OTHER.search(q):
         return False
-    return group_of(question) is not None or bool(re.search(r"\b(?:compare|comparison|vs|versus|between|and|highest|lowest|largest|top)\b|,", q))
+    return group_of(question) is not None or bool(re.search(r"\b(?:compare|comparison|vs|versus|between|and|highest|lowest|largest|top)\b|,", q)
+                                                       or RANK.search(q))
 
 
 _SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not printed in the filing",

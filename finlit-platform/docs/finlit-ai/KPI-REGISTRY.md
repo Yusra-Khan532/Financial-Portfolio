@@ -73,6 +73,13 @@ rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A1
 first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
 
 
+Not comparable across companies in Autos and the ten group-5 industries (each company defines the measure for itself; read against its own
+past, never ranked or charted side by side; the coordinator, 22 Dec 2026): autos asp, ev_share; telecom arpu, churn; steel steel_ebitda_t;
+non-ferrous nf_ebitda_t; FMCG volume_growth, gross_margin, ad_spend_pct; chemicals capacity_utilisation; capital goods book_to_bill; hotels
+occupancy, arr, revpar; retail ssg. Industry-standard measures stay comparable (plant load factor, airline load factor, renewable share,
+export share, and the amounts and counts).
+
+
 ## Reader v3 (22 Dec 2026, from the live samples of the first v2 run)
 
 The first live run of v2 (22 Dec, 10:01 UTC) read 44 bank filings and kept values from 13 (117 values). The main drop was "no column dates"
