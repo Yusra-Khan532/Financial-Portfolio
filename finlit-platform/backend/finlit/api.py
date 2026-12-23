@@ -85,6 +85,9 @@ from .store import Store, code_version, refused_key
 from .background import etag_matches, spawn
 from . import ready as ready_mod
 
+# The module's logger for the route handlers inside create_app (23 Dec 2026): the price route's two candle fallbacks called log.exception, but
+# `log` was only defined inside install_error_handlers, so the fallback itself raised NameError (a 500).
+log = logging.getLogger("finlit.api")
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 FIN_BATCH_MAX = 150     # task #660 (A1c): companies per /api/batch/stocks/financials call (a portfolio and its watchlists)
 CACHE_STOCK = "public, max-age=60, stale-while-revalidate=600"
@@ -696,6 +699,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
+    app.include_router(__import__("finlit.tradepolicy.api", fromlist=["router"]).router)   # /api/trade-policy*: official trade-policy notices (task #884, A8)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route

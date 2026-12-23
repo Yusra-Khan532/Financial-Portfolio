@@ -30,7 +30,7 @@
  },
  "unlisted": {
   "doc_id": "A-I-fast-moving-consumer-goods--diversified-fmcg",
-  "checked_on": "2026-12-21",
+  "checked_on": "2026-12-23",
   "companies": [
    {
     "key": "rcpl",
@@ -556,7 +556,63 @@
     "quote": "sensitive to the prices of palm stearin, which accounts for 60% of the raw material requirement"
    }
   ],
-  "totals": [],
+  "totals": [
+   {
+    "measure": "gst_rate_personal_care",
+    "label": "GST rate on hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste from 22 Sep 2025, cut from 18% or 12% (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+    "period": "from 22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+    "page": 1,
+    "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes, toothpaste, Bicycles, Tableware, kitchenware, other household articles, et al"
+   },
+   {
+    "measure": "gst_rate_packaged_food",
+    "label": "GST rate on almost all packaged food items from 22 Sep 2025, cut from 12% or 18% (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+    "period": "from 22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+    "page": 2,
+    "quote": "Reduction of GST from 12% OR 18% to 5% on almost all of the food items such as packaged namkeens, Bhujia, Sauces, Pasta, Instant Noodles, Chocolates, Coffee, Preserved Meat, Cornflakes, Butter, Ghee, etc."
+   },
+   {
+    "measure": "gst_standard_rate",
+    "label": "GST standard rate in the two-rate structure (merit rate 5%, de-merit rate 40%) (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+    "period": "from 22 Sep 2025",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+    "page": 1,
+    "quote": "a 2 rate structure with a Standard Rate of 18% and a Merit Rate of 5%; a special de-merit rate of 40% for a select few goods and services"
+   },
+   {
+    "measure": "gst_demerit_rate",
+    "label": "GST de-merit rate for a select few goods (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+    "period": "from 22 Sep 2025",
+    "value": 40,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+    "page": 1,
+    "quote": "a 2 rate structure with a Standard Rate of 18% and a Merit Rate of 5%; a special de-merit rate of 40% for a select few goods and services"
+   },
+   {
+    "measure": "gst_rate_cigarettes",
+    "label": "GST rate on cigarettes (heading 2402) in the tobacco sector table, moved from 28% (GST Council, 56th meeting, Annexure-II; applied from the transition date) (read 22 Dec 2026 06:25 IST)",
+    "period": "approved 3 Sep 2025",
+    "value": 40,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+    "page": 53,
+    "quote": "(28% to 40%) . No. Chapter / Heading / Description of Goods Sub-heading / Tariff item 1. 2401 *Unmanufactured tobacco; tobacco refuse [othe leaves] 2. 2402 *Cigars, cheroots, cigarillos and cigarettes, of tobacco substitutes"
+   }
+  ],
   "status": "ok",
   "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
@@ -1684,5 +1740,325 @@
     }
    ]
   }
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "industry",
+  "name": "Diversified FMCG",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "GODAVARIB",
+    "name": "Godavari Biorefineries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 63.31,
+      "to": 63.31,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.22,
+      "to": 0.22,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 10.02,
+      "to": 9.96,
+      "change": -0.06
+     },
+     "public": {
+      "from": 26.45,
+      "to": 26.51,
+      "change": 0.06
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "HINDUNILVR",
+    "name": "Hindustan Unilever Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.9,
+      "to": 61.9,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 9.5,
+      "to": 9.26,
+      "change": -0.24
+     },
+     "dii": {
+      "from": 16.99,
+      "to": 17.13,
+      "change": 0.14
+     },
+     "public": {
+      "from": 11.61,
+      "to": 11.72,
+      "change": 0.11
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "HNDFDS",
+    "name": "Hindustan Foods Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.85,
+      "to": 61.77,
+      "change": -0.08
+     },
+     "fii": {
+      "from": 5.86,
+      "to": 5.82,
+      "change": -0.04
+     },
+     "dii": {
+      "from": 14.65,
+      "to": 14.72,
+      "change": 0.07
+     },
+     "public": {
+      "from": 17.64,
+      "to": 17.69,
+      "change": 0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ITC",
+    "name": "ITC Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 34.23,
+      "to": 33.22,
+      "change": -1.01
+     },
+     "dii": {
+      "from": 49.13,
+      "to": 49.82,
+      "change": 0.69
+     },
+     "public": {
+      "from": 16.6,
+      "to": 16.93,
+      "change": 0.33
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "RANASUG",
+    "name": "Rana Sugars Ltd",
+    "holders": {
+     "promoter": {
+      "from": 22.64,
+      "to": 22.64,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 75.7,
+      "to": 75.7,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 3,
+    "held": 2,
+    "medianChange": -0.04,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 5,
+    "rose": 3,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 0.07,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 5,
+    "rose": 4,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.06,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 35.65,
+    "to": 35.65,
+    "change": -0.0,
+    "companies": 5
+   },
+   "fii": {
+    "from": 19.95,
+    "to": 19.38,
+    "change": -0.56,
+    "companies": 5
+   },
+   "dii": {
+    "from": 30.59,
+    "to": 30.96,
+    "change": 0.37,
+    "companies": 5
+   },
+   "public": {
+    "from": 13.8,
+    "to": 14.0,
+    "change": 0.2,
+    "companies": 5
+   }
+  }
+ },
+ "refreshed": {
+  "ownership": "2026-12-23T02:20:27+00:00"
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Fast Moving Consumer Goods": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 4117.0,
+      "equityHoldingsCr": 294264.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 3410.0,
+      "equityHoldingsCr": 295314.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 3042.0,
+      "equityHoldingsCr": 278452.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -1559.0,
+      "equityHoldingsCr": 255495.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -8172.0,
+      "equityHoldingsCr": 268394.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -972.0,
+      "equityHoldingsCr": 274596.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -134.0,
+    "netCrSumText": "−134",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 3,
+    "soldIn": 3,
+    "holdingsCrLatest": 294264.0,
+    "holdingsChangeCr": 19668.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Fast Moving Consumer Goods sector, of which Diversified FMCG is a part; never quote them as Diversified FMCG's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
  }
 }
