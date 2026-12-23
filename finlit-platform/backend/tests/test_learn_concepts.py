@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B76": {"EDU-17": "How much do I need to earn after a 50% loss to get back to where I started?"},
     "B75": {"CUR-17": "What is purchasing power parity, and does it predict exchange rates?"},
     "B74": {"CTY-US-03": "What are the Magnificent Seven, and how much of the index's return came from them?"},
     "B73": {"CTY-EU-02": "Why are European stocks cheaper than US stocks?"},
@@ -99,7 +100,7 @@ NEXT_RELEASE = {
     "B74": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
     "B75": date(2027, 7, 31),    # World Bank WDI update (PPP and exchange-rate series)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
