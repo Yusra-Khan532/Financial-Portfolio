@@ -1228,6 +1228,13 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   sides), the question bank included (`totals.bank.baseline`). The first own-path run keeps the 20 Dec grades, labelled `cross-engine` (not like
   for like). A model's run is compared with them as `model`. Run 6 is the own path's first baseline. The grader also counts the own path's Learn
   citations, "(FinLit Learn: … , finlitventures.com/…)", as a named source (#2314). Tests: `tests/test_ask_873_engines.py`, `tests/test_ask_873_cite.py`.
+- **Learn read as the check's member (task #873, 23 Dec 2026; OWN-AI's finding on dev):** `irisjob.private_app` answered `secure_ctx` and `user_ctx`
+  with the check's member, but FinLit Learn's routes (`/api/learn/doc`, `/pieces`, `/ai`) read the member with `auth.service.current()`, which
+  knew only the session cookie the private app never sends. So every Learn read in a check ran as a signed-out visitor, with free sections only,
+  and run 6 measured the Gold admin's answers without a single paid Learn section. The private app now gives every request its member as
+  `request.state.ctx` (`irisjob._AsMember`, a plain ASGI wrapper), so a Gold check reads the paid sections and a Free one doesn't, as those
+  members' own requests would. The drill, smoke and own-writer runs that build the same private app read Learn as their member too. Tests:
+  `tests/test_ask_873_learn_ctx.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
