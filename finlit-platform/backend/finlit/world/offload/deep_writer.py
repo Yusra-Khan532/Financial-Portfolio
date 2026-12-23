@@ -42,7 +42,11 @@ CALLS = (r"\b(should|must|consider|time to|good time to|investors may|you may|yo
          r"\b(target price|price target|upside of|downside of)\b", r"\btarget of\s*₹", r"\b(set-?up|entry (point|level|price)|break-?out|stop-?loss)\b",
          r"\b(hold|buy|sell) rating\b", r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b")
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
-                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?)\b", re.I)
+                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?|"
+                   # 23 Dec 2026 (the CPU dry run wrote "reasonable returns", "robust"): verdicts, not figures (STANDARD.md, no rating words);
+                   # words the standard itself uses to describe (strong or weak quarters, a stable share) stay allowed
+                   r"reasonabl[ey]|healthy|robust|solid|impressive(?:ly)?|stellar|remarkabl[ey]|excellent|un-?favou?rabl[ey]|favou?rabl[ey]|"
+                   r"concerning|worrying|disappointing|encouraging|promising)\b", re.I)
 OTHER_SITES = re.compile(r"multibagg|screener\.in|tickertape|moneycontrol|trendlyne|valueresearch", re.I)
 
 SYSTEM = (
