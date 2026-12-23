@@ -1,0 +1,589 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--web-based-media-and-service",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "comviva",
+   "name": "Comviva Technologies Limited",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tech Mahindra Limited, which holds 99.99% of its equity shares at 31 March 2026 and is its sole promoter (Comviva Technologies Annual Report 2025-26); Tech Mahindra is listed and is not in this sub-industry",
+   "what": "A provider of mobility solutions and a part of the Mahindra Group, whose offerings fall into financial solutions, digital systems and growth marketing, spanning digital financial services, customer value management, messaging and broadband solutions and digital lifestyle services (its Annual Report 2025-26).",
+   "aliases": [
+    "Comviva"
+   ],
+   "site": "comviva.com"
+  },
+  {
+   "key": "onmobile_spain",
+   "name": "OnMobile Global Spain, S.L.U.",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+   "what": "A subsidiary of OnMobile Global incorporated in Spain, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+   "aliases": [
+    "OnMobile Global Spain S.L."
+   ],
+   "site": "onmobile.com"
+  },
+  {
+   "key": "onmo_inc",
+   "name": "ONMO, Inc.",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "OnMobile Global (listed, in this sub-industry), which holds 98.82% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+   "what": "A subsidiary of OnMobile Global incorporated in the USA, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+   "aliases": [],
+   "site": "onmobile.com"
+  },
+  {
+   "key": "onmobile_sa",
+   "name": "OnMobile Global South Africa (RF) (PTY) Ltd.",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "OnMobile Global (listed, in this sub-industry), which holds 87.72% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+   "what": "A subsidiary of OnMobile Global incorporated in South Africa, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+   "aliases": [
+    "OnMobile Global South Africa"
+   ],
+   "site": "onmobile.com"
+  },
+  {
+   "key": "onmobile_sg",
+   "name": "OnMobile Singapore Pte. Ltd.",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+   "what": "A subsidiary of OnMobile Global incorporated in Singapore, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+   "aliases": [
+    "OnMobile Singapore"
+   ],
+   "site": "onmobile.com"
+  },
+  {
+   "key": "onmobile_bd",
+   "name": "OnMobile Bangladesh Private Limited",
+   "cin": null,
+   "basic_industry": "Web based media and service",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "OnMobile Global (listed, in this sub-industry), which holds 100% of it; its figures are from the parent's Annual Report 2025-26 (Form AOC-1) and sit inside OnMobile Global's consolidated results",
+   "what": "A subsidiary of OnMobile Global incorporated in Bangladesh, one of the 30 subsidiaries through which OnMobile serves telecom operators abroad (OnMobile Global Annual Report 2025-26, subsidiaries list and Form AOC-1).",
+   "aliases": [
+    "OnMobile Bangladesh"
+   ],
+   "site": "onmobile.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "comviva",
+   "measure": "revenue",
+   "label": "Sales, consolidated, FY26 (₹16,722 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 16722,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue",
+   "label": "Sales, consolidated, FY25 (₹14,834 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 14834,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_growth",
+   "label": "Growth in consolidated sales, FY26 over FY25 (12.73%) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 12.73,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "On consolidated basis, your Company’s sales increased to Rs. 16,722 million for the Financial Year 2025-26 as against Rs. 14,834 million in the previous year, recording an increase of 12.73%."
+  },
+  {
+   "company": "comviva",
+   "measure": "net_profit",
+   "label": "Net profit, consolidated, FY26 (₹1,402 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1402,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "Your Company’s net profits increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year, recording an increase of 33.27%."
+  },
+  {
+   "company": "comviva",
+   "measure": "net_profit",
+   "label": "Net profit, consolidated, FY25 (₹1,052 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1052,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "Your Company’s net profits increased to Rs. 1,402 million for the Financial Year 2025- 26 as against Rs. 1,052 million in the previous year, recording an increase of 33.27%."
+  },
+  {
+   "company": "comviva",
+   "measure": "ebitda",
+   "label": "EBITDA, consolidated, FY26 (₹3,541 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3541,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as compared to Rs. 2,924 million in the previous year, recording an increase of 21.17%."
+  },
+  {
+   "company": "comviva",
+   "measure": "ebitda",
+   "label": "EBITDA, consolidated, FY25 (₹2,924 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2924,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "The EBITDA on a consolidated basis for the Financial Year 2025-26 was increased to Rs.3,541 million, as compared to Rs. 2,924 million in the previous year, recording an increase of 21.17%."
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue",
+   "label": "Sales, standalone, FY26 (₹12,062 million) (Comviva Technologies Annual Report 2025-26, Directors' Report, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 12062,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 3,
+   "quote": "On standalone basis, your Company’s sales increased to Rs. 12,062 million for the Financial Year 2025-26 as against Rs. 10,827 million in the previous year, recording an increase of 11.41%."
+  },
+  {
+   "company": "onmobile_spain",
+   "measure": "revenue",
+   "label": "Turnover, FY26 (₹2,211.12 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2211.12,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 59,
+   "quote": "24 OnMobile Global 1 EUR = INR 81.90 1,559.16 3,349.38 1,708.33 2,211.12 0.00 84.64 22.78 61.86 100%"
+  },
+  {
+   "company": "onmobile_spain",
+   "measure": "net_profit",
+   "label": "Profit or loss after taxation, FY26 (₹61.86 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 61.86,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 59,
+   "quote": "24 OnMobile Global 1 EUR = INR 81.90 1,559.16 3,349.38 1,708.33 2,211.12 0.00 84.64 22.78 61.86 100%"
+  },
+  {
+   "company": "onmo_inc",
+   "measure": "revenue",
+   "label": "Turnover, FY26 (₹65.60 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 65.6,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "4 ONMO, Inc. 1 USD = INR 1,569.29 -587.01 2,784.11 1,801.83 65.60 0.00 -340.59 0.00 -340.59 98.82%"
+  },
+  {
+   "company": "onmo_inc",
+   "measure": "net_profit",
+   "label": "Profit or loss after taxation, FY26 (₹-340.59 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": -340.59,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "4 ONMO, Inc. 1 USD = INR 1,569.29 -587.01 2,784.11 1,801.83 65.60 0.00 -340.59 0.00 -340.59 98.82%"
+  },
+  {
+   "company": "onmobile_sa",
+   "measure": "revenue",
+   "label": "Turnover, FY26 (₹557.81 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 557.81,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 59,
+   "quote": "22 OnMobile Global 1 ZAR = INR 0.00 63.33 312.50 249.17 557.81 0.00 12.03 2.37 9.66 87.72%"
+  },
+  {
+   "company": "onmobile_sa",
+   "measure": "net_profit",
+   "label": "Profit or loss after taxation, FY26 (₹9.66 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 9.66,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 59,
+   "quote": "22 OnMobile Global 1 ZAR = INR 0.00 63.33 312.50 249.17 557.81 0.00 12.03 2.37 9.66 87.72%"
+  },
+  {
+   "company": "onmobile_sg",
+   "measure": "revenue",
+   "label": "Turnover, FY26 (₹422.74 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 422.74,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "1 OnMobile Singapore 1 SGD = INR 126.56 118.55 612.33 367.22 422.74 0.00 22.48 3.80 18.68 100%"
+  },
+  {
+   "company": "onmobile_sg",
+   "measure": "net_profit",
+   "label": "Profit or loss after taxation, FY26 (₹18.68 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 18.68,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "1 OnMobile Singapore 1 SGD = INR 126.56 118.55 612.33 367.22 422.74 0.00 22.48 3.80 18.68 100%"
+  },
+  {
+   "company": "onmobile_bd",
+   "measure": "revenue",
+   "label": "Turnover, FY26 (₹316.55 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 316.55,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "13 OnMobile Bangladesh 1 BDT = INR 5.09 181.59 609.59 422.90 316.55 0.07 48.91 19.07 29.84 100%"
+  },
+  {
+   "company": "onmobile_bd",
+   "measure": "net_profit",
+   "label": "Profit or loss after taxation, FY26 (₹29.84 million) (OnMobile Global Annual Report 2025-26, Form AOC-1, Annexure I to the Board's Report, ₹ million at monthly average exchange rates, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 29.84,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.onmobile.com/sites/default/files/FY-2026-Annual-Report.pdf",
+   "page": 58,
+   "quote": "13 OnMobile Bangladesh 1 BDT = INR 5.09 181.59 609.59 422.90 316.55 0.07 48.91 19.07 29.84 100%"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_by_geography",
+   "label": "Revenue from customers in Africa, consolidated, FY26 (₹8,899 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 8899,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 135,
+   "quote": "Africa 8,899 6,886"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_by_geography",
+   "label": "Revenue from customers in India, consolidated, FY26 (₹2,377 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2377,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 135,
+   "quote": "India 2,377 2,475"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_by_geography",
+   "label": "Revenue from customers in America, consolidated, FY26 (₹2,070 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2070,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 135,
+   "quote": "America 2,070 2,069"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_by_geography",
+   "label": "Revenue from customers in Rest of the World, consolidated, FY26 (₹3,376 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3376,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 135,
+   "quote": "Rest of the World 3,376 3,404"
+  },
+  {
+   "company": "comviva",
+   "measure": "revenue_by_geography",
+   "label": "Revenue from customers in India, consolidated, FY25 (₹2,475 million), geographical segment note (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2475,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 135,
+   "quote": "India 2,377 2,475"
+  },
+  {
+   "company": "comviva",
+   "measure": "cash_from_operations",
+   "label": "Cash generated from operations, consolidated, FY26 (₹4,089 million), before taxes paid (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 4089,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 113,
+   "quote": "Cash generated from operations 4,089 3,467"
+  },
+  {
+   "company": "comviva",
+   "measure": "operating_cash_flow",
+   "label": "Net cash generated from operating activities, consolidated, FY26 (₹2,557 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 2557,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 113,
+   "quote": "Net cash generated from operating activities (I) 2,557 2,367"
+  },
+  {
+   "company": "comviva",
+   "measure": "operating_cash_flow",
+   "label": "Net cash generated from operating activities, consolidated, FY25 (₹2,367 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2367,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 113,
+   "quote": "Net cash generated from operating activities (I) 2,557 2,367"
+  },
+  {
+   "company": "comviva",
+   "measure": "capex",
+   "label": "Purchase of property, plant and equipment and intangible assets, consolidated, FY26 (₹125 million, an outflow) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 125,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 113,
+   "quote": "Purchase of property, plant and equipment and intangible assets (125) (172)",
+   "brackets": "figure"
+  },
+  {
+   "company": "comviva",
+   "measure": "capex",
+   "label": "Purchase of property, plant and equipment and intangible assets, consolidated, FY25 (₹172 million, an outflow) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 172,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 113,
+   "quote": "Purchase of property, plant and equipment and intangible assets (125) (172)",
+   "brackets": "figure"
+  },
+  {
+   "company": "comviva",
+   "measure": "employee_cost",
+   "label": "Employee benefits expense, consolidated, FY26 (₹5,819 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 5819,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 111,
+   "quote": "Employee benefits expense 19 5,819 5,614"
+  },
+  {
+   "company": "comviva",
+   "measure": "employee_cost",
+   "label": "Employee benefits expense, consolidated, FY25 (₹5,614 million) (Comviva Technologies Annual Report 2025-26, consolidated financial statements, ₹ million, read 21 Dec 2026)",
+   "period": "FY25 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 5614,
+   "unit": "₹ million",
+   "source_kind": "annual_report",
+   "link": "https://www.comviva.com/wp-content/uploads/2026/05/Annual-Report_25-26.pdf",
+   "page": 111,
+   "quote": "Employee benefits expense 19 5,819 5,614"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "internet_subscribers",
+   "label": "Total internet subscribers in India, end of June 2026 (1,114.17 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "30 Jun 2026",
+   "value": 1114.17,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 5,
+   "quote": "Total Internet Subscribers 1,114.17 million"
+  },
+  {
+   "measure": "internet_subscribers_growth",
+   "label": "Change in total internet subscribers over the previous quarter, Apr-Jun 2026 (1.96%) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "Apr-Jun 2026",
+   "value": 1.96,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 5,
+   "quote": "% change over previous quarter 1.96%"
+  },
+  {
+   "measure": "wireless_internet_subscribers",
+   "label": "Wireless (fixed and mobile) access internet subscribers, end of June 2026 (1066.43 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "30 Jun 2026",
+   "value": 1066.43,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 5,
+   "quote": "Wireless (Fixed+Mobile) Access Internet Subscribers 1066.43 million"
+  },
+  {
+   "measure": "telephone_subscribers",
+   "label": "Total telephone subscribers, end of June 2026 (1,348.08 million) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "30 Jun 2026",
+   "value": 1348.08,
+   "unit": "million",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 8,
+   "quote": "1,330.58 million at the end of March 2026 to 1,348.08 million at the"
+  },
+  {
+   "measure": "wireless_arpu",
+   "label": "Monthly average revenue per user (ARPU) of wireless service, Apr-Jun 2026 (₹187.12) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "Apr-Jun 2026",
+   "value": 187.12,
+   "unit": "₹ a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 8,
+   "quote": "from ₹184.91 in quarter ending March 2026 to ₹187.12 in quarter ending June 2026"
+  },
+  {
+   "measure": "telecom_agr",
+   "label": "Adjusted gross revenue (AGR) of the telecom services sector during Apr-Jun 2026 (₹88,796 crore) (TRAI, The Indian Telecom Services Performance Indicators, April-June 2026, released 12 Oct 2026, read 21 Dec 2026); the telecom market the group's operator suppliers sell into, not this sub-industry's own size",
+   "period": "Apr-Jun 2026",
+   "value": 88796,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-10/QPIR_12102026.pdf",
+   "page": 5,
+   "quote": "Adjusted Gross Revenue (AGR) during the quarter ₹88,796 crore"
+  },
+  {
+   "measure": "gst_rate",
+   "label": "GST (IGST) rate on telecommunications, broadcasting and information supply services, heading 9984 (ii) (18%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+   "period": "rate table of Feb 2024",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+   "page": 33,
+   "quote": "22 Heading 9984 (ii) Telecommunications, 9 9 18"
+  },
+  {
+   "measure": "gst_rate",
+   "label": "GST (IGST) rate on other professional, technical and business services, heading 9983 (ii), which takes in advertising services other than print space (18%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+   "period": "rate table of Feb 2024",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+   "page": 32,
+   "quote": "21 Heading 9983 (ii) Other professional, technical and 9 9 18"
+  },
+  {
+   "measure": "gst_rate",
+   "label": "GST (IGST) rate on selling of space for advertisement in print media, heading 9983 (i) (5%) (GST Council, GST rates of services, rate table uploaded Feb 2024, read 21 Dec 2026; the rate as that table prints it, later amendments not checked)",
+   "period": "rate table of Feb 2024",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf",
+   "page": 32,
+   "quote": "21 Heading 9983 (i) Selling of space for advertisement 2.5 2.5 5"
+  }
+ ]
+}

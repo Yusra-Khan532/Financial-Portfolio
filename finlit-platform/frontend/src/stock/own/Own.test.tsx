@@ -104,6 +104,11 @@ describe("the section", () => {
     expect(container.textContent).toContain("could not be loaded just now"); expect(container.querySelector(".ow-donut")).toBeTruthy(); expect(container.querySelectorAll(".ow-panel")).toHaveLength(4);
     expect(container.textContent).toContain("Also from the filing");
   });
+  it("one filing only (a new listing): the owners are drawn and the reason the server gives is shown", () => {
+    const one = { ...o, periods: o.periods!.slice(-1), series: Object.fromEntries(Object.entries(o.series!).map(([k, v]) => [k, (v as number[]).slice(-1)])) } as Ownership;
+    const { container } = wrap(<OwnershipSection o={one} insWhy="FinLit has one quarterly shareholding filing of this company so far." />);
+    expect(container.querySelector(".ow-donut")).toBeTruthy(); expect(container.textContent).toContain("one quarterly shareholding filing"); expect(container.textContent).not.toMatch(/NaN|undefined/);
+  });
   it("shows a placeholder before the shareholding arrives and a reason when there is none", () => {
     const a = wrap(<OwnershipSection />); expect(a.container.querySelector(".skeleton")).toBeTruthy(); cleanup();
     const b = wrap(<OwnershipSection o={{ ...o, latest: [], periods: [] } as Ownership} />); expect(b.container.textContent).toContain("has not been loaded yet");
