@@ -806,10 +806,10 @@
   "listed_twice": [],
   "companies": 63,
   "companies_100cr_plus": 44,
-  "total_value_cr": 310658,
-  "total_value_text": "3,10,658",
-  "top5_share_pct": 62.5,
-  "top10_share_pct": 82.2,
+  "total_value_cr": 307958,
+  "total_value_text": "3,07,958",
+  "top5_share_pct": 63.0,
+  "top10_share_pct": 83.0,
   "no_longer_listed": [
    {
     "symbol": "MANGCHEFER",
@@ -883,7 +883,7 @@
      "companies": 27,
      "value_cr": 178632,
      "value_text": "1,78,632",
-     "share_of_value_pct": 57.5,
+     "share_of_value_pct": 58.0,
      "median_pe_ttm": 9.2,
      "with_pe_ttm": 15,
      "symbols": [
@@ -920,9 +920,9 @@
     {
      "label": "Pesticides & Agrochemicals",
      "companies": 35,
-     "value_cr": 131978,
-     "value_text": "1,31,978",
-     "share_of_value_pct": 42.5,
+     "value_cr": 129278,
+     "value_text": "1,29,278",
+     "share_of_value_pct": 42.0,
      "median_pe_ttm": 16.2,
      "with_pe_ttm": 12,
      "symbols": [
@@ -962,7 +962,9 @@
       "543207",
       "506580"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "NACLIND"
+     ]
     },
     {
      "label": "Not classified",
@@ -1032,7 +1034,18 @@
   },
   "quarter_profit_grew": 7,
   "quarter_profit_fell": 10,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 0,
+  "total_value_cr_with_overlap": 310658,
+  "total_value_text_with_overlap": "3,10,658",
+  "overlap": [
+   {
+    "leave_out": "NACLIND",
+    "inside": "COROMANDEL",
+    "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and its market value include NACL's.",
+    "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NACLIndustriesLimited_November%2007_%202025_RR_382593.html (read 21 Dec 2026); found by A3-odd-2"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total."
  },
  "companies": [
   {
@@ -1071,7 +1084,7 @@
    "pe_ttm": 39.02,
    "pe_stored_vs_ttm_pct": 2.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 19.6
+   "share_of_value_pct": 19.8
   },
   {
    "symbol": "FACT",
@@ -1109,7 +1122,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 16.9
+   "share_of_value_pct": 17.1
   },
   {
    "symbol": "UPL",
@@ -1147,7 +1160,7 @@
    "pe_ttm": 22.29,
    "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
-   "share_of_value_pct": 13.5
+   "share_of_value_pct": 13.7
   },
   {
    "symbol": "PIIND",
@@ -1261,7 +1274,7 @@
    "pe_ttm": 21.03,
    "pe_stored_vs_ttm_pct": -1.2,
    "pe_stored_differs": false,
-   "share_of_value_pct": 5.0
+   "share_of_value_pct": 5.1
   },
   {
    "symbol": "PARADEEP",
@@ -1413,7 +1426,7 @@
    "pe_ttm": 31.53,
    "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.4
+   "share_of_value_pct": 2.5
   },
   {
    "symbol": "SHARDACROP",
@@ -1451,7 +1464,7 @@
    "pe_ttm": 8.91,
    "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.8
+   "share_of_value_pct": 1.9
   },
   {
    "symbol": "RCF",
@@ -1697,7 +1710,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.9
+   "share_of_value_pct": null
   },
   {
    "symbol": "GSPCROP",

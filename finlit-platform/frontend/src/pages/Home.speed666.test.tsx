@@ -6,7 +6,8 @@ import { readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
-import { TOURS, placeTourEarly, tourFor } from "./Home";
+import { StrictMode, useInsertionEffect, useLayoutEffect } from "react";
+import { TOURS, leaveHome, placeTourEarly, tourFor } from "./Home";
 
 const ROOT = resolve(__dirname, "../..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -16,9 +17,9 @@ afterEach(() => { cleanup(); document.documentElement.classList.remove("lp-vph")
 
 describe("S6 (task #666): the tour's poster", () => {
   it("is the recording's webp still, the dark recording on the light page and the light one on the dark (the pack's rule)", () => {
-    expect(tourFor("light")).toEqual({ src: "/landing/finlit-tour-dark-720p.mp4?v=849", poster: "/landing/finlit-tour-dark-poster.webp" });
+    expect(tourFor("light")).toEqual({ src: "/landing/finlit-tour-dark-720p.mp4?v=849b", poster: "/landing/finlit-tour-dark-poster.webp" });
     expect(tourFor(undefined)).toBe(TOURS.light);
-    expect(tourFor("dark")).toEqual({ src: "/landing/finlit-tour-light-720p.mp4?v=849", poster: "/landing/finlit-tour-light-poster.webp" });
+    expect(tourFor("dark")).toEqual({ src: "/landing/finlit-tour-light-720p.mp4?v=849b", poster: "/landing/finlit-tour-light-poster.webp" });
     for (const t of Object.values(TOURS)) {
       const size = statSync(join(PUB, t.poster)).size;
       expect(size).toBeGreaterThan(20_000);   // a real picture
@@ -64,6 +65,32 @@ describe("S6 (task #666): on a phone the tour is in place before the first paint
   });
   it("theme-init.js marks the landing page lp-vph on a phone before the first paint, unless Data Saver is on", () => {
     expect(read("public/theme-init.js")).toContain('if (matchMedia("(max-width:760px)").matches && !(navigator.connection && navigator.connection.saveData)) root.classList.add("lp-vph");');
+  });
+});
+
+describe("S6 (task #666): leaving the landing page", () => {
+  let seen: string[] = [];
+  const Page = () => {   // the effects as in Home.tsx
+    useInsertionEffect(() => leaveHome, []);
+    useLayoutEffect(() => () => { seen.push(document.querySelector<HTMLElement>(".hh")!.style.display); }, []);
+    return <div className="hh">home</div>;
+  };
+  it("hides it before its class goes, so the phone's Watch button never fetches its picture beside the next page's code", () => {
+    seen = [];
+    const { rerender, container } = render(<Page />);
+    expect(container.querySelector<HTMLElement>(".hh")!.style.display).toBe("");
+    rerender(<p>next</p>);
+    expect(seen).toEqual(["none"]);
+    const home = read("src/pages/Home.tsx");
+    expect(home.indexOf("useInsertionEffect(() => leaveHome, []);")).toBeGreaterThan(0);
+    expect(home.indexOf("useInsertionEffect(() => leaveHome, []);")).toBeLessThan(home.indexOf("useLayoutEffect(() => { placeTourEarly();"));
+  });
+  it("shows when it is opened again, and when React runs its effects twice", () => {
+    const { rerender, container } = render(<StrictMode><Page /></StrictMode>);
+    expect(container.querySelector<HTMLElement>(".hh")!.style.display).toBe("");
+    rerender(<StrictMode><p>next</p></StrictMode>);
+    rerender(<StrictMode><Page /></StrictMode>);
+    expect(container.querySelector<HTMLElement>(".hh")!.style.display).toBe("");
   });
 });
 
