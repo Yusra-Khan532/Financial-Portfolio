@@ -10,6 +10,11 @@ is drawn from the current site (a still picture made offline), and its fade is m
   python3 scripts/patch-landing-logo.py clip   <in.mp4> <out.mp4> <lockup-light.png> <reference.mp4>
   python3 scripts/patch-landing-logo.py poster <in.jpg> <out.jpg> <lockup-light.png> <reference.mp4>
   python3 scripts/patch-landing-logo.py tour   <in.mp4> <out.mp4> <lockup.png> <end-card.png>
+  python3 scripts/patch-landing-logo.py under  <in.mp4> <out.mp4> <lockup-light.png> <reference.mp4> discover|finlit-ai
+  python3 scripts/patch-landing-logo.py under  <in.jpg> <out.jpg> <lockup-light.png> <reference.jpg> finlit-ai
+
+"under" is for the two recordings where something lies over the logo for a while (COVERS below): the logo is changed on the page underneath, dimmed as the
+page is, and what lies over it is kept as recorded. <reference.jpg> is a preview picture of the same size, still with the old logo and nothing over it.
 
 <reference.mp4> is any clip that opens on a page without the ticker, still with the old logo (alerts.mp4). <lockup.png> is brand/finlit-lockup-*.svg drawn by a browser at 2536 x 744 on nothing; <end-card.png> is record-home-tour.mjs's end card at 1440 x 810.
 A frame whose logo cannot be found (covered or dimmed) stops the run and nothing is written: that recording is left as it was. Needs ffmpeg, numpy, Pillow."""
@@ -170,13 +175,17 @@ def poster(src, dst, lockup, ref):
     out = rgb.copy()
     for i in range(3):
         out[y0:y1, x0:x1, i] = fill(rgb[..., i], x0, y0, x1, y1, SIDE) * (1 - a) + col[..., i]
+    save_jpg(out, src, dst)
+    print(f"{src}: header offset {dy:.1f} px")
+
+
+def save_jpg(out, src, dst):
     raw, size = np.clip(np.rint(out), 0, 255).astype(np.uint8).tobytes(), os.path.getsize(src)
-    tries = {q: subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{im.width}x{im.height}", "-i", "-", "-q:v", str(q), "-f", "mjpeg", "-"],
+    tries = {q: subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{out.shape[1]}x{out.shape[0]}", "-i", "-", "-q:v", str(q), "-f", "mjpeg", "-"],
                                input=raw, capture_output=True, check=True).stdout for q in range(2, 9)}
     best = min(tries, key=lambda q: abs(len(tries[q]) - size))   # the quality it was saved at: the one that gives its weight
     with open(dst, "wb") as f:
         f.write(tries[best])
-    print(f"{src}: header offset {dy:.1f} px")
 
 
 def tour(src, dst, lockup, card):
@@ -217,5 +226,124 @@ def tour(src, dst, lockup, card):
     print(f"{src}: {len(fr)} frames; offsets at the joins", [(round(float(dys[s - 1]), 1), round(float(dys[min(s + n, last - 1)]), 1)) for s in starts[:-1]])
 
 
+# What lies over the logo, in px of the 960 x 540 recording. Discover: a dark tooltip slides up (its left edge and corner; its top is read from each
+# frame). FinLit AI: the page is dimmed and the assistant's window (left, top, corner) covers the end of "Ventures"; it fades in over `fade`.
+COVERS = {"discover": {"left": 36.0, "corner": 6.0, "frames": range(53, 58)},
+          "finlit-ai": {"left": 80.3, "top": 21.6, "corner": 10.0, "fade": range(50, 52), "from": 52, "to": (879.5, 518.5), "odd": 59}}
+
+
+def outside(shape, left, top, corner, half=False):
+    """1 where a window with this left, top and round corner does not reach, 0 under it, soft on its edge."""
+    k = 2 if half else 1
+    y, x = np.mgrid[0:shape[0], 0:shape[1]].astype(np.float32)
+    x, y = x * k + 0.5, y * k + k / 2
+    dx, dy = left + corner - x, top + corner - y
+    d = np.where((dx > 0) & (dy > 0), np.hypot(dx, dy) - corner, np.maximum(left - x, top - y))   # px outside the edge
+    return np.clip(d / k - 0.5, 0, 1)           # the edge's own softened pixels stay as recorded
+
+
+def spread(v, m, r=6):
+    """v smoothed over its neighbours where m is set (the shade a window throws, without the picture under it)."""
+    ker = np.exp(-0.5 * (np.arange(-r, r + 1) / (r / 2.5)) ** 2)
+    def two(a):
+        a = np.pad(a, r, mode="edge")
+        a = np.apply_along_axis(lambda q: np.convolve(q, ker, "valid"), 0, a)
+        return np.apply_along_axis(lambda q: np.convolve(q, ker, "valid"), 1, a)
+    return two(v * m) / np.maximum(two(m), 1e-3)
+
+
+def strength(plane, old, left):
+    """How much of the page comes through the dimming: its brightness against the clean page's over the old logo, clear of the window's shade."""
+    clear = (np.arange(plane.shape[1]) < left - 8)[None, :].repeat(plane.shape[0], 0)
+    return float(np.polyfit(old[clear], plane[clear], 1)[0])
+
+
+def dimmed(plane, old, new, m, k):
+    """The new page seen as `plane` shows the old one: k of it comes through; the dimming's own tone and the window's shade are what is left over."""
+    return k * new + spread(plane - k * old, (m > 0.99).astype(np.float32))
+
+
+def box(scale, half):
+    k = 2 if half else 1
+    x0, x1 = (int(round(AREA[i] * scale / 2)) * 2 // k for i in (0, 2))
+    y0, y1 = (int(round(AREA[i] * scale / 2)) * 2 // k for i in (1, 3))
+    return slice(y0, y1), slice(x0, x1)
+
+
+def under(src, dst, lockup, ref, which):
+    c, lock = COVERS[which], Lockup(lockup)
+    if src.endswith(".jpg"):
+        a, b = (np.asarray(Image.open(p).convert("RGB")).astype(np.float32) for p in (src, ref))
+        scale, (ys, xs) = a.shape[1] / 1440, box(a.shape[1] / 1440, False)
+        col, cover = lock.at(xs.start, ys.start, xs.stop - xs.start, ys.stop - ys.start, scale, 0.0)
+        out, m = a.copy(), outside(a.shape[:2], c["left"], c["top"], c["corner"])[ys, xs]
+        k = strength(luma(a)[ys, xs], luma(b)[ys, xs], c["left"] - xs.start)
+        for i in range(3):
+            page = fill(b[..., i], xs.start, ys.start, xs.stop, ys.stop, SIDE) * (1 - cover) + col[..., i]
+            seen = dimmed(a[ys, xs, i], b[ys, xs, i], page, m, k)
+            out[ys, xs, i] = m * seen + (1 - m) * a[ys, xs, i]
+        save_jpg(out, src, dst)
+        print(f"{src}: the page is seen at {k:.2f} of its brightness")
+        return
+    w, h, fr = read(src)
+    scale = w / 1440
+    covered = set(c["frames"]) if which == "discover" else set(range(c["fade"].start, len(fr)))
+    dys = snap(track(fr, scale, read(ref)[2][0][0], skip=covered), scale)
+    first = min(covered)
+    clean = [p.astype(np.float32) for p in fr[first - 3 if which == "discover" else first - 1]]
+    if abs(dys[first - 1]) > 0:
+        raise SystemExit("the header is not at rest under the cover")
+    page = paint(clean, lock, scale, 0.0)
+    still = None
+    if which == "finlit-ai":     # nothing moves outside the window from here on: one patch for all of them, so the logo is quite still
+        some = [i for i in range(c["from"], len(fr)) if i != c["odd"]]
+        mean = [np.mean([fr[i][j] for i in some], 0, dtype=np.float64).astype(np.float32) for j in range(3)]
+        still, (ys, xs) = [], box(scale, False)
+        k = strength(mean[0][ys, xs], clean[0][ys, xs], c["left"] - xs.start)
+        print(f"  the page is seen at {k:.2f} of its brightness")
+        for j, p in enumerate(mean):
+            ys, xs = box(scale, j > 0)
+            m = outside(p.shape, c["left"], c["top"], c["corner"], j > 0)[ys, xs]
+            still.append((ys, xs, m, dimmed(p[ys, xs], clean[j][ys, xs], page[j][ys, xs], m, k)))
+
+    def frames():
+        for i, f in enumerate(fr):
+            if i not in covered:
+                yield paint(f, lock, scale, dys[i])
+                continue
+            out = [p.astype(np.float32) for p in f]
+            if which == "discover":
+                line = out[0][:, 108:112].mean(1)                     # beside the logo there is only the header, then the tooltip
+                t = int(np.argmax(line < 60))
+                top = t - (132 - line[t]) / max(line[t - 1] - line[t], 1.0) + 0.5 if t else 0.0
+                for j, p in enumerate(out):
+                    ys, xs = box(scale, j > 0)
+                    m = outside(p.shape, c["left"], top, c["corner"], j > 0)[ys, xs]
+                    p[ys, xs] = m * page[j][ys, xs] + (1 - m) * p[ys, xs]
+            elif i in c["fade"]:
+                k = float(out[0][8, 100:112].mean() - 16) / float(clean[0][8, 100:112].mean() - 16)
+                win = float(out[0][34, 108:112].mean())
+                inside = k * (1 - (win - out[0][8, 108:112].mean()) / (235 - out[0][8, 108:112].mean()))
+                for j, p in enumerate(out):
+                    ys, xs = box(scale, j > 0)
+                    m = outside(p.shape, 83.5, 28.5, c["corner"], j > 0)[ys, xs]
+                    under_it = p[ys, xs] + inside * (page[j][ys, xs] - clean[j][ys, xs])
+                    p[ys, xs] = m * dimmed(p[ys, xs], clean[j][ys, xs], page[j][ys, xs], m, k) + (1 - m) * under_it
+            else:
+                if i == c["odd"]:                                     # one frame of the recording lost its colour round the window: its neighbour's
+                    (x1, y1), nxt = c["to"], fr[i + 1]
+                    for j, p in enumerate(out):
+                        d = 2 if j else 1
+                        q = np.ones(p.shape, bool)
+                        q[int(c["top"] / d) - 1:int(y1 / d) + 2, int(c["left"] / d) - 1:int(x1 / d) + 2] = False
+                        p[q] = nxt[j][q]
+                for p, (ys, xs, m, seen) in zip(out, still):
+                    p[ys, xs] = m * seen + (1 - m) * p[ys, xs]
+            yield out
+
+    write(dst, w, h, 15, frames(), ["-crf", "30", "-maxrate", "1200k", "-bufsize", "2400k", "-g", "30"])
+    print(f"{src}: {len(fr)} frames, {len(covered)} with something over the logo")
+
+
 if __name__ == "__main__":
-    {"clip": clip, "poster": poster, "tour": tour}[sys.argv[1]](*sys.argv[2:])
+    {"clip": clip, "poster": poster, "tour": tour, "under": under}[sys.argv[1]](*sys.argv[2:])

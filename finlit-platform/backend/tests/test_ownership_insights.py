@@ -95,6 +95,30 @@ async def test_route_errors_say_why(app, anon):  # noqa: F811
 
 
 @pytest.mark.integration
+async def test_a_company_with_one_filing_gets_a_reason_not_a_fault_and_the_job_passes_it_by(app, anon):  # noqa: F811
+    """23 Dec 2026, five times that night: a new listing with one quarterly filing answered 500 ("need at least two quarterly filings")."""
+    st = app.state.store
+    one = {k: ([v[-1]] if isinstance(v, list) else {g: xs[-1:] for g, xs in v.items()}) for k, v in own_body().items()}
+    async with st.pool.acquire() as conn:
+        await conn.execute("INSERT INTO companies(symbol, name) VALUES('ZZNEW1', 'Zz New Ltd') ON CONFLICT DO NOTHING")
+        await conn.execute("INSERT INTO snapshots(symbol, statement, section, body, etag, generated_at) "
+                           "VALUES('ZZNEW1', 'consolidated', 'ownership', $1, 'e', now()) ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body",
+                           json.dumps(one))
+    await st.redis.flushdb()
+    try:
+        r = await anon.get("/api/stocks/ZZNEW1/ownership-insights")
+        assert r.status_code == 404 and r.json() == {"available": False, "symbol": "ZZNEW1", "reason": oi.REASON_ONE_FILING}
+        assert "one quarterly shareholding filing" in oi.REASON_ONE_FILING and r.headers["cache-control"] == "no-store"
+        assert await st.redis.zscore(oi.WANTED, "ZZNEW1") is None                          # nothing to fetch for it yet
+        res = await oi.refresh(st, make_settings(), symbols=["ZZNEW1"])
+        assert res["status"] == "ok" and res["one_filing"] == 1 and res["companies"] == 0 and res["left"] == 0
+    finally:
+        async with st.pool.acquire() as conn:
+            await conn.execute("DELETE FROM snapshots WHERE symbol = 'ZZNEW1'")
+            await conn.execute("DELETE FROM companies WHERE symbol = 'ZZNEW1'")
+
+
+@pytest.mark.integration
 async def test_a_newer_stored_filing_than_the_row_is_built_again_with_the_kept_premium_part(app, anon):  # noqa: F811
     st = app.state.store
     extra = oi.extra_from_premium("RELIANCE", own_body(), premium_of())

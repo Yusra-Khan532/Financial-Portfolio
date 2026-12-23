@@ -201,17 +201,22 @@ function OneInvestor({ byName }: { byName: boolean }) {
   // a portfolio without kind_of_page (a stored or demo answer from before task #289) is a filed name's own page
   const d: Exclude<OnePage, Moved> | undefined = q.data && !("status" in q.data && q.data.status === "moved") ? ("kind_of_page" in q.data ? q.data : { ...(q.data as unknown as SiPortfolio), kind_of_page: "name" as const }) : undefined;
   const brief = list.data?.investors.find((x) => x.key === key);
-  const name = d?.name ?? brief?.tracked?.name ?? brief?.name ?? key.replace(/-/g, " ");
+  // Task #915: a tracked investor's address is often no filed name's own ("radhakishan-damani"; the filings write another), so the name comes from the rows
+  // grouped under it, not from the address. A filed name's page (/name/<key>) says the name as filed, as the list that links to it does.
+  const mark = byName ? undefined : list.data?.investors.find((x) => x.tracked?.key === key)?.tracked ?? brief?.tracked;
+  const name = d?.name ?? mark?.name ?? brief?.name ?? key.replace(/-/g, " ");
   useDocTitle(kept.title ?? `${name}: portfolio`, `What ${name} holds, from companies' shareholding filings: stakes of 1% or more, their value today, FinLit's view of each stock and the year's moves. Information only, not advice.`);
   // Below Gold the server is not asked: a key that is neither a filed name in the list nor a tracked investor is unknown
-  const known = !!brief || !!list.data?.investors.some((x) => x.tracked?.key === key);
+  const known = !!brief || !!mark;
   const notFound = q.error?.status === 404 || (!gold && !!list.data && !known);
   const names = useMemo(() => Object.fromEntries((tracked.data?.investors ?? []).map((i) => [i.key, i.name])), [tracked.data]);
   const f = useFollows();
   if (kept.view) return kept.view;
   const desc = d && d.kind_of_page === "tracked"
     ? <>Named with 1% or more in <b>{d.companies}</b> listed {d.companies === 1 ? "company" : "companies"} under {d.groupedNames === 1 ? "one name" : `${d.groupedNames} names`}, worth <b>{crore(d.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
-    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</> : undefined;
+    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
+      // task #918: while the filings are read, a line of about the same length, so the page does not move down when the figures come
+      : list.isPending || (gold && q.isPending) ? <>Stakes of 1% or more named in listed companies' own shareholding filings, with their value at today's prices. Information only, not investment advice.</> : undefined;
   return (
     <>
       <PageHeader wrap eyebrow={<span className="sx-eye"><Link to={BASE}>Superinvestor portfolios</Link>{gold && d?.kind_of_page === "tracked" && <FollowButton k={d.key} name={d.name} f={f} />}</span>} plan="gold" title={name} links={[BASE, "/research"]} description={desc} />
