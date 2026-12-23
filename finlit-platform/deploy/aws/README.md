@@ -100,6 +100,11 @@ website at 06:35 UTC (dmesg: `oom-kill`, constraint MEMCG), and the next process
 heap +67 MB and pymalloc's arenas +82 MB against +24 MB in use, so freed memory the allocator kept. Every host sample shows the last trim
 (`trimFreedMb`, `trimMs`) and the total since the start (`trimTotalMb`, `trims`) in `/api/jobs/status`. `MALLOC_TRIM_EVERY_S` in `.env.aws` sets the
 seconds between trims (default 300, at least 60; `0` turns it off, picked up at the website's next start). Undo: `MALLOC_TRIM_EVERY_S=0`, or revert.
+The jobs container's three long-running processes (the supervisor and the `drain-queue --loop` and `refresh-commodities --loop` commands,
+`deploy/scheduler.sh`) trim the same way in a daemon thread (`finlit/worker.py` `resident`), because the morning jobs wait on the server's
+MemAvailable less 250 MB (23 Dec 04:21 UTC: 301 MB gave the logged "51 MB free") and that idle baseline is part of it. They log
+`memtrim <command>: freed N MB` (`docker compose logs jobs | grep memtrim`). Job processes don't trim: they end after each run. The same
+`MALLOC_TRIM_EVERY_S` turns it off, picked up at the jobs' next move (`deploy.sh jobs`).
 
 
 ## Background jobs: first-deploy steps for the job supervisor (see `docs/JOBS.md`)
