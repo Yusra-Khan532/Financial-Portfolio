@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2297,6 +2297,81 @@ async def holders_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return holders_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI single (the coordinator's queue, 23 Dec 2026): "Which Nifty companies report results this week?" (NEW-13) was "not held" with no model
+# (the page card sends many companies' dates to the results calendar's own page), though FinLit's results calendar (/api/results/quarter,
+# status due, an index and a date range) holds each company's announced results date. Listed by day, with the calendar's own caveat.
+_CAL_ASK = re.compile(r"\b(?:report|reports|reporting|announce|announces|announcing|declare|declares|declaring|release|releases)\b[^?]{0,30}\bresults?\b|"
+                      r"\bresults? (?:are )?(?:due|calendar|dates?)\b|\bdue to (?:report|announce|declare)\b", re.I)
+_CAL_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill (?:beat|miss)\b|\bexpect\w*\b|\bestimates?\b|\bforecast\b|\bpreview\b|\bhow (?:did|were)\b|"
+                      r"\bdeclared\b|\blast\b|\bwhy\b", re.I)
+_CAL_INDEX = ((r"\bnifty ?500\b", "NIFTY500", "Nifty 500"), (r"\bnifty ?100\b", "NIFTY100", "Nifty 100"),
+              (r"\bnifty(?: ?50)?\b|\bsensex\b|\blargest companies\b", "NIFTY50", "Nifty 50"))
+CAL_SHOWN = 40
+
+
+def calendar_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"from", "to", "when", "index", "label"} for which companies are due to report results in a window (today, tomorrow, this week, next week,
+    the coming days), optionally within the Nifty 50, 100 or 500; None for one company, a past window, a preview or a forecast. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _CAL_ASK.search(q) or _CAL_NOT.search(q) or not re.search(r"\bcompanies\b|\bwhich\b|\bwho\b|\bstocks\b|\bcalendar\b", q, re.I):
+        return None
+    day = today or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date()
+    if re.search(r"\bnext week\b", q, re.I):
+        start = day + _dt.timedelta(days=7 - day.weekday())
+        lo, hi, when = start, start + _dt.timedelta(days=6), "next week"
+    elif re.search(r"\bthis week\b", q, re.I):
+        lo, hi, when = day, day + _dt.timedelta(days=6 - day.weekday()), "this week"
+    elif re.search(r"\btomorrow\b", q, re.I):
+        lo = hi = day + _dt.timedelta(days=1)
+        when = "tomorrow"
+    elif re.search(r"\btoday\b", q, re.I):
+        lo, hi, when = day, day, "today"
+    elif re.search(r"\b(?:coming|next (?:few|seven|7)) days\b|\bupcoming\b|\bsoon\b|\bcalendar\b", q, re.I):
+        lo, hi, when = day, day + _dt.timedelta(days=7), "in the next seven days"
+    else:
+        return None
+    idx = next(((code, label) for rx, code, label in _CAL_INDEX if re.search(rx, q, re.I)), None)
+    return {"from": lo.isoformat(), "to": hi.isoformat(), "when": when, "index": idx[0] if idx else "", "label": idx[1] if idx else ""}
+
+
+def calendar_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The companies still due in the window, by day, biggest first within a day as the calendar lists them, with the calendar's caveat. Pure:
+    tested."""
+    who = f"{ask['label']} companies" if ask.get("label") else "companies"
+    if not isinstance(data, dict):
+        return ["- FinLit could not read its results calendar right now, so no dates are given; nothing is guessed. Ask again in a few minutes."]
+    rows = [r for r in data.get("rows") or [] if isinstance(r, dict) and ask["from"] <= str(r.get("date") or "") <= ask["to"]]
+    span = ask["from"] if ask["from"] == ask["to"] else f"{ask['from']} to {ask['to']}"
+    if not rows:
+        return [f"- FinLit's results calendar holds no {who} due to report results {ask['when']} ({span}); nothing is guessed "
+                "(finlitventures.com/results)."]
+    q = data.get("quarter")
+    ql = (q.get("label") if isinstance(q, dict) else None) or ""
+    out = [f"- {who[0].upper()}{who[1:]} due to report{(' ' + ql) if ql else ''} results {ask['when']} ({span}), from FinLit's results calendar "
+           "(board meetings for results as announced to the exchanges; a date can move until the company files) (finlitventures.com/results):"]
+    days: Dict[str, List[str]] = {}
+    for r in rows[:CAL_SHOWN]:
+        days.setdefault(str(r["date"]), []).append(f"{r.get('name') or r.get('symbol')} ({r.get('symbol')})")
+    for d, names in sorted(days.items()):
+        dd = _dt.date.fromisoformat(d)
+        out.append(f"- {dd:%a} {dd.day} {dd:%b}: " + ", ".join(names) + ".")
+    if len(rows) > CAL_SHOWN:
+        out.append(f"- And {len(rows) - CAL_SHOWN} more on the calendar page.")
+    return out
+
+
+async def calendar_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The results calendar for the window, then calendar_lines; a failed read is said, never guessed."""
+    params = {"status": "due", "sort": "date", "dir": "asc", "limit": 100, "from": ask["from"], "to": ask["to"]}
+    if ask.get("index"):
+        params["index"] = ask["index"]
+    try:
+        data = await gw.json("/api/results/quarter", params, subject="The results calendar")
+    except Exception:
+        data = None
+    return calendar_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2375,6 +2450,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    caly = calendar_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def cal_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_results_calendar", "data": {"lines": await calendar_read(gw, caly)}}),   # type: ignore[arg-type]
+                "error": False}
+    if caly:
+        jobs.insert(0, ("get_results_calendar", {"from": caly["from"], "to": caly["to"]}, cal_job()))
     holdy = holders_ask(question, named) if hasattr(gw, "json") else None
 
     async def hold_job() -> Dict[str, Any]:
