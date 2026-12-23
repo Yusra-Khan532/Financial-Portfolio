@@ -7,7 +7,6 @@
  "eb": "Sector · Deep report",
  "sub": "How India's listed chemicals, fertiliser and crop-protection makers earn: the Jul–Sep 2026 results by industry, the official production and trade figures, and the largest listed and unlisted companies side by side.",
  "as_of": "2026-12-18",
- "standard": 2,
  "reviewed": null,
  "facts": "docs/learn-deep/facts/A-S-chemicals.json",
  "type": "full",
@@ -35,7 +34,7 @@
     "fund",
     "new"
    ],
-   "words": 241
+   "words": 269
   },
   {
    "no": 2,
@@ -156,7 +155,7 @@
     "long",
     "analyst"
    ],
-   "words": 1213
+   "words": 434
   },
   {
    "no": 9,
@@ -207,7 +206,7 @@
     "fund",
     "analyst"
    ],
-   "words": 640
+   "words": 481
   },
   {
    "no": 12,
@@ -260,7 +259,7 @@
     "analyst",
     "active"
    ],
-   "words": 3033
+   "words": 2745
   },
   {
    "no": 15,
@@ -308,7 +307,7 @@
    "lenses": [
     "analyst"
    ],
-   "words": 1357
+   "words": 1238
   }
  ],
  "aspects": {

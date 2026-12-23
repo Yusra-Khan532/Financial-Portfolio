@@ -86,12 +86,13 @@ async def test_at_0_mb_with_nothing_of_ours_running_the_turn_starts_after_one_mi
     assert sup.runner.started == ["big"]                                        # 0 MB twice, a minute with nothing of ours: it starts
 
 
-async def test_above_0_mb_the_three_minute_settle_is_unchanged():
+async def test_above_0_mb_the_turn_also_starts_after_one_minute():
     big = light("big", 10, weight_mb=300)
-    sup, clock = make([big], free=40)                                           # some memory free: it may still be coming back
+    sup, clock = make([big], free=40)
     sup._idle_free = [(clock.now().timestamp() - 3600, 262)]
     sup._last_busy = clock.now().timestamp()
     await sup.step()
+    assert sup.runner.started == []
     clock.advance(seconds=61)
     await sup.step()
-    assert sup.runner.started == []                                             # the 3-minute settle as before
+    assert sup.runner.started == ["big"]                                        # 22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts (was three minutes above 0 MB)

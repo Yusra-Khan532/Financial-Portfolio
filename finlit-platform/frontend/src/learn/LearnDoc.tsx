@@ -15,6 +15,7 @@ import { ReportCharts } from "./ReportCharts";
 import { SinceLine } from "./TellMe";
 import { HighlightsBox } from "./Highlights";
 import { WhatChanged } from "./WhatChanged";
+import { OfficialData } from "./OfficialData";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
@@ -182,6 +183,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
           fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} terms={terms} />))}
       </div>
       {!skim && <SelfCheck doc={doc} terms={terms} />}
+      <OfficialData docId={doc.doc_id} />
       <aside className="lk-askbox" aria-label="Ask FinLit AI">
         <h2>Ask FinLit AI about {doc.title}</h2>
         {doc.ai_on ? <ul>{doc.questions.map((q) => <li key={q}><button type="button" className="lk-chip" onClick={() => askAi(q)}>{q}</button></li>)}</ul>
@@ -217,7 +219,7 @@ export function LearnDocPage() {
   }, [doc, loc.hash]);
   if (d && "redirect" in d) return <Navigate to={d.redirect + loc.search + loc.hash} replace />;
   if (kept.view) return kept.view;
-  if (q.isLoading) return <div className="wrap lk lk-doc" aria-busy="true"><div className="skeleton lk-skel" /></div>;
+  if (q.isLoading) return <div className="wrap lk lk-doc ll-route" aria-busy="true"><div className="skeleton lk-skel" /></div>;
   if (isGone(q.error)) return (
     <div className="wrap lk lk-doc"><h1 className="lk-title ui-title ui-title--read">There is no doc at this address yet</h1>
       <p>FinLit Learn is publishing its docs in phases. <Link to={HUB}>Open the Learn hub</Link> to see the docs that are out now.</p></div>);

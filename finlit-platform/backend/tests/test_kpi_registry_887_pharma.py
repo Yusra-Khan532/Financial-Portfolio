@@ -7,6 +7,7 @@ from datetime import date
 
 from finlit.kpireg import deck_results as D
 from finlit.kpireg import registry as R
+from own_cpu import own_cpu
 
 FILED = date(2026, 11, 2)
 DECK = """Kappa Pharma Ltd  Q2 FY27 investor presentation  (Consolidated)
@@ -58,6 +59,6 @@ def test_ambiguous_and_implausible_research_figures_are_dropped():
 
 
 def test_a_hostile_long_line_is_read_in_linear_time():
-    started = time.monotonic()
-    D.read_pharma(["US formulations " + "9 " * 200_000, ("anda " + "x" * 3000 + " ") * 60], FILED)
-    assert time.monotonic() - started < 2.0
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        D.read_pharma(["US formulations " + "9 " * 200_000, ("anda " + "x" * 3000 + " ") * 60], FILED)
+    assert took() < 2.0
