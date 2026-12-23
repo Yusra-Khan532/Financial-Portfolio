@@ -24,6 +24,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
 from .. import jsonx
+from . import bank_deck as BD
 from . import bank_results as BR
 from . import deck_results as DR
 from . import insurance_results as IR
@@ -324,7 +325,10 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 # industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
 DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
 READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
-    ("Banks", BR.READER, BR.read, (R.RESULTS,)), ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)),
+    # a bank's CASA, NIM, PCR, credit cost and RoE are in its presentation, not in SEBI's ratios (the coordinator, 23 Dec; #873 M6-05)
+    ("Banks", BD.READER, BD.read, (R.DECK, "Investor day")),
+    ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
     ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
     ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
 
@@ -346,6 +350,12 @@ async def has_work(store: Any) -> bool:
     return False
 
 
+def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order: results filings first (the ratios a regulator's format requires), then the presentations and calls; each newest
+    first, a document without a filing date last. Pure: tested."""
+    return sorted(todo, key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+
+
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
     """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
@@ -363,8 +373,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)
-    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
-    for t, reader, fn in todo[:limit]:
+    for t, reader, fn in order(todo)[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -476,14 +485,17 @@ async def registry_company(request: Request, symbol: str) -> Response:
     return _resp(body)
 
 
+SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS,
+                 DR.PHARMA_READER: DR.PHARMA_LABELS, DR.CEMENT_READER: DR.CEMENT_LABELS}
+
+
 @router.get("/readers/sample")
 async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
     """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
     "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
     before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
     n = max(1, min(int(n), 3))
-    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
-              DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
+    labels = SAMPLE_LABELS.get(reader)
     if reader == "ops-generic-1":
         from . import ops_results as OPS
         labels = OPS.LABELS
