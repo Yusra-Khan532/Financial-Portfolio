@@ -799,6 +799,19 @@ def fpi_summary(got: Dict[str, Any], sectors: List[str], level: str, name: str, 
     return out
 
 
+def insider_of(base: str, level: str, name: str, days: int = 90) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step c: the group's insider (Form C) and SAST (Regulation 29) trades over the last `days`, counted by
+    /api/industry-facts/insider from the filings FinLit has read; when FinLit cannot give them, the reason is recorded."""
+    path = f"/api/industry-facts/insider?level={urllib.parse.quote(level)}&name={urllib.parse.quote(name)}&days={days}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: {path} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return {"status": "ok" if got.get("trades") else "no insider or SAST trade read for these companies in the period", "source": base + path, **got}
+
+
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
     each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
@@ -1040,10 +1053,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "schemes": schemes_of(base, g["level"], g["value"], g.get("industry")),
             "results_not_stored": [{"symbol": sym, "name": next((c.get("name") for c in companies if c["symbol"] == sym), sym), "why": why}
                                    for sym, why in sorted(not_stored.items())],
+            "insider": insider_of(base, g["level"], g["value"]),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes")
+REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes", "fpi_flows", "insider")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -1062,6 +1076,10 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
             facts["macro"] = macro_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), g.get("industry"))
         elif key == "schemes":             # the central schemes that touch the group (FinLit's scheme table)
             facts["schemes"] = schemes_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), g.get("industry"))
+        elif key == "fpi_flows":           # task #888 b: NSDL's flows for the group's sector, from this file's own companies and their sectors
+            facts["fpi_flows"] = fpi_flows_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), facts.get("companies") or [])
+        elif key == "insider":             # task #888 c: the group's insider and SAST trades
+            facts["insider"] = insider_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
         elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
             tops = facts.get("results_top") or []
             fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
