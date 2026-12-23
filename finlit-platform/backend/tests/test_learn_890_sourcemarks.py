@@ -158,6 +158,41 @@ def test_a3_autos_computed_figures_never_get_a_filing_mark_plain_or_already_mark
         assert n == 0 and h == body, body
 
 
+# ---------------------------------------------------------------------------------------------------- 2b. tables
+T_CAP = ('<table class="kd-t"><caption>Jul–Sep 2026, company by company (₹ Cr; FinLit data unless marked)</caption><thead><tr><th>Company</th>'
+         '<th class="kd-r">Revenue</th><th class="kd-r">Revenue YoY</th><th class="kd-r">P/E</th><th class="kd-r">Op. margin a year earlier</th></tr></thead><tbody>'
+         '<tr><td><a class="kd-lk2" href="/stocks/HDFCBANK">HDFC Bank</a></td><td class="kd-r">95,132</td><td class="kd-r"><span class="kd-up">+9.4%</span></td>'
+         '<td class="kd-r">16.8</td><td class="kd-r">3.2%</td></tr>'
+         '<tr><td><a class="kd-lk2" href="/stocks/ICICIBANK">ICICI Bank</a></td><td class="kd-r">–</td><td class="kd-r">+16.2%</td><td class="kd-r">20.2</td><td class="kd-r">x</td></tr>'
+         '<tr><td><a class="kd-lk2" href="/stocks/TATACHEM">Tata Chemicals</a></td><td class="kd-r">4,177*</td><td class="kd-r">7.7%†</td><td></td><td></td></tr>'
+         '<tr><td>Others (12)</td><td class="kd-r">10,000</td><td></td><td></td><td></td></tr></tbody></table>')
+T_COLS = ('<table><caption>Net profit, five quarters (₹ Cr)</caption><tr><th>Company</th><th>Apr–Jun 2026</th><th>Jul–Sep 2026</th><th>H1 FY27</th></tr>'
+          '<tr><td><a href="/stocks/HDFCBANK">HDFC Bank</a></td><td>18,155</td><td>20,700</td><td>38,855</td></tr></table>')
+
+
+def test_a_company_table_marks_the_first_statement_figure_of_each_row_and_period():
+    cands = M.table_candidates(T_CAP)
+    got = {(c["symbol"], c["end_date"]): M._text_of(c["figure"]) for c in cands}
+    assert got == {("HDFCBANK", "2026-09-30"): "95,132", ("ICICIBANK", "2026-09-30"): "+16.2%"}
+    # never: a P/E or "a year earlier" column, a blank, a footnoted cell (another source), a row with no company link
+    filings = {("HDFCBANK", "2026-09-30"): FILING[SEP], ("ICICIBANK", "2026-09-30"): FILING[SEP], ("TATACHEM", "2026-09-30"): FILING[SEP]}
+    secs = [_sec("<p>Results.</p>" + T_CAP)]
+    n = M.apply_marks(secs, M.candidates(secs, NAMES), NAMES, filings)
+    h = secs[0]["body_html"]
+    assert n == 2 and _text(h) == _text("<p>Results.</p>" + T_CAP)
+    assert '>95,132</a>' in h and '><span class="kd-up">+9.4%</span></td>' in h        # the first statement cell only, its text unchanged
+    assert "4,177*" in h and ">4,177*</a>" not in h and ">10,000</a>" not in h and ">16.8</a>" not in h
+
+
+def test_a_table_with_periods_as_columns_marks_each_period_from_its_own_column_never_a_half_year():
+    cands = M.table_candidates(T_COLS)
+    assert {(c["symbol"], c["end_date"]) for c in cands} == {("HDFCBANK", "2026-06-30"), ("HDFCBANK", "2026-09-30")}
+    assert {c["end_date"]: M._text_of(c["figure"]) for c in cands} == {"2026-06-30": "18,155", "2026-09-30": "20,700"}
+    other = T_COLS.replace("Net profit, five quarters", "P/E, five quarters")
+    assert M.table_candidates(other) == []                         # a column of another measure: no mark
+    assert M.table_candidates(T_COLS.replace("<caption>Net profit", "<caption>Net profit over four quarters added up")) == []
+
+
 # ---------------------------------------------------------------------------------------------------- 3. which filing
 def _feed(id_, sym, title, day, link=LINK, category="Outcome of Board Meeting", source="Exchange filing"):
     return {"id": id_, "symbol": sym, "title": title, "link": link, "item_date": day, "category": category, "source": source}
@@ -300,6 +335,15 @@ def test_every_deep_reports_marks_name_their_company_and_period_and_change_no_te
         lw = set(re.findall(r"\b[a-z][a-z]{3,}\b", html.unescape(re.sub(r"<[^>]+>", " ", allp))))
         keys, words = M.company_keys(names, lw), M.name_words(names)
         for c in cands:
+            if c["sentence"].startswith("table: "):        # a table cell: its period from its column or the caption, its company the row's link
+                cap, head, row = c["sentence"][7:].split(" | ", 2)
+                own = {p[0].isoformat() for p in M.periods(head)}
+                assert own == {c["end_date"]} or (not own and {p[0].isoformat() for p in M.periods(cap)} == {c["end_date"]}), c
+                h = secs[c["section"]][c["field"]]
+                row_html = h[h.rfind("<tr", 0, c["start"]):c["start"]]
+                assert f'href="/stocks/{c["symbol"]}"' in html.unescape(row_html), c
+                assert M._CELL_FIG.match(M._text_of(c["figure"])), c
+                continue
             assert {p[0].isoformat() for p in M.periods(c["sentence"])} == {c["end_date"]}, c
             assert set(M.named(c["sentence"], keys, words)) == {c["symbol"]}, c
             assert html.unescape(c["figure"]) in c["sentence"], c
@@ -309,7 +353,7 @@ def test_every_deep_reports_marks_name_their_company_and_period_and_change_no_te
         assert n == len(cands), rep["doc_id"]
         assert [_text((s.get("lead") or "") + (s.get("body_html") or "")) for s in secs] == texts, rep["doc_id"]
         total += n
-    assert total >= 900                                  # 1,072 on 22 Dec 2026 (705 sections of 2,706)
+    assert total >= 900                                  # sentences and tables: about 15,000 candidates on 22 Dec 2026
 
 
 # ---------------------------------------------------------------------------------------------------- 7. the page
