@@ -358,6 +358,11 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
+        elif name == "get_kpis" and data.get("lines"):
+            # the Industry KPI registry's figures, each with its filing, date and page: first, as read
+            lines += ([""] if lines else []) + ["From FinLit's KPI registry (company filings, each with its document and page):"] + \
+                [str(x) for x in data["lines"]]
+            used.append((name, args))
         elif name == "search_documents" and data.get("sections"):
             # the leads of the sections the question's topic names, from the docs of the industry it names: built for the question, so they
             # are not filtered by its words as the open search's pieces are
@@ -526,6 +531,8 @@ _SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, 
     ("2-3-wheelers", r"\b(?:two|three|2|3)[- ]?wheelers?\b|\bscooters?\b|\bmotorcycles?\b"),
     ("passenger-cars-utility-vehicles", r"\bpassenger (?:vehicles?|cars?)\b|\butility vehicles?\b|\bsuvs?\b"),
     ("tractors", r"\btractors?\b"),
+    ("private-sector-bank", r"\bprivate(?:[- ]sector)? banks?\b"),
+    ("public-sector-bank", r"\b(?:public[- ]sector|state[- ]owned|state|psu|government[- ]owned) banks?\b"),
 ))
 
 
@@ -616,6 +623,156 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
     return out
 
 
+# OWN-AI (the coordinator's go, 23 Dec 2026; #873): the Industry KPI registry (task #763/#887: each company's KPIs from its filings, each value
+# with its filing, date and page) answers "which private banks have the highest CASA ratio" exactly, once filled. With no model it was never
+# read. When the question names a registry measure and companies or one industry with a registry table, the figures come first, cited.
+KPI_ASK: Tuple[Tuple[str, re.Pattern], ...] = tuple((key, re.compile(p, re.I)) for key, p in (
+    ("casa", r"\bcasa\b|\bcurrent (?:and|&) savings"),
+    ("nim", r"\bnims?\b|\bnet interest margins?\b"),
+    ("gnpa", r"\bgross npas?\b|\bgnpa\b|\bgross non[- ]performing"),
+    ("nnpa", r"\bnet npas?\b|\bnnpa\b|\bnet non[- ]performing"),
+    ("pcr", r"\bprovision(?:ing)? coverage\b|\bpcr\b"),
+    ("credit_cost", r"\bcredit costs?\b"),
+    ("car", r"\bcapital adequacy\b|\bcrar\b"),
+    ("cet1", r"\bcet\s*1\b|\bcommon equity tier\b"),
+    ("realisation", r"\breali[sz]ations?\b"),
+    ("ebitda_per_tonne", r"\bebitda per tonne\b"),
+    ("steel_ebitda_t", r"\bebitda per tonne\b"),
+    ("cc_growth", r"\bconstant currency\b"),
+    ("deal_wins", r"\bdeal wins?\b|\btcv\b|\btotal contract value\b"),
+    ("attrition", r"\battrition\b"),
+    ("headcount", r"\bheadcount\b"),
+    ("anda_filed", r"\bandas?\b"),
+    ("anda_pending", r"\bandas?\b"),
+    ("rnd_pct", r"\br&d\b|\bresearch and development\b"),
+    ("us_revenue", r"\bus (?:revenue|sales|generics)\b"),
+    ("ev_share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+    ("plf", r"\bplant load factor\b|\bplf\b"),
+    ("arpu", r"\barpu\b|\baverage revenue per user\b"),
+    ("churn", r"\bchurn\b"),
+    ("order_book", r"\border books?\b"),
+    ("order_inflow", r"\border inflows?\b"),
+    ("presales", r"\bpre[- ]?sales\b|\bbookings\b"),
+    ("occupancy", r"\boccupancy\b"),
+    ("revpar", r"\brevpar\b"),
+    ("ssg", r"\bsame[- ]store\b"),
+    ("load_factor", r"\bload factor\b"),
+    ("export_share", r"\bexport share\b|\bdepend\w* (?:most )?on exports\b"),
+))
+KPI_TOP = 10                     # companies in a ranking from the registry's industry table
+KPI_SERIES = 3                   # of them, read for their periods when the question asks how a measure changed
+_KPI_TREND = re.compile(r"\bchang\w*\b|\btrend\b|\bover the (?:last|past)\b|\bmoved\b|\bgrew\b|\bfell\b|\brose\b", re.I)
+_KPI_LOW = re.compile(r"\blowest\b|\bsmallest\b|\bleast\b|\bweakest\b", re.I)
+_PERIODS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_PERIODS_ASKED = re.compile(r"\b(?:last|past) (two|three|four|five|six|[2-6]) (?:quarters|years|periods)\b", re.I)
+
+
+def kpi_measures(question: str) -> List[str]:
+    """The registry measures the question names, in the registry's order. Pure: tested."""
+    return [k for k, rx in KPI_ASK if rx.search(question or "")]
+
+
+def kpi_periods(question: str) -> int:
+    """How many periods of each measure to give: those asked ("the last four quarters"), else 4 when it asks how it changed, else 1. Pure."""
+    m = _PERIODS_ASKED.search(question or "")
+    if m:
+        w = m.group(1).lower()
+        return int(w) if w.isdigit() else _PERIODS[w]
+    return 4 if _KPI_TREND.search(question or "") else 1
+
+
+def doc_symbols(slug: str) -> List[str]:
+    """The listed companies a packaged Learn report links to (its /stocks/<symbol> links): a sub-industry's members ("private banks"). Pure
+    over the packaged reports."""
+    from pathlib import Path
+    from ..learn import tree
+    d = next((x for x in tree.phase1() if x.get("slug") == slug), None)
+    f = Path(__file__).resolve().parents[1] / "learn" / "data" / "deep" / f"{(d or {}).get('doc_id')}.json"
+    try:
+        text = html.unescape(f.read_text(encoding="utf-8").replace("\\u0026", "&"))      # "J&amp;KBANK" is J&KBANK
+        return sorted(set(re.findall(r"/stocks/([A-Z][A-Z0-9&-]{1,19})(?![A-Za-z0-9&-])", text)))
+    except OSError:
+        return []
+
+
+def _kpi_value(v: Dict[str, Any]) -> str:
+    from . import kpis
+    try:
+        return kpis.said(v)
+    except Exception:
+        return ""
+
+
+def kpi_company_lines(body: Dict[str, Any], keys: Sequence[str], periods: int) -> List[str]:
+    """One line per measure asked for a company: its latest `periods` values, each with its filing, date and page. Pure: tested."""
+    sym = str(body.get("symbol") or "").upper()
+    out: List[str] = []
+    for m in body.get("measures") or []:
+        if not isinstance(m, dict) or m.get("measure") not in keys:
+            continue
+        vals = [x for x in (_kpi_value(v) for v in (m.get("values") or [])[:periods]) if x]
+        if vals:
+            out.append(f"- {sym}, {m.get('label')}: " + "; ".join(vals) + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})")
+    return out
+
+
+def kpi_ranking_lines(body: Dict[str, Any], key: str, low: bool = False, only: Sequence[str] = ()) -> Tuple[List[str], List[str]]:
+    """The registry's industry table ranked by one measure (highest first, or lowest), KPI_TOP at most, among `only` when given; each value with
+    its period, filing and page; a company whose latest period is older than most is said so. Returns (lines, symbols ranked). Pure: tested."""
+    rows = []
+    for c in body.get("companies") or []:
+        v = ((c or {}).get("values") or {}).get(key) if isinstance(c, dict) else None
+        if isinstance(v, dict) and isinstance(v.get("value"), (int, float)) and (not only or c.get("symbol") in only):
+            rows.append((str(c.get("symbol")), v))
+    if not rows:
+        return [], []
+    rows.sort(key=lambda r: r[1]["value"], reverse=not low)
+    rows = rows[:KPI_TOP]
+    common = max(set(v.get("period") for _, v in rows), key=lambda p: sum(1 for _, v in rows if v.get("period") == p))
+    label = next((m.get("label") for m in body.get("measures") or [] if isinstance(m, dict) and m.get("measure") == key), key)
+    out = [f"- {i}. {sym}, {label}: {_kpi_value(v)}" + (f" (an earlier period than {common})" if v.get("period") != common else "")
+           + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})" for i, (sym, v) in enumerate(rows, 1)]
+    return out, [s for s, _ in rows]
+
+
+async def kpi_reads(gw: Any, question: str, named: Sequence[str], industry: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The registry's figures for the measures the question names: the companies named (their tables), or the industry named (its table,
+    ranked; for a question about change, the periods of the first KPI_SERIES), or None when nothing is asked or held. Signed-in members only,
+    the same for every plan (the routes' own rule)."""
+    from . import kpis
+    keys = kpi_measures(question)
+    if not keys or not hasattr(gw, "json"):
+        return None
+    periods = kpi_periods(question)
+    lines: List[str] = []
+    syms = list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]
+    ranked: List[str] = []
+    if not syms and industry:
+        from ..learn import tree
+        doc = next((d for d in tree.phase1() if d.get("slug") == industry), None)
+        key = kpis.INDUSTRY.get(str((doc or {}).get("name") or ""))
+        if not key:
+            return None
+        body = await gw.json(f"/api/kpis/industry/{key}", {})
+        held = {m.get("measure") for m in (body or {}).get("measures") or [] if isinstance(m, dict)}
+        subs = [d for d in sub_docs(question, industry) if d != industry]
+        only = sorted({s for d in subs for s in doc_symbols(d)})
+        for k in [k for k in keys if k in held]:
+            got, order = kpi_ranking_lines(body or {}, k, bool(_KPI_LOW.search(question)), only)
+            if got:
+                scope = f" among {', '.join(str(next((d.get('name') for d in tree.phase1() if d.get('slug') == x), x)) for x in subs)}" if only else ""
+                lines += [f"Ranked by {next(m.get('label') for m in body['measures'] if m.get('measure') == k)}{scope}, latest period each:"] + got
+                ranked += [s for s in order if s not in ranked]
+        if periods > 1:
+            syms = ranked[:KPI_SERIES]
+    if syms:
+        got = await asyncio.gather(*(gw.json(f"/api/kpis/company/{s}", {}) for s in syms), return_exceptions=True)
+        for body in got:
+            if isinstance(body, dict):
+                lines += kpi_company_lines(body, keys, periods)
+    return {"lines": lines} if lines else None
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -626,6 +783,14 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     doc = None if named else industry_doc(question)
     search_args: Dict[str, Any] = {"query": question[:200]}
+
+    async def registry() -> Dict[str, Any]:
+        got = await kpi_reads(gw, question, named, doc)
+        if not got:
+            return {"error": True}                       # nothing asked or held: left out, and the measure's honest line comes from unheld()
+        return {"text": json.dumps({"tool": "get_kpis", "data": got}), "error": False}
+    if kpi_measures(question) and hasattr(gw, "json"):
+        jobs.insert(0, ("get_kpis", {"query": question[:200]}, registry()))
 
     async def pieces() -> Dict[str, Any]:
         got = None
