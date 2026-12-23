@@ -1384,7 +1384,17 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
 
 
 async def live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
-    """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare)."""
+    """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare).
+    A route that does not answer is no card, never an error (B3's pass of 23 Dec 2026: MKT-17's flows read raised out of card_for, so every card
+    rung after this one was skipped): the ladder goes on, as with the page figures card."""
+    try:
+        return await _live_card(gw, question, store, sector_ok)
+    except Exception as e:
+        log.warning("ask cards: the live figures were not read (%s)", type(e).__name__)
+        return None
+
+
+async def _live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     keys = economy_ask(question)
     if keys:
         return passes_guard(await economy_card(gw, keys))
