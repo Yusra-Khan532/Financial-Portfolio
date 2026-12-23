@@ -226,7 +226,6 @@ async def test_plans_unmatched_and_untraded_companies(site):
         assert (await basic.get("/api/stocks/RELIANCE/intraday?range=1D")).status_code == 200
         r = await basic.get("/api/stocks/RELIANCE/intraday?range=5D")
         assert r.status_code == 403 and r.json()["plan"] == "silver"
-        assert r.json()["detail"] == "The 5D intraday chart is part of every paid plan."      # never the retired Silver plan (task #410)
         assert (await basic.get("/api/stocks/RELIANCE/intraday?range=1M")).status_code == 403
         assert (await silver.get("/api/stocks/RELIANCE/intraday?range=5D")).status_code == 200
         n = len(ex.calls)

@@ -15,7 +15,7 @@ Chrome, Edge, Brave and other Chromium browsers (Manifest V3). Free, like the re
 | Glossary = no request | The 450-term glossary is bundled (`data/glossary.json`, built from the site glossary by `build.py`). |
 | Company list = one cached download | The site's public search list is fetched at most once a day (with `If-None-Match`, so a repeat costs a 304), only when a lookup is asked for, and kept in extension storage. |
 | Company card = one tiny request | `GET /api/ext/company/SYMBOL`: two indexed row reads, kept in Redis five minutes, no report build, no view counting. The extension also keeps a card ten minutes. |
-| Plan rules stay on the server | FinLit Prism and the key figures come with a plan that has FinLit Prism (as on the site); other plans and signed-out visitors get name, sector, price, market value and a note with a link, never the score. The free showcase company stays open. |
+| Plan rules stay on the server | FinLit Prism and the key figures come with a plan that has FinLit Prism (as on the site); other plans, Basic and signed-out visitors get name, sector, price, market value and a note with a link, never the score. The free showcase company stays open. |
 | Does not touch the host page | One element (`<finlit-extension>`) with a closed shadow root and constructable stylesheet; every piece of remote text is set with `textContent`. Top frame only. |
 | User control | Toolbar menu: a switch for the whole extension and a switch per site. |
 
