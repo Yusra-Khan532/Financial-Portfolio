@@ -407,6 +407,7 @@ def pick_filings(pairs: Set[Tuple[str, str]], feed: Iterable[Dict[str, Any]], hi
     exchange's filings and the results calendar's dates) and the filing history's (fiscal year and quarter); the earliest filing of a pair wins
     (the feed's first on the same day); a link the history found gone (HTTP 404 or 410) is linked through FinLit's kept copy when FinLit keeps
     its text, and otherwise not at all."""
+    from ..ask.figcheck import filing_id
     from ..calendars import SOURCE_RESULTS
     from ..results import FILING_SOURCE, is_declaration, period_in_title, quarter_end_before
     hist = list(history)
@@ -420,7 +421,7 @@ def pick_filings(pairs: Set[Tuple[str, str]], feed: Iterable[Dict[str, Any]], hi
         if link in gone:
             if not gone[link]:
                 return
-            f["kept"] = "/filing/" + hashlib.md5(link.encode()).hexdigest()[:16] + "/1"
+            f["kept"] = "/filing/" + filing_id(link) + "/1"      # the /filing page's own id (ask/figcheck.filing_id), one definition
         if key not in found or order < found[key]["order"]:
             found[key] = f
 
