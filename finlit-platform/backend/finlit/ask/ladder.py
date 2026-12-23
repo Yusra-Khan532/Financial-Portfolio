@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2692,6 +2692,83 @@ async def events_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return out
 
 
+# OWN-AI (train 25, 23 Dec 2026): "Which sectors led and lagged this week?" (MKT-14) was "not held" with no model, though FinLit's index board
+# (/api/indices/board, Gold and Platinum: every index's return over 1 week, 1 month and 3 months from its daily closes) and index prices
+# (/api/indices: each index's name, group and day move) hold the NSE sector indices' moves. The sectors that rose most and least over the
+# span asked, by their NSE sector index; Sector Pulse's states (which sectors turned) stay with turns_ask.
+_SECTOR_MOVE = re.compile(r"\b(?:which|what) (?:nse |indian )?sectors?\b.{0,40}?\b(?:led|lagg?(?:ed|ing)|gain(?:ed|ing)?|rose|fell|outperform\w*|"
+                          r"underperform\w*|best|worst|top|bottom|up|down|did (?:well|best|worst|badly))\b|\bsectors?\b.{0,30}\b(?:leaders?|laggards?|"
+                          r"gainers?|losers?)\b|\bsector (?:performance|returns?|moves?)\b", re.I)
+_SECTOR_MOVE_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bnext\b|\bwhy\b|\bturn(?:ed|s|ing)?\b|\bshift\w*\b|\bstrength\b|\bstocks?\b|"
+                              r"\bcompan(?:y|ies)\b|\bfunds?\b|\bfii\b|\bdii\b|\bflows?\b|\bif\b", re.I)
+SECTOR_SPANS = {"today": ("d1", "today"), "week": ("w1", "over the last week (5 sessions)"), "month": ("m1", "over the last month (21 sessions)"),
+                "quarter": ("m3", "over the last 3 months (63 sessions)")}
+SECTORS_SHOWN = 3
+
+
+def sector_move_ask(question: str) -> Optional[str]:
+    """"today", "week", "month" or "quarter" when the question asks which sectors led or lagged over that span; None for Sector Pulse's states,
+    a reason, a forecast, stocks, funds or flows. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _SECTOR_MOVE.search(q) or _SECTOR_MOVE_NOT.search(q):
+        return None
+    if re.search(r"\btoday\b|\bthis session\b", q, re.I):
+        return "today"
+    if re.search(r"\b(?:this|past|last) (?:week|5 sessions)\b|\bweekly\b", q, re.I):
+        return "week"
+    if re.search(r"\b(?:this|past|last) month\b", q, re.I):
+        return "month"
+    if re.search(r"\b(?:this|past|last) (?:quarter|3 months|three months)\b", q, re.I):
+        return "quarter"
+    return None
+
+
+def sector_move_lines(span: str, feed: Optional[Dict[str, Any]], board: Optional[Dict[str, Any]] = None) -> List[str]:
+    """The NSE sector indices that rose most and least over the span (the day from the index prices, longer spans from the index board).
+    Pure: tested."""
+    key, words = SECTOR_SPANS[span]
+    if not isinstance(feed, dict) or not isinstance(feed.get("items"), list):
+        return ["- FinLit could not read its index prices right now, so no sector moves are given; nothing is guessed. Ask again in a few minutes."]
+    secs = {str(x["code"]): x for x in feed["items"] if isinstance(x, dict) and x.get("group") == "Sector" and x.get("exchange") == "NSE"
+            and x.get("code")}
+    moves: List[Tuple[float, str]] = []
+    if key == "d1":
+        moves = [(float(x["changePct"]), str(x.get("name"))) for x in secs.values() if isinstance(x.get("changePct"), (int, float))]
+        as_of = max((str(x.get("date") or "")[:10] for x in secs.values()), default="")
+    else:
+        if isinstance(board, dict) and board.get("ready") is False:
+            return ["- FinLit's index board holds no returns yet: it is being prepared (each index's returns over a week, a month and 3 "
+                    "months); nothing is guessed. Ask again in a few minutes."]
+        rows = [r for r in (board or {}).get("items") or [] if isinstance(r, dict) and str(r.get("code")) in secs]
+        moves = [(float(r["ret"][key]), str(secs[str(r["code"])].get("name"))) for r in rows
+                 if isinstance(r.get("ret"), dict) and isinstance(r["ret"].get(key), (int, float))]
+        as_of = max((str(r.get("asOf") or "") for r in rows), default="")
+    if len(moves) < 2 * SECTORS_SHOWN:
+        return [f"- FinLit's index data holds no sector index moves {words}; nothing is guessed (finlitventures.com/indices)."]
+    moves.sort(reverse=True)
+    fmt = lambda ms: "; ".join(f"{n} {v:+.2f}%" for v, n in ms)    # noqa: E731
+    up = sum(1 for v, _ in moves if v > 0)
+    return [f"- The NSE sector indices {words}" + (f", to {as_of}" if as_of else "") + ", from FinLit's index data (finlitventures.com/indices); "
+            "price moves of each sector's index, which describe the past, not what comes next:",
+            f"- Led: {fmt(moves[:SECTORS_SHOWN])}.", f"- Lagged: {fmt(moves[-SECTORS_SHOWN:][::-1])}.",
+            f"- {up} of the {len(moves)} sector indices rose{', ' + str(len(moves) - up) + ' fell or were flat' if up < len(moves) else ''}."]
+
+
+async def sector_move_read(gw: Any, span: str) -> List[str]:
+    """The index prices (names, groups, the day's move) and, for longer spans, the index board's returns."""
+    try:
+        feed = await gw.json("/api/indices", None, subject="FinLit's index prices")
+    except Exception:
+        return sector_move_lines(span, None)
+    if SECTOR_SPANS[span][0] == "d1":
+        return sector_move_lines(span, feed)
+    try:
+        board = await gw.json("/api/indices/board", None, subject="FinLit's index board")
+    except Exception:
+        return ["- FinLit could not read its index board right now, so no sector returns are given; nothing is guessed. Ask again in a few minutes."]
+    return sector_move_lines(span, feed, board)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2770,6 +2847,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    secty = sector_move_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def sector_move_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_sector_moves", "data": {"lines": await sector_move_read(gw, secty)}}),   # type: ignore[arg-type]
+                "error": False}
+    if secty:
+        jobs.insert(0, ("get_sector_moves", {"span": secty}, sector_move_job()))
     eventy = events_ask(question) if hasattr(gw, "json") and not named else None
 
     async def events_job() -> Dict[str, Any]:
