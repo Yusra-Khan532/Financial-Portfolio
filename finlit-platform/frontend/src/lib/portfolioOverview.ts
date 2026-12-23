@@ -1,6 +1,7 @@
 // Equity portfolio tabs (Overview, Ratios, Financials): the bulk API's types and hook, and the pure logic behind the table: tab state in the address,
 // the columns of each tab for each plan, sorting and filtering values, formatting, summary figures and the CSV. No React here (the table is
 // components/PortfolioTabs.tsx). Information only, not investment advice: scores are descriptive, never a recommendation.
+import type { ProviderMark } from "./providerMark";   // task #923
 import { useQuery } from "@tanstack/react-query";
 import { apiSend, type ApiError, busyRetry } from "./api";
 import { MINUS, csvText, nf, capSize } from "./format";
@@ -38,6 +39,7 @@ export type Ready = {
   ratios: Record<"pe" | "pb" | "roe" | "dividend_yield" | "debt_to_equity", Fig>;
   financials: { year: StatementCol; quarter: StatementCol };
   finlit?: FinlitBlock; prism?: PrismBlock;
+  provider?: ProviderMark;   // task #923: results due and missing after 26 Dec 2026 (portfolio_overview.holding)
 };
 export type Waiting = { symbol: string; status: "preparing" | "unknown"; reason: string };
 export type OverviewHolding = Ready | Waiting;

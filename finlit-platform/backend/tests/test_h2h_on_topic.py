@@ -42,7 +42,8 @@ def test_without_the_question_the_verdict_is_as_before():
 def test_a_label_sentence_is_read_with_the_sentence_it_heads():
     # M6-07, under-called before (hand-read partial): "Income." alone named nothing; with its sentence it is on the question
     q = "How did the banking industry's combined net interest income and profit grow in the latest quarter, year on year?"
-    a = INTRO + "\n- Income. Their interest earned, a bank's revenue line, was ₹6,27,938 Cr in Jul–Sep 2026, up 12.1% on a year earlier."
+    a = (INTRO + "\n- Profit. The 24 largest banks with results earned ₹1,22,534 Cr of net profit attributable to shareholders in Jul–Sep 2026, "
+         "up 22.0% on Jul–Sep 2025.")          # the real M6-07 line; "Profit." alone names one asked word, with its sentence two (profit, net)
     assert G.on_topic(q, a) >= G.ON_TOPIC
 
 
@@ -86,3 +87,19 @@ def test_a_regulator_is_still_needed_when_little_of_the_topic_is_there():
     q = "What did SEBI change at its latest board meeting?"
     a = INTRO + "\n- No general change at the October 2026 meeting of the GST Council. (FinLit Learn: GST rates and the GST Council · 22 Dec 2026)"
     assert G.on_topic(q, a) < G.ON_TOPIC                       # h2h NEW-10's off-topic piece
+
+
+def test_one_shared_word_is_not_enough_when_the_question_names_no_subject():
+    # OWN-AI's launch proof (22 Dec 2026): "Who won the football world cup in 1966?" scored exactly ON_TOPIC on Learn lines sharing only "world"
+    q = "Who won the football world cup in 1966?"
+    a = (INTRO + "\n- Healthcare, Growth drivers: 3. Contract manufacturing for the world grew 12% in 2026.\n"
+         "- Sugar, Growth drivers: The world sugar trade fell in 2026.")
+    assert G.on_topic(q, a) < G.ON_TOPIC
+
+
+def test_two_shared_words_still_count_for_a_partial_answer():
+    # h2h M6-20 (hand-read partial) must stay shown: two of the asked words on a line, no named subject
+    q = "Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?"
+    a = (INTRO + "\n- Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic "
+         "institutions 20.3%, 1.85 points more. (FinLit Learn: Fast Moving Consumer Goods · 22 Dec 2026)")
+    assert G.on_topic(q, a) >= G.ON_TOPIC
