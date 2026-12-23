@@ -26,7 +26,7272 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
-  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/hotels-resorts",
+  "registry": [
+   {
+    "id": "occupancy",
+    "name": "Occupancy",
+    "definition": "Rooms sold as a % of rooms available.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How full the hotels were.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "arr",
+    "name": "Average room rate",
+    "definition": "Average price of a room sold, in rupees.",
+    "unit": "rs",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The price per room night.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "revpar",
+    "name": "RevPAR",
+    "definition": "Room revenue per available room, in rupees.",
+    "unit": "rs",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "Occupancy and price together.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "rooms",
+    "name": "Rooms",
+    "definition": "Rooms operated (owned, leased and managed) at the end of the quarter.",
+    "unit": "count",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The size of the hotel portfolio.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   }
+  ],
+  "note": "Hotel companies print occupancy, room rates and RevPAR in the quarterly presentation, for the hotels they count.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "occupancy",
+    "label": "Occupancy",
+    "unit": "%"
+   },
+   {
+    "measure": "arr",
+    "label": "Average room rate",
+    "unit": "rs"
+   },
+   {
+    "measure": "revpar",
+    "label": "RevPAR",
+    "unit": "rs"
+   },
+   {
+    "measure": "rooms",
+    "label": "Rooms",
+    "unit": "count"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "500016",
+    "name": "Aruna Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Aruna Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Aruna Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Aruna Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Aruna Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "507265",
+    "name": "Emerald Leisures Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Emerald Leisures Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Emerald Leisures Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Emerald Leisures Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Emerald Leisures Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "507960",
+    "name": "Gujarat Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Gujarat Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Gujarat Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Gujarat Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Gujarat Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "507966",
+    "name": "Ras Resorts & Apart Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Ras Resorts & Apart Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Ras Resorts & Apart Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Ras Resorts & Apart Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Ras Resorts & Apart Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "507981",
+    "name": "Jindal Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jindal Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jindal Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jindal Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jindal Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "512634",
+    "name": "Savera Industries Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Savera Industries Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Savera Industries Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Savera Industries Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Savera Industries Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "526500",
+    "name": "Sterling Green Woods Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sterling Green Woods Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sterling Green Woods Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sterling Green Woods Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sterling Green Woods Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "526687",
+    "name": "Polo Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Polo Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Polo Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Polo Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Polo Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "526755",
+    "name": "Velan Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Velan Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Velan Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Velan Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Velan Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "526761",
+    "name": "Howard Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Howard Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Howard Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Howard Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Howard Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "530065",
+    "name": "Lords Ishwar Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Lords Ishwar Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Lords Ishwar Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Lords Ishwar Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Lords Ishwar Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "531692",
+    "name": "Khyati Multimedia-entertainment Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Khyati Multimedia-entertainment Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Khyati Multimedia-entertainment Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Khyati Multimedia-entertainment Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Khyati Multimedia-entertainment Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "532124",
+    "name": "Reliable Ventures India Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliable Ventures India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliable Ventures India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliable Ventures India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliable Ventures India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "532145",
+    "name": "Hsindia Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hsindia Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hsindia Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hsindia Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hsindia Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "537839",
+    "name": "Hbg Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hbg Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hbg Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hbg Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Hbg Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "540782",
+    "name": "Sanghvi Brands Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sanghvi Brands Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sanghvi Brands Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sanghvi Brands Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sanghvi Brands Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "541973",
+    "name": "Mac Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "542599",
+    "name": "Roopshri Resorts Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Roopshri Resorts Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Roopshri Resorts Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Roopshri Resorts Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Roopshri Resorts Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "543538",
+    "name": "Goel Food Products Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Goel Food Products Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Goel Food Products Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Goel Food Products Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Goel Food Products Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "544080",
+    "name": "Sayaji Hotels (Indore) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sayaji Hotels (Indore) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sayaji Hotels (Indore) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sayaji Hotels (Indore) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Sayaji Hotels (Indore) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "544304",
+    "name": "Jungle Camps India Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jungle Camps India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jungle Camps India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jungle Camps India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Jungle Camps India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ADVANIHOTR",
+    "name": "Advani Hotels & Resorts (India) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Advani Hotels & Resorts (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Advani Hotels & Resorts (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Advani Hotels & Resorts (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Advani Hotels & Resorts (India) Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ADVENTHTL",
+    "name": "Advent Hotels International Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Advent Hotels International Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Advent Hotels International Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Advent Hotels International Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Advent Hotels International Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "AHLEAST",
+    "name": "Asian Hotels (East) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (East) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (East) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (East) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (East) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "AHLWEST",
+    "name": "Asian Hotels (West) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (West) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (West) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (West) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (West) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "APOLSINHOT",
+    "name": "Apollo Sindoori Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Apollo Sindoori Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Apollo Sindoori Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Apollo Sindoori Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Apollo Sindoori Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ASIANHOTNR",
+    "name": "Asian Hotels (North) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (North) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (North) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (North) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Asian Hotels (North) Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "BENARAS",
+    "name": "Benares Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Benares Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Benares Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Benares Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Benares Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "BLUECOAST",
+    "name": "Blue Coast Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Blue Coast Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Blue Coast Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Blue Coast Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Blue Coast Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "BYKE",
+    "name": "The Byke Hospitality Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of The Byke Hospitality Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of The Byke Hospitality Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of The Byke Hospitality Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of The Byke Hospitality Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "CCHHL",
+    "name": "Country Club Hospitality & Holidays Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Country Club Hospitality & Holidays Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Country Club Hospitality & Holidays Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Country Club Hospitality & Holidays Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Country Club Hospitality & Holidays Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "CHALET",
+    "name": "Chalet Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 09 Dec 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-09",
+        "link": "https://nsearchives.nseindia.in/corporate/CHALET_09122026155628_Regulation30InvestorConferencePresentation09122026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_29072026201516_AnalystPresentation29072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_15052026134842_Regulation30InvestorPresentationCorrigendum.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02022026195914_AnalystPresentation02022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2025-12-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02122025155451_Regulation30AnalystMeetPresentation02122025.pdf"
+       }
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 09 Dec 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-09",
+        "link": "https://nsearchives.nseindia.in/corporate/CHALET_09122026155628_Regulation30InvestorConferencePresentation09122026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_29072026201516_AnalystPresentation29072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_15052026134842_Regulation30InvestorPresentationCorrigendum.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02022026195914_AnalystPresentation02022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2025-12-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02122025155451_Regulation30AnalystMeetPresentation02122025.pdf"
+       }
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 09 Dec 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-09",
+        "link": "https://nsearchives.nseindia.in/corporate/CHALET_09122026155628_Regulation30InvestorConferencePresentation09122026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_29072026201516_AnalystPresentation29072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_15052026134842_Regulation30InvestorPresentationCorrigendum.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02022026195914_AnalystPresentation02022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2025-12-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02122025155451_Regulation30AnalystMeetPresentation02122025.pdf"
+       }
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 09 Dec 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-12-09",
+        "link": "https://nsearchives.nseindia.in/corporate/CHALET_09122026155628_Regulation30InvestorConferencePresentation09122026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-29",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_29072026201516_AnalystPresentation29072026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_15052026134842_Regulation30InvestorPresentationCorrigendum.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02022026195914_AnalystPresentation02022026.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2025-12-02",
+        "link": "https://nsearchives.nseindia.com/corporate/CHALET_02122025155451_Regulation30AnalystMeetPresentation02122025.pdf"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "EBIX",
+    "name": "EBIX Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of EBIX Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of EBIX Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of EBIX Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of EBIX Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "EIHAHOTELS",
+    "name": "EIH Associated Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-21",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHAHOTELS_21112026133819_EAHpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-21",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHAHOTELS_21112026133819_EAHpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-21",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHAHOTELS_21112026133819_EAHpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-21",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHAHOTELS_21112026133819_EAHpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "EIHOTEL",
+    "name": "EIH Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-16",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_16112026102629_EIHSTX_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12082026102353_EIHSTXInvestorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_29052026100322_EIHSTX_Investorpresentation-combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12022026103651_EIHSTX_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-16",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_16112026102629_EIHSTX_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12082026102353_EIHSTXInvestorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_29052026100322_EIHSTX_Investorpresentation-combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12022026103651_EIHSTX_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-16",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_16112026102629_EIHSTX_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12082026102353_EIHSTXInvestorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_29052026100322_EIHSTX_Investorpresentation-combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12022026103651_EIHSTX_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 16 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-16",
+        "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_16112026102629_EIHSTX_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12082026102353_EIHSTXInvestorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-29",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_29052026100322_EIHSTX_Investorpresentation-combined.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/EIHOTEL01_12022026103651_EIHSTX_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "GCHOTELS",
+    "name": "Grand Continent Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 12 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-12",
+        "link": "https://nsearchives.nseindia.com/corporate/GCHOTELS_12112026210730_F_Investor_Presentation_121126_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 12 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-12",
+        "link": "https://nsearchives.nseindia.com/corporate/GCHOTELS_12112026210730_F_Investor_Presentation_121126_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 12 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-12",
+        "link": "https://nsearchives.nseindia.com/corporate/GCHOTELS_12112026210730_F_Investor_Presentation_121126_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 12 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-12",
+        "link": "https://nsearchives.nseindia.com/corporate/GCHOTELS_12112026210730_F_Investor_Presentation_121126_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "HAVISHA",
+    "name": "Sri Havisha Hospitality & Infrastructure Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Sri Havisha Hospitality & Infrastructure Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Sri Havisha Hospitality & Infrastructure Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Sri Havisha Hospitality & Infrastructure Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Sri Havisha Hospitality & Infrastructure Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "INDHOTEL",
+    "name": "The Indian Hotels Company Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_21102026174630_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-24",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_24082026101156_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_12022026181222_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_21102026174630_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-24",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_24082026101156_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_12022026181222_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_21102026174630_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-24",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_24082026101156_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_12022026181222_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 21 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-21",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_21102026174630_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-08-24",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_24082026101156_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-02-12",
+        "link": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_12022026181222_INVESTORPRESENTATION.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ITCHOTELS",
+    "name": "ITC Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of ITC Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_15052026161200_MediastatementAcquisitionsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_20012026153657_MediaStatement.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of ITC Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_15052026161200_MediastatementAcquisitionsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_20012026153657_MediaStatement.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of ITC Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_15052026161200_MediastatementAcquisitionsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_20012026153657_MediaStatement.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of ITC Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-05-15",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_15052026161200_MediastatementAcquisitionsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ITCHOTELS12_20012026153657_MediaStatement.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ITDC",
+    "name": "India Tourism Development Corporation Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of India Tourism Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of India Tourism Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of India Tourism Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of India Tourism Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "JUNIPER",
+    "name": "Juniper Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 05 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-05",
+        "link": "https://nsearchives.nseindia.com/corporate/9930371292_05112026125619_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 05 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-05",
+        "link": "https://nsearchives.nseindia.com/corporate/9930371292_05112026125619_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 05 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-05",
+        "link": "https://nsearchives.nseindia.com/corporate/9930371292_05112026125619_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 05 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-05",
+        "link": "https://nsearchives.nseindia.com/corporate/9930371292_05112026125619_InvestorPresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "KAMATHOTEL",
+    "name": "Kamat Hotels (I) Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_03112026185135_SEintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-14",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_14082026112810_EarningsCallTranscript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_03112026185135_SEintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-14",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_14082026112810_EarningsCallTranscript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_03112026185135_SEintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-14",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_14082026112810_EarningsCallTranscript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_03112026185135_SEintimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-14",
+        "link": "https://nsearchives.nseindia.com/corporate/KAMATHOTEL_14082026112810_EarningsCallTranscript.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "KAUSHALYA",
+    "name": "Kaushalya Infrastructure Development Corporation Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Kaushalya Infrastructure Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Kaushalya Infrastructure Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Kaushalya Infrastructure Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Kaushalya Infrastructure Development Corporation Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "KRISHNAGVK",
+    "name": "KRISHNA GVK Luxury Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of KRISHNA GVK Luxury Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_31072026151250_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of KRISHNA GVK Luxury Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_31072026151250_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of KRISHNA GVK Luxury Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_31072026151250_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of KRISHNA GVK Luxury Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_31072026151250_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MCCHRLS-B",
+    "name": "Mac Charles India Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Charles India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Charles India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Charles India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Mac Charles India Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ORIENTHOT",
+    "name": "Oriental Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Oriental Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Oriental Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Oriental Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Oriental Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "PRAVEG",
+    "name": "Praveg Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Praveg Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Praveg Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Praveg Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Praveg Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ROHLTD",
+    "name": "Royal Orchid Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-14",
+        "link": "https://nsearchives.nseindia.in/corporate/ROHLTD_14112026213244_FI.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ROHLTD_20082026121741_FinalIntimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-14",
+        "link": "https://nsearchives.nseindia.in/corporate/ROHLTD_14112026213244_FI.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ROHLTD_20082026121741_FinalIntimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-14",
+        "link": "https://nsearchives.nseindia.in/corporate/ROHLTD_14112026213244_FI.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ROHLTD_20082026121741_FinalIntimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-14",
+        "link": "https://nsearchives.nseindia.in/corporate/ROHLTD_14112026213244_FI.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-20",
+        "link": "https://nsearchives.nseindia.com/corporate/ROHLTD_20082026121741_FinalIntimation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SAJHOTELS",
+    "name": "Saj Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Saj Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Saj Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Saj Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Saj Hotels Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SAMHI",
+    "name": "Samhi Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_03112026194453_Disclosure_InvestorPresentation_Q2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_10082026213058_Transcript_EarningsCall_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_03112026194453_Disclosure_InvestorPresentation_Q2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_10082026213058_Transcript_EarningsCall_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_03112026194453_Disclosure_InvestorPresentation_Q2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_10082026213058_Transcript_EarningsCall_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 03 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-03",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_03112026194453_Disclosure_InvestorPresentation_Q2FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/Samhi_10082026213058_Transcript_EarningsCall_Q1FY27.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SINCLAIR",
+    "name": "Sinclairs Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-30",
+        "link": "https://nsearchives.nseindia.in/corporate/SINCLAIRS_30112026164610_Investor_Presentation_NOV2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-30",
+        "link": "https://nsearchives.nseindia.in/corporate/SINCLAIRS_30112026164610_Investor_Presentation_NOV2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-30",
+        "link": "https://nsearchives.nseindia.in/corporate/SINCLAIRS_30112026164610_Investor_Presentation_NOV2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 30 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-30",
+        "link": "https://nsearchives.nseindia.in/corporate/SINCLAIRS_30112026164610_Investor_Presentation_NOV2026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "THELEELA",
+    "name": "Leela Palaces Hotels & Resorts Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_14102026150508_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_31072026141131_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-28",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_28042026134638_InvestorPresentationNSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_16012026141859_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_14102026150508_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_31072026141131_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-28",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_28042026134638_InvestorPresentationNSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_16012026141859_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_14102026150508_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_31072026141131_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-28",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_28042026134638_InvestorPresentationNSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_16012026141859_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 14 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-14",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_14102026150508_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-07-31",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_31072026141131_Investorpresentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-04-28",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_28042026134638_InvestorPresentationNSE.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-01-16",
+        "link": "https://nsearchives.nseindia.com/corporate/THELEELA_16012026141859_Investor_Presentation.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UNIVAFOODS",
+    "name": "Univa Foods Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Occupancy is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Univa Foods Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Average room rate is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Univa Foods Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "RevPAR is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Univa Foods Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Rooms is printed in the investor presentation and call transcript; FinLit keeps only the results filing of Univa Foods Ltd for Q2 FY27. Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "UPHOT",
+    "name": "U P Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of U P Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of U P Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of U P Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of U P Hotels Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "VHLTD",
+    "name": "Viceroy Hotels Ltd",
+    "basicIndustry": "Hotels & Resorts",
+    "kpis": {
+     "occupancy": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 13 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-13",
+        "link": "https://nsearchives.nseindia.com/corporate/VICEROYHOTELSLTD_13112026091418_investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "arr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 13 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-13",
+        "link": "https://nsearchives.nseindia.com/corporate/VICEROYHOTELSLTD_13112026091418_investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "revpar": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 13 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-13",
+        "link": "https://nsearchives.nseindia.com/corporate/VICEROYHOTELSLTD_13112026091418_investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "rooms": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 13 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-13",
+        "link": "https://nsearchives.nseindia.com/corporate/VICEROYHOTELSLTD_13112026091418_investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 55,
+   "cells": 1100,
+   "filled": 0,
+   "notFilled": 1100,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-23"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "ownership": {
   "status": "not available: /api/industry-facts/ownership?level=sub&name=Hotels%20%26%20Resorts answered 404"
@@ -11795,7 +19060,94 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:30:29+00:00"
+  "statements": "2026-12-23T12:30:29+00:00",
+  "macro": "2026-12-23T04:57:09+00:00",
+  "schemes": "2026-12-23T04:57:09+00:00",
+  "kpis": "2026-12-23T04:57:09+00:00"
  }
 }

@@ -26,7 +26,29 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
-  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/ops/industry/consumer-electronics",
+  "reader": "ops-generic-1",
+  "measures": [
+   {
+    "key": "ops_utilisation",
+    "label": "Capacity utilisation"
+   },
+   {
+    "key": "ops_capacity",
+    "label": "Installed capacity"
+   },
+   {
+    "key": "ops_production",
+    "label": "Production"
+   },
+   {
+    "key": "ops_sales_volume",
+    "label": "Sales volume"
+   }
+  ],
+  "companies": [],
+  "rule": "Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit), in the unit it was printed in; companies count capacity and volumes their own way, so read each against its own past."
  },
  "ownership": {
   "status": "not available: /api/industry-facts/ownership?level=sub&name=Consumer%20Electronics answered 404"
@@ -5755,7 +5777,120 @@
    ]
   }
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "pli-mobiles",
+    "name": "PLI scheme for large scale electronics manufacturing",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "what": "A production-linked incentive on the extra sales of mobile phones and specified electronic components made in India.",
+    "industries": [
+     "Consumer Electronics",
+     "Other Electrical Equipment",
+     "Telecom - Equipment & Accessories"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pli-white-goods",
+    "name": "PLI scheme for white goods (air conditioners and LED lights)",
+    "ministry": "Department for Promotion of Industry and Internal Trade",
+    "what": "A production-linked incentive for components of air conditioners and LED lights made in India.",
+    "industries": [
+     "Household Appliances",
+     "Consumer Electronics"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
  "refreshed": {
-  "statements": "2026-12-23T12:29:26+00:00"
+  "statements": "2026-12-23T12:29:26+00:00",
+  "macro": "2026-12-23T04:59:13+00:00",
+  "schemes": "2026-12-23T04:59:13+00:00",
+  "kpis": "2026-12-23T04:59:13+00:00"
  }
 }
