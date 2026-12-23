@@ -1764,9 +1764,23 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resident(args: argparse.Namespace) -> Optional[str]:
+    """The commands that run for the life of the jobs container (deploy/scheduler.sh): the supervisor and the two --loop commands. Only these
+    trim their heap in the background (finlit/memtrim.py); a job process exits after its run and gives everything back anyway."""
+    if args.cmd == "supervise" and not getattr(args, "once", False):
+        return "supervise"
+    if args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False):
+        return args.cmd
+    return None
+
+
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    label = resident(args)
+    if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
+        from . import memtrim
+        memtrim.start_background(label, log=log)
 
     settings = settings or get_settings()
     if args.cmd == "switch-get":   # before Store.connect: must stay quick and quiet, and must work when the database is down

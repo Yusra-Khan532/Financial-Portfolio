@@ -18,7 +18,9 @@ MALLOC_TRIM_EVERY_S: seconds between two trims (default 300; 0 turns it off; at 
 from __future__ import annotations
 
 import ctypes
+import logging
 import os
+import threading
 import time
 from typing import Any, Callable, Dict, Optional
 
@@ -92,3 +94,29 @@ def fields() -> Dict[str, Any]:
     if not LAST:
         return {}
     return {"trimFreedMb": LAST.get("freedMb"), "trimMs": LAST.get("ms"), "trimTotalMb": TOTAL["mb"], "trims": TOTAL["n"]}
+
+
+def start_background(label: str, every: Optional[float] = None, log: Optional[logging.Logger] = None,
+                     stop: Optional[threading.Event] = None) -> Optional[threading.Thread]:
+    """For a long-running process with no host watch: the job supervisor and the jobs container's two never-ending loops (drain-queue,
+    refresh-commodities; 23 Dec 2026). A daemon thread trims every MALLOC_TRIM_EVERY_S and logs what came back ("memtrim <label>: ..."), every time
+    at least 1 MB did and otherwise once every 12 trims, so `docker compose logs jobs | grep memtrim` shows the effect. Nothing when the setting
+    is 0 or the C library has no malloc_trim. A daemon thread never keeps the process alive and never touches a job."""
+    every = every_s() if every is None else every
+    if not every or malloc_trim() is None:
+        return None
+    log = log or logging.getLogger("finlit.memtrim")
+    stop = stop or threading.Event()   # set() ends the thread at its next wake-up (tests; the processes themselves never stop it)
+
+    def loop() -> None:
+        n = 0
+        while not stop.wait(every):
+            out = trim()
+            n += 1
+            if out is not None and ((out.get("freedMb") or 0) >= 1 or n % 12 == 0):
+                log.info("memtrim %s: freed %s MB in %s ms (total %s MB over %s trims)", label, out.get("freedMb"), out.get("ms"), TOTAL["mb"], TOTAL["n"])
+
+    t = threading.Thread(target=loop, name=f"memtrim-{label}", daemon=True)
+    t.stop = stop   # type: ignore[attr-defined]
+    t.start()
+    return t
