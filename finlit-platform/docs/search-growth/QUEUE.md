@@ -210,7 +210,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | Edge caching at Cloudflare (L7, #673) | Done 23 Dec | See G |
 | A 1:1 bonus read as factor 1 in `normalize/events.py` (found by L9, #836) | Merged 20 Dec (#1843) | Run the read-only `scripts/bonus_factor_836.py` on the server |
 | The canary compares FinEdge with FinEdge (found by L9, #837) | Done 20 Dec (#1847) | |
-| Server alerts that reach a person (L8, #674) | Alerts by mail live 23 Dec (#2277) | Founder: one look at Console > Monitoring, a free outside monitor, a clock check |
+| Server alerts that reach a person (L8, #674) | Done 23 Dec: alerts by mail live (#2277), outside monitor every 5 minutes with its test mail received, server clock synchronized | None |
 | Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | Live 22 Dec (#1780) | The job has not run yet: it waits for memory behind other jobs. Read its first run |
 
 ## Dated steps (each has a reminder)
@@ -226,7 +226,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 
 ## Waiting for the founder (in one place)
 1. **Chrome Web Store:** upload version 1.6.0 (prompt given 22 Dec).
-2. **Server watch (L8, #674):** one look at Console > Monitoring, a free outside monitor, a clock check.
+2. **Server watch (L8, #674):** done 23 Dec 2026 (alerts by mail, outside monitor, clock).
 3. **P5-I, Product Hunt:** from the founder's own account.
 4. **P10-E part C:** ValuePickr, after he signs in.
 5. **P4 part C:** DNSSEC, in the quiet window.
