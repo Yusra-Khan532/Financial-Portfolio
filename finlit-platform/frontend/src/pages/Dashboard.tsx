@@ -170,7 +170,7 @@ export function Dashboard() {
   // task #616 rework (11 Dec 2026): the money tile shows section 01's own total for today and its shares' moves, never a second count
   // task #748 (18 Dec, point 1): all portfolios, whatever Your money's picker shows
   const tileMoney: TileMoney = { today: moneyAll.classes.total.today, todayPct: moneyAll.classes.total.todayPct, rose: moneyAll.eq.filter((r) => (r.today ?? 0) > 0).length,
-    shares: moneyAll.eq.length, known: moneyAll.eq.filter((r) => r.today != null).length, loading: moneyAll.loading, missing: missingShort(moneyAll.failed),
+    shares: moneyAll.eq.length, known: moneyAll.eq.filter((r) => r.today != null).length, loading: moneyAll.loading, failed: moneyAll.pricesFailed, missing: missingShort(moneyAll.failed),
     total: moneyAll.classes.total.value, navOn: moneyAll.navOn ? dayMonth(moneyAll.navOn) : null };
   // task #748 P3: section 02's "What you hold" and its company names come from Your money's own rows (one source; a BSE code is never a name)
   const alHeld = useMemo<Held>(() => ({ value: new Map(moneyAll.eq.filter((r) => r.value != null).map((r) => [r.sym, r.value as number])),
