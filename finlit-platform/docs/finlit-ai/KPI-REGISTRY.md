@@ -120,3 +120,20 @@ Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a re
   reader has read it (`company_segment_reads`, kept in the read map as `seg:<link>`). Companies whose segments are places or service lines
   (Wipro, HCLTech) give the reason. The share in their investor presentation needs a deck reader spec (A14's reader).
 - North America and Europe shares stay with A14's IT deck reader (`it-deck-1`). It had not run live when the gap was measured (0 files).
+
+## Bank presentations (23 Dec 2026, #873 M6-05)
+
+SEBI's analytical ratios in a bank's results filing have no CASA ratio, net interest margin, provision coverage ratio, credit cost or return on
+equity. Banks print those in the quarterly investor presentation. Until now no rule reader read a bank's presentation, so the private banks'
+CASA cells were 0 of 95 live (55 kept but not read). `kpireg/bank_deck.py` (reader `bank-deck-1`) gives A14's presentation reader
+(`deck_results.read_deck`, unchanged) the bank labels. The job reads a bank's presentations (`Investor presentation`, `Investor day`) with it.
+Each label keeps to the registry's definition:
+- CASA: the ratio at quarter end. Average CASA, CASA deposits in rupees and growth lines are skipped.
+- NIM, credit cost, RoE: as printed. Guidance and target lines are skipped; for RoE, tangible-equity lines are skipped too.
+- PCR: as the bank labels it, with write-offs when both are printed. The "excluding" line is skipped, so the two never clash.
+
+The run now reads every reader's results filings first, newest first, then the presentations and calls (`service.order`). So a bank's
+required ratios never wait behind its decks.
+
+Known gap (A14's head reader): a head of periods that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") reads the unit as one more column, so
+its rows are dropped ("3 figures for 4 columns"), never misread. Sent to A14.
