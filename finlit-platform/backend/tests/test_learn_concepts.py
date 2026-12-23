@@ -77,6 +77,7 @@ NO_NAMES = re.compile(r"\b(claude|anthropic|openai|chatgpt|gpt-?\d|gemini|perple
 # When each concept doc's dated figures are next due (its meta "Next release"; None for rules and history with no schedule). Past that day, plus
 # GRACE to publish the new figure, the doc is stale: test_no_concept_doc_serves_figures_past_their_next_release fails until it is refreshed.
 NEXT_RELEASE = {
+    "B49": date(2027, 10, 31),   # DICGC Annual Report 2026-27 (end-March 2027 coverage figures), about October 2027
     "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
     "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
@@ -96,7 +97,7 @@ NEXT_RELEASE = {
     "B73": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
     "B74": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
