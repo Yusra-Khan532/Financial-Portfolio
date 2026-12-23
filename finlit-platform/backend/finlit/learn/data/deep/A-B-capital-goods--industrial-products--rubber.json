@@ -1,0 +1,560 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-capital-goods--industrial-products--rubber",
+ "path": "/learn/sectors/capital-goods/industrial-products/rubber",
+ "title": "Rubber",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's 15 listed rubber companies earn: Apcotex's synthetic latex, Pix's belts, Tinna's and GRP's recycled rubber, Harrisons' plantations, crude and import duties, and the unlisted Reliance Sibur Elastomers, Eswar and Matangi beside them.",
+ "questions": [
+  "Why did Apcotex's revenue grow 48.2% in Jul–Sep 2026 while its margin narrowed?",
+  "How do crude prices and import duties affect rubber makers?",
+  "Which unlisted rubber makers are there, and how large are they?"
+ ],
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--industrial-products--rubber.json",
+ "type": "full",
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed rubber companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the 4 with five quarters of results grew Jul–Sep 2026 revenue 40.5% to ₹736 Cr and net profit 12.1% to ₹38 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a> holds <span class=\"lv\" data-lv=\"c:APCOTEXIND:share_of_value_pct:1\">26.0</span>% of that value, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">81.3</span>%. Source: FinLit data.</span></li><li><b>Revenue.</b> <span>The 4 companies with five quarters of results in FinLit's data of 21 Dec 2026 took in ₹736 Cr of revenue in Jul–Sep 2026, 40.5% more than in Jul–Sep 2025 and 2.5% more than in Apr–Jun 2026. Source: FinLit results data.</span></li><li><b>Profit.</b> <span>Their net profit attributable to shareholders was ₹38 Cr, up 12.1% on a year earlier and down 61.1% on Apr–Jun 2026, and their combined operating margin 9.8% against 8.6%; profit grew at 2, fell at 2, and 1 made a loss. Source: FinLit results data.</span></li><li><b>Apcotex.</b> <span>Apcotex Industries' Jul–Sep 2026 revenue rose 48.2% to ₹499 Cr and its profit 37.7% to ₹34.8 Cr on recovering exports and firm domestic demand. Source: company results of 28 Oct 2026.</span></li><li><b>Valuation.</b> <span>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">12.9</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> companies worth ₹100 Cr or more with four quarters of profit; over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">8</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">11</span> such companies with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell. Source: FinLit data.</span></li><li><b>Crude.</b> <span>The Indian crude basket, the base of synthetic rubber's feedstock, averaged $119.91 a barrel in October 2026. Source: PPAC.</span></li><li><b>Unlisted.</b> <span>Reliance Sibur Elastomers, the butyl rubber maker 74.90% owned by Reliance Industries, reported total operating income of ₹3,359 Cr for FY26. Source: CareEdge Ratings, 18 Dec 2026.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 246
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr make rubber materials and products other than tyres; Apcotex holds <span class=\"lv\" data-lv=\"c:APCOTEXIND:share_of_value_pct:1\">26.0</span>% of the value and the five largest <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">81.3</span>%.",
+   "body_html": "<p>The Rubber sub-industry holds makers of rubber materials and products other than tyres: synthetic rubber, latex, reclaimed rubber, rubber thread and moulded parts, FinLit's Quick view of 11 Dec 2026 says. India is also a large natural rubber grower, and the Rubber Board publishes its prices. The customers are other manufacturers: tyre makers, paper and carpet makers, glove and footwear makers, the motor industry, builders and road makers.</p><h3>Who the companies are</h3><p><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a> makes synthetic rubber and synthetic latex used in paper, carpets, tyre cord, construction and gloves, the Quick view notes. <a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber & Infrastructure</a> recycles end-of-life tyres into crumb rubber, micronised rubber powder, reclaimed rubber compounds and rubber-modified bitumen for roads, supplying tyre makers such as MRF, Apollo Tyres, CEAT and JK Tyre and the oil company IndianOil, CareEdge wrote on 9 Oct 2026. <a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP</a> makes reclaimed rubber and <a class=\"kd-lk2\" href=\"/stocks/RUBFILA\">Rubfila International</a> rubber thread, the Quick view notes. <a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions</a> makes rubber power-transmission belts (V-belts, ribbed, synchronous and timing belts) at Nagpur for industry, farming and the motor industry, CareEdge wrote on 4 Mar 2026, and <a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a> is a plantation company of the RPG group, the largest rubber producer in India's corporate sector and a large tea grower, CareEdge wrote on 17 Feb 2026. For the other companies FinLit's sources do not describe the business, and this report does not guess it.</p><h3>The value chain</h3><p>Two chains meet here. In the first, crude oil becomes petrochemical feedstock, which becomes synthetic rubber and latex: Reliance Sibur Elastomers takes its raw materials from Reliance's Jamnagar refinery, beside which its plant stands, and supplies most of its butyl rubber to Indian tyre makers, CareEdge notes. In the second, used rubber comes back: old tyres and tube waste are collected and processed into crumb and reclaimed rubber, which tyre makers and road builders use again. Eswar Rubber Products makes reclaimed rubber from rubber scrap, mainly butyl tube waste, for tyre makers. Natural rubber from plantations such as Harrisons' estates feeds both tyre and product makers. Rubber makers earn a spread over oil-based chemicals or scrap tyres, the Quick view sums up.</p><h3>Where this sub-industry sits</h3><p>NSE's classification places Rubber, <span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, inside the Industrial Products industry of the Capital Goods sector, beside cables, castings, pumps, bearings, packaging and plastics. Every company here carries the basic industry Rubber in FinLit's data of 21 Dec 2026, so there is no split below it: one row of 15 companies adds up to the whole group. Tyres are not part of it; they sit in the auto components industry. The <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products\">Industrial Products industry report</a> sets this group beside the industry's larger parts, and the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods\">Capital Goods sector report</a> sets it in the wider sector; this report does not repeat them and reads every rubber company and the unlisted makers beside them.</p><h3>Who holds the value</h3><p>On <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> <a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a> was worth ₹<span class=\"lv\" data-lv=\"c:APCOTEXIND:market_cap:0g\">2,493</span> Cr, <span class=\"lv\" data-lv=\"c:APCOTEXIND:share_of_value_pct:1\">26.0</span>% of the group; <a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions</a> ₹<span class=\"lv\" data-lv=\"c:PIXTRANS:market_cap:0g\">2,285</span> Cr, <span class=\"lv\" data-lv=\"c:PIXTRANS:share_of_value_pct:1\">23.8</span>%; <a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber & Infrastructure</a> ₹<span class=\"lv\" data-lv=\"c:TINNARUBR:market_cap:0g\">1,709</span> Cr, <span class=\"lv\" data-lv=\"c:TINNARUBR:share_of_value_pct:1\">17.8</span>%; <a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP</a> ₹<span class=\"lv\" data-lv=\"c:GRPLTD:market_cap:0g\">949</span> Cr, <span class=\"lv\" data-lv=\"c:GRPLTD:share_of_value_pct:1\">9.9</span>%; and <a class=\"kd-lk2\" href=\"/stocks/GRCL\">Gayatri Rubbers & Chemicals</a> ₹<span class=\"lv\" data-lv=\"c:GRCL:market_cap:0g\">356</span> Cr, <span class=\"lv\" data-lv=\"c:GRCL:share_of_value_pct:1\">3.7</span>%. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">81.3</span>% and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">95.7</span>%. Of the <span class=\"lv\" data-lv=\"a:companies:0\">15</span> companies, 12 in FinLit's data of 21 Dec 2026 are worth ₹100 Cr or more, and every median and rose/fell count in this report covers them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rubber at a glance (company figures in FinLit's data of 21 Dec 2026)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">15</span></td><td>21 Dec 2026</td><td>FinLit's classification table places them in the sub-industry</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">81.3</span>%</td></tr><tr><td>Revenue, 4 companies</td><td class=\"kd-r\">₹736 Cr (+40.5%)</td><td>Jul–Sep 2026</td><td>The companies with five quarters of results</td></tr><tr><td>Net profit attributable to shareholders, 4 companies</td><td class=\"kd-r\">₹38 Cr (+12.1%)</td><td>Jul–Sep 2026</td><td>2 grew, 2 fell, 1 in loss</td></tr><tr><td>Operating margin, 4 companies</td><td class=\"kd-r\">9.8%</td><td>Jul–Sep 2026</td><td>8.6% a year earlier</td></tr><tr><td>Median P/E</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">12.9</span>×</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> companies worth ₹100 Cr or more with four quarters of profit</td></tr><tr><td>Indian crude basket</td><td class=\"kd-r\">$119.91 a barrel</td><td>Oct 2026</td><td>Synthetic rubber's feedstock costs</td></tr><tr><td>Largest unlisted maker, Reliance Sibur Elastomers</td><td class=\"kd-r\">₹3,359 Cr of income</td><td>FY26</td><td>Larger than all the listed companies' yearly revenue in FinLit's data</td></tr></tbody></table></div><h3>What each product earns</h3><p>FinLit does not hold the sub-industry's revenue by product, and the companies do not report one common split. The products differ by company: Apcotex's ₹499 Cr Jul–Sep 2026 revenue came from synthetic rubber and latex, Tinna's ₹157 Cr from recycled tyre rubber, GRP's ₹172 Cr from reclaimed rubber and Rubfila's ₹170 Cr from rubber thread, in the figures FinLit's Quick view carries. Among the unlisted makers, Reliance Sibur Elastomers has 1,20,000 tonnes a year of butyl rubber (IIR) capacity and 60,000 tonnes of halo-butyl rubber (HIIR), and Matangi Rubber makes tyre flaps, tubes and compounds.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 668
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apcotex's revenue rose 48.2% in Jul–Sep 2026 on recovering exports and firm domestic demand; consumer durables output rose 21.4% and capital goods output 22.5% in October 2026.",
+   "body_html": "<p>Rubber demand comes from other industries. Apcotex's synthetic rubber and latex go into paper, carpets, tyre cord, construction and gloves; the Quick view lists the customers as paper, gloves, footwear, auto and construction makers. Tyre makers buy butyl rubber, reclaimed rubber and crumb rubber: most of Reliance Sibur Elastomers' output goes to them, about 90% of Matangi Rubber's revenue comes from JK Tyre, and Eswar's reclaimed rubber is a tyre raw material.</p><p>Belts go into machinery, farming and vehicles, and crumb rubber into roads.</p><h3>The official indicators</h3><p>The official series that touch these customers rose. Output of consumer durables, a measure of demand for rubber parts, rose 21.4% in October 2026 on the index of industrial production (IIP), and output of capital goods, which use hoses, belts and seals, 22.5%. India's goods exports reached $49.47 billion in October 2026, a record month, in the Ministry of Commerce's figures. None of these measures rubber itself, and FinLit's file holds no official production series for rubber products.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators (dated official figures and company sources)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th><th>What it tells you</th></tr></thead><tbody><tr><td>Apcotex Industries, revenue</td><td class=\"kd-r\">₹499 Cr (+48.2%)</td><td>Jul–Sep 2026</td><td>Company results, 28 Oct 2026</td><td>Exports and domestic demand</td></tr><tr><td>Indian crude basket</td><td class=\"kd-r\">$119.91 a barrel</td><td>Oct 2026</td><td>PPAC</td><td>Synthetic rubber costs</td></tr><tr><td>Consumer durables output (IIP)</td><td class=\"kd-r\">+21.4%</td><td>Oct 2026</td><td>MoSPI</td><td>Rubber parts demand</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td>Oct 2026</td><td>MoSPI</td><td>Hoses, belts, seals</td></tr><tr><td>India's goods exports</td><td class=\"kd-r\">$49.47 billion</td><td>Oct 2026</td><td>Ministry of Commerce</td><td>A record month</td></tr><tr><td>Revenue, 4 listed companies</td><td class=\"kd-r\">₹736 Cr (+40.5%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td><td>The sub-industry's own sales</td></tr></tbody></table></div><h3>What the companies' own sales show</h3><p>The 4 listed companies with five quarters of results in FinLit's data of 21 Dec 2026, Apcotex Industries, Harrisons Malayalam, Rishiroop and Sampann Utpadan, took in ₹736 Cr in Jul–Sep 2026, 40.5% more than a year earlier. All 4 grew: Rishiroop 84.1%, Apcotex 48.2%, Sampann 40.1% and Harrisons 15.5%. The Quick view carries three more companies' Jul–Sep 2026 figures: Tinna's revenue rose 31.0% to ₹157 Cr, GRP's 30.2% to ₹172 Cr and Rubfila's 13.2% to ₹170 Cr. Apcotex said its 48.2% growth came from recovering exports and strong domestic demand, and gave no numeric guidance; FinLit's data does not split it into volume and price.</p><h3>The unlisted makers' demand</h3><p>Reliance Sibur Elastomers' income rose to ₹3,359 Cr in FY26 from ₹2,599 Cr, as higher sales volumes and fuller use of its plants lifted it, CareEdge says; its IIR plant ran at about 96% of capacity in FY25. Eswar's income rose to ₹161.52 Cr in FY26 from ₹141.70 Cr, and to ₹97.60 Cr in Apr–Sep 2026; Matangi's to ₹130.66 Cr from ₹101.38 Cr.</p><h3>Exports and imports</h3><p>FinLit's file holds no official trade figures for rubber products, so trade is read from the makers. Exports are a large share for latex makers, the Quick view says, and Apcotex's export recovery drove its Jul–Sep 2026 growth. Eswar exported around 50% of its FY26 revenue, to Sri Lanka, Germany, South Africa, Vietnam and South Korea. On the import side, India's tyre makers depended entirely on imported IIR and HIIR before Reliance Sibur Elastomers began production; IIR imports fell sharply after an anti-dumping duty took effect in September 2024 and the industry still relies substantially on imported HIIR, CareEdge wrote on 18 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 450
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apcotex turned ₹498.9 Cr of Jul–Sep 2026 revenue into ₹58.3 Cr of operating profit, an 11.7% margin, and ₹34.8 Cr of net profit; Harrisons earned 3.2% on ₹155.3 Cr.",
+   "body_html": "<p>Rubber makers earn a spread: the product's price minus the cost of its feedstock, oil-based chemicals or scrap tyres, the Quick view says, and synthetic rubber prices follow crude with a lag. When feedstock costs rise faster than prices can be raised, the spread narrows.</p><p>Recyclers earn on the gap between what scrap tyres cost and what crumb or reclaimed rubber fetches; a plantation earns on the price of natural rubber and tea against its estate costs.</p><h3>A worked example: Apcotex Industries, Jul–Sep 2026</h3><p>Apcotex took in revenue of ₹498.9 Cr in Jul–Sep 2026. After raw materials, staff and other operating costs it was left with ₹58.3 Cr of operating profit before interest, depreciation, other income and tax (EBITDA), an 11.7% margin against 12.1% a year earlier. Other income added ₹4.5 Cr, taking total income to ₹503.4 Cr. After depreciation, interest and tax its net profit attributable to shareholders was ₹34.8 Cr, against ₹25.3 Cr in Jul–Sep 2025. Its profit rose 37.7% on revenue up 48.2%, so its margin narrowed slightly, the Quick view notes. The quarter before was unusual: an operating profit of ₹117.1 Cr on ₹525.6 Cr, a 22.3% margin, and ₹78.9 Cr of net profit; FinLit's data does not say why.</p><h3>Four different businesses</h3><p>Harrisons Malayalam, the plantation company, earned ₹5.0 Cr of operating profit on ₹155.3 Cr, a 3.2% margin, and ₹2.8 Cr of net profit. Sampann Utpadan earned a 10.9% margin on ₹48.8 Cr and made a net loss of ₹1.7 Cr; Rishiroop a 10.9% margin on ₹32.5 Cr and ₹2.0 Cr of net profit. Their margins are not comparable as one business: a plantation's, a synthetic latex maker's and two smaller companies' whose business FinLit's sources do not describe.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Four companies' Jul–Sep 2026 (FinLit results data)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Apcotex</th><th class=\"kd-r\">Harrisons Malayalam</th><th class=\"kd-r\">Sampann Utpadan</th><th class=\"kd-r\">Rishiroop</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹498.9 Cr</td><td class=\"kd-r\">₹155.3 Cr</td><td class=\"kd-r\">₹48.8 Cr</td><td class=\"kd-r\">₹32.5 Cr</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">₹58.3 Cr</td><td class=\"kd-r\">₹5.0 Cr</td><td class=\"kd-r\">₹5.3 Cr</td><td class=\"kd-r\">₹3.5 Cr</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">10.9%</td></tr><tr><td>Other income</td><td class=\"kd-r\">₹4.5 Cr</td><td class=\"kd-r\">₹2.9 Cr</td><td class=\"kd-r\">₹0.3 Cr</td><td class=\"kd-r\">−₹0.6 Cr</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">₹34.8 Cr</td><td class=\"kd-r\">₹2.8 Cr</td><td class=\"kd-r\">−₹1.7 Cr</td><td class=\"kd-r\">₹2.0 Cr</td></tr></tbody></table></div><h3>The unlisted makers' economics</h3><p>Reliance Sibur Elastomers earned PBILDT (profit before interest, lease rentals, depreciation and tax, the rating agencies' word for EBITDA) of ₹518 Cr on ₹3,359 Cr in FY26, against ₹360 Cr on ₹2,599 Cr, and its profit after tax rose to ₹170 Cr from ₹12 Cr, on better spreads between product and raw material prices and fuller plants, CareEdge says. Matangi Rubber's PBILDT margin was 24.15% in FY26, on ₹130.66 Cr of income and ₹21.68 Cr of profit after tax. Eswar earned ₹10.02 Cr of PBILDT on ₹161.52 Cr and ₹2.92 Cr after tax.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 382
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the 4 companies with five quarters of results took in ₹736 Cr, up 40.5%, and net profit attributable to shareholders of ₹38 Cr, up 12.1%; profit grew at 2 and Sampann made a loss.",
+   "body_html": "<p>The quarter's sums add the results of the 4 companies with all five quarters from Jul–Sep 2025 to Jul–Sep 2026 in FinLit's data of 21 Dec 2026: Apcotex Industries, Harrisons Malayalam, Rishiroop and Sampann Utpadan India. Together they took in ₹736 Cr of revenue in Jul–Sep 2026, 40.5% more than a year earlier and 2.5% more than in Apr–Jun 2026.</p><p>Their net profit attributable to shareholders was ₹38 Cr, 12.1% more than a year earlier but 61.1% less than the ₹98 Cr of Apr–Jun 2026, and their combined operating margin was 9.8%, against 8.6% a year earlier and 18.6% in Apr–Jun 2026. Pix Transmissions, Tinna Rubber and GRP, the second to fourth largest by value, are not in the sums: FinLit holds no stored quarters for them (the method names every such company).</p><p>Apcotex drives the sums: its ₹498.9 Cr is about two-thirds of the 4 companies' revenue. Its Apr–Jun 2026 quarter, with ₹78.9 Cr of net profit and a 22.3% margin, is why the 4 companies' profit and margin peaked in that quarter and fell back in Jul–Sep 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter's sums, 4 companies with five quarters of results (FinLit results data)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Sep 2025</td><td class=\"kd-r\">₹524 Cr</td><td class=\"kd-r\">₹34 Cr</td><td class=\"kd-r\">8.6%</td></tr><tr><td>Dec 2025</td><td class=\"kd-r\">₹524 Cr</td><td class=\"kd-r\">₹35 Cr</td><td class=\"kd-r\">10.8%</td></tr><tr><td>Mar 2026</td><td class=\"kd-r\">₹605 Cr</td><td class=\"kd-r\">₹39 Cr</td><td class=\"kd-r\">11.4%</td></tr><tr><td>Jun 2026</td><td class=\"kd-r\">₹717 Cr</td><td class=\"kd-r\">₹98 Cr</td><td class=\"kd-r\">18.6%</td></tr><tr><td>Sep 2026</td><td class=\"kd-r\">₹736 Cr</td><td class=\"kd-r\">₹38 Cr</td><td class=\"kd-r\">9.8%</td></tr></tbody></table></div><h3>Who grew and who fell</h3><p>Revenue rose at all 4; net profit grew at 2, fell at 2 and 1 ended the quarter in a loss. Apcotex's profit rose 37.7% to ₹34.8 Cr. Rishiroop's rose to ₹2.0 Cr from ₹0.2 Cr on revenue up 84.1%, a 790.9% rise from a small base; its profit swung from a loss of ₹5.6 Cr in Jan–Mar 2026 to ₹12.7 Cr in Apr–Jun 2026 with other income of ₹10.0 Cr. Harrisons' profit fell 56.4% to ₹2.8 Cr, though a year earlier it had ₹11.8 Cr of other income. Sampann's revenue rose 40.1% while it moved to a loss of ₹1.7 Cr from a profit of ₹1.9 Cr. Outside the sums, Tinna's profit rose 44.8% to ₹17 Cr, GRP's 225.5% to ₹6 Cr and Rubfila's fell 30.4% to ₹6 Cr, in the Quick view's figures.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Each company's Jul–Sep 2026 (FinLit results data; growth on Jul–Sep 2025)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Growth</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Growth</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\">₹498.9 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+48.2%</span></td><td class=\"kd-r\">₹34.8 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+37.7%</span></td><td class=\"kd-r\">11.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\">₹155.3 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+15.5%</span></td><td class=\"kd-r\">₹2.8 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−56.4%</span></td><td class=\"kd-r\">3.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\">₹48.8 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+40.1%</span></td><td class=\"kd-r\">−₹1.7 Cr</td><td class=\"kd-r\">To a loss</td><td class=\"kd-r\">10.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\">₹32.5 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+84.1%</span></td><td class=\"kd-r\">₹2.0 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+790.9%</span></td><td class=\"kd-r\">10.9%</td></tr></tbody></table></div><h3>Seasonality</h3><p>Five quarters are too few to prove a season. The 4 companies' revenue was ₹524 Cr in each of Jul–Sep and Oct–Dec 2025, ₹605 Cr in Jan–Mar 2026, ₹717 Cr in Apr–Jun 2026 and ₹736 Cr in Jul–Sep 2026, a rise that follows Apcotex's revenue more than any calendar. Harrisons, the plantation, shows a seasonal dip: its revenue was ₹124.9 Cr in Apr–Jun 2026 against ₹147.1 Cr in Jan–Mar and ₹155.3 Cr in Jul–Sep.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 395
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apcotex is worth ₹<span class=\"lv\" data-lv=\"c:APCOTEXIND:market_cap:0g\">2,493</span> Cr and Pix Transmissions ₹<span class=\"lv\" data-lv=\"c:PIXTRANS:market_cap:0g\">2,285</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Pix earns a 28.0% trailing operating margin and Apcotex a 23.9% return on equity.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">15</span> companies side by side: value, P/E on FinLit's own basis, price to book (P/B), return on equity (ROE), return on capital employed (ROCE), trailing operating margin, five-year sales growth and the one-year share price return. A dash means FinLit's data does not hold the figure: Horizon Reclaim has no ratios or one-year return, and most companies have no four stored quarters for a P/E.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Every listed rubber company (FinLit data, <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:APCOTEXIND:market_cap:0g\">2,493</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:pe_ttm:1\">14.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:pb:2\">3.56</span>×</td><td class=\"kd-r\">23.9%</td><td class=\"kd-r\">29.4%</td><td class=\"kd-r\">13.5%</td><td class=\"kd-r\">21.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:return_1y:1s\">+32.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:PIXTRANS:market_cap:0g\">2,285</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PIXTRANS:pb:2\">2.91</span>×</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">23.0%</td><td class=\"kd-r\">28.0%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PIXTRANS:return_1y:1s\">+14.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber & Infrastructure</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:TINNARUBR:market_cap:0g\">1,709</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TINNARUBR:pb:2\">5.16</span>×</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">25.4%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">33.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TINNARUBR:return_1y:1s\">+20.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:GRPLTD:market_cap:0g\">949</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRPLTD:pb:2\">5.06</span>×</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRPLTD:return_1y:1s\">+5.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRCL\">Gayatri Rubbers & Chemicals</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:GRCL:market_cap:0g\">356</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRCL:pb:2\">19.39</span>×</td><td class=\"kd-r\">35.6%</td><td class=\"kd-r\">50.7%</td><td class=\"kd-r\">19.8%</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GRCL:return_1y:1s\">+63.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RUBFILA\">Rubfila International</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:RUBFILA:market_cap:0g\">328</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RUBFILA:pb:2\">1.06</span>×</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">18.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RUBFILA:return_1y:1s\">−16.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544555\">Ameenji Rubber</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544555:market_cap:0g\">280</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544555:pb:2\">5.12</span>×</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">3.6%</td><td class=\"kd-r\">21.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544555:return_1y:1s\">+87.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:HARRMALAYA:market_cap:0g\">264</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:pe_ttm:1\">11.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:pb:2\">1.50</span>×</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">12.2%</td><td class=\"kd-r\">6.2%</td><td class=\"kd-r\">3.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:return_1y:1s\">−10.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544794\">Horizon Reclaim (India)</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544794:market_cap:0g\">260</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELGIRUBCO\">Elgi Rubber Company</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ELGIRUBCO:market_cap:0g\">255</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELGIRUBCO:pb:2\">2.01</span>×</td><td class=\"kd-r\">-130.6%</td><td class=\"kd-r\">-69.9%</td><td class=\"kd-r\">-12.5%</td><td class=\"kd-r\">1.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ELGIRUBCO:return_1y:1s\">+1.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:526492:market_cap:0g\">115</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:pe_ttm:1\">9.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:pb:2\">0.77</span>×</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:return_1y:1s\">+22.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:SAMPANN:market_cap:0g\">105</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:pe_ttm:1\">30.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:pb:2\">2.06</span>×</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">43.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:return_1y:1s\">−28.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LRRPL\">Lead Reclaim & Rubber Products</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:LRRPL:market_cap:0g\">87</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LRRPL:pb:2\">4.53</span>×</td><td class=\"kd-r\">29.9%</td><td class=\"kd-r\">39.0%</td><td class=\"kd-r\">17.1%</td><td class=\"kd-r\">63.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:LRRPL:return_1y:1s\">+13.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PENTAGON\">Pentagon Rubber</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:PENTAGON:market_cap:0g\">55</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PENTAGON:pb:2\">1.49</span>×</td><td class=\"kd-r\">6.9%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PENTAGON:return_1y:1s\">−8.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544677\">Defrail Technologies</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544677:market_cap:0g\">47</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544677:pb:2\">1.95</span>×</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">21.3%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">955.8%</td><td class=\"kd-r\">–</td></tr></tbody></table></div><h3>What the table shows</h3><p>Returns split the group. Gayatri Rubbers &amp; Chemicals earns the highest ROE, 35.6%, and ROCE, 50.7%, then Lead Reclaim &amp; Rubber Products 29.9%, Apcotex 23.9%, Tinna 20.1% and Pix 18.3%; GRP earns 5.3% and Rubfila 7.7%, and Elgi Rubber's ROE is −130.6% on an operating loss. Pix Transmissions' trailing operating margin, 28.0%, is the widest, then Gayatri's 19.8% and Lead Reclaim's 17.1%; Ameenji's is 3.6%, Rubfila's 5.4% and GRP's 5.9%. Five-year sales growth has been fastest at Defrail, 955.8% a year from a tiny base, then Lead Reclaim, 63.6%, Sampann 43.2% and Tinna 33.2% (prices of 21 Dec 2026 for the order).</p><h3>Share of revenue</h3><p>Apcotex's yearly revenue rose from ₹957 Cr in FY22 to ₹1,442 Cr in FY26, the largest in FinLit's data, while Harrisons' rose from ₹472 Cr to ₹539 Cr and Rishiroop's fell from ₹84 Cr to ₹72 Cr; Sampann's tripled from ₹48 Cr to ₹143 Cr. In Jul–Sep 2026 Apcotex earned ₹498.9 Cr of the 4 companies' ₹736 Cr, against ₹336.7 Cr of ₹524 Cr a year earlier, so its share rose.</p><h3>The unlisted makers beside them</h3><p>Three unlisted makers with published rating rationales are read here; they have no share price, so no value, P/E or return. Reliance Sibur Elastomers reported ₹3,359 Cr of total operating income for FY26, more than twice Apcotex's yearly revenue; it is 74.90% owned by the listed Reliance Industries, so its results sit inside Reliance's group and it is kept out of every sum. Eswar Rubber Products reported ₹161.52 Cr and Matangi Rubber ₹130.66 Cr for FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted makers (CareEdge rating rationales; reported figures, no share price)</caption><thead><tr><th>Company</th><th>Ownership</th><th class=\"kd-r\">Total operating income</th><th class=\"kd-r\">Profit after tax</th><th>Period</th></tr></thead><tbody><tr><td>Reliance Sibur Elastomers</td><td>Reliance Industries 74.90%, SIBUR 25.10%</td><td class=\"kd-r\">₹3,359 Cr</td><td class=\"kd-r\">₹170 Cr</td><td>FY26</td></tr><tr><td>Eswar Rubber Products</td><td>Private</td><td class=\"kd-r\">₹161.52 Cr</td><td class=\"kd-r\">₹2.92 Cr</td><td>FY26</td></tr><tr><td>Matangi Rubber</td><td>Private (Gupta family)</td><td class=\"kd-r\">₹130.66 Cr</td><td class=\"kd-r\">₹21.68 Cr</td><td>FY26</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 330
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apcotex's operating margin was 12.1% in Jul–Sep 2025, 22.3% in Apr–Jun 2026 and 11.7% in Jul–Sep 2026; Eswar's PBILDT margin moved between 4.4% and 7.09% over four years as costs passed through with a lag.",
+   "body_html": "<p>The 4 companies' combined operating margin was 8.6% in Jul–Sep 2025, 10.8% in Oct–Dec 2025, 11.4% in Jan–Mar 2026, 18.6% in Apr–Jun 2026 and 9.8% in Jul–Sep 2026. Apcotex sets the line; the table gives each company's margin.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin of the 4 companies, five quarters (FinLit results data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">13.8%</td><td class=\"kd-r\">22.3%</td><td class=\"kd-r\">11.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\">−0.5%</td><td class=\"kd-r\">6.2%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">3.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">8.8%</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">10.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">22.9%</td><td class=\"kd-r\">10.9%</td></tr></tbody></table></div><h3>Who widened and who narrowed</h3><p>Apcotex's margin rose from 12.1% to 13.8% over three quarters, jumped to 22.3% in Apr–Jun 2026 and fell back to 11.7%. Harrisons' went from −0.5% in Jul–Sep 2025 to 6.2% in Oct–Dec 2025 and eased to 3.2%. Sampann's held near 11%, and Rishiroop's ranged from 2.6% to 22.9%. FinLit holds no company statement on these moves beyond Apcotex's results, so none is offered.</p><h3>Five years of margins</h3><p>Apcotex's yearly operating margin was 14.6% in FY22 and 14.7% in FY23, fell to 10.1% in FY24 and 9.0% in FY25 and recovered to 12.3% in FY26, and its profit fell from ₹108 Cr in FY23 to ₹54 Cr in FY24 and FY25 before ₹101 Cr in FY26. Harrisons' margin was 6.7% in FY22, 2.1% in FY24, when it lost ₹7 Cr, and 4.6% in FY26. Rishiroop's fell from 15.6% in FY22 to 7.3%; Sampann moved from an operating loss in FY25 (−1.3%) to 10.8% in FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five years (FinLit results data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">9.0%</td><td class=\"kd-r\">12.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">4.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">10.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">6.9%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">7.3%</td><td class=\"kd-r\">7.3%</td></tr></tbody></table></div><h3>Input costs and pricing power</h3><p>Synthetic rubber's inputs are oil-based: the Indian crude basket averaged $119.91 a barrel in October 2026, nearly double a year earlier, the Quick view notes, and synthetic rubber prices follow crude with a lag. Recyclers' input is scrap: Eswar's main raw material is rubber scrap, mainly butyl tube waste, whose prices have been volatile, and demand from pyrolysis plants that turn tyre scrap into oil has added to that, CareEdge wrote on 26 Nov 2026. Pricing power has been limited in the history recorded: Eswar's PBILDT margin ranged from 4.4% to 7.09% in the four years to FY26, reflecting the lag in passing costs on; Reliance Sibur Elastomers' improved in FY26 on better spreads after the duty on imports.</p><h3>What it takes to enter</h3><p>Synthetic rubber needs scale and feedstock: Reliance Sibur Elastomers' plants, with 1,20,000 tonnes a year of IIR and 60,000 tonnes of HIIR, stand beside Reliance's refinery and take their raw materials from it, and the industry depended entirely on imports before them. Protection matters too: IIR imports fell after the anti-dumping duty of September 2024. Recycling and rubber products need less capital; Eswar's reclaimed rubber plants have 30,000 tonnes a year. Customer approval is a barrier of its own: Matangi depends on JK Tyre for about 90% of its revenue.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 416
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt is 0.3 times equity across the 12 companies worth ₹100 Cr or more; Elgi Rubber carries 1.92 times and Sampann 1.71 times, while Pix carries 0.02 times and Rubfila none.",
+   "body_html": "<p>Balance sheets range widely. The median debt to equity is 0.3 times across the 12 companies worth ₹100 Cr or more in FinLit's data of 21 Dec 2026, the median ROE 11.6% and the median ROCE 12.2%. Elgi Rubber carries 1.92 times equity, Sampann 1.71 times, GRP 1.15 times and Ameenji 1.00 times; Rubfila and Rishiroop carry none, Pix 0.02 times and Apcotex 0.19 times.</p><p>Over five years profit grew 83.1% a year at Gayatri and 18.1% at Apcotex, and fell 25.9% a year at Rishiroop and 6.3% at Harrisons.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns of every listed rubber company (FinLit data, <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Profit 5-yr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\">0.19</td><td class=\"kd-r\">29.4%</td><td class=\"kd-r\">23.9%</td><td class=\"kd-r\">18.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions</a></td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">23.0%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">10.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber & Infrastructure</a></td><td class=\"kd-r\">0.33</td><td class=\"kd-r\">25.4%</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP</a></td><td class=\"kd-r\">1.15</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">14.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GRCL\">Gayatri Rubbers & Chemicals</a></td><td class=\"kd-r\">0.35</td><td class=\"kd-r\">50.7%</td><td class=\"kd-r\">35.6%</td><td class=\"kd-r\">83.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RUBFILA\">Rubfila International</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">-3.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544555\">Ameenji Rubber</a></td><td class=\"kd-r\">1.00</td><td class=\"kd-r\">18.8%</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">18.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\">0.65</td><td class=\"kd-r\">12.2%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">-6.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544794\">Horizon Reclaim (India)</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ELGIRUBCO\">Elgi Rubber Company</a></td><td class=\"kd-r\">1.92</td><td class=\"kd-r\">-69.9%</td><td class=\"kd-r\">-130.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">-25.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\">1.71</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LRRPL\">Lead Reclaim & Rubber Products</a></td><td class=\"kd-r\">0.41</td><td class=\"kd-r\">39.0%</td><td class=\"kd-r\">29.9%</td><td class=\"kd-r\">232.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/PENTAGON\">Pentagon Rubber</a></td><td class=\"kd-r\">0.88</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">6.9%</td><td class=\"kd-r\">-16.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544677\">Defrail Technologies</a></td><td class=\"kd-r\">0.38</td><td class=\"kd-r\">21.3%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">503.8%</td></tr></tbody></table></div><h3>Cash and working capital</h3><p>Rubber makers carry stocks of feedstock and products and wait for customers to pay. FinLit's fact file holds no cash-flow lines, inventory or receivable days for the listed companies, so the measured figure is an unlisted maker's: Eswar's working capital cycle was 87 days in FY26, with 45 days' credit to Indian customers and 60 days to export customers, CareEdge says. Apcotex's other income of ₹4.5 Cr in Jul–Sep 2026 shows it holds cash.</p><h3>Capacity</h3><p>No official figure gives the industry's capacity in FinLit's file, so capacity is read from the rationales: Reliance Sibur Elastomers' IIR plant has 1,20,000 tonnes a year and ran at about 96% in FY25, its HIIR plant 60,000 tonnes at about 58%; Eswar's plants have 30,000 tonnes a year of reclaimed rubber. These are each company's figures, not the industry's.</p><h3>The industry's KPIs and where FinLit stands</h3><p>Rubber makers are judged on volumes, spread over feedstock, export mix and capacity use, the Quick view says, and the capital goods family's registry list is order inflow, order book, book-to-bill and execution. FinLit does not yet read these from the listed companies' filings for this sub-industry, so the table marks each as not read yet and ranks no company on a KPI. None is shown as zero.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Status for the listed companies</th></tr></thead><tbody><tr><td>Volumes</td><td>Not read yet: FinLit's KPI registry does not cover Rubber yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Spread over feedstock</td><td>Not read yet: FinLit's KPI registry does not cover Rubber yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Export share</td><td>Not read yet: FinLit's KPI registry does not cover Rubber yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity use</td><td>Not read yet: FinLit's KPI registry does not cover Rubber yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 304
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Exports, glove and paper demand, crude costs, tyre recycling and import duties drive this sub-industry; Apcotex's yearly revenue rose from ₹957 Cr in FY22 to ₹1,442 Cr in FY26.",
+   "body_html": "<h3>Exports and latex demand</h3><p>Latex makers sell a large share abroad, the Quick view says, and Apcotex's 48.2% revenue growth in Jul–Sep 2026 came with recovering exports and firm domestic demand. Gloves and paper coatings are key users. Apcotex's yearly revenue rose from ₹957 Cr in FY22 to ₹1,442 Cr in FY26, and Eswar exports around half of its reclaimed rubber.</p><h3>Crude and spreads</h3><p>Crude averaged $119.91 a barrel in October 2026, nearly double a year earlier. Synthetic rubber prices follow crude with a lag, so a fast rise first narrows the spread and later lifts prices; Apcotex's profit rose 37.7% on revenue up 48.2% in Jul–Sep 2026, a slightly narrower margin, which the Quick view sets against crude at that level. Reliance Sibur Elastomers' profit rose to ₹170 Cr in FY26 from ₹12 Cr as its spreads improved.</p><h3>Tyre recycling</h3><p>Old tyres are a growing raw material. Tinna Rubber recycles end-of-life tyres into crumb rubber, reclaimed compounds and rubber-modified bitumen, has added tyre pyrolysis oil from FY27, has an Oman subsidiary acquired in March 2023 and a Saudi Arabian subsidiary setting up a tyre recycling plant, and earns from extended producer responsibility (EPR) credits under the waste tyre rules, CareEdge wrote on 9 Oct 2026; it is worth ₹<span class=\"lv\" data-lv=\"c:TINNARUBR:market_cap:0g\">1,709</span> Cr. Tinna's Jul–Sep 2026 revenue rose 31.0% and GRP's, from reclaimed rubber, 30.2%.</p><h3>Import duties and past cycles</h3><p>The anti-dumping duty on butyl rubber imports from September 2024 cut IIR imports sharply and supported domestic prices, CareEdge says, and the Directorate General of Trade Remedies has recommended a duty on HIIR imports too; Reliance Sibur Elastomers' IIR plant ran at about 96% in FY25. The yearly figures show a cycle: Apcotex's margin fell from 14.7% in FY23 to 9.0% in FY25 and its profit halved, then recovered to 12.3% and ₹101 Cr in FY26; Harrisons lost ₹7 Cr in FY24 and earned ₹29 Cr in FY26.</p><h3>Natural rubber, belts and tyre parts</h3><p>The other businesses grow on their own customers. Harrisons' yearly revenue rose from ₹472 Cr in FY22 to ₹539 Cr in FY26 from its rubber and tea estates, and natural rubber prices, which the Rubber Board publishes, set much of it. Pix Transmissions' belts earn the widest trailing margin in the group, 28.0%, with sales growth of 7.8% a year over five years. Matangi's income from tyre flaps, tubes and compounds rose to ₹130.66 Cr in FY26 from ₹101.38 Cr, and Sampann's revenue tripled from ₹48 Cr in FY22 to ₹143 Cr in FY26.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 417
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Natural rubber policy, import duties and quality rules shape this group; an anti-dumping duty on butyl rubber imports took effect in September 2024 and Reliance Sibur Elastomers' plant ran at about 96% in FY25.",
+   "body_html": "<p>Policy reaches rubber makers through trade remedies, natural rubber policy, standards and waste rules. FinLit's Quick view of 11 Dec 2026 names the Rubber Board (natural rubber prices and policy), the Ministry of Commerce (imports and anti-dumping), PPAC's crude basket and the Bureau of Indian Standards (product standards), without dates or rates.</p><p>One duty is dated. An anti-dumping duty on imports of butyl rubber (IIR) took effect in September 2024 according to CareEdge's rationale of 18 Dec 2026, after which IIR imports fell significantly and domestic realisations were supported; the Directorate General of Trade Remedies (DGTR) has recommended a duty on imported halo-butyl rubber (HIIR), which, if imposed, could help Reliance Sibur Elastomers' HIIR plant, which ran at about 58% in FY25. Tyre makers, the buyers, pay the duty-protected price. For recyclers, extended producer responsibility (EPR) under the waste tyre rules makes tyre makers pay for recycling, and Tinna earns from selling EPR credits, CareEdge notes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Measures that matter (dated where the source dates them)</caption><thead><tr><th>Measure</th><th>Date</th><th>Who runs it</th><th>Who it affects</th></tr></thead><tbody><tr><td>Anti-dumping duty on butyl rubber (IIR) imports</td><td>Effective September 2024 (CareEdge, 18 Dec 2026)</td><td>Ministry of Finance on DGTR's finding</td><td>Importers and Indian makers of IIR; tyre makers</td></tr><tr><td>Proposed anti-dumping duty on halo-butyl rubber (HIIR) imports</td><td>Recommended by DGTR (CareEdge, 18 Dec 2026)</td><td>Directorate General of Trade Remedies</td><td>Reliance Sibur Elastomers' HIIR plant; tyre makers</td></tr><tr><td>Natural rubber prices and policy</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Rubber Board</td><td>Plantations such as Harrisons; rubber users</td></tr><tr><td>Imports and anti-dumping</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Ministry of Commerce</td><td>Importers and domestic makers</td></tr><tr><td>Product standards</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Bureau of Indian Standards</td><td>Makers of covered rubber products</td></tr><tr><td>Extended producer responsibility for waste tyres</td><td>Named in CareEdge's Tinna rationale of 9 Oct 2026</td><td>Ministry of Environment, CPCB</td><td>Tyre recyclers such as Tinna</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>Ministry of Finance</td><td>Taxes and spending</td></tr></tbody></table></div><p>The Bureau of Indian Standards' product standards apply to covered rubber goods, and the Rubber Board's natural rubber prices are what plantations such as Harrisons, with a 3.2% operating margin in Jul–Sep 2026, earn on. The next dated event is the Union Budget on 1 Feb 2027. FinLit's file holds no GST rate or customs duty rate on rubber products with its date beyond the anti-dumping duty above.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 224
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">12.9</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> companies worth ₹100 Cr or more with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×; over the year <span class=\"lv\" data-lv=\"a:rose_1y:0\">8</span> such companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell.",
+   "body_html": "<p>Every P/E here is FinLit's own: market value over the last four quarters' profit attributable to shareholders. The median is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">12.9</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> companies worth ₹100 Cr or more with four stored quarters and a profit: Apcotex, Harrisons, Rishiroop and Sampann.</p><p>Pix, Tinna, GRP and the others have no four stored quarters in FinLit's data and are not in it (the method names them). The median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>× across the companies worth ₹100 Cr or more with a book value, and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>%.</p><p>Apcotex trades at <span class=\"lv\" data-lv=\"c:APCOTEXIND:pe_ttm:1\">14.6</span>× earnings and <span class=\"lv\" data-lv=\"c:APCOTEXIND:pb:2\">3.56</span>× book, with an ROE of 23.9% and five-year sales growth of 21.7% a year, and yields <span class=\"lv\" data-lv=\"c:APCOTEXIND:dividend_yield:2\">1.66</span>%. Harrisons trades at <span class=\"lv\" data-lv=\"c:HARRMALAYA:pe_ttm:1\">11.3</span>× with an ROE of 12.9%, Rishiroop at <span class=\"lv\" data-lv=\"c:526492:pe_ttm:1\">9.3</span>× and <span class=\"lv\" data-lv=\"c:526492:pb:2\">0.77</span>× book, and Sampann at <span class=\"lv\" data-lv=\"c:SAMPANN:pe_ttm:1\">30.2</span>× on four quarters' profit of ₹3.49 Cr. Price to book ranges from 0.77× at Rishiroop, below its book value, to 19.39× at Gayatri Rubbers (prices of 21 Dec 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation of the 4 companies with a P/E (FinLit data, <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">Div. yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:pe_ttm:1\">14.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:pb:2\">3.56</span>×</td><td class=\"kd-r\">23.9%</td><td class=\"kd-r\">21.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:return_1y:1s\">+32.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APCOTEXIND:dividend_yield:2\">1.66</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:pe_ttm:1\">11.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:pb:2\">1.50</span>×</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">3.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:return_1y:1s\">−10.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HARRMALAYA:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:pe_ttm:1\">9.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:pb:2\">0.77</span>×</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:return_1y:1s\">+22.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526492:dividend_yield:2\">1.19</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:pe_ttm:1\">30.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:pb:2\">2.06</span>×</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">43.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:return_1y:1s\">−28.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SAMPANN:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><h3>Returns and breadth</h3><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">8</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">11</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell, and the median return was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+14.2</span>%. Ameenji's shares <span class=\"lv\" data-lv=\"w:c:544555:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:544555:return_1y:1\">87.6</span>%, Gayatri's <span class=\"lv\" data-lv=\"w:c:GRCL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:GRCL:return_1y:1\">63.6</span>% and Apcotex's <span class=\"lv\" data-lv=\"w:c:APCOTEXIND:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:APCOTEXIND:return_1y:1\">32.7</span>%; Rubfila's <span class=\"lv\" data-lv=\"w:c:RUBFILA:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:RUBFILA:return_1y:1\">16.1</span>%, Harrisons' <span class=\"lv\" data-lv=\"w:c:HARRMALAYA:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:HARRMALAYA:return_1y:1\">10.1</span>% and Sampann's <span class=\"lv\" data-lv=\"w:c:SAMPANN:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:SAMPANN:return_1y:1\">28.5</span>%. Over three months Apcotex's shares moved <span class=\"lv\" data-lv=\"c:APCOTEXIND:ret_3m:1s\">−19.2</span>% and Harrisons' <span class=\"lv\" data-lv=\"c:HARRMALAYA:ret_3m:1s\">−19.5</span>%.</p><h3>Who owns these companies</h3><p>FinLit holds both quarters' shareholding for 4 of the 15 companies in FinLit's data of 21 Dec 2026. Weighted by market value, promoters held 57.83% of those 4 at 30 Sep 2026, almost unchanged; foreign institutions 1.91% (up 0.79 points), domestic institutions (mutual funds, insurers, banks and pension funds) 0.43% (down 1.17 points) and retail and others 39.83%. At Apcotex domestic institutions cut their holding by 1.4 points to 0.51% and foreign institutions raised theirs by 0.86 points to 1.55%; at Sampann foreign institutions hold 17.26%, up 1.93 points. Elgi Rubber is the one company with pledged promoter shares, 21.51% of them, among the 8 with figures.</p><h3>Fund flows</h3><p>NSDL reports foreign portfolio investment by sector only, so these are the figures of the whole Capital Goods sector, of which this sub-industry is a small part. Foreign portfolio investors sold a net ₹857 Cr of Capital Goods shares in 1–15 Dec 2026, and a net ₹13,672 Cr over the six fortnights from 16–30 Sep, selling in every one; they held ₹4,56,974 Cr of the sector's shares at 15 Dec 2026. No official source reports domestic institutions' flows by sector.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 438
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Crude at $119.91 a barrel, cheaper imports, weaker glove or paper demand, customer concentration and debt are the main risks; Elgi Rubber carries 1.92 times equity on an operating loss.",
+   "body_html": "<h3>Crude and feedstock costs</h3><p>Crude averaged $119.91 a barrel in October 2026, and synthetic rubber prices follow it with a lag, so spreads narrow first. Apcotex, the synthetic latex maker with about two-thirds of the 4 companies' Jul–Sep 2026 revenue, is most exposed among the listed companies; its margin fell from 22.3% in Apr–Jun to 11.7% in Jul–Sep 2026. Recyclers face scrap prices instead, which Eswar's agency calls volatile.</p><h3>Cheaper imports</h3><p>Cheaper imports would show first in pricing, the Quick view says. The IIR duty of September 2024 protects one product, and HIIR still faces pricing pressure from dumped imports, CareEdge notes; Reliance Sibur Elastomers' HIIR plant ran at about 58% in FY25. Apcotex names Chinese supply and price competition among the pressures on its margin, the Quick view records.</p><h3>Glove, paper and tyre demand</h3><p>Weaker glove or paper demand would show in volumes, the Quick view says. Customer concentration is sharper at some makers: about 90% of Matangi's revenue comes from JK Tyre, and Reliance Sibur Elastomers sells most of its output to Indian tyre makers. A slowdown at the tyre makers reaches the reclaimed and crumb rubber makers too.</p><h3>Debt and losses</h3><p>Elgi Rubber carries debt of 1.92 times equity with a trailing operating margin of −12.5% and an ROE of −130.6%, and 21.51% of its promoters' shares are pledged. Sampann carries 1.71 times and made a ₹1.7 Cr loss in Jul–Sep 2026; GRP carries 1.15 times on a 5.9% margin. These are the companies most exposed to a rise in interest rates or a weak quarter; FinLit holds no RBI or FBIL rate series in this file.</p><h3>Natural rubber prices and the rupee</h3><p>Natural rubber prices, published by the Rubber Board, move plantations' revenue and substitute for synthetic rubber, the Quick view notes; Harrisons, whose Jul–Sep 2026 margin was 3.2%, is most exposed. Exporters carry currency risk: Eswar, which exports around 50% of its revenue, and Reliance Sibur Elastomers, whose sizeable exports expose it to forex swings, CareEdge says.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 332
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "November's IIP around 12 Jan 2027, Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 are the next dates; Apcotex's volumes and margins are the figures to read.",
+   "body_html": "<p>The index of industrial production for November 2026, due around 12 Jan 2027, will show consumer durables and capital goods output after October's 21.4% and 22.5%. The Oct–Dec 2026 results, due by 14 Feb 2027, will show Apcotex's volumes and margins, which the Quick view names as the figures that would answer whether it can hold its margins as crude rises, and whether Sampann returns to profit.</p><p>PPAC's monthly crude basket will show feedstock costs after October's $119.91 a barrel.</p><p>The Union Budget on 1 Feb 2027 sets taxes and duties, and a decision on DGTR's recommended duty on HIIR imports would change Reliance Sibur Elastomers' and the tyre makers' costs. NSDL's fortnightly figures will show whether foreign investors keep selling Capital Goods shares after six net sales, and Harrisons' next quarter whether its margin recovers from 3.2%. None of these is a forecast; they are the numbers and dates that will show where the sub-industry is heading.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch, and when</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When and who</th></tr></thead><tbody><tr><td>IIP for November 2026</td><td>Consumer durables and capital goods output, the rubber parts proxy</td><td>Around 12 Jan 2027 · MoSPI</td></tr><tr><td>Oct–Dec 2026 results</td><td>Apcotex's volumes and margins; Harrisons' and Sampann's profit</td><td>By 14 Feb 2027 · the companies</td></tr><tr><td>PPAC's Indian crude basket</td><td>Feedstock costs after October's $119.91 a barrel</td><td>Monthly · PPAC</td></tr><tr><td>Union Budget</td><td>Taxes and duties</td><td>1 Feb 2027 · Ministry of Finance</td></tr><tr><td>A decision on DGTR's HIIR duty recommendation</td><td>Imports of halo-butyl rubber</td><td>When notified · Ministry of Finance</td></tr><tr><td>NSDL fortnightly FPI data</td><td>Foreign flows into Capital Goods shares</td><td>Every fortnight · NSDL</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 158
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apcotex is the largest by value (prices of 21 Dec 2026) and earned ₹498.9 Cr of Jul–Sep 2026 revenue; Reliance Sibur Elastomers, unlisted, reported ₹3,359 Cr of FY26 income.",
+   "body_html": "<p>Each snapshot gives what the company does where FinLit's sources say it, its latest quarter, its ratios and what stands out, and ends with a link to its company report. All <span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies come first, in order of value, and the unlisted makers after them.</p><h3>Apcotex Industries</h3><p><a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex Industries</a> makes synthetic rubber and synthetic latex for paper, carpets, tyre cord, construction and gloves, the Quick view notes, and is the largest company by value (prices of 21 Dec 2026). It was worth ₹<span class=\"lv\" data-lv=\"c:APCOTEXIND:market_cap:0g\">2,493</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its Jul–Sep 2026 revenue rose 48.2% to ₹498.9 Cr and its net profit 37.7% to ₹34.8 Cr, at an 11.7% margin. Yearly revenue rose from ₹957 Cr in FY22 to ₹1,442 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:APCOTEXIND:pe_ttm:1\">14.6</span>× earnings with an ROE of 23.9% and debt of 0.19 times equity; its shares <span class=\"lv\" data-lv=\"w:c:APCOTEXIND:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:APCOTEXIND:return_1y:1\">32.7</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/APCOTEXIND\">Apcotex company report</a></p><h3>Pix Transmissions</h3><p><a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions</a> makes rubber V-belts, cut-edge, ribbed, synchronous and timing belts and pulleys at Nagpur for industry, agriculture and vehicles, selling at home and abroad through distributors, CareEdge wrote on 4 Mar 2026. It is worth ₹<span class=\"lv\" data-lv=\"c:PIXTRANS:market_cap:0g\">2,285</span> Cr, <span class=\"lv\" data-lv=\"c:PIXTRANS:share_of_value_pct:1\">23.8</span>% of the group. FinLit stores no quarters for it this time; its ratios are an ROE of 18.3%, a ROCE of 23.0% and a trailing operating margin of 28.0%, the widest in the group, with almost no debt. It trades at <span class=\"lv\" data-lv=\"c:PIXTRANS:pb:2\">2.91</span>× book and yields <span class=\"lv\" data-lv=\"c:PIXTRANS:dividend_yield:2\">0.54</span>%; its shares <span class=\"lv\" data-lv=\"w:c:PIXTRANS:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:PIXTRANS:return_1y:1\">14.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/PIXTRANS\">Pix Transmissions company report</a></p><h3>Tinna Rubber & Infrastructure</h3><p><a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber & Infrastructure</a> recycles end-of-life tyres into crumb rubber, rubber powder, reclaimed compounds, rubber-modified bitumen and steel abrasives, for tyre makers, road builders and IndianOil, CareEdge wrote on 9 Oct 2026. It is worth ₹<span class=\"lv\" data-lv=\"c:TINNARUBR:market_cap:0g\">1,709</span> Cr. Its Jul–Sep 2026 revenue rose 31.0% to ₹157 Cr and its profit 44.8% to ₹17 Cr, in the Quick view's figures; FinLit stores no quarters for it. It earns an ROE of 20.1% with debt of 0.33 times equity and sales growth of 33.2% a year over five years. It trades at <span class=\"lv\" data-lv=\"c:TINNARUBR:pb:2\">5.16</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:TINNARUBR:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:TINNARUBR:return_1y:1\">20.5</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/TINNARUBR\">Tinna Rubber company report</a></p><h3>GRP</h3><p><a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP</a> makes reclaimed rubber, the Quick view notes, and is worth ₹<span class=\"lv\" data-lv=\"c:GRPLTD:market_cap:0g\">949</span> Cr. Its Jul–Sep 2026 revenue rose 30.2% to ₹172 Cr and its profit 225.5% to ₹6 Cr, in the Quick view's figures; FinLit stores no quarters for it. Its ratios are an ROE of 5.3%, a ROCE of 11.6% and a trailing operating margin of 5.9%, with debt of 1.15 times equity, among the highest in the group. It trades at <span class=\"lv\" data-lv=\"c:GRPLTD:pb:2\">5.06</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:GRPLTD:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:GRPLTD:return_1y:1\">5.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GRPLTD\">GRP company report</a></p><h3>Gayatri Rubbers & Chemicals</h3><p><a class=\"kd-lk2\" href=\"/stocks/GRCL\">Gayatri Rubbers & Chemicals</a> is worth ₹<span class=\"lv\" data-lv=\"c:GRCL:market_cap:0g\">356</span> Cr. FinLit's sources do not describe its business, and this report does not guess it. FinLit stores no quarters or shareholding for it; its ratios are the strongest in the group: an ROE of 35.6%, a ROCE of 50.7% and a trailing operating margin of 19.8%, with debt of 0.35 times equity and five-year profit growth of 83.1% a year. It trades at <span class=\"lv\" data-lv=\"c:GRCL:pb:2\">19.39</span>× book, and its shares <span class=\"lv\" data-lv=\"w:c:GRCL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:GRCL:return_1y:1\">63.6</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/GRCL\">Gayatri Rubbers company report</a></p><h3>Rubfila International</h3><p><a class=\"kd-lk2\" href=\"/stocks/RUBFILA\">Rubfila International</a> makes rubber thread, the Quick view notes, and is worth ₹<span class=\"lv\" data-lv=\"c:RUBFILA:market_cap:0g\">328</span> Cr. Its Jul–Sep 2026 revenue rose 13.2% to ₹170 Cr but its profit fell 30.4% to ₹6 Cr, in the Quick view's figures. It carries no debt; its ratios are an ROE of 7.7% and a trailing operating margin of 5.4%, with five-year profit growth of −3.4% a year. It trades at <span class=\"lv\" data-lv=\"c:RUBFILA:pb:2\">1.06</span>× book and yields <span class=\"lv\" data-lv=\"c:RUBFILA:dividend_yield:2\">3.31</span>%. Its yield is the highest in the group (prices of 21 Dec 2026). Its shares <span class=\"lv\" data-lv=\"w:c:RUBFILA:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:RUBFILA:return_1y:1\">16.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/RUBFILA\">Rubfila company report</a></p><h3>Ameenji Rubber</h3><p><a class=\"kd-lk2\" href=\"/stocks/544555\">Ameenji Rubber</a> is worth ₹<span class=\"lv\" data-lv=\"c:544555:market_cap:0g\">280</span> Cr. FinLit's sources do not describe its business, and FinLit stores no quarters or shareholding for it. Its ratios are an ROE of 11.6%, a ROCE of 18.8% and a trailing operating margin of 3.6%, with debt of 1.00 times equity and five-year sales growth of 21.0% a year. It trades at <span class=\"lv\" data-lv=\"c:544555:pb:2\">5.12</span>× book. Its shares <span class=\"lv\" data-lv=\"w:c:544555:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:544555:return_1y:1\">87.6</span>% over the year and <span class=\"lv\" data-lv=\"c:544555:ret_6m:1s\">+80.0</span>% over six months. <a class=\"kd-lk2\" href=\"/stocks/544555\">Ameenji Rubber company report</a></p><h3>Harrisons Malayalam</h3><p><a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam</a> grows rubber and tea on estates in Kerala and Tamil Nadu, the largest rubber producer in India's corporate sector, and belongs to the RPG group, CareEdge wrote on 17 Feb 2026. It is worth ₹<span class=\"lv\" data-lv=\"c:HARRMALAYA:market_cap:0g\">264</span> Cr. Its Jul–Sep 2026 revenue rose 15.5% to ₹155.3 Cr but its net profit fell 56.4% to ₹2.8 Cr, at a 3.2% margin. It lost ₹7 Cr in FY24 and earned ₹29 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:HARRMALAYA:pe_ttm:1\">11.3</span>× earnings with debt of 0.65 times equity; promoters hold 54.12%, and its shares <span class=\"lv\" data-lv=\"w:c:HARRMALAYA:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:HARRMALAYA:return_1y:1\">10.1</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/HARRMALAYA\">Harrisons Malayalam company report</a></p><h3>Horizon Reclaim (India)</h3><p><a class=\"kd-lk2\" href=\"/stocks/544794\">Horizon Reclaim (India)</a> is worth ₹<span class=\"lv\" data-lv=\"c:544794:market_cap:0g\">260</span> Cr, <span class=\"lv\" data-lv=\"c:544794:share_of_value_pct:1\">2.7</span>% of the group's value. FinLit's sources do not describe its business beyond its name, and FinLit holds no results, ratios, book value or one-year price record for it, so it is outside every sum and median. Its share price moved <span class=\"lv\" data-lv=\"c:544794:ret_3m:1s\">−1.7</span>% over three months. It is the company FinLit knows least about in this group, and its figures will appear once its results are stored. <a class=\"kd-lk2\" href=\"/stocks/544794\">Horizon Reclaim company report</a></p><h3>Elgi Rubber Company</h3><p><a class=\"kd-lk2\" href=\"/stocks/ELGIRUBCO\">Elgi Rubber Company</a> is worth ₹<span class=\"lv\" data-lv=\"c:ELGIRUBCO:market_cap:0g\">255</span> Cr. FinLit's sources do not describe its business. FinLit stores no quarters for it; its trailing figures show an operating loss, a margin of −12.5%, an ROE of −130.6% and a ROCE of −69.9%, with debt of 1.92 times equity, the most in the group. Its promoters had pledged 21.51% of their shares at 30 Sep 2026. It trades at <span class=\"lv\" data-lv=\"c:ELGIRUBCO:pb:2\">2.01</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:ELGIRUBCO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ELGIRUBCO:return_1y:1\">1.0</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ELGIRUBCO\">Elgi Rubber company report</a></p><h3>Rishiroop</h3><p><a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop</a> is worth ₹<span class=\"lv\" data-lv=\"c:526492:market_cap:0g\">115</span> Cr. FinLit's sources do not describe its business. Its Jul–Sep 2026 revenue rose 84.1% to ₹32.5 Cr and its net profit to ₹2.0 Cr from ₹0.2 Cr, at a 10.9% margin, after ₹12.7 Cr in Apr–Jun 2026 helped by ₹10.0 Cr of other income. Its yearly revenue fell from ₹84 Cr in FY22 to ₹72 Cr in FY26. It carries no debt and trades at <span class=\"lv\" data-lv=\"c:526492:pe_ttm:1\">9.3</span>× earnings and <span class=\"lv\" data-lv=\"c:526492:pb:2\">0.77</span>× book; promoters hold 73.6%, and its shares <span class=\"lv\" data-lv=\"w:c:526492:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:526492:return_1y:1\">22.6</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/526492\">Rishiroop company report</a></p><h3>Sampann Utpadan India</h3><p><a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan India</a> is worth ₹<span class=\"lv\" data-lv=\"c:SAMPANN:market_cap:0g\">105</span> Cr. FinLit's sources do not describe its business. Its Jul–Sep 2026 revenue rose 40.1% to ₹48.8 Cr but it made a net loss of ₹1.7 Cr, against a profit of ₹1.9 Cr, at a 10.9% operating margin. Yearly revenue rose from ₹48 Cr in FY22 to ₹143 Cr in FY26, and it turned from losses to a ₹7 Cr profit. It trades at <span class=\"lv\" data-lv=\"c:SAMPANN:pe_ttm:1\">30.2</span>× earnings with debt of 1.71 times equity; foreign institutions hold 17.26%, and its shares <span class=\"lv\" data-lv=\"w:c:SAMPANN:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:SAMPANN:return_1y:1\">28.5</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/SAMPANN\">Sampann Utpadan company report</a></p><h3>Lead Reclaim & Rubber Products</h3><p><a class=\"kd-lk2\" href=\"/stocks/LRRPL\">Lead Reclaim & Rubber Products</a> is worth ₹<span class=\"lv\" data-lv=\"c:LRRPL:market_cap:0g\">87</span> Cr, below the ₹100 Cr line for the medians. FinLit's sources do not describe its business beyond its name, and FinLit stores no quarters or shareholding for it. Its ratios are an ROE of 29.9%, a ROCE of 39.0% and a trailing operating margin of 17.1%, with debt of 0.41 times equity, and five-year sales growth of 63.6% a year. It trades at <span class=\"lv\" data-lv=\"c:LRRPL:pb:2\">4.53</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:LRRPL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:LRRPL:return_1y:1\">13.9</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/LRRPL\">Lead Reclaim company report</a></p><h3>Pentagon Rubber</h3><p><a class=\"kd-lk2\" href=\"/stocks/PENTAGON\">Pentagon Rubber</a> is worth ₹<span class=\"lv\" data-lv=\"c:PENTAGON:market_cap:0g\">55</span> Cr, below the ₹100 Cr line. FinLit's sources do not describe its business, and FinLit stores no quarters or shareholding for it. Its ratios are an ROE of 6.9%, a ROCE of 10.7% and a trailing operating margin of 9.6%, with debt of 0.88 times equity and five-year profit growth of −16.0% a year. It trades at <span class=\"lv\" data-lv=\"c:PENTAGON:pb:2\">1.49</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:PENTAGON:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:PENTAGON:return_1y:1\">8.8</span>% over the year and <span class=\"lv\" data-lv=\"c:PENTAGON:ret_6m:1s\">+21.2</span>% over six months. <a class=\"kd-lk2\" href=\"/stocks/PENTAGON\">Pentagon Rubber company report</a></p><h3>Defrail Technologies</h3><p><a class=\"kd-lk2\" href=\"/stocks/544677\">Defrail Technologies</a> is the smallest company in the group by value (prices of 21 Dec 2026). It was worth ₹<span class=\"lv\" data-lv=\"c:544677:market_cap:0g\">47</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit's sources do not describe its business. FinLit holds three years of results: revenue of ₹1 Cr in FY24, ₹62 Cr in FY25 and ₹80 Cr in FY26, with profit of ₹3 Cr and ₹4 Cr and a 9.5% operating margin in FY26; its five-year growth figures come from that tiny base. It earns an ROE of 16.7% and trades at <span class=\"lv\" data-lv=\"c:544677:pb:2\">1.95</span>× book, with no one-year price record. <a class=\"kd-lk2\" href=\"/stocks/544677\">Defrail Technologies company report</a></p><h3>Reliance Sibur Elastomers (unlisted)</h3><p>Reliance Sibur Elastomers makes butyl rubber (IIR, 1,20,000 tonnes a year) and halo-butyl rubber (HIIR, 60,000 tonnes) at Jamnagar beside Reliance's refinery, selling most of its output to Indian tyre makers; Reliance Industries holds 74.90% and Russia's SIBUR group 25.10%, and it has no share price. It reported standalone total operating income of ₹3,359 Cr for FY26, against ₹2,599 Cr, PBILDT of ₹518 Cr and profit after tax of ₹170 Cr against ₹12 Cr. Its IIR plant ran at about 96% in FY25 and its HIIR plant at about 58%. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202612180508_Reliance%20Sibur%20Elastomers%20Private%20Limited.pdf\">CareEdge Ratings rationale, 18 Dec 2026</a></p><h3>Eswar Rubber Products (unlisted)</h3><p>Eswar Rubber Products makes reclaimed rubber, a tyre raw material, from rubber scrap (mainly butyl tube waste) at plants in Andhra Pradesh and Tamil Nadu with 30,000 tonnes a year of capacity; it is privately held and has no share price. It reported total operating income of ₹161.52 Cr for FY26, against ₹141.70 Cr, PBILDT of ₹10.02 Cr and profit after tax of ₹2.92 Cr, and ₹97.60 Cr for Apr–Sep 2026. Exports were around 50% of FY26 revenue, and its working capital cycle was 87 days. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202611141128_Eswar_Rubber_Products_Private_Limited.pdf\">CareEdge Ratings rationale, 26 Nov 2026</a></p><h3>Matangi Rubber (unlisted)</h3><p>Matangi Rubber makes tyre flaps, tyre tubes and rubber compounds, mainly for commercial vehicles, at five plants in Uttarakhand, Tamil Nadu and Madhya Pradesh, and is promoted by the Gupta family; it has no share price. It reported consolidated total operating income of ₹130.66 Cr for FY26, against ₹101.38 Cr, PBILDT of ₹31.56 Cr (24.15%) and profit after tax of ₹21.68 Cr. JK Tyre gives it about 90% of its revenue, its agency notes. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202606120657_Matangi_Rubber_Limited.pdf\">CareEdge Ratings rationale, 30 Jun 2026</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1747
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The 4 companies with results grew Jul–Sep 2026 revenue 40.5% to ₹736 Cr; eight short answers from this report.",
+   "body_html": "<details><summary>What does the Rubber sub-industry make?</summary><p>Rubber materials and products other than tyres: synthetic rubber and latex, reclaimed and crumb rubber, rubber thread, belts and moulded parts. <span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">9,589</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p></details><details><summary>Are tyre makers in it?</summary><p>No. Tyre makers sit in the auto components industry. They are the customers of several companies here: Reliance Sibur Elastomers sells most of its butyl rubber to them, and JK Tyre gives Matangi Rubber about 90% of its revenue.</p></details><details><summary>How did the companies do in Jul–Sep 2026?</summary><p>The 4 with five quarters of results took in ₹736 Cr of revenue, up 40.5%, and ₹38 Cr of net profit attributable to shareholders, up 12.1%. Apcotex's revenue rose 48.2% to ₹499 Cr and its profit 37.7% to ₹34.8 Cr.</p></details><details><summary>What is synthetic rubber?</summary><p>Rubber made from oil-based chemicals, not tree latex. Its feedstock follows crude, which averaged $119.91 a barrel in October 2026.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">12.9</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> companies worth ₹100 Cr or more with four quarters of profit, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×. It describes the group; it is not a call on any company.</p></details><details><summary>Which large makers are not listed?</summary><p>Reliance Sibur Elastomers, 74.90% owned by Reliance Industries, reported ₹3,359 Cr of FY26 income; Eswar Rubber Products ₹161.52 Cr and Matangi Rubber ₹130.66 Cr.</p></details><details><summary>What duty protects Indian rubber makers?</summary><p>An anti-dumping duty on butyl rubber imports took effect in September 2024 and imports then fell sharply, CareEdge reports; a duty on halo-butyl rubber imports has been recommended by DGTR. Reliance Sibur's IIR plant ran at about 96% in FY25.</p></details><details><summary>Are foreign investors buying these shares?</summary><p>NSDL reports flows for the whole Capital Goods sector only: foreign investors sold a net ₹13,672 Cr over the six fortnights from 16–30 Sep to 1–15 Dec 2026.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 309
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms used in this report, from synthetic latex and butyl rubber to anti-dumping duty and P/E, each in one line.",
+   "body_html": "<dl><dt>Synthetic rubber</dt><dd>Rubber made from oil-based chemicals rather than the latex of rubber trees.</dd><dt>Synthetic latex</dt><dd>A liquid form of synthetic rubber used to coat paper and carpets and to make gloves.</dd><dt>Butyl rubber (IIR) and halo-butyl rubber (HIIR)</dt><dd>Airtight synthetic rubbers used for tyre inner liners and tubes.</dd><dt>Reclaimed rubber</dt><dd>Rubber recovered from scrap tyres and tubes and made usable again.</dd><dt>Crumb rubber</dt><dd>Scrap tyres ground into granules, used in roads, mats and new rubber goods.</dd><dt>End-of-life tyre (ELT)</dt><dd>A tyre that can no longer be used on a vehicle and goes for recycling.</dd><dt>Anti-dumping duty</dt><dd>An extra import duty on goods sold into India below their normal price, set after a trade remedies inquiry.</dd><dt>Spread</dt><dd>The product's price minus the cost of its feedstock.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>PBILDT</dt><dd>Profit before interest, lease rentals, depreciation and tax: the rating agencies' word for EBITDA.</dd><dt>P/E (price to earnings)</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Return on equity (ROE)</dt><dd>Net profit as a share of shareholders' equity.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 183
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed Rubber companies to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, results to Jul–Sep 2026; official figures from PPAC and MoSPI; unlisted figures from three CareEdge rationales.",
+   "body_html": "<p class=\"kd-gap\"><b>Companies not in the medians.</b> 8 companies worth ₹100 Cr or more have no four quarters of results stored in FinLit's data on 21 Dec 2026: Pix Transmissions Ltd, Tinna Rubber &amp; Infrastructure Ltd, GRP Ltd, Gayatri Rubbers &amp; Chemicals Ltd, Rubfila International Ltd, Ameenji Rubber Ltd, Horizon Reclaim (India) Ltd, Elgi Rubber Company Ltd. Companies without four stored quarters are left out of the P/E medians and the quarter sums, and they return when FinLit stores their results again.</p><p class=\"kd-gap\">A further 3 companies worth less than ₹100 Cr, or with no market value in FinLit's data, also have no four quarters of results stored: Lead Reclaim &amp; Rubber Products Ltd, Pentagon Rubber Ltd, Defrail Technologies Ltd.</p><p><b>What the figures cover.</b> This report covers the companies that FinLit's classification table (NSE Indices, July 2023) places in the Rubber basic industry of the Industrial Products industry: <span class=\"lv\" data-lv=\"a:companies:0\">15</span> listed companies on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit's Quick view of 11 Dec 2026 counted 14; the fact file of 21 Dec 2026 holds 15. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, 12 in FinLit's data of 21 Dec 2026; each median is over those with the figure (P/E: the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">4</span> with a profit over the last four quarters in FinLit's results data; one-year return: the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">11</span> with a price record). Ratios such as ROE, ROCE, trailing operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing-year figures. No company here sits inside another's results on FinLit's overlap list, none is listed twice and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is operating profit as a share of revenue. No company here is a bank. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. The rating rationales' figures are on each company's own basis: total operating income, PBILDT and profit after tax, standalone unless marked consolidated, audited or unaudited as marked.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Harrisons Malayalam the two differ by 3.6%, and this report quotes only FinLit's own.</p><h4>Results, KPIs and unlisted players</h4><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026, and the quarter's sums add the own lines of the 4 companies with all five quarters in FinLit's data of 21 Dec 2026. FinLit's stored results for the other companies were not refreshed in this build; the Jul–Sep 2026 figures of Apcotex (as reported on 28 Oct 2026), Tinna, GRP and Rubfila are quoted from FinLit's Quick view of 11 Dec 2026 and only Apcotex's also appear in the sums. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier. The official figures (PPAC's crude basket, MoSPI's IIP, the Ministry of Commerce's exports), the policy names and the dates ahead are from that Quick view, which cites those sources. Business descriptions come from the Quick view and CareEdge's rationales on Tinna (9 Oct 2026), Pix Transmissions (4 Mar 2026) and Harrisons Malayalam (17 Feb 2026); where they say nothing, this report says so.</p><p><b>Ownership and flows.</b> Shareholding is each company's quarterly filing with the exchanges, as stored by FinLit, for 30 Jun and 30 Sep 2026; weighted figures use market values of 21 Dec 2026 over the 4 companies with both quarters. Mutual funds alone are not in FinLit's data yet, so the domestic institutions' total is shown. Foreign portfolio flows are NSDL's fortnightly figures for the whole Capital Goods sector.</p><p><b>KPIs.</b> FinLit's KPI registry does not cover Rubber yet (the registry's task, UPGRADE-PLAN layer L1a), so the KPI table in Balance sheet and quality marks each KPI as not read yet; none is shown as zero.</p><h4>The unlisted figures</h4><p><b>Unlisted players.</b> Figures for the three unlisted makers are from their published credit rating rationales by CareEdge Ratings, a SEBI-registered rating agency, each with its period, quote and page in FinLit's checked file, read on 22 Dec 2026 (IST) with plain requests: Reliance Sibur Elastomers (18 Dec 2026, standalone), Eswar Rubber Products (26 Nov 2026) and Matangi Rubber (30 Jun 2026, consolidated). CareEdge places Eswar and Matangi in the Rubber basic industry and Reliance Sibur Elastomers under petrochemicals; this report reads it here because it makes synthetic rubber, as Apcotex does. Reliance Sibur Elastomers is 74.90% owned by the listed Reliance Industries, so its results sit inside Reliance's group and it is kept out of every sum. All are reported figures, never estimates. Unlisted companies have no share price, so no market value, P/E or return is given. Azam Rubber Products and P.P. Rubber Products, footwear makers with CareEdge rationales, are not rubber material makers and are left out; Innova Rubbers and Exel Rubber are placed by CareEdge in auto components.</p><p>For the industry around this sub-industry, see the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products\">Industrial Products industry report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in\">PPAC</a>: Indian crude basket for October 2026, as carried in FinLit's Quick view of 11 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">MoSPI</a>: IIP for October 2026, as carried in FinLit's Quick view of 11 Dec 2026</li><li>Ministry of Commerce: India's goods exports for October 2026, as carried in FinLit's Quick view of 11 Dec 2026</li><li>Rubber Board, the Ministry of Commerce and the Bureau of Indian Standards: natural rubber policy, imports and anti-dumping, product standards, named in FinLit's Quick view of 11 Dec 2026 without dates (Dec 2026)</li><li>Apcotex Industries: results for Jul–Sep 2026, 28 Oct 2026, as carried in FinLit's Quick view of 11 Dec 2026</li><li>Ministry of Finance: Union Budget of 1 Feb 2027</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202612180508_Reliance%20Sibur%20Elastomers%20Private%20Limited.pdf\">CareEdge Ratings, Reliance Sibur Elastomers</a>: press release of 18 Dec 2026 (also the IIR anti-dumping duty of September 2024)</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202611141128_Eswar_Rubber_Products_Private_Limited.pdf\">CareEdge Ratings, Eswar Rubber Products</a>: press release of 26 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202606120657_Matangi_Rubber_Limited.pdf\">CareEdge Ratings, Matangi Rubber</a>: press release of 30 Jun 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202610121022_Tinna_Rubber_%26_Infrastructure_Limited.pdf\">CareEdge Ratings, Tinna Rubber &amp; Infrastructure</a>: press release of 9 Oct 2026 (business description)</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202603120306_PIX_Transmissions_Limited.pdf\">CareEdge Ratings, Pix Transmissions</a>: press release of 4 Mar 2026 (business description)</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202602130205_Harrisons_Malayalam_Limited.pdf\">CareEdge Ratings, Harrisons Malayalam</a>: press release of 17 Feb 2026 (business description)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: fortnightly sector-wise FPI investment, 1–15 Dec 2026 and earlier fortnights</li><li>FinLit company data: market values and ratios of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Jun and 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's file counts all rubber product makers or the share of organised companies; the Rubber Board's figures on natural rubber are not in FinLit's file, so no share is given</li><li><b>Market size and growth</b>: FinLit's file holds no official figure for the size of India's market for synthetic rubber, latex, reclaimed rubber or rubber products with its date; the Rubber Board's and the ministries' figures wait for the fact builder</li><li><b>Energy, labour and logistics</b>: FinLit's file holds no power, fuel, freight or staff cost for these companies, and the rating rationales read give none with a figure; the costs wait for the companies' filings in the fact builder</li><li><b>Unit economics</b>: FinLit's file holds no revenue or profit per tonne for the listed or unlisted makers, and the report works out none itself from capacity and revenue; it waits for volumes and realisation from filings in the KPI registry, UPGRADE-PLAN layer L1a</li><li><b>Capital spending</b>: FinLit's file holds no cash-flow lines for the listed companies, and the rating rationales read give no capital spending figure for the unlisted makers; Tinna's new plants abroad are named without an amount, so capital spending waits for filings</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10</li><li><b>Government schemes</b>: FinLit's file names no central scheme that pays rubber product makers, with an official page and date; the Rubber Board's support for growers is not in FinLit's file, so none is claimed</li><li><b>ESG operating measures</b>: FinLit does not yet hold BRSR operating measures (emissions intensity, green power share, water, waste, safety) for these companies with their year; they wait for the BRSR step</li><li><b>The sub-industry's own measures</b>: FinLit's KPI registry has no list for the capital goods family yet (order inflow, order book, book-to-bill, execution), and rubber makers' volumes and spreads are not read either; they come with the registry (UPGRADE-PLAN layer L1a)</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry has no list for this family yet, so the table of each listed company's KPIs over five quarters cannot be filled; the report's KPI table marks each KPI not read yet, never zero</li><li><b>Named mid-size companies</b>: The sub-industry has 15 listed companies in FinLit's data of 21 Dec 2026, and every one of them has its own snapshot, so there is no company beyond the top 15 to name</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1633
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "makes synthetic rubber and synthetic latex used in paper, carpets, tyre cord, construction and gloves"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Two chains meet here"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "one row of 15 companies adds up to the whole group"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "inside the Industrial Products industry of the Capital Goods sector"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Reliance Sibur Elastomers has 1,20,000 tonnes a year of butyl rubber (IIR) capacity and 60,000 tonnes"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "about 90% of Matangi Rubber's revenue comes from JK Tyre"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Eswar exported around 50% of its FY26 revenue"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its revenue was ₹124.9 Cr in Apr–Jun 2026 against ₹147.1 Cr in Jan–Mar"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Apcotex's margin fell from 14.7% in FY23 to 9.0% in FY25"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Elastomers' IIR plant has 1,20,000 tonnes a year and ran at about 96% in FY25"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the Indian crude basket averaged $119.91 a barrel in October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "PBILDT margin ranged from 4.4% to 7.09% in the four years to FY26"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: Apcotex Industries, Jul–Sep 2026"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Apcotex's yearly operating margin was 14.6% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Eswar's working capital cycle was 87 days in FY26"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The median debt to equity is 0.3 times across the 12 companies"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they took in ₹736 Cr of revenue in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "8.6% in Jul–Sep 2025, 10.8% in Oct–Dec 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "net profit grew at 2, fell at 2 and 1 ended the quarter in a loss"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Apcotex said its 48.2% growth came from recovering exports and"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Pix Transmissions' trailing operating margin, 28.0%, is the widest"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue of ₹1 Cr in FY24, ₹62 Cr in FY25 and"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "In Jul–Sep 2026 Apcotex earned ₹498.9 Cr of the 4 companies' ₹736 Cr"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "has an Oman subsidiary acquired in March 2023"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 57.83% of those 4 at 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Reliance Sibur Elastomers reported ₹3,359 Cr of total operating income for FY26"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "An anti-dumping duty on imports of butyl rubber (IIR) took effect in September 2024"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "which ran at about 58% in FY25"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Crude averaged $119.91 a barrel in October 2026, nearly double a year earlier"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Eswar, which exports around"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Apcotex trades at"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a price record rose and"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "₹13,672 Cr over the six fortnights from 16–30 Sep"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "has added tyre pyrolysis oil from FY27"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "earns from extended producer responsibility (EPR) credits under the waste tyre"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Elgi Rubber carries debt of 1.92 times equity"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Eswar's reclaimed rubber plants have 30,000 tonnes a year"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "took in ₹736 Cr of revenue"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's file counts all rubber product makers or the share of organised companies; the Rubber Board's figures on natural rubber are not in FinLit's file, so no share is given"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure for the size of India's market for synthetic rubber, latex, reclaimed rubber or rubber products with its date; the Rubber Board's and the ministries' figures wait for the fact builder"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no power, fuel, freight or staff cost for these companies, and the rating rationales read give none with a figure; the costs wait for the companies' filings in the fact builder"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no revenue or profit per tonne for the listed or unlisted makers, and the report works out none itself from capacity and revenue; it waits for volumes and realisation from filings in the KPI registry, UPGRADE-PLAN layer L1a"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no cash-flow lines for the listed companies, and the rating rationales read give no capital spending figure for the unlisted makers; Tinna's new plants abroad are named without an amount, so capital spending waits for filings"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file names no central scheme that pays rubber product makers, with an official page and date; the Rubber Board's support for growers is not in FinLit's file, so none is claimed"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold BRSR operating measures (emissions intensity, green power share, water, waste, safety) for these companies with their year; they wait for the BRSR step"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry has no list for the capital goods family yet (order inflow, order book, book-to-bill, execution), and rubber makers' volumes and spreads are not read either; they come with the registry (UPGRADE-PLAN layer L1a)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry has no list for this family yet, so the table of each listed company's KPIs over five quarters cannot be filled; the report's KPI table marks each KPI not read yet, never zero"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 15 listed companies in FinLit's data of 21 Dec 2026, and every one of them has its own snapshot, so there is no company beyond the top 15 to name"
+  }
+ }
+}
