@@ -262,10 +262,14 @@ class Audit:
             for alt in ("https://www.finlitventures.com/", "http://finlitventures.com/", "https://app.finlitventures.com/"):
                 st, loc = await self.status(c, alt)
                 f.setdefault("hosts", {})[alt] = [st, loc]
-                if alt.startswith("https://app.") and st == 200:
-                    self.flag("low", "hosts", "app.finlitventures.com serves full copies (200) instead of a 301 to the main site")
-                elif not alt.startswith("https://app.") and st not in (301, 308):
-                    self.flag("high", "hosts", f"{alt} answers {st}, not a permanent redirect")
+                # every alternative host, the app host too since task #706 (18 Dec 2026), must answer a page with a permanent redirect to the main site
+                if st not in (301, 308) or not str(loc or "").startswith("https://finlitventures.com/"):
+                    self.flag("high", "hosts", f"{alt} answers {st} ({loc or 'no Location'}), not a permanent redirect to https://finlitventures.com/")
+            # ...while the app host keeps answering /api itself: the browser extension may still call it there (task #706)
+            st, loc = await self.status(c, "https://app.finlitventures.com/api/health")
+            f["hosts"]["https://app.finlitventures.com/api/health"] = [st, loc]
+            if st != 200:
+                self.flag("high", "hosts", f"https://app.finlitventures.com/api/health answers {st} ({loc or 'no Location'}): the extension's API calls there break")
         self.findings["files"] = f
         return locs
 

@@ -174,7 +174,7 @@ async def test_the_server_answers_each_kind_of_address_correctly(site):
     assert (await site.get("/glossary/52-week-high-and-low")).status_code == 200 and (await site.get("/glossary/not-a-term")).status_code == 404
     acct = await site.get("/account/profile")
     assert acct.status_code == 200 and acct.headers["x-robots-tag"].startswith("noindex") and 'content="noindex, nofollow"' in acct.text
-    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "no-cache"
+    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "public, max-age=0, s-maxage=300, must-revalidate"   # task #673
 
 
 async def test_the_sitemap_and_api_404(site):

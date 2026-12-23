@@ -5,11 +5,14 @@ import { CoLogo } from "../components/CoLogo";
 import { Link, Navigate, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { useSearchIndex } from "../lib/api";
+import { useKeptText } from "../components/KeptText";
+import { quickDelay, quickRetry } from "../lib/retryRules";
 import { useDocTitle } from "../lib/title";
 import "../styles/glossary.css";
 import "../styles/companies.css";
 import { capFirst } from "../lib/dots";
 
+const REPEAT = { retry: quickRetry(3), retryDelay: quickDelay };
 const KEYS = [..."abcdefghijklmnopqrstuvwxyz", "0-9"];
 /** The directory page a name belongs on: its first letter or digit (the server uses the same rule). */
 const letterOf = (name: string) => { for (const ch of name) { if (/[A-Za-z0-9]/.test(ch)) { const c = ch.toLowerCase(); return c >= "a" && c <= "z" ? c : "0-9"; } } return "0-9"; };
@@ -17,7 +20,8 @@ const letterOf = (name: string) => { for (const ch of name) { if (/[A-Za-z0-9]/.
 /** /companies and /companies/<letter>: every listed company, A to Z, each a link to its report. The server writes the same list into the page for search engines. */
 export function CompaniesPage() {
   const { letter } = useParams();
-  const idx = useSearchIndex(true);
+  const idx = useSearchIndex(true, REPEAT);
+  const kept = useKeptText(idx, "these companies");   // task #922: the server's own list until the data is in
   const groups = useMemo(() => {
     const g: Record<string, { symbol: string; name: string; sector: string }[]> = Object.fromEntries(KEYS.map((k) => [k, []]));
     (idx.data?.rows ?? []).forEach((r, i) => { if (/-RE\d*$/i.test(r[0])) return;   // task #917: a rights entitlement is not a company (screener/trading.py)
@@ -33,10 +37,11 @@ export function CompaniesPage() {
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
   const shown = needle ? rows.filter((r) => (r.name + " " + r.symbol + " " + r.sector).toLowerCase().includes(needle)) : rows;
-  useDocTitle(one ? `Indian companies starting with ${one.toUpperCase()}` : "All listed Indian companies, A to Z",
+  useDocTitle(kept.title ?? (one ? `Indian companies starting with ${one.toUpperCase()}` : "All listed Indian companies, A to Z"),
     one ? `${rows.length} listed Indian companies whose names start with ${one.toUpperCase()}, with their sectors. Open any to see its statements, ratios, peers and ownership.`
       : `Browse all ${total ? total.toLocaleString("en-IN") + " " : ""}listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership.`);
   if (letter && !KEYS.includes(one ?? "")) return <Navigate to="/companies" replace />;
+  if (kept.view) return kept.view;
   return (
     <>
       <PageHeader wrap title={one ? `Companies starting with ${one.toUpperCase()}` : "Listed companies, A to Z"} art="report" links={["/research", "/screener", "/glossary"]}

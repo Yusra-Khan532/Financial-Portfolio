@@ -1,4 +1,5 @@
 import { Suspense, useState } from "react";
+import { ProviderPageNote } from "./components/ProviderMark";   // task #923
 import { PageLoading } from "./components/LogoLoader";
 import { lazyPage as lazy } from "./lib/resilience";
 import { Navigate, Route, Routes } from "react-router";
@@ -8,6 +9,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
@@ -54,7 +56,7 @@ const TradingLabPage = lazy(() => import("./pages/TradingLab").then((m) => ({ de
 const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ default: m.OrderFlowPage })));
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
-const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const GlossaryPage = lazy(() => Promise.all([import("./pages/Glossary"), primeGlossary(window.location.pathname)]).then(([m]) => ({ default: m.GlossaryPage })));   // S6: with its term (or the whole Glossary), side by side
 const FilingPage = lazy(() => import("./pages/FilingPage").then((m) => ({ default: m.FilingPage })));   // task #840 (D7): a filing page from an answer's figure
 const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
@@ -167,7 +169,7 @@ export default function App() {
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
             {/* task #283: the Basic stock screener is retired with its score; an old link (any query string) opens the Advanced stock screener. The server answers 301 too (finlit/seo.py REDIRECTS). */}
             <Route path="score-screener" element={<Navigate to="/advanced-score-screener" replace />} />
-            <Route path="advanced-score-screener" element={<AdvancedScoreScreener />} />
+            <Route path="advanced-score-screener" element={<><ProviderPageNote wrap /><AdvancedScoreScreener /></>} />{/* task #923 */}
             {/* task #394 re-check (28 Nov): "/screener/advanced" (typed in the founder's check) opens the Advanced stock screener, not "page not found" */}
             <Route path="screener/advanced" element={<Navigate to="/advanced-score-screener" replace />} />
             <Route path="premium" element={<PremiumHub />} />

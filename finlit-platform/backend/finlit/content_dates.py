@@ -4,18 +4,19 @@ Glossary terms (normalize/glossary_data.json), the F&O Academy's lessons and too
 (data/tracked_investors.json) are written in the repository, not stored in the database. data/content_dates.json records, for each such page, a digest
 of its own entry and the day that entry last changed (first filled from the git history of those files, backend/scripts/content_dates.py).
 
-An entry whose text changed after the file was last brought up to date no longer matches its digest. It is dated by the day the running build was made
-(the website's version.json), which is when its new text went live; never by "today". Bringing the file up to date (the script) keeps that day.
-Nothing here fails a build: a stale file only means some pages carry their build's day until the script is run again.
+An entry whose text changed after the file was last brought up to date no longer matches its digest: the day it changed is not known here, so the page
+has no date (the sitemap then leaves `lastmod` out) until the script is run again. Never "today" and never the build's day: every deploy would move
+that on, and a page would say it changed when only the site was built again.
+Nothing here fails a build or a test: a stale file only means some pages carry no day, and stale() names them.
 """
 from __future__ import annotations
 
 import hashlib
 import json
-from datetime import date, datetime
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 DATES_FILE = Path(__file__).parent / "data" / "content_dates.json"
 GLOSSARY_FILE = Path(__file__).parent / "normalize" / "glossary_data.json"
@@ -54,22 +55,16 @@ def _recorded() -> Dict[str, Any]:
         return {}
 
 
-def build_day(dist: Optional[str]) -> Optional[date]:
-    """The day the website build being served was made (version.json's builtAt), or None when there is no build (tests, the API alone)."""
-    if not dist:
-        return None
-    try:
-        built = json.loads((Path(dist) / "version.json").read_text(encoding="utf-8"))["builtAt"]
-        return datetime.fromisoformat(str(built).replace("Z", "+00:00")).date()
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
-
-
-def dated(built: Optional[date]) -> Dict[str, Optional[date]]:
-    """Each repository-written page's last change: the recorded day while its digest matches, else the build's day (None without a build)."""
+def dated() -> Dict[str, Optional[date]]:
+    """Each repository-written page's last change: the recorded day while its digest matches, else None (not known)."""
     rec = _recorded()
     out: Dict[str, Optional[date]] = {}
     for path, d in _current().items():
         r = rec.get(path)
-        out[path] = date.fromisoformat(r[0]) if isinstance(r, list) and len(r) == 2 and r[1] == d else built
+        out[path] = date.fromisoformat(r[0]) if isinstance(r, list) and len(r) == 2 and r[1] == d else None
     return out
+
+
+def stale() -> List[str]:
+    """The pages whose text changed (or that are new) since the file was brought up to date: python scripts/content_dates.py dates them."""
+    return [p for p, d in dated().items() if d is None]

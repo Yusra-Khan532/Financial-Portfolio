@@ -1,0 +1,8 @@
+/* S6 (task #666): the rupee sign from its own 1.4 KB file (scripts/make-rupee-font.py), not from Inter's 85 KB latin-ext file, which nearly every page
+   fetched for this one character. The same glyph and weights. After the font's own sheet in main.tsx: the last face that covers a character draws it.
+   lib/interAlias.ts does the same for the name "Inter". */
+@font-face {
+  font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("../fonts/inter-rupee-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20B9;
+}

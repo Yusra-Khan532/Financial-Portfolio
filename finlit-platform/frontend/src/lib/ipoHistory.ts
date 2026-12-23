@@ -1,7 +1,8 @@
 // Every IPO on record (the all-IPOs table) and one IPO in full (the IPO report): types, data hooks, and the table's filtering, sorting and summary.
 // Arithmetic only; describes, never advises.
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "./api";
+import { apiGet, type ApiError } from "./api";
+import { quickDelay, quickRetry } from "./retryRules";
 import { gRange, shortName, type GRangeKey } from "./ipoCalendar";
 import type { Ipo } from "./ipo";
 
@@ -194,4 +195,4 @@ export type IpoRecord = IpoRow & {
   gmpHistory: { t: string; gmp: number }[];
 };
 export const useIpoRecord = (id: number) =>
-  useQuery({ queryKey: ["ipo-record", id], queryFn: () => apiGet<IpoRecord>(`/api/ipos/record/${id}`), staleTime: 600_000, retry: 1, enabled: Number.isInteger(id) && id > 0 });
+  useQuery<IpoRecord, ApiError>({ queryKey: ["ipo-record", id], queryFn: () => apiGet<IpoRecord>(`/api/ipos/record/${id}`), staleTime: 600_000, retry: quickRetry(1), retryDelay: quickDelay, enabled: Number.isInteger(id) && id > 0 });

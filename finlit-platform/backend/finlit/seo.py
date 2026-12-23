@@ -1572,7 +1572,7 @@ def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date)
     lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
     lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
     lead += ("<h2>Download and reuse</h2>"
-             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv" rel="nofollow">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
              f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
              "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
              "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
@@ -1935,7 +1935,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
     sym = r.get("symbol")
     if r.get("companyPage") and sym:
-        u = f"/stocks/{quote(str(sym), safe='')}"
+        u = f"/stocks/{quote(str(sym), safe='&')}"      # M&M: the "&" as the company's own address, the sitemap and the other links write it
         own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
         used.append(u)
     board = "sme-ipo" if str(r.get("board") or "").lower() == "sme" else "mainboard-ipo"
@@ -2360,6 +2360,8 @@ def inject(index_html: str, r: Rendered) -> str:
 # F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), v5
 # since task #917 left out the rights entitlements and added the fund houses and the IPO years, so a copy made before them is never served.
 SITEMAP_KEY = "seo:sitemap:v5"
+SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
+SITEMAP_BEFORE_KEY = "seo:sitemap:v4:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:
@@ -2386,11 +2388,15 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
     without it, the recorded days only."""
     from . import content_dates
     from .blog_articles import ARTICLES as BLOG
-    written = content_dates.dated(None) if written is None else written
+    written = content_dates.dated() if written is None else written
+
+    def own(prefix: str) -> List[Optional[date]]:   # one page of the list changed on a day not known: then so did the hub, and it has no day either
+        days = [d for p, d in written.items() if p.startswith(prefix)]
+        return [] if None in days else days
+
     # a hub that is a list of dated pages changed when the newest of them did; every other public page's day is not known, so it has none
     hubs = {"news/journal": [d for _, d in journal], "learn": [d for _, d in learn], "blog": [_day(a["date"]) for a in BLOG],
-            "glossary": [d for p, d in written.items() if p.startswith("glossary/")],
-            "learn/fno-academy": [d for p, d in written.items() if p.startswith("learn/fno-academy/")]}
+            "glossary": own("glossary/"), "learn/fno-academy": own("learn/fno-academy/")}
     hub_day = {p: max((d for d in days if d and d <= today), default=None) for p, days in hubs.items()}
     seen = set()
     rows: List[Tuple[str, str, Optional[date]]] = []
@@ -2423,7 +2429,7 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
     for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools, dated by their own text (#664)
         add(f"learn/fno-academy/{slug}", written.get(f"learn/fno-academy/{slug}"), "monthly", "0.6")
-    for x in learning_paths():                        # task #786: each learning path (the hub is in PUBLIC); its day is not recorded, so none
+    for x in learning_paths():                        # task #786: each learning path (the hub is in PUBLIC); its day is not recorded, so no date (#664)
         add(f"learn/paths/{x['slug']}", None, "monthly", "0.7")
     for key in tracked_keys():                        # task #662: the investors FinLit's editors track, dated by their own entry (#664)
         add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
@@ -2472,12 +2478,27 @@ def sitemap_set(base: str, rows: List[Tuple[str, str, Optional[date]]]) -> Dict[
     return out
 
 
+# What the crawler pages keep in this process, oldest first. Task #920: past PAGE_LIMIT the entries whose time is over go first, then the oldest,
+# down to nine tenths of it. Before, everything went at once, so one crawl of the 5,849 companies kept emptying it, the company list with it.
+# PINNED entries (the one company list) are never dropped to make room and do not count; like every entry, they still end with their own time.
+PAGE_LIMIT = 4000
+PINNED = ("dir:all",)
 _cache: Dict[str, Tuple[float, Optional[Tuple[str, Optional[str]]]]] = {}
 
 
+def _make_room() -> None:
+    now, keep = time.monotonic(), PAGE_LIMIT * 9 // 10
+    for k in [k for k, (until, _) in _cache.items() if until <= now]:
+        del _cache[k]
+    loose = [k for k in _cache if k not in PINNED]
+    for k in loose[:max(0, len(loose) - keep)]:
+        del _cache[k]
+
+
 def remember(symbol: str, value: Optional[Tuple[str, Optional[str]]], ttl: float = 600.0) -> None:
-    if len(_cache) > 4000:
-        _cache.clear()
+    _cache.pop(symbol, None)        # kept again: it moves to the young end
+    if symbol not in PINNED and len(_cache) - sum(k in _cache for k in PINNED) >= PAGE_LIMIT:
+        _make_room()
     _cache[symbol] = (time.monotonic() + ttl, value)
 
 
