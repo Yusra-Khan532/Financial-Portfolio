@@ -14,7 +14,7 @@ import { visits, type Visit } from "../../lib/recentVisits";
 import { etfGet, type EtfList } from "../../lib/etf";
 import { todayIST } from "../../lib/globalSearch";
 import {
-  CAP_OPTIONS, GROUP_NAME, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, lastSession, movingMost, moversTitle, norm, passesStock,
+  CAP_OPTIONS, GROUP_NAME, NO_SCORE, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, lastSession, movingMost, moversTitle, norm, passesStock,
   ratingKey, remember, runSearch, sortStocks, statusLine, stockFilterCount, toneWord, tries, type Ent, type FundE, type LearnE,
   type RatingKey, type StockFilter, type StockSort, type TabKey,
 } from "../../lib/searchPanel";
@@ -81,6 +81,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const gold = useGold();
   const auth = useAuthMaybe();
   const locked: Locked = gold ? null : auth?.user ? "member" : "visitor";
+  const free = auth?.showcase, lockOf = (sym: string): Locked => (free?.includes(sym) ? null : locked);   // task #879: the example company's score is open to everyone
   const D = useGspData(open, q, tab, fundF, etfCat);
   const wl = useWatchlist();
   const fw = useFundWishlist();
@@ -256,7 +257,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
 
   /* ---------------- the pieces */
   const ctx: PreviewCtx = {
-    today, pricesAt: D.pricesAt, locked, detail: !!cur && detail === cur.id, uni: (s) => D.uniBy.get(s), stock: (s) => bySym.get(s), starred, onStar, onFill: fill,
+    today, pricesAt: D.pricesAt, locked, lockOf, detail: !!cur && detail === cur.id, uni: (s) => D.uniBy.get(s), stock: (s) => bySym.get(s), starred, onStar, onFill: fill,
     indices: D.indices, news: R.news.length ? R.news.map((x) => x.o) : D.newsLatest, pages: PAGES_E, docs: D.docs,
   };
   let i = -1;
@@ -278,7 +279,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const { idx, isAct, attrs } = rowProps(o);
     const base = `gsp-row${isAct ? " act" : ""}`;
     if (o.k === "stock") {
-      const al = !locked && o.st != null ? `, short-term ${trendWord(o.st)}, long-term ${trendWord(o.lt)}` : "";
+      const locked = lockOf(o.sym), al = !locked && o.st != null ? `, short-term ${trendWord(o.st)}, long-term ${trendWord(o.lt)}` : "";
       const rk = ratingKey(o.prism, o.label);
       const label = `${o.name}, ${inr(o.price)}, ${pct(o.chg)} today${!locked && o.prism != null && rk ? `, Prism Fundamental ${Math.round(o.prism)} ${RATING_WORD[rk]}` : ""}${o.held ? ", you own it" : ""}${al}`;
       return (
@@ -287,7 +288,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
           <span className="gsp-m"><span className="gsp-t"><span className="nm" title={o.name}><Hl text={o.name} toks={toks} /></span>{o.held && <span className="mine">Yours</span>}</span>
             <span className="gsp-s gsp-s1">{o.industry || o.sector || "—"} · {o.bse ? "BSE" : <HlSym sym={o.sym} toks={toks} />}</span></span>
           <span className="gsp-px num"><b>{inr(o.price)}</b><span className={dir(o.chg)}>{pct(o.chg)}</span></span>
-          <ScoreCell v={o.prism} label={o.label} locked={locked} />
+          <ScoreCell v={o.prism} label={o.label} none={NO_SCORE[o.score === "rated" ? "error" : o.score].cell} locked={locked} />
           <TrendCell v={o.st} which="st" locked={locked} />
           <TrendCell v={o.lt} which="lt" locked={locked} />
           {star(o)}
@@ -347,7 +348,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const at = seenAt.get(o.id);
     let lg: React.ReactNode, sub = "", px = "", chg: number | null = null, mid: React.ReactNode = null, score: React.ReactNode = null;
     if (o.k === "stock") {
-      const u = D.uniBy.get(o.sym);
+      const u = D.uniBy.get(o.sym), locked = lockOf(o.sym);
       lg = <Logo name={o.name} src={o.logo} size="sm" />; sub = o.industry || o.sector; px = inr(o.price); chg = o.chg;
       mid = !locked && o.st != null ? <><span className="rv-r">ST <b className={trendCls(scoreBand(o.st))}>{trendWord(o.st)}</b></span><span className="rv-r">LT <b className={o.lt == null ? "flat" : trendCls(scoreBand(o.lt))}>{trendWord(o.lt)}</b></span></>
         : <span className="rv-r">1Y <b className={dir(u?.return_1y)}>{pct(u?.return_1y, 1)}</b></span>;
