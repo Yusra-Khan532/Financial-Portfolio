@@ -454,6 +454,40 @@ SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)
 ))
 UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's group D): what FinLit does not keep at all, checked against its tables,
+# tools and Learn docs (ask/coverage.FAMILIES and the 59 FinLit AI tools), each said by name in place of the general "does not hold a figure"
+# line, so the member learns what is missing and that nothing was guessed. Only what was checked is here: F&O build-up (the Trading Lab's
+# Order Flow), bulk and block deals, index and rupee series and the Global Desk's stories ARE kept and are not listed.
+NOT_KEPT: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((group, what, re.compile(p, re.I)) for group, what, p in (
+    ("estimates", "analysts' estimates, consensus forecasts or target prices",
+     r"\banalysts?\b[^.?]{0,80}\b(?:cover\w*|estimates?|targets?|ratings?)\b|\bconsensus (?:estimates?|forecasts?)\b|\btarget prices?\b|"
+     r"\brange of estimates\b"),
+    ("global indicators", "outside nowcasts such as the Atlanta Fed's GDPNow", r"\bgdpnow\b|\bnowcasts?\b"),
+    ("private deals", "startup and venture funding records (funding rounds, unicorn counts, exits)",
+     r"\bunicorns?\b|\bventure (?:capital|funding)\b|\bstartup funding\b|\bfirst funding\b|\bfunding rounds?\b"),
+    ("private deals", "a list of private equity deals", r"\b(?:largest|biggest|top) (?:pe|private equity) deals?\b|\b(?:pe|private equity|buyout) deals\b"),
+    ("single facts", "freight-rate or shipping-time series", r"\bfreight(?:[- ]rates?)?\b|\bshipping (?:times|costs|rates)\b|\bcontainer rates?\b"),
+    ("single facts", "cement demand split by end use (housing, infrastructure, industry) or India's total cement tonnage; the listed makers' own "
+     "sales volumes, where FinLit holds them, are those companies' volumes, not the market's",
+     r"\bcement\b[^?]{0,80}\bend[- ]uses?\b|\bcement demand by\b"),
+))
+# every gap is bounded ([^?]{0,80}, never [^?]*): an unbounded gap before a word that may not follow is quadratic on a long question
+# a question about what a term means ("What is private equity, and how is it different from venture capital?", "Should I trust a target
+# price?") asks no figure, so it is never told a figure is not kept
+_CONCEPT_ASK = re.compile(r"^\s*(?:what (?:is|are) (?!the\b)(?:a |an )?[a-z' -]{2,40}(?:,|\?| and how)|should i\b|explain\b)|"
+                          r"\bwhat (?:does|do) [^?]{0,40}\bmean\b", re.I)
+NOT_KEPT_LINE = "FinLit does not keep {what}, so this is not answered from its data; nothing is guessed."
+
+
+def not_kept(question: str) -> Optional[str]:
+    """The line naming what FinLit does not keep that the question asks, or None (also for a question about what a term means). Pure:
+    tested."""
+    q = question or ""
+    if _CONCEPT_ASK.search(q):
+        return None
+    hit = next((what for _, what, rx in NOT_KEPT if rx.search(q)), None)
+    return NOT_KEPT_LINE.format(what=hit) if hit else None
+
 
 def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
@@ -503,7 +537,9 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
             links.append({"to": to, "label": p.title})
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
-    lines = [f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+    kept = not_kept(question)
+    lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
+             f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
@@ -1378,6 +1414,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
+            kept = not_kept(question)
+            if kept and not gap:
+                gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
             text = "\n".join(head + lines).strip()
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
@@ -1399,7 +1438,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
         text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
-        if hidden.get("gap"):                    # it said what FinLit holds nothing on: keep that, without "the nearest facts follow"
+        if hidden.get("gap") and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
             text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
         return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
     text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
