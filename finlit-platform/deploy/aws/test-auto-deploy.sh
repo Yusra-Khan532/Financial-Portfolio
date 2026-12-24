@@ -45,7 +45,7 @@ runs "Platform CI|completed|success" "Security|completed|success" "codeql|comple
 export DEPLOY_SH="$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" IMAGE_ID_CMD="cat $T/image" DISK_PCT_CMD="echo 40" CI_RUNS_CMD="echo \$CI_SHA > $T/ci.sha; if [ -f $T/ci-\$CI_SHA.json ]; then cat $T/ci-\$CI_SHA.json; else cat $T/ci.json; fi"
 # the host's readings for the handover gate (section 20): a calm host in every section, so each deploy goes at once
 printf 'MemTotal: 2000000 kB\nMemAvailable: 900000 kB\n' > "$T/meminfo"; printf 'some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.10 avg300=0.00 total=0\n' > "$T/psi"
-export HOST_SWAPIN_CMD="echo 0" HOST_MEMINFO="$T/meminfo" HOST_PSI="$T/psi" LONG_RUNNING_CMD="true" HANDOVER_RECHECK_S=0
+export HANDOVER_NOW_HM=1600 HOST_SWAPIN_CMD="echo 0" HOST_MEMINFO="$T/meminfo" HOST_PSI="$T/psi" LONG_RUNNING_CMD="true" HANDOVER_RECHECK_S=0
 export AUTO_DEPLOY_MIN_GAP_MIN=0                       # every section but 14 deploys back to back: the deploy slot (one deploy every N minutes) is off
 A="${AUTO_DEPLOY_SH:-$HERE/auto-deploy.sh}"           # AUTO_DEPLOY_SH=<another copy> runs these tests against it (an older version, say)
 mkdir -p "$FINLIT_HOME/state"; date +%s > "$FINLIT_HOME/state/last_daily_clean"   # today's daily cleaning is done, so the tests below only see what they ask for
@@ -381,7 +381,7 @@ runs "Platform CI|completed|success" "Security|completed|success"; rm -f "$T"/ci
 L="$FINLIT_HOME/logs/auto-deploy.log"; lines() { wc -l < "$L"; }; since() { tail -n +"$(( $1 + 1 ))" "$L"; }
 commit g1; reset; n=$(lines); FAKE_MODE=ok bash "$A" >/dev/null 2>&1
 ok "a calm host: deployed at once" "backup deploy" "$(calls)"
-ok "...saying what it read" "1" "$(since "$n" | grep -c 'the host is calm for the handover: swap-in 0/s (under 500), memory pressure full avg60 0.10% (under 3), MemAvailable 878 MB (at least 250), long jobs running: none')"
+ok "...saying what it read" "1" "$(since "$n" | grep -c 'the host is calm for the handover: swap-in 0/s (under 500), memory pressure full avg60 0.10% (under 3), MemAvailable 878 MB (at least 400), long jobs running: none')"
 printf '900\n120\n' > "$T/sw"; SW="x=\$(head -n 1 $T/sw); if [ -n \"\$x\" ]; then echo \$x; sed -i 1d $T/sw; else echo 0; fi"
 commit g2; reset; n=$(lines); HOST_SWAPIN_CMD="$SW" FAKE_MODE=ok bash "$A" >/dev/null 2>&1
 ok "swapping actively, then calm: it waits, then deploys" "backup deploy" "$(calls)"
@@ -407,4 +407,26 @@ commit g5; reset; LONG_RUNNING_CMD="exit 1" FAKE_MODE=ok bash "$A" >/dev/null 2>
 ok "the database cannot be asked about long jobs: decided on the host's memory alone" "backup deploy" "$(calls)"
 commit g6; reset; HOST_SWAPIN_CMD="echo 2154" HANDOVER_GATE=off FAKE_MODE=ok bash "$A" >/dev/null 2>&1
 ok "HANDOVER_GATE=off: no wait" "backup deploy" "$(calls)"
+# 21. room for a handover without a gap (24 Dec 2026, #720): under 400 MB the deploy is put off instead of starting and restarting the website in
+#     place; 250 is enough in the quiet window (21:30 to 23:00 IST) and once versions have waited 24 hours for room alone.
+ram() { printf 'MemAvailable: %s kB\n' "$(( $1 * 1024 ))" > "$T/meminfo_r"; }; RS="$FINLIT_HOME/state/room_since"
+gate() { HOST_MEMINFO="$T/meminfo_r" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" "$@" >/dev/null 2>&1; }
+rm -f "$RS"; commit h1; ram 397; reset; n=$(lines); gate
+ok "397 MB in the afternoon: put off, nothing started" "1 " "$(since "$n" | grep -c 'deferred: .*too little memory available; .*MemAvailable 397 MB (at least 400)') $(calls)"
+ok "...and the wait for room is noted" "yes" "$([ -s "$RS" ] && echo yes)"
+t1=$(cat "$RS"); sleep 1; gate; ok "...once, not anew at every check" "$t1" "$(cat "$RS")"
+ram 400; reset; gate; ok "400 MB: deployed" "backup deploy" "$(calls)"
+ok "...and the wait is over" "no" "$([ -e "$RS" ] && echo yes || echo no)"
+commit h2; ram 256; reset; HANDOVER_NOW_HM=2129 gate; ok "256 MB at 21:29 IST: put off" "" "$(calls)"
+reset; HANDOVER_NOW_HM=2130 gate; ok "256 MB at 21:30 IST, the quiet window: deployed" "backup deploy" "$(calls)"
+commit h3; reset; HANDOVER_NOW_HM=2300 gate; ok "256 MB at 23:00 IST: put off" "" "$(calls)"
+reset; HANDOVER_NOW_HM=0830 gate; ok "...and at 08:30 IST (a leading zero is no octal number)" "" "$(calls)"
+echo $(( $(date +%s) - 86000 )) > "$RS"; reset; gate; ok "after 23.9 hours of waiting: still put off" "" "$(calls)"
+echo $(( $(date +%s) - 86500 )) > "$RS"; reset; gate; ok "after 24 hours of waiting: 256 MB is enough" "backup deploy" "$(calls)"
+commit h4; ram 249; echo $(( $(date +%s) - 86500 )) > "$RS"; reset; HANDOVER_NOW_HM=2200 gate; ok "249 MB: put off at any time" "" "$(calls)"
+rm -f "$RS"; reset; LONG_RUNNING_CMD="echo ingest" gate; ok "a long job running too: put off, but the 24 hours do not start" "no" "$([ -e "$RS" ] && echo yes || echo no)"
+echo junk > "$RS"; ram 256; reset; gate; ok "an unreadable note of the wait counts as none" "" "$(calls)"
+reset; HANDOVER_ROOM_MB=250 gate; ok "HANDOVER_ROOM_MB=250: the gate as before" "backup deploy" "$(calls)"
+commit h5; ram 256; reset; HANDOVER_QUIET=junk HANDOVER_NOW_HM=1600 gate; ok "an unreadable quiet window reads as 2130-2300" "" "$(calls)"
+reset; gate force; ok "force: deployed whatever is free" "backup deploy" "$(calls | sed 's/ jobs$//')"
 exit $fail

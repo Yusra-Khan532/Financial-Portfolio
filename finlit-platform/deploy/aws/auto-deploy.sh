@@ -441,7 +441,7 @@ rm -f "$STATE/deploy_wait_note" "$STATE/deploy_now" "$STATE/jobs_note"   # deplo
 # has changed yet: no checkout moved, no image tagged, no slot taken), the deploy waits for a calm host, read on the host itself:
 #   pages read back from swap (/proc/vmstat pswpin) over HANDOVER_SWAPIN_WINDOW_S (60) s under HANDOVER_SWAPIN_MAX (500) a second;
 #   memory pressure "full" avg60 (/proc/pressure/memory) under HANDOVER_PSI_FULL_MAX (3) %;
-#   MemAvailable at least HANDOVER_AVAIL_MIN_MB (250);
+#   MemAvailable at least what a handover without a gap needs, HANDOVER_ROOM_MB (400), see avail_need below;
 #   no long job running (job_runs in the database: bulk and audit jobs, HANDOVER_LONG_JOBS, pinned to the registry by
 #   backend/tests/test_handover_gate_jobs.py), so the handover lands in a gap between long jobs' runs. finedge-capture is left out: under #2160 it
 #   runs most of the night, its memory is small (about 115 MB), and the swap and pressure readings already catch what it adds.
@@ -465,15 +465,34 @@ long_now() {      # the long jobs running now, from the database (LONG_RUNNING_C
   if [ -n "${LONG_RUNNING_CMD:-}" ]; then sh -c "$LONG_RUNNING_CMD"; return; fi
   timeout 60 bash "$DEPLOY_SH" compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -v ON_ERROR_STOP=1 -c "$1"' _ "$q" 2>/dev/null </dev/null
 }
+# ROOM FOR A HANDOVER WITHOUT A GAP (24 Dec 2026, #720). The gate let a deploy start from 250 MB, but deploy.sh hands over only with 400 (HANDOFF_RAM_MB)
+# and otherwise restarts the website in place, after waiting 15 minutes for the room (wait_room, #2476). On 24 Dec at 16:00 IST no room came: 230 to
+# 397 MB in 22 samples, and visitors had no answer for about 80 seconds. By then the backup, the new image and the migrations are done, so deploy.sh
+# cannot put the deploy off; here nothing has changed yet. So the gate asks for the 400 itself, and without it the deploy is deferred like any other.
+# The old 250 (HANDOVER_AVAIL_MIN_MB) is enough where a restart in place is accepted: in the quiet window (HANDOVER_QUIET, IST, 2130-2300), and once
+# new versions have waited HANDOVER_ROOM_MAX_H (24) hours for room alone, so nothing waits for ever. HANDOVER_ROOM_MB=250 is the gate as before.
+room_min() { hconf HANDOVER_AVAIL_MIN_MB 250; }
+ist_hm() { echo "${HANDOVER_NOW_HM:-$(TZ=Asia/Kolkata date +%H%M)}"; }
+quiet_now() { local q hm; q="${HANDOVER_QUIET:-$(conf HANDOVER_QUIET 2130-2300)}"; case "$q" in [0-2][0-9][0-5][0-9]-[0-2][0-9][0-5][0-9]) ;; *) q=2130-2300 ;; esac
+  hm="$(ist_hm)"; [ "$((10#$hm))" -ge "$((10#${q%-*}))" ] && [ "$((10#$hm))" -lt "$((10#${q#*-}))" ]; }
+room_waited_s() { local t; t="$(cat "$STATE/room_since" 2>/dev/null)"; case "$t" in ''|*[!0-9]*) echo 0 ;; *) echo $(( $(date +%s) - t )) ;; esac; }
+avail_need() {    # the MemAvailable the gate asks for now, in MB
+  local room low; room="$(hconf HANDOVER_ROOM_MB 400)"; low="$(room_min)"; room="${room%.*}"; low="${low%.*}"
+  if [ "$room" -le "$low" ] || quiet_now || awk -v w="$(room_waited_s)" -v h="$(hconf HANDOVER_ROOM_MAX_H 24)" 'BEGIN { exit !(w >= h * 3600 && w > 0) }'; then echo "$low"; else echo "$room"; fi
+}
 host_calm() {     # 0 when the host is calm enough for a website handover; HOST_NOTE says what it read
-  local rate psi av long why=""
+  local rate psi av long need why=""; need="$(avail_need)"
   rate="$(swapin_rate)"; psi="$(psi_full)"; av="$(avail_mb)"
   if long="$(long_now)"; then :; else long="?"; fi
-  HOST_NOTE="swap-in ${rate:-?}/s (under $(hconf HANDOVER_SWAPIN_MAX 500)), memory pressure full avg60 ${psi:-?}% (under $(hconf HANDOVER_PSI_FULL_MAX 3)), MemAvailable ${av:-?} MB (at least $(hconf HANDOVER_AVAIL_MIN_MB 250)), long jobs running: ${long:-none}"
+  HOST_NOTE="swap-in ${rate:-?}/s (under $(hconf HANDOVER_SWAPIN_MAX 500)), memory pressure full avg60 ${psi:-?}% (under $(hconf HANDOVER_PSI_FULL_MAX 3)), MemAvailable ${av:-?} MB (at least $need), long jobs running: ${long:-none}"
   [ -n "$rate" ] && [ "$rate" -ge "$(hconf HANDOVER_SWAPIN_MAX 500)" ] && why="$why, swapping actively"
   [ -n "$psi" ] && awk -v p="$psi" -v m="$(hconf HANDOVER_PSI_FULL_MAX 3)" 'BEGIN { exit !(p + 0 >= m + 0) }' && why="$why, memory pressure"
-  [ -n "$av" ] && [ "$av" -lt "$(hconf HANDOVER_AVAIL_MIN_MB 250)" ] && why="$why, too little memory available"
   [ "$long" != "?" ] && [ -n "$long" ] && why="$why, a long job is running"
+  if [ -n "$av" ] && [ "$av" -lt "$need" ]; then
+    # the hours count only while room is all that is missing: a host that is busy for another reason would not have deployed anyway
+    [ -n "$why" ] || [ -s "$STATE/room_since" ] || date +%s > "$STATE/room_since"
+    why="$why, too little memory available"
+  fi
   HOST_WHY="${why#, }"
   [ -z "$why" ]
 }
@@ -497,6 +516,7 @@ elif [ "${1:-check}" = force ]; then
 fi
 
 log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
+rm -f "$STATE/room_since"                            # this deploy goes: the next version starts its own wait for room
 date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now (a failed deploy took its slot too)
 DEPLOY_SHA="$target"
 export REPO_URL REPO_BRANCH REPO_SUBDIR FINLIT_HOME DEPLOY_SHA
