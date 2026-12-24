@@ -235,12 +235,20 @@ def _tables(title: str, head: str, rows: List[str]) -> str:
     return "".join(parts)
 
 
+RULE_BASIS = {  # effective_basis: how a rule's date was arrived at, shown in its date cell so the column never misstates it
+    "start": "",                                                                     # the day the rule took effect, as printed
+    "consolidated": ": in force under the consolidated text of this date (start date not verified)",  # K190, 24 Dec 2026
+    "issue": ": the date of the circular, in force with immediate effect",           # KC-1, 24 Dec 2026
+    "count": ": counted by FinLit from the period the instrument sets (no date printed)",  # KC-1, 24 Dec 2026
+}
+
+
 def _rule_date(r: Dict[str, Any]) -> str:
-    """A rule's date cell. effective_basis "start" (the default) is the day the rule took effect; "consolidated" is the date of the
-    consolidated text or master circular that carries a rule whose own start date was not read (K190, 24 Dec 2026), shown as such so the
-    column never presents it as a start date."""
+    """A rule's date cell: the date, and after it how it was arrived at (RULE_BASIS). "start" (the default) is the day the rule took effect;
+    "consolidated" the date of the consolidated text or master circular carrying a rule whose own start was not read; "issue" the date of a
+    circular in force "with immediate effect"; "count" FinLit's count of a period the instrument sets ("from the 30th day")."""
     d = r.get("effective") or ""
-    return f"{d}: in force under the consolidated text of this date (start date not verified)" if r.get("effective_basis") == "consolidated" else d
+    return d + RULE_BASIS.get(r.get("effective_basis") or "start", "")
 
 
 def _rules_html(doc: Dict[str, Any]) -> str:
@@ -587,8 +595,9 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     for r in rules:
         if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
-        if r.get("effective_basis", "start") not in ("start", "consolidated"):
-            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect) or 'consolidated' (the date of the text carrying it)")
+        if r.get("effective_basis", "start") not in RULE_BASIS:
+            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
+                       f" it), 'issue' (a circular in force with immediate effect) or 'count' (FinLit's count of a period the instrument sets)")
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:

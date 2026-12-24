@@ -251,6 +251,11 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
     assert d["rules"][0]["effective"] + ": in force under the consolidated text of this date (start date not verified)" in india
     d["rules"][0]["effective_basis"] = "guessed"
     assert errors_with(d, "rules")
+    for basis, said in (("issue", "the date of the circular, in force with immediate effect"),
+                        ("count", "counted by FinLit from the period the instrument sets (no date printed)")):   # KC-1, 24 Dec 2026
+        d["rules"][0]["effective_basis"] = basis
+        assert not errors_with(d, "rules")
+        assert d["rules"][0]["effective"] + ": " + said in knowledge.to_pack(d)["sections"][5]["body_html"]
 
 
 
