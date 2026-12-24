@@ -45,6 +45,10 @@ class WindowRun:
 class Sla:
     kind: str = "none"          # none | hours | active | session
     hours: float = 0.0
+    # 24 Dec 2026 (the coordinator, member-visible: listing stood at 10:31 IST for 2 h 50 min with the market open and its row said "not late"):
+    # in market hours the job also promises a run within this many hours, counted from the later of its last success and the day's open
+    # (due.sla_status); outside market hours `hours` alone holds
+    market_hours: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -593,7 +597,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=150, honours_pause=False, stall_min=10,
             interval_min=30, interval_market=True, daily_at=(15, 50), windows=(W("AFTER_CLOSE", 2), W("MORNING", 6)),
-            sla=Sla("hours", 6), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
+            sla=Sla("hours", 6, market_hours=1.0), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
         Job("alerts-flag", ("refresh-alerts",), module="finlit.wake", priority=8, max_runtime_min=3, weight_mb=60, honours_pause=False, stall_min=3,
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=170, honours_pause=False, stall_min=10,

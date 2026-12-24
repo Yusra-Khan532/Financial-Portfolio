@@ -11,6 +11,7 @@ import pytest
 from finlit.kpireg import deck_more as M
 from finlit.kpireg import deck_results as D
 from finlit.kpireg import registry as R
+from finlit.kpireg import results_derived as RDV
 from finlit.kpireg import service as S
 
 F = date(2026, 10, 25)
@@ -28,8 +29,11 @@ def _got(key, text, filed=F):
 def test_every_spec_is_a_registry_kpi_with_its_unit_and_every_kpi_of_the_twelve_industries_has_a_spec():
     for key, rid, specs in M.SETS:
         ind = next(i for i in R.INDUSTRIES if i.key == key)
+        # every KPI has a presentation spec, or a formula over the results filing's lines (results_derived, 24 Dec 2026), never neither
         units = {k.id: k.unit for k in ind.kpis}
-        assert {s.kpi: s.unit for s in specs} == units and rid.endswith("-deck-1")
+        spec_units = {s.kpi: s.unit for s in specs}
+        assert all(units.get(k) == u for k, u in spec_units.items()) and rid.endswith("-deck-1")
+        assert set(units) == set(spec_units) | {k for k in units if (key, k) in RDV.FORMULAS}
     assert {r for _, r, _, _ in S.READERS} >= set(M.READER.values())
 
 
