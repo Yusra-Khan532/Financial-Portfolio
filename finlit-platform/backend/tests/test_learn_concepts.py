@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B86": {"NEW-10": "What did SEBI change at its latest board meeting?"},
     "B85": {"M6-21": "Which industries are most cyclical, and how did their profits behave in the last downturn?"},
     "B84": {"NEW-16": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?"},
     "B83": {"ECO-03": "What does the Atlanta Fed GDPNow estimate say for this quarter?"},
@@ -116,6 +117,7 @@ NEXT_RELEASE = {
     "B82": date(2027, 2, 1),    # Union Budget 2027-28
     "B83": date(2027, 1, 4),    # GDPNow update
     "B85": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
