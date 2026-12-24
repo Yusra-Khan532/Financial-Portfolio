@@ -119,9 +119,12 @@ def d4_correct(text: str, d: Dict[str, Any]) -> tuple:
 
 # SOURCED, one definition for the cards and B7's composer (settled 24 Dec 2026): a line with a figure is sourced when it names its source in any
 # of the three forms FinLit writes: a [bracket] ("[results filing, 16 Oct 2026, p.3]"), a "Source: …" clause, or a trailing parenthetical
-# that names FinLit or a document ("(FinLit Learn: … · 24 Dec 2026, …)"); dated when that source carries a date.
+# that names FinLit or a document ("(FinLit Learn: … · 24 Dec 2026, …)", "(FinLit Glossary: <term>, finlitventures.com/glossary#…)"); dated when
+# that source carries a date (the Glossary is undated: sourced, not dated). The parenthetical may hold one short parenthesis of its own: the
+# Glossary's "(FinLit Glossary: Operating margin (OPM), …)" was not seen as a source at all before (a fault, 24 Dec 2026), so its line counted
+# as unsourced though it names its source.
 _SRC_FORMS = re.compile(r"\[[^\]\n]{3,200}\]|\bSources?:\s*[^\n]{3,}|\((?:[^()\n]{0,40}\b(?:FinLit|filing|report|presentation|transcript|"
-                        r"exchange|RBI|SEBI|NSE|BSE|AMFI|IMF|ministry|MoSPI|DGCI|company|annual|quarterly|results)\b[^()\n]{0,200})\)", re.I)
+                        r"exchange|RBI|SEBI|NSE|BSE|AMFI|IMF|ministry|MoSPI|DGCI|company|annual|quarterly|results)\b(?:[^()\n]|\([^()\n]{0,40}\)){0,200})\)", re.I)
 
 
 def sourced_lines(text: str) -> tuple:
@@ -151,7 +154,19 @@ def d5_sourced(text: str, m: Dict[str, Any]) -> tuple:
     return (2, f"{share:.0%} of figure lines sourced") if share > 0 else (1, "no source named")
 
 
+# D6 asks whether the answer "uses the latest quarter or year available, and says which" (the run's own words). Two kinds of answer hold no
+# data of a period at all, so the old reading, a figure with no period named scoring 1 as if stale, judged them on a question that does not
+# apply: a calculation on the member's own figures (its figures are the question's, so 5: nothing could be more current), and a definition
+# whose only sources are the Glossary or the KPI registry (its figures are a worked example, so 4: never 5, as nothing current is shown).
+_UNDATED_SRC = re.compile(r"^\[?\(?\s*FinLit (?:Glossary|KPI registry)\b", re.I)
+
+
 def d6_current(p: A.Parts, text: str, m: Dict[str, Any]) -> tuple:
+    if re.search(r"from the figures in your question", p.lead or "", re.I):
+        return 5, "worked out from the question's own figures: no period to name"
+    srcs = [x.strip("[]() ") for x in _SRC_FORMS.findall(text or "")]
+    if srcs and all(_UNDATED_SRC.match(x) for x in srcs):
+        return 4, "a definition from the Glossary or the registry: no period to name"
     if A.DATE.search(p.lead or ""):
         return 5, "the lead names its period"
     if A.DATE.search(text or ""):
