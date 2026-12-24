@@ -54,7 +54,8 @@ def _names_of(t: Dict[str, Any]) -> List[Tuple[str, int]]:
     bare = re.sub(r"\s*\([^)]*\)", "", name).strip()
     own = [(name, 2), (bare, 2)]
     for inner in re.findall(r"\(([^)]*)\)", name):
-        parts = [x.strip() for x in re.split(r"\s*/\s*|,\s*", inner) if x.strip()]
+        whole = inner.strip()
+        parts = [whole] if _ACRONYM.fullmatch(whole) else [x.strip() for x in re.split(r"\s*/\s*|,\s*", inner) if x.strip()]   # "(P/E)" whole
         if parts and all(_ACRONYM.fullmatch(x) for x in parts):
             own += [(x, 2) for x in parts]
     own += [(w, 1) for w in re.split(r"[\s,]+", bare) if _ACRONYM.fullmatch(w)]       # weaker: "ROE" in "Normalized profit and normalized ROE"
