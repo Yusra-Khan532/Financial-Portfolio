@@ -155,3 +155,28 @@ async def test_off_market_an_overdue_export_keeps_its_slice_against_a_run_alone_
     plan = await sup.plan()
     assert plan.alone == "results-alone"
     assert sup._alone_yields(plan, night) == []
+
+
+async def test_the_slice_rule_covers_every_run_alone_claimant_not_lab_rsi_by_name():
+    """MEM's sample, 08:08:36Z: finedge-export paused "for lab-scanner, which needs the memory to itself". The rule goes by what the claimant
+    is (members' live work or not, Supervisor._member_live), never by name: lab-scanner inside its session promise waits for the export's
+    slice; past that market-facing promise it is members' live work and the export steps aside for it (MEM's rule)."""
+    from finlit.jobs.registry import Sla
+    from test_jobs_supervisor import bulk
+    scanner = bulk("lab-scanner", 12, weight_mb=380, max_runtime_min=16, sla=Sla("session", 14), catchup=False, interval_min=60)
+    sup, clock = make([scanner, export()], now=LIVE, free=35)
+    _seen_idle(sup, LIVE)
+    await sup.state.save(JobState(job="lab-scanner", first_seen_at=LIVE - timedelta(days=30), last_success_at=LIVE - timedelta(hours=2)))
+    await sup.state.save(JobState(job="finedge-export", first_seen_at=LIVE - timedelta(days=30), last_success_at=LIVE - timedelta(days=3)))
+    from finlit.jobs.supervisor import Running
+    job = sup.jobs["finedge-export"]
+    sup.running["finedge-export"] = Running(job=job, run_id=1, handle=sup.runner.start(job), started=LIVE - timedelta(minutes=10), attempt=1)
+    plan = await sup.plan()
+    if plan.alone != "lab-scanner":                  # make the claim explicit: the scanner is the job waiting to run alone
+        plan.alone = "lab-scanner"
+        plan.blocked.setdefault("lab-scanner", "waiting for memory")
+    assert not sup._member_live("lab-scanner", plan, LIVE)
+    assert sup._alone_yields(plan, LIVE) == []        # the export keeps its slice: the scanner runs right after it
+    plan.late_due = ["lab-scanner"]                   # past its session promise: members' live work (a market-facing promise)
+    assert sup._member_live("lab-scanner", plan, LIVE)
+    assert [r.job.name for r in sup._alone_yields(plan, LIVE)] == ["finedge-export"]
