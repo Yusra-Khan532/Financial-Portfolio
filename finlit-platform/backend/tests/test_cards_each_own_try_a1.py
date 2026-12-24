@@ -131,3 +131,18 @@ NAMES, SYMBOLS = C.index_from(ROWS)
 ])
 def test_the_runs_names(q, want):
     assert C.find(q, NAMES, SYMBOLS, limit=2) == want
+
+
+async def test_a_stalled_card_gives_way_to_the_next_inside_the_lookup_limit(chain, caplog, monkeypatch):
+    monkeypatch.setattr(cards, "CARD_SECONDS", 0.05)
+    async def stalled(gw, question):
+        await asyncio.sleep(5)
+    chain.setattr(cards, "holders_card", stalled)
+    with caplog.at_level(logging.WARNING, logger="finlit.ask.cards"):
+        got = await asyncio.wait_for(cards.card_for(_Store(), object(), Q2, ["free"]), 1.0)
+    assert got is CARD                                                  # the results card still answers, well inside the lookup's limit
+    assert "ask cards: the holders card took longer than 0.05 s; the next card is tried" in [r.getMessage() for r in caplog.records]
+
+
+def test_the_lookup_limit_is_shared_out():
+    assert cards.CARD_SECONDS * 2 < cards.LOOKUP_SECONDS               # one stalled card leaves time for the cards after it

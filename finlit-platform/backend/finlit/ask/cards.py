@@ -57,6 +57,9 @@ LIVE_SECONDS = 6 * 3600              # a card built on a question keeps its copy
 TOP = 500                            # the plan: "the 500 most-asked questions precomputed nightly"
 LOG_DAYS = 90
 LOOKUP_SECONDS = 6.0                 # a card not ready in time is left to the written answer
+# A1 (24 Dec 2026): the 6 s is the whole chain's, in order; one card may take at most CARD_SECONDS of it, so a stalled card leaves time for the cards
+# after it (most cards answer or decline in milliseconds; a card that reads the company routes takes a few hundred)
+CARD_SECONDS = 2.0
 LABEL = "Answer card: FinLit's documents and data, no AI model"
 ENGINE = "card"
 GLOSSARY_SOURCE = "FinLit Glossary"
@@ -1687,14 +1690,18 @@ def _live_only(question: str) -> bool:
 async def _step(name: str, make: Callable[[], Any]) -> Optional[Dict[str, Any]]:
     """A1 (the coordinator, 24 Dec 2026): one card of card_for's chain, in its own try. A card that fails is logged by name and gives no card,
     so the next one is tried (card_lookup's single try turned any card's fault into no card at all, with nothing saying which); a card taking more
-    than a second is logged with its time, so the live log shows which card stalls. A timeout or cancellation is never caught here: card_lookup's
-    limit still ends the lookup."""
+    than a second is logged with its time, so the live log shows which card stalls, and a card taking more than CARD_SECONDS gives way to the next.
+    The whole lookup's limit (card_lookup's wait) is never caught here: its cancellation still ends the chain. The log line holds the card's name,
+    the error's class and the time, never the member's question."""
     t0 = time.monotonic()
     try:
         got = make()
         if inspect.isawaitable(got):
-            got = await got
+            got = await asyncio.wait_for(got, CARD_SECONDS)
         return got
+    except asyncio.TimeoutError:     # this card's own share of the time (a cancellation of the whole lookup is never caught here)
+        log.warning("ask cards: the %s card took longer than %s s; the next card is tried", name, CARD_SECONDS)
+        return None
     except Exception as e:
         log.warning("ask cards: the %s card failed (%s); the next card is tried", name, type(e).__name__)
         return None
