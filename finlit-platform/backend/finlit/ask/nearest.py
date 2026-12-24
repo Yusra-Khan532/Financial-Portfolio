@@ -224,8 +224,11 @@ _FIGURE_LINE = re.compile(r"^- .*\d")
 
 def with_not_advice(text: str, symbol: str) -> str:
     """The facts answer with the one not-advice line placed after its first figure (the coordinator, 24 Dec 2026: it must not read as a
-    refusal), or first when no line holds a figure. Pure: tested."""
+    refusal), or first when no line holds a figure. Idempotent (B7's review of #2615): a text that already carries the line is returned as it
+    is, so a replace built from a text that has it never shows it twice. Pure: tested."""
     line = not_advice_line(symbol)
+    if line in (text or "").split("\n"):
+        return text
     rows = (text or "").split("\n")
     for i, r in enumerate(rows):
         if _FIGURE_LINE.match(r):
