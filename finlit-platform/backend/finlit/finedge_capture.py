@@ -205,6 +205,13 @@ FINAL_PRICES_FROM = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
 FINAL_PRICES = ("daily-quotes", "daily-price-ratios", "quote")
 # Requests the operator asked for again (finedge_ask_again.py, 23 Dec 2026 for #899): meta `reask` while waiting, asked before everything else
 REASK_LANE = -2
+# 23 Dec 2026 (for #899; the coordinator, after A12b's read of Store.prune): the 21 Dec prune ran before the no-copy guard (#2206) and dropped
+# companies' stored reports and daily prices without checking for a capture copy, and FinEdge's renewal is provisional. The pending statement,
+# shareholding and daily-price requests of every company FinLit no longer holds a report for (a page-facts row kept at the drop, seo_facts, and
+# no snapshots row) go first, behind only REASK_LANE (mark_verification). Shares -1 with the final pass's price re-checks, which start only on
+# FINAL_PRICES_FROM. An answered request goes back to its own lane at the next marking.
+AT_RISK_LANE = -1
+AT_RISK_ENDPOINTS = ("financials:%", "shareholdings:%", "daily-quotes")
 META_CLASSIFY = "finedge-capture:classifications"   # when the stock-search classification requests were last planned from the held profiles
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
 DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
@@ -858,19 +865,22 @@ async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, i
     Nothing is skipped or removed and the tiers stay as they are: only the order in which pending requests are asked changes (lane, then tier,
     then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts.
     From FINAL_PRICES_FROM the final pass's re-checks of FINAL_PRICES get lane -1, ahead of everything (17 Dec 2026)
-    except the requests the operator asked for again (meta `reask`), which keep REASK_LANE until they are answered (23 Dec 2026)."""
+    except the requests the operator asked for again (meta `reask`), which keep REASK_LANE until they are answered (23 Dec 2026), and, behind
+    those, the pruned companies' statements, shareholding and daily prices (AT_RISK_LANE, 23 Dec 2026)."""
     prices = (now or datetime.now(IST)) >= FINAL_PRICES_FROM
     banks = await conn.fetch(
         "SELECT DISTINCT upper(symbol) AS s FROM snapshots WHERE section = 'summary' AND (body::jsonb #>> '{dataQuality,isBank}') = 'true' "
         "UNION SELECT upper(symbol) FROM index_members WHERE index_code = $1", VERIFY_BANK_INDEX)
     await conn.execute(
         "WITH n AS (SELECT upper(symbol) AS s FROM index_members WHERE index_code = $1), "
-        "want AS (SELECT p.req_key, CASE WHEN p.state = 'pending' AND p.meta ? 'reask' THEN $6::int WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
+        "gone AS (SELECT DISTINCT upper(f.symbol) AS s FROM seo_facts f WHERE NOT EXISTS (SELECT 1 FROM snapshots x WHERE upper(x.symbol) = upper(f.symbol))), "
+        "want AS (SELECT p.req_key, CASE WHEN p.state = 'pending' AND p.meta ? 'reask' THEN $6::int "
+        "WHEN p.state = 'pending' AND p.symbol IN (SELECT s FROM gone) AND p.endpoint LIKE ANY($8::text[]) THEN $7::int WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
         "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
         "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 "
         "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN 1 ELSE 2 END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
-        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE)
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE, AT_RISK_LANE, list(AT_RISK_ENDPOINTS))
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
                             "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
     return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}

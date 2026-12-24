@@ -66,3 +66,7 @@ details (pass 2). FinLit keeps no shareholding filings of its own yet, so after 
 `GET /api/ownership/screen` (`backend/finlit/holdings_screen.py`) screens an index's members by the quarter-on-quarter change in promoter, FII/FPI,
 DII, public and government holdings (the stored `ownership` section) and in promoter pledge and lock-in (`ownership_insights.extra.structure`), for
 FinLit AI's `screen_shareholding` tool. It reads only what is stored here; see docs/ASK-AI.md "Shareholding screen".
+A company with no stored report (pruned on 21 Dec 2026, or never built) has no stored `ownership` section; its quarterly series is then read
+from the FinEdge capture's newest answered shareholding pattern (`finedge_raw`, endpoint `shareholdings:pattern`), normalised exactly as the
+report's section and marked `capturedAt` (`holdings_screen.captured_shareholding`). A stored section always wins; a failed or empty answer is
+never used. The industry facts (`/api/industry-facts/ownership`, task #888) share this read (23 Dec 2026: JWL and TITAGARH, Railway Wagons).
