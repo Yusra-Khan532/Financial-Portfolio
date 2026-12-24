@@ -42,7 +42,17 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
 from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
-from .calc import calc_card as _calc_card
+from .calc import calc_card as _calc_plain
+
+
+def _calc_card(question: str) -> Optional[Dict[str, Any]]:
+    """The calculator card (ask/calc.py), in the qualitative shape with ASK_EXPLAIN on (24 Dec 2026): never a new figure, only its own lines."""
+    card = _calc_plain(question)
+    from . import answershape, shapedcards
+    if card is not None and answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.calc_parts(card["text"].split("\n"), question, glossary_index(), term_of), question,
+                                  undated=True)
+    return card
 
 log = logging.getLogger("finlit.ask.cards")
 
@@ -280,8 +290,12 @@ def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
     lines = [f"{', '.join(names[:-1])} and {names[-1]}, side by side from the FinLit Glossary. [{GLOSSARY_SOURCE}]",
              "| | " + " | ".join(cell(n) for n in names) + " |", "|---|" + "---|" * len(ts)]
     lines += [f"| {name} | " + " | ".join(cell(t.get(k)) for t in ts) + " |" for name, k in rows]
-    return {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
+    card = {"kind": "terms", "text": "\n".join(lines), "pages": [_gloss_link(t) for t in ts], "sources": ["lookup_glossary"], "shared": True,
             "subject": {"kind": "concept", "id": str(ts[0].get("id") or "")[:80]}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: two entries only
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.terms_parts(list(ts), lines[1:], GLOSSARY_SOURCE, sentences))
+    return card
 
 
 # The question is matched after its whitespace is collapsed to single spaces, so the patterns use one literal space (no \s* round a lazy group:

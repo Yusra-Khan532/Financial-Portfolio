@@ -52,6 +52,7 @@ from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
+from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
@@ -496,7 +497,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": cd.get("level") or "brief", "counted": card_counted,
+                                   "card": cd["kind"], "level": cd.get("level") or shapedcards.level_of(cd), "counted": card_counted,
                                    **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                    # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
                                    **({"followups": list(cd["followups"])} if cd.get("followups") else {}), **({"parts": cd["parts"]} if cd.get("parts") else {}),
@@ -504,6 +505,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
                                                  **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                                  **({"followups": list(cd["followups"])} if cd.get("followups") else {}),
+                                                 "level": cd.get("level") or shapedcards.level_of(cd),     # the same level as the done
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
