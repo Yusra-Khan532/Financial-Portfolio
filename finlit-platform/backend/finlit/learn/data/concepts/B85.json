@@ -1,0 +1,148 @@
+{
+ "doc_id": "B85",
+ "path": "/learn/economy/cyclical-industries-and-the-last-downturn",
+ "title": "Cyclical industries: whose profits swing most, and what happened in the last downturn",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "Fourteen industries' combined operating profit from FY19 to FY26, from FinLit's own results: which swing most, and how each fared in FY20.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FY26 annual results</b></span><span>Next release <b>FY27 annual results, April–May 2027</b></span><span>Source: FinLit (company results)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Cyclical industry": "An industry whose profits rise and fall with the economy, often by more than its sales do.",
+  "Operating profit": "Revenue minus operating expenses, before interest, depreciation, exceptional items and tax.",
+  "Standard deviation": "A measure of how widely a set of numbers spreads around its average; here, of yearly profit growth."
+ },
+ "questions": [
+  "Which industries are most cyclical, and how did their profits behave in the last downturn?",
+  "What makes an industry cyclical?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Which industries are most cyclical, and how did their profits behave in the last downturn?",
+   "a": "Most cyclical in FinLit's figures: heavy electrical equipment, iron and steel, passenger vehicles, aluminium. In FY20 operating profit fell 28.3% in steel and 25.5% in cars; IT services rose 8.7%.",
+   "src": "From Cyclical industries › Fourteen industries · FinLit"
+  },
+  {
+   "q": "What makes an industry cyclical?",
+   "a": "Profits that move with the economy more than sales do: postponable demand, world-set prices, high fixed costs.",
+   "src": "From Cyclical industries › What makes an industry cyclical · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Iron and steel's operating profit fell 28.3% in FY20 and passenger vehicles' 25.5%, while IT services' rose 8.7%, in FinLit's figures for each industry's five most valuable companies.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Iron and steel, FY20</small><b>−28.3%</b><span>Operating profit · FinLit</span></div><div class=\"kd-tile\"><small>Passenger vehicles, FY20</small><b>−25.5%</b><span>Operating profit · FinLit</span></div><div class=\"kd-tile\"><small>Auto components, FY20 and FY21</small><b>−18.2%, −15.6%</b><span>Two years down · FinLit</span></div><div class=\"kd-tile\"><small>IT services, FY20</small><b>+8.7%</b><span>Operating profit · FinLit</span></div><div class=\"kd-tile\"><small>Pharmaceuticals, FY20</small><b>+5.9%</b><span>Operating profit · FinLit</span></div><div class=\"kd-tile\"><small>Industries compared</small><b>14</b><span>Five most valuable companies each · read 24 Dec 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 57
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What makes an industry cyclical",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An industry is cyclical when its profits move with the economy by more than its sales do: postponable demand, world-set prices and high fixed costs do that.",
+   "body_html": "<p>A <span class=\"kd-term\">Cyclical industry</span><button type=\"button\" class=\"kd-i\" data-g=\"Cyclical industry\" aria-label=\"What is Cyclical industry?\">i</button> sells things buyers can put off (cars, homes, machinery, the steel and cement that go into them), or sells at prices fixed abroad (metals, crude oil and its products). Many also carry high fixed costs, so when volumes fall a little, <span class=\"kd-term\">Operating profit</span><button type=\"button\" class=\"kd-i\" data-g=\"Operating profit\" aria-label=\"What is Operating profit?\">i</button> falls a lot. Industries that sell everyday needs (medicines, soap, packaged food) or work on long contracts (software services, regulated power) move less.</p><p>Here the swing is measured as the <span class=\"kd-term\">Standard deviation</span><button type=\"button\" class=\"kd-i\" data-g=\"Standard deviation\" aria-label=\"What is Standard deviation?\">i</button> of each industry's yearly growth in combined operating profit, FY20 to FY26: the wider the spread, the more cyclical. It is one measure among several; it uses one cycle that includes the pandemic, so it describes those years, not every cycle.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 122
+  },
+  {
+   "no": 3,
+   "key": "ind",
+   "title": "Fourteen industries, FY19 to FY21",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Ranked by how much profit swung from FY20 to FY26: heavy electrical equipment, iron and steel, passenger vehicles and aluminium swing most; IT services, power generation and personal care least.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Companies summed</th><th>Operating profit FY19</th><th>FY20</th><th>FY21</th><th>Change FY20</th><th>Change FY21</th><th>Spread of yearly growth, FY20–FY26 (points)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/electrical-equipment/heavy-electrical-equipment\">Heavy electrical equipment</a></td><td>3</td><td>₹3,897</td><td>₹763</td><td>₹-1,515</td><td>−80.4%</td><td>−298.6%</td><td>119.5 (losses)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/ferrous-metals/iron-steel\">Iron & steel</a></td><td>5</td><td>₹67,667</td><td>₹48,545</td><td>₹79,258</td><td>−28.3%</td><td>+63.3%</td><td>43.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles\">Passenger cars and utility vehicles</a></td><td>4</td><td>₹51,153</td><td>₹38,133</td><td>₹51,329</td><td>−25.5%</td><td>+34.6%</td><td>32.8</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/aluminium\">Aluminium</a></td><td>2</td><td>₹18,403</td><td>₹14,795</td><td>₹19,319</td><td>−19.6%</td><td>+30.6%</td><td>31.8</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing\">Refineries and marketing</a></td><td>3</td><td>₹134,254</td><td>₹112,971</td><td>₹142,618</td><td>−15.9%</td><td>+26.2%</td><td>24.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/auto-components/auto-components-equipments\">Auto components</a></td><td>4</td><td>₹10,293</td><td>₹8,419</td><td>₹7,106</td><td>−18.2%</td><td>−15.6%</td><td>20.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/automobiles/2-3-wheelers\">2- and 3-wheelers</a></td><td>4</td><td>₹15,061</td><td>₹13,610</td><td>₹13,043</td><td>−9.6%</td><td>−4.2%</td><td>15.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/construction-materials/cement-cement-products\">Cement</a></td><td>5</td><td>₹27,032</td><td>₹32,141</td><td>₹38,083</td><td>+18.9%</td><td>+18.5%</td><td>12.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/packaged-foods\">Packaged foods</a></td><td>2</td><td>₹1,908</td><td>₹2,164</td><td>₹2,854</td><td>+13.4%</td><td>+31.9%</td><td>12.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals\">Specialty chemicals</a></td><td>3</td><td>₹2,000</td><td>₹2,865</td><td>₹3,237</td><td>+43.3%</td><td>+13.0%</td><td>12.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals\">Pharmaceuticals</a></td><td>5</td><td>₹13,302</td><td>₹14,093</td><td>₹17,325</td><td>+5.9%</td><td>+22.9%</td><td>8.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/personal-products/personal-care\">Personal care</a></td><td>4</td><td>₹5,474</td><td>₹5,496</td><td>₹6,361</td><td>+0.4%</td><td>+15.7%</td><td>6.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-generation\">Power generation</a></td><td>4</td><td>₹33,488</td><td>₹41,438</td><td>₹44,542</td><td>+23.7%</td><td>+7.5%</td><td>5.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/information-technology/it-software/computers-software-consulting\">IT services</a></td><td>5</td><td>₹91,556</td><td>₹99,543</td><td>₹116,059</td><td>+8.7%</td><td>+16.6%</td><td>3.9</td></tr></tbody></table></div><p>Operating profit in ₹ Cr, consolidated where the company reports it. Each industry's line sums its five most valuable companies in FinLit's industry report (17–21 Dec 2026) that have results for every year FY19–FY26, so it is the same companies throughout; the companies are listed below. Source: FinLit's company results, read 24 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 203
+  },
+  {
+   "no": 4,
+   "key": "down",
+   "title": "The last downturn: FY20",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In FY20 operating profit fell most in iron and steel (−28.3%), passenger vehicles (−25.5%) and aluminium (−19.6%); auto components fell again in FY21.",
+   "body_html": "<p>FY20 ran from April 2019 to March 2020: demand slowed through the year and the first lockdown began in its last week. Steel, cars and aluminium fell in FY20 and recovered in FY21 (+63.3%, +34.6%, +30.6%). Auto components (−18.2%, then −15.6%) and two- and three-wheelers (−9.6%, then −4.2%) fell in both years. Heavy electrical equipment fell from ₹3,897 Cr to ₹763 Cr and was a combined loss of ₹1,515 Cr in FY21. Cement (+18.9%), power generation (+23.7%), IT services (+8.7%) and pharmaceuticals (+5.9%) grew in FY20.</p><p>A past downturn does not say how the next one will go: its cause, and what each industry's costs and prices do, differ each time.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 111
+  },
+  {
+   "no": 5,
+   "key": "cos",
+   "title": "The companies summed",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "53 of the 70 companies have results for every year from FY19 to FY26 and are summed; the 17 without (recent listings, changed year ends) are left out.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Companies summed</th><th>Left out (results do not cover FY19–FY26)</th></tr></thead><tbody><tr><td>Heavy electrical equipment</td><td>BHEL, SIEMENS, CGPOWER</td><td>ABB, POWERINDIA</td></tr><tr><td>Iron & steel</td><td>JSWSTEEL, TATASTEEL, JINDALSTEL, SAIL, JSL</td><td>none</td></tr><tr><td>Passenger cars and utility vehicles</td><td>MARUTI, FORCEMOT, TMPV, M&M</td><td>HYUNDAI</td></tr><tr><td>Aluminium</td><td>NATIONALUM, HINDALCO</td><td>VAML, ARFIN, MMP</td></tr><tr><td>Refineries and marketing</td><td>RELIANCE, IOC, BPCL</td><td>HINDPETRO, MRPL</td></tr><tr><td>Auto components</td><td>MOTHERSON, BOSCHLTD, BHARATFORG, UNOMINDA</td><td>SONACOMS</td></tr><tr><td>2- and 3-wheelers</td><td>BAJAJ-AUTO, TVSMOTOR, HEROMOTOCO, EICHERMOT</td><td>ATHERENERG</td></tr><tr><td>Cement</td><td>ULTRACEMCO, GRASIM, AMBUJACEM, SHREECEM, JKCEMENT</td><td>none</td></tr><tr><td>Packaged foods</td><td>BRITANNIA, ZYDUSWELL</td><td>NESTLEIND, BIKAJI, BECTORFOOD</td></tr><tr><td>Specialty chemicals</td><td>PIDILITIND, NAVINFLUOR, DEEPAKNTR</td><td>FLUOROCHEM, AETHER</td></tr><tr><td>Pharmaceuticals</td><td>SUNPHARMA, DIVISLAB, TORNTPHARM, ABBOTINDIA, LUPIN</td><td>none</td></tr><tr><td>Personal care</td><td>GODREJCP, DABUR, COLPAL, GILLETTE</td><td>CUPID</td></tr><tr><td>Power generation</td><td>NTPC, ADANIGREEN, JSWENERGY, NHPC</td><td>NTPCGREEN</td></tr><tr><td>IT services</td><td>TCS, INFY, HCLTECH, TECHM, WIPRO</td><td>none</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 116
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on cyclical industries.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which industries are most cyclical, and how did their profits behave in the last downturn?</summary><div><p>In FinLit's figures the most cyclical were heavy electrical equipment, iron and steel, passenger vehicles and aluminium: their combined operating profit swung most from year to year between FY20 and FY26. In the last downturn, FY20 (April 2019 to March 2020, a slowdown that ended in the first lockdown), operating profit fell 28.3% in iron and steel, 25.5% in passenger vehicles, 19.6% in aluminium, 18.2% in auto components and 15.9% in oil refining; heavy electrical equipment went from ₹3,897 Cr to ₹763 Cr and then a loss in FY21. IT services rose 8.7%, pharmaceuticals 5.9% and power generation 23.7% in FY20. Each line is the five most valuable companies in the industry, from FinLit's own results.</p></div></details><details class=\"kd-dd\"><summary>What makes an industry cyclical?</summary><div><p>Its profits rise and fall with the economy more than its sales do: demand that buyers can put off (cars, steel for construction, machinery), prices fixed abroad (metals, oil), and high fixed costs, so a small fall in volume takes a large share of profit. In FinLit's figures, iron and steel's combined operating profit moved by a spread of 43.9 percentage points a year over FY20 to FY26; IT services' by 3.9.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 208
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every figure is from FinLit's company results; the companies are the five most valuable in FinLit's own industry reports.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit company results: yearly operating profit FY19–FY26, consolidated where reported (finlitventures.com/api/stocks/&lt;symbol&gt;/financials), read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/electrical-equipment/heavy-electrical-equipment\">FinLit: Heavy electrical equipment</a>: the five most valuable companies, industry report of 2026-12-20, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/ferrous-metals/iron-steel\">FinLit: Iron & steel</a>: the five most valuable companies, industry report of 2026-12-18, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles\">FinLit: Passenger cars and utility vehicles</a>: the five most valuable companies, industry report of 2026-12-20, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/aluminium\">FinLit: Aluminium</a>: the five most valuable companies, industry report of 2026-12-21, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing\">FinLit: Refineries and marketing</a>: the five most valuable companies, industry report of 2026-12-18, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/auto-components/auto-components-equipments\">FinLit: Auto components</a>: the five most valuable companies, industry report of 2026-12-20, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/automobiles/2-3-wheelers\">FinLit: 2- and 3-wheelers</a>: the five most valuable companies, industry report of 2026-12-20, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/construction-materials/cement-cement-products\">FinLit: Cement</a>: the five most valuable companies, industry report of 2026-12-17, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/packaged-foods\">FinLit: Packaged foods</a>: the five most valuable companies, industry report of 2026-12-18, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals\">FinLit: Specialty chemicals</a>: the five most valuable companies, industry report of 2026-12-21, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals\">FinLit: Pharmaceuticals</a>: the five most valuable companies, industry report of 2026-12-18, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/personal-products/personal-care\">FinLit: Personal care</a>: the five most valuable companies, industry report of 2026-12-21, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/power/power/power-generation\">FinLit: Power generation</a>: the five most valuable companies, industry report of 2026-12-18, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/information-technology/it-software/computers-software-consulting\">FinLit: IT services</a>: the five most valuable companies, industry report of 2026-12-20, read 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 258
+  }
+ ]
+}
