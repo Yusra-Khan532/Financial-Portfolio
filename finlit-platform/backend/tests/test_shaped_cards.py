@@ -143,3 +143,32 @@ async def test_off_and_several_measures_the_figures_card_is_as_before(off):
     gw = FakeGateway({"/api/stocks/TCS": stock("Tata Consultancy Services Ltd"), "/api/stocks/TCS/ratios": ratios(pe=(17.99, "x", "As of 16 Dec 2026"))})
     rows = [await cards.company_figures(gw, "TCS", ["pe"])]
     assert "followups" not in cards.figures_card(rows, cards.Ask(["TCS"], ["pe"], False))
+
+
+async def test_on_a_companys_latest_results_explain(on):
+    from datetime import date
+    from finlit.ask import companies, resultscard as RC
+    from test_results_card import ART, FIN, Conn, Store, gw
+    companies._cache.update(at=0.0, names=[], symbols=set())
+    conn = Conn({"link": ART["link"], "filed": date(2026, 11, 7), "article": ART["article"], "pages": ART["pages"]})
+    c = await RC.results_card(gw(), Store(conn), "What were the highlights of Tata Motors' latest quarterly results?")
+    companies._cache.update(at=0.0, names=[], symbols=set())
+    assert A.problems(c["text"], c["followups"], "") == [] and len(c["followups"]) == 2
+    lines = c["text"].split("\n")
+    assert lines[0] == "Tata Motors Ltd (TMCV): its latest quarterly results, Sep 2026. [FinLit company report, quarterly results]"
+    assert lines[1].startswith("- Revenue: ₹1.08 L Cr; ₹1.00 L Cr a year earlier (Sep 2025), up 8.0%")
+    # a loss a year earlier: no change worked out, so "What it means" says why instead of guessing
+    assert c["parts"]["missing"]["meaning"].startswith("No change on a year earlier is worked out here")
+    assert c["parts"]["context"][0].startswith("“revenue from operations grew 8 per cent") and c["parts"]["context"][-1].startswith("“profit after tax of Rs 2,800 crore")
+    up = {**FIN, "quarterly": {"pl": {**FIN["quarterly"]["pl"], "rows": {**FIN["quarterly"]["pl"]["rows"], "net_profit": [2000.0, 3000.0, 4000.0, 2600.0, 2800.0]}}}}
+    assert RC.year_on_year(up) == {"revenue": pytest.approx(8.0), "net_profit": pytest.approx(40.0)}
+    p = S.results_parts("Tata Motors Ltd", "TMCV", "Sep 2026", RC.figure_lines(up, False), [], RC.year_on_year(up))
+    assert p.meaning == ["Revenue was up 8.0% and net profit up 40.0% on the same quarter a year earlier: both sales and profit were higher than a year earlier."]
+    assert p.missing == {"context": "No checked words of this quarter's results filing are held yet."}
+
+
+def test_results_meaning_follows_the_directions():
+    for rev, npf, words in ((5.0, -3.0, "sales were higher than a year earlier but profit was lower"), (-5.0, 3.0, "sales were lower than a year earlier but profit was higher"),
+                            (-5.0, -3.0, "both sales and profit were lower")):
+        p = S.results_parts("X Ltd", "X", "Sep 2026", ["- Revenue: ₹1 Cr [s t u]"], [], {"revenue": rev, "net_profit": npf})
+        assert words in p.meaning[0]

@@ -245,3 +245,32 @@ def figures_parts(name: str, label: str, shown: str, period: str, src: str, t: O
     short = _named(term)
     return A.Parts(lead=lead, meaning=[meaning], context=context[:3], missing={} if context else {"context": "No reading of this measure is held."},
                    followups=[f"How does {name}'s {label} compare with its peers?", f"What is {short}?"])
+
+
+# ------------------------------------------------------------------------------------------------ a company's latest quarterly results
+RESULTS_SRC = "[FinLit company report, quarterly results]"
+
+
+def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes: List[str], yoy: Dict[str, Optional[float]]) -> Optional[A.Parts]:
+    """The results card as Parts: the lead names the quarter and its figure lines follow it (lead points); "What it means" says, from the
+    figures alone, whether sales and profit were higher or lower than a year earlier; Context is the results filing's own words (each checked
+    on its page), or the line saying FinLit holds none yet; the follow-ups ask for the company's growth against its peers and its P/E."""
+    if not figures or not quarter:
+        return None
+    pts = [x[2:] if x.startswith("- ") else x for x in figures]
+    pts = [x for x in pts if not x.startswith("Quarter: ")]
+    rev, npf = yoy.get("revenue"), yoy.get("net_profit")
+    missing: Dict[str, str] = {}
+    meaning: List[str] = []
+    if rev is not None and npf is not None:
+        word = lambda d: "up" if d >= 0 else "down"         # noqa: E731
+        both = ("both sales and profit were higher than a year earlier" if rev >= 0 and npf >= 0 else
+                "both sales and profit were lower than a year earlier" if rev < 0 and npf < 0 else
+                "sales were higher than a year earlier but profit was lower" if rev >= 0 else "sales were lower than a year earlier but profit was higher")
+        meaning.append(f"Revenue was {word(rev)} {abs(rev):.1f}% and net profit {word(npf)} {abs(npf):.1f}% on the same quarter a year earlier: {both}.")
+    else:
+        missing["meaning"] = "No change on a year earlier is worked out here, as one of the two quarters shows a loss or is not held."
+    context = [x[2:] if x.startswith("- ") else x for x in quotes][:3]
+    return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
+                   context=context, missing=missing | ({} if context else {"context": "No checked words of this quarter's results filing are held yet."}),
+                   followups=[f"How does {name}'s revenue growth compare with its peers?", f"What is {name}'s P/E?"])
