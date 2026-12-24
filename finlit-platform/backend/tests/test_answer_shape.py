@@ -151,8 +151,8 @@ def test_good_follow_ups_pass():
 
 
 def test_nothing_answers_with_it_yet():
-    """P1 is the library alone: no card, writer or grader imports it until the shape moves together after the launch freeze."""
+    """No card or writer uses it until the shape moves together after the launch freeze; only the graders read it (P2, report-only)."""
     import pathlib
     root = pathlib.Path(A.__file__).resolve().parent
-    users = [f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8")]
-    assert users == []
+    users = sorted(f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8"))
+    assert users == ["check.py", "smoke.py"]
