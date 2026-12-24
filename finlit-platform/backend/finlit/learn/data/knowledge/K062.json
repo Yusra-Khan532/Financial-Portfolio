@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Indian SIPs run under SEBI's Mutual Funds Regulations, 2026 and Master Circular of 20 March 2026, SEBI letters on cancellation (T+2 days since 1 December 2024) and Chhoti SIP, RBI e-mandate rules (₹1,00,000 without AFA) and the Income-tax Act, 2025 from 1 April 2026.",
-   "body_html": "<h3>The regulations and the master circular</h3><p>The SEBI (Mutual Funds) Regulations, 2026 came into force on 1 April 2026 and replaced the 1996 regulations. SEBI's Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, dated 20 March 2026, gathers every circular issued up to that date, updated in line with the 2026 regulations; it rescinds the circulars listed at Sr. Nos. 1 to 34 of its Appendix, as the master circular of 27 June 2024 had done for its own list. Its para 9.4 holds the cut-off and NAV rules that apply to every SIP instalment and lump sum. The rule that the NAV follows the realisation of funds is footnoted to SEBI circulars CIR/IMD/DF/21/2012 of 13 September 2012 and SEBI/HO/IMD/DF2/CIR/2020/175 of 17 September 2020. FinLit has not verified the date from which the 2020 change was first applied; the rule is cited here from the 2026 Master Circular.</p><p>Under the 2026 regulations, SEBI's annual report records that the maximum exit load a scheme may charge fell from 5% to 3%, and the load is still credited back to the scheme. For a SIP, the load test applies to each instalment's units separately.</p><h3>Cancellation, failed debits and pauses</h3><p>Three SEBI letters to AMFI set the exit side of a SIP. The letter of 26 April 2023 asked fund houses and registrars to let investors cancel or pause SIPs online, and asked electronic platforms to share cancellation and pause data with registrars. The letter SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1 of 3 January 2024 standardised automatic cancellation after 3 failed debits (2 for longer intervals), required notices after the first failure and after cancellation, made every registering platform offer cancellation, listed the reasons an online form must offer, and set a 10-calendar-day timeline for an investor's cancellation from 1 April 2024. The letter of 25 October 2024 cut that timeline to T+2 days from 1 December 2024, as an ease-of-investment measure.</p><h3>Chhoti SIP and small investors</h3><p>SEBI's letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 February 2025, issued the small-ticket SIP framework that AMFI proposed on 2 August 2024. A ₹250 SIP gets concessional treatment for the first three such SIPs, one each in up to 3 fund houses. A distributor earns ₹500 from the industry's investor education fund only after 24 instalments, and no transaction charge applies. Fund houses roll it out on their own dates; one did so from 2 September 2025. The PAN exemption for investments up to ₹50,000 a year per fund house lets a new investor use PEKRN-based KYC, with Aadhaar required for a new PEKRN when no PAN is given.</p><h3>Distribution incentives tied to SIPs</h3><p>The Master Circular allows trail commission to be paid upfront only on SIP inflows from investors new to mutual funds, identified by PAN, at up to 1% a year paid in advance for up to three years; one listed condition is a SIP of up to ₹3,000. Para 11.6 adds a commission for onboarding new investors, paid only for new individual investors (new PAN) from cities beyond the top 30 (B-30) and for new women investors (new PAN) from any city: for a SIP, 1% of the first year's investment, capped at ₹2,000, paid from the 2 basis points that fund houses set aside for investor education, with claw back. The same investor cannot earn the distributor two such incentives. The cost difference between plans is in <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a>.</p><h3>Payments: the RBI's e-mandate rules</h3><p>The RBI's circular CO.DPSS.POLC.No.S-882/02.14.003/2023-24 of 12 December 2023 first raised the limit for recurring debits without AFA from ₹15,000 to ₹1,00,000 a transaction for mutual fund subscriptions, insurance premiums and credit card bills. The RBI's Digital Payments E-mandate Framework, 2026 (RBI/DPSS/2026-27/396, 21 April 2026) repeals that circular and carries its limit forward, along with the other rules: AFA at registration, on the first debit and on any change, a pre-debit notice 24 hours ahead, an opt-out, and no fee to the customer. A separate SEBI facility in force from 30 April 2026 lets an investor voluntarily freeze debits from, or lock, a folio through MF Central.</p><h3>Tax: each instalment is its own purchase</h3><p>The Income-tax Act, 2025 (No. 30 of 2025) received assent on 21 August 2025 and applies from 1 April 2026. Under section 2(101), a unit of an equity-oriented fund is short-term if held for twelve months or less, and other assets for twenty-four months or less. Section 198(8) defines an equity-oriented fund as one with at least 65% of its money in domestic listed equity shares. Under section 196, short-term gains on such units sold with securities transaction tax are taxed at 20%. Under section 198, long-term gains are taxed at 12.5% on the part above ₹1.25 lakh a year. Section 76 treats gains on units of a Specified Mutual Fund (more than 65% in debt and money market instruments) bought on or after 1 April 2023 as short-term whatever the holding period, taxed at the investor's slab rate.</p><p>Section 67(7)(c) fixes the cost and holding period of securities held in a depository on a first-in, first-out basis, and fund houses' scheme documents state that redemptions are processed FIFO. FinLit has not confirmed whether section 67(7)(c) itself reaches units held only in statement-of-account form. The effect for a SIP is that every instalment carries its own purchase price and its own twelve-month clock.</p><p>FinLit's assumed example: a SIP in an equity fund on the 5th of each month from January to December 2025, fully redeemed on 20 April 2026. The January, February, March and April 2025 instalments have been held for more than twelve months, so their gains are long-term. The eight instalments from May to December 2025 are short-term and their gains are taxed at 20%. A partial redemption of units equal to the first four instalments would draw only on those four lots. The full treatment, including set-off and the basic exemption limit rule in sections 196(2) and 198(3), is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><p>These rates date from the Finance (No. 2) Act, 2024 (No. 15 of 2024). For transfers on or after 23 July 2024 it raised the short-term rate under the old section 111A from 15% to 20% and the long-term rate under section 112A from 10% to 12.5%. The exemption rose from ₹1 lakh to ₹1.25 lakh for that year as a whole: the Act applies the ₹1.25 lakh limit to the aggregate of the year's long-term gains, including those on transfers before 23 July 2024. Fund houses withhold tax at 10% on income distributed above ₹10,000 under section 393(1), which does not apply to capital gains on units.</p><h3>What is announced but not yet in force</h3><p>SEBI's Common Advertisement Code for specified regulated entities, issued by circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026 on 18 December 2026, covers mutual funds and fund houses and takes effect on 8 April 2027. It would govern how SIPs are advertised, alongside the advertising chapter of the Master Circular.</p><p>SEBI's draft circular \"Enabling third party payments in Mutual Funds in certain scenarios\", issued for public comment on 20 May 2026, would relax the own-bank-account rule of para 17.4 in set cases. Listed and EPFO-registered employers, and fund houses themselves, could make consolidated payments for employees' mutual fund investments through salary deduction, in schemes of each employee's choice. The draft does not mention SIPs; on FinLit's reading, it could let regular investments be paid straight from salary. Fund houses could pay distributors' trail commission in units, and investors could donate to social causes through mutual funds. Comments closed on 10 June 2026. It remains a consultation: FinLit found no final circular on SEBI's circulars list as read on 24 December 2026, though earlier pages of that list could not be opened.</p><p>A SEBI consultation paper of 5 February 2026 proposes standing instructions for SWPs and STPs on units held in demat form, first unit-based through depositories and exchanges, then amount-based through registrars; comments closed on 26 February 2026 and FinLit found no final circular. STPs and SWPs are covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>. The board meetings of 24 September 2026 and 22 December 2026 took no SIP decision. The tables below list the rules and the pending changes with their dates.</p>"
+   "body_html": "<h3>The regulations and the master circular</h3><p>The SEBI (Mutual Funds) Regulations, 2026 came into force on 1 April 2026 and replaced the 1996 regulations. SEBI's Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, dated 20 March 2026, gathers every circular issued up to that date, updated in line with the 2026 regulations; it rescinds the circulars listed at Sr. Nos. 1 to 34 of its Appendix, as the master circular of 27 June 2024 had done for its own list. Its para 9.4 holds the cut-off and NAV rules that apply to every SIP instalment and lump sum. The rule that the NAV follows the realisation of funds is footnoted to SEBI circulars CIR/IMD/DF/21/2012 of 13 September 2012 and SEBI/HO/IMD/DF2/CIR/2020/175 of 17 September 2020. FinLit has not verified the date from which the 2020 change was first applied; the rule is cited here from the 2026 Master Circular.</p><p>Under the 2026 regulations, SEBI's annual report records that the maximum exit load a scheme may charge fell from 5% to 3%, and the load is still credited back to the scheme. For a SIP, the load test applies to each instalment's units separately.</p><h3>Cancellation, failed debits and pauses</h3><p>Three SEBI letters to AMFI set the exit side of a SIP. The letter of 26 April 2023 asked fund houses and registrars to let investors cancel or pause SIPs online, and asked electronic platforms to share cancellation and pause data with registrars. The letter SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1 of 3 January 2024 standardised automatic cancellation after 3 failed debits (2 for longer intervals), required notices after the first failure and after cancellation, made every registering platform offer cancellation, listed the reasons an online form must offer, and set a 10-calendar-day timeline for an investor's cancellation from 1 April 2024. The letter of 25 October 2024 cut that timeline to T+2 days from 1 December 2024, as an ease-of-investment measure.</p><h3>Chhoti SIP and small investors</h3><p>SEBI's letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 February 2025, issued the small-ticket SIP framework that AMFI proposed on 2 August 2024. A ₹250 SIP gets concessional treatment for the first three such SIPs, one each in up to 3 fund houses. A distributor earns ₹500 from the industry's investor education fund only after 24 instalments, and no transaction charge applies. Fund houses roll it out on their own dates; one did so from 2 September 2025. The PAN exemption for investments up to ₹50,000 a year per fund house lets a new investor use PEKRN-based KYC, with Aadhaar required for a new PEKRN when no PAN is given.</p><h3>Distribution incentives tied to SIPs</h3><p>The Master Circular allows trail commission to be paid upfront only on SIP inflows from investors new to mutual funds, identified by PAN, at up to 1% a year paid in advance for up to three years; one listed condition is a SIP of up to ₹3,000. Para 11.6 adds a commission for onboarding new investors, paid only for new individual investors (new PAN) from cities beyond the top 30 (B-30) and for new women investors (new PAN) from any city: for a SIP, 1% of the first year's investment, capped at ₹2,000, paid from the 2 basis points that fund houses set aside for investor education, with claw back. The same investor cannot earn the distributor two such incentives. The cost difference between plans is in <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a>.</p><h3>Payments: the RBI's e-mandate rules</h3><p>The RBI's circular CO.DPSS.POLC.No.S-882/02.14.003/2023-24 of 12 December 2023 first raised the limit for recurring debits without AFA from ₹15,000 to ₹1,00,000 a transaction for mutual fund subscriptions, insurance premiums and credit card bills. The RBI's Digital Payments E-mandate Framework, 2026 (RBI/DPSS/2026-27/396, 21 April 2026) repeals that circular and carries its limit forward, along with the other rules: AFA at registration, on the first debit and on any change, a pre-debit notice 24 hours ahead, an opt-out, and no fee to the customer. A separate SEBI facility in force from 30 April 2026 lets an investor voluntarily freeze debits from, or lock, a folio through MF Central.</p><h3>Tax: each instalment is its own purchase</h3><p>The Income-tax Act, 2025 (No. 30 of 2025) received assent on 21 August 2025 and applies from 1 April 2026. Under section 2(101), a unit of an equity-oriented fund is short-term if held for twelve months or less, and other assets for twenty-four months or less. Section 198(8) defines an equity-oriented fund as one with at least 65% of its money in domestic listed equity shares. Under section 196, short-term gains on such units sold with securities transaction tax are taxed at 20%. Under section 198, long-term gains are taxed at 12.5% on the part above ₹1.25 lakh a year. Section 76 treats gains on units of a Specified Mutual Fund (more than 65% in debt and money market instruments) bought on or after 1 April 2023 as short-term whatever the holding period, taxed at the investor's slab rate.</p><p>Section 67(7)(c) fixes the cost and holding period of securities held in a depository on a first-in, first-out basis, and fund houses' scheme documents state that redemptions are processed FIFO. FinLit has not confirmed whether section 67(7)(c) itself reaches units held only in statement-of-account form. The effect for a SIP is that every instalment carries its own purchase price and its own twelve-month clock.</p><p>FinLit's assumed example: a SIP in an equity fund on the 5th of each month from January to December 2025, fully redeemed on 20 April 2026. The January, February, March and April 2025 instalments have been held for more than twelve months, so their gains are long-term. The eight instalments from May to December 2025 are short-term and their gains are taxed at 20%. A partial redemption of units equal to the first four instalments would draw only on those four lots. The full treatment, including set-off and the basic exemption limit rule in sections 196(2) and 198(3), is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><p>These rates date from the Finance (No. 2) Act, 2024 (No. 15 of 2024). For transfers on or after 23 July 2024 it raised the short-term rate under the old section 111A from 15% to 20% and the long-term rate under section 112A from 10% to 12.5%. The exemption rose from ₹1 lakh to ₹1.25 lakh for that year as a whole: the Act applies the ₹1.25 lakh limit to the aggregate of the year's long-term gains, including those on transfers before 23 July 2024. Fund houses withhold tax at 10% on income distributed above ₹10,000 under section 393(1), which does not apply to capital gains on units.</p><h3>What is announced but not yet in force</h3><p>SEBI's Common Advertisement Code for specified regulated entities, issued by circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026 on 18 December 2026, covers mutual funds and fund houses and takes effect on 8 April 2027. It would govern how SIPs are advertised, alongside the advertising chapter of the Master Circular.</p><p>SEBI's draft circular \"Enabling third party payments in Mutual Funds in certain scenarios\", issued for public comment on 20 May 2026, would relax the own-bank-account rule of para 17.4 in set cases. Listed and EPFO-registered employers, and fund houses themselves, could make consolidated payments for employees' mutual fund investments through salary deduction, in schemes of each employee's choice. The draft does not mention SIPs; on FinLit's reading, it could let regular investments be paid straight from salary. Fund houses could pay distributors' trail commission in units, and investors could donate to social causes through mutual funds. Comments closed on 10 June 2026. It remains a draft: a search of SEBI's site on 24 December 2026 found no final circular.</p><p>SEBI's circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 of 17 July 2026, in force from that day, extends standing instructions for SWPs and STPs to units held in demat form, for which the facility was not available before. The depositories, as nodal facilitators, must bring in unit-based instructions (a fixed number of units at a set frequency) by 31 January 2027 and amount-based ones (a fixed amount) by 30 April 2027, so the facility is listed below as not yet live. The circular also set 31 October 2026 as the deadline for the depositories to publish a joint standard framework; FinLit has not verified that framework from a depository's own page. STPs and SWPs are covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>. The board meetings of 24 September 2026 and 22 December 2026 took no SIP decision. The tables below list the rules and the pending changes with their dates.</p>"
   },
   {
    "key": "global",
@@ -281,12 +281,12 @@
    "read": "2026-12-24"
   },
   {
-   "id": "s21",
+   "id": "s22",
    "publisher": "SEBI",
-   "document": "Consultation paper on extending facility of standing instructions for SWP/STP for Mutual Fund units held in demat form",
-   "section": "paras 1-5",
-   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770296620775.pdf",
-   "published": "2026-02-05",
+   "document": "Circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026: Extending facility of creating standing instructions for Systematic Withdrawal Plan (SWP)/ Systematic Transfer Plan (STP) for Mutual Fund units held in demat form",
+   "section": "paras 2, 4.1-4.2, 5, 6.1-6.3, 7 (date printed: July 17, 2026; listed under Legal > Circulars on Jul 17, 2026)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784285542603.pdf",
+   "published": "2026-07-17",
    "read": "2026-12-24"
   }
  ],
@@ -1157,21 +1157,12 @@
   },
   {
    "id": "f105",
-   "text": "No final circular on third-party payments in mutual funds appears on SEBI's circulars list as read by FinLit on 24 December 2026 (page covering October to December 2026); earlier pages of the list could not be opened.",
+   "text": "A search of SEBI's site for 'third party' on 24 December 2026 lists only the consultation paper of 20 May 2026 (and a 2010 circular on correspondence addresses); no final circular on third-party payments in mutual funds appears.",
    "value": null,
    "unit": null,
    "source": "s20",
-   "locator": "SEBI circulars list, read 2026-12-24",
+   "locator": "SEBI site search, HomeAction.do?doListingAll=yes&search=third+party, read 2026-12-24",
    "as_of": "2026-12-24"
-  },
-  {
-   "id": "f106",
-   "text": "SEBI consultation paper issued on February 05, 2026 proposes extending standing instructions for SWP/STP to mutual fund units held in demat form, in two phases (unit-based through depositories and stock exchanges, then amount-based through RTAs); comments were due by February 26, 2026.",
-   "value": null,
-   "unit": null,
-   "source": "s21",
-   "locator": "paras 1, 3.7, 4, 5.2",
-   "as_of": "2026-02-05"
   },
   {
    "id": "f107",
@@ -1226,6 +1217,51 @@
    "source": "s19",
    "locator": "assumption chosen for the example",
    "as_of": "2026-12-24"
+  },
+  {
+   "id": "f110",
+   "text": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 dated July 17, 2026 extends the facility of creating standing instructions for SWP/STP to mutual fund units held in demat form; until then the facility was not available for units held in demat form.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "paras 2-3",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f111",
+   "text": "Phase I covers unit-based SWP/STP (standing instructions for a fixed number of units redeemed at a specified frequency); Phase II extends the facility to amount-based SWP/STP (a fixed amount at a specified frequency).",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "paras 4.1-4.2",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f112",
+   "text": "Depositories are the nodal facilitator for the framework and shall ensure implementation of Phase I by January 31, 2027 and of Phase II by April 30, 2027.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "para 5",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f113",
+   "text": "Depositories are directed to jointly publish a standard framework on their website to operationalise the facility by October 31, 2026, amend their bye-laws, rules and regulations as needed, and carry out system changes.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "paras 6.1-6.3",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f114",
+   "text": "The provisions of the circular come into force with immediate effect.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "para 7",
+   "as_of": "2026-07-17"
   }
  ],
  "calcs": [
@@ -2269,6 +2305,13 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 2026; Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
    "effective": "2026-04-01",
    "source": "s1"
+  },
+  {
+   "id": "r17",
+   "rule": "Standing instructions for SWP/STP on mutual fund units held in demat form: the circular is in force; depositories are the nodal facilitator and must implement unit-based SWP/STP (Phase I) by 31 January 2027 and amount-based SWP/STP (Phase II) by 30 April 2027. The circular set 31 October 2026 as the deadline for the depositories' joint standard framework; FinLit has not verified its publication from a depository's own page.",
+   "instrument": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 dated July 17, 2026, paras 4-7 (para 7: in force with immediate effect)",
+   "effective": "2026-07-17",
+   "source": "s22"
   }
  ],
  "announced_changes": [
@@ -2283,18 +2326,18 @@
   {
    "id": "a2",
    "change": "Third-party payments in mutual funds: employers' consolidated payments for employees' mutual fund investments through salary deduction, trail commission paid to distributors in MF units, donations through MFs (draft circular)",
-   "stage": "consultation paper (comments closed 10 Jun 2026; no final circular found by FinLit)",
+   "stage": "consultation paper (comments closed 10 Jun 2026; no final circular found by FinLit in a search of SEBI's site on 24 Dec 2026)",
    "announced": "2026-05-20",
    "expected": "not announced",
    "source": "s20"
   },
   {
    "id": "a3",
-   "change": "Standing instructions for SWP/STP extended to MF units held in demat form, in two phases",
-   "stage": "consultation paper (comments closed 26 Feb 2026; no final circular found by FinLit)",
-   "announced": "2026-02-05",
-   "expected": "not announced",
-   "source": "s21"
+   "change": "Standing instructions for SWP/STP extended to mutual fund units held in demat form, in two phases: unit-based (Phase I), then amount-based (Phase II), with the depositories as nodal facilitator; the facility is not yet due to be live.",
+   "stage": "final circular issued (HO/47/14/13(2)2026-MRD-POD2/I/16590/2026, in force from 17 Jul 2026); implementation due: Phase I by 31 Jan 2027; Phase II by 30 Apr 2027",
+   "announced": "2026-07-17",
+   "expected": "2027-01-31",
+   "source": "s22"
   },
   {
    "id": "a4",
@@ -2438,8 +2481,8 @@
   "date": "2026-12-24",
   "sources_reread": 21,
   "calcs_recomputed": 57,
-  "findings": 18,
-  "fixed": 18,
+  "findings": 21,
+  "fixed": 21,
   "notes": 17,
   "notes_open": [
    "F26: the step-up and lump-sum illustrations stay short and link the calculator",
@@ -2456,7 +2499,8 @@
    "SEBI board meeting releases and circulars on SIPs",
    "SEBI Common Advertisement Code (in force 8 April 2027)",
    "RBI e-mandate directions",
-   "Union Budget 2027 capital gains proposals"
+   "Union Budget 2027 capital gains proposals",
+   "Depositories' SWP/STP standing instructions for demat units (Phase I by 31 Jan 2027, Phase II by 30 Apr 2027)"
   ]
  }
 }
