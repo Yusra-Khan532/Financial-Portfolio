@@ -36,7 +36,7 @@ import logging
 import re
 import time
 from datetime import datetime
-from typing import Any, AsyncIterator, Awaitable, Dict, List, Literal, Optional, Tuple
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Literal, Optional, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 openai = lazy("openai")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
@@ -427,8 +427,33 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
     rule = advice.advice_intent(question) if kind == "question" else None
     if rule and (is_admin or await advice_on(request)):
-        n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         sym = await advice_company(request, st, ctx, question, body.symbol)
+        # OWN-AI (the coordinator's decision, 24 Dec 2026): behind ASK_EXPLAIN, an advice question on one company is answered with the facts a
+        # member weighs, asked again in describing words through the same path as any question (so every figure is FinLit's and the output
+        # advice guard runs on it), with one line above saying it is not advice. No company, or the switch off: the fixed refusal, as before.
+        from . import explain, nearest
+        facts_q = nearest.advice_facts_question(sym) if sym and explain.on() and re.fullmatch(r"[A-Za-z0-9&.-]{1,20}", sym) else None
+        if facts_q and not advice.advice_intent(facts_q):
+            await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
+            n_before = await used_safe(store.pool, ctx.user_id, month, kind)
+            answered = await ask(request, body.model_copy(update={"question": facts_q, "symbol": sym.upper()}), ctx)
+            fixed = advice.reply_for(sym)
+            refusal_done = {"disclaimer": service.disclaimer_for(None), "sources": [], "pages": fixed["pages"], "engine": "refusal", "refusal": True,
+                            "note": fixed["note"], "fixed": fixed["fixed"], "counted": False,
+                            **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
+                                          "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})}
+
+            async def settle(refused: bool) -> Dict[str, Any]:
+                """Never one of the month's questions, as the refusal never was (B7's review, point 4): a question the inner answer took is
+                given back; the quota as it then stands, for the meta event; the refusal served as the old path served it."""
+                n_now = await used_safe(store.pool, ctx.user_id, month, kind)
+                for _ in range(max(0, n_now - n_before)):
+                    await give_back_safe(store, ctx.user_id, month, kind)
+                if refused:
+                    await served(store, "refusal", checking)
+                return quota.status(cap, await used_safe(store.pool, ctx.user_id, month, kind), month)
+            return _led_by(answered, sym.upper(), fixed["text"], refusal_done, settle)
+        n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         fixed = advice.reply_for(sym)
         await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
         await served(store, "refusal", checking)
@@ -1235,6 +1260,65 @@ def used_up_note(ctx: Ctx, cap: int, kind: str, month) -> str:
 
 def ist_today():
     return datetime.now(quota.IST).date()
+
+
+def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any],
+            settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None) -> Any:
+    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice), in its text and
+    in every "replace" event (a fallback or a figure check rewrites the whole bubble: B7's review, point 1). When the facts could not be read (a
+    have reply: FinLit holds no figure on it, or an error) the fixed refusal is given instead, as before this change, with the refusal's own
+    done.check. `settle(refused)` gives back a question the inner answer took and returns the quota for the meta event.
+    The answer is read whole before anything is sent: a no-model answer comes in one piece anyway; a written answer (the writer, W1) to an
+    advice question is shown when complete, not streamed, which is accepted for this one path (B7's review, point 5). Any other response as
+    it is."""
+    if not isinstance(resp, StreamingResponse):
+        return resp
+    inner = resp.body_iterator
+
+    async def led() -> AsyncIterator[bytes]:
+        from .nearest import with_not_advice
+        chunks: List[bytes] = []
+        async for chunk in inner:
+            chunks.append(chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode())
+        events = events_in(b"".join(chunks))
+        meta = next((d for e, d in events if e == "meta"), None) or {}
+        done = next((d for e, d in events if e == "done"), {})
+        refused = bool(done.get("fallback") == "have" or done.get("error") or not any(e == "text" for e, _ in events))
+        status = (await settle(refused)) if settle else {}
+        if refused:
+            yield sse("meta", {**meta, **status, "cached": False})
+            yield sse("text", {"text": refusal_text})
+            yield sse("done", refusal_done)
+            return
+        whole = with_not_advice("".join(str(d.get("text") or "") for e, d in events if e == "text"), symbol)
+        said = False
+        for e, d in events:                       # the events in order, the text given once, where it first came
+            if e == "meta":
+                yield sse(e, {**d, **status})
+            elif e == "text":
+                if not said:
+                    yield sse("text", {**d, "text": whole})
+                    said = True
+            elif e == "replace" and isinstance(d.get("text"), str):
+                yield sse(e, {**d, "text": with_not_advice(d["text"], symbol)})
+            elif e == "done":
+                yield sse(e, {**d, "counted": False})
+            else:
+                yield sse(e, d)
+    return StreamingResponse(led(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+def events_in(body: bytes) -> List[Tuple[str, Dict[str, Any]]]:
+    """The server-sent events of a stream's body, as (event, data). Pure."""
+    out: List[Tuple[str, Dict[str, Any]]] = []
+    for block in body.decode("utf-8", "replace").split("\n\n"):
+        head = dict(x.split(": ", 1) for x in block.split("\n") if ": " in x)
+        if "event" in head and "data" in head:
+            try:
+                out.append((head["event"], json.loads(head["data"])))
+            except ValueError:
+                continue
+    return out
 
 
 async def count_delivered(store, ctx: Ctx, question: str, body: "AskIn", cap: int, month, kind: str = "question",
