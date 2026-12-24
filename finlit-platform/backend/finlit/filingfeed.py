@@ -425,7 +425,17 @@ async def run(store: Any, settings: Any, today: Optional[date] = None, platform_
         st_pl, p_pl = await ask_platform(settings, day, platform_client)
         async with store.pool.acquire() as conn:
             got["finedge"] = await _keep(conn, "finedge", day, rows_of(p_fe, day), now) if st_fe == "ok" else None
-            got["platform"] = await _keep(conn, "platform", day, rows_of(p_pl, day), now) if st_pl == "ok" else None
+            pl_rows = rows_of(p_pl, day) if st_pl == "ok" else []
+            got["platform"] = await _keep(conn, "platform", day, pl_rows, now) if st_pl == "ok" else None
+            if pl_rows:
+                # 24 Dec 2026 (for #899): the evening's filings are stored the same evening, from the list just asked for (no extra request).
+                # Before, this check only counted them: on 23 Dec the platform had 627 and the feed 49.
+                try:
+                    async with conn.transaction():
+                        got["added"] = (await _intake_day(conn, day, pl_rows, now))["added"]
+                except Exception as e:            # the counts below are kept whatever the storing does
+                    log.exception("filing-feed: the day's filings were not stored")
+                    got["addError"] = type(e).__name__
             got["stored"] = await _keep(conn, "stored", day, await stored_rows(conn, day), now)
             for src, st in (("finedge", st_fe), ("platform", st_pl), ("stored", "ok")):
                 await _daily(conn, day, src, st)
@@ -458,7 +468,8 @@ INTAKE_JOB = "filing-intake"
 INTAKE_META = "filing-intake:last"
 INTAKE_EVERY_MIN = 30
 CATCHUP_DAYS = 3                   # the first run of a day also asks the days before it: the evening's and the weekend's filings
-BACKFILL_DAYS = (date(2026, 12, 19), date(2026, 12, 20))   # the days after FinEdge ended that the store missed (19 Dec: 87 of 218); once each
+# the days the store missed, once each: 19 Dec held 87 of 218; 21, 22 and 23 Dec held 124 of 454, 141 of 536 and 49 of 627 (24 Dec 2026, for #899)
+BACKFILL_DAYS = tuple(date(2026, 12, d) for d in range(19, 25))
 
 
 async def _intake_day(conn: Any, day: date, rows: List[Dict[str, Any]], now: datetime) -> Dict[str, Any]:
@@ -592,7 +603,7 @@ async def status(store: Any) -> Dict[str, Any]:
                           "gapFill": f"switch {FILL_FLAG} (Console > Data health > Feature switches), off until the team turns it on: NSE's own list "
                                      "of the day (through the server's exchange relay when NSE refuses the server), counted as `exchange`, and each "
                                      "filing of a listed company FinLit has not stored added to the feed",
-                          "hours": "the check: every hour from 16:00 to 02:00 IST and at 08:00, never in market hours or the sector job's hours; "
+                          "hours": "the check: every hour from 16:00 to 02:00 IST and at 08:00, never in market hours or the sector job's hours; it stores what the feed lacks too; "
                                    f"the intake: every {INTAKE_EVERY_MIN} minutes in market hours"}}
     _cache["v"] = (time.monotonic(), body)
     return body

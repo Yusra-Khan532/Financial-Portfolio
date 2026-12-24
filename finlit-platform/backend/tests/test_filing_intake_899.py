@@ -122,7 +122,7 @@ async def test_the_intake_writes_what_the_store_lacks_once_with_its_link_and_cat
             assert row["link"] == link.format(2, today.strftime("%d%m%Y"), 2) and row["company"] == "Zz Intake Two" and row["source"] == "Exchange filing"
             assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN1' AND item_date = $1", today) == 1   # not twice
             assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol IN ('ZZIN3', 'ZZNOTLISTED')") == 0
-            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN2' AND item_date = ANY($1::date[])", list(FF.BACKFILL_DAYS)) == 2
+            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN2' AND item_date = ANY($1::date[])", list(FF.BACKFILL_DAYS)) == len(FF.BACKFILL_DAYS)
         # the next run: today, and the day that did not answer (the catch-up is not done until every day before answered); no backfill again
         asked.clear()
         rep2 = await FF.intake(store, None, today=today, platform_client=client)
@@ -154,3 +154,59 @@ async def test_the_intake_writes_what_the_store_lacks_once_with_its_link_and_cat
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM filing_feed_seen; DELETE FROM filing_feed_daily; DELETE FROM feed_items WHERE symbol LIKE 'ZZIN%'")
             await conn.execute("DELETE FROM flows_meta WHERE key = $1", FF.INTAKE_META)
+
+
+def test_the_backfill_covers_every_day_the_store_missed():
+    """24 Dec 2026: the store held 124 of 454, 141 of 536 and 49 of 627 of 21, 22 and 23 Dec; a first run after the holiday weekend would ask only
+    the three days before it, so those days are named."""
+    assert FF.BACKFILL_DAYS == tuple(date(2026, 12, d) for d in range(19, 25))
+
+
+@pg
+async def test_the_evening_check_stores_what_the_feed_lacks_and_keeps_its_counts_when_storing_fails(store, monkeypatch):  # noqa: F811
+    """24 Dec 2026: the evening check asked the platform for the whole day's list and only counted it (23 Dec: 627 there, 49 stored). It now
+    stores what the feed lacks from that same answer, once."""
+    today = date(2026, 12, 23)
+    link = "https://nsearchives.nseindia.com/corporate/ZZEV{}_231220261930{:02d}_X.pdf"
+    items = [_item("ZZEV1", f"{today} 19:30:01", link.format(1, 1)), _item("ZZEV1", f"{today} 19:30:02", link.format(1, 2)),
+             _item("ZZEVNOT", f"{today} 19:30:03", link.format(9, 3))]
+    asked = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        asked.append(req.url.params["from_date"])
+        return httpx.Response(200, json={"data": items if req.url.params["from_date"] == today.isoformat() else []})
+
+    async def finedge(settings, day):
+        return "ok", {"data": items if day == today else []}
+
+    clean = "DELETE FROM filing_feed_seen; DELETE FROM filing_feed_daily; DELETE FROM feed_items WHERE symbol LIKE 'ZZEV%'"
+    count = "SELECT count(*) FROM feed_items WHERE symbol LIKE 'ZZEV%'"
+    async with store.pool.acquire() as conn:
+        await conn.execute(clean)
+        await conn.execute("INSERT INTO companies (symbol, name) VALUES ('ZZEV1', 'Zz Evening One') ON CONFLICT (symbol) DO NOTHING")
+    client = httpx.AsyncClient(base_url="https://platform.test/api/v1", transport=httpx.MockTransport(handler))
+    try:
+        real = FF._intake_day
+
+        async def broken(*a, **k):
+            raise RuntimeError("no")
+        monkeypatch.setattr(FF, "_intake_day", broken)
+        rep = await FF.run(store, None, today=today, platform_client=client, finedge=finedge)
+        seen = rep["days"][today.isoformat()]["seen"]
+        assert seen["addError"] == "RuntimeError" and seen["platform"] == 3 and seen["stored"] == 0            # the measurement is kept
+        monkeypatch.setattr(FF, "_intake_day", real)
+        asked.clear()
+        rep = await FF.run(store, None, today=today, platform_client=client, finedge=finedge)
+        assert asked == [today.isoformat(), (today - timedelta(days=1)).isoformat()]                            # no request more than before
+        seen = rep["days"][today.isoformat()]["seen"]
+        assert seen["added"] == 2 and seen["stored"] == 2                                                       # both filings of the listed company
+        top = rep["summary"]["days"][0]
+        assert top["platformListed"] == 2 and top["storedHasOfPlatform"] == 2 and top["storeLacks"] == 0
+        rep = await FF.run(store, None, today=today, platform_client=client, finedge=finedge)
+        assert rep["days"][today.isoformat()]["seen"]["added"] == 0                                             # never twice
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval(count) == 2
+    finally:
+        await client.aclose()
+        async with store.pool.acquire() as conn:
+            await conn.execute(clean)

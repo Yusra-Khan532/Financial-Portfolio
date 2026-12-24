@@ -430,7 +430,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
-    "filing-intake": "fixed: at most six small platform requests a run (today, the three days before on the day's first run, 19 and 20 Dec once), each bounded by the platform client's own timeout, then a few database writes; no file is read; a run cut short loses nothing, the next run asks the same days again (limit 8)",
+    "filing-intake": "fixed: at most ten small platform requests a run (today, the three days before on the day's first run, 19 to 24 Dec once), each bounded by the platform client's own timeout, then a few database writes; no file is read; a run cut short loses nothing, the next run asks the same days again (limit 8)",
     "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
     "promise-tracker": "deadline: starts no new company after --max-minutes 10 (limit 20) and records what it checked; database reads and one transaction per company",
@@ -949,7 +949,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="The day's filings in market hours (for #899): every 30 minutes the FinLit Data platform's announcement list of the day, and each "
                  "filing of a company FinLit lists that the feed lacks written to it (company, time, category, words and exchange link; no file is "
                  "read: the words inside stay with filing-text and filing-day after hours); the day's first run also asks the three days before "
-                 "(evening and weekend filings), and 19 and 20 Dec once (the store missed them after FinEdge ended)"),
+                 "(evening and weekend filings), and 19 to 24 Dec once (the store missed them)"),
         # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
         # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
         # weight_mb 150 (was 200): measured weight with margin (for #899, 22 Dec 2026): p95 109 MB over 4 runs x 1.3; a heavier run raises it again by itself
