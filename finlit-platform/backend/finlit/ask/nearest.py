@@ -104,7 +104,16 @@ def opener_leads(question: str) -> bool:
     after = (question or "")[got[1]:]
     if _HOW.search((question or "")[:got[1]]) and not _WORKS.search(after[:80]):
         return False                                  # "how does an ETF keep its price...", "how are REIT distributions taxed": a mechanism
+    if _MORE.search(after):
+        return False                                  # "..., and how big should it be?", "with an investing example": more than the meaning
     return not _OF_NAMED.search(after[:120])          # "the implied volatility of Infosys", "the ratio for India": a figure, not a meaning
+
+
+# The question asks something besides the meaning (the coordinator, 24 Dec 2026: VCS-12 and EDU-08 went from an honest gap to a half answer
+# graded fail): a second clause or an example, a comparison or steps asked for. The meaning is then only part of it, so the gap leads.
+_MORE = re.compile(r"(?:,|;|\band\b|\bor\b)\s*(?:then\s+)?(?:how|what|why|which|when|where|who|is|are|was|were|does|do|did|can|could|should|will|"
+                   r"would|has|have)\b|\b(?:with an?|give an?|for example|example|step by step|compared? (?:with|to)|versus|vs\.?|different from|"
+                   r"difference)\b", re.I)
 
 
 _HOW = re.compile(r"\bhow (?:does|do|is|are)\s+(?:an?\s+|the\s+)?$", re.I)

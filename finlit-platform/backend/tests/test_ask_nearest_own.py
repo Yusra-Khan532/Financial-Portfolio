@@ -60,14 +60,16 @@ def test_p_e_is_the_price_to_earnings_ratio_never_a_term_that_only_contains_it(q
 
 @pytest.mark.parametrize("q,leads", [
     ("What is a reverse DCF?", True), ("How does carried interest work?", True), ("Explain drawdown in plain words", True),
-    ("What is T+1 settlement, and how does it affect when I get my money?", True),
+    ("What is T+1 settlement, and how does it affect when I get my money?", False),
     ("What is the implied volatility of Infosys options before results?", False),        # a figure of a named company
     ("What is the market cap to GDP ratio for India and the US?", False),
     ("What is Bajaj Finance's ROE, and what drives it?", False),                          # the term is not what is asked about
     ("Is Nestle India expensive compared with its own 10-year average P/E?", False), ("Tell me something", False),
-    ("How does a discounted cash flow model work, step by step?", True),
+    ("How does a discounted cash flow model work, step by step?", False),
     ("How does an ETF keep its price close to its NAV (creation and redemption)?", False),     # a mechanism the meaning does not give
-    ("How are REIT distributions taxed (interest, dividend, repayment of capital)?", False)])
+    ("How are REIT distributions taxed (interest, dividend, repayment of capital)?", False),
+    ("What is an ESOP pool, and how big should it be?", False), ("What is opportunity cost, with an investing example?", False),   # more asked
+    ("What is the time value of money?", True), ("What are the Basel III capital rules in plain words?", True)])
 def test_the_meaning_leads_only_when_the_question_asks_what_the_term_means(q, leads):
     assert nearest.opener_leads(q) is leads
 
@@ -86,7 +88,7 @@ async def test_switch_on_a_figure_question_keeps_the_gap_first_and_the_meaning_f
 
 async def test_switch_on_a_meaning_question_opens_with_the_held_meaning_then_one_gap_line(monkeypatch):
     monkeypatch.setenv(explain.ENV, "on")
-    q = "What is implied volatility, and why does it matter?"
+    q = "What is implied volatility?"
     got = await ladder.no_model(GW({}, []), q, intro=ladder.DATA_INTRO_NO_MODEL)
     lines = [x for x in got["text"].split("\n") if x.strip()]
     assert got["rung"] == "have", got["text"][:500]
