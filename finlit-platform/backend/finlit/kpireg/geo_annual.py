@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from .bank_results import header_dates
 from .segments import PLACE, _basis, _close, _joined, _split, unit_of
 
-READER = "geography-annual-1"
+READER = "geography-annual-2"     # 2 (24 Dec 2026): year dates split over two lines ("March 31, March 31," above "2026 2025")
 KIND_DOC = "Annual report"
 # the pages the job takes out of the database for this reader (the rest of a 300-page annual report never leaves it)
 PAGES = r"geograph|secondary\s+segment|entity[- ]wide"
@@ -39,10 +39,34 @@ _STOP = re.compile(r"non[-\s]?current\s+assets|\bassets\b|capital\s+expenditure|
 _WINDOW = 14          # the lines under the heading the year columns are read from
 
 
+_MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                                        "november", "december"), 1)}
+_DAY_MONTH = re.compile(r"\b(?:(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(?:st|nd|rd|th)?"
+                        r"|(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december))\b",
+                        re.I)
+
+
+def _split_years(text: str) -> List[date]:
+    """Dates split over two lines: a line of day-months ("March 31, March 31,") and, on the next line, as many years ("2026 2025"). Pure."""
+    lines = [ln for ln in (text or "").splitlines() if ln.strip()]
+    for a, b in zip(lines, lines[1:]):
+        dms = _DAY_MONTH.findall(a)
+        years = re.findall(r"\b(20\d{2})\b", b)
+        if len(dms) >= 2 and len(years) == len(dms) and not re.search(r"\b20\d{2}\b", a):
+            out = []
+            for (m1, d1, d2, m2), y in zip(dms, years):
+                try:
+                    out.append(date(int(y), _MONTHS[(m1 or m2).lower()], int(d1 or d2)))
+                except ValueError:
+                    return []
+            return out
+    return []
+
+
 def _years(text: str) -> Optional[List[date]]:
-    """The note's two year columns, newest first as printed: two distinct year-end dates. Pure."""
+    """The note's two year columns, newest first as printed: two distinct year-end dates, also when split over two lines. Pure."""
     seen: List[date] = []
-    for _, d in header_dates(text):
+    for d in _split_years(text) or [d for _, d in header_dates(text)]:   # split first: the date reader takes "31, March" for a year
         if d not in seen:
             seen.append(d)
     if len(seen) < 2 or seen[0] == seen[1]:

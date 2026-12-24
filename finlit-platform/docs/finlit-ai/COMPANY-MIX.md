@@ -94,3 +94,28 @@ The job reads the latest results season first (filings of the last 120 days, `mi
 (`listing_quotes`), then every older filing newest first. Before this it read newest first only. On 23 Dec its first two live runs (600
 filings) reached thousands of smaller companies' November filings, while the October filings of TCS, Infosys, HCLTech, Wipro, L&T and
 Reliance still answered "kept but not read". Nothing is skipped; only the order changes.
+
+## Version 2 of both readers (24 Dec 2026, from the large companies' live filings)
+
+company-mix ran on the new jobs code on 24 Dec at 16:21Z. It read the October filings of TCS, INFY, LT, HCLTECH and WIPRO (the reading
+order of #2459 working), and none gave its segment table. Measured on their public filings, extracted the way FinLit extracts them (pypdf):
+
+| Company | Before | Cause | After (segments-results-2) |
+|---|---|---|---|
+| TCS | no column dates | dates split over two lines ("September 30, June 30, ..." above "2026 2026 2025 ...") | 24 rows, 6 verticals over 4 periods (BFSI 39.46% for Q2 FY27, page 9) |
+| INFY | figures do not match the columns | a scan's "11 ,290"; footnote markers ("Retail <2>"); the column dates over three lines, in an order unlike the columns' | not read: the head's order cannot be told by rules |
+| LT | no segment rows | a scan: "revenu e", "241 10.04", a row short of a column | not read |
+| HCLTECH | nothing read | a scan with almost no text | not read |
+| WIPRO | (not measured) | the PDF's text could not be extracted | not read |
+
+What changed:
+- **Split dates:** column dates split over two lines are read with `bank_results.head_columns`, the banks' and insurers' reader of that
+  layout. Before, the date reader took "30, June" for a year and gave dates in 2030.
+- **Scan fixes:** a scan's thousands comma with a space before it ("11 ,290") is one figure. A footnote marker after a segment's name
+  ("Financial Services <1J") is taken out of the name.
+- **Leftover numbers:** a number left over before the figures belongs to the name only when it is a one- or two-digit whole number
+  ("Americas 1"). Any other leftover is a broken figure and the row is not read; before, "Retail 2,0" could be kept as a name.
+- **Annual reports:** year dates split over two lines ("March 31, March 31," above "2026 2025") are read (geography-annual-2). In the live
+  run, 7 notes were dropped for "no year columns".
+
+Both reader versions read every kept filing again.

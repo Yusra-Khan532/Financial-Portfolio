@@ -28,9 +28,10 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .bank_results import _FIGURE_TOKEN, _label_of, columns, header_dates, tokens
+from .bank_results import _FIGURE_TOKEN, _label_of, columns, head_columns, header_dates, tokens
 
-READER = "segments-results-1"
+READER = "segments-results-2"     # 2 (24 Dec 2026, from the large companies' live filings): dates split over two lines,
+#                                   a scan's spaced thousands comma ("11 ,290"), footnote markers after a segment's name ("Retail <2>")
 
 _PREFIX = re.compile(r"^\s*(?:\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})[.)]\s*|[•\-–—*]\s+)", re.I)
 HEADING = re.compile(r"^\s*(?:\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})[.)]\s*)?(?:segment(?:al)?\s+revenues?|revenue\s+by\s+(?:business\s+|operating\s+)?segments?|"
@@ -58,7 +59,8 @@ def unit_of(text: str) -> Tuple[Optional[str], Optional[float]]:
 
 def _split(line: str, ncols: int) -> Tuple[Optional[str], Optional[List[Optional[float]]]]:
     """A segment row's label and its figures, one per column: the line's trailing figure pieces, the last `ncols` of them; a number left over at
-    the label's end belongs to the label ("Americas 1"). (None, None) when there are fewer figures than columns. Pure."""
+    the label's end belongs to the label ("Americas 1") when it is a whole number of one or two digits; any other leftover is a broken figure
+    and the row is not read. (None, None) when there are fewer figures than columns. Pure."""
     parts = (line or "").split()
     k = len(parts)
     while k > 0 and _FIGURE_TOKEN.fullmatch(parts[k - 1]):
@@ -66,7 +68,10 @@ def _split(line: str, ncols: int) -> Tuple[Optional[str], Optional[List[Optional
     figs = parts[k:]
     if len(figs) < ncols:
         return None, None
-    label_parts = parts[:k] + figs[:len(figs) - ncols]
+    left = figs[:len(figs) - ncols]
+    if any(not re.fullmatch(r"\d{1,2}", x) for x in left):
+        return None, None                                   # a broken figure ("2,0 00"), not a name's number ("Americas 1"): never read
+    label_parts = parts[:k] + left
     vals = tokens(" ".join(figs[len(figs) - ncols:]))
     if len(vals) != ncols:
         return None, None
@@ -74,10 +79,14 @@ def _split(line: str, ncols: int) -> Tuple[Optional[str], Optional[List[Optional
     return (label or None), vals
 
 
+_SPACED_COMMA = re.compile(r"(?<=\d) ,(?=\d{2,3}(?:[.,]|\s|$))")      # a scan's "11 ,290": one figure (never "2,0 00", which stays two pieces)
+_MARKER = re.compile(r"\s*<\s*\d{1,2}\s*[>Jjl)]?")                      # a footnote marker after a name: "Retail <2>", "Financial Services <1J"
+
+
 def _joined(page: str) -> List[str]:
     """The page's lines; a label with no figure joined to the figure-only lines after it (at most four: a row whose cells the PDF put on lines of
     their own), and a label wrapped onto a second line joined to it. Pure."""
-    raw = [re.sub(r"[ \t]+", " ", ln).strip() for ln in (page or "").splitlines()]
+    raw = [_SPACED_COMMA.sub(",", re.sub(r"[ \t]+", " ", ln)).strip() for ln in (page or "").splitlines()]
     raw = [ln for ln in raw if ln]
     out: List[str] = []
     i = 0
@@ -139,11 +148,11 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
             first = page.find(ln.split()[0]) if ln.split() else 0
             at = page.find(ln[:40])
             head = page[:at if at >= 0 else first]
-            cols = columns([d for _, d in header_dates(head)])
+            cols = head_columns(head)                                 # also a head whose dates are split over two lines
             back = n - 2
             while cols is None and back >= 0:
                 head = texts[back] + "\n" + head
-                cols = columns([d for _, d in header_dates(texts[back])])
+                cols = head_columns(texts[back])
                 back -= 1
             if cols is None:
                 drop("no column dates")
@@ -188,7 +197,7 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                     continue                                          # a sub-heading or a note line: no figures
                 if not label or not re.search(r"[A-Za-z]{2,}", label):
                     continue
-                segs.append((label[:80], vals, row))
+                segs.append((_MARKER.sub("", label).strip()[:80], vals, row))
             if superseded:
                 continue
             if bad:
