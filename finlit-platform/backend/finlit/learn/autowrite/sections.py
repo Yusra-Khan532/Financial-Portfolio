@@ -459,6 +459,10 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                 doc = esc(f"{d.get('kind') or 'filing'}{', page ' + str(d['page']) if d.get('page') else ''}")
                 if host and any(host == o or host.endswith("." + o) for o in checks.OFFICIAL):
                     doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a>'
+                elif host and (d.get("link") or "").startswith("https://"):
+                    # a filing on the company's own site keeps its link and says where it is: the audit's known official_source warning,
+                    # never unlinked to clear it (the coordinator's rule, 23 Dec 2026, #862)
+                    doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a> {esc("(on the company’s own site)")}'
                 rows.append([link(co["symbol"], names.get(co["symbol"], co["symbol"])), esc(v.get("label") or v.get("measure")), esc(v["asPrinted"]),
                              esc(v.get("period") or ""), doc])
         if rows:

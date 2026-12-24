@@ -3,7 +3,7 @@
  "industry": "Capital Markets",
  "path": null,
  "as_of": "2026-12-23",
- "fetched_at": "2026-12-23T08:55:31+00:00",
+ "fetched_at": "2026-12-23T21:41:54+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
@@ -60,6 +60,37 @@
   "readAt": "2026-12-23",
   "companies": [
    {
+    "symbol": "CARERATING",
+    "name": "Care Ratings Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 23.41,
+      "to": 23.6,
+      "change": 0.19
+     },
+     "dii": {
+      "from": 31.58,
+      "to": 32.22,
+      "change": 0.64
+     },
+     "public": {
+      "from": 45.01,
+      "to": 44.17,
+      "change": -0.84
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
     "symbol": "ICRA",
     "name": "ICRA Ltd",
     "holders": {
@@ -94,50 +125,50 @@
   "summary": {
    "promoter": {
     "label": "Promoters",
-    "companies": 1,
+    "companies": 2,
     "rose": 0,
     "fell": 0,
-    "held": 1,
+    "held": 2,
     "medianChange": 0.0,
     "noData": 0
    },
    "fii": {
     "label": "Foreign institutions (FII/FPI)",
-    "companies": 1,
-    "rose": 1,
+    "companies": 2,
+    "rose": 2,
     "fell": 0,
     "held": 0,
-    "medianChange": 1.1,
+    "medianChange": 0.65,
     "noData": 0
    },
    "dii": {
     "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
-    "companies": 1,
-    "rose": 0,
+    "companies": 2,
+    "rose": 1,
     "fell": 1,
     "held": 0,
-    "medianChange": -4.15,
+    "medianChange": -1.76,
     "noData": 0
    },
    "public": {
     "label": "Retail & others",
-    "companies": 1,
+    "companies": 2,
     "rose": 1,
-    "fell": 0,
+    "fell": 1,
     "held": 0,
-    "medianChange": 3.09,
+    "medianChange": 1.12,
     "noData": 0
    },
    "pledge": {
     "label": "Promoter shares pledged (% of promoter shares)",
-    "companies": 1,
+    "companies": 2,
     "rose": 0,
     "fell": 0,
-    "held": 1,
+    "held": 2,
     "medianChange": 0.0,
     "noData": 0,
     "withPledge": 0,
-    "ofWithFigures": 1,
+    "ofWithFigures": 2,
     "medianPledgeAmongPledged": null,
     "largest": []
    }
@@ -154,28 +185,28 @@
    "from": "Jun 2026",
    "to": "Sep 2026",
    "promoter": {
-    "from": 51.86,
-    "to": 51.86,
+    "from": 23.78,
+    "to": 23.78,
     "change": 0.0,
-    "companies": 1
+    "companies": 2
    },
    "fii": {
-    "from": 6.9,
-    "to": 8.0,
-    "change": 1.1,
-    "companies": 1
+    "from": 15.84,
+    "to": 16.45,
+    "change": 0.61,
+    "companies": 2
    },
    "dii": {
-    "from": 24.27,
-    "to": 20.12,
-    "change": -4.15,
-    "companies": 1
+    "from": 28.23,
+    "to": 26.67,
+    "change": -1.56,
+    "companies": 2
    },
    "public": {
-    "from": 16.69,
-    "to": 19.78,
-    "change": 3.09,
-    "companies": 1
+    "from": 32.03,
+    "to": 32.99,
+    "change": 0.96,
+    "companies": 2
    }
   }
  },
@@ -328,6 +359,40 @@
   "source": "https://finlitventures.com/api/schemes"
  },
  "results_not_stored": [],
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Ratings&days=90",
+  "level": "basic_industry",
+  "name": "Ratings",
+  "from": "2026-09-25",
+  "to": "2026-12-24",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 2,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "esg": {
+  "status": "not available: /api/industry-facts/esg answered 404"
+ },
  "unlisted": {
   "doc_id": "A-B-financial-services--capital-markets--ratings",
   "checked_on": "2026-12-23",
@@ -340,29 +405,29 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 1,
-  "companies_100cr_plus": 1,
-  "total_value_cr": 4324,
-  "total_value_text": "4,324",
+  "companies": 2,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 9430,
+  "total_value_text": "9,430",
   "top5_share_pct": 100.0,
   "top10_share_pct": 100.0,
-  "median_pe": 21.7,
-  "median_pb": 3.6,
-  "median_roe": 16.8,
-  "median_roce": 22.2,
-  "median_operating_margin": 37.3,
-  "median_sales_cagr": 14.8,
-  "median_profit_cagr": 17.3,
-  "median_return_1y": -27.4,
-  "median_dividend_yield": 2.3,
+  "median_pe": 24.1,
+  "median_pb": 4.3,
+  "median_roe": 18.0,
+  "median_roce": 23.6,
+  "median_operating_margin": 41.5,
+  "median_sales_cagr": 14.3,
+  "median_profit_cagr": 15.6,
+  "median_return_1y": -10.2,
+  "median_dividend_yield": 1.9,
   "median_debt_to_equity": 0.0,
-  "median_pe_ttm": 21.7,
-  "with_pe_ttm": 1,
-  "rose_1y": 0,
+  "median_pe_ttm": 24.1,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
   "fell_1y": 1,
-  "with_return_1y": 1,
+  "with_return_1y": 2,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 1,
+  "with_pe": 2,
   "pe_stored_differs": [],
   "quarter_sums": {
    "quarters": [
@@ -372,52 +437,91 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 1,
+   "companies": 2,
    "revenue": [
-    136.6,
-    163.6,
-    174.8,
-    163.4,
-    177.9
+    273.0,
+    275.7,
+    305.5,
+    275.1,
+    342.0
    ],
    "net_profit": [
-    47.8,
-    38.8,
-    52.5,
-    56.2,
-    52.2
+    104.5,
+    74.7,
+    105.3,
+    88.5,
+    124.0
    ],
    "revenue_text": [
-    "137",
-    "164",
-    "175",
-    "163",
-    "178"
+    "273",
+    "276",
+    "306",
+    "275",
+    "342"
    ],
    "net_profit_text": [
-    "48",
-    "39",
-    "52",
-    "56",
-    "52"
+    "104",
+    "75",
+    "105",
+    "88",
+    "124"
    ],
-   "revenue_yoy_pct": 30.2,
-   "revenue_qoq_pct": 8.9,
-   "net_profit_yoy_pct": 9.2,
-   "net_profit_qoq_pct": -7.1,
+   "revenue_yoy_pct": 25.3,
+   "revenue_qoq_pct": 24.3,
+   "net_profit_yoy_pct": 18.7,
+   "net_profit_qoq_pct": 40.1,
    "op_margin_pct": [
-    35.5,
-    35.0,
-    39.8,
-    33.7,
-    37.0
+    42.8,
+    35.4,
+    42.7,
+    32.6,
+    44.0
    ]
   },
-  "quarter_profit_grew": 1,
+  "quarter_profit_grew": 2,
   "quarter_profit_fell": 0,
   "quarter_in_loss": 0
  },
  "companies": [
+  {
+   "symbol": "CARERATING",
+   "isin": "INE752H01013",
+   "name": "Care Ratings Ltd",
+   "market_cap": 5106.28,
+   "pe": 26.48,
+   "pb": 5.08,
+   "roe": 19.24,
+   "roce": 25.02,
+   "dividend_yield": 1.42,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 13.75,
+   "profit_cagr": 13.84,
+   "operating_margin": 45.72,
+   "return_1y": 6.92,
+   "ret_3m": 3.4,
+   "ret_6m": -1.17,
+   "pct_from_high": 7.66,
+   "sector": "Ratings",
+   "market_cap_text": "5,106",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Ratings",
+   "ttm_net_profit": 192.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.48,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 54.1
+  },
   {
    "symbol": "ICRA",
    "isin": "INE725G01011",
@@ -455,10 +559,408 @@
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "basis": "consolidated",
-   "share_of_value_pct": 100.0
+   "share_of_value_pct": 45.9
   }
  ],
  "results_top": [
+  {
+   "symbol": "CARERATING",
+   "name": "Care Ratings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    136.4,
+    112.1,
+    130.7,
+    111.7,
+    164.1
+   ],
+   "operating_profit": [
+    68.4,
+    40.3,
+    60.8,
+    34.6,
+    84.6
+   ],
+   "net_profit": [
+    56.7,
+    35.9,
+    52.8,
+    32.3,
+    71.8
+   ],
+   "other_income": [
+    12.6,
+    13.0,
+    15.7,
+    14.8,
+    15.4
+   ],
+   "total_income": [
+    148.9,
+    125.1,
+    146.4,
+    126.5,
+    179.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.4,
+   "revenue_qoq_pct": 47.0,
+   "net_profit_yoy_pct": 26.8,
+   "op_margin_pct": [
+    50.2,
+    36.0,
+    46.5,
+    31.0,
+    51.6
+   ],
+   "revenue_text": [
+    "136",
+    "112",
+    "131",
+    "112",
+    "164"
+   ],
+   "net_profit_text": [
+    "57",
+    "36",
+    "53",
+    "32",
+    "72"
+   ],
+   "other_income_text": [
+    "13",
+    "13",
+    "16",
+    "15",
+    "15"
+   ],
+   "total_income_text": [
+    "149",
+    "125",
+    "146",
+    "126",
+    "180"
+   ],
+   "total_income_yoy_pct": 20.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    248,
+    279,
+    332,
+    402,
+    473
+   ],
+   "net_profit_yearly": [
+    75,
+    83,
+    101,
+    137,
+    171
+   ],
+   "operating_profit_yearly": [
+    80,
+    99,
+    112,
+    155,
+    197
+   ],
+   "op_margin_yearly_pct": [
+    32.1,
+    35.6,
+    33.8,
+    38.6,
+    41.7
+   ],
+   "revenue_cagr_4y_pct": 17.6,
+   "ttm_net_profit": 192.84,
+   "pe_ttm": 26.48,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       29.6,
+       29.7,
+       29.9,
+       29.9,
+       30.1
+      ],
+      "reserves": [
+       617.9,
+       642.5,
+       687.3,
+       776.3,
+       902.4
+      ],
+      "total_equity": [
+       647.5,
+       672.2,
+       717.1,
+       806.3,
+       932.5
+      ],
+      "minority_interest": [
+       5.3,
+       6.8,
+       7.5,
+       9.2,
+       10.7
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       19.6,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       74.6,
+       92.0,
+       97.6,
+       142.2,
+       161.6
+      ],
+      "total_liabilities": [
+       74.6,
+       92.0,
+       117.2,
+       142.2,
+       161.6
+      ],
+      "total_assets": [
+       727.4,
+       771.0,
+       841.8,
+       957.7,
+       1104.7
+      ],
+      "fixed_assets": [
+       78.8,
+       80.2,
+       97.8,
+       79.9,
+       81.3
+      ],
+      "investments": [
+       44.0,
+       43.9,
+       43.8,
+       134.1,
+       86.9
+      ],
+      "receivables": [
+       16.6,
+       21.5,
+       22.5,
+       32.1,
+       35.0
+      ],
+      "cash": [
+       17.6,
+       49.4,
+       38.3,
+       48.8,
+       42.6
+      ],
+      "current_assets": [
+       564.0,
+       603.2,
+       674.5,
+       692.1,
+       677.3
+      ],
+      "current_liabilities": [
+       51.2,
+       59.2,
+       78.7,
+       97.8,
+       117.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       68.0,
+       82.2,
+       90.9,
+       123.0,
+       147.7
+      ],
+      "investing": [
+       -27.3,
+       12.9,
+       -39.1,
+       -58.4,
+       -94.6
+      ],
+      "financing": [
+       -35.1,
+       -63.3,
+       -63.0,
+       -54.0,
+       -59.3
+      ],
+      "net_cash_flow": [
+       5.5,
+       31.8,
+       -11.1,
+       10.5,
+       -6.2
+      ],
+      "capex": [
+       -19.0,
+       -11.5,
+       -9.2,
+       -14.7,
+       -8.3
+      ],
+      "free_cash_flow": [
+       49.0,
+       70.7,
+       81.7,
+       108.2,
+       139.4
+      ],
+      "dividends_paid": [
+       -38.3,
+       -59.8,
+       -66.9,
+       -54.9,
+       -58.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      90.5,
+      99.4,
+      90.4,
+      89.6,
+      86.3
+     ],
+     "finance_costs": [
+      0.5,
+      1.0,
+      1.7,
+      2.1,
+      2.5
+     ],
+     "effective_tax_rate_pct": [
+      22.1,
+      32.0,
+      30.1,
+      27.2,
+      26.2
+     ],
+     "capex_to_revenue_pct": [
+      7.7,
+      4.1,
+      2.8,
+      3.7,
+      1.8
+     ],
+     "net_debt_cash_only": [
+      -17.6,
+      -49.4,
+      -18.7,
+      -48.8,
+      -42.6
+     ],
+     "receivable_days": [
+      24,
+      28,
+      25,
+      29,
+      27
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
   {
    "symbol": "ICRA",
    "name": "ICRA Ltd",
