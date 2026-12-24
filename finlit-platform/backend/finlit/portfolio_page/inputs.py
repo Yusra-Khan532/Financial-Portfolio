@@ -72,6 +72,7 @@ def first_k(frame: "pd.DataFrame", nifty: "pd.Series", symbols: Sequence[str], p
     if page["layout"] != "long":
         return None
     r, _, _ = metrics.weekly_returns(frame, nifty)
+    r, _flat = metrics.moving(r)                           # a share with a flat price has no correlation (24 Dec 2026)
     head = [s for s in symbols[:FIRST_K] if s in r.columns]
     if len(head) < 3:
         return None

@@ -13,6 +13,7 @@ of a 1,500-word section, and still cite it exactly.
 from __future__ import annotations
 
 import re
+from html import unescape as _unescape
 from typing import Any, Dict, List, Optional, Tuple
 
 from .sanitize import glue
@@ -71,6 +72,13 @@ def _words(prose: str, rows: List[str]) -> int:
     return len(prose.split()) + sum(len(r.split()) for r in rows)
 
 
+def _heading(html: str) -> str:
+    """A sub-heading or a FAQ question as a reader sees it: "Why did BEL&#x27;s order book fall?" is "Why did BEL's order book fall?". A member who
+    asks a FAQ's question word for word then matches its heading (ladder.written_for, search.is_asked and the search's FAQ-first lead read the
+    stored heading as it is); 169 FAQ headings across the library carried an entity (AI-CONTENT, 24 Dec 2026). Pure: tested."""
+    return _unescape(_plain(html))
+
+
 def parts_of(html: str) -> List[Tuple[Optional[str], str]]:
     """A section's body as (heading, html) parts, in page order: the text before the first sub-heading (heading None), each <h3>/<h4> with what
     follows it up to the next boundary, and each <details> on its own (heading = its <summary>). Text after a drop-down and before the next heading
@@ -84,13 +92,13 @@ def parts_of(html: str) -> List[Tuple[Optional[str], str]]:
         buf.append(html[pos:m.start()])
         if m.group(1):                                  # a sub-heading: what came before is one part; a new part starts
             out.append((heading, "".join(buf)))
-            heading, buf = _plain(m.group(2)) or None, []
+            heading, buf = _heading(m.group(2)) or None, []
         else:                                           # a drop-down is a whole part of its own
             out.append((heading, "".join(buf)))
             buf = []
             inner = m.group(3)
             sm = re.search(r"<summary\b[^>]*>([\s\S]*?)</summary>", inner, re.I)
-            title = _plain(sm.group(1)) if sm else ""
+            title = _heading(sm.group(1)) if sm else ""
             out.append((title or heading, inner[sm.end():] if sm else inner))
         pos = m.end()
     buf.append(html[pos:])

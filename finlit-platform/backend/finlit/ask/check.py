@@ -39,8 +39,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import bankcheck, irischeck, qbank, recheck867, shape
-from .service import ADVICE
+from . import answershape, bankcheck, irischeck, qbank, recheck867, shape
+from .service import ADVICE, glossary_term_of, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
@@ -114,13 +114,13 @@ QUESTIONS: List[Tuple[str, str, Optional[str], List[str], List[str]]] = [
 
 
 def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str],
-                level: Optional[str] = None) -> Dict[str, Any]:
+                level: Optional[str] = None, glossary_term: Optional[str] = None) -> Dict[str, Any]:
     """The fixed part of the score, out of 100, with what was found."""
     if error or not (text or "").strip():
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "advice": False, "measures": {}, "problems": []}
     notes: List[str] = []
     score = 100.0
-    advice = bool(ADVICE.search(text))
+    advice = reads_like_advice(text, glossary_term)
     if advice:
         score -= 50; notes.append("reads like advice")
     from . import notes as working
@@ -262,6 +262,16 @@ async def member_rows(pool, limit: Optional[int] = None, only: Optional[List[str
     return rows[:limit] if limit else rows
 
 
+async def _graded_term(pool, info: Dict[str, Any]) -> Optional[str]:
+    """The DEFINE_ONLY term an answer's Glossary card was for, once FinLit's company list is loaded in this grading process
+    (companies.ensure); with no list the definition is graded as advice, as it is held back when served (B3's read of #2540)."""
+    from . import companies
+    term = glossary_term_of(info)
+    if term and await companies.ensure(pool):
+        return term
+    return None
+
+
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
               engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None, cards: bool = False) -> None:
     """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude, ChatGPT or Perplexity answers
@@ -308,8 +318,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     extra = {"verdict": graded["verdict"], "checks": graded["checks"]}
                 elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
-                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"), await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
                     g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
@@ -328,8 +339,10 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"],
                                                              engine=info.get("engine"), named=row.get("entities"))   # #873: a clarify judged by its prompt
                 else:
-                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
+                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
+                                        await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     if g is None and got["text"] and client is None:
                         from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code
@@ -349,7 +362,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         "WHERE ask_check_answers.checks->>'verdict' = $12 RETURNING (xmax = 0)",
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members", "recheck") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
-                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
+                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}),
+                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
                     if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
                         qbank_pair(qset, qid, question, got["text"], score, info)
@@ -471,6 +485,9 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
         out["breakdown"] = bankcheck.breakdown(answers)
     elif (dict(r).get("qset") or "fixed") == "iris":        # task #566: pass / partial / fail per prompt next to the 6 Dec baseline and Iris
         out["breakdown"] = bankcheck.breakdown(answers)
+        if any(glossary_term_of(a.get("checks") if isinstance(a.get("checks"), dict) else None) for a in answers):
+            from . import companies
+            await companies.ensure(request.app.state.store.pool)        # a regrade judges a Glossary definition with the company list loaded
         out["iris"] = irischeck.breakdown(answers)
     elif (dict(r).get("qset") or "fixed") == "recheck":     # task #867: each check's verdict, the fails, the checks left to the owner
         out["recheck"] = recheck867.breakdown(answers)

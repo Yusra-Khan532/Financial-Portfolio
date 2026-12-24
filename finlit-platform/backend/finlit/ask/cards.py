@@ -57,6 +57,7 @@ LOOKUP_SECONDS = 6.0                 # a card not ready in time is left to the w
 LABEL = "Answer card: FinLit's documents and data, no AI model"
 ENGINE = "card"
 GLOSSARY_SOURCE = "FinLit Glossary"
+LIST_SECONDS = 2.0      # the company list read before a DEFINE_ONLY definition (service.reads_like_advice); slower, the card is held back
 FAQ_KEYS = ("faq",)
 LIBRARY_SECONDS = 1800.0
 
@@ -154,6 +155,9 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
     r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
+    # EST-11 (AI-CONTENT, 23 Dec 2026): "Should I trust a target price? What does it actually mean?": the term the first sentence names, its
+    # meaning asked in the second (the advice gate lets only this through for no company; a decision asked beside it is refused there)
+    r"^[^?]{0,80}\b(?:an?|any|the)\s+(?P<t>[^?]{2,40}?)\s*\?\s*what\s+does\s+(?:it|that|this)\s+(?:actually\s+|really\s+|exactly\s+)?mean\s*\??$",
 )]
 _TERMS = [re.compile(p, re.I) for p in (
     r"^(?:what(?:'s|\s+is)\s+|explain\s+)?(?:the\s+)?difference\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
@@ -246,7 +250,7 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
     if t.get("finlit"):
         lines.append(f"- On FinLit: {t['finlit']} {src}")
     return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
-            "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}}
+            "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}, "term": str(t.get("term") or "")[:80]}
 
 
 def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
@@ -1358,11 +1362,37 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return card
 
 
+def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A Glossary definition card through the advice guard. A term the guard holds by name (service.DEFINE_ONLY: "target price", AI-CONTENT's
+    EST-11 entry) is judged as that term's definition (service.reads_like_advice with glossary_term), and without its worked example (a
+    company's target is a target, whatever explains it); every other term goes through passes_guard as always. Pure over the data file apart
+    from the company index: tested."""
+    from .service import DEFINE_ONLY, reads_like_advice
+    term = str(t.get("term") or "").strip()
+    if term.lower() not in DEFINE_ONLY:
+        return passes_guard(define_card(t))
+    card = define_card(dict(t, example=None))
+    return None if reads_like_advice(card["text"], glossary_term=term) else card
+
+
+async def glossary_answer(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """The Glossary card for a question. A question naming a DEFINE_ONLY term reads FinLit's company list first (within LIST_SECONDS): the
+    advice guard frees that term's definition only once it can rule out a company, so with no list (a failed or slow read) the definition is
+    held back, never served unchecked, and never an error. Tested."""
+    from .service import _DEFINE_ONLY_NAME
+    if _DEFINE_ONLY_NAME.search(question or ""):
+        try:
+            await asyncio.wait_for(C.load(gw), timeout=LIST_SECONDS)
+        except Exception:                     # no company list (or too slow): the definition stays held back
+            log.warning("ask cards: the company list was not read for a definition", exc_info=True)
+    return glossary_card(question)
+
+
 def glossary_card(question: str) -> Optional[Dict[str, Any]]:
     """A card from the Glossary alone (the same for every member): define or terms. Pure over the data file: tested."""
     t = define_term(question)
     if t:
-        return passes_guard(define_card(t))
+        return define_guard(t)
     pair = two_terms(question)
     if pair:
         return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
@@ -1644,6 +1674,13 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Opti
         return None
 
 
+def _live_only(question: str) -> bool:
+    """A question only a live card answers, so no kept (nightly) card is read or made for it: a group's revenue growth in the latest quarter
+    (M6-10, ask/groupresults.py), whose kept document card was the industry's combined figure, never the companies' ranking."""
+    from .groupresults import asks_group_growth
+    return bool(asks_group_growth(question or ""))
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
                    sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
@@ -1653,7 +1690,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
     card: Optional[Dict[str, Any]] = None
     try:
-        raw = await store.redis.get(key)
+        # M6-10 (B3, 24 Dec 2026): a group's revenue growth in the latest quarter is the live ranking (groupresults); a kept document card (the
+        # industry's combined figure) never stands in for it
+        raw = None if _live_only(question) else await store.redis.get(key)
         card = json.loads(raw) if raw else None
     except Exception:
         card = None
@@ -1670,7 +1709,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         from .taxcards import regime_card
         card = passes_guard(regime_card(question))
     if card is None:
-        card = glossary_card(question)
+        card = await glossary_answer(gw, question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
@@ -1781,6 +1820,9 @@ async def precompute(store: Any, n: int = TOP, max_minutes: float = 20.0) -> Dic
         for q in questions:
             if time.monotonic() - started > max_minutes * 60:
                 break
+            if _live_only(q):                  # M6-10: answered live, never kept (card_for reads no kept card for it)
+                done += 1
+                continue
             for tier, levels in (("free", ["free"]), ("paid", ["free", "paid"])):
                 try:
                     card = await document_card(conn, q, levels)

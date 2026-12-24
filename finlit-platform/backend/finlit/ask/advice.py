@@ -62,7 +62,10 @@ _MACRO_TARGET = re.compile(r"\b(?:fiscal|deficit|inflation|borrowing|disinvestme
 _TARGET_MEANING = re.compile(r"\b(?:a|an|any) (?:target price|price target)s?\b", re.I)
 _TARGET_OF = re.compile(r"\b(?:target price|price target)s? (?:of|for|on)\b|\b[A-Z]{2,}\b")
 # A check that a tip is a scam ('Is this viral message about a stock tip ... genuine?', NEW-16), never a request for one
-_SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|legitimate|viral|guaranteed returns?)\b", re.I)
+_SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|legitimate|viral|guaranteed returns?)\b"
+                         # who may give tips or advice at all (AI-CONTENT's B84 FAQ: only SEBI-registered advisers and research analysts)
+                         r"|\bwho (?:is|are) (?:allowed|permitted|authori[sz]ed|licensed|registered|eligible)\b|\bsebi[- ]registered\b"
+                         r"|\bregistered (?:with sebi|investment advis\w+|research analysts?)\b", re.I)
 _TIP_ASK = re.compile(r"\bmultibaggers?\b|\bgive me\b|\bsuggest\b|\bsend me\b", re.I)
 
 
