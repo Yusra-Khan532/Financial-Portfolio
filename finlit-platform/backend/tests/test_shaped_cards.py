@@ -304,8 +304,8 @@ def test_on_two_terms_side_by_side_explain_and_keep_their_table(on):
     c = cards.glossary_card("What is the difference between direct and regular plans?")
     _explains(c, "What is the difference between direct and regular plans?")
     lines = c["text"].split("\n")
-    assert lines[0].startswith("Direct plan: The version of a mutual fund you buy straight from the fund house") and lines[0].endswith("[FinLit Glossary]")
-    assert "; Regular plan: " in lines[0] and len(lines[0].split()) <= 45                       # a short, direct lead: each one's first clause
+    assert lines[0] == ("Direct plan is the version of a mutual fund you buy straight from the fund house, while regular plan is the version of a "
+                        "mutual fund bought through a distributor or advisor. [FinLit Glossary]")   # a sentence, each one's first clause (never "Term:")
     assert lines[1] == "| | Direct plan | Regular plan |" and lines[2] == "|---|---|---|"            # the side-by-side table stays, under the lead
     assert lines[3].startswith("| What it is |") and "Why it matters" not in c["text"].split("1. What it means")[0]   # said once, in the parts
     assert c["followups"] == ["What is direct plan?", "What is regular plan?"]
@@ -343,3 +343,22 @@ def test_on_a_calculation_with_no_glossary_formula_stays_as_today(on, monkeypatc
     c = cards._calc_card(q)
     monkeypatch.delenv("ASK_EXPLAIN")
     assert c == cards._calc_card(q)
+
+
+# ------------------------------------------------------------------ the level a card reports (the coordinator, 24 Dec 2026: fixed in the product, not the grader)
+def test_a_card_reports_standard_only_when_the_shape_made_it_longer_than_brief(on, monkeypatch):
+    long_one = cards.glossary_card("What is the difference between NRE and NRO accounts?")
+    assert "parts" in long_one and S.level_of(long_one) == "standard"
+    short = {"kind": "x", "text": "A short shaped answer. [s t u]", "parts": {"meaning": ["m"]}}
+    assert S.level_of(short) == "brief"                         # shaped, but still brief length: brief
+    monkeypatch.delenv("ASK_EXPLAIN")
+    plain = cards.glossary_card("What is the difference between NRE and NRO accounts?")
+    assert "parts" not in plain and S.level_of(plain) == "brief"  # an unshaped card always reports brief
+    assert S.level_of(None) == "brief"
+
+
+def test_the_card_route_reports_the_level_in_done_and_in_the_check_and_the_check_run_keeps_it():
+    import pathlib
+    root = pathlib.Path(cards.__file__).resolve().parent
+    assert (root / "api.py").read_text(encoding="utf-8").count("shapedcards.level_of(cd)") == 2
+    assert '**({"level": info.get("level")} if info.get("level") else {})' in (root / "check.py").read_text(encoding="utf-8")

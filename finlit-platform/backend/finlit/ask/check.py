@@ -364,6 +364,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}),
                                     **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}),
+                                    **({"level": info.get("level")} if info.get("level") else {}),
                                     # the qualitative shape's follow-ups, kept so the ten-point grade (ask/explainsgrade.py) reads them later
                                     **({"followups": list(info.get("followups"))[:3]} if isinstance(info.get("followups"), list) else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)

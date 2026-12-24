@@ -12,6 +12,16 @@ from typing import Any, Dict, List, Optional
 from . import answershape as A
 
 
+def level_of(card: Optional[Dict[str, Any]]) -> str:
+    """The answer level a card reports in its done (the house limits, ask/depth.LIMITS): "standard" only when the shape made it longer than a
+    brief answer may be; any other card, shaped or not, stays "brief" (the coordinator, 24 Dec 2026: the level says what the answer is)."""
+    from . import shape
+    from .depth import LIMITS
+    if not card or not card.get("parts"):
+        return "brief"
+    return "standard" if int(shape.measure(str(card.get("text") or ""))["words"]) > int(LIMITS["brief"]["words"]) else "brief"
+
+
 def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "", glossary_term: Optional[str] = None,
            undated: bool = False) -> Optional[Dict[str, Any]]:
     """The card with its text in the shape, its follow-ups and its parts; the card unchanged when the parts are missing or do not explain.
