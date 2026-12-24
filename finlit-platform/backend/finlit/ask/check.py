@@ -215,6 +215,33 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
     return {"text": text, "done": done, "error": error}
 
 
+def history_for(row: Dict[str, Any], said: Dict[str, Tuple[str, str]]) -> List[Dict[str, str]]:
+    """Task #796 (set M9): a chat's later turn is asked with its earlier turns as history, as a member types them in one chat. `said`: qid ->
+    (question, answer) of the turns already asked. An earlier turn with no answer (not measured, or empty) is left out whole, so the history
+    still alternates and ends with an answer (api.AskIn). A row outside a chat, or its first turn: no history. Pure."""
+    conv, turn = row.get("conversation"), int(row.get("turn") or 0)
+    if not conv or turn <= 1:
+        return []
+    out: List[Dict[str, str]] = []
+    for r in irischeck.rows():
+        if r.get("conversation") == conv and 0 < int(r.get("turn") or 0) < turn:
+            q, a = said.get(r["id"], ("", ""))
+            if q.strip() and (a or "").strip():
+                out += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+    return out
+
+
+async def _said_before(pool, run_id: int, row: Dict[str, Any], said: Dict[str, Tuple[str, str]]) -> Dict[str, Tuple[str, str]]:
+    """The earlier turns of `row`'s chat this run has kept but this pass did not ask (irisjob's re-ask of a turn not measured), read back."""
+    want = [r["id"] for r in irischeck.rows() if r.get("conversation") == row.get("conversation") and r["id"] not in said
+            and 0 < int(r.get("turn") or 0) < int(row.get("turn") or 0)]
+    if not want:
+        return said
+    async with pool.acquire() as conn:
+        got = await conn.fetch("SELECT qid, question, answer FROM ask_check_answers WHERE run_id = $1 AND qid = ANY($2::text[])", run_id, want)
+    return {**said, **{g["qid"]: (g["question"], g["answer"] or "") for g in got}}
+
+
 async def ask_one(http: httpx.AsyncClient, payload: Dict[str, Any]) -> Dict[str, Any]:
     """One question through the site's own /api/ask: the text, the "done" payload and the error. A call that does not complete is kept with its
     error (the exception's name, or "HTTP <code>"); the run goes on."""
@@ -298,9 +325,17 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
     try:
         async with httpx.AsyncClient(transport=transport, base_url=f"http://{host}", cookies={cookie[0]: cookie[1]},
                                      headers={"origin": origin, "x-csrf-token": csrf, "accept": "text/event-stream"}, timeout=QUESTION_SECONDS) as http:
+            said: Dict[str, Tuple[str, str]] = {}         # task #796: the chats' turns asked so far (question, answer)
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
-                got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
+                history: List[Dict[str, str]] = []
+                if qset == "iris" and by_id[qid].get("conversation"):
+                    said = await _said_before(pool, run_id, by_id[qid], said)
+                    history = history_for(by_id[qid], said)
+                got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {}),
+                                           **({"history": history} if history else {})})
+                if qset == "iris" and by_id[qid].get("conversation"):
+                    said[qid] = (question, got.get("text") or "")
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
                 if qset in ("bank", "iris", "members", "recheck") and unmeasured(got):
@@ -334,6 +369,12 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                                    "bucket": lab.get("bucket") == row["bucket"] or row["bucket"] in [c.split("-")[0] for c in lab.get("bucket_secondary") or []]}
                              if lab else None}
                     kind_expected = row["intent"]
+                    if qset == "iris":      # task #796: the ten points (ask/explainsgrade.py), a chat's turn graded with its earlier questions
+                        from . import explainsgrade
+                        row_c = {k: row[k] for k in ("conversation", "turn") if row.get(k)}
+                        extra["explains"] = explainsgrade.grade(got["text"], got.get("done"), question,
+                                                                [h["content"] for h in history if h["role"] == "user"])
+                        extra.update(row_c)
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
                         extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"],
