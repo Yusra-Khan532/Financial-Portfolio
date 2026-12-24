@@ -90,6 +90,12 @@ def learn_html() -> str:
         if x["family"] == "D" and _hub_to(x):
             areas.setdefault(x.get("group") or "Tools", []).append((x["name"], _hub_to(x)))    # type: ignore[arg-type]
     out.append("<h2>Tool guides</h2>" + "".join(f"<h3>{_e(g)}</h3>" + _ul(v) for g, v in areas.items()))
+    cats: Dict[str, List[Tuple[str, str]]] = {}
+    for x in docs:
+        if x["family"] == "K" and _hub_to(x):
+            cats.setdefault(x.get("group") or "Knowledge Centre", []).append((x["name"], _hub_to(x)))   # type: ignore[arg-type]
+    if cats:
+        out.append("<h2>Knowledge Centre</h2>" + "".join(f"<h3>{_e(g)}</h3>" + _ul(v) for g, v in cats.items()))
     return "".join(out)
 
 
