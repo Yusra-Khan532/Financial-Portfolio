@@ -45,6 +45,10 @@ class WindowRun:
 class Sla:
     kind: str = "none"          # none | hours | active | session
     hours: float = 0.0
+    # 24 Dec 2026 (the coordinator, member-visible: listing stood at 10:31 IST for 2 h 50 min with the market open and its row said "not late"):
+    # in market hours the job also promises a run within this many hours, counted from the later of its last success and the day's open
+    # (due.sla_status); outside market hours `hours` alone holds
+    market_hours: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -336,6 +340,10 @@ class Job:
     # capture: finedge_capture.behind_line, CAPTURE_LANE_FLOOR_H). While it says so the job may run beside a job already in its class's lane (one
     # extra place, the audit lane), if the memory gate lets it; nothing running is stopped, paused or shortened (Supervisor._blocker, docs/JOBS.md).
     behind_probe: Optional[str] = None
+    # 24 Dec 2026 (the coordinator, from 09:20:03Z: finedge-export paused "for results" the 11th time in 24 hours): a probe answering whether the
+    # job has work waiting right now (results: a declared result not yet read). A late job with one counts as members' live work in market hours
+    # (Supervisor._member_live) only while it answers True; an unanswerable probe changes nothing
+    work_probe: Optional[str] = None
 
     def priority_at(self, now: datetime) -> int:
         """The priority the supervisor orders by at `now`: the raised one until its end, then `priority`. Pure: tested."""
@@ -544,7 +552,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- results and calendars: light, never paused by the admin switch, never starved
         Job("results", ("refresh-results",), priority=1, max_runtime_min=20, weight_mb=190, honours_pause=False, stall_min=15, resumable=True,
             interval_min=25, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 1.5), visitor_gate="env:RESULTS_NEED_VISITOR",
-            owns=("results",), what="rebuild companies that have just declared quarterly results"),
+            owns=("results",), work_probe="results-waiting", what="rebuild companies that have just declared quarterly results"),
         Job("results-light", ("refresh-results-light",), priority=2, max_runtime_min=30, weight_mb=120, honours_pause=False, stall_min=15, resumable=True,
             interval_min=55, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 2.0), visitor_gate="env:RESULTS_NEED_VISITOR",
             owns=("results",), what="quarter figures of smaller companies that declared (one provider call each)"),
@@ -593,7 +601,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=150, honours_pause=False, stall_min=10,
             interval_min=30, interval_market=True, daily_at=(15, 50), windows=(W("AFTER_CLOSE", 2), W("MORNING", 6)),
-            sla=Sla("hours", 6), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
+            sla=Sla("hours", 6, market_hours=1.0), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
         Job("alerts-flag", ("refresh-alerts",), module="finlit.wake", priority=8, max_runtime_min=3, weight_mb=60, honours_pause=False, stall_min=3,
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=170, honours_pause=False, stall_min=10,
