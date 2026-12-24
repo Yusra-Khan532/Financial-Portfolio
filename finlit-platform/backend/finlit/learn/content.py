@@ -288,5 +288,6 @@ def content_hash() -> str:
     h.update(b"v4")                    # v4: a glossary term's suffix or comma stays on the word in the stored pieces (sanitize.glue), so they are written again
     h.update(b"v5")                    # v5: a piece's heading is stored as a reader sees it, "BEL's" not "BEL&#x27;s" (chunker._heading), so the pieces are written again
     h.update(b"v6")                    # v6: a piece's text and table rows too ("P&K" not "P&amp;K", chunker._text), so the pieces are written again
+    h.update(b"v7")                    # v7: a how-to's numbered steps each on their own line (chunker._steps), so those pieces are written again
     h.update(pack.overlay_digest().encode())   # task #862: the published pipeline reports laid over the seed (empty: the hash is unchanged)
     return h.hexdigest()[:16]

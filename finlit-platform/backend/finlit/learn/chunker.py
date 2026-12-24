@@ -36,8 +36,52 @@ def _text(html: str) -> Tuple[str, List[str]]:
             if any(cells):
                 rows.append(" · ".join(c for c in cells if c))
     prose = re.sub(r"<table[\s\S]*?</table>|<svg[\s\S]*?</svg>", " ", html)
-    prose = " ".join(_unescape(re.sub(r"<[^>]+>", " ", prose)).split())
+    prose = _steps(" ".join(_unescape(re.sub(r"<[^>]+>", " ", prose)).split()))
     return prose, rows
+
+
+# a numbered step inside prose: "… rate. 1. Find the …", after a sentence end and before a capital, a figure or a quote
+_STEP = re.compile(r"(?<=[.:;!?])\s+(\d{1,2})\.\s+(?=[A-Z₹$\"“(])")
+
+
+def first_words(text: str, limit: int, mark: str = "") -> str:
+    """The first `limit` words of `text`, keeping its line breaks (a how-to's steps, _steps), with `mark` after the last word when it was cut.
+    Where a piece's text is shortened (Learn search's result, the no-model answer's quote), so its steps stay steps. Pure: tested."""
+    out: List[str] = []
+    left = limit
+    for ln in (text or "").split("\n"):
+        w = ln.split()
+        if not w:
+            continue
+        if left <= 0:
+            out[-1] += mark
+            return "\n".join(out)
+        out.append(" ".join(w[:left]) + (mark if len(w) > left else ""))
+        if len(w) > left:
+            return "\n".join(out)
+        left -= len(w)
+    return "\n".join(out)
+
+
+def _steps(prose: str) -> str:
+    """Prose with each numbered step of a run 1., 2., 3. ... (two or more, in order) on its own line, as the page shows it: a how-to's steps reach
+    FinLit AI's answer as steps, not one run-on line (AI-CONTENT, 24 Dec 2026: CUR-15 "no steps in order"; content_hash "v7"). A lone "1." or
+    numbers out of order are left as they are. Every other run of whitespace is still one space."""
+    marks = list(_STEP.finditer(prose))
+    keep, run = [], []
+    for m in marks:
+        n = int(m.group(1))
+        if run and n == int(run[-1].group(1)) + 1:
+            run.append(m)
+            continue
+        if len(run) >= 2:
+            keep += run
+        run = [m] if n == 1 else []
+    if len(run) >= 2:
+        keep += run
+    for m in reversed(keep):
+        prose = prose[:m.start()] + "\n" + m.group(1) + ". " + prose[m.end():]
+    return prose
 
 
 def chunks(doc: Dict[str, Any], as_of: str, sources_by_section: Optional[Dict[str, list]] = None) -> List[Dict[str, Any]]:

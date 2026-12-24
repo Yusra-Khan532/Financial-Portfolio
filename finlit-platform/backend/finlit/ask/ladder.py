@@ -344,7 +344,8 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     is the member's (learn.search.is_asked, the rule the search leads it by) is led by it too (AI-CONTENT's finding, 23 Dec 2026: BNK-17,
     PRT-17, MKT-24, PEQ-17, MAC-10 and CTY-EU-02 had their own doc's FAQ as the top piece and got "not held": an answer that stands alone,
     "In the Nifty 50's last five years ...", never says "how often", so the on-topic guard read it as off the question). Pure: tested."""
-    text = " ".join(str(p.get("text") or "").split())
+    # a how-to's numbered steps keep their own lines (learn.chunker._steps); every other run of whitespace is one space
+    text = "\n".join(" ".join(ln.split()) for ln in str(p.get("text") or "").split("\n") if ln.strip())
     bare = _FAQ_INTRO.sub("", text)
     heading = " ".join(str(p.get("heading") or "").split())
     if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip():
@@ -357,6 +358,12 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     return bare
 
 
+def _clip(text: str, limit: int) -> str:
+    """The first `limit` words of `text`, with "…" when cut, keeping its line breaks (a how-to's steps). Pure: tested."""
+    from ..learn.chunker import first_words
+    return first_words(text, limit, "…")
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
@@ -366,7 +373,7 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
         words = piece_text(p, question).split()
         if not words:
             continue
-        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
+        text = _clip(piece_text(p, question), TEXT_WORDS)
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
