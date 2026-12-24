@@ -50,6 +50,9 @@ _JUDGE = re.compile(r"\b(?:expensive|cheap|costly|over-?valued|under-?valued|ove
 @dataclass
 class Parts:
     lead: str
+    # a list answer (holders, IPOs open, a category's funds): the lead is its header line ("Who owns RELIANCE, from its filing for Jun 2026:") and
+    # these are its points, drawn as "- " lines straight under it, before "1. What it means" (B7, 24 Dec 2026)
+    lead_points: List[str] = field(default_factory=list)
     meaning: List[str] = field(default_factory=list)
     context: List[str] = field(default_factory=list)
     watch: List[str] = field(default_factory=list)
@@ -70,7 +73,7 @@ def render(p: Parts) -> str:
     lead = (p.lead or "").strip()
     if not lead or "\n" in lead:
         raise ValueError("the lead is one line")
-    lines, n = [lead], 0
+    lines, n = [lead] + [f"- {x.strip()}" for x in p.lead_points if x and x.strip()], 0
     for key, head in HEADS:
         items = [x.strip() for x in getattr(p, key) if x and x.strip()]
         reason = (p.missing.get(key) or "").strip()
@@ -91,6 +94,7 @@ def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
     """The parts of an answer's text (the inverse of render, and tolerant of the house heading forms "**1. Context**" and "## 2. Context").
     A part whose one point is a reason line is read as missing, with that reason."""
     lead, cur = "", None
+    lead_points: List[str] = []
     got: Dict[str, List[str]] = {k: [] for k, _ in HEADS}
     for raw in (text or "").replace("\r", "").split("\n"):
         line = raw.strip()
@@ -103,12 +107,14 @@ def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
         if cur is None:
             if not lead:
                 lead = line
+            elif _POINT.match(line):
+                lead_points.append(_POINT.sub("", line, count=1).strip())
             continue
         if re.match(r"^(?:#{1,4}\s*)?\**\s*\d{1,2}[.)]\s+\S", line) and not _POINT.match(line):
             cur = None                                      # another numbered section: the parts end here
             continue
         got[cur].append(_POINT.sub("", line, count=1).strip())
-    p = Parts(lead=lead, followups=[str(q).strip() for q in (followups or []) if str(q).strip()])
+    p = Parts(lead=lead, lead_points=lead_points, followups=[str(q).strip() for q in (followups or []) if str(q).strip()])
     for key, _ in HEADS:
         items = got[key]
         if len(items) == 1 and REASON.match(items[0]):
@@ -171,6 +177,9 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
         out.append("the lead line names no source")
     if _FIG.search(p.lead) and not DATE.search(p.lead):
         out.append("the lead line's figure has no date")
+    for x in p.lead_points:
+        if _advice(x):
+            out.append(f"a point under the lead reads like advice: {x[:60]}")
     if not p.meaning and "meaning" not in p.missing:
         out.append("no 'What it means'")
     for s in p.meaning:
@@ -190,4 +199,65 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
         if why:
             out.append(f"'What to watch' {why}: {w[:60]}")
     out += followup_problems(question, p.followups)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ P2: the grader's "explains" check
+# Report-only until the post-launch train (the coordinator, 24 Dec 2026: no behaviour change after the 12:30Z freeze; the cards, the panel, the
+# composer and this deduction move together, so no run is graded on a half-built shape). With DEDUCT on, an answer that does not explain loses
+# EXPLAINS_POINTS on the fixed checks; every existing check stands as it is either way (this only adds).
+DEDUCT = False
+EXPLAINS_POINTS = 20.0
+EXEMPT_ENGINES = ("guard", "refusal", "fixed", "clarify", "facts")    # the fixed replies, asking back, the member's own facts
+_UNHELD = re.compile(r"^FinLit's data read for this holds nothing on\b")
+
+
+def _done(done: Optional[Dict[str, object]]) -> Dict[str, object]:
+    d = dict(done) if isinstance(done, dict) else {}
+    chk = d.get("check")
+    if isinstance(chk, dict):
+        for k, v in chk.items():
+            d.setdefault(k, v)
+    return d
+
+
+def followups_of(done: Optional[Dict[str, object]]) -> List[str]:
+    """done.followups (or the check's copy of them), as a list of strings."""
+    got = _done(done).get("followups")
+    return [str(q) for q in got] if isinstance(got, (list, tuple)) else []
+
+
+def exempt(text: str, done: Optional[Dict[str, object]] = None) -> Optional[str]:
+    """Why an answer is not asked to explain (None: it is): no answer, a fixed reply, a clarify, the member's own facts, a greeting, or a
+    "holds nothing on" data reply (its lead is the not-held line, so it names no source)."""
+    d = _done(done)
+    t = (text or "").strip()
+    if not t:
+        return "no answer"
+    if str(d.get("engine") or "") in EXEMPT_ENGINES or d.get("refusal"):
+        return f"a {d.get('engine') or 'fixed'} reply"
+    if str(d.get("kind") or "") == "greeting":
+        return "a greeting"
+    if d.get("fallback") == "have" or _UNHELD.match(t):
+        return "a not-held reply"
+    return None
+
+
+def report(text: str, done: Optional[Dict[str, object]] = None, question: str = "") -> Optional[Dict[str, object]]:
+    """The "explains" check of one answer: {"ok": bool, "missing": [...]} (what keeps it from explaining), or None when it is exempt."""
+    if exempt(text, done):
+        return None
+    missing = problems(text, followups_of(done), question)
+    return {"ok": not missing, "missing": missing}
+
+
+def apply(fixed: Dict[str, object], text: str, done: Optional[Dict[str, object]] = None, question: str = "") -> Dict[str, object]:
+    """The fixed checks' result with the "explains" check added: always as fixed["explains"]; with DEDUCT on, an answer that does not explain
+    also loses EXPLAINS_POINTS and says why in the notes. Never raises a score and never removes a note."""
+    rep = report(text, done, question)
+    out = dict(fixed)
+    out["explains"] = rep
+    if DEDUCT and rep is not None and not rep["ok"] and isinstance(out.get("score"), (int, float)):
+        out["score"] = max(0.0, float(out["score"]) - EXPLAINS_POINTS)
+        out["notes"] = list(out.get("notes") or []) + ["does not explain: " + "; ".join(str(x) for x in rep["missing"][:3])]
     return out
