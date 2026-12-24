@@ -273,6 +273,16 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The "Read on FinLit" links without a Learn page the answer shows no line from (the owner's member run M9 Q6, 25 Dec 2026: "Why have
+    Indian IT stocks moved ...?" was answered from the IT - Software doc and linked to Footwear, the open search's top piece, never shown). A
+    Learn link stays when its page (address without view or anchor) is cited in a shown line. Other pages are kept as they are. Pure: tested."""
+    shown = " ".join(str(x) for x in lines or [])
+    def base(to: str) -> str:
+        return re.split(r"[?#]", to or "", maxsplit=1)[0].rstrip("/")
+    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or f"finlitventures.com{base(x['to'])}" in shown]
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
@@ -3535,7 +3545,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
             score = topic_score(question, text, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
-                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
                         **({"onTopic": round(score, 3)} if score is not None else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
