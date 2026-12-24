@@ -4140,112 +4140,112 @@
        45.2,
        45.2,
        44.2,
-       0.4
+       null
       ],
       "reserves": [
        958.3,
        1105.1,
        1248.2,
        1790.2,
-       20.0
+       null
       ],
       "total_equity": [
        1003.5,
        1150.3,
        1293.4,
        1834.4,
-       20.4
+       null
       ],
       "minority_interest": [
        1.9,
        0.4,
        0.4,
        39.8,
-       0.6
+       null
       ],
       "borrowings": [
        113.5,
        276.2,
        245.1,
        182.2,
-       0.4
+       null
       ],
       "other_liabilities": [
        205.1,
        229.6,
        208.3,
        297.5,
-       4.3
+       null
       ],
       "total_liabilities": [
        318.6,
        505.8,
        453.4,
        479.7,
-       4.7
+       null
       ],
       "total_assets": [
        1324.0,
        1656.5,
        1747.2,
        2353.9,
-       25.7
+       null
       ],
       "fixed_assets": [
        202.0,
        176.9,
        186.8,
        229.3,
-       3.0
+       null
       ],
       "cwip": [
        1.2,
        0.7,
        1.6,
        41.9,
-       0.4
+       null
       ],
       "investments": [
        46.5,
        130.3,
        78.4,
        750.6,
-       9.8
+       null
       ],
       "inventories": [
        469.6,
        624.7,
        638.8,
        635.8,
-       6.3
+       null
       ],
       "receivables": [
        242.2,
        331.4,
        367.3,
        347.5,
-       3.4
+       null
       ],
       "cash": [
        24.6,
        24.0,
        21.3,
        38.0,
-       0.6
+       null
       ],
       "current_assets": [
        814.9,
        1054.5,
        1106.4,
        1119.5,
-       11.1
+       null
       ],
       "current_liabilities": [
        288.2,
        464.1,
        404.9,
        337.7,
-       3.1
+       null
       ]
      }
     },
@@ -4358,21 +4358,21 @@
       252.2,
       223.8,
       144.2,
-      -0.2
+      null
      ],
      "receivable_days": [
       79,
       71,
       77,
       71,
-      72
+      null
      ],
      "inventory_days": [
       154,
       134,
       133,
       130,
-      134
+      null
      ]
     },
     "periods": [
@@ -4414,6 +4414,12 @@
       "row": "free_cash_flow",
       "year": "FY25",
       "reason": "free cash flow is worked from that capex: capex 2,324.1 is larger than the year-end fixed assets plus capital work in progress 271.2: not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
      }
     ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
@@ -9277,7 +9283,7 @@
   "source": "https://finlitventures.com/api/schemes"
  },
  "refreshed": {
-  "statements": "2026-12-23T05:11:36+00:00",
+  "statements": "2026-12-23T12:42:40+00:00",
   "macro": "2026-12-23T05:11:36+00:00",
   "schemes": "2026-12-23T05:11:36+00:00",
   "kpis": "2026-12-23T05:11:36+00:00"

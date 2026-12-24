@@ -28,6 +28,7 @@ from . import myexposure as MX   # task #769 (plan D1): the member's holdings jo
 from . import insider as IT      # task #842 (FinLit AI A10): insider and SAST trades as filed (get_insider_trades)
 from . import altdata as AD      # task #842 (FinLit AI A9): official monthly data, GST, vehicles, fund flows (get_official_monthly_data)
 from . import tradepolicy as TP  # task #884 (plan A8): DGFT's trade-policy notices, each with its number, date and official link
+from . import concalls as CC     # task #882 (plan A8): a company's earnings calls, their filings and the call summary FinLit stored
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -246,6 +247,7 @@ TOOLS.insert(TOOLS.index(F.TOOL) + 1, U.TOOL)         # task #806: unlisted comp
 TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["tool"]).tool())   # task #825 (plan A6): central government schemes from official releases
 TOOLS.insert(TOOLS.index(U.TOOL) + 1, IT.TOOL)        # task #842: insider and SAST trades, with the company tools (after the unlisted companies)
 TOOLS.insert(TOOLS.index(IT.TOOL) + 1, AD.TOOL)       # task #842: official monthly data (GST, vehicles, fund flows), after them
+TOOLS.insert(TOOLS.index(AD.TOOL) + 1, CC.tool())         # task #882: a company's earnings calls and their stored summaries, after the company tools (merged over main: after #842's insider and official-data tools)
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -258,7 +260,7 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_past_chats": "Searching your past chats", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
          "get_company_section": "Reading the company page", "get_company_brief": "Reading the company brief", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
-         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", "get_trade_policy": "Reading DGFT's trade-policy notices", **W.DOING, **U.DOING, **IT.DOING, **AD.DOING}   # task #560; Part 20: the Global Desk's tools
+         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", "get_trade_policy": "Reading DGFT's trade-policy notices", CC.NAME: "Reading the earnings calls", **W.DOING, **U.DOING, **IT.DOING, **AD.DOING}   # task #560; task #882; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;

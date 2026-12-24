@@ -78,10 +78,14 @@ INDUSTRY.update({"Oil": "oil", "Petroleum Products": "petroleum", "Gas": "gas", 
 INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers",
                  "Minerals & Mining": "minerals"})
 BASIC.update({"Logistics Solution Provider": "logistics", "Film Production, Distribution & Exhibition": "cinemas", "Restaurants": "restaurants"})
+# and five more (A13, 23 Dec 2026)
+INDUSTRY.update({"Consumer Durables": "durables", "Financial Technology (Fintech)": "fintech"})
+BASIC.update({"Shipping": "shipping", "Paper & Paper Products": "paper", "IT Enabled Services": "ites"})
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
 INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
 INDUSTRY_NAME.update({"logistics": "Logistics Solution Provider", "cinemas": "Film Production, Distribution & Exhibition",
                       "restaurants": "Restaurants"})
+INDUSTRY_NAME.update({"shipping": "Shipping", "paper": "Paper & Paper Products", "ites": "IT Enabled Services"})
 
 
 def key_of(industry: Optional[str], basic_industry: Optional[str] = None) -> Optional[str]:
@@ -269,6 +273,24 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("ore_production_mt", "Ore production", "mt", "iron, manganese or other ore produced in the period, million tonnes"),
         Measure("ore_sales_mt", "Ore sales", "mt", "ore sold in the period, million tonnes"),
     ),
+    "durables": (
+        Measure("stores", "Stores", "count", "a jeweller's or footwear chain's stores at the end of the period"),
+        Measure("volume_growth", "Volume growth", "%", "a paint maker's volume growth over a year ago, as the company defines it"),
+    ),
+    "shipping": (
+        Measure("vessels", "Vessels in the fleet", "count", "vessels owned or operated at the end of the period"),
+    ),
+    "paper": (
+        Measure("paper_sales_mt", "Paper sales volume", "mt", "paper and board sold in the period, million tonnes"),
+        Measure("paper_production_mt", "Paper production", "mt", "paper and board produced in the period, million tonnes"),
+    ),
+    "fintech": (
+        Measure("gmv", "Gross merchandise value", "cr", "value of payments processed in the period (GMV), as the company defines it"),
+        Measure("mtu", "Monthly transacting users", "count", "monthly transacting users, as the company defines them"),
+    ),
+    "ites": (
+        Measure("headcount", "Employees", "count", "total employees (headcount) at the end of the period"),
+    ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),
         Measure("capex", "Capital expenditure", "cr", "capital expenditure (purchase of property, plant and equipment), as a positive amount"),
@@ -298,7 +320,8 @@ def measures_for(industry: str) -> Tuple[Measure, ...]:
 UNITS: Dict[str, Dict[str, float]] = {
     "cr": {"cr": 1, "crore": 1, "crores": 1, "rs cr": 1, "rs crore": 1, "inr cr": 1, "inr crore": 1, "lakh": 0.01, "lakhs": 0.01, "lac": 0.01,
            "rs lakh": 0.01, "mn": 0.1, "million": 0.1, "rs mn": 0.1, "inr mn": 0.1, "rs million": 0.1, "inr million": 0.1, "bn": 100, "billion": 100,
-           "rs bn": 100, "inr bn": 100, "rs billion": 100, "inr billion": 100, "lakh crore": 1e5, "lakh cr": 1e5},
+           "rs bn": 100, "inr bn": 100, "rs billion": 100, "inr billion": 100, "lakh crore": 1e5, "lakh cr": 1e5,
+           "rs lakh crore": 1e5, "rs lakh cr": 1e5, "inr lakh crore": 1e5, "inr lakh cr": 1e5},   # "₹ lakh crore": a payment platform's GMV
     "usd_mn": {"usd mn": 1, "us$ mn": 1, "$ mn": 1, "usd million": 1, "us$ million": 1, "$ million": 1, "mn usd": 1, "usd bn": 1000,
                "us$ bn": 1000, "$ bn": 1000, "usd billion": 1000, "us$ billion": 1000, "$ billion": 1000, "bn usd": 1000},
     "%": {"%": 1, "per cent": 1, "percent": 1, "pct": 1, "bps": 0.01, "basis points": 0.01},
