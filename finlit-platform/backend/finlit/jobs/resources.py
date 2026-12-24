@@ -96,7 +96,115 @@ def oom_kills(root: str = "/sys/fs/cgroup") -> Optional[int]:
     return None
 
 
+# A CALM HOST BEFORE A SECOND LONG JOB (24 Dec 2026, for #899; the coordinator, from MEM's readings). On the 2 GB server the website's pages were
+# pushed into swap while long jobs ran together (23 Dec 21:52 UTC: finedge-capture, data-shadow and world-gdelt; MemAvailable 456 MB, swap-out
+# 1,699 pages a second, memory pressure "full" avg10 6.8%; /api/filings/desk answered 503 on 4 of 9 calls), although the memory gate said they
+# fitted. So a SECOND long job (bulk or audit) starts beside a running one only when the host is calm: over the last minute (at least
+# HOST_CALM_WINDOW_S between two readings of /proc/vmstat) fewer than HOST_CALM_SWAPIN_MAX pages a second read back from swap and fewer than
+# HOST_CALM_SWAPOUT_MAX pushed out, memory pressure "full" (/proc/pressure/memory) under HOST_CALM_PSI_FULL_MAX on both avg10 and avg60, and
+# MemAvailable at least HOST_CALM_AVAIL_MIN_MB plus the job's weight (#2338's handover figures, with MEM's swap-out and avg10 added: the 21:52
+# minute passed #2338's three). The first long job, light jobs, a run-alone turn and the sector build in its own hours are unchanged; a job that
+# waits says why and starts at the first calm minute. Docker does not namespace these three files, so they are the server's own figures.
+HOST_CALM_WINDOW_S = 60.0
+HOST_CALM_SWAPIN_MAX = float(os.getenv("JOBS_CALM_SWAPIN_MAX", "500"))
+HOST_CALM_SWAPOUT_MAX = float(os.getenv("JOBS_CALM_SWAPOUT_MAX", "1000"))
+HOST_CALM_PSI_FULL_MAX = float(os.getenv("JOBS_CALM_PSI_FULL_MAX", "3"))
+HOST_CALM_AVAIL_MIN_MB = int(os.getenv("JOBS_CALM_AVAIL_MIN_MB", "250"))
+HOST_KEEP_S = 600.0
+
+
+@dataclass
+class HostReading:
+    t: float                                  # monotonic seconds
+    swap_in: Optional[int] = None             # /proc/vmstat pswpin (pages, since boot)
+    swap_out: Optional[int] = None            # /proc/vmstat pswpout
+    full10: Optional[float] = None            # /proc/pressure/memory "full" avg10 (%)
+    full60: Optional[float] = None            # ... avg60
+    avail_mb: Optional[int] = None            # /proc/meminfo MemAvailable
+
+
+def read_host(t: float, proc: str = "/proc") -> HostReading:
+    """One reading of the server's swap counters, memory pressure and MemAvailable. A figure the kernel does not give stays None."""
+    r = HostReading(t=t, avail_mb=host_available_mb(f"{proc}/meminfo"))
+    for line in (_read(f"{proc}/vmstat") or "").splitlines():
+        k, _, v = line.partition(" ")
+        if k in ("pswpin", "pswpout") and v.strip().isdigit():
+            setattr(r, "swap_in" if k == "pswpin" else "swap_out", int(v.strip()))
+    for line in (_read(f"{proc}/pressure/memory") or "").splitlines():
+        if line.startswith("full "):
+            for part in line.split()[1:]:
+                key, _, val = part.partition("=")
+                try:
+                    if key == "avg10":
+                        r.full10 = float(val)
+                    elif key == "avg60":
+                        r.full60 = float(val)
+                except ValueError:
+                    pass
+    return r
+
+
+def calm_verdict(then: Optional[HostReading], now: HostReading, need_mb: float) -> "tuple[bool, str]":
+    """(calm, what was read) for starting a second long job of `need_mb`. Pure: tested with MEM's readings of 23 Dec. Without a reading at least
+    HOST_CALM_WINDOW_S old there is no minute to judge: not calm yet. A figure the server does not give is left out of the judgement; with none
+    at all (no /proc), calm, as before this rule."""
+    busy, seen = [], []
+    if then is not None and now.t - then.t >= HOST_CALM_WINDOW_S:
+        dt = now.t - then.t
+        for name, a, b, cap in (("swap-in", then.swap_in, now.swap_in, HOST_CALM_SWAPIN_MAX), ("swap-out", then.swap_out, now.swap_out, HOST_CALM_SWAPOUT_MAX)):
+            if a is not None and b is not None and b >= a:
+                rate = (b - a) / dt
+                seen.append(f"{name} {rate:.0f}/s")
+                if rate >= cap:
+                    busy.append(f"{name} {rate:.0f}/s (under {cap:.0f} wanted)")
+    elif any(v is not None for v in (now.swap_in, now.swap_out)):
+        return False, f"reading the host for a minute first (swap needs {HOST_CALM_WINDOW_S:.0f} s between two readings)"
+    for name, v in (("memory pressure full avg10", now.full10), ("memory pressure full avg60", now.full60)):
+        if v is not None:
+            seen.append(f"{name} {v:.2f}%")
+            if v >= HOST_CALM_PSI_FULL_MAX:
+                busy.append(f"{name} {v:.2f}% (under {HOST_CALM_PSI_FULL_MAX:g} wanted)")
+    if now.avail_mb is not None:
+        want = HOST_CALM_AVAIL_MIN_MB + need_mb
+        seen.append(f"MemAvailable {now.avail_mb} MB")
+        if now.avail_mb < want:
+            busy.append(f"MemAvailable {now.avail_mb} MB (at least {want:.0f} wanted)")
+    if busy:
+        return False, "the host is busy: " + ", ".join(busy)
+    return True, ("the host is calm: " + ", ".join(seen)) if seen else "no host figures to read"
+
+
+class HostCalm:
+    """The readings of the last HOST_KEEP_S (sample() once a supervisor tick) and the verdict for a second long job."""
+
+    def __init__(self, proc: str = "/proc", clock: Any = None) -> None:
+        import time
+        self.proc, self.clock = proc, clock or time.monotonic
+        self.readings: list = []
+
+    def sample(self) -> HostReading:
+        now = self.clock()
+        r = read_host(now, self.proc)
+        self.readings = [x for x in self.readings if now - x.t <= HOST_KEEP_S] + [r]
+        return r
+
+    def verdict(self, need_mb: float) -> "tuple[bool, str]":
+        now = self.sample()
+        old = [x for x in self.readings if now.t - x.t >= HOST_CALM_WINDOW_S]
+        return calm_verdict(old[-1] if old else None, now, need_mb)
+
+
 class SystemResources:
+    def __init__(self) -> None:
+        self.calm = HostCalm()
+
+    def host_sample(self) -> None:
+        """One reading of the host a supervisor tick, so a minute of readings is there when a second long job asks (host_calm)."""
+        self.calm.sample()
+
+    def host_calm(self, need_mb: float) -> "tuple[bool, str]":
+        return self.calm.verdict(need_mb)
+
     def oom_kills(self) -> Optional[int]:
         return oom_kills()
 

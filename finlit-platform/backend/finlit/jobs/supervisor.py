@@ -382,6 +382,25 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
+        # 24 Dec 2026 (for #899, the coordinator from MEM's readings): a SECOND long job starts beside a running one only on a calm host (resources:
+        # HOST_CALM_*; swap in and out over the last minute, memory pressure, MemAvailable less the job's weight). The first long job, light jobs,
+        # a run-alone turn (nothing runs beside it), the sector build in its own hours and the capture in its own audit place are unchanged; the
+        # job waits for the first calm minute, and a starved job still gets its run-alone turn (nothing beside it, so never asked).
+        # The FinEdge capture's own audit place is never held by it (the coordinator, 24 Dec 01:12 UTC); its extra place beyond the lane's cap
+        # (plan.behind, #2502) is a second job beside an audit and waits for the calm minute like any other.
+        own_place = job.behind_probe is not None and len(running_audit) < self.cfg.audit_cap
+        if job.cls in LONG_CLASSES and not self._in_deadline_hours(job, now) and not own_place:
+            beside = [n for n in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
+                      if n != job.name and self.jobs[n].cls in LONG_CLASSES]
+            calm = getattr(self.resources, "host_calm", None)
+            if beside and calm is not None:
+                try:
+                    ok, note = calm(self.weight_mb(job))
+                except Exception as exc:   # an unreadable host never holds a job: it is admitted, and the reason logged (fail open)
+                    log.warning("host-calm check unavailable for %s (%s): admitted as before this rule", job.name, type(exc).__name__)
+                    ok, note = True, "host figures unreadable"
+                if not ok:
+                    return f"waiting for a calm host before a second long job beside {beside[0]} ({note})"
         overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None and not market_open(now)   # #899; never in market hours
         late = self._late_memory_wait(plan, now) if yields_to_move(job) and (not overdue or job.name in plan.demoted) else None
         if late:
@@ -679,6 +698,12 @@ class Supervisor:
                            and (n in self.running or verdicts[n].due)), None)
         await self.refresh_weights(now)
         snap = self.resources.snapshot()
+        sample = getattr(self.resources, "host_sample", None)
+        if sample is not None:
+            try:
+                sample()                    # a reading of the host each tick, so a second long job finds a minute of them (host_calm)
+            except Exception:   # nosec B110 - an unreadable host changes nothing: the rule then has no figures and stays out of the way
+                pass
         await self._load_idle(now)
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
