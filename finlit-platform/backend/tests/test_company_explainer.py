@@ -29,10 +29,11 @@ def test_the_verdict_restates_the_held_figures_only_and_cites_them():
 
 def test_the_quarter_is_a_small_table_the_panel_draws():
     t = X.table(X.quarter_rows(HDFC, lender=True))
-    assert t[0] == "Source: FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026" and t[1] == ""
-    assert t[2] == "| Sep 2026 quarter | Sep 2026 | Sep 2025 | Change |" and t[3] == "|---|---|---|---|"
+    assert t[0] == "| Sep 2026 quarter | Sep 2026 | Sep 2025 | Change |" and t[1] == "|---|---|---|---|"
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in t
-    assert len(t) == 8
+    # B3, D5: the source line sits directly under the last row (no gap), naming the source and the quarter's date
+    assert t[-1] == "Source: FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026" and t[-2].startswith("| ")
+    assert len(t) == 7
 
 
 def test_what_went_well_and_what_did_not_are_the_signs_of_held_changes():
@@ -186,6 +187,29 @@ async def test_off_ambiguous_or_narrow_asks_go_on_down_the_chain(one_company, mo
     explainswitch._request.set(False)
     assert await X.company_card(gw, None, Q2) is None and gw.asked == []          # the switch off: no read at all
 
+
+
+async def test_a_fault_inside_the_explainer_never_sinks_the_card_chain(one_company, monkeypatch):
+    # B3's review of the cards.py hook: the explainer raising goes on down the chain to the next card (A1, each card in its own try)
+    import finlit.ask.cards as cards
+
+    async def boom(*a, **k):
+        raise RuntimeError("explainer down")
+
+    async def results(gw, store, question, page_symbol=None):
+        return {"kind": "results", "text": "the next card answers"}
+
+    class Redis:
+        async def get(self, key):
+            return None
+
+    class Store:
+        redis = Redis()
+    monkeypatch.setenv("ASK_CARDS", "on")                                         # conftest turns the cards off by default
+    monkeypatch.setattr(X, "company_card", boom)
+    monkeypatch.setattr(cards, "results_card", results)
+    card = await cards.card_for(Store(), GW({}), Q2, ["free"])
+    assert card is not None and card["kind"] == "results"
 
 
 def test_a_long_glossary_meaning_is_kept_to_its_sentences_that_fit():

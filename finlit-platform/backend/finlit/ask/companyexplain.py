@@ -126,16 +126,18 @@ def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
 
 
 def table(rows: Sequence[Dict[str, Any]]) -> List[str]:
-    """The quarter as a small Markdown table (the panel draws it): measure | latest | a year earlier | change. Empty: fewer than two measures."""
+    """The quarter as a small Markdown table (the panel draws it): measure | latest | a year earlier | change, then its "Source:" line (the source
+    and the quarter's date) directly under the last row, the one place a table's rows count as sourced (B3, 25 Dec 2026, D5). Empty: fewer than
+    two measures."""
     if len(rows) < 2:
         return []
     head = rows[0]
-    out = [f"Source: {_cite(rows)[1:-1]}", "", f"| {head['period']} quarter | {head['period']} | {head['year_period'] or 'A year earlier'} | Change |", "|---|---|---|---|"]
+    out = [f"| {head['period']} quarter | {head['period']} | {head['year_period'] or 'A year earlier'} | Change |", "|---|---|---|---|"]
     for r in rows:
         then = _said(r["key"], r["year_ago"]).replace("a loss of ", "loss ") if r["year_ago"] is not None else "—"
         chg = f"{r['yoy']:+.1f}%" if r["yoy"] is not None else "—"
         out.append(f"| {r['short']} | {_said(r['key'], r['now']).replace('a loss of ', 'loss ')} | {then} | {chg} |")
-    return out
+    return out + [f"Source: {_cite(rows)[1:-1]}"]
 
 
 def well_and_not(rows: Sequence[Dict[str, Any]]) -> Dict[str, List[str]]:
