@@ -13,6 +13,7 @@ from finlit.ask import kpis as K
 from finlit.kpireg import deck_more as M
 from finlit.kpireg import deck_results as D
 from finlit.kpireg import registry as R
+from finlit.kpireg import results_derived as RDV
 from finlit.kpireg import service as S
 
 F = date(2026, 10, 25)
@@ -106,7 +107,8 @@ def test_each_industry_reads_its_rows_with_the_unit_converted_and_three_quarters
 def test_every_spec_is_a_registry_kpi_and_every_reader_is_wired():
     for ind in SIX:
         specs = M.SPECS[ind.key]
-        assert {s.kpi for s in specs} == set(ind.kpi_ids), ind.key
+        # every KPI has a presentation spec, or a formula over the results filing's lines (results_derived, 24 Dec 2026)
+        assert {s.kpi for s in specs} | {k for k in ind.kpi_ids if (ind.key, k) in RDV.FORMULAS} == set(ind.kpi_ids), ind.key
         for s in specs:
             assert s.unit == ind.kpis[ind.kpi_ids.index(s.kpi)].unit, s.kpi
         assert M.READER[ind.key] == f"{ind.key}-deck-1" and M.READER[ind.key] in S.SAMPLE_LABELS
