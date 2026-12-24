@@ -493,9 +493,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
                                    "card": cd["kind"], "level": "brief", "counted": card_counted,
                                    **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
+                                   # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
+                                   **({"followups": list(cd["followups"])} if cd.get("followups") else {}), **({"parts": cd["parts"]} if cd.get("parts") else {}),
                                    # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
                                                  **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
+                                                 **({"followups": list(cd["followups"])} if cd.get("followups") else {}),
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
