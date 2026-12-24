@@ -394,8 +394,10 @@ def test_pace_by_time_of_day():
     assert fc.pace(_ist(*mon, 16, 0)) == 0.5
     assert fc.pace(_ist(2026, 11, 28, 11, 0)) == 0.5                          # Saturday, market time: still 2 a second
     assert fc.pace(_ist(2026, 11, 29, 11, 0)) == 0.5                          # Sunday
-    # NSE holidays are not known in advance in this code: a weekday holiday (Christmas, 25 Dec 2026, a Friday) is paced as a market day: slower, never faster
-    assert fc.pace(_ist(2026, 12, 25, 11, 0)) == 2.0 and fc.pace(_ist(2026, 12, 25, 20, 0)) == 0.5
+    # a weekday holiday NOT in finedge_capture.exchange_holidays() is paced as a market day: slower, never faster (Republic Day, Tue 26 Jan 2027)
+    assert fc.pace(_ist(2027, 1, 26, 11, 0)) == 2.0 and fc.pace(_ist(2027, 1, 26, 20, 0)) == 0.5
+    # 24 Dec 2026 (#899, the coordinator): a listed holiday runs at the night pace (Christmas, 25 Dec 2026, a Friday: EXCHANGE_HOLIDAYS)
+    assert fc.pace(_ist(2026, 12, 25, 11, 0)) == 0.5 and fc.pace(_ist(2026, 12, 25, 20, 0)) == 0.5
     # after a throttle in the run: at most 1 a second; market hours stay at 2 seconds
     assert fc.pace(_ist(*mon, 20, 0), throttled=True) == 1.0 and fc.pace(_ist(*mon, 10, 0), throttled=True) == 2.0
 
