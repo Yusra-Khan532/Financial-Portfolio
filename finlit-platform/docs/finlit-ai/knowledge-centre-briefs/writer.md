@@ -78,3 +78,18 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
   the FAQ glossary list. K039's "Exit load" entry outranked the established answer for MFD-17, whose home is K067.
 - Before the pull request, the coordinator runs the retrieval guards with the document in place: tests/test_learn_concepts.py,
   test_learn_pieces_gold_873.py, test_launch_nokey_own.py, test_ladder_*_own.py, test_own_reports_868.py, test_kpis_763.py and the Learn suites.
+
+## Lessons from the measured runs (K190, K194, K196, 24 Dec 2026)
+- **Concept-doc collisions (the coordinator's rule).** `concept-doc-collisions.csv` in this folder lists every bank question that is both a K
+  primary and a question a concept doc (B42-B94) answers under the guard `tests/test_learn_concepts.py`. Look up your document's rows before
+  writing. With your document in place, run `test_learn_concepts.py`. On a collision the concept doc keeps the question: your FAQ on it gives way
+  to a link to the concept page, the register's `bank_primary` loses it, and the guard is never touched. If the guard still fails only because
+  your title scores on the question's words, stop and report the measured ranks to the coordinator.
+- **Never copy another document's bank question word for word as an FAQ.** K084's FAQ repeating EDU-07 outranked K190, its home.
+- **A rule dated only by its consolidated text** (a master circular, consolidated regulations) carries `"effective_basis": "consolidated"`;
+  the page then says the start date is not verified. Read the original circular's date where it loads and drop the marker.
+- **A date the regulator prints wins over a count.** SEBI's KYC circular prints "i.e. December 24, 2026" for "thirty days from issue"; use the
+  printed date. Where SEBI prints only "from the 30th day", give FinLit's count and say that it is a count.
+- **Tax and levy examples** use `kcalc.charge_at(amount, rate)` and `kcalc.less(amount, minus)`, never `market_cap` or `nav`.
+- **Case studies use the order's own words**: "till further orders" is not "until a final order"; an interim order's restraints end where the
+  order says they end; a person is called what the order calls them.

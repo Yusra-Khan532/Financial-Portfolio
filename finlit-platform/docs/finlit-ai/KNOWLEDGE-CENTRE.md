@@ -173,6 +173,7 @@ The roadmap's waves name **NPS** and **REITs**, but neither has a document numbe
 | 24 Dec 2026 | Stage P0 done (KC-PLAN): addresses for K001-K186, the overlap map (`knowledge-centre-overlap.csv`: 956 links, 273 primary and 218 background bank questions), gap research (`knowledge-centre-gaps.csv`: 31 candidates; 13 new documents K187-K199 proposed, for the coordinator) and the one-home rule for the roadmap's internal overlaps (section 8). |
 | 24 Dec 2026 | The coordinator's decisions on P0: all 13 gap documents accepted (K187-K199; register 199 rows; lanes and waves in sections 2 and 5); the 16 folds and 2 not-needed stand; migration 343 for family K; a tax or budget figure from a page that refuses us is confirmed from another primary source that answers (the Gazette, CBDT notifications, the Finance Act, the Parliament bill text) or left out with the gap stated, never shipped as "not verified". The overlap map now has 199 rows: 997 links, 290 primary and 529 background bank questions, 501 of the 623 touched; 12 primaries moved to the new documents (section 8c). |
 | 24 Dec 2026 | The P-build and the three pilots (KC-PLAN): the schema, Learn route, P5 audit, P6 bank check and migration 343 in #2575 (green); K039, K062 and K084 each researched, written and independently checked to a checker PASS (#2587, #2588, #2589); the measured times, the checkers' findings and the lessons in section 9; the role briefs in `knowledge-centre-briefs/`. |
+| 24 Dec 2026 | Three measured runs of the updated briefs (K190, K194, K196) to a checker PASS (#2603, #2604, #2605): 68 agent-minutes a document, as the pilots; the rule for concept-doc collisions (DEA-06 to B93, MFD-22 to B91; the list in `knowledge-centre-briefs/concept-doc-collisions.csv`); section 9 updated. |
 
 ## 8. Stage P0 results (KC-PLAN, 24 Dec 2026)
 
@@ -382,3 +383,30 @@ used; EUR-Lex and IOSCO refused, so the K039 comparison is with the US Act only 
 says it is not the official text).
 
 **P6 (live proof that FinLit AI answers three questions citing each document)** waits for the coordinator's merge after launch.
+
+### 9a. The measured runs of the updated briefs (24 Dec 2026)
+
+K190 (demat, depositories and settlement), K194 (investor protection and grievance redress) and K196 (taxing investments, the 2025 Act) went
+through every stage with the briefs in `knowledge-centre-briefs/`, each to a checker PASS, in their own pull requests on #2575.
+
+| Doc | Words | Sources | Facts | Rules | Changes | First check (error / fix / note) | Re-check rounds | P1 | P3 | P4 | Fixes | Re-checks | Total (agent-min) | PR |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K190 | 9,034 | 48 | 120 | 40 | 10 | 3 / 8 / 15 | 1 | 21.0 | 9.2 | 18.3 | 8.1 | 5.3 | 61.9 | #2603 |
+| K194 | 12,170 | 56 | 177 | 32 | 2 | 4 / 12 / 11 | 2 | 26.9 | 9.1 | 19.6 | 16.8 | 15.1 | 87.5 | #2604 |
+| K196 | 8,908 | 12 | 139 | 34 | 8 | 2 / 9 / 11 | 1 | 21.3 | 7.7 | 14.5 | 9.4 | 2.3 | 55.2 | #2605 |
+
+**Sizing (the coordinator's decision): plan at 68 agent-minutes a document**, the same as the pilots. The briefs made writing faster (8 to 9
+minutes against 7 to 9), but research (21 to 27) and checking (15 to 20) are fixed costs, and the checkers still found two to four errors a
+document, which drive the fix rounds. Wave 1 (64 documents) about 72 agent-hours, wave 2 (98) about 111, wave 3 (34) about 39.
+
+**What the checkers caught:** the adviser fee cap's history written backwards and SEBI case wording beyond the orders (K194); STT on F&O called
+non-deductible and the old PSU tax-free bonds left out (K196); stale consolidated-statement timings, T+0 coverage overstated and the
+Depositories Act's start date wrong (K190). Each became a rule in `knowledge-centre-briefs/writer.md`.
+
+**Concept-doc collisions.** 53 bank questions were both K primaries and questions a guarded concept doc (B42-B94) answers. Two collided once
+written: DEA-06 (B93 against K084's title; #2589 held for a post-launch retrieval decision) and MFD-22 (B91 against K062). The coordinator's
+rule: the concept doc keeps the question and the K document links to it; the guard is never touched. DEA-06 and MFD-22 left the register
+(288 primaries); the full list, with each row's status, is `knowledge-centre-briefs/concept-doc-collisions.csv`.
+
+**Code added on #2575 for these runs:** `effective_basis: "consolidated"` for a rule dated only by its consolidated text; `kcalc.charge_at` and
+`kcalc.less` for tax examples.
