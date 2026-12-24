@@ -85,4 +85,4 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
   only one that discontinues them stops subscriptions and merges them. Any document on retirement or children's funds (K040, K185 and
   others) uses this reading (found by lane KC-1).
 - `effective_basis` now has four values: "start" (the printed start date), "consolidated" (the date of the text carrying the rule),
-  "issue" (a circular in force "with immediate effect", dated by itself) and "count" (FinLit's count of a period the instrument sets).
+  "issue" (the circular's own date, where it prints no separate start date: "with immediate effect" or nothing) and "count" (FinLit's count of a period the instrument sets).
