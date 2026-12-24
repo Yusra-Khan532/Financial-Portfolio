@@ -79,7 +79,7 @@ def test_one_value_a_quarter_consolidated_before_standalone_and_the_current_colu
 
 
 def test_an_industry_with_no_derived_kpi_gives_nothing():
-    assert RD.derive("banks", [_row()]) == ([], {}) and RD.derive("cement", [_row()]) == ([], {})
+    assert RD.derive("banks", [_row()]) == ([], {}) and RD.derive("hotels", [_row()]) == ([], {})
 
 
 # ---------------------------------------------------------------------------------------------------- the registry and the table
@@ -90,7 +90,8 @@ def test_the_derived_kpis_are_registry_kpis_with_their_formula_and_one_vocabular
         assert R.RESULTS in k.filed and k.unit == "%" and k.unit == K.ALL_KEYS[kpi].unit, kpi
         assert set(ind.kpi_ids) == {m.key for m in K.MEASURES[key]}, key
         assert RD.FORMULAS[(key, kpi)].text in k.definition                                              # the formula is the definition
-    assert set(RD.FORMULAS) == {("fmcg", "gross_margin"), ("it", "employee_cost_pct"), ("autos", "material_cost_pct")}
+    assert {("fmcg", "gross_margin"), ("it", "employee_cost_pct"), ("autos", "material_cost_pct")} <= set(RD.FORMULAS)     # and the EBITDA margins (_2)
+    assert {k for k, kpi in RD.FORMULAS if kpi == "ebitda_margin"} == {"capgoods", "construction", "cement", "steel", "nonferrous"}
 
 
 def test_a_figure_the_company_prints_wins_over_the_worked_out_one_for_the_same_quarter():

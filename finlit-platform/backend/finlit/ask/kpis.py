@@ -123,6 +123,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("ebitda_per_tonne", "EBITDA per tonne", "rs_t", "EBITDA per tonne sold"),
         Measure("realisation", "Realisation per tonne", "rs_t", "net sales realisation per tonne"),
         Measure("cost_per_tonne", "Cost per tonne", "rs_t", "total operating cost per tonne sold, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "it": (
         Measure("cc_growth", "Revenue growth in constant currency", "%", "revenue growth in constant currency (on the quarter or the year, as printed)"),
@@ -154,7 +156,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("vol_export", "Vehicles exported", "units", "vehicles exported"),
         Measure("asp", "Average selling price", "rs", "average selling price or realisation per vehicle"),
         Measure("ev_share", "Electric vehicles, share of volume", "%", "electric vehicles as a % of volumes sold"),
-        Measure("material_cost_pct", "Material cost, % of revenue", "%", "cost of materials, purchases of stock-in-trade and changes in inventories as a % of revenue from operations"),
+        Measure("material_cost_pct", "Material cost, % of revenue", "%",
+                "cost of materials, purchases of stock-in-trade and changes in inventories as a % of revenue from operations"),
     ),
     # task #887 (the Industry KPI registry): the other ten industries' measures, read the same way (each value with its quote on its page)
     "power": (
@@ -174,11 +177,15 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("steel_production", "Crude steel production", "mt", "crude steel produced in the period (million tonnes)"),
         Measure("steel_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of steel sold"),
         Measure("steel_capacity", "Steel capacity", "mtpa", "installed crude steel capacity"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "nonferrous": (
         Measure("metal_production", "Metal production", "kt", "metal produced in the period (aluminium, copper, zinc, silver: thousand tonnes)"),
         Measure("metal_sales", "Metal sales volume", "kt", "metal sold in the period (thousand tonnes)"),
         Measure("nf_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of metal sold"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "fmcg": (
         Measure("volume_growth", "Underlying volume growth", "%", "underlying volume growth over the same quarter a year ago"),
@@ -198,6 +205,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
         Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
         Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "airlines": (
         Measure("passengers", "Passengers flown", "count", "passengers carried in the period"),
@@ -247,6 +256,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
         Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
         Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "capmarkets": (
         Measure("amc_aum", "Assets under management", "cr", "an asset manager's quarterly average assets under management (QAAUM)"),

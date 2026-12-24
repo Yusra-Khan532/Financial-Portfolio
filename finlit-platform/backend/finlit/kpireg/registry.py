@@ -192,6 +192,15 @@ PHARMA = Industry(
     ),
 )
 
+# A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern, second batch): the EBITDA margin worked out from the results filing's own lines,
+# the same formula for every company (kpireg/results_derived.py); in capital goods, construction, cement, steel and non-ferrous metals
+EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+                    "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
+                    "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
+                    "Only when the results filing prints revenue and total expenses (RESULTS-READER's reader, tied to the filing's totals). Finance "
+                    "costs or depreciation not printed count as nil; a figure the company prints itself for the quarter is shown first.",
+                    sources=("ebitda_margin",))
+
 CEMENT = Industry(
     key="cement", name="Cement & Cement Products",
     levels=(("industry", "Cement & Cement Products"), ("basic_industry", "Cement & Cement Products")),
@@ -213,6 +222,7 @@ CEMENT = Industry(
             "What making and selling each tonne cost; companies differ on what is in it (freight, other operating income).",
             _OWN + " When the company prints neither its cost per tonne nor both its realisation and EBITDA per tonne, there is no figure.",
             sources=("cost_per_tonne",), comparable=False),
+        EBITDA_MARGIN,
     ),
 )
 
@@ -393,7 +403,9 @@ STEEL = Industry(
     kpis=(_k("steel_sales", "Steel sales volume", "Steel sold in the quarter, million tonnes.", "mt", "How much steel the company sold."),
           _k("steel_production", "Crude steel production", "Crude steel produced in the quarter, million tonnes.", "mt", "How much steel the plants made."),
           _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold.", comparable=False),
-          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa", "How much steel the plants can make in a year.")),
+          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa",
+             "How much steel the plants can make in a year."),
+          EBITDA_MARGIN),
 )
 NONFERROUS = Industry(
     key="nonferrous", name="Non - Ferrous Metals", note="Aluminium, copper and zinc producers print production and sales volumes in the quarterly presentation.",
@@ -401,7 +413,8 @@ NONFERROUS = Industry(
     kpis=(_k("metal_production", "Metal production", "Metal produced in the quarter, thousand tonnes.", "kt", "How much metal the plants made."),
           _k("metal_sales", "Metal sales volume", "Metal sold in the quarter, thousand tonnes.", "kt", "How much metal the company sold."),
           _k("nf_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of metal sold.", "rs_t", "Profit on each tonne sold.",
-             "Few producers print it.", comparable=False)),
+             "Few producers print it.", comparable=False),
+          EBITDA_MARGIN),
 )
 FMCG = Industry(
     key="fmcg", name="Fast Moving Consumer Goods", note="Consumer goods companies print volume growth and margins in the presentation or the call, each on its own basis.",
@@ -439,7 +452,8 @@ CAPGOODS = Industry(
              "A company selling from stock has none."),
           _k("order_inflow", "Order inflow", "New orders received in the quarter.", "cr", "New work won in the quarter."),
           _k("book_to_bill", "Book-to-bill", "Order book as a multiple of the last twelve months' revenue, as printed.", "x",
-             "How many years of revenue the orders in hand cover.", comparable=False)),
+             "How many years of revenue the orders in hand cover.", comparable=False),
+          EBITDA_MARGIN),
 )
 AIRLINES = Industry(
     key="airlines", name="Airline", note="Airlines print passengers, load factor and fleet in the quarterly presentation.",
@@ -544,7 +558,8 @@ CONSTRUCTION = Industry(
     kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter, Rs crore.", "cr", "How much work is booked and not yet done."),
           _k("order_inflow", "Order inflow", "New orders won in the quarter, Rs crore.", "cr", "How much new work came in."),
           _k("book_to_bill", "Book-to-bill", "The order book as a multiple of the last twelve months' revenue, as the company prints it.", "x",
-             "How many years of revenue the order book covers.", comparable=False)),
+             "How many years of revenue the order book covers.", comparable=False),
+          EBITDA_MARGIN),
 )
 _AMC, _BROKER, _DEPOSITORY = ("Asset Management Company",), ("Stockbroking & Allied",), ("Depositories, Clearing Houses and Other Intermediaries",)
 CAPMARKETS = Industry(
