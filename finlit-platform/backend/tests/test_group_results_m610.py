@@ -123,3 +123,62 @@ async def test_card_for_answers_m6_10(monkeypatch):
     c = await cards.card_for(_Store(), _Gw([ROWS]), M6_10, ["paid"])
     companies._cache.update(at=float("-inf"), names=[], symbols=set())
     assert c is not None and c["kind"] == "group_results"
+
+
+# M6-10 again (the coordinator's before/after pair 2, 24 Dec 2026): the exact prompt still got the IT industry's combined figure ("the 23 largest
+# reporters grew revenue 12.8%"), never the ranking. The nightly "ask-cards" job keeps a document card for each most-asked question, and card_for
+# served a kept card before any live card; the industry's sums card (ownreports.sums_card, in library_card) was kept for M6-10. A group's revenue
+# growth asked for the latest quarter is the live ranking now: a kept card never stands in for it, and the job keeps none for it.
+class _KeptRedis(_Redis):
+    def __init__(self):
+        self.sets = []
+
+    async def get(self, k):
+        import json
+        return json.dumps({"kind": "section", "text": "In Jul-Sep 2026 the 23 largest reporters grew revenue 12.8%. [IT services report]",
+                           "pages": [], "sources": ["search_documents"], "shared": True})
+
+    async def set(self, *a, **k):
+        self.sets.append(a)
+        return True
+
+
+class _KeptStore:
+    def __init__(self):
+        self.redis, self.pool = _KeptRedis(), _Pool()
+
+
+async def test_a_kept_card_never_stands_in_for_the_live_ranking(monkeypatch):
+    monkeypatch.setenv("ASK_CARDS", "on")
+    from finlit.ask import companies
+    companies._cache.update(at=float("-inf"), names=[], symbols=set())
+    store = _KeptStore()
+    c = await cards.card_for(store, _Gw([ROWS]), M6_10, ["paid"])
+    companies._cache.update(at=float("-inf"), names=[], symbols=set())
+    assert c is not None and c["kind"] == "group_results" and "Coforge Ltd +31.2%" in c["text"]
+    assert store.redis.sets == []                       # the live ranking is never kept
+
+
+async def test_another_questions_kept_card_is_still_served(monkeypatch):
+    monkeypatch.setenv("ASK_CARDS", "on")
+    c = await cards.card_for(_KeptStore(), _Gw([ROWS]), "What drives IT services companies' margins?", ["paid"])
+    assert c is not None and c["kind"] == "section" and "12.8%" in c["text"]
+
+
+async def test_the_nightly_job_keeps_no_card_for_a_groups_growth(monkeypatch):
+    async def most(conn, n):
+        return [M6_10, "What drives IT services companies' margins?"], {"bank": 2}
+
+    async def lib(conn, fresh=False):
+        return None
+
+    async def doc(conn, q, levels):
+        return {"kind": "section", "text": "x [y z]", "pages": [], "sources": [], "shared": True}
+    monkeypatch.setattr(cards, "most_asked", most)
+    monkeypatch.setattr(cards, "library", lib)
+    monkeypatch.setattr(cards, "document_card", doc)
+    store = _KeptStore()
+    res = await cards.precompute(store)
+    kept = {a[0] for a in store.redis.sets if str(a[0]).startswith(cards.KEY.split("{")[0])}
+    assert kept == {cards.KEY.format(v=cards.VERSION, tier=t, h=cards.qhash("What drives IT services companies' margins?")) for t in ("free", "paid")}
+    assert res["questions"] == 2
