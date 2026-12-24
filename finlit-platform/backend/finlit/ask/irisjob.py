@@ -357,7 +357,7 @@ async def public(pool) -> Dict[str, Any]:
     out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes", "card")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"], "cards": b["cards"],
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "m9": b["m9"], "gaps": b["gaps"], "cards": b["cards"],
                      "unmeasured": {k: b["unmeasured"][k] for k in ("now", "bank", "m6")},
                      "handRead": {k: b["handRead"][k] for k in ("size", "sample", "read", "agree", "rate", "local", "disagree")}, "comparison": b["comparison"]}
     return out

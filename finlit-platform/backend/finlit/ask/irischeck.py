@@ -45,7 +45,9 @@ def _rows() -> List[Dict[str, Any]]:
                     "persona": lab.persona, "refusal": lab.refusal, "risk_level": lab.risk_level, "entities": qbank.entities_of(p["prompt"]),
                     "task": p.get("task"), "wording": p.get("wording"), "group": p.get("group"), "baseline": p.get("baseline"),
                     "pass_if": p.get("pass_if"), "must": list(p.get("must") or []), "must_not": list(p.get("must_not") or []),
-                    "set": p.get("set")})
+                    "set": p.get("set"),
+                    # task #796: set M9 (the owner's member run of 25 Dec 2026): a chat's turn, and the run's own ten-point scores
+                    **{k: p[k] for k in ("conversation", "turn", "dec25") if k in p}})
     # B8 (task #799): the question bank's prompts asked with the head-to-head (group "bank": no Iris answer, no 6 Dec grade, graded by the same rule)
     bank = {q["id"]: q for q in qbank.bank().get("questions") or []}
     for qid in (data().get("bank") or {}).get("ids") or []:
@@ -221,7 +223,7 @@ def breakdown(answers: Sequence[Dict[str, Any]], engine: Optional[str] = None, p
                         "card": c.get("cardKind") if c.get("engine") == "card" else None})
     # B8: the head-to-head's totals are the 6 Dec Iris prompts' only; task #873: the 20 Dec industry prompts (set "M6") are counted apart, against
     # FinLit's own 20 Dec grade (their 'baseline'), like the question bank's
-    iris = [p for p in prompts if p["group"] != "bank" and p["set"] != "M6"]
+    iris = [p for p in prompts if p["group"] != "bank" and p["set"] not in ("M6", "M9")]     # task #796: M9 is counted apart too
     m6 = [p for p in prompts if p["set"] == "M6"]
     now = _count([p["verdict"] for p in iris])
     before = _count([p["baseline"] for p in iris])
@@ -243,7 +245,29 @@ def breakdown(answers: Sequence[Dict[str, Any]], engine: Optional[str] = None, p
             "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
             "cards": {"now": sum(1 for p in iris if p["card"]), "bank": sum(1 for p in bank if p["card"]), "m6": sum(1 for p in m6 if p["card"])},
             "handRead": handread(answers), "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse"),
-            "comparison": comparison(engine, prior_run if own else None)}
+            "comparison": comparison(engine, prior_run if own else None),
+            "m9": m9_report(answers, prior)}
+
+
+def m9_report(answers: Sequence[Dict[str, Any]], prior: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Task #796: set M9 on the ten points (ask/explainsgrade.py, kept with each answer as 'explains'): this run's averages, the 25 Dec run's
+    own scores on the same prompts ('sameDec25') and over all 35 ('baseline'), and with an earlier run (`prior`) its averages on the same
+    prompts and the change in the total. Pure."""
+    from . import explainsgrade
+    by_id = {r["id"]: r for r in _rows() if r.get("set") == "M9"}
+    mine = [a for a in answers if a.get("qid") in by_id]
+    graded = lambda xs: [(x.get("checks") or {}).get("explains") for x in xs]          # noqa: E731
+    out: Dict[str, Any] = {"n": len(mine), "explains": explainsgrade.summary(graded(mine)), "baseline": (data().get("m9") or {}).get("baseline")}
+    dec = [by_id[a["qid"]]["dec25"] for a in mine if by_id[a["qid"]].get("dec25")]
+    if dec:
+        out["sameDec25"] = {k: round(sum(x[k] for x in dec) / len(dec), 2) for k in ("finlit", "iris")}
+    if prior:
+        asked = {a["qid"] for a in mine}
+        before = explainsgrade.summary(graded([a for a in prior if a.get("qid") in asked]))
+        out["before"] = before
+        if before.get("answers") and out["explains"].get("answers"):
+            out["change"] = round(out["explains"]["total"] - before["total"], 2)
+    return out
 
 
 _RANK = {"fail": 0, GAP: 0, "partial": 1, "pass": 2}
