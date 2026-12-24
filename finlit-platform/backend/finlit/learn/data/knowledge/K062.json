@@ -1,0 +1,2474 @@
+{
+ "schema": 1,
+ "doc_id": "K062",
+ "path": "/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip",
+ "title": "SIP, Lumpsum and Step-up SIP",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How a SIP, a lump sum and a step-up SIP put money into a mutual fund: rupee-cost averaging, the arithmetic of each, the operating rules and the tax on each instalment.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A SIP buys mutual fund units with a fixed sum at fixed intervals; in SEBI's own example, ₹1,000 a month for a year bought 1,186.15 units at an average cost SEBI prints as ₹10.117 (₹10.1168 on exact units), below the average NAV of ₹10.1667.",
+   "body_html": "<p>There are three ways to put money into a mutual fund scheme. A lump sum is one purchase on one day. A Systematic Investment Plan (SIP) is a standing instruction that debits the same amount from a bank account at a fixed interval, usually monthly, and buys units with it each time. A step-up SIP, which fund houses call a top-up, raises that amount by a fixed sum or a fixed percentage at set intervals. In every case each payment is a separate purchase at the net asset value (NAV, the price of one unit) of the day the money reaches the scheme; SEBI's cut-off rules exempt international schemes and units bought on a stock exchange.</p><p>A fixed rupee amount buys more units when the NAV is low and fewer when it is high. This is rupee-cost averaging. Its exact result is that the average cost per unit (total paid divided by units held) is never above the simple average of the NAVs paid, and is below it whenever the NAV moves. In SEBI's example the gap is ₹10.1168 against ₹10.1667, on FinLit's recalculation. It is a fact about averages, not a promise of profit. FinLit's assumed NAV path that rises from 100 to 200 and falls back to 100 leaves a SIP with a loss of 18%, even though its average cost of ₹121.95 sat below the average NAV of 130.</p><p>SIP against lump sum is a question of timing, not of a better product. At any steady positive return the lump sum ends ahead, because all of its money compounds for longer: ₹12,00,000 at an assumed 1% a month (12% a year divided by 12) for ten years grows to ₹39,60,464, while ₹10,000 a month over the same ten years, paid at each month's end, grows to ₹23,00,387. The lump sum carries the whole risk of a single purchase price; the SIP spreads that risk over many prices. This document does not quote any market back-test: FinLit did not have index data for this document, so there is nothing verified to test against.</p><p>A step-up changes the result a great deal. At the same assumed 12% a year, a ₹10,000 SIP for 20 years grows to ₹98,92,554; raising the instalment by 10% each year takes it to ₹1,96,91,798, with ₹68,73,000 paid in instead of ₹24,00,000.</p><p>The operating rules are set by SEBI and the RBI. A SIP is cancelled after 3 failed debits in a row (2 for quarterly and longer intervals). A cancellation asked for by the investor is processed within T+2 days from 1 December 2024. A ₹250 Chhoti SIP exists for first-time investors. Every instalment has its own cost and its own 12-month clock for tax, and redemptions use the oldest units first.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "SEBI describes a SIP as regular investing, \"invest as you earn\", that averages the cost of units; AMFI's SIP page says an instalment can be as small as ₹500 a month, or ₹250 a month under Chhoti SIP.",
+   "body_html": "<p>A Systematic Investment Plan is not a fund and not a product with its own return. It is a way of paying into an existing mutual fund scheme. The investor picks a scheme, an amount, a frequency and a date, and signs a bank mandate. On each date the amount is debited and units of the scheme are allotted at that day's applicable NAV. The risk and return belong to the scheme; the SIP only decides when, and in what amounts, the money goes in.</p><p>SEBI's investor FAQ, which it states is not a legal document and which was last updated on 31 August 2024, frames a SIP as regular saving over a long period. It notes that the investor enters the market at regular points and so averages the price paid for the units. It adds that when prices fall the same instalment purchases more units, and when prices rise it purchases fewer. The fund houses' own scheme documents use the same idea and name it rupee-cost averaging. They also state that every SIP instalment is treated as a fresh subscription at the NAV and load that apply on that day.</p><p>A lump sum is a single purchase of units with the whole amount on one day. It follows the same NAV rules as a SIP instalment. One mid-cap scheme document sets the minimum first purchase at ₹1,000 and the minimum additional purchase at ₹1,000.</p><p>A step-up SIP, called a SIP top-up in scheme documents, raises the instalment by a fixed amount or a fixed percentage at intervals set at registration. One fund house's terms set a fixed top-up of at least ₹500, or a percentage top-up of at least 5% in steps of 5%, applied every six months or every year.</p><p>Three neighbouring ideas have their own documents. A Systematic Transfer Plan (STP) moves money in instalments from one scheme of a fund house to another, and a Systematic Withdrawal Plan (SWP) pays money out in instalments; both are covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>. How a NAV is struck, and what the expense ratio takes from it, is in <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The arithmetic of SIP growth, with its formula, start-of-month and end-of-month timing, inflation and the cost of waiting, is on <a href=\"/learn/tools/sip-calculator\">FinLit's SIP calculator</a>, which this document links rather than repeats.</p><p>Two terms recur below. A folio is the account number under which a fund house records an investor's units. A mandate is the standing permission, given to a bank, to debit a fixed or capped amount on set dates; it can be a NACH mandate (National Automated Clearing House, run by NPCI) or an e-mandate on a card or UPI, such as UPI AutoPay.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Every SIP instalment is a purchase at the closing NAV of the day the money is credited to the scheme and usable before the 3:00 pm cut-off, whatever the amount; stamp duty of 0.005% is taken from the amount first.",
+   "body_html": "<h3>Step 1: registration and the mandate</h3><p>The investor chooses the scheme, plan and option, the amount, the frequency and the SIP date, and authorises the bank debit. With a card or UPI e-mandate, the RBI's E-mandate Framework of 21 April 2026 requires an Additional Factor of Authentication (AFA, a second check of identity) at registration and on the first debit, which can be combined. Later debits for mutual fund subscriptions need no AFA up to ₹1,00,000 a transaction; the general limit for other recurring debits is ₹15,000. The bank must send a notice at least 24 hours before each debit, with the amount, date and mandate reference, and the customer may opt out of that debit or the whole mandate. No charge may be levied on the customer for the facility.</p><p>The money has to come from the investor's own bank account. SEBI's Master Circular (para 17.4) bars fund houses from accepting third-party payments, requires payment modes that trace the end investor, and requires pay-outs to go to the investor's registered and verified bank account. For a mandate or other systematic transaction, two-factor authentication is needed only at registration, not on every instalment.</p><p>Registration takes time. One fund house's Statement of Additional Information allows up to 21 calendar days for initial processing, so the first online SIP instalment falls on the first SIP date after that window. It also asks that a discontinuation request reach it at least 10 days before the next date.</p><h3>Step 2: the debit and the NAV</h3><p>On the SIP date the bank debits the account and the money travels to the scheme's bank account. SEBI's Master Circular of 20 March 2026 assigns a NAV only when two things are true: the application is received, and the funds are credited to the scheme and available for use before the cut-off. The funds cannot come from any credit facility. For every scheme other than liquid and overnight funds, the cut-off for the money is 3:00 pm and the closing NAV of the day of availability applies, whatever the size or time of the application. These cut-off rules do not apply to international schemes or to transactions in units on a recognised stock exchange.</p><p>SEBI's FAQ gives an example. An equity scheme application made on Monday, with the money realised by 2 pm on Wednesday, gets Wednesday's NAV. If the money arrives only by 5 pm on Wednesday, Thursday's NAV applies. For a SIP this means the allotment date can be a day or two after the debit date. Liquid and overnight funds use a 1:30 pm cut-off and the NAV of the previous day; that rule is covered in <a href=\"/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds\">Liquid, Overnight and Money Market Funds</a>.</p><h3>Step 3: stamp duty and the allotment</h3><p>The Finance Act, 2019 inserted Article 56A into the Indian Stamp Act, setting a stamp duty of 0.005% on the issue of securities other than debentures. Since 1 July 2020 it applies to the issue of mutual fund units on purchases, including every SIP instalment, switch-in and dividend reinvestment, and the units allotted are reduced by that amount. On ₹10,000 at a NAV of ₹50 the investor receives 199.99 units instead of 200. The units are credited to the folio. Each instalment's date, NAV, amount and units stay on the account statement as a separate lot, and that lot later carries its own cost, its own exit load clock and its own holding period for tax.</p><h3>Step 4: failed debits, pauses and cancellation</h3><p>If a debit fails, the fund house or its registrar must tell the investor after the first failure that the SIP will stop after 3 failures in a row. For daily, weekly, fortnightly and monthly SIPs the SIP is cancelled after 3 consecutive failed debits; for bi-monthly, quarterly and longer intervals, after 2. The investor is told again once it is cancelled. An investor who asks to cancel gets the cancellation processed within T+2 days, a timeline in force since 1 December 2024. Any platform that registers SIPs must also allow their cancellation, and fund house and registrar websites must cancel a SIP wherever it was registered.</p><p>A pause stops instalments for a set number of dates and restarts them on its own. One fund house introduced the facility from 1 December 2025.</p><h3>Step 5: the step-up</h3><p>A top-up is chosen at registration or added later. In the terms of one fund house, the request must arrive at least 21 days before the SIP date, a half-yearly top-up starts from the 7th instalment and a yearly one from the 13th, and the top-up cannot be edited, only cancelled and registered again. The mandate sets a ceiling. If the stepped-up amount exceeds the maximum in the bank mandate, the top-up is rejected and the SIP continues at the last amount that fitted.</p><h3>Step 6: a lump sum</h3><p>A lump sum follows the same NAV, cut-off and stamp duty rules, once. Its units form one lot with one cost and one date. On redemption, fund houses use first in, first out (FIFO): the oldest units leave first. One mid-cap scheme charges an exit load of 1% on units redeemed within 3 months of allotment and none after. For a SIP that test runs instalment by instalment, which is why a redemption soon after a recent instalment can carry a load on part of the units only; <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers the load rules in full.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "SIPs differ by frequency (daily to quarterly), by amount (fixed, step-up, ₹250 Chhoti SIP, PAN-exempt Micro SIP up to ₹50,000 a year), by channel and by payment mode (NACH or UPI AutoPay); a lump sum is either a first or an additional purchase.",
+   "body_html": "<p>SEBI's cancellation rules list the frequencies in use: daily, weekly, fortnightly, monthly, bi-monthly, quarterly and longer. The frequency sets how often the price is averaged and how many separate lots the folio holds, and so how much bookkeeping each redemption needs for tax and exit load.</p><h3>By amount</h3><ul><li><b>Fixed SIP.</b> The same amount on every date until the end date, a cancellation or 3 failed debits.</li><li><b>Step-up or top-up SIP.</b> The amount rises by a fixed rupee sum or a percentage, every six months or every year. A fixed top-up raises the instalment by the same rupees each time; a percentage top-up compounds, so the rise grows larger each year.</li><li><b>Chhoti SIP.</b> SEBI's small-ticket framework of 20 February 2025: ₹250 an instalment for investors new to mutual funds, Growth option only, not in debt, sectoral, thematic, small-cap or mid-cap schemes, paid by NACH or UPI AutoPay, with a commitment of 60 instalments that can be stopped at any time.</li><li><b>Micro SIP.</b> Investments, SIPs included, of up to ₹50,000 a year per investor per fund house without a PAN, under a PAN-exempt KYC reference (PEKRN). KYC itself still applies; see <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">KYC, Nomination and Account Operations</a>.</li></ul><h3>By channel and mode</h3><p>A SIP can be registered on paper, online on a fund house or registrar website (an I-SIP in one fund house's terms), through a stock exchange platform or through a channel partner. Payment runs on a NACH mandate, which NPCI launched to replace multiple ECS mandates, or on a card or UPI e-mandate. The RBI allows both fixed-amount and variable mandates; a variable mandate carries a maximum per debit chosen by the customer, which matters for a step-up.</p><p>Specialised Investment Funds (SIFs), a SEBI category with a minimum investment of ₹10 lakh, may also offer SIPs, provided the investor meets that minimum.</p><h3>Lump sum forms</h3><p>A lump sum is either the first purchase in a scheme or an additional purchase in an existing folio. A large sum can also be moved into an equity scheme in instalments through an STP from a liquid or debt scheme of the same fund house; that hybrid of the two methods is explained in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>. The plan (direct or regular) and the option (Growth or IDCW) are chosen at purchase for every method; see <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> and <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth vs IDCW Options</a>.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Method</th><th>Amount</th><th>When money goes in</th><th>Lots created</th></tr></thead><tbody><tr><td>Lump sum</td><td>One amount</td><td>One day</td><td>One</td></tr><tr><td>Fixed SIP</td><td>Same each time</td><td>Each SIP date</td><td>One per instalment</td></tr><tr><td>Step-up SIP</td><td>Rises by a sum or a %</td><td>Each SIP date</td><td>One per instalment</td></tr><tr><td>Chhoti SIP</td><td>₹250</td><td>Monthly (fortnightly optional)</td><td>One per instalment</td></tr><tr><td>STP into equity</td><td>Transfer amount</td><td>Each transfer date</td><td>One per transfer</td></tr></tbody></table></div>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Rupee-cost averaging makes the average cost the harmonic mean of the NAVs: in FinLit's four assumed five-month paths the SIP's average cost is always below the average NAV, yet its result ranges from a gain of 30% to a loss of 46.25%.",
+   "body_html": "<h3>Average cost per unit against average NAV</h3><p>Average cost per unit is the total rupees invested divided by the units held. When equal rupee amounts go in at each NAV, that figure equals the harmonic mean of the NAVs, which is never larger than their simple (arithmetic) mean. FinLit recomputed SEBI's FAQ example: twelve instalments of ₹1,000 at NAVs from ₹9 to ₹11.5 buy 1,186.15 units, an average cost of ₹10.1168 against an average NAV of ₹10.1667. SEBI's FAQ prints the average cost as ₹10.1170, a rounding difference. The same example shows the limit of averaging. SEBI's FAQ says a single ₹12,000 purchase on 1 January at ₹10 would have bought 1,000 units; that is a misprint, because 12,000 divided by 10 is 1,200 units. Corrected, both the 1 January lump sum (1,200 units) and a lump sum on 1 May at ₹9 (1,333.3 units) would have bought more units than the SIP's 1,186.15. Only the 1 June lump sum at ₹11.5 (1043.5 units) bought fewer.</p><h3>Four assumed paths: a SIP against a lump sum</h3><p>The table uses NAV paths FinLit assumed for illustration; they are not market data. Each SIP puts ₹10,000 in at each of five NAVs, ₹50,000 in all. The lump sum puts ₹50,000 in at the first NAV of 100, which buys 500 units.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Path (NAVs)</th><th>SIP units</th><th>SIP average cost</th><th>Average NAV</th><th>SIP result</th><th>Lump sum result</th></tr></thead><tbody><tr><td>100, 80, 50, 80, 100</td><td>650</td><td>₹76.92</td><td>82</td><td>₹65,000, a gain of 30%</td><td>₹50,000, no gain</td></tr><tr><td>100, 125, 200, 125, 100</td><td>410</td><td>₹121.95</td><td>130</td><td>₹41,000, a loss of 18%</td><td>₹50,000, no gain</td></tr><tr><td>100, 80, 50, 40, 25</td><td>1,075</td><td>₹46.51</td><td>59</td><td>₹26,875, a loss of 46.25%</td><td>₹12,500, a loss of 75%</td></tr><tr><td>100, 110, 120, 130, 140</td><td>422.59</td><td>₹118.32</td><td>120</td><td>a gain of 18.33% per unit</td><td>a gain of 40%</td></tr></tbody></table></div><p>Three lessons follow. The SIP's average cost is below the average NAV on every path. Whether the SIP makes money depends only on where the NAV ends relative to that average cost. And the lump sum wins on the steadily rising path and on the path that rises and returns to its start, and loses when the price dips and recovers or keeps falling. Averaging softened the loss on the falling path, 46.25% against 75%, but did not remove it.</p><h3>Future value of a SIP and of a lump sum</h3><p>The formula for a SIP's future value, and a calculator for any amount and rate, are on <a href=\"/learn/tools/sip-calculator\">FinLit's SIP calculator</a>. The examples here use an assumed 12% a year, held constant, which is an illustration and not a forecast. They follow the calculator's default convention: the yearly rate is divided by 12, so 1% a month, and each instalment is paid at the month's end. On that basis ₹10,000 a month for 15 years grows to ₹49,95,802, from ₹18,00,000 paid in. Other tools give different figures for the same inputs because they make other choices, as the table shows.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Convention (₹10,000 a month, 15 years, 12% a year)</th><th>Value</th></tr></thead><tbody><tr><td>Annual rate ÷ 12, end of month (FinLit calculator default)</td><td>₹49,95,802</td></tr><tr><td>Annual rate ÷ 12, start of month</td><td>₹50,45,760</td></tr><tr><td>Effective monthly rate (12% a year compounded), end of month</td><td>₹47,14,578</td></tr><tr><td>Effective monthly rate, start of month</td><td>₹47,59,314</td></tr></tbody></table></div><p>Paying at the start of the month gives each instalment one more month of growth. Dividing 12% by 12 compounds to more than 12% a year, while the effective monthly rate compounds to exactly 12%. Over one year, ₹10,000 a month grows to ₹1,26,825, while ₹1,20,000 invested on day one at the same 1% a month grows to ₹1,35,219. Over ten years the figures are ₹23,00,387 and ₹39,60,464. The lump sum is ahead only because its money is invested earlier and for longer; at a steady rate, that is all the comparison measures.</p><h3>Step-up</h3><p>With a yearly step-up, year one's twelve instalments are ₹10,000, year two's are 10% higher, and so on. Over 20 years at the assumed 12%, a flat SIP grows to ₹98,92,554 from ₹24,00,000; a 10% step-up grows to ₹1,96,91,798 from ₹68,73,000; a 5% step-up grows to ₹1,36,01,607 from ₹39,67,914. At an assumed 8% a year the flat SIP gives ₹58,90,204 and the 10% step-up ₹1,31,86,998. Much of the step-up's larger corpus is simply the larger sum paid in.</p><p>A goal can be worked backwards the same way. At the assumed 12% a year, ₹20,250 a month for 20 years reaches ₹2,00,32,421, from ₹48,60,000 paid in; a SIP that starts at ₹10,200 and steps up 10% a year reaches ₹2,00,85,633, from ₹70,10,460 paid in. The step-up starts at about half the instalment but needs more rupees in total, because its larger payments come late and compound for less time.</p><h3>Measuring a SIP's return: XIRR</h3><p>A SIP's money goes in on many dates, so a simple percentage gain misstates its yearly return. FinLit's assumed example: ₹10,000 on the 5th of each month for 12 months from 5 January 2025, worth ₹1,30,000 one month after the last instalment. The absolute gain is 8.33%, but the money was invested for only about half a year on average, and the XIRR (the yearly rate that makes the dated cash flows net to zero) is 15.67%. The method, with its own worked example, is on the <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR page</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Indian SIPs run under SEBI's Mutual Funds Regulations, 2026 and Master Circular of 20 March 2026, SEBI letters on cancellation (T+2 days since 1 December 2024) and Chhoti SIP, RBI e-mandate rules (₹1,00,000 without AFA) and the Income-tax Act, 2025 from 1 April 2026.",
+   "body_html": "<h3>The regulations and the master circular</h3><p>The SEBI (Mutual Funds) Regulations, 2026 came into force on 1 April 2026 and replaced the 1996 regulations. SEBI's Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, dated 20 March 2026, gathers every circular issued up to that date, updated in line with the 2026 regulations; it rescinds the circulars listed at Sr. Nos. 1 to 34 of its Appendix, as the master circular of 27 June 2024 had done for its own list. Its para 9.4 holds the cut-off and NAV rules that apply to every SIP instalment and lump sum. The rule that the NAV follows the realisation of funds is footnoted to SEBI circulars CIR/IMD/DF/21/2012 of 13 September 2012 and SEBI/HO/IMD/DF2/CIR/2020/175 of 17 September 2020. FinLit has not verified the date from which the 2020 change was first applied; the rule is cited here from the 2026 Master Circular.</p><p>Under the 2026 regulations, SEBI's annual report records that the maximum exit load a scheme may charge fell from 5% to 3%, and the load is still credited back to the scheme. For a SIP, the load test applies to each instalment's units separately.</p><h3>Cancellation, failed debits and pauses</h3><p>Three SEBI letters to AMFI set the exit side of a SIP. The letter of 26 April 2023 asked fund houses and registrars to let investors cancel or pause SIPs online, and asked electronic platforms to share cancellation and pause data with registrars. The letter SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1 of 3 January 2024 standardised automatic cancellation after 3 failed debits (2 for longer intervals), required notices after the first failure and after cancellation, made every registering platform offer cancellation, listed the reasons an online form must offer, and set a 10-calendar-day timeline for an investor's cancellation from 1 April 2024. The letter of 25 October 2024 cut that timeline to T+2 days from 1 December 2024, as an ease-of-investment measure.</p><h3>Chhoti SIP and small investors</h3><p>SEBI's letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 February 2025, issued the small-ticket SIP framework that AMFI proposed on 2 August 2024. A ₹250 SIP gets concessional treatment for the first three such SIPs, one each in up to 3 fund houses. A distributor earns ₹500 from the industry's investor education fund only after 24 instalments, and no transaction charge applies. Fund houses roll it out on their own dates; one did so from 2 September 2025. The PAN exemption for investments up to ₹50,000 a year per fund house lets a new investor use PEKRN-based KYC, with Aadhaar required for a new PEKRN when no PAN is given.</p><h3>Distribution incentives tied to SIPs</h3><p>The Master Circular allows trail commission to be paid upfront only on SIP inflows from investors new to mutual funds, identified by PAN, at up to 1% a year paid in advance for up to three years; one listed condition is a SIP of up to ₹3,000. Para 11.6 adds a commission for onboarding new investors, paid only for new individual investors (new PAN) from cities beyond the top 30 (B-30) and for new women investors (new PAN) from any city: for a SIP, 1% of the first year's investment, capped at ₹2,000, paid from the 2 basis points that fund houses set aside for investor education, with claw back. The same investor cannot earn the distributor two such incentives. The cost difference between plans is in <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a>.</p><h3>Payments: the RBI's e-mandate rules</h3><p>The RBI's circular CO.DPSS.POLC.No.S-882/02.14.003/2023-24 of 12 December 2023 first raised the limit for recurring debits without AFA from ₹15,000 to ₹1,00,000 a transaction for mutual fund subscriptions, insurance premiums and credit card bills. The RBI's Digital Payments E-mandate Framework, 2026 (RBI/DPSS/2026-27/396, 21 April 2026) repeals that circular and carries its limit forward, along with the other rules: AFA at registration, on the first debit and on any change, a pre-debit notice 24 hours ahead, an opt-out, and no fee to the customer. A separate SEBI facility in force from 30 April 2026 lets an investor voluntarily freeze debits from, or lock, a folio through MF Central.</p><h3>Tax: each instalment is its own purchase</h3><p>The Income-tax Act, 2025 (No. 30 of 2025) received assent on 21 August 2025 and applies from 1 April 2026. Under section 2(101), a unit of an equity-oriented fund is short-term if held for twelve months or less, and other assets for twenty-four months or less. Section 198(8) defines an equity-oriented fund as one with at least 65% of its money in domestic listed equity shares. Under section 196, short-term gains on such units sold with securities transaction tax are taxed at 20%. Under section 198, long-term gains are taxed at 12.5% on the part above ₹1.25 lakh a year. Section 76 treats gains on units of a Specified Mutual Fund (more than 65% in debt and money market instruments) bought on or after 1 April 2023 as short-term whatever the holding period, taxed at the investor's slab rate.</p><p>Section 67(7)(c) fixes the cost and holding period of securities held in a depository on a first-in, first-out basis, and fund houses' scheme documents state that redemptions are processed FIFO. FinLit has not confirmed whether section 67(7)(c) itself reaches units held only in statement-of-account form. The effect for a SIP is that every instalment carries its own purchase price and its own twelve-month clock.</p><p>FinLit's assumed example: a SIP in an equity fund on the 5th of each month from January to December 2025, fully redeemed on 20 April 2026. The January, February, March and April 2025 instalments have been held for more than twelve months, so their gains are long-term. The eight instalments from May to December 2025 are short-term and their gains are taxed at 20%. A partial redemption of units equal to the first four instalments would draw only on those four lots. The full treatment, including set-off and the basic exemption limit rule in sections 196(2) and 198(3), is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><p>These rates date from the Finance (No. 2) Act, 2024 (No. 15 of 2024). For transfers on or after 23 July 2024 it raised the short-term rate under the old section 111A from 15% to 20% and the long-term rate under section 112A from 10% to 12.5%. The exemption rose from ₹1 lakh to ₹1.25 lakh for that year as a whole: the Act applies the ₹1.25 lakh limit to the aggregate of the year's long-term gains, including those on transfers before 23 July 2024. Fund houses withhold tax at 10% on income distributed above ₹10,000 under section 393(1), which does not apply to capital gains on units.</p><h3>What is announced but not yet in force</h3><p>SEBI's Common Advertisement Code for specified regulated entities, issued by circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026 on 18 December 2026, covers mutual funds and fund houses and takes effect on 8 April 2027. It would govern how SIPs are advertised, alongside the advertising chapter of the Master Circular.</p><p>SEBI's draft circular \"Enabling third party payments in Mutual Funds in certain scenarios\", issued for public comment on 20 May 2026, would relax the own-bank-account rule of para 17.4 in set cases. Listed and EPFO-registered employers, and fund houses themselves, could make consolidated payments for employees' mutual fund investments through salary deduction, in schemes of each employee's choice. The draft does not mention SIPs; on FinLit's reading, it could let regular investments be paid straight from salary. Fund houses could pay distributors' trail commission in units, and investors could donate to social causes through mutual funds. Comments closed on 10 June 2026. It remains a consultation: FinLit found no final circular on SEBI's circulars list as read on 24 December 2026, though earlier pages of that list could not be opened.</p><p>A SEBI consultation paper of 5 February 2026 proposes standing instructions for SWPs and STPs on units held in demat form, first unit-based through depositories and exchanges, then amount-based through registrars; comments closed on 26 February 2026 and FinLit found no final circular. STPs and SWPs are covered in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>. The board meetings of 24 September 2026 and 22 December 2026 took no SIP decision. The tables below list the rules and the pending changes with their dates.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Outside India the same method is called dollar-cost averaging; a 1979 paper by George Constantinides in the Journal of Financial and Quantitative Analysis argued in its title that it is a suboptimal investment policy.",
+   "body_html": "<p>The arithmetic of averaging does not depend on the currency or the market. Equal amounts at varying prices always give an average cost at or below the average price, in any country. What differs abroad is the name, the plumbing and the debate.</p><p>In the United States the practice is called dollar-cost averaging. The academic debate on it is old. George Constantinides published \"A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy\" in the Journal of Financial and Quantitative Analysis, volume 14, number 2, in June 1979. Its opening sets out the common belief that averaging helps an investor reduce risk, and cites Malkiel's view that regular equal investments can reduce that risk a great deal but cannot remove it. FinLit could read only the first page of the paper, so this document does not report its proofs or findings beyond what its title states.</p><p>FinLit found no official or primary study that measures how often a lump sum beat a SIP in any market, in India or abroad. For that reason this document gives no percentage for it. The point it can make from arithmetic alone is the one in the metrics section: at a steady positive return the lump sum ends ahead, and averaging pays only when prices dip below the average cost and recover.</p><p>India stands out for how closely the regulator defines the SIP's operation. SEBI sets the cut-off and NAV rule, the number of failed debits that ends a SIP, a two-day cancellation timeline and a ₹250 small-ticket category with its own distributor incentive, and the RBI sets the e-mandate limits. FinLit has not verified comparable rules in other countries, so this document makes no claim that India's rules are stricter or looser than any other market's.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "AMFI's data show SIP contributions kept coming through the March 2020 fall, then eased for months; FY2020-21's ₹96,080 crore was 4.00% below the previous year, the only annual fall in AMFI's series since FY2016-17.",
+   "body_html": "<h3>1. SIP flows through the 2020 COVID market fall (February 2020 to March 2021)</h3><p>What happened: monthly SIP contributions were ₹8,513 crore in February 2020 and ₹8,641 crore in March 2020, the month of the COVID market fall. They eased over the following months, through ₹8,376 crore in April, ₹7,917 crore in June and ₹7,792 crore in August, to a low of ₹7,302 crore in November 2020. They rose to ₹8,418 crore in December 2020, dipped to ₹8,023 crore in January 2021 and ₹7,528 crore in February, and reached ₹9,182 crore in March 2021.</p><p>Why: AMFI's tables record amounts, not reasons, and no primary source read for this document gives the cause. What the data do show is that the drop came after the fall, over the following months, and not in the month of the fall itself. For the year, FY2020-21 contributions of ₹96,080 crore were 4.00% below FY2019-20's ₹1,00,084 crore, on FinLit's calculation from AMFI's totals.</p><p>What changed after: contributions crossed ₹10,000 crore a month for the first time in September 2021 (₹10,351 crore) and reached ₹1,24,566 crore for FY2021-22. Every instalment paid through 2020 was allotted at that period's NAVs, which is how rupee-cost averaging works; FinLit could not fetch index levels for the period, so this case quotes no market prices or returns.</p><h3>2. SIP cancellation rules tightened, and AMFI's data restated (January 2024 to May 2025)</h3><p>What happened: SEBI's letter of 3 January 2024 made automatic cancellation uniform at 3 failed debits (2 for longer intervals) and set a 10-calendar-day timeline for an investor's cancellation from 1 April 2024. Its letter of 25 October 2024 cut that to T+2 days from 1 December 2024. On 14 May 2025 AMFI revised its past SIP discontinuation data to apply the failed-instalment rule.</p><p>Why: a sub-group of AMFI, registrars, fund houses, depositories and exchanges recommended one standard across channels. An earlier SEBI letter of 26 April 2023 had already asked for online cancellation and pause, after electronic platforms were found not to share cancellation data with registrars. SEBI described the T+2 change as easing investment.</p><p>What changed after: discontinuations count for more in AMFI's data. In FY2024-25 there were 514.17 lakh SIPs discontinued or completed against 679.85 lakh new ones, a ratio of 75.6%. In FY2025-26 the figures were 679.75 lakh and 719.22 lakh, a ratio of 94.5%, on FinLit's calculation from AMFI's counts. SEBI's own annual report puts FY2025-26 at 7.2 crore new SIPs and 6.8 crore discontinued or matured. AMFI's discontinued column includes SIPs that simply reached their end date, so it is not a pure measure of investors quitting.</p><h3>3. The ₹250 Chhoti SIP for first-time investors (20 February 2025)</h3><p>What happened: SEBI issued the small-ticket SIP framework on 20 February 2025, after AMFI's proposal of 2 August 2024 and a public consultation. Fund houses introduced it on their own dates; one fund house offered it in two schemes from 2 September 2025, monthly and fortnightly, by NACH only.</p><p>Why: the aim is financial inclusion. The framework pairs a lower ticket with PAN-exempt KYC for investments up to ₹50,000 a year, a ₹500 distributor incentive paid from the investor education fund after 24 instalments, and no transaction charge, while keeping first-time investors out of debt, sectoral, thematic, small-cap and mid-cap schemes.</p><p>What changed after: AMFI's SIP page now states that a SIP can be as small as ₹250 a month under Chhoti SIP. SEBI's Table 5.11 counts 1,11,76,428 SIP folios in the folio value band below ₹500 in 2025-26; the table does not say whether the band is the folio's value or the instalment size. AMFI does not publish a separate count of Chhoti SIPs, so the framework's own uptake cannot be measured from the sources read.</p><h3>4. Record SIP months and the autumn 2026 stoppages (September to November 2026)</h3><p>What happened: on FinLit's reading of AMFI's month-wise table, September 2026's ₹32,490 crore is the highest monthly SIP contribution since the table began in FY2016-17. Contributions then eased to ₹32,160 crore in October; the November figure is on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>. In October, 59.12 lakh SIPs were discontinued or completed against 50.68 lakh new registrations, and in November 50.87 lakh against 49.62 lakh. Contributing accounts dipped from 10.06 crore in September to 9.99 crore in November.</p><p>Why: AMFI gives no reasons. Its discontinued count mixes three things: investors stopping, SIPs reaching their end date, and automatic cancellation after failed debits. On FinLit's calculation from AMFI's counts, discontinued SIPs were 116.7% of new registrations in October and 102.5% in November 2026. Over April to November 2026 there were still more new SIPs (451.78 lakh) than discontinued ones (417.42 lakh).</p><p>What changed after: the episode is current. The signals to watch are AMFI's monthly new and discontinued counts and the contributing-accounts line, which FinLit tracks on its <a href=\"/learn/tools/sip-pulse\">SIP pulse tracker</a>.</p><h3>5. The capital gains change of 23 July 2024 and the move to the Income-tax Act, 2025</h3><p>What happened: for transfers on or after 23 July 2024, the Finance (No. 2) Act, 2024 raised the short-term rate on equity fund units from 15% to 20% and the long-term rate from 10% to 12.5%. The yearly long-term exemption rose from ₹1 lakh to ₹1.25 lakh, applied to the year's aggregate gains whatever the transfer date. From 1 April 2026 the same rates sit in sections 196 and 198 of the Income-tax Act, 2025.</p><p>Why: the Finance Bill memorandum said the 15% short-term rate was too low and that its benefit went mostly to high net worth individuals, and it set out a simpler regime of two holding periods, twelve and twenty-four months.</p><p>What changed after: for a SIP investor, the gap between the short-term and long-term rate widened, so the age of each instalment matters more on redemption. Under FIFO the oldest instalments leave first and may be long-term, while the most recent are short-term and, in one mid-cap scheme, still inside a 3-month window carrying a 1% exit load.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "SIP gross inflows grew from ₹43,921 crore in FY2016-17 to ₹3,49,589 crore in FY2025-26, 25.92% a year on FinLit's calculation, with 998.92 lakh contributing SIP accounts in November 2026.",
+   "body_html": "<p>For investors, a SIP turns investing into a monthly habit fixed by a mandate, and rupee-cost averaging keeps the average cost at or below the average NAV. The same habit removes the decision of when to invest, which is the decision that a lump sum forces. A SIP also keeps money flowing in through falls, which is when averaging lowers cost the most; what a fall then takes to recover is explained on <a href=\"/learn/economy/recovering-from-a-loss\">recovering from a loss</a>. Staying invested through every day of the market also avoids the cost described on <a href=\"/learn/economy/missing-the-markets-best-days\">missing the market's best days</a>, though a SIP's money is invested gradually rather than all at once.</p><p>For the industry, SIP money is steady. SEBI's annual report puts gross SIP inflows at ₹3,49,589 crore in 2025-26, up 20.8%, and net inflows after redemptions at ₹1,96,957 crore, an average of ₹16,413 crore a month. SIP accounts grew 3.9% in the year, from 10.05 crore to 10.45 crore. Unique mutual fund investors grew 13.2% to 6.1 crore. Industry assets reached ₹88.89 lakh crore in November 2026 across 28.96 crore folios, and equity funds had their 69th month in a row of net inflows.</p><p>Most SIP folios sit in small bands. SEBI's Table 5.11, \"Distribution of SIP Flows\" for 2025-26, counts 3,05,97,939 SIP folios in the folio value band of ₹501 to ₹1,000 and 3,35,16,161 in the band of ₹1,001 to ₹3,000, against 29,60,283 above ₹10,000.</p><p>For markets, a steady monthly buyer adds demand that does not depend on the day's mood, though AMFI's November 2026 data showed that discontinuations can exceed new registrations for a stretch. AMFI's SIP figures include domestic fund of funds, so they are not purely equity flows. The latest monthly totals and the SIP share of industry assets are on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A SIP lowers the average cost, not the risk of loss: on FinLit's assumed falling path a SIP still lost 46.25%, and on a rising path it gained 18.33% per unit against 40% for a lump sum.",
+   "body_html": "<ul><li><b>No profit is assured.</b> Averaging guarantees only that the average cost is at or below the average NAV. If the NAV ends below that cost, the SIP shows a loss, as the path ending at 25 shows: ₹50,000 became ₹26,875.</li><li><b>A rising market favours the lump sum.</b> When prices climb steadily, later instalments purchase units at higher NAVs. On the assumed path from 100 to 140, the SIP's average cost was ₹118.32 and its gain per unit 18.33%, against 40% for a lump sum at 100.</li><li><b>The scheme carries the risk.</b> A SIP into a volatile scheme is still a volatile holding; the measures of that swing are in <a href=\"/learn/knowledge/market-concepts/volatility-and-standard-deviation\">Volatility and Standard Deviation</a>. Averaging works on price; it does nothing for a scheme whose holdings fall and stay down.</li><li><b>Interruptions.</b> Three failed debits in a row end a monthly SIP. A step-up that pushes the instalment above the mandate's ceiling is rejected and the SIP stays at its last amount. A pause or cancellation stops the averaging just when prices may be low.</li><li><b>Costs on recent instalments.</b> Exit loads, capped at 3%, apply instalment by instalment; one mid-cap scheme charges 1% within 3 months. Recent instalments in an equity fund are short-term for tax at 20%, while older ones may be long-term at 12.5% above ₹1.25 lakh.</li><li><b>Illustrations are not forecasts.</b> The 12% and 8% rates in this document are held constant every month, which no market does, and the figures change with the convention chosen (start or end of month, and how the yearly rate becomes a monthly one). A real SIP's yearly return is measured after the fact with XIRR; see the <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR page</a>.</li><li><b>Distribution incentives.</b> Upfront trail of up to 1% a year for up to three years on new investors' SIPs, and an extra commission for new investors from smaller cities and new women investors, are paid to the distributor who signs up the SIP. In one scheme document the incentive for smaller cities is paid from the investor education set-aside, and the Chhoti SIP incentive comes from the investor education fund.</li><li><b>Data limits.</b> AMFI does not publish a stoppage ratio, and its discontinued count includes completed SIPs. The ratios in this document are FinLit's own calculations from AMFI's counts. FinLit did not have index data for this document, so no back-test of SIP against lump sum is given.</li></ul>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "AMFI's SIP page reports each month's contributions, new and discontinued SIPs and contributing accounts (998.92 lakh in November 2026); SEBI's advertisement code takes effect on 8 April 2027.",
+   "body_html": "<ul><li><b>AMFI's SIP page and monthly note</b>, each month after month-end: total contributions, new registrations, SIPs discontinued or completed, outstanding and contributing accounts, and SIP assets. FinLit carries these live on its <a href=\"/learn/tools/sip-pulse\">SIP pulse tracker</a> and on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</li><li><b>The discontinued-to-new gap.</b> October and November 2026 both had more SIPs stopped or completed than started. A run of such months, or a fall in contributing accounts below November's 998.92 lakh, would show in this data first.</li><li><b>SEBI board meetings and circulars.</b> Changes to cut-offs, cancellation timelines, small-ticket SIPs or distributor incentives come through board decisions, letters to AMFI and circulars; none on SIPs was found from the meetings of 24 September 2026 and 22 December 2026. A final circular on the 20 May 2026 draft would settle salary-deduction payments for mutual fund investments; on FinLit's reading, that could include SIPs.</li><li><b>SEBI's Common Advertisement Code</b>, in force from 8 April 2027, for how SIPs may be advertised.</li><li><b>The Union Budget</b> for any change to the capital gains rates in sections 196 and 198 or the ₹1.25 lakh exemption.</li><li><b>RBI e-mandate directions</b>, for changes to the ₹1,00,000 limit without AFA or the 24-hour pre-debit notice.</li><li><b>Each scheme's documents</b> (SID and SAI) for its SIP minimums, top-up terms, pause rules and exit load, which differ between fund houses.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A ₹10,000 monthly SIP for 15 years grows to ₹49,95,802 at an assumed 12% a year, from ₹18,00,000 paid in; the questions below answer the rest in short.",
+   "body_html": "<details class=\"kd-dd\"><summary>Does rupee-cost averaging guarantee a profit?</summary><div><p>No. It guarantees only that the average cost per unit is at or below the average NAV paid. If the NAV ends below the average cost, the SIP is at a loss: on FinLit's assumed falling path the loss was 46.25%.</p></div></details><details class=\"kd-dd\"><summary>SIP or lump sum: which works better when markets are high?</summary><div><p>Arithmetic gives one answer and the research gives none. At a steady positive return a lump sum ends ahead because its money is invested for longer (₹39,60,464 against ₹23,00,387 over ten years at an assumed 12%). A SIP gains only if prices dip below its average cost and recover. No official study comparing the two in Indian markets was found, so this document quotes no back-test.</p></div></details><details class=\"kd-dd\"><summary>How much will a ₹10,000 monthly SIP grow to in 15 years at 12% a year?</summary><div><p>₹49,95,802 from ₹18,00,000 invested, assuming 12% every year (1% a month, paid at each month's end), which is an illustration and not a forecast; paid at the start of each month it would be ₹50,45,760. With a 10% yearly step-up it would be ₹85,97,871 from ₹38,12,698. Other amounts and rates are on <a href=\"/learn/tools/sip-calculator\">FinLit's SIP calculator</a>.</p></div></details><details class=\"kd-dd\"><summary>How much has to be saved each month to reach ₹2 crore in 20 years?</summary><div><p>At an assumed 12% a year, a flat SIP of ₹20,250, paid at each month's end, reaches ₹2,00,32,421. A SIP starting at ₹10,200 and rising 10% a year reaches ₹2,00,85,633, but puts in ₹70,10,460 against ₹48,60,000.</p></div></details><details class=\"kd-dd\"><summary>Which NAV does a SIP instalment get?</summary><div><p>The closing NAV of the day the money is credited to the scheme and usable before the 3:00 pm cut-off, for all schemes other than liquid and overnight funds. The debit date and the NAV date can differ by a day or two. International schemes and units bought on a stock exchange fall outside these cut-off rules.</p></div></details><details class=\"kd-dd\"><summary>What happens when SIP debits fail?</summary><div><p>The investor is told after the first failure. A daily, weekly, fortnightly or monthly SIP is cancelled after 3 failed debits in a row, and a bi-monthly, quarterly or longer one after 2.</p></div></details><details class=\"kd-dd\"><summary>How quickly is a SIP cancelled on request?</summary><div><p>Within T+2 days since 1 December 2024, down from 10 calendar days. Every platform that registers SIPs must also cancel them.</p></div></details><details class=\"kd-dd\"><summary>How is each SIP instalment taxed?</summary><div><p>Each instalment is a separate purchase with its own cost and date. Redemptions take the oldest units first. In an equity fund, units held more than twelve months are long-term (12.5% above ₹1.25 lakh a year) and the rest short-term (20%).</p></div></details><details class=\"kd-dd\"><summary>What is a Chhoti SIP?</summary><div><p>A ₹250 SIP for first-time mutual fund investors under SEBI's framework of 20 February 2025, in Growth options of eligible schemes, paid by NACH or UPI AutoPay, with a 60-instalment commitment that can be ended at any time.</p></div></details><details class=\"kd-dd\"><summary>How many SIP accounts are active?</summary><div><p>AMFI counted 1,079.21 lakh outstanding SIP accounts and 998.92 lakh contributing accounts in November 2026, when 49.62 lakh new SIPs were registered. Monthly totals are on the <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>.</p></div></details><details class=\"kd-dd\"><summary>What happens to returns if an investor misses the market's best days?</summary><div><p>FinLit's measured answer, with its figures and method, is on <a href=\"/learn/economy/missing-the-markets-best-days\">missing the market's best days</a>; this document does not repeat it.</p></div></details><h3>Glossary</h3><ul><li><b>SIP:</b> a standing instruction that invests a fixed amount in a scheme at fixed intervals.</li><li><b>Lump sum:</b> a single purchase of units with the whole amount on one day.</li><li><b>Step-up (top-up) SIP:</b> a SIP whose instalment rises by a fixed sum or percentage at set intervals.</li><li><b>Rupee-cost averaging:</b> buying with equal rupee amounts, so more units are bought at low NAVs and fewer at high ones.</li><li><b>Average cost per unit:</b> total rupees invested divided by units held.</li><li><b>NAV:</b> net asset value, the price of one unit, struck at each day's close.</li><li><b>Cut-off time:</b> the time by which money must be usable by the scheme to get that day's NAV.</li><li><b>Mandate:</b> a standing bank permission to debit set amounts on set dates (NACH, card or UPI).</li><li><b>FIFO:</b> first in, first out; the oldest units are redeemed first.</li><li><b>XIRR:</b> the yearly rate that makes a set of dated cash flows net to zero.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "FinLit built this document on 24 December 2026 from 20 primary sources (SEBI, AMFI, RBI, the Gazette of India, fund house filings and one journal) plus FinLit's own SIP calculator guide, and computed every worked example in code.",
+   "body_html": "<p>Every rule, limit and statistic comes from a primary source read on 24 December 2026: SEBI's Master Circular, letters, FAQ, annual report, circulars and board releases; AMFI's SIP page and monthly note; the RBI's e-mandate circular and Master Direction; the Gazette texts of the Income-tax Act, 2025 and the Finance (No. 2) Act, 2024 with the Finance Bill memorandum; the Finance Act, 2019, which inserted the stamp duty on securities; and two fund house filings hosted on AMFI's portal. Every worked example (averaging, SIP and lump sum future values, step-up, XIRR, stamp duty and the AMFI ratios) was computed in code by FinLit, on the SIP calculator's default convention unless stated, and the rates and NAV paths used are assumptions stated as such. Each source carries the date it prints. AMFI's SIP page prints no release date, so it is cited as AMFI data for November 2026; AMFI's monthly note is the November 2026 edition. SEBI's annual report is dated from SEBI's own listing, and the Finance Bill memorandum prints only its year. The stamp duty is cited from the Finance Act, 2019 as published in the Gazette on 21 February 2019. That Act left the start date to a government notification, which FinLit has not read; the 1 July 2020 date comes from a fund house's Statement of Additional Information, which cites notifications of 30 March 2020.</p><p>Not covered, and why: market index levels and back-tests of SIP against lump sum (index data could not be fetched); any study measuring how often a lump sum beats a SIP (none found beyond the first page of the 1979 paper); Chhoti SIP uptake and the split between NACH and UPI mandates (not published); the original start date of the 2020 NAV rule (not verified).</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds (HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026)",
+   "section": "Cover paras 1-4; para 9.4 (cut-off timings and NAV applicability); para 11.5 (distribution commission, SIP carve-out); para 11.9.4 (financial inclusion initiatives); para 21.4.3 (SIP in SIF)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Policy related Letters/Emails issued by SEBI as on March 20, 2026 (compilation)",
+   "section": "Items 108 (ease of exit, 26 Apr 2023), 132 (Uniformity in Cancellation of SIPs, 3 Jan 2024), 166 (revision to T+2, 25 Oct 2024), 174 (Small Ticket SIP - Choti SIP, 20 Feb 2025)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "FAQs for Mutual Fund Investors (not a legal document; contents updated as on August 31, 2024)",
+   "section": "Q5 (cut-off timing), Q24 (direct plan), Q25 (What is a SIP, worked example)",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+   "published": "2024-08-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "AMFI",
+   "document": "SIP page: 'SIP Collection Reaches ₹31,965 Crore in November 2026' (month-wise SIP contribution FY2016-17 onwards; new/discontinued SIPs FY26-27)",
+   "section": "Month-wise SIP contribution table; 'Details of new SIPs registered and discontinued' table and footnotes; data for November 2026, as printed; no release date printed",
+   "url": "https://www.amfiindia.com/mutual-fund",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "AMFI (with Crisil Intelligence)",
+   "document": "AMFI monthly note November 2026",
+   "section": "Industry snapshot; 'SIP trend' page and table; closing commentary",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 5 Fund Management Activities",
+   "section": "5.1.1 policy developments; section on systematic investment; Tables 5.10 and 5.11 (date as printed on SEBI's Annual Reports listing for Annual Report 2025-26)",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "RBI",
+   "document": "Processing of e-mandates for recurring transactions, RBI/2023-2024/88, CO.DPSS.POLC.No.S-882/02.14.003/2023-24",
+   "section": "paras 1-3",
+   "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12570&Mode=0",
+   "published": "2023-12-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "RBI",
+   "document": "Digital Payments - E-mandate Framework, 2026 (Master Direction), RBI/DPSS/2026-27/396, RBI/CO.DPSS.POLC.No.S56/02.14.003/2026-27",
+   "section": "paras 1, 4, 5, 6, 8, 10",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374",
+   "published": "2026-04-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "Ministry of Law and Justice (Gazette of India Extraordinary)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "s.1(3) commencement; s.2(101) short-term capital asset; s.67(7)(c) FIFO for securities in depository; s.76 Specified Mutual Fund; s.196 STCG; s.198 LTCG and definition of equity oriented fund",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "Ministry of Law and Justice (Gazette of India Extraordinary)",
+   "document": "The Finance (No. 2) Act, 2024 (No. 15 of 2024)",
+   "section": "s.29 (amendment of section 111A); s.31 (amendment of section 112A)",
+   "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+   "published": "2024-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum Explaining the Provisions in the Finance Bill, 2024",
+   "section": "'Rationalisation and Simplification of taxation of Capital Gains' paras 1-6 (page 34-35)",
+   "url": "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf",
+   "published": "2024",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "Ministry of Law and Justice (Gazette of India Extraordinary, Part II Section 1, No. 15), copy hosted by the GST Council",
+   "document": "The Finance Act, 2019 (No. 7 of 2019), Part I: Amendments to the Indian Stamp Act, 1899",
+   "section": "s.11 (commencement by notification); s.12 (definitions incl. s.2(23A) securities); s.17 (section 29); s.21(v) (Schedule I, Article 56A inserted)",
+   "url": "https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_2019.pdf",
+   "published": "2019-02-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "TRUST Mutual Fund (filing: Statement of Additional Information, hosted on AMFI portal)",
+   "document": "Statement of Additional Information, TRUST Mutual Fund, dated December 10, 2026",
+   "section": "Stamp Duty; Capital Gains table and notes; Facilities: SIP, I-SIP, Choti SIP, Micro SIP, SIP Top-Up, SIP Pause",
+   "url": "https://portal.amfiindia.com/spages/sai72.pdf",
+   "published": "2026-12-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "Mahindra Manulife Mutual Fund (filing: SID, hosted on AMFI portal)",
+   "document": "Scheme Information Document, Mahindra Manulife Mid Cap Fund, dated November 19, 2026",
+   "section": "Section I items XI (Load structure, FIFO), XII-XIV (minimums); facilities (SIP, Top-up, Pause, Micro SIP); B30 incentive table",
+   "url": "https://portal.amfiindia.com/spages/10984.pdf",
+   "published": "2026-11-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026, Common Advertisement Code for Specified SEBI Regulated Entities",
+   "section": "paras 1-15 (effective date para 15)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026, Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "whole release (attachment PR No. 85/2026, 216th meeting; the attachment is now in English)",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "PR No. 59/2026, Key decisions taken in the SEBI Board Meeting dated 24th September, 2026",
+   "section": "whole release (checked for mutual fund / SIP items)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790259036651.pdf",
+   "published": "2026-09-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "Cambridge University Press (Journal of Financial and Quantitative Analysis)",
+   "document": "George M. Constantinides, 'A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy', JFQA Vol. 14, No. 2, pp. 443-450, DOI 10.2307/2330513",
+   "section": "first-page extract on the journal's landing page (full text not accessible)",
+   "url": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/note-on-the-suboptimality-of-dollarcost-averaging-as-an-investment-policy/0C483B96429655B24F34FB628CF9CEEB",
+   "published": "1979-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "FinLit",
+   "document": "SIP calculator tool guide (the examples' assumed rates and paths are FinLit's own choices)",
+   "section": "tool guide",
+   "url": "https://finlitventures.com/learn/tools/sip-calculator",
+   "published": "2026-12-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "SEBI",
+   "document": "Draft circular for public comments: Enabling third party payments in Mutual Funds in certain scenarios",
+   "section": "paras A-D and Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1779276447538.pdf",
+   "published": "2026-05-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "Consultation paper on extending facility of standing instructions for SWP/STP for Mutual Fund units held in demat form",
+   "section": "paras 1-5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770296620775.pdf",
+   "published": "2026-02-05",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI FAQ: 'A SIP allows investors to save and invest periodically over a longer period of time. It is a convenient way to \"invest as you earn\" and offers the investor an opportunity to enter the market regularly, thus averaging the acquisition cost of Units.'",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Q25",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f2",
+   "text": "SEBI FAQ worked example: X invests INR 1,000 per month for a year at NAVs 10, 10.5, 11, 9.5, 9, 11.5, 11, 10.5, 10, 9.5, 10, 9.5 (1-Jan to 1-Dec) and accumulates 1,186.15 units.",
+   "value": 1186.15,
+   "unit": "units",
+   "source": "s3",
+   "locator": "Q25 table",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f3",
+   "text": "SEBI FAQ worked example: average cost = 12000/1186.15 = 10.1170 per unit.",
+   "value": 10.117,
+   "unit": "₹ per unit",
+   "source": "s3",
+   "locator": "Q25 text below table",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f4",
+   "text": "SEBI FAQ worked example text: a lump sum of 12,000 'would have bought' 12,000/10 = 1,000 units on 1 Jan (NAV 10), 1043.5 units on 1 Jun (NAV 11.5) or 1,333.3 units on 1 May (NAV 9). The 1 Jan figure is a misprint in the FAQ: 12,000 / 10 = 1,200 units (FinLit's check).",
+   "value": null,
+   "unit": "units",
+   "source": "s3",
+   "locator": "Q25 text below table",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f5",
+   "text": "DERIVED from the SEBI FAQ table (not stated by SEBI): the simple average of the 12 NAVs is 122/12 = 10.1667, so the SIP average cost per unit (10.1170) is below the average NAV (10.1667); a fixed rupee amount buys more units at lower NAVs (harmonic vs arithmetic mean). A lump sum of 12,000 on 1 Jan (1,200 units) or on 1 May (1,333.3 units) would have bought more units than the SIP (1,186.15 units).",
+   "value": 10.1667,
+   "unit": "₹ per unit",
+   "source": "s3",
+   "locator": "Q25 table (computation by FinLit)",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f6",
+   "text": "SEBI FAQ: when the market price falls, the investor 'benefits by purchasing more units; and is protected by purchasing less when the price rises'.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Q25",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f7",
+   "text": "SEBI FAQ disclaimer: 'This is not a legal document.' Contents updated as on August 31, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Disclaimer, p.1",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f8",
+   "text": "For all schemes other than liquid and overnight funds, the closing NAV of the day on which the funds are available for utilization applies to a purchase, irrespective of the size and time of receipt of the application; the cut-off time for credit of funds to the scheme's bank account is 3:00 pm.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.3(a) table row 4, p.165",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f9",
+   "text": "NAV is assigned only if both the purchase application (including switch-in and sweep) is received and the funds are credited to the scheme's bank account and available for utilization before the cut-off time.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.2(e), p.164",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f10",
+   "text": "Funds must be available to the scheme for utilization before the cut-off time without availing any credit facility, whether intra-day or otherwise.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.2(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f11",
+   "text": "Liquid and overnight fund purchases: application and funds credited up to 1:30 p.m. on a business day get the closing NAV of the day immediately preceding the day of receipt of application.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.3(a) row 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "Redemptions in schemes other than liquid and overnight: application up to 3:00 p.m. on a business day gets that day's closing NAV; any time on a non-business day or after 3:00 p.m. gets the next business day's NAV.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.3(b) rows 3-4, p.165-166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "The funds-realisation rule for NAV is footnoted to SEBI Circular No. CIR/IMD/DF/21/2012 dated September 13, 2012 and SEBI Circular No. SEBI/HO/IMD/DF2/CIR/2020/175 dated September 17, 2020.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "footnote 255",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "SEBI FAQ example: equity scheme application on Monday, funds realised Wednesday by 2 pm -> Wednesday's NAV; funds realised Wednesday by 5 pm -> Thursday's NAV.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Q5 examples",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f15",
+   "text": "SEBI (Mutual Funds) Regulations, 2026 come into force with effect from April 01, 2026; the Master Circular dated March 20, 2026 'has been updated' in line with them, includes all relevant circulars issued till March 20, 2026, and rescinds the circulars at Sr. Nos. 1 to 34 of its Appendix (the June 27, 2024 Master Circular had incorporated circulars issued till March 31, 2024).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "cover paras 1-4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f16",
+   "text": "Upfronting of trail commission is allowed only for SIP inflows, only for new investors to the MF industry (identified by PAN), up to 1% payable yearly in advance for a maximum of three years.",
+   "value": 1,
+   "unit": "%",
+   "source": "s1",
+   "locator": "paras 11.5.1-11.5.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f17",
+   "text": "The upfronting of trail commission may be for SIP of up to Rs. 3,000 (condition listed in para 11.5.3(a)).",
+   "value": 3000,
+   "unit": "₹ per month",
+   "source": "s1",
+   "locator": "para 11.5.3(a)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f18",
+   "text": "AMCs may offer SIP, SWP and STP for investment strategies under a Specialised Investment Fund (SIF) while complying with the INR 10 lakh Minimum Investment Threshold.",
+   "value": 1000000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "paras 21.4.1-21.4.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f19",
+   "text": "SEBI letter of January 03, 2024 (SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1): auto-cancellation of an SIP after 3 failed debit attempts for daily, weekly, fortnightly and monthly SIPs, and 2 failed attempts for bi-monthly, quarterly or longer-interval SIPs.",
+   "value": 3,
+   "unit": "failed debits",
+   "source": "s2",
+   "locator": "item 132.1(a), p.149",
+   "as_of": "2024-01-03"
+  },
+  {
+   "id": "f20",
+   "text": "AMCs/RTAs must notify the investor after the 1st failed debit that the SIP will cease after 3 consecutive rejections, and again after cancellation.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 132.1(a)",
+   "as_of": "2024-01-03"
+  },
+  {
+   "id": "f21",
+   "text": "January 2024 letter: on an investor's cancellation request, auto-debit/SIP to be cancelled within 10 calendar days; to be implemented by April 01, 2024.",
+   "value": 10,
+   "unit": "calendar days",
+   "source": "s2",
+   "locator": "items 132.1(b), 132.2",
+   "as_of": "2024-01-03"
+  },
+  {
+   "id": "f22",
+   "text": "Online SIP cancellation must offer reasons such as non availability of funds, scheme not performing, service issue, load revised, wish to invest in other scheme, change in fund manager, goal achieved, others.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 132.1(c)",
+   "as_of": "2024-01-03"
+  },
+  {
+   "id": "f23",
+   "text": "All platforms that register SIPs (AMC, RTAs, exchanges, channel partners; physical and online) must also allow cancellation of active SIPs; AMC and RTA websites must allow cancellation irrespective of origin of registration.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 132.1(d)-(e)",
+   "as_of": "2024-01-03"
+  },
+  {
+   "id": "f24",
+   "text": "SEBI letter dated October 25, 2024: as part of ease of investment initiatives, the timeline for active cancellation of SIPs is revised from T+10 days to T+2 days (table covers SIPs registered with RTA/AMC online and physical, and with exchanges/channel partners online); implementation by December 01, 2024.",
+   "value": 2,
+   "unit": "days (T+2)",
+   "source": "s2",
+   "locator": "item 166, p.199",
+   "as_of": "2024-10-25"
+  },
+  {
+   "id": "f25",
+   "text": "SEBI letter dated April 26, 2023: AMCs/RTAs to enable online SIP cancellation/pause for SIPs registered at AMC/RTA websites or any other electronic platform; electronic platforms to share SIP cancellation/pause data with RTAs.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 108",
+   "as_of": "2023-04-26"
+  },
+  {
+   "id": "f26",
+   "text": "Choti SIP: SEBI letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 dated February 20, 2025 enclosed the framework, after AMFI's proposal dated August 02, 2024 and a public consultation; SEBI circular SEBI/HO/IMD/PoD1/P/CIR/2025/21 dated February 20, 2025 was issued alongside.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 174.1-174.2, p.208",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f27",
+   "text": "Small ticket SIP is Rs. 250 per instalment; intermediary rates apply only to the first three such SIPs, one each in up to 3 AMCs.",
+   "value": 250,
+   "unit": "₹ per instalment",
+   "source": "s2",
+   "locator": "item 174.4(a)",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f28",
+   "text": "Small ticket SIP is for investors new to the MF industry; an investor with existing MF investments, or who starts any other SIP or lumpsum, is not treated as a small ticket SIP investor for subsequent investments.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 174.4(b)",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f29",
+   "text": "Small ticket SIPs: Growth option only; not offered in debt, sectoral/thematic, small-cap and mid-cap schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 174.5",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f30",
+   "text": "Small ticket SIP payment modes restricted to NACH and UPI auto pay.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "item 174.6",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f31",
+   "text": "Investment up to Rs. 50,000 per investor, per mutual fund, per financial year is permitted without PAN, so PEKRN-based KYC is available for small ticket SIP; Aadhaar mandated for new PEKRN if PAN not provided.",
+   "value": 50000,
+   "unit": "₹ per year",
+   "source": "s2",
+   "locator": "item 174.7(b)-(c)",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f32",
+   "text": "Distributor/EOP incentive of Rs. 500 for a small ticket SIP, paid from the industry investor education fund, only on completion of 24 instalments; no transaction charges for such SIPs.",
+   "value": 500,
+   "unit": "₹",
+   "source": "s2",
+   "locator": "item 174.8",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f33",
+   "text": "Small ticket SIP commitment is for 60 instalments, but the investor may stop or withdraw prematurely without restriction; exit load same as for all investors; primarily monthly, fortnightly may be enabled.",
+   "value": 60,
+   "unit": "instalments",
+   "source": "s2",
+   "locator": "item 174.9(b)-(c)",
+   "as_of": "2025-02-20"
+  },
+  {
+   "id": "f34",
+   "text": "AMFI states the SIP instalment 'could be as small as ₹500 per month and ₹ 250 per month under Chhoti SIP'.",
+   "value": 250,
+   "unit": "₹ per month",
+   "source": "s4",
+   "locator": "intro text",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f35",
+   "text": "Example of implementation: TRUST Mutual Fund introduced Choti SIP in two schemes with effect from September 02, 2025 (monthly and fortnightly, NACH only).",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Facilities: Introduction of Choti SIP",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f36",
+   "text": "Total amount collected through SIP during November 2026 was ₹31,965 crore.",
+   "value": 31965,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "headline and table",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f37",
+   "text": "SIP contribution: October 2026 ₹32,160 crore; September 2026 ₹32,490 crore; August 2026 ₹32,297 crore; July 2026 ₹31,961 crore; June 2026 ₹31,781 crore; May 2026 ₹30,954 crore; April 2026 ₹31,115 crore.",
+   "value": null,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "month-wise table, FY2026-27 column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f38",
+   "text": "September 2026's ₹32,490 crore is the highest monthly SIP contribution in AMFI's month-wise table (FY2016-17 to November 2026) (FinLit's reading of the table).",
+   "value": 32490,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "month-wise table",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f39",
+   "text": "SIP contribution totals by financial year: FY2016-17 ₹43,921 cr; FY2017-18 ₹67,190 cr; FY2018-19 ₹92,693 cr; FY2019-20 ₹1,00,084 cr; FY2020-21 ₹96,080 cr; FY2021-22 ₹1,24,566 cr; FY2022-23 ₹1,55,972 cr; FY2023-24 ₹1,99,219 cr; FY2024-25 ₹2,89,352 cr; FY2025-26 ₹3,49,589 cr; FY2026-27 (Apr-Nov) ₹2,54,723 cr. (FinLit checked each column's monthly values sum to the stated total.)",
+   "value": null,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "'Total during FY' row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f41",
+   "text": "Monthly SIP contribution around the 2020 COVID market fall: January 2020 ₹8,532 cr; February 2020 ₹8,513 cr; March 2020 ₹8,641 cr; April 2020 ₹8,376 cr; May 2020 ₹8,123 cr; June 2020 ₹7,917 cr; July 2020 ₹7,831 cr; August 2020 ₹7,792 cr; September 2020 ₹7,788 cr; October 2020 ₹7,800 cr; November 2020 ₹7,302 cr; December 2020 ₹8,418 cr; January 2021 ₹8,023 cr; February 2021 ₹7,528 cr; March 2021 ₹9,182 cr.",
+   "value": null,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "FY2019-20 and FY2020-21 columns",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f42",
+   "text": "Milestones in AMFI's table (FinLit's reading): first month at or above ₹10,000 crore was September 2021 (₹10,351 cr; August 2021 ₹9,923 cr); first at or above ₹20,000 crore was April 2024 (₹20,371 cr; March 2024 ₹19,271 cr); first at or above ₹30,000 crore was December 2025 (₹31,002 cr; November 2025 ₹29,445 cr).",
+   "value": null,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "month-wise table",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f43",
+   "text": "November 2026: total outstanding SIP accounts 1,079.21 lakh; new SIPs registered 49.62 lakh; SIPs discontinued/tenure completed 50.87 lakh; contributing SIP accounts 998.92 lakh; SIP AUM ₹19,47,452 crore.",
+   "value": null,
+   "unit": "lakh accounts / ₹ crore",
+   "source": "s4",
+   "locator": "new/discontinued table, Nov-26 row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f44",
+   "text": "October 2026: new SIPs 50.68 lakh; discontinued/tenure completed 59.12 lakh; outstanding 1,080.46 lakh; contributing 999.87 lakh; SIP AUM ₹17,68,217 crore. September 2026: new 63.26 lakh; discontinued 49.68 lakh; outstanding 1,088.9 lakh.",
+   "value": null,
+   "unit": "lakh accounts / ₹ crore",
+   "source": "s4",
+   "locator": "Oct-26, Sep-26 rows",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f45",
+   "text": "April-November 2026: new SIPs 451.78 lakh; discontinued/tenure completed 417.42 lakh.",
+   "value": null,
+   "unit": "lakh",
+   "source": "s4",
+   "locator": "'Apr 26- Nov 26' row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f46",
+   "text": "FY2025-26 (Apr 25-Mar 26): outstanding 1,044.84 lakh; new 719.22 lakh; discontinued/tenure completed 679.75 lakh; contributing 971.86 lakh; SIP AUM ₹15,10,943 crore. FY2024-25: outstanding 1,005.39 lakh; new 679.85 lakh; discontinued 514.17 lakh; contributing 811.16 lakh; SIP AUM ₹13,35,188 crore.",
+   "value": null,
+   "unit": "lakh / ₹ crore",
+   "source": "s4",
+   "locator": "annual rows",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f47",
+   "text": "AMFI footnote: as per SEBI guidelines, SIPs with 3 consecutive failed instalments (daily, weekly, fortnightly, monthly) or 2 (others) are treated as ceased/discontinued; legacy data revised on 14th May 2025 for this reason.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "table footnotes * and #",
+   "as_of": "2025-05-14"
+  },
+  {
+   "id": "f51",
+   "text": "Contributing SIP accounts (crore): Nov-26 9.99; Oct-26 10.00; Sep-26 10.06; Aug-26 10.02; Jul-26 9.90; Jun-26 9.78; May-26 9.64. SIP assets as % of industry: 21.9, 21.2, 21.6, 21.4, 21.2, 21.5, 21.",
+   "value": null,
+   "unit": "crore / %",
+   "source": "s5",
+   "locator": "SIP trend table",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f52",
+   "text": "Note: AMFI's SIP amounts include domestic FoF figures.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "note under SIP chart",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f53",
+   "text": "MF industry AUM rose 6.6% on-month to Rs 88.89 lakh crore in November 2026; folios 28.96 crore; equity funds net inflows Rs 6,929 crore, the 69th consecutive month of positive inflows.",
+   "value": 88.89,
+   "unit": "₹ lakh crore",
+   "source": "s5",
+   "locator": "industry snapshot; commentary",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f54",
+   "text": "SEBI Annual Report 2025-26: in 2025-26 SIP accounts grew 3.9% from 10.05 crore to 10.45 crore; 7.2 crore new SIPs registered while 6.8 crore were discontinued or reached maturity.",
+   "value": 10.45,
+   "unit": "crore accounts",
+   "source": "s6",
+   "locator": "section on systematic investment",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f55",
+   "text": "SEBI Table 5.10: gross inflows through SIPs ₹2,89,352 cr (2024-25) and ₹3,49,589 cr (2025-26); net inflows through SIPs ₹1,56,621 cr and ₹1,96,957 cr; average net monthly inflows ₹13,052 cr and ₹16,413 cr (+25.8%).",
+   "value": 196957,
+   "unit": "₹ crore",
+   "source": "s6",
+   "locator": "Table 5.10",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f56",
+   "text": "SEBI: SIP gross inflows increased by 20.8 per cent during 2025-26.",
+   "value": 20.8,
+   "unit": "%",
+   "source": "s6",
+   "locator": "chapter introduction",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f57",
+   "text": "SEBI Table 5.11 SIP folios by folio value, 2025-26: less than ₹500: 1,11,76,428; 501-1,000: 3,05,97,939; 1,001-3,000: 3,35,16,161; 3,001-5,000: 1,44,18,712; 5,001-10,000: 61,66,853; 10,001 and above: 29,60,283.",
+   "value": null,
+   "unit": "folios",
+   "source": "s6",
+   "locator": "Table 5.11",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f58",
+   "text": "SEBI: under the 2026 Regulations, the maximum exit load that can be charged on mutual fund schemes was reduced from 5 per cent to 3 per cent, with the load continuing to be credited back to the scheme.",
+   "value": 3,
+   "unit": "%",
+   "source": "s6",
+   "locator": "5.1.1 policy developments",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f59",
+   "text": "SEBI: unique MF investors grew 13.2% from 5.4 crore to 6.1 crore in 2025-26; total MF AUM rose from ₹31.43 lakh crore (March 2021) to ₹73.7 lakh crore (March 2026).",
+   "value": 6.1,
+   "unit": "crore investors",
+   "source": "s6",
+   "locator": "chapter intro; unique investors",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f60",
+   "text": "RBI raised the limit for e-mandate recurring transactions without Additional Factor of Authentication (AFA) from ₹15,000 to ₹1,00,000 per transaction for (a) subscription to mutual funds, (b) insurance premiums, (c) credit card bill payments, effective immediately.",
+   "value": 100000,
+   "unit": "₹ per transaction",
+   "source": "s7",
+   "locator": "para 2-3",
+   "as_of": "2023-12-12"
+  },
+  {
+   "id": "f61",
+   "text": "RBI E-mandate Framework 2026: registration of an e-mandate requires AFA; the first transaction requires AFA (may be combined with registration); modification or withdrawal requires AFA.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "paras 4(a), 4(e), 5(a)",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f62",
+   "text": "Issuer must send a pre-transaction notification at least 24 hours before the debit, with merchant name, amount, date/time, mandate reference and reason; customer can opt out of a transaction or the mandate.",
+   "value": 24,
+   "unit": "hours",
+   "source": "s8",
+   "locator": "para 6",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f63",
+   "text": "All recurring transactions may be authorised without AFA up to ₹15,000 per transaction; insurance premiums, subscription to mutual funds and credit card bill payments without AFA up to ₹1,00,000 per transaction.",
+   "value": 100000,
+   "unit": "₹ per transaction",
+   "source": "s8",
+   "locator": "para 8",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f64",
+   "text": "No charges may be levied on the customer for the e-mandate facility; e-mandate may be fixed or variable amount; variable mandates let the customer set a maximum per transaction.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "paras 4(c), 10(a)",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f65",
+   "text": "SAI: NACH is an electronic payment facility launched by NPCI to consolidate multiple ECS mandates; available for SIP payments.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Mode of Payment for SIP",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f66",
+   "text": "Income-tax Act, 2025 (No. 30 of 2025) received Presidential assent on 21 August 2025 and comes into force on 1st April, 2026 (save as otherwise provided).",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "Gazette header; s.1(3)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f67",
+   "text": "ITA 2025 s.196: short-term capital gains on transfer of an equity share, a unit of an equity oriented fund or a unit of a business trust, where the sale is chargeable to STT, are taxed at 20%.",
+   "value": 20,
+   "unit": "%",
+   "source": "s9",
+   "locator": "s.196(1)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f68",
+   "text": "ITA 2025 s.198: long-term capital gains on such assets (STT paid on transfer for units of an equity oriented fund) are taxed at 12.5% on gains exceeding ₹125000.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s9",
+   "locator": "s.198(1)-(2)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f69",
+   "text": "ITA 2025 s.198(2)(a): exemption threshold for such LTCG is ₹125000 (₹1.25 lakh) per year (gains above this are taxed).",
+   "value": 125000,
+   "unit": "₹",
+   "source": "s9",
+   "locator": "s.198(2)(a)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f70",
+   "text": "ITA 2025 s.198(8): 'equity oriented fund' in general means a fund where a minimum of 65% of total proceeds is invested in equity shares of domestic listed companies (90%/90% test for a fund investing in another listed fund), computed on the annual average of monthly averages of opening and closing figures.",
+   "value": 65,
+   "unit": "%",
+   "source": "s9",
+   "locator": "s.198(8)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f71",
+   "text": "ITA 2025 s.2(101): a capital asset is short-term if held for not more than twenty-four months immediately preceding the date of transfer; for a listed security, a unit of UTI, a unit of an equity-oriented fund or a zero-coupon bond the period is twelve months.",
+   "value": 12,
+   "unit": "months",
+   "source": "s9",
+   "locator": "s.2(101)(a)-(b)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f72",
+   "text": "ITA 2025 s.67(7)(c): for securities held through a depository, the cost of acquisition and the period of holding are determined on the first-in-first-out method.",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "s.67(7)(c), p.105",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f73",
+   "text": "ITA 2025 s.76: gains on transfer/redemption of a unit of a Specified Mutual Fund acquired on or after 1st April, 2023 are treated as short-term capital gains irrespective of holding period; 'Specified Mutual Fund' invests more than 65% of total proceeds in debt and money market instruments (or 65% or more in units of such a fund).",
+   "value": 65,
+   "unit": "%",
+   "source": "s9",
+   "locator": "s.76(1), (2)(a), (5)(b)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f74",
+   "text": "Resident individual/HUF: where total income reduced by such STCG/LTCG is below the basic exemption limit, the gains are reduced by the shortfall before applying the special rate.",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "s.196(2), s.198(3)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f75",
+   "text": "Finance (No. 2) Act, 2024 s.29: section 111A (1961 Act) STCG rate is 15% for transfers before 23 July 2024 and 20% for transfers on or after 23 July 2024.",
+   "value": 20,
+   "unit": "%",
+   "source": "s10",
+   "locator": "s.29",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f76",
+   "text": "Finance (No. 2) Act, 2024 s.31: section 112A LTCG on gains exceeding one lakh twenty-five thousand rupees taxed at 10% for transfers before 23 July 2024 and twelve and one-half per cent for transfers on or after 23 July 2024; the ₹1.25 lakh limit applies to the aggregate.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s10",
+   "locator": "s.31",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f77",
+   "text": "Finance (No. 2) Act, 2024 is No. 15 of 2024, assented 16th August, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s10",
+   "locator": "Gazette header",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f78",
+   "text": "Finance Bill 2024 memorandum: the STCG rate under section 111A was raised to 20% from 15% 'as the present rate is too low and the benefit from such low rate is flowing largely to high net worth individuals'; the exemption for section 112A LTCG was raised from 1 lakh to 1.25 lakh; proposals effective from 23 July 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s11",
+   "locator": "pp.34-35",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f79",
+   "text": "SAI (TRUST MF): mutual funds withhold tax at 10% on income distributed (in excess of INR 10,000) to residents under section 393(1) ITA 2025 (old 194K), not applicable to capital gains on units.",
+   "value": 10,
+   "unit": "%",
+   "source": "s13",
+   "locator": "Stamp Duty / TDS paragraph",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f80",
+   "text": "Finance Act, 2019 s.21(v): Article 56A 'SECURITY OTHER THAN DEBENTURES' inserted in Schedule I of the Indian Stamp Act, 1899, with duty on (a) issue of security other than debenture: 0.005%; (b) transfer on delivery basis 0.015%; (c) transfer on non-delivery basis 0.003%. Part I of the Act comes into force on a date the Central Government notifies (s.11).",
+   "value": 0.005,
+   "unit": "%",
+   "source": "s12",
+   "locator": "s.21(v), s.11, p.15",
+   "as_of": "2019-02-21"
+  },
+  {
+   "id": "f81",
+   "text": "Finance Act, 2019 s.12 inserts s.2(23A) 'securities' (including securities as defined in the Securities Contracts (Regulation) Act, 1956) into the Indian Stamp Act; s.17 amends section 29 so that duty on an issue of securities is payable by the issuer.",
+   "value": null,
+   "unit": null,
+   "source": "s12",
+   "locator": "s.12, s.17",
+   "as_of": "2019-02-21"
+  },
+  {
+   "id": "f82",
+   "text": "SAI: a stamp duty @ 0.005% of the transaction value is levied on applicable mutual fund transactions with effect from July 1, 2020 (Notification S.O. 1226(E) and G.S.R. 226(E) dated March 30, 2020, Department of Revenue); units allotted on purchase/switch-in (including IDCW reinvestment) are reduced to that extent.",
+   "value": 0.005,
+   "unit": "%",
+   "source": "s13",
+   "locator": "Stamp Duty",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f83",
+   "text": "SID example: exit load 1% if units redeemed/switched out up to 3 months from allotment, nil after; redemption/switch-out on First in First out basis (FIFO).",
+   "value": 1,
+   "unit": "%",
+   "source": "s14",
+   "locator": "Section I item XI",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f84",
+   "text": "SID example: minimum application Rs. 1,000 and multiples of Re. 1; minimum additional purchase Rs. 1,000.",
+   "value": 1000,
+   "unit": "₹",
+   "source": "s14",
+   "locator": "items XII-XIII",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f85",
+   "text": "SID: SIP Top-up Facility lets investors increase the SIP instalment 'by a fixed amount or by a fixed percentage at pre-defined intervals during the tenure of the SIP'; Pause SIP lets investors temporarily pause a registered SIP.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "Facilities (I)(b)-(c)",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f86",
+   "text": "SID: investments (including SIP) up to Rs. 50,000 per year per investor are exempt from PAN requirement ('Micro SIP').",
+   "value": 50000,
+   "unit": "₹ per year",
+   "source": "s14",
+   "locator": "Facilities (I)(d)",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f88",
+   "text": "SAI (TRUST MF) SIP Top-Up terms: Fixed top-up minimum Rs.500 (multiples of Re.1) or Variable top-up minimum 5% (multiples of 5%), half-yearly or yearly; default Fixed, Rs.500/5%, yearly; half-yearly top-up starts from 7th instalment, yearly from 13th.",
+   "value": 500,
+   "unit": "₹",
+   "source": "s13",
+   "locator": "Introduction of SIP Top-Up Facility",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f89",
+   "text": "SAI top-up terms: request at least 21 days before SIP date; top-up details cannot be modified (cancel and re-register); if SIP plus top-up exceeds the maximum amount in the debit mandate, the top-up is rejected and SIP continues at the last topped-up amount.",
+   "value": 21,
+   "unit": "days",
+   "source": "s13",
+   "locator": "SIP Top-Up terms",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f90",
+   "text": "SAI: AMC may take initial transaction processing time up to 21 calendar days; first I-SIP instalment falls on the SIP date after 21 calendar days from registration; investor may discontinue I-SIP at least 10 days before the next cycle date; URN to be registered with bank within 10 calendar days.",
+   "value": 21,
+   "unit": "calendar days",
+   "source": "s13",
+   "locator": "SIP / I-SIP terms",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f91",
+   "text": "SAI: SIP Pause facility (from December 01, 2025) lets an investor stop SIP temporarily for a specified number of instalments; SIP restarts automatically after the pause period.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "SIP Pause Facility",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f92",
+   "text": "SAI: by investing a fixed amount at regular intervals unitholders 'can take advantage of the benefits of Rupee Cost Averaging'; each SIP is treated as a subscription at the applicable NAV/load.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Systematic Investment Plan (SIP)",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f93",
+   "text": "Constantinides (1979), JFQA Vol. 14 No. 2, pp. 443-450, titled 'A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy'; its opening extract frames the 'widespread notion that dollar-cost averaging can help an investor minimize the risk' and quotes Malkiel that periodic equal investments 'can substantially reduce (but not avoid)' risk. Only the first-page extract could be read.",
+   "value": null,
+   "unit": null,
+   "source": "s18",
+   "locator": "first-page extract",
+   "as_of": "1979-06-01"
+  },
+  {
+   "id": "f94",
+   "text": "SEBI Common Advertisement Code circular dated December 18, 2026 applies to mutual funds/AMCs among others and comes into force with effect from April 08, 2027.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "paras 1, 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f95",
+   "text": "SEBI Board meeting of 22 December 2026 (PR No. 85/2026, 216th meeting): its decisions cover SME IPOs, use of issue proceeds, AIFs, FPIs, market infrastructure institutions, vaulting and other matters; no decision concerns SIPs (FinLit's check of the full release).",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "whole release",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f96",
+   "text": "SEBI Master Circular: voluntary lock-in/debit freeze facility for MF folios via MF Central in force from April 30, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 15.20.6",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f100",
+   "text": "SEBI Board meeting of 24 September 2026 (PR 59/2026): no decision concerning SIPs (FinLit's check of the full release).",
+   "value": null,
+   "unit": null,
+   "source": "s17",
+   "locator": "whole release",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f101",
+   "text": "Additional distribution commission (Master Circular para 11.6, from SEBI circular dated November 27, 2025) is paid only for (a) new individual investors (new PAN) from B-30 cities and (b) new women individual investors (new PAN) from both Top 30 and B-30 cities: for a SIP, 1% of the total investment in the first year, up to ₹2,000; for a lump sum, 1% of the first application up to ₹2,000 if the investor stays invested for one year; paid from the 2 basis points set apart for investor education, with claw back; no dual incentive for the same investor.",
+   "value": 2000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "paras 11.6.1-11.6.5, p.189-190",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f102",
+   "text": "SEBI Master Circular para 9.4.3(c): the cut-off timings for applicability of NAV apply to all schemes and plans except (i) international schemes and (ii) transactions in mutual fund units undertaken on a recognised stock exchange.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para 9.4.3(c), p.166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f103",
+   "text": "SEBI Master Circular para 17.4: AMCs must not permit third-party bank account payments, must accept payments only through modes with independent traceability of the end investor, and must credit pay-outs directly to the investor's registered and verified bank account; for mandates and systematic transactions, two-factor authentication applies only at registration (para 17.4.5).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "paras 17.4.1-17.4.5, p.267-268",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f104",
+   "text": "SEBI draft circular for public comments 'Enabling third party payments in Mutual Funds in certain scenarios', issued on May 20, 2026: proposes to let employers (listed and EPFO-registered companies, and AMCs) pay for employees' mutual fund investments through payroll deduction, to let AMCs pay distributors' trail commission in mutual fund units, and to facilitate donations to social causes through mutual funds; comments were due by June 10, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "paras B.1-2, C.1.1-C.1.2, C.3, D.2",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "f105",
+   "text": "No final circular on third-party payments in mutual funds appears on SEBI's circulars list as read by FinLit on 24 December 2026 (page covering October to December 2026); earlier pages of the list could not be opened.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "SEBI circulars list, read 2026-12-24",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f106",
+   "text": "SEBI consultation paper issued on February 05, 2026 proposes extending standing instructions for SWP/STP to mutual fund units held in demat form, in two phases (unit-based through depositories and stock exchanges, then amount-based through RTAs); comments were due by February 26, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "paras 1, 3.7, 4, 5.2",
+   "as_of": "2026-02-05"
+  },
+  {
+   "id": "f107",
+   "text": "Finance (No. 2) Act, 2024 s.31 proviso: the limit of one lakh twenty-five thousand rupees applies on the aggregate of the long-term capital gains taxed at 10% (transfers before 23 July 2024) and at 12.5% (transfers on or after 23 July 2024).",
+   "value": 125000,
+   "unit": "₹",
+   "source": "s10",
+   "locator": "s.31, p.28",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f108",
+   "text": "RBI E-mandate Framework 2026, para 11 (Repeal), item 7: circular CO.DPSS.POLC.No.S-882/02.14.003/2023-24 of December 12, 2023 stands repealed; its ₹1,00,000 limit for mutual fund subscriptions is carried in para 8.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "para 11 item 7; para 8",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f109",
+   "text": "FinLit's SIP calculator values each instalment as paid at the month's end unless the start is chosen (page checked against the live tool on 13 Dec 2026).",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "tool guide",
+   "as_of": "2026-12-13"
+  },
+  {
+   "id": "f97",
+   "text": "12% a year and 8% a year: assumptions chosen by FinLit for these examples, not forecasts. The SIP examples use the calculator's default convention: the annual rate divided by 12 (1% a month at 12%), instalment at the month's end, the rate held constant every month, which real markets never do; the lump sum comparisons compound at the same 1% a month.",
+   "value": 12,
+   "unit": "% a year (assumed)",
+   "source": "s19",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f98",
+   "text": "Assumed NAV paths chosen by FinLit for the example, not market data: ₹10,000 invested at each of five NAVs (100, 80, 50, 80, 100), (100, 125, 200, 125, 100), (100, 80, 50, 40, 25) and (100, 110, 120, 130, 140), against a lump sum of ₹50,000 at the first NAV of 100.",
+   "value": 50000,
+   "unit": "₹ (assumed)",
+   "source": "s19",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f99",
+   "text": "Assumed by FinLit for the examples: a SIP of ₹10,000 a month on the 5th of each month for 12 months from 5 January 2025, valued at ₹1,30,000 one month after the last instalment; and, for the tax example, a full redemption on 20 April 2026.",
+   "value": 130000,
+   "unit": "₹ (assumed)",
+   "source": "s19",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c_sebi_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 1000,
+    "navs": [
+     10,
+     10.5,
+     11,
+     9.5,
+     9,
+     11.5,
+     11,
+     10.5,
+     10,
+     9.5,
+     10,
+     9.5
+    ]
+   },
+   "result": 1186.15,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1,186.15",
+   "key": "units"
+  },
+  {
+   "id": "c_sebi_cost",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 1000,
+    "navs": [
+     10,
+     10.5,
+     11,
+     9.5,
+     9,
+     11.5,
+     11,
+     10.5,
+     10,
+     9.5,
+     10,
+     9.5
+    ]
+   },
+   "result": 10.1168,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "10.1168",
+   "key": "avg_cost"
+  },
+  {
+   "id": "c_sebi_nav",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 1000,
+    "navs": [
+     10,
+     10.5,
+     11,
+     9.5,
+     9,
+     11.5,
+     11,
+     10.5,
+     10,
+     9.5,
+     10,
+     9.5
+    ]
+   },
+   "result": 10.1667,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "10.1667",
+   "key": "avg_nav"
+  },
+  {
+   "id": "c_patha_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     80,
+     100
+    ]
+   },
+   "result": 650.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "650",
+   "key": "units"
+  },
+  {
+   "id": "c_patha_cost",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     80,
+     100
+    ]
+   },
+   "result": 76.92,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "76.92",
+   "key": "avg_cost"
+  },
+  {
+   "id": "c_patha_nav",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     80,
+     100
+    ]
+   },
+   "result": 82.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "82",
+   "key": "avg_nav"
+  },
+  {
+   "id": "c_pathb_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     125,
+     200,
+     125,
+     100
+    ]
+   },
+   "result": 410.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "410",
+   "key": "units"
+  },
+  {
+   "id": "c_pathb_cost",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     125,
+     200,
+     125,
+     100
+    ]
+   },
+   "result": 121.95,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "121.95",
+   "key": "avg_cost"
+  },
+  {
+   "id": "c_pathb_nav",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     125,
+     200,
+     125,
+     100
+    ]
+   },
+   "result": 130.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "130",
+   "key": "avg_nav"
+  },
+  {
+   "id": "c_pathc_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     40,
+     25
+    ]
+   },
+   "result": 1075.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "1,075",
+   "key": "units"
+  },
+  {
+   "id": "c_pathc_cost",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     40,
+     25
+    ]
+   },
+   "result": 46.51,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "46.51",
+   "key": "avg_cost"
+  },
+  {
+   "id": "c_pathc_nav",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     80,
+     50,
+     40,
+     25
+    ]
+   },
+   "result": 59.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "59",
+   "key": "avg_nav"
+  },
+  {
+   "id": "c_pathd_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     110,
+     120,
+     130,
+     140
+    ]
+   },
+   "result": 422.59,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "422.59",
+   "key": "units"
+  },
+  {
+   "id": "c_pathd_cost",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     110,
+     120,
+     130,
+     140
+    ]
+   },
+   "result": 118.32,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "118.32",
+   "key": "avg_cost"
+  },
+  {
+   "id": "c_pathd_nav",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 10000,
+    "navs": [
+     100,
+     110,
+     120,
+     130,
+     140
+    ]
+   },
+   "result": 120.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "120",
+   "key": "avg_nav"
+  },
+  {
+   "id": "c_ls_units",
+   "fn": "rupee_cost_average",
+   "args": {
+    "amount_each": 50000,
+    "navs": [
+     100
+    ]
+   },
+   "result": 500.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "500",
+   "key": "units"
+  },
+  {
+   "id": "c_patha_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 50000,
+    "end": 65000
+   },
+   "result": 0.3,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "30"
+  },
+  {
+   "id": "c_pathb_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 50000,
+    "end": 41000
+   },
+   "result": -0.18,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "18"
+  },
+  {
+   "id": "c_pathc_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 50000,
+    "end": 26875
+   },
+   "result": -0.4625,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "46.25"
+  },
+  {
+   "id": "c_pathc_ls_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 50000,
+    "end": 12500
+   },
+   "result": -0.75,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "75"
+  },
+  {
+   "id": "c_pathd_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 118.31685118789646,
+    "end": 140
+   },
+   "result": 0.1833,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "18.33"
+  },
+  {
+   "id": "c_pathd_ls_ret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 140
+   },
+   "result": 0.4,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "40"
+  },
+  {
+   "id": "c_fv180",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 180,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 4995802.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "49,95,802"
+  },
+  {
+   "id": "c_conv_start_m",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 180,
+    "at_start": true,
+    "compounding": "monthly"
+   },
+   "result": 5045760.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "50,45,760"
+  },
+  {
+   "id": "c_conv_end_e",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 180,
+    "at_start": false,
+    "compounding": "effective"
+   },
+   "result": 4714578.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "47,14,578"
+  },
+  {
+   "id": "c_conv_start_e",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 180,
+    "at_start": true,
+    "compounding": "effective"
+   },
+   "result": 4759314.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "47,59,314"
+  },
+  {
+   "id": "c_inv15",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 15
+   },
+   "result": 1800000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "18,00,000"
+  },
+  {
+   "id": "c_su15",
+   "fn": "step_up_sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "years": 15,
+    "step_up": 0.1,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 8597871.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "85,97,871"
+  },
+  {
+   "id": "c_inv_su15",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 15,
+    "step_up": 0.1
+   },
+   "result": 3812698.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "38,12,698"
+  },
+  {
+   "id": "c_fv12",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 12,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 126825.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,26,825"
+  },
+  {
+   "id": "c_ls1",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 120000,
+    "annual_rate": 0.01,
+    "years": 12
+   },
+   "result": 135219.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,35,219"
+  },
+  {
+   "id": "c_fv120",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 120,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 2300387.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "23,00,387"
+  },
+  {
+   "id": "c_ls10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 1200000,
+    "annual_rate": 0.01,
+    "years": 120
+   },
+   "result": 3960464.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "39,60,464"
+  },
+  {
+   "id": "c_fv240",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 9892554.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "98,92,554"
+  },
+  {
+   "id": "c_inv20",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20
+   },
+   "result": 2400000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "24,00,000"
+  },
+  {
+   "id": "c_su10",
+   "fn": "step_up_sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "years": 20,
+    "step_up": 0.1,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 19691798.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,96,91,798"
+  },
+  {
+   "id": "c_inv_su10",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20,
+    "step_up": 0.1
+   },
+   "result": 6873000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "68,73,000"
+  },
+  {
+   "id": "c_su5",
+   "fn": "step_up_sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.12,
+    "years": 20,
+    "step_up": 0.05,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 13601607.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,36,01,607"
+  },
+  {
+   "id": "c_inv_su5",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20,
+    "step_up": 0.05
+   },
+   "result": 3967914.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "39,67,914"
+  },
+  {
+   "id": "c_fv240_8",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.08,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 5890204.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "58,90,204"
+  },
+  {
+   "id": "c_su10_8",
+   "fn": "step_up_sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.08,
+    "years": 20,
+    "step_up": 0.1,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 13186998.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,31,86,998"
+  },
+  {
+   "id": "c_goal_flat",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 20250,
+    "annual_rate": 0.12,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 20032421.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,00,32,421"
+  },
+  {
+   "id": "c_goal_flat_inv",
+   "fn": "invested",
+   "args": {
+    "monthly": 20250,
+    "years": 20
+   },
+   "result": 4860000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "48,60,000"
+  },
+  {
+   "id": "c_goal_su",
+   "fn": "step_up_sip_fv",
+   "args": {
+    "monthly": 10200,
+    "annual_rate": 0.12,
+    "years": 20,
+    "step_up": 0.1,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 20085633.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,00,85,633"
+  },
+  {
+   "id": "c_goal_su_inv",
+   "fn": "invested",
+   "args": {
+    "monthly": 10200,
+    "years": 20,
+    "step_up": 0.1
+   },
+   "result": 7010460.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "70,10,460"
+  },
+  {
+   "id": "c_xirr",
+   "fn": "sip_xirr",
+   "args": {
+    "monthly": 10000,
+    "months": 12,
+    "final_value": 130000,
+    "start": "2025-01-05"
+   },
+   "result": 0.1567,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.67"
+  },
+  {
+   "id": "c_absret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 120000,
+    "end": 130000
+   },
+   "result": 0.0833,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.33"
+  },
+  {
+   "id": "c_stamp",
+   "fn": "units_bought",
+   "args": {
+    "amount": 10000,
+    "nav": 50,
+    "stamp_duty": 5e-05
+   },
+   "result": 199.99,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "199.99"
+  },
+  {
+   "id": "c_nostamp",
+   "fn": "units_bought",
+   "args": {
+    "amount": 10000,
+    "nav": 50
+   },
+   "result": 200.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "200"
+  },
+  {
+   "id": "c_nov_disc",
+   "fn": "ratio",
+   "args": {
+    "part": 50.87,
+    "whole": 49.62
+   },
+   "result": 1.025,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "102.5"
+  },
+  {
+   "id": "c_oct_disc",
+   "fn": "ratio",
+   "args": {
+    "part": 59.12,
+    "whole": 50.68
+   },
+   "result": 1.167,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "116.7"
+  },
+  {
+   "id": "c_fy26_disc",
+   "fn": "ratio",
+   "args": {
+    "part": 679.75,
+    "whole": 719.22
+   },
+   "result": 0.945,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "94.5"
+  },
+  {
+   "id": "c_fy25_disc",
+   "fn": "ratio",
+   "args": {
+    "part": 514.17,
+    "whole": 679.85
+   },
+   "result": 0.756,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "75.6"
+  },
+  {
+   "id": "c_sebi_ls_jan",
+   "fn": "units_bought",
+   "args": {
+    "amount": 12000,
+    "nav": 10
+   },
+   "result": 1200.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "1,200"
+  },
+  {
+   "id": "c_sebi_ls_may",
+   "fn": "units_bought",
+   "args": {
+    "amount": 12000,
+    "nav": 9
+   },
+   "result": 1333.3,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "1,333.3"
+  },
+  {
+   "id": "c_fy21",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100084,
+    "end": 96080
+   },
+   "result": -0.04,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.00"
+  },
+  {
+   "id": "c_cagr",
+   "fn": "cagr",
+   "args": {
+    "start": 43921,
+    "end": 349589,
+    "years": 9
+   },
+   "result": 0.2592,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "25.92"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Purchases in all schemes other than liquid/overnight get the closing NAV of the day funds are realised and available to the scheme (cut-off for funds credit 3:00 pm), irrespective of amount or application time; applies to SIP instalments too. The cut-off rules do not apply to international schemes or to transactions on a stock exchange (para 9.4.3(c)). Payments must come from the investor's own bank account (para 17.4). (Original circular 2020-09-17; its first implementation date not verified.)",
+   "instrument": "SEBI Master Circular for Mutual Funds dated 20 Mar 2026, para 9.4.2(e) and 9.4.3(a) row 4 (footnoted to SEBI/HO/IMD/DF2/CIR/2020/175 dated 17 Sep 2020)",
+   "effective": "2026-03-20",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "Liquid/overnight fund purchases: 1:30 pm cut-off with funds; NAV of the day immediately preceding the day of receipt (or of availability of funds).",
+   "instrument": "SEBI Master Circular 2026, para 9.4.3(a) rows 1-3",
+   "effective": "2026-03-20",
+   "source": "s1"
+  },
+  {
+   "id": "r3",
+   "rule": "Redemptions (non-liquid): up to 3:00 pm same-day NAV; after 3 pm or on non-business day, next business day NAV.",
+   "instrument": "SEBI Master Circular 2026, para 9.4.3(b)",
+   "effective": "2026-03-20",
+   "source": "s1"
+  },
+  {
+   "id": "r4",
+   "rule": "SIP auto-cancellation after 3 consecutive failed debits (daily/weekly/fortnightly/monthly) or 2 (bi-monthly/quarterly/longer), with investor intimation after the 1st failure and after cancellation; every SIP-registering platform and AMC/RTA websites must allow cancellation.",
+   "instrument": "SEBI letter SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1 dated 3 Jan 2024 (item 132 of compilation as on 20 Mar 2026)",
+   "effective": "2024-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r5",
+   "rule": "Investor-initiated (active) SIP cancellation to be processed within T+2 days (previously T+10 / 10 calendar days).",
+   "instrument": "SEBI letter dated 25 Oct 2024 to AMFI (item 166 of compilation)",
+   "effective": "2024-12-01",
+   "source": "s2"
+  },
+  {
+   "id": "r6",
+   "rule": "Small ticket 'Choti SIP' of ₹250: first-time MF investors, max three (one each in up to 3 AMCs) at intermediary concessional rates, Growth option, not in debt/sectoral/thematic/small-cap/mid-cap schemes, NACH or UPI AutoPay only, 60-instalment commitment with free exit (normal exit load), ₹500 distributor incentive after 24 instalments. (Note: framework issued; AMFI to issue guidelines; AMC roll-out dates vary, e.g. 2025-09-02 at one AMC.)",
+   "instrument": "SEBI letter SEBI/HO/IMD/PoD-1/OW/P/2025/5586/1 and SEBI circular SEBI/HO/IMD/PoD1/P/CIR/2025/21, both dated 20 Feb 2025",
+   "effective": "2025-02-20",
+   "source": "s2"
+  },
+  {
+   "id": "r7",
+   "rule": "Upfronting of trail commission allowed only for SIP inflows from new-to-industry investors (PAN), up to 1% a year in advance for up to 3 years, subject to conditions (SIP up to Rs 3,000). Additional commission of 1% of the first year's SIP (up to ₹2,000) only for new PANs from B-30 cities and new women investors (para 11.6).",
+   "instrument": "SEBI Master Circular 2026, para 11.5",
+   "effective": "2026-03-20",
+   "source": "s1"
+  },
+  {
+   "id": "r8",
+   "rule": "Recurring e-mandates (cards/PPI/UPI incl. UPI AutoPay): registration and first debit need AFA; later debits for mutual fund subscriptions need no AFA up to ₹1,00,000 per transaction (₹15,000 general); pre-debit notice at least 24 hours ahead; opt-out available; no charge to customer. (Note: consolidation; ₹1 lakh MF limit effective 2023-12-12.)",
+   "instrument": "RBI Digital Payments - E-mandate Framework, 2026 (RBI/DPSS/2026-27/396), paras 4-8, 10; it consolidates and repeals RBI circular S-882 dated 12 Dec 2023, which first set the ₹1 lakh limit for mutual fund subscriptions",
+   "effective": "2026-04-21",
+   "source": "s8"
+  },
+  {
+   "id": "r9",
+   "rule": "STCG on units of equity oriented funds (STT paid on sale), holding of 12 months or less: 20% (rate in force since 23 July 2024; in the Income-tax Act, 2025 from 1 April 2026).",
+   "instrument": "Income-tax Act, 2025 s.196 read with s.2(101); earlier Income-tax Act 1961 s.111A as amended by Finance (No.2) Act 2024 s.29",
+   "effective": "2026-04-01",
+   "source": "s9"
+  },
+  {
+   "id": "r10",
+   "rule": "LTCG on units of equity oriented funds (STT paid on transfer), holding more than 12 months: 12.5% on gains exceeding ₹1,25,000 a year, no indexation (rate in force since 23 July 2024; the ₹1.25 lakh limit applies to the year's aggregate; in the Income-tax Act, 2025 from 1 April 2026).",
+   "instrument": "Income-tax Act, 2025 s.198; earlier 1961 Act s.112A as amended by Finance (No.2) Act 2024 s.31",
+   "effective": "2026-04-01",
+   "source": "s9"
+  },
+  {
+   "id": "r11",
+   "rule": "Each SIP instalment is a separate acquisition; for depository-held securities, cost and holding period are determined first-in-first-out; AMCs process redemptions FIFO (per SIDs), so exit load and short/long-term status are judged per instalment.",
+   "instrument": "Income-tax Act, 2025 s.67(7)(c) and s.2(101); SID load structure (example s14)",
+   "effective": "2026-04-01",
+   "source": "s9"
+  },
+  {
+   "id": "r12",
+   "rule": "Units of a Specified Mutual Fund (more than 65% in debt/money market) acquired on or after 1 Apr 2023: gains taxed as short-term at slab rates regardless of holding period.",
+   "instrument": "Income-tax Act, 2025 s.76",
+   "effective": "2026-04-01",
+   "source": "s9"
+  },
+  {
+   "id": "r13",
+   "rule": "Stamp duty of 0.005% on issue of securities other than debentures, which applies to mutual fund unit allotments on purchases (lump sum, each SIP instalment, STP, switch-in, IDCW reinvestment); units allotted are reduced accordingly.",
+   "instrument": "Indian Stamp Act 1899 Schedule I Article 56A(a), inserted by the Finance Act, 2019 (No. 7 of 2019), s.21; in force from 1 July 2020 per the Department of Revenue notifications S.O.1226(E)/G.S.R.226(E) of 30 Mar 2020 as cited in the fund house SAI (notification not read by FinLit)",
+   "effective": "2020-07-01",
+   "source": "s12"
+  },
+  {
+   "id": "r14",
+   "rule": "Investments (including SIP) up to ₹50,000 per investor per mutual fund per financial year allowed without PAN (PEKRN/Micro SIP), KYC still mandatory. (Note: date given in SAI for micro investment exemption.)",
+   "instrument": "Micro investment exemption as stated in the TRUST Mutual Fund SAI ('With effect from October 30, 2012') and in SEBI's letter on Choti SIP (item 174.7(b))",
+   "effective": "2012-10-30",
+   "source": "s13"
+  },
+  {
+   "id": "r15",
+   "rule": "Maximum exit load on mutual fund schemes capped at 3% (reduced from 5%), credited back to the scheme.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026 (as described in SEBI Annual Report 2025-26)",
+   "effective": "2026-04-01",
+   "source": "s6"
+  },
+  {
+   "id": "r16",
+   "rule": "SEBI (Mutual Funds) Regulations, 2026 replace the 1996 Regulations; Master Circular dated 20 Mar 2026 is the current consolidated circular.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026; Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "effective": "2026-04-01",
+   "source": "s1"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Common Advertisement Code for specified SEBI regulated entities including mutual funds/AMCs (would govern MF/SIP advertising alongside Chapter 14 of the MF Master Circular)",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "s15"
+  },
+  {
+   "id": "a2",
+   "change": "Third-party payments in mutual funds: employers' consolidated payments for employees' mutual fund investments through salary deduction, trail commission paid to distributors in MF units, donations through MFs (draft circular)",
+   "stage": "consultation paper (comments closed 10 Jun 2026; no final circular found by FinLit)",
+   "announced": "2026-05-20",
+   "expected": "not announced",
+   "source": "s20"
+  },
+  {
+   "id": "a3",
+   "change": "Standing instructions for SWP/STP extended to MF units held in demat form, in two phases",
+   "stage": "consultation paper (comments closed 26 Feb 2026; no final circular found by FinLit)",
+   "announced": "2026-02-05",
+   "expected": "not announced",
+   "source": "s21"
+  },
+  {
+   "id": "a4",
+   "change": "No SIP decision in the SEBI board meetings of 24 Sep 2026 and 22 Dec 2026",
+   "stage": "none found",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s16"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How much will a ₹10,000 monthly SIP grow to in 15 years at 12% a year?",
+   "bank_ids": [
+    "MFD-21"
+   ]
+  },
+  {
+   "q": "SIP or lump sum: which works better when markets are high?",
+   "bank_ids": [
+    "MFD-22"
+   ]
+  },
+  {
+   "q": "How much has to be saved each month to reach ₹2 crore in 20 years?",
+   "bank_ids": [
+    "PFT-02"
+   ]
+  },
+  {
+   "q": "How many SIP accounts are active, and what is the monthly SIP flow?",
+   "bank_ids": [
+    "MFD-29",
+    "MKT-19"
+   ]
+  },
+  {
+   "q": "How does a step-up SIP change the result for a goal 15 years away, such as a child's education?",
+   "bank_ids": [
+    "PFT-04"
+   ]
+  },
+  {
+   "q": "What happens to returns if an investor misses the market's best days?",
+   "bank_ids": [
+    "PRT-17"
+   ]
+  },
+  {
+   "q": "Does rupee-cost averaging guarantee a profit?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which NAV does a SIP instalment get, and when is a SIP cancelled?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is each SIP instalment taxed on redemption?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/sip-calculator",
+   "/learn/economy/mutual-fund-and-sip-flows",
+   "/learn/tools/sip-pulse",
+   "/learn/economy/xirr-return-on-dated-cash-flows",
+   "/learn/economy/missing-the-markets-best-days",
+   "/learn/economy/recovering-from-a-loss"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A Systematic Investment Plan is not a fund"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 2: the debit and the NAV"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Step-up or top-up SIP."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Average cost per unit is the total rupees invested divided by the units held"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI/HO/OW/IMD/IMD-SEC1/P/2024/270/1"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "takes effect on 8 April 2027"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "every instalment carries its own purchase price and its own twelve-month clock"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "dollar-cost averaging"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "SIP flows through the 2020 COVID market fall"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For the industry, SIP money is steady."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "No profit is assured."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The discontinued-to-new gap."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "SIP pulse tracker"
+  }
+ },
+ "glossary": {
+  "SIP": "A standing instruction that invests a fixed amount in a mutual fund scheme at fixed intervals.",
+  "Lump sum": "A single purchase of units with the whole amount on one day.",
+  "Step-up SIP": "A SIP whose instalment rises by a fixed sum or a percentage at set intervals; fund houses call it a top-up.",
+  "Rupee-cost averaging": "Investing equal rupee amounts at varying NAVs, so the average cost per unit is the harmonic mean of the NAVs.",
+  "Average cost per unit": "Total rupees invested divided by the units held.",
+  "Cut-off time": "The time by which money must be usable by the scheme to receive that day's NAV.",
+  "Mandate": "A standing permission to a bank to debit set amounts on set dates, by NACH, card or UPI.",
+  "Chhoti SIP": "SEBI's small-ticket SIP for first-time investors, at one instalment amount set by the framework.",
+  "FIFO": "First in, first out: the oldest units are redeemed first, which fixes each lot's cost and holding period.",
+  "XIRR": "The yearly rate that makes a set of dated cash flows net to zero."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 21,
+  "calcs_recomputed": 57,
+  "findings": 18,
+  "fixed": 18,
+  "notes": 17,
+  "notes_open": [
+   "F26: the step-up and lump-sum illustrations stay short and link the calculator",
+   "NPCI's UPI fee on one-time purchases (from 15 Oct 2026) not verified: npci.org.in refused"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's SIP page and monthly note each month; re-read SEBI circulars, letters and board decisions on SIPs, RBI e-mandate directions and the capital gains sections each quarter and after each Union Budget.",
+  "every": "month",
+  "next_review": "2027-01-31",
+  "watch": [
+   "AMFI SIP page (new, discontinued and contributing SIP accounts)",
+   "AMFI monthly note",
+   "SEBI board meeting releases and circulars on SIPs",
+   "SEBI Common Advertisement Code (in force 8 April 2027)",
+   "RBI e-mandate directions",
+   "Union Budget 2027 capital gains proposals"
+  ]
+ }
+}
