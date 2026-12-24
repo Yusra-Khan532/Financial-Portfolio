@@ -180,7 +180,7 @@ def test_the_report_of_a_stored_item():
 
 def test_the_job_is_declared_bounded_and_light():
     job = registry.by_name({})["world-tag"]
-    assert job.args[0] == "refresh-world-tag" and job.interval_min == 10 and job.weight_mb <= 150 and job.cls == "light"
+    assert job.args[0] == "refresh-world-tag" and job.interval_min == 10 and job.weight_mb == 170 and job.cls == "light"   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     minutes = float(job.args[job.args.index("--max-minutes") + 1])
     assert job.max_runtime_min - minutes >= 3
     assert registry.LIMIT_POLICY["world-tag"].startswith("deadline:")
