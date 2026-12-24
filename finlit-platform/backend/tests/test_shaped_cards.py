@@ -305,7 +305,9 @@ def test_on_two_terms_side_by_side_explain_and_keep_their_table(on):
     _explains(c, "What is the difference between direct and regular plans?")
     lines = c["text"].split("\n")
     assert lines[0].startswith("Direct plan: The version of a mutual fund you buy straight from the fund house") and lines[0].endswith("[FinLit Glossary]")
+    assert "; Regular plan: " in lines[0] and len(lines[0].split()) <= 45                       # a short, direct lead: each one's first clause
     assert lines[1] == "| | Direct plan | Regular plan |" and lines[2] == "|---|---|---|"            # the side-by-side table stays, under the lead
+    assert lines[3].startswith("| What it is |") and "Why it matters" not in c["text"].split("1. What it means")[0]   # said once, in the parts
     assert c["followups"] == ["What is direct plan?", "What is regular plan?"]
     assert all(cards.define_term(q) for q in c["followups"])
     from finlit.ask import explainsgrade as G

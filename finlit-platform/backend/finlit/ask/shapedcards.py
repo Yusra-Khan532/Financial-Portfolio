@@ -373,19 +373,48 @@ def ipo_parts(rows: List[Dict[str, Any]], lines: List[str], sector: str, span: s
 
 
 # ------------------------------------------------------------------------------------------------ two Glossary entries side by side
+def _clause(text: str, most: int = 16) -> str:
+    """The first clause of a meaning, for a short lead: up to its first comma or semicolon once 6 words are in, else its first `most` words."""
+    words = " ".join(str(text or "").split()).split(" ")
+    depth = 0
+    for i, w in enumerate(words[:most]):
+        depth += w.count("(") - w.count(")")
+        if depth > 0:
+            continue                                             # never cut inside a parenthesis ("(one month, one year)")
+        if w.endswith(".") and not re.search(r"\d\.$|\b[A-Z]\.$", w):
+            return " ".join(words[:i + 1]).rstrip(".")          # the first sentence ends first
+        if i >= 5 and w.endswith((",", ";")):
+            return " ".join(words[:i + 1]).rstrip(",;")
+    cut = words[:most]
+    while cut and sum(x.count("(") - x.count(")") for x in cut) > 0:
+        cut = cut[:-1]                                           # no open parenthesis left at the end
+    return " ".join(cut).rstrip(",;.")
+
+
+def _lower_name(term: str) -> str:
+    """A term in the middle of a sentence: "backwardation", but "SME IPO" and "NRO account" keep their capitals."""
+    t = (term or "").strip()
+    return t[0].lower() + t[1:] if len(t) > 1 and t[0].isupper() and t[1].islower() else t
+
+
 def terms_parts(ts: List[Dict[str, Any]], table: List[str], source: str, first: Any) -> Optional[A.Parts]:
-    """Two Glossary entries compared as Parts: the lead says each in one sentence (its meaning's first sentence); the side-by-side table
-    follows it; "What it means" is why each matters; Context is how each is read; the follow-ups ask for each one alone. Two entries only:
-    three or four stay as today's table."""
+    """Two Glossary entries compared as Parts: the lead sets each one's first clause side by side (a short, direct line); the table keeps what
+    each is (and the formula); "What it means" is why each matters; Context is how each is read; the follow-ups ask for each one alone. Two
+    entries only: three or four stay as today's table. The table loses its why and how rows, which the parts now say once."""
     if len(ts) != 2 or not all(t.get("meaning") for t in ts):
         return None
     a, b = ts
     na, nb = str(a.get("term") or ""), str(b.get("term") or "")
     src = f"[{source}]"
-    lead = f"{na}: {first(str(a['meaning']), 1)} {nb}: {first(str(b['meaning']), 1)} {src}"
-    meaning = [f"{n}: {' '.join(str(t['why']).split())}" for n, t in ((na, a), (nb, b)) if t.get("why")]
-    context = [f"{n}, how it is read: {' '.join(str(t['how']).split())} [{source}: {n}]" for n, t in ((na, a), (nb, b)) if t.get("how")]
-    return A.Parts(lead=lead, table=table, meaning=meaning, context=context,
+    def says(name: str, meaning: str) -> str:              # "Contango is a futures market in which ..." (a sentence, never a "Term:" label)
+        c = _clause(meaning)
+        c = c[0].lower() + c[1:] if c.split(" ")[0] in ("A", "An", "The") else c
+        return f"{name} is {c}" if c.split(" ")[0].lower() in ("a", "an", "the") else f"{name}: {c}"
+    lead = f"{says(na, str(a['meaning']))}, while {says(_lower_name(nb), str(b['meaning']))}. {src}"
+    keep = [x for x in table if x.startswith(("| |", "|---", "| What it is |", "| Formula |"))]
+    meaning = [f"{n}: {first(str(t['why']), 1)}" for n, t in ((na, a), (nb, b)) if t.get("why")]          # one sentence each: a brief answer
+    context = [f"{n}, how it is read: {first(str(t['how']), 1)} [{source}: {n}]" for n, t in ((na, a), (nb, b)) if t.get("how")]
+    return A.Parts(lead=lead, table=keep, meaning=meaning, context=context,
                    missing=({} if meaning else {"meaning": "No note on why they matter is held for these terms."}) |
                            ({} if context else {"context": "No worked reading is held for these terms."}),
                    followups=[f"What is {_named(na)}?", f"What is {_named(nb)}?"])
