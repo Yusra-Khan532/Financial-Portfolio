@@ -1582,6 +1582,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    sub.add_parser("index-history", help="#899 CMD-10: each index's long price history from the capture's stored answers into index_levels (finlit/index_history.py); database only")
     p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
                           "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
     p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
@@ -3150,6 +3151,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await kpiesg.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "index-history":
+            from .index_history import load_from_capture
+            from .mf import record_run
+            try:
+                res = await load_from_capture(store)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, res)
