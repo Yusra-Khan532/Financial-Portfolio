@@ -328,6 +328,10 @@ class Job:
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
     # aside like any job with no promise (supervisor._idle_running), and continues once that job has started.
     progress_key: Optional[str] = None
+    # 23 Dec 2026 (for #899): a real-size peak measured on the server that the recent runs may not show (sectors: a full folder took 364 MB,
+    # docs/SECTORS.md; lab-rsi: 287 MB on 11 Dec). Once a job's weight comes from its own runs (resources.WEIGHT_TRUST_RUNS), it never goes below
+    # this. Never above weight_mb.
+    peak_floor_mb: Optional[int] = None
 
     def priority_at(self, now: datetime) -> int:
         """The priority the supervisor orders by at `now`: the raised one until its end, then `priority`. Pure: tested."""
@@ -569,7 +573,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
         # weight_mb 320 (was 90): the server measured a peak of about 287 MB on 11 Dec 2026 (job_runs.peak_rss_mb), plus 10% for the sampling gap
-        Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=320, honours_pause=False, stall_min=9,
+        Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=320, peak_floor_mb=287, honours_pause=False, stall_min=9,
             interval_min=15, interval_market=True, daily_at=(15, 45), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab RSI heatmap: RSI(14) of every F&O stock on 5-minute, 15-minute, hourly and daily bars, every 15 minutes in market hours plus a closing pass (docs/TRADING-LAB.md)"),
@@ -652,7 +656,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # lowest) it waited behind them all: on the first weekday morning, 8 Dec, a deploy hold had pushed the night's jobs back, nine long jobs were queued
         # ahead of it at 05:00 and its 07:30 last start would have passed, leaving the board on Friday's close all day. Weekday nights are untouched (it may
         # start only from 03:30) and on weekend nights it has the lane first anyway (first_in).
-        Job("sectors", ("refresh-sectors",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
+        Job("sectors", ("refresh-sectors",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, peak_floor_mb=364, stall_min=45, prerequisites=("technicals",), resumable=True,
             windows=(W("NIGHT", 0), W("MORNING", 0)), time_rule=SECTOR_HOURS, first_in=WEEKEND_NIGHTS, sla=Sla("session", 16), owns=("sectors",), catchup=False,
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
             gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
@@ -823,7 +827,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # task #759 (FinLit AI plan B1): FinLit's own vectors, made on our own server by the image's bge-small model (no outside service). Bulk, in
         # the night shift only, under the memory gate (measured 18 Dec 2026: 121 MB loaded, 312 MB at the peak in batches of 4), and a run stops by
         # itself when the host's free memory falls below OWN_EMBED_MIN_FREE_MB (the website comes first); resumable, the next night continues
-        Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=350,
+        Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=350, peak_floor_mb=312,
             stall_min=20, windows=(W("NIGHT", 0),), sla=Sla("none"), resumable=True, catchup=False, max_attempts=5, probe="own-embed", min_gap_min=30,
             what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn piece (task #760: the sections cut at their sub-"
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "

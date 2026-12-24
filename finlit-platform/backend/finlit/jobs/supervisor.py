@@ -861,8 +861,11 @@ class Supervisor:
         10%, never a guess; before it has three, its own hard limit max_runtime_min) ends before that wait would end; and its weight fits in the
         memory free now. It never shortens the run-alone job's wait
         or its memory, and nothing it would not do anyway is skipped."""
-        if job.cls != "light":
-            return " (only light jobs go in the gap)"
+        # 23 Dec 2026 (for #899, the coordinator: a 650 MB claim waiting on sectors held back every job, letIn []): any job but a bulk one (bulk
+        # jobs run one at a time anyway) goes in the gap on the same terms as a light one: it fits the memory free now and is done before the
+        # run-alone job's wait would end, so that wait is never made longer
+        if job.cls == "bulk":
+            return " (bulk jobs never go in the gap)"
         since = self._alone_since.get(plan.alone or "")
         if since is None:
             # 22 Dec 2026 (for #899, the coordinator from the live table at 07:30 UTC: market-mood, 520 MB, waited for technicals to finish, and
@@ -961,7 +964,7 @@ class Supervisor:
             log.warning("job weights not recalibrated (%s); the last ones stay in use", type(exc).__name__)
             return
         cap = self.capacity_mb()
-        self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap)
+        self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap, floors={n: j.peak_floor_mb for n, j in self.jobs.items()})
         fetch_d = getattr(self.state, "recent_durations", None)
         if fetch_d is not None:
             try:
