@@ -9,6 +9,8 @@ The company list is the website's own search index (the same names and symbols a
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import re
 import time
 from typing import Dict, List, Optional, Tuple, Sequence
@@ -165,6 +167,27 @@ async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
     names, symbols = index_from(idx.get("rows") or [])
     _cache.update(at=time.monotonic(), names=names, symbols=symbols, codes=codes_from(idx.get("rows") or []))
     return names, symbols
+
+
+async def ensure(pool, seconds: float = 2.0) -> bool:
+    """FinLit's company-name index loaded in this process, for a grader that judges a Glossary definition (service.reads_like_advice with a
+    glossary_term; B3's read of #2540: a grading process that never answered, check.run's or a regrade hours later, had no list, so the
+    definition scored as advice). Read from the companies table within `seconds`; only the names are filled (load() still refreshes the rest).
+    True when an index is there. Never raises."""
+    if _cache.get("names"):
+        return True
+    try:
+        async def read():
+            async with pool.acquire() as conn:
+                return await conn.fetch("SELECT symbol, name FROM companies")
+        rows = await asyncio.wait_for(read(), timeout=seconds)
+        names, symbols = index_from([[r["symbol"], r["name"]] for r in rows])
+        if names:
+            _cache.update(names=names, symbols=symbols)
+        return bool(names)
+    except Exception:
+        logging.getLogger("finlit.ask.companies").warning("ask companies: the company list was not read for grading", exc_info=True)
+        return False
 
 
 def codes_from(rows: List[list]) -> Dict[str, Tuple[str, str]]:

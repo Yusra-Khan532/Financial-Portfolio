@@ -366,7 +366,7 @@ _PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\brupees?\b|\b\d{1,3}(?:,\
 
 def glossary_term_of(done: Optional[Dict[str, Any]]) -> Optional[str]:
     """The DEFINE_ONLY term an answer's done says its Glossary definition card was for ({"card": "define", "cardTerm": ...}), else None."""
-    if not isinstance(done, dict) or done.get("card") != "define":
+    if not isinstance(done, dict) or (done.get("card") or done.get("cardKind")) != "define":     # a live done, or the checks kept from it
         return None
     term = str(done.get("cardTerm") or "").strip()
     return term if term.lower() in DEFINE_ONLY else None

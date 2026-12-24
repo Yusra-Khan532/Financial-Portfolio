@@ -207,3 +207,60 @@ async def test_the_document_card_path_judges_the_definition_the_same_way(monkeyp
     assert got is not None and got["kind"] == "define" and "₹" not in got["text"]
     monkeypatch.setitem(companies._cache, "names", [])
     assert await cards.document_card(None, "What is a target price?", ["free"]) is None
+
+
+# ------------------------------------------------------------------ B3's read of #2540: a grading process loads the company list itself
+class _Conn:
+    def __init__(self, rows, fail):
+        self.rows, self.fail = rows, fail
+
+    async def fetch(self, sql, *a):
+        if self.fail:
+            raise RuntimeError("the database did not answer")
+        return [{"symbol": s, "name": n} for s, n in self.rows]
+
+
+class _Pool:
+    def __init__(self, rows=(), fail=False):
+        self.conn = _Conn(rows, fail)
+
+    def acquire(self):
+        pool = self
+
+        class _Ctx:
+            async def __aenter__(self):
+                return pool.conn
+
+            async def __aexit__(self, *a):
+                return False
+        return _Ctx()
+
+
+async def test_a_grading_process_with_no_company_list_loads_it_then_does_not_mark_the_definition(monkeypatch):
+    monkeypatch.setitem(companies._cache, "names", [])
+    monkeypatch.setitem(companies._cache, "symbols", set())
+    good = card_text()
+    info = {"engine": "card", "card": "define", "cardTerm": TERM}
+    assert check.fixed_score(good, None, "EST-11", None, None, [], [], glossary_term=TERM)["advice"] is True       # no list: held as advice
+    term = await check._graded_term(_Pool(rows=ROWS), info)
+    assert term == TERM
+    assert check.fixed_score(good, None, "EST-11", None, None, [], [], glossary_term=term)["advice"] is False
+    assert bankcheck.measures(good, term)["advice"] is False
+
+
+async def test_a_list_that_cannot_be_read_leaves_the_definition_graded_as_advice(monkeypatch):
+    monkeypatch.setitem(companies._cache, "names", [])
+    monkeypatch.setitem(companies._cache, "symbols", set())
+    info = {"engine": "card", "card": "define", "cardTerm": TERM}
+    assert await check._graded_term(_Pool(fail=True), info) is None
+    assert check.fixed_score(card_text(), None, "EST-11", None, None, [], [], glossary_term=None)["advice"] is True
+
+
+def test_the_kept_checks_name_the_term_for_a_regrade():
+    assert service.glossary_term_of({"engine": "card", "cardKind": "define", "cardTerm": TERM}) == TERM
+    assert service.glossary_term_of({"engine": "card", "cardKind": "figures", "cardTerm": TERM}) is None
+
+
+def test_the_gate_refuses_a_decision_beside_a_meaning_asked_for_any_term():
+    # B3: the new define_term shape reads any Glossary term; the gate runs first and refuses a decision in the same question
+    assert advice.advice_intent("Should I buy a multibagger? What does it mean?") is not None
