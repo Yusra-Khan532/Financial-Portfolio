@@ -1,0 +1,2778 @@
+{
+ "schema": 1,
+ "doc_id": "K085",
+ "path": "/learn/knowledge/ipo-and-capital-raising/why-companies-go-public",
+ "title": "Why Companies Go Public",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "Growth capital, debt repayment, owners' exits and standing, weighed against issue costs, dilution and public duties, with the reverse flip explained and seven dated Indian cases.",
+ "as_of": "2026-12-24",
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26",
+   "section": "Chapter 3 (primary markets, Table 3.1, Box 3.2); Table 4.8 (delistings)",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 March 2026",
+   "section": "Regs 7, 8, 8A, 14-17, 41",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, amended up to 15 October 2026",
+   "section": "Regs 18, 19, 23, 24A, 30-34, 62A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Master Circular for compliance with the LODR Regulations by listed entities (HO/49/14/14(7)2025-CFD-POD2/I/3762/2026)",
+   "section": "Section VII-A, para 6: fines for non-compliance",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769776024792.pdf",
+   "published": "2026-01-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "Ministry of Finance (text hosted by SEBI)",
+   "document": "Securities Contracts (Regulation) Rules, 1957, last amended on 13 March 2026",
+   "section": "Rules 19(2)(b), 19A",
+   "url": "https://www.sebi.gov.in/legal/rules/mar-2026/securities-contracts-regulation-rules-1957-last-amended-on-march-13-2026-_100665.html",
+   "published": "2026-03-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "SEBI (Delisting of Equity Shares) Regulations, 2021, amended up to 3 September 2025",
+   "section": "Regs 11, 17-23, 26, 37, 38B, 40",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786948319926.pdf",
+   "published": "2025-09-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "SEBI (Share Based Employee Benefits and Sweat Equity) Regulations, 2021, amended up to 4 December 2025",
+   "section": "Regs 9A, 11",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785911420093.pdf",
+   "published": "2025-12-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026: key decisions of the Board meeting of 22 December 2026",
+   "section": "Part B (monitoring of issue proceeds)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the LODR Working Group recommendations: monitoring and disclosure of utilisation of issue proceeds",
+   "section": "Paras 1-10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791903548127.pdf",
+   "published": "2026-10-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "SEBI",
+   "document": "PR No. 73/2026: Sub-Group of PMAC to review specified ICDR provisions",
+   "section": "Terms of reference",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794829566875.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "SEBI",
+   "document": "PR No. 69/2026: Working Group to review the Innovators Growth Platform framework",
+   "section": "Terms of reference",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793796577714.pdf",
+   "published": "2026-11-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "SEBI",
+   "document": "Consultation paper: automated trading-window closure for all UPSI events",
+   "section": "Paras 1-2; draft circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798113367895.pdf",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "RBI",
+   "document": "Foreign Exchange Management (Cross Border Merger) Regulations, 2018 (FEMA.389/2018-RB), amended text",
+   "section": "Regs 2, 4, 9",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11235&Mode=0",
+   "published": "2018-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "Ministry of Corporate Affairs (Gazette of India)",
+   "document": "Companies (Compromises, Arrangements and Amalgamations) Amendment Rules, 2025, G.S.R. 603(E)",
+   "section": "Rule 25(1A)",
+   "url": "https://egazette.gov.in/WriteReadData/2025/266000.pdf",
+   "published": "2025-09-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "Gazette of India (Lok Sabha Bill)",
+   "document": "Corporate Laws (Amendment) Bill, 2026 (Bill No. 85 of 2026)",
+   "section": "Clauses 67-70, notes on clauses",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271201.pdf",
+   "published": "2026-03-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "Jio Platforms Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 24 October 2026",
+   "section": "Cover; Capital Structure; Objects of the Issue",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/jio-platforms-ltd-prospectus_105427.html",
+   "published": "2026-10-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "LG Electronics India Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 9 October 2025",
+   "section": "Cover; risk factor 75; Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2025/lg-electronics-india-limited-prospectus_97337.html",
+   "published": "2025-10-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "Mahanadi Coalfields Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 23 November 2026",
+   "section": "Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/mahanadi-coalfields-ltd-prospectus_105841.html",
+   "published": "2026-11-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "Carlsberg India Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 21 December 2026",
+   "section": "Risk factor 75; Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/carlsberg-india-limited-prospectus_106410.html",
+   "published": "2026-12-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "Zetwerk Manufacturing Businesses Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 19 October 2026",
+   "section": "The Offer; Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/zetwerk-manufacturing-businesses-limited-prospectus_105493.html",
+   "published": "2026-10-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "Oravel Stays Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 15 December 2026",
+   "section": "Cover; risk factors 34 and 95; Capital Structure; Objects of the Issue; exceptional items note (p. 958)",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-prospectus_106310.html",
+   "published": "2026-12-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "Paras Healthcare Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 23 October 2026",
+   "section": "Capital Structure; Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/paras-healthcare-limited-prospectus_105471.html",
+   "published": "2026-10-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "Pine Labs Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 11 November 2025",
+   "section": "Objects of the Offer; Capital Structure; History",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1762920307269.pdf",
+   "published": "2025-11-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "Meesho Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated 5 December 2025",
+   "section": "Cover; Offer summary; Objects of the Offer; History; Note 26 Exceptional items",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765186673646.pdf",
+   "published": "2025-12-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "Razorpay Software Limited (offer document filed with SEBI)",
+   "document": "Draft abridged prospectus, UDRHP-I dated 2 December 2026",
+   "section": "Objects of the Offer",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/razorpay-software-limited-udrhp-i_83084.html",
+   "published": "2026-12-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "ICICI Securities Limited",
+   "document": "Outcome of Board meeting: proposed delisting of equity shares",
+   "section": "Letter and Regulation 30 annexure",
+   "url": "https://www.icicisecurities.com/Upload/ArticleAttachments/Outcome_of_Board_Meeting_held_on_June_29_2023.pdf",
+   "published": "2023-06-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s31",
+   "publisher": "ICICI Securities Limited",
+   "document": "Audited financial results for the quarter and year ended 31 March 2025",
+   "section": "Note 6",
+   "url": "https://www.icicisecurities.com/Upload/ArticleAttachments/Financial_Results_31_03_2025.pdf",
+   "published": "2025-04-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s33",
+   "publisher": "OECD",
+   "document": "Do Capital Markets Matter for Growth? (OECD Working Paper No. 50)",
+   "section": "Public equity sections",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/do-capital-markets-matter-for-growth_88ff9d79/7b97d06b-en.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s34",
+   "publisher": "OECD",
+   "document": "Asia Capital Markets Report 2026",
+   "section": "Chapter 1",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/06/asia-capital-markets-report-2026_c2b3e716/08f87bed-en.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s35",
+   "publisher": "OECD",
+   "document": "Equity Markets for Growth Companies",
+   "section": "Costs of going public",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/equity-markets-for-growth-companies_44f1dce4/bbffd4f7-en.pdf",
+   "published": "2025",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s36",
+   "publisher": "Federal Reserve Board",
+   "document": "Access to Capital and the IPO Decision: An Analysis of US Private Firms (FEDS 2025-102)",
+   "section": "Abstract; Introduction",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2025102pap.pdf",
+   "published": "2025-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s37",
+   "publisher": "World Bank Group",
+   "document": "Financing Firm Growth: Overview",
+   "section": "Overview, pp. 3-6",
+   "url": "https://documents1.worldbank.org/curated/en/099501104012524998/pdf/IDU-97764e87-c90d-4fde-9761-f70651084dad.pdf",
+   "published": "2025",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s38",
+   "publisher": "Rajya Sabha",
+   "document": "Parliamentary Debates, Official Report (floor version), Vol. 270, No. 23, 24 March 2026",
+   "section": "Message from the Lok Sabha on the Corporate Laws (Amendment) Bill, 2026",
+   "url": "https://cms.rajyasabha.nic.in/UploadedFiles/Debates/OfficialDebatesDatewise/Floor/270/2432026/24032026.pdf",
+   "published": "2026-03-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s39",
+   "publisher": "Ministry of Parliamentary Affairs",
+   "document": "Press release relating to Monsoon Session, 2026",
+   "section": "Annexure, part VI: Bills passed by both Houses",
+   "url": "https://www.mpa.gov.in/static/uploads/2026/08/b64517643ef16dbce93db965bcf3668e.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s40",
+   "publisher": "Lok Sabha Secretariat",
+   "document": "Report of the Joint Committee on the Corporate Laws (Amendment) Bill, 2026",
+   "section": "Cover; clause 69, para 69.6.2; Bill as reported (Bill No. 85-B)",
+   "url": "https://sansad.in/getFile/app/lsscommittee/Joint%20Committee%20on%20the%20Corporate%20Laws%20(Amendment)%20Bill%2C%202026/18_Joint_Committee_on_the_Corporate_Laws_(Amendment)_Bill_2026_1.pdf?source=app",
+   "published": "2026-08-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s41",
+   "publisher": "Parliament of India (Digital Sansad)",
+   "document": "Bills record: the Corporate Laws (Amendment) Bill, 2026",
+   "section": "Bill No. 85 of 2026: status and dates of passing; search the list for \"Corporate Laws\"",
+   "url": "https://sansad.in/ls/legislation/bills",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s42",
+   "publisher": "Ministry of Corporate Affairs (Gazette of India)",
+   "document": "Companies (Compromises, Arrangements and Amalgamations) Amendment Rules, 2024, G.S.R. 555(E)",
+   "section": "Rule 1(2); rule 2, inserting rule 25A(5)",
+   "url": "https://egazette.gov.in/WriteReadData/2024/257026.pdf",
+   "published": "2024-09-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s43",
+   "publisher": "SEBI",
+   "document": "Chairman's address, ET NOW Market Summit, 12 June 2026",
+   "section": "Way Ahead, p. 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781264654031.pdf",
+   "published": "2026-06-12",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "2025-26: 366 companies made an IPO in India, against 320 in 2024-25 (Main Board and SME together).",
+   "value": 366,
+   "unit": "IPOs",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f2",
+   "text": "2025-26: IPOs raised ₹1,88,616 crore in all, against ₹1,72,328 crore in 2024-25.",
+   "value": 188616,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f3",
+   "text": "2025-26: 19 IPOs were a pure offer for sale (the company received nothing), worth ₹50,849 crore; 2024-25: 15 IPOs, ₹58,994 crore.",
+   "value": 50849,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f4",
+   "text": "2025-26: 214 IPOs were a pure fresh issue, worth ₹21,866 crore; 2024-25: 215 IPOs, ₹22,108 crore.",
+   "value": 21866,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f5",
+   "text": "2025-26: 133 IPOs combined a fresh issue and an offer for sale, worth ₹1,15,901 crore; 2024-25: 90 IPOs, ₹91,226 crore.",
+   "value": 115901,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f6",
+   "text": "In the combined IPOs of 2025-26 the offer-for-sale part was ₹57,735 crore and the fresh part ₹58,166 crore.",
+   "value": 57735,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f7",
+   "text": "Computed from Table 3.1: ₹80,032 crore, or 42.4% of all 2025-26 IPO money, was fresh capital for companies (21,866 + 58,166).",
+   "value": 80032,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1 (computed)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f8",
+   "text": "Computed from Table 3.1: ₹1,08,584 crore, or 57.6% of all 2025-26 IPO money, went to selling shareholders (50,849 + 57,735).",
+   "value": 108584,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1 (computed)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f9",
+   "text": "Computed from Table 3.1: in 2024-25 fresh capital was ₹66,704 crore (38.7%) and offers for sale ₹1,05,624 crore (61.3%).",
+   "value": 66704,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1 (computed)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f10",
+   "text": "Main Board: 109 IPOs in 2025-26 raised about ₹1.8 lakh crore, 8.9% more than the year before.",
+   "value": 109,
+   "unit": "IPOs",
+   "source": "s1",
+   "locator": "Ch. 3, Main Board IPOs",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f11",
+   "text": "The median Main Board IPO in 2025-26 was ₹760 crore (₹740 crore in 2024-25).",
+   "value": 760,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Main Board IPOs",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f12",
+   "text": "SME platforms: 257 IPOs in 2025-26 raised ₹11,587 crore; the average was ₹45.1 crore.",
+   "value": 257,
+   "unit": "IPOs",
+   "source": "s1",
+   "locator": "Ch. 3, SME IPOs",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f13",
+   "text": "SEBI study of April 2011 to December 2025: 543 Main Board and 1,391 SME IPOs raised ₹7.9 lakh crore; 37% (₹2.9 lakh crore) was fresh money and 63% (₹5 lakh crore) went to selling shareholders.",
+   "value": 63,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f14",
+   "text": "Main Board offer-for-sale share: below 50% in 2011-2015, consistently above 60% from 2016, with a peak of 87% in 2020.",
+   "value": 87,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f15",
+   "text": "Main Board IPOs that were more than 70% offer for sale fell from over half of the total in 2017-2021 to about one-fourth in recent years.",
+   "value": 25,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f16",
+   "text": "IPOs of ₹1,000 crore and above generally had an offer-for-sale share of 60% to 90% from 2016 onwards.",
+   "value": null,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f17",
+   "text": "Offer-for-sale share in other markets, as SEBI reports from Bloomberg data: China and Hong Kong 0-4%, United States 6-29%, South Korea 7-49%.",
+   "value": null,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f18",
+   "text": "SME IPOs stayed mostly fresh issues: the offer-for-sale share was generally 0% to 27%.",
+   "value": null,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f19",
+   "text": "Alternatives already open to a listed company: 36 qualified institutions placements raised ₹67,853 crore in 2025-26 (91 raising ₹1,35,597 crore in 2024-25).",
+   "value": 67853,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, QIP",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f20",
+   "text": "Preferential allotments by listed companies raised ₹1,48,219 crore in 2025-26, 76.3% more than in 2024-25.",
+   "value": 148219,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, preferential allotments",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f21",
+   "text": "139 rights issues raised ₹46,168 crore in 2025-26 (142 raising ₹19,712 crore in 2024-25).",
+   "value": 46168,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f22",
+   "text": "Debt remained far larger than equity: ₹9,11,078 crore was raised through debt issues in 2025-26, 8.4% less than in 2024-25.",
+   "value": 911078,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3, debt market",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f23",
+   "text": "BSE delisted 60 companies in 2025-26: 12 voluntary, 31 compulsory and 17 procedural (86 in 2024-25: 10, 67 and 9).",
+   "value": 60,
+   "unit": "companies",
+   "source": "s1",
+   "locator": "Table 4.8",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f24",
+   "text": "NSE delisted 13 companies in 2025-26: 10 voluntary and 3 compulsory (11 in 2024-25).",
+   "value": 13,
+   "unit": "companies",
+   "source": "s1",
+   "locator": "Table 4.8",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f25",
+   "text": "Jio Platforms (October 2026): an entirely fresh issue of 27,00,00,000 shares at ₹1,119, worth ₹301,876 million (₹30,187.6 crore).",
+   "value": 30187.6,
+   "unit": "₹ crore",
+   "source": "s18",
+   "locator": "Cover page",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f26",
+   "text": "Jio Platforms: ₹275,000 million (₹27,500 crore) of the net proceeds was set aside to prepay borrowings of its subsidiary Reliance Jio Infocomm; that is 92.5% of net proceeds of ₹297,179 million. In crore: ₹27,500 crore of ₹29,717.9 crore.",
+   "value": 27500,
+   "unit": "₹ crore",
+   "source": "s18",
+   "locator": "Objects of the Issue, pp. 119-126",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f27",
+   "text": "Jio Platforms: ₹22,179 million (₹2,217.9 crore) was left for general corporate purposes.",
+   "value": 2217.9,
+   "unit": "₹ crore",
+   "source": "s18",
+   "locator": "Objects of the Issue, pp. 119-126",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f28",
+   "text": "Jio Platforms: estimated issue expenses were ₹4,697 million, 1.56% of the issue, excluding GST. In crore: ₹469.7 crore.",
+   "value": 1.56,
+   "unit": "%",
+   "source": "s18",
+   "locator": "Objects of the Issue, issue expenses",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f29",
+   "text": "Jio Platforms: Reliance Industries' holding fell from 66.35% before the issue to 64.41% after it on a fully diluted basis (counting convertible securities and stock options), although it sold no share. On paid-up capital the prospectus prints 66.43% and 64.48%.",
+   "value": 64.41,
+   "unit": "%",
+   "source": "s18",
+   "locator": "Capital Structure, shareholding tables",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f30",
+   "text": "Jio Platforms: the issue was only 2.93% of the post-issue share capital.",
+   "value": 2.93,
+   "unit": "%",
+   "source": "s18",
+   "locator": "Cover page",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f31",
+   "text": "Jio Platforms: ₹5,000 million of shares was reserved for employees, at a discount of ₹54 a share. In crore: ₹500 crore.",
+   "value": 500,
+   "unit": "₹ crore",
+   "source": "s18",
+   "locator": "Cover page",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f32",
+   "text": "LG Electronics India (October 2025): a pure offer for sale of 10,18,15,859 shares by its promoter, worth ₹116,047.32 million (₹11,604.7 crore); the company received none of it.",
+   "value": 11604.73,
+   "unit": "₹ crore",
+   "source": "s19",
+   "locator": "Cover; Objects of the Offer",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f33",
+   "text": "LG Electronics India gave as its own reasons the benefits of listing: greater visibility and brand image, liquidity and a public market for the shares.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Objects of the Offer, p. 130",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f34",
+   "text": "LG Electronics India: offer expenses were ₹3,269.79 million, 2.82% of the offer, borne by the selling promoter except listing fees and audit fees not related to the offer. In crore: ₹326.98 crore.",
+   "value": 2.82,
+   "unit": "%",
+   "source": "s19",
+   "locator": "Objects of the Offer, pp. 130-131",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f35",
+   "text": "LG Electronics India: fees to the lead managers were ₹2,259.44 million, 69.10% of all offer expenses. In crore: ₹225.94 crore.",
+   "value": 69.1,
+   "unit": "%",
+   "source": "s19",
+   "locator": "Objects of the Offer, offer expenses",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f36",
+   "text": "LG Electronics India: if the offer is withdrawn or fails, lead managers and lawyers keep the fees accrued to that date; the company pays first and the selling promoter reimburses it.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Objects of the Offer, p. 130",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f37",
+   "text": "LG Electronics India: the offer was 15.00% of the post-offer share capital.",
+   "value": 15.0,
+   "unit": "%",
+   "source": "s19",
+   "locator": "Cover page",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f38",
+   "text": "LG Electronics India warned that a listed company incurs \"significant legal, accounting, corporate governance, and other expenses\" that it did not have when unlisted, and that management attention may be diverted.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Risk factor 75, p. 92",
+   "as_of": "2025-10-09"
+  },
+  {
+   "id": "f39",
+   "text": "Mahanadi Coalfields (November 2026): a pure offer for sale of 66,18,36,300 shares, worth ₹89,811.19 million (₹8,981.1 crore); nothing went to the company.",
+   "value": 8981.12,
+   "unit": "₹ crore",
+   "source": "s20",
+   "locator": "Objects of the Offer, pp. 118-119",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f40",
+   "text": "Mahanadi Coalfields: offer expenses were ₹1,060.53 million, 1.18% of the offer. In crore: ₹106.05 crore.",
+   "value": 1.18,
+   "unit": "%",
+   "source": "s20",
+   "locator": "Objects of the Offer, pp. 118-119",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f41",
+   "text": "Carlsberg India (December 2026): a pure offer for sale of 8,64,18,887 shares, worth ₹36,728.03 million (₹3,672.8 crore).",
+   "value": 3672.8,
+   "unit": "₹ crore",
+   "source": "s21",
+   "locator": "Objects of the Offer, pp. 118-119",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f42",
+   "text": "Carlsberg India: offer expenses were ₹1,915.75 million, 5.22% of the offer. In crore: ₹191.58 crore.",
+   "value": 5.22,
+   "unit": "%",
+   "source": "s21",
+   "locator": "Objects of the Offer, pp. 118-119",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f43",
+   "text": "Zetwerk (October 2026): a fresh issue of ₹28,300 million with an offer for sale of ₹21,823.28 million, ₹50,123.28 million (₹5,012.3 crore) in all. In crore: ₹2,830 crore and ₹2,182.3 crore.",
+   "value": 5012.33,
+   "unit": "₹ crore",
+   "source": "s22",
+   "locator": "The Offer",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f44",
+   "text": "Zetwerk: ₹13,000 million and ₹8,600 million (₹2,160 crore together) of the net fresh money was for repaying debt; ₹5,338.38 million was for unidentified acquisitions and general corporate purposes. In crore: ₹1,300 crore, ₹860 crore and ₹533.8 crore.",
+   "value": 2160,
+   "unit": "₹ crore",
+   "source": "s22",
+   "locator": "Objects of the Offer, pp. 202-245",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f45",
+   "text": "Zetwerk: total offer expenses were ₹2,411.26 million, 4.81% of the offer. In crore: ₹241.1 crore.",
+   "value": 4.81,
+   "unit": "%",
+   "source": "s22",
+   "locator": "Objects of the Offer, offer expenses",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f47",
+   "text": "Oravel Stays, which runs OYO (December 2026): an entirely fresh issue of ₹33,500 million (₹3,350 crore) at ₹13 a share.",
+   "value": 3350,
+   "unit": "₹ crore",
+   "source": "s23",
+   "locator": "Cover page",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f48",
+   "text": "Oravel Stays: ₹25,125 million (₹2,512.5 crore), 80.63% of net proceeds, was to prepay up to 32.39% of the principal of a term loan, ₹77,563.91 million (₹7,756.4 crore) at 30 September 2026, taken jointly by its subsidiaries in Singapore, the United States and the Netherlands.",
+   "value": 80.63,
+   "unit": "%",
+   "source": "s23",
+   "locator": "Risk factor 34; Objects of the Issue, pp. 82, 312",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f49",
+   "text": "Oravel Stays: issue expenses were ₹2,338.05 million, printed as 6.97% of the issue (6.98% when recomputed). In crore: ₹233.8 crore.",
+   "value": 6.98,
+   "unit": "%",
+   "source": "s23",
+   "locator": "Objects of the Issue, issue expenses",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f50",
+   "text": "Oravel Stays: SVF India, the largest promoter, went from 39.95% (fully diluted) to 34.37% at the issue price without selling a share.",
+   "value": 34.37,
+   "unit": "%",
+   "source": "s23",
+   "locator": "Capital Structure, p. 288",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f51",
+   "text": "Oravel Stays had 121 subsidiaries and told investors that listing would raise its compliance costs and strain its resources.",
+   "value": 121,
+   "unit": "subsidiaries",
+   "source": "s23",
+   "locator": "Risk factor 95",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f52",
+   "text": "Paras Healthcare (October 2026): a fresh issue of ₹5,000 million with an offer for sale of ₹9,500 million, ₹14,500 million (₹1,450 crore) in all. In crore: ₹500 crore and ₹950 crore.",
+   "value": 1450,
+   "unit": "₹ crore",
+   "source": "s24",
+   "locator": "Objects of the Offer, pp. 124-136",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f53",
+   "text": "Paras Healthcare estimated that using ₹3,750 million of the money for debt would cut borrowings from ₹8,888.93 million to ₹5,138.93 million. In crore: ₹375 crore, ₹888.9 crore and ₹513.9 crore.",
+   "value": 513.89,
+   "unit": "₹ crore",
+   "source": "s24",
+   "locator": "Objects of the Offer",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f54",
+   "text": "Paras Healthcare estimated its debt-equity ratio would fall from 2.00 times at 30 June 2026 to 1.15 times, adjusting only for that repayment.",
+   "value": 1.15,
+   "unit": "times",
+   "source": "s24",
+   "locator": "Objects of the Offer",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f55",
+   "text": "Paras Healthcare: the promoter's holding went from 72.80% to 63.95% at the offer price, through both new shares and his own sale.",
+   "value": 63.95,
+   "unit": "%",
+   "source": "s24",
+   "locator": "Capital Structure, item 15",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f56",
+   "text": "Paras Healthcare: offer expenses were ₹663.67 million, 4.58% of the offer. In crore: ₹66.4 crore.",
+   "value": 4.58,
+   "unit": "%",
+   "source": "s24",
+   "locator": "Objects of the Offer, offer expenses",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f57",
+   "text": "Paras Healthcare: the investor Commelina Ltd sold 93,79,509 of its 1,66,04,375 shares for ₹6,500 million; they had cost it ₹114.15 each on average, and the offer price was ₹693, the top of the band. In crore: ₹650 crore.",
+   "value": 114.15,
+   "unit": "₹ per share",
+   "source": "s24",
+   "locator": "Cover; Capital Structure",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f58",
+   "text": "Pine Labs (November 2025): a fresh issue of ₹20,800 million with an offer for sale of ₹18,199.08 million, ₹38,999.08 million (₹3,899.9 crore) in all. In crore: ₹2,080 crore and ₹1,819.9 crore.",
+   "value": 3899.91,
+   "unit": "₹ crore",
+   "source": "s25",
+   "locator": "Objects of the Offer, pp. 182-200",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f59",
+   "text": "Pine Labs planned four uses for net proceeds of ₹19,783.34 million: debt ₹5,320 million; subsidiaries abroad ₹600 million; technology and checkout devices ₹7,600 million; general purposes and unidentified acquisitions ₹6,263.34 million. In crore: ₹1,978.3 crore; ₹532 crore, ₹60 crore, ₹760 crore and ₹626.3 crore.",
+   "value": 1978.33,
+   "unit": "₹ crore",
+   "source": "s25",
+   "locator": "Offer summary, Objects of the Offer",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f60",
+   "text": "Pine Labs: offer expenses were about ₹1,940 million, 5.0% of the offer. In crore: ₹194 crore.",
+   "value": 5.0,
+   "unit": "%",
+   "source": "s25",
+   "locator": "Objects of the Offer, offer expenses",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f61",
+   "text": "Pine Labs: the staff option pool under ESOP 2025 was 10,20,98,072 options, of which 8,71,34,640 had been granted by the prospectus date.",
+   "value": 102098072,
+   "unit": "options",
+   "source": "s25",
+   "locator": "Capital Structure, ESOP 2025",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f62",
+   "text": "Pine Labs: 6,15,79,961 options were given in India to staff who had held options in the Singapore parent, so the merger did not cancel their share ownership.",
+   "value": 61579961,
+   "unit": "options",
+   "source": "s25",
+   "locator": "Capital Structure, ESOP 2025",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f63",
+   "text": "Pine Labs: its Singapore parent merged into the Indian company; the Singapore High Court order was dated 9 May 2024, the NCLT Chandigarh order 9 April 2025, read with an order of the appellate tribunal (NCLAT) of 1 May 2025; the record date was 6 June 2025.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "History and Certain Corporate Matters",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f64",
+   "text": "Pine Labs: shareholders of the Singapore parent received 12,71,775 shares of the Indian company for every 10,000 held.",
+   "value": 1271775,
+   "unit": "shares per 10,000",
+   "source": "s25",
+   "locator": "History and Certain Corporate Matters",
+   "as_of": "2025-11-11"
+  },
+  {
+   "id": "f66",
+   "text": "Meesho named growth, not debt, as its purpose: ₹13,900 million for cloud infrastructure, ₹10,200 million for marketing and brand, ₹4,800 million for technology staff pay; the rest for acquisitions and general purposes. In crore: ₹1,390 crore, ₹1,020 crore and ₹480 crore; ₹2,890 crore together.",
+   "value": 2890,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Offer summary, p. 35; Objects of the Offer, p. 205",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f67",
+   "text": "Meesho Inc., incorporated in Delaware on 10 May 2016, was the holding company until it merged into the Indian company on 21 June 2025.",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "General Information; History, pp. 378-379",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f68",
+   "text": "Meesho: the NCLT Bengaluru approved the composite scheme on 27 May 2025; the board had approved it on 26 April 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "History, pp. 378-379",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f80",
+   "text": "Razorpay (draft filing, December 2026) proposes a fresh issue of up to ₹27,000 million (₹2,700 crore) and an offer for sale of up to 30,64,05,678 shares; its shareholders hold Indian shares received when Razorpay Inc. merged into the company.",
+   "value": 2700,
+   "unit": "₹ crore",
+   "source": "s28",
+   "locator": "Objects of the Offer; cover notes",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "f81",
+   "text": "ICICI Securities: on 29 June 2023 its board approved a scheme to delist its listed shares and make it a wholly owned subsidiary of ICICI Bank.",
+   "value": null,
+   "unit": null,
+   "source": "s29",
+   "locator": "Letter",
+   "as_of": "2023-06-29"
+  },
+  {
+   "id": "f82",
+   "text": "ICICI Securities: public shareholders received 67 ICICI Bank shares for every 100 shares they held; their old shares were cancelled.",
+   "value": 67,
+   "unit": "shares per 100",
+   "source": "s29",
+   "locator": "Letter, Share Exchange Ratio",
+   "as_of": "2023-06-29"
+  },
+  {
+   "id": "f83",
+   "text": "ICICI Securities: before the scheme ICICI Bank held 74.85% and the public 25.15%, at 31 March 2023.",
+   "value": 25.15,
+   "unit": "%",
+   "source": "s29",
+   "locator": "Annexure, item d",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f88",
+   "text": "ICICI Securities: 24 March 2025 was the record date for delisting; the company then became a wholly owned subsidiary of ICICI Bank.",
+   "value": null,
+   "unit": null,
+   "source": "s31",
+   "locator": "Note 6",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f89",
+   "text": "Fine for late quarterly or annual results (Reg 33): ₹5,000 a day.",
+   "value": 5000,
+   "unit": "₹ per day",
+   "source": "s4",
+   "locator": "Section VII-A, para 6.1, item 21",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f90",
+   "text": "Fine for a late annual report (Reg 34): ₹2,000 a day; for a late shareholding pattern (Reg 31(1)): ₹2,000 a day.",
+   "value": 2000,
+   "unit": "₹ per day",
+   "source": "s4",
+   "locator": "Section VII-A, para 6.1, items 18, 22",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f91",
+   "text": "Fine for a late statement of deviation in use of issue money (Reg 32(1)): ₹1,000 a day.",
+   "value": 1000,
+   "unit": "₹ per day",
+   "source": "s4",
+   "locator": "Section VII-A, para 6.1, item 20",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f92",
+   "text": "Fine for late related-party disclosures (Reg 23(9)): ₹5,000 a day.",
+   "value": 5000,
+   "unit": "₹ per day",
+   "source": "s4",
+   "locator": "Section VII-A, para 6.1, item 13",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f93",
+   "text": "Fine for issuing securities without the in-principle approval of the exchange (Reg 28(1)): ₹50,000 an instance.",
+   "value": 50000,
+   "unit": "₹ per instance",
+   "source": "s4",
+   "locator": "Section VII-A, para 6.1, item 16",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f94",
+   "text": "LODR fines keep running until the lapse is corrected or trading is suspended, and are credited to the Investor Protection Fund of the exchange.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "Section VII-A, paras 6.3-6.4",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f95",
+   "text": "OECD: delistings have exceeded new listings across OECD countries in almost every year since 2008.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "Public equity section",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f96",
+   "text": "OECD: the median age of a company at IPO rose from 8 years in 2008 to 15 years in 2025.",
+   "value": 15,
+   "unit": "years",
+   "source": "s33",
+   "locator": "Public equity section",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f97",
+   "text": "OECD: Asia's share of global IPO proceeds rose from 29% in 2000-2008 to 48% in 2009-2025.",
+   "value": 48,
+   "unit": "%",
+   "source": "s33",
+   "locator": "Public equity section",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f98",
+   "text": "OECD: Asian companies raised about US$76 billion through IPOs in 2025, against an average of US$85 billion a year over the previous three years (2022-2024); the number of IPOs was 854, against an average of 882 over the same three years.",
+   "value": 76,
+   "unit": "US$ billion",
+   "source": "s34",
+   "locator": "Chapter 1, Figure 1.11",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f99",
+   "text": "OECD: underwriting fees are typically 2% to 8% of the money raised in an IPO, and make up more than 60% of total IPO costs in the markets it cites.",
+   "value": null,
+   "unit": "%",
+   "source": "s35",
+   "locator": "Costs of going public",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f100",
+   "text": "US Federal Reserve staff paper: a one standard deviation larger gap between investment needs and internal cash is linked to a 73% higher likelihood of an IPO.",
+   "value": 73,
+   "unit": "%",
+   "source": "s36",
+   "locator": "Introduction, p. 2",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "US Federal Reserve staff paper: capital spending and total assets of IPO firms rose by over 40% four years on, compared with similar firms that stayed private.",
+   "value": 40,
+   "unit": "%",
+   "source": "s36",
+   "locator": "Introduction, p. 2",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "US Federal Reserve staff paper: borrowing costs fell by 0.38 percentage points after an IPO, after allowing for risk.",
+   "value": 38,
+   "unit": "basis points",
+   "source": "s36",
+   "locator": "Introduction, p. 2",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f103",
+   "text": "US Federal Reserve staff paper: leverage falls at first after an IPO but is not significantly different from that of similar private firms four years later.",
+   "value": null,
+   "unit": null,
+   "source": "s36",
+   "locator": "Introduction, p. 2",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "World Bank: about 14,000 firms in low- and middle-income countries used capital markets for the first time between 2000 and 2022.",
+   "value": 14000,
+   "unit": "firms",
+   "source": "s37",
+   "locator": "Overview, p. 3",
+   "as_of": "2022-12-31"
+  },
+  {
+   "id": "f105",
+   "text": "World Bank: an equity issue is associated with a 13% increase in physical capital, against 5% for a bond issue.",
+   "value": 13,
+   "unit": "%",
+   "source": "s37",
+   "locator": "Overview, p. 6",
+   "as_of": "2022-12-31"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's annual report: to make it easier for startups to move their base back to India, IPO rules on holding periods, promoters' contribution and founders' stock options were relaxed in 2025-26, and the one-year holding exemption was extended to shares from convertible securities received under an approved scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Ch. 3, 3.1.1 B, Startup IPO and reverse flipping reforms",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f109",
+   "text": "Meesho: the stated aims of the scheme were a simpler group without cross-border management or control, separate companies for separate businesses, and better governance and reporting with more flexibility to raise funds later.",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "General Information, p. 150; History, p. 379",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f110",
+   "text": "ICICI Securities: the board letter gave business synergies with ICICI Bank as the reason, and said a merger was not allowed because the bank may not run a broking business within itself.",
+   "value": null,
+   "unit": null,
+   "source": "s29",
+   "locator": "Annexure, item a",
+   "as_of": "2023-06-29"
+  },
+  {
+   "id": "f111",
+   "text": "Whether issue expenses include tax: the LG Electronics India, Mahanadi Coalfields, Carlsberg India, Zetwerk, Oravel Stays, Paras Healthcare and Pine Labs tables include GST or applicable taxes (Mahanadi Coalfields names only GST), as does the Meesho table; the Jio Platforms total excludes GST.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Offer-expense tables and their notes, in each prospectus (s18-s26)",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f112",
+   "text": "FinLit's calculation: qualified institutions placements, preferential allotments and rights issues by listed companies raised ₹2,62,240 crore in 2025-26 (67,853 + 1,48,219 + 46,168).",
+   "value": 262240,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Ch. 3 (computed from f19, f20 and f21)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f65",
+   "text": "Meesho (prospectus, December 2025): the offer was ₹54,212.04 million (₹5,421.2 crore) at ₹111 a share: a fresh issue of ₹42,500 million (₹4,250 crore) and an offer for sale of 10,55,13,839 shares worth ₹11,712.04 million (₹1,171.2 crore), 21.60% of the offer. It was made under Regulation 6(2).",
+   "value": 5421.2,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Cover; p. 117",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f65b",
+   "text": "Meesho: net proceeds were ₹40,878.30 million (₹4,087.8 crore); total offer expenses were ₹2,069.62 million (₹206.96 crore), 3.82% of the offer, including GST.",
+   "value": 206.96,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Objects of the Offer, pp. 205, 220-221",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f69",
+   "text": "Meesho: expenses towards business combination were ₹131.08 million (₹13.1 crore) in 2023-24, ₹680.83 million (₹68.1 crore) in 2024-25 and ₹987.58 million (₹98.8 crore) in the six months to 30 September 2025.",
+   "value": 68.1,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Note 26(b), p. 472",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f69b",
+   "text": "FinLit's calculation: those three add up to ₹1,799.49 million (₹179.9 crore).",
+   "value": 179.9,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Note 26(b) (computed)",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f70",
+   "text": "Meesho: all exceptional items of 2024-25 were ₹13,464.34 million (₹1,346.4 crore). Besides the combination costs they held ₹7,338.16 million (₹733.8 crore) of perquisite tax the company paid for its founders when they exercised stock options on 31 March 2025, and ₹5,445.35 million (₹544.5 crore) from changing and speeding up those options.",
+   "value": 1346.4,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Note 26 and 26(a), p. 472",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f72",
+   "text": "Meesho: the 2024-25 combination costs included ₹250 million (₹25 crore) provided for stamp duty and ₹114.10 million (₹11.4 crore) for fees on higher authorised capital.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "s26",
+   "locator": "Note 26(b), p. 472",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f113",
+   "text": "Oravel Stays: an earlier pre-filed draft was withdrawn by a board circulation of 21 April 2024, SEBI was told on 17 May 2024, and share issue expenses of ₹573.96 million (₹57.4 crore) were written off as an exceptional item for 2023-24.",
+   "value": 57.4,
+   "unit": "₹ crore",
+   "source": "s23",
+   "locator": "Restated financial statements, exceptional items note, p. 958",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f114",
+   "text": "Mahanadi Coalfields: the lead managers, not the seller, bore the cost of advertising and marketing, printing and stationery, and their own lawyers, so those items are outside the printed expense total.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "Objects of the Offer, p. 118",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f115",
+   "text": "Before 13 March 2026: at least 25% up to ₹1,600 crore, ₹400 crore up to ₹4,000 crore, 10% up to ₹1 lakh crore, and above that ₹5,000 crore and at least 5%.",
+   "value": 5,
+   "unit": "%",
+   "source": "s5",
+   "locator": "Rule 19(2)(b), footnote 33",
+   "as_of": "2026-03-12"
+  },
+  {
+   "id": "f116",
+   "text": "If a company stays in default, exchanges can have the entire shareholding of its promoters frozen, move its shares to trade-for-trade, suspend trading and, if it is still in default 6 months after suspension, start compulsory delisting.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "Section VII-A, paras 6.6, 7.1, 7.7",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f117",
+   "text": "ICICI Securities: the NCLT Mumbai sanctioned the scheme by orders dated 21 August 2024; on 11 March 2025 the board fixed 24 March 2025 as the record date; the shares were delisted and the company became wholly owned by ICICI Bank.",
+   "value": null,
+   "unit": null,
+   "source": "s31",
+   "locator": "Note 6",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f118",
+   "text": "The Corporate Laws (Amendment) Bill, 2026 was referred by a Lok Sabha motion of 23 March 2026 to a Joint Committee of both Houses, which was to report by the last day of the first week of the Monsoon Session, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s38",
+   "locator": "Message from the Lok Sabha",
+   "as_of": "2026-03-24"
+  },
+  {
+   "id": "f119",
+   "text": "The Bill is not among the 12 Bills listed as passed by both Houses in the Monsoon Session, 20 July to 13 August 2026.",
+   "value": 12,
+   "unit": "Bills",
+   "source": "s39",
+   "locator": "Annexure, part VI",
+   "as_of": "2026-08-13"
+  },
+  {
+   "id": "f120",
+   "text": "The RBI's regulations say a cross-border merger that follows them is deemed to have the prior RBI approval that rule 25A of the company-law merger rules calls for.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "Reg 9",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f121",
+   "text": "The Joint Committee's report on the Corporate Laws (Amendment) Bill, 2026 was presented to the Lok Sabha and laid in the Rajya Sabha on 3 August 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s40",
+   "locator": "Cover",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f122",
+   "text": "The Joint Committee recommended a fair-value exit or buyout option for shareholders who dissent from a fast-track merger.",
+   "value": null,
+   "unit": null,
+   "source": "s40",
+   "locator": "Clause 69, para 69.6.2",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f123",
+   "text": "Parliament's bills record lists the Corporate Laws (Amendment) Bill, 2026 as pending and shows no date of passing by either House.",
+   "value": null,
+   "unit": null,
+   "source": "s41",
+   "locator": "Bill No. 85 of 2026, status",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f124",
+   "text": "The list of mergers that may use the fast-track route, as amended in September 2025, includes the merger of a foreign holding company into its wholly owned Indian subsidiary referred to in rule 25A(5).",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "Rule 25(1A)(vi)",
+   "as_of": "2025-09-04"
+  },
+  {
+   "id": "f125",
+   "text": "SEBI's chairman said on 12 June 2026: \"We will also review the delisting framework further.\"",
+   "value": null,
+   "unit": null,
+   "source": "s43",
+   "locator": "Way Ahead, p. 3",
+   "as_of": "2026-06-12"
+  },
+  {
+   "id": "fr1",
+   "text": "Post-issue capital up to ₹1,600 crore: at least 25% is offered to the public (re-enacted unchanged on this date).",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(i)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr2",
+   "text": "Post-issue capital above ₹1,600 crore and up to ₹4,000 crore: public offer worth at least ₹400 crore (re-enacted unchanged on this date).",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(ii)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr3",
+   "text": "Above ₹4,000 crore and up to ₹50,000 crore: at least 10% to the public; companies in this tier and the one below must reach 25% within 3 years of listing.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(iii) and proviso",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr4",
+   "text": "Above ₹50,000 crore and up to ₹1 lakh crore: at least ₹1,000 crore and at least 8%; 25% within 5 years of listing.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(iv)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr5",
+   "text": "Above ₹1 lakh crore and up to ₹5 lakh crore: at least ₹6,250 crore and at least 2.75%.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(v)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr6",
+   "text": "Above ₹5 lakh crore: at least ₹15,000 crore and at least 1%, with a floor of 2.5% of each class.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b)(vi)-(vii)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr7",
+   "text": "Above ₹1 lakh crore: if public holding at listing is below 15%, it must reach 15% in 5 years and 25% in 10 years; if 15% or more, 25% in 5 years.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19(2)(b) provisos to (vi)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr8",
+   "text": "A listed company has to keep public shareholding of at least 25% (for a company listed under the tiers above, from the date it reaches 25%); if it falls below, it has to be restored within 12 months.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19A(1)-(2)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr9",
+   "text": "Promoters are required to contribute at least 20% of post-issue capital; certain investors may cover a shortfall up to 10%; not needed where there is no identifiable promoter.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 14(1)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr10",
+   "text": "Promoters' minimum contribution is locked in for 18 months, or 3 years where most of the fresh money is for capital spending; holdings above the minimum for 6 months, or 1 year.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 16(1)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr11",
+   "text": "Pre-issue shares held by persons other than promoters are locked in for 6 months, with exceptions for employee schemes and certain funds.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 17",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr12",
+   "text": "Shares sold in an offer for sale must have been held for at least 1 year before the draft document is filed; shares received under a court- or tribunal-approved scheme for a business and invested capital more than a year old are exempt.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 8 and proviso (b)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr13",
+   "text": "The same scheme exemption extends to shares that come from converting fully paid compulsorily convertible securities received in the scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 8 proviso (b), Second Amendment 2025",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr14",
+   "text": "In an IPO made under Regulation 6(2) (the institutional route), a holder of more than 20% may offer up to 50% of its holding; a holder of less than 20%, up to 10% of pre-issue capital.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 8A",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr15",
+   "text": "Those sale limits count shareholding at the draft filing date and include secondary sales made before the issue.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 8A Explanation",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr16",
+   "text": "General corporate purposes and unidentified acquisitions together may not exceed 35% of the issue; unidentified acquisitions alone may not exceed 25%.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 7(3)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr17",
+   "text": "A founder named as promoter in the draft offer document may keep and exercise options granted at least 1 year before that filing.",
+   "value": null,
+   "unit": null,
+   "source": "s7",
+   "locator": "SEBI SBEB & SE Regulations 2021, Reg 9A",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr18",
+   "text": "Audit committee: at least 3 directors, meeting at least 4 times a year with no gap above 120 days.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 18",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr19",
+   "text": "Audit committee: at least two-thirds of members must be independent directors.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 18(1)(b)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr20",
+   "text": "Board-meeting outcomes must reach the exchanges within 30 minutes of the meeting closing; other events within 12 hours if they arise inside the company and 24 hours if outside.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 30(6)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr21",
+   "text": "Where the board meeting closes after trading hours and more than 3 hours before the next trading day opens, the limit is 3 hours.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 30(6) proviso",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr22",
+   "text": "One of the materiality tests: an event counts as material if its value or expected effect reaches the lower of 2% of turnover, 2% of net worth or 5% of average profit or loss after tax. Events listed in Para A of Part A of Schedule III are disclosed without any test.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 30(4)(i)(c)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr23",
+   "text": "Quarterly results are due within 45 days of quarter end; audited annual results within 60 days of year end.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 33(3)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr24",
+   "text": "A listed company must file its shareholding pattern each quarter within 21 days, and a quarterly statement of any deviation in the use of issue money.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Regs 31, 32",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr25",
+   "text": "The secretarial auditor must be peer-reviewed: one 5-year term for an individual, two for a firm, approved by shareholders.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 24A(1)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr26",
+   "text": "Material related-party transactions are judged by turnover-based thresholds in Schedule XII, replacing the single test of ₹1,000 crore or 10% of turnover.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "SEBI LODR Regulations 2015, Reg 23, Fifth Amendment 2025",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr28",
+   "text": "Voluntary delisting needs a special resolution in which public votes in favour are at least twice those against.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 11",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr29",
+   "text": "A delisting offer succeeds only if the acquirer's holding reaches 90% of the shares; if it fails, no new offer for 6 months and the acquirer bears the costs.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Regs 21, 23",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr30",
+   "text": "A fixed-price delisting is allowed for frequently traded shares at a price at least 15% above the floor price.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 20A",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr31",
+   "text": "Shareholders who did not tender may still tender at the delisting price for at least 1 year after delisting.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 26",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr32",
+   "text": "A company delisted voluntarily may not apply to relist for 3 years; 10 years after a compulsory delisting under Chapter V.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 40(1)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr33",
+   "text": "A listed subsidiary may delist through a tribunal scheme that swaps its shares for those of its listed parent in the same line of business.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 37",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr34",
+   "text": "Government companies held 90% or more by the acquirer with other public sector undertakings may delist at a fixed price at least 15% above the floor price.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "SEBI Delisting Regulations 2021, Reg 38B",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr35",
+   "text": "An inbound cross-border merger (the surviving company is Indian) has deemed RBI approval if it follows the regulations; shares go to non-residents under foreign-investment pricing, entry and sector rules.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "RBI FEMA.389/2018-RB, Regs 4, 9",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr36",
+   "text": "After an inbound merger, foreign borrowings must be brought into line with Indian rules, and assets not permitted under them sold, within 2 years.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "RBI FEMA.389/2018-RB, Reg 4(3), 4(5)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr37",
+   "text": "The approving body in the cross-border merger rules is now the 'Competent Authority' instead of only the NCLT.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "RBI FEMA 389(1)/2026-RB",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr38",
+   "text": "A foreign holding company may merge into its wholly owned Indian subsidiary by the fast-track route of section 233. Both companies need the RBI's prior approval, and the Indian company makes the application.",
+   "value": null,
+   "unit": null,
+   "source": "s42",
+   "locator": "Companies (CAA) Rules 2016, Rule 25A(5), inserted by the Amendment Rules 2024",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr39",
+   "text": "General corporate purposes alone may not exceed 25% of the issue.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 7(2)",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr40",
+   "text": "Capital spending, for the lock-in test, includes repaying existing loans that were taken for capital spending.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "SEBI ICDR Regulations 2018, Reg 16(1) Explanation, Amendment 2025",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "fr41",
+   "text": "A listed public sector company whose public shareholding falls below 25% has 2 years to restore it.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "SCRR 1957, Rule 19A(2) proviso",
+   "as_of": "2026-12-24"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "ratio",
+   "args": {
+    "part": 108584,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 0.5756881706748102,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "57.57"
+  },
+  {
+   "id": "c2",
+   "fn": "ratio",
+   "args": {
+    "part": 80032,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 0.4243118293251898,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "42.43"
+  },
+  {
+   "id": "c3",
+   "fn": "ratio",
+   "args": {
+    "part": 105624,
+    "whole": 172328
+   },
+   "key": "",
+   "result": 0.6129241910774802,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "61.29"
+  },
+  {
+   "id": "c4",
+   "fn": "ratio",
+   "args": {
+    "part": 214,
+    "whole": 366
+   },
+   "key": "",
+   "result": 0.5846994535519126,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "58.47"
+  },
+  {
+   "id": "c5",
+   "fn": "ratio",
+   "args": {
+    "part": 21866,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 0.11592865928659286,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.59"
+  },
+  {
+   "id": "c6",
+   "fn": "ratio",
+   "args": {
+    "part": 275000,
+    "whole": 297179
+   },
+   "key": "",
+   "result": 0.9253682124241619,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "92.54"
+  },
+  {
+   "id": "c7",
+   "fn": "ratio",
+   "args": {
+    "part": 4697,
+    "whole": 301876
+   },
+   "key": "",
+   "result": 0.01555936874743272,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.56"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 3269.79,
+    "whole": 116047.32
+   },
+   "key": "",
+   "result": 0.028176350819648397,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.82"
+  },
+  {
+   "id": "c9",
+   "fn": "ratio",
+   "args": {
+    "part": 1060.53,
+    "whole": 89811.19
+   },
+   "key": "",
+   "result": 0.011808439460606189,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.18"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 1915.75,
+    "whole": 36728.03
+   },
+   "key": "",
+   "result": 0.05216043441480526,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.22"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 2411.26,
+    "whole": 50123.28
+   },
+   "key": "",
+   "result": 0.048106588395651684,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.81"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 2338.05,
+    "whole": 33500
+   },
+   "key": "",
+   "result": 0.06979253731343284,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.98"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 663.67,
+    "whole": 14500
+   },
+   "key": "",
+   "result": 0.045770344827586205,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.58"
+  },
+  {
+   "id": "c14",
+   "fn": "ratio",
+   "args": {
+    "part": 1940,
+    "whole": 38999.08
+   },
+   "key": "",
+   "result": 0.049744763209798794,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.97"
+  },
+  {
+   "id": "c15",
+   "fn": "after_charge",
+   "args": {
+    "amount": 66.35,
+    "charge": 0.0293
+   },
+   "key": "",
+   "result": 64.40594499999999,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "64.41"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 21823.28,
+    "whole": 50123.28
+   },
+   "key": "",
+   "result": 0.43539209724503264,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "43.54"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 9500,
+    "whole": 14500
+   },
+   "key": "",
+   "result": 0.6551724137931034,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "65.52"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 18199.08,
+    "whole": 38999.08
+   },
+   "key": "",
+   "result": 0.46665408517329127,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "46.67"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 693,
+    "whole": 114.15
+   },
+   "key": "",
+   "result": 6.07095926412615,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.07"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 28900,
+    "whole": 40878.3
+   },
+   "key": "",
+   "result": 0.7069765621368794,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "70.70"
+  },
+  {
+   "id": "c21",
+   "fn": "ratio",
+   "args": {
+    "part": 7338.16,
+    "whole": 13464.34
+   },
+   "key": "",
+   "result": 0.5450070333933932,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "54.50"
+  },
+  {
+   "id": "c31",
+   "fn": "ratio",
+   "args": {
+    "part": 11712.04,
+    "whole": 54212.04
+   },
+   "key": "",
+   "result": 0.2160413074291246,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "21.60"
+  },
+  {
+   "id": "c32",
+   "fn": "ratio",
+   "args": {
+    "part": 2069.62,
+    "whole": 54212.04
+   },
+   "key": "",
+   "result": 0.03817639033690671,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.82"
+  },
+  {
+   "id": "c33",
+   "fn": "ratio",
+   "args": {
+    "part": 680.83,
+    "whole": 13464.34
+   },
+   "key": "",
+   "result": 0.05056541947098781,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.06"
+  },
+  {
+   "id": "c34",
+   "fn": "ratio",
+   "args": {
+    "part": 9379509,
+    "whole": 16604375
+   },
+   "key": "",
+   "result": 0.5648817856739564,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "56.49"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 5320,
+    "whole": 19783.34
+   },
+   "key": "",
+   "result": 0.26891313600231304,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "26.89"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 87134640,
+    "whole": 102098072
+   },
+   "key": "",
+   "result": 0.8534406016991193,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "85.34"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 262240,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 1.3903380413114477,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.39"
+  },
+  {
+   "id": "c25",
+   "fn": "less",
+   "args": {
+    "amount": 301876,
+    "minus": 4697
+   },
+   "key": "",
+   "result": 297179.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "297,179"
+  },
+  {
+   "id": "c26",
+   "fn": "less",
+   "args": {
+    "amount": 8888.93,
+    "minus": 3750
+   },
+   "key": "",
+   "result": 5138.93,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5,138.93"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 3750,
+    "whole": 8888.93
+   },
+   "key": "",
+   "result": 0.4218730488371491,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "42.19"
+  },
+  {
+   "id": "c28",
+   "fn": "absolute_return",
+   "args": {
+    "start": 39.95,
+    "end": 34.37
+   },
+   "key": "",
+   "result": -0.13967459324155207,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-13.97"
+  },
+  {
+   "id": "c29",
+   "fn": "ratio",
+   "args": {
+    "part": 31,
+    "whole": 60
+   },
+   "key": "",
+   "result": 0.5166666666666667,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "51.67"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 21600,
+    "whole": 26938.38
+   },
+   "key": "",
+   "result": 0.8018299541397812,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "80.18"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Post-issue capital up to ₹1,600 crore: at least 25% is offered to the public (re-enacted unchanged on this date).",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(i)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r2",
+   "rule": "Post-issue capital above ₹1,600 crore and up to ₹4,000 crore: public offer worth at least ₹400 crore (re-enacted unchanged on this date).",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(ii)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r3",
+   "rule": "Above ₹4,000 crore and up to ₹50,000 crore: at least 10% to the public; companies in this tier and the one below must reach 25% within 3 years of listing.",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(iii) and proviso",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r4",
+   "rule": "Above ₹50,000 crore and up to ₹1 lakh crore: at least ₹1,000 crore and at least 8%; 25% within 5 years of listing.",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(iv)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r5",
+   "rule": "Above ₹1 lakh crore and up to ₹5 lakh crore: at least ₹6,250 crore and at least 2.75%.",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(v)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r6",
+   "rule": "Above ₹5 lakh crore: at least ₹15,000 crore and at least 1%, with a floor of 2.5% of each class.",
+   "instrument": "SCRR 1957, Rule 19(2)(b)(vi)-(vii)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r7",
+   "rule": "Above ₹1 lakh crore: if public holding at listing is below 15%, it must reach 15% in 5 years and 25% in 10 years; if 15% or more, 25% in 5 years.",
+   "instrument": "SCRR 1957, Rule 19(2)(b) provisos to (vi)",
+   "effective": "2026-03-13",
+   "source": "s5"
+  },
+  {
+   "id": "r8",
+   "rule": "A listed company has to keep public shareholding of at least 25% (for a company listed under the tiers above, from the date it reaches 25%); if it falls below, it has to be restored within 12 months.",
+   "instrument": "SCRR 1957, Rule 19A(1)-(2)",
+   "effective": "2010-06-04",
+   "source": "s5"
+  },
+  {
+   "id": "r9",
+   "rule": "Promoters are required to contribute at least 20% of post-issue capital; certain investors may cover a shortfall up to 10%; not needed where there is no identifiable promoter.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 14(1)",
+   "effective": "2018-11-10",
+   "source": "s2"
+  },
+  {
+   "id": "r10",
+   "rule": "Promoters' minimum contribution is locked in for 18 months, or 3 years where most of the fresh money is for capital spending; holdings above the minimum for 6 months, or 1 year.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 16(1)",
+   "effective": "2021-08-13",
+   "source": "s2"
+  },
+  {
+   "id": "r11",
+   "rule": "Pre-issue shares held by persons other than promoters are locked in for 6 months, with exceptions for employee schemes and certain funds.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 17",
+   "effective": "2021-08-13",
+   "source": "s2"
+  },
+  {
+   "id": "r12",
+   "rule": "Shares sold in an offer for sale must have been held for at least 1 year before the draft document is filed; shares received under a court- or tribunal-approved scheme for a business and invested capital more than a year old are exempt.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 8 and proviso (b)",
+   "effective": "2018-11-10",
+   "source": "s2"
+  },
+  {
+   "id": "r13",
+   "rule": "The same scheme exemption extends to shares that come from converting fully paid compulsorily convertible securities received in the scheme.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 8 proviso (b), Second Amendment 2025",
+   "effective": "2025-09-09",
+   "source": "s2"
+  },
+  {
+   "id": "r14",
+   "rule": "In an IPO made under Regulation 6(2) (the institutional route), a holder of more than 20% may offer up to 50% of its holding; a holder of less than 20%, up to 10% of pre-issue capital.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 8A",
+   "effective": "2022-01-14",
+   "source": "s2"
+  },
+  {
+   "id": "r15",
+   "rule": "Those sale limits count shareholding at the draft filing date and include secondary sales made before the issue.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 8A Explanation",
+   "effective": "2025-03-08",
+   "source": "s2"
+  },
+  {
+   "id": "r16",
+   "rule": "General corporate purposes and unidentified acquisitions together may not exceed 35% of the issue; unidentified acquisitions alone may not exceed 25%.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 7(3)",
+   "effective": "2022-01-14",
+   "source": "s2"
+  },
+  {
+   "id": "r17",
+   "rule": "A founder named as promoter in the draft offer document may keep and exercise options granted at least 1 year before that filing.",
+   "instrument": "SEBI SBEB & SE Regulations 2021, Reg 9A",
+   "effective": "2025-09-08",
+   "source": "s7"
+  },
+  {
+   "id": "r18",
+   "rule": "Audit committee: at least 3 directors, meeting at least 4 times a year with no gap above 120 days.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 18",
+   "effective": "2015-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r19",
+   "rule": "Audit committee: at least two-thirds of members must be independent directors.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 18(1)(b)",
+   "effective": "2022-01-01",
+   "source": "s3"
+  },
+  {
+   "id": "r20",
+   "rule": "Board-meeting outcomes must reach the exchanges within 30 minutes of the meeting closing; other events within 12 hours if they arise inside the company and 24 hours if outside.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 30(6)",
+   "effective": "2023-07-15",
+   "source": "s3"
+  },
+  {
+   "id": "r21",
+   "rule": "Where the board meeting closes after trading hours and more than 3 hours before the next trading day opens, the limit is 3 hours.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 30(6) proviso",
+   "effective": "2024-12-13",
+   "source": "s3"
+  },
+  {
+   "id": "r22",
+   "rule": "One of the materiality tests: an event counts as material if its value or expected effect reaches the lower of 2% of turnover, 2% of net worth or 5% of average profit or loss after tax. Events listed in Para A of Part A of Schedule III are disclosed without any test.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 30(4)(i)(c)",
+   "effective": "2023-07-15",
+   "source": "s3"
+  },
+  {
+   "id": "r23",
+   "rule": "Quarterly results are due within 45 days of quarter end; audited annual results within 60 days of year end.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 33(3)",
+   "effective": "2015-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r24",
+   "rule": "A listed company must file its shareholding pattern each quarter within 21 days, and a quarterly statement of any deviation in the use of issue money.",
+   "instrument": "SEBI LODR Regulations 2015, Regs 31, 32",
+   "effective": "2015-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r25",
+   "rule": "The secretarial auditor must be peer-reviewed: one 5-year term for an individual, two for a firm, approved by shareholders.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 24A(1)",
+   "effective": "2024-12-13",
+   "source": "s3"
+  },
+  {
+   "id": "r26",
+   "rule": "Material related-party transactions are judged by turnover-based thresholds in Schedule XII, replacing the single test of ₹1,000 crore or 10% of turnover.",
+   "instrument": "SEBI LODR Regulations 2015, Reg 23, Fifth Amendment 2025",
+   "effective": "2025-12-19",
+   "source": "s3"
+  },
+  {
+   "id": "r28",
+   "rule": "Voluntary delisting needs a special resolution in which public votes in favour are at least twice those against.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 11",
+   "effective": "2021-06-10",
+   "source": "s6"
+  },
+  {
+   "id": "r29",
+   "rule": "A delisting offer succeeds only if the acquirer's holding reaches 90% of the shares; if it fails, no new offer for 6 months and the acquirer bears the costs.",
+   "instrument": "SEBI Delisting Regulations 2021, Regs 21, 23",
+   "effective": "2021-06-10",
+   "source": "s6"
+  },
+  {
+   "id": "r30",
+   "rule": "A fixed-price delisting is allowed for frequently traded shares at a price at least 15% above the floor price.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 20A",
+   "effective": "2024-09-25",
+   "source": "s6"
+  },
+  {
+   "id": "r31",
+   "rule": "Shareholders who did not tender may still tender at the delisting price for at least 1 year after delisting.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 26",
+   "effective": "2021-06-10",
+   "source": "s6"
+  },
+  {
+   "id": "r32",
+   "rule": "A company delisted voluntarily may not apply to relist for 3 years; 10 years after a compulsory delisting under Chapter V.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 40(1)",
+   "effective": "2021-06-10",
+   "source": "s6"
+  },
+  {
+   "id": "r33",
+   "rule": "A listed subsidiary may delist through a tribunal scheme that swaps its shares for those of its listed parent in the same line of business.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 37",
+   "effective": "2021-06-10",
+   "source": "s6"
+  },
+  {
+   "id": "r34",
+   "rule": "Government companies held 90% or more by the acquirer with other public sector undertakings may delist at a fixed price at least 15% above the floor price.",
+   "instrument": "SEBI Delisting Regulations 2021, Reg 38B",
+   "effective": "2025-09-03",
+   "source": "s6"
+  },
+  {
+   "id": "r35",
+   "rule": "An inbound cross-border merger (the surviving company is Indian) has deemed RBI approval if it follows the regulations; shares go to non-residents under foreign-investment pricing, entry and sector rules.",
+   "instrument": "RBI FEMA.389/2018-RB, Regs 4, 9",
+   "effective": "2018-03-23",
+   "source": "s15"
+  },
+  {
+   "id": "r36",
+   "rule": "After an inbound merger, foreign borrowings must be brought into line with Indian rules, and assets not permitted under them sold, within 2 years.",
+   "instrument": "RBI FEMA.389/2018-RB, Reg 4(3), 4(5)",
+   "effective": "2018-03-23",
+   "source": "s15"
+  },
+  {
+   "id": "r37",
+   "rule": "The approving body in the cross-border merger rules is now the 'Competent Authority' instead of only the NCLT.",
+   "instrument": "RBI FEMA 389(1)/2026-RB",
+   "effective": "2026-06-05",
+   "source": "s15"
+  },
+  {
+   "id": "r38",
+   "rule": "A foreign holding company may merge into its wholly owned Indian subsidiary by the fast-track route of section 233. Both companies need the RBI's prior approval, and the Indian company makes the application.",
+   "instrument": "Companies (CAA) Rules 2016, Rule 25A(5), inserted by the Amendment Rules 2024",
+   "effective": "2024-09-17",
+   "source": "s42"
+  },
+  {
+   "id": "r39",
+   "rule": "General corporate purposes alone may not exceed 25% of the issue.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 7(2)",
+   "effective": "2018-11-10",
+   "source": "s2"
+  },
+  {
+   "id": "r40",
+   "rule": "Capital spending, for the lock-in test, includes repaying existing loans that were taken for capital spending.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 16(1) Explanation, Amendment 2025",
+   "effective": "2025-03-08",
+   "source": "s2"
+  },
+  {
+   "id": "r41",
+   "rule": "A listed public sector company whose public shareholding falls below 25% has 2 years to restore it.",
+   "instrument": "SCRR 1957, Rule 19A(2) proviso",
+   "effective": "2018-08-03",
+   "source": "s5"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A monitoring agency for every issue whatever its size (offer for sale excluded), reporting directly to exchanges within 45 days of a quarter (60 days for the last quarter; half-yearly for SME companies); ₹50,000 fine for each instance of non-cooperation.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s9"
+  },
+  {
+   "id": "a2",
+   "change": "LODR Working Group first report: Chapter I (use of issue money) went to consultation and led to the 22 December 2026 decision; Chapter II (penal provisions and exchange action) and Chapter III (related-party clarifications) are also in the report.",
+   "stage": "Working group report; consultation on Chapter I",
+   "announced": "2026-10-13",
+   "expected": "not announced",
+   "source": "s11"
+  },
+  {
+   "id": "a3",
+   "change": "A sub-group of the Primary Market Advisory Committee will review ICDR eligibility, lock-in, allotment, disclosure, pricing and due diligence rules.",
+   "stage": "Committee constituted",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "s12"
+  },
+  {
+   "id": "a4",
+   "change": "A working group will review the Innovators Growth Platform, including its fit for pre-revenue and deep-tech companies and migration to the Main Board.",
+   "stage": "Committee constituted",
+   "announced": "2026-11-04",
+   "expected": "not announced",
+   "source": "s13"
+  },
+  {
+   "id": "a5",
+   "change": "Automatic freezing of trading by designated persons and their immediate relatives would extend from results to all listed price-sensitive events; phased by company size from 1 April 2027 in the draft.",
+   "stage": "Consultation paper, comments until 14 January 2027; the date is the draft's proposed first phase",
+   "announced": "2026-12-24",
+   "expected": "2027-04-01",
+   "source": "s14"
+  },
+  {
+   "id": "a6",
+   "change": "Corporate Laws (Amendment) Bill 2026: merger applications for all companies in a scheme would go to the tribunal with jurisdiction over the surviving company, and fast-track mergers would need 75% by value of members present and voting.",
+   "stage": "Bill before Parliament: referred to a Joint Committee of both Houses on 23 March 2026; committee report presented on 3 August 2026; listed as pending in the bills record of Parliament on 24 December 2026",
+   "announced": "2026-03-23",
+   "expected": "not announced",
+   "source": "s17"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Why do so many startups \"reverse flip\" their domicile back to India before an IPO?",
+   "bank_ids": [
+    "VCS-18"
+   ]
+  },
+  {
+   "q": "Why do companies go public?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why would a company list if it receives none of the money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the founder or parent lose control when a company goes public?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much does it cost a company to do an IPO in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the yearly cost of staying listed?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can IPO money be used to repay loans?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do companies grow faster after listing?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/sectors/financial-services/capital-markets",
+   "/learn/economy/credit-ratings-and-independent-directors",
+   "/learn/economy/insider-trading-rules-and-trading-window",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/economy/private-capital",
+   "/learn/economy/valuing-a-pre-revenue-startup"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A company goes public when it offers shares to the public at large"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 4: choose the size and the mix"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By who is selling"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Issue cost = total issue expenses ÷ issue size"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The answer depends on the value of the company at the offer price"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Six announcements could change the calculation"
+  },
+  "tax": {
+   "status": "no_data",
+   "reason": "The Indian tax treatment of a reverse flip could not be verified (the income tax department's site refused automated access); the text says so and links the page on taxing investments."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "India's crowd of new listings is not the world's pattern"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "ICICI Securities, 2023 to 2025: a listed company leaves"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For investors who apply"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Limits of the evidence"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The fresh and sale split"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Issues that are open, upcoming or recently listed are on the IPO tool"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 38,
+  "calcs_recomputed": 34,
+  "findings": 15,
+  "fixed": 15,
+  "notes": 13,
+  "notes_open": [
+   "a penalty relief for minimum public shareholding that ended on 30 September 2026 is not mentioned (optional)"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read SEBI's annual report when published (Table 3.1 and the delisting table), the ICDR, LODR and Delisting consolidated texts and SEBI's board releases each quarter, and replace the draft figures for Razorpay once a prospectus is filed.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI Annual Report, Chapter 3 and Table 4.8",
+   "SEBI ICDR, LODR and Delisting Regulations (consolidated texts)",
+   "SEBI board meeting press releases",
+   "SCRR Rules 19(2)(b) and 19A",
+   "RBI FEMA.389/2018-RB",
+   "Corporate Laws (Amendment) Bill, 2026",
+   "Razorpay prospectus",
+   "SEBI review of the delisting framework"
+  ]
+ },
+ "glossary": {
+  "Going public": "Offering shares to outside investors for the first time and listing them on a stock exchange.",
+  "Growth capital": "Money raised to expand a business, as opposed to repaying lenders or paying out owners.",
+  "Exit": "The sale of a holding by an early investor or owner, in whole or in part.",
+  "Objects of the offer": "The section of an offer document that states what the money is for.",
+  "Net proceeds": "The fresh issue less the company's share of the expenses.",
+  "Dilution": "The fall in an existing owner's percentage when new shares are created.",
+  "Reverse flip": "Moving a startup's holding company back to India, usually by merging the foreign parent into the Indian company.",
+  "Inbound merger": "A cross-border merger in which the surviving company is Indian.",
+  "Exceptional items": "Large one-off costs or gains that accounts show separately from ordinary business.",
+  "Promoter": "The person or company that controls the issuer and is named as such in the offer document."
+ },
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Companies go public to raise capital, repay debt, let owners cash in and gain a traded share price; in 2025-26, 57.57% of India's IPO money went to selling shareholders and 42.43% to the companies.",
+   "body_html": "<p>Going public means offering shares to outside investors for the first time and listing them on a stock exchange. It is a choice, not a stage every company reaches. A company can grow for decades on its own profits, on loans or on private investors' money. Those that list accept costs, public scrutiny and a smaller share for the existing owners, and they do so for a handful of reasons that recur in one offer document after another.</p><p>The first reason is money for the business: new capital to expand, or to repay borrowings. The second is money for the owners, who turn part of an unlisted holding into cash. India's record leans towards the second. SEBI's annual report puts all IPO money of 2025-26 at ₹1,88,616 crore. By FinLit's calculation from its table, ₹1,08,584 crore of that, or 57.57%, was paid to shareholders who were selling, and ₹80,032 crore, or 42.43%, reached the companies as fresh capital. The other reasons do not show up as rupees raised: a public price for the shares, visibility, a market in which staff can realise their stock options, and quicker access to further capital once listed.</p><p>The price of these gains has several parts. In eight recent prospectuses that can be compared, the expenses of the issue alone ran from 1.56%, before GST, to 6.98% of the money raised. Existing owners are diluted when new shares are created. After listing, results are published every quarter within fixed deadlines, large events are announced within hours, and late filings carry a daily fine. Prospectuses describe the yearly bill for all this only in words. FinLit found no rupee figure for it in any document read, and says so rather than estimating one.</p><p>This document works through that decision: the benefits, the costs, the rules that shape the choice in India, and the evidence on what listing changes. It also explains the “reverse flip”, in which a startup brings its holding company home from abroad before an Indian IPO. Seven dated cases, from Jio Platforms' debt repayment to ICICI Securities' departure from the market, show the reasons at work. What an IPO is and how one runs is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>; issues open now are on the <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Going public turns a company owned by a few into one whose shares anyone can trade; 366 Indian companies did so through IPOs in 2025-26, against 320 the year before.",
+   "body_html": "<p>A private company, in the everyday sense used here, is one whose shares are not traded on an exchange. Its owners are usually founders, their families, a parent company, employees and a small number of investors. To sell a share, an owner has to find a buyer and agree a price privately. A company goes public when it offers shares to the public at large under an offer document and has them admitted to trading. From that day the shares have a price that changes with every trade, and the company answers to shareholders it has never met.</p><p>Some gains from listing belong to the company, such as new capital, lower debt or better terms from lenders. Some belong to the existing shareholders, such as cash for shares they could not easily sell before. Some are shared, such as a public valuation, a known name and a way for employees to turn stock options into money. An offer document states these reasons in a section called the objects of the offer. It is the first place to look for why a given company is listing, because Indian rules require fresh money to be tied to stated uses.</p><h3>Fresh money and exit money</h3><p>Two legal forms carry the two main motives. A fresh issue creates new shares, and the company keeps the money after expenses. An offer for sale passes existing shares from current owners to new ones, and the owners keep the money. One IPO can combine both. The mechanics and the trade-offs of each form have their own document, <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>. What matters here is that the split reveals the motive: a company that needs capital issues shares, and an owner that wants cash sells some.</p><p>The 2025-26 figures show both at work. Of 366 IPOs, 214 were purely fresh issues, which is 58.47% of the count, yet they raised only ₹21,866 crore, or 11.59% of the money. At the other end, 19 IPOs were purely offers for sale and moved ₹50,849 crore, none of it to the companies. The remaining 133 mixed the two and raised ₹1,15,901 crore. So most companies that list in India do it to bring in capital, while most of the money invested in Indian IPOs buys out earlier owners. Quoting only one of the two misleads.</p><h3>Listing is one route among several</h3><p>A company that needs money has alternatives. It can keep its profits, borrow, issue bonds, or take money from private investors. The private pool is itself large: FinLit's page on <a href=\"/learn/economy/private-capital\">private capital</a> tracks how much alternative investment funds have been promised and have invested. Debt is larger still. SEBI counts ₹9,11,078 crore raised through debt issues in 2025-26, several times the IPO total. Going public is therefore not simply “raising money”. It is raising money that carries no repayment date and no interest but brings permanent co-owners and permanent disclosure. The two worlds are set side by side in <a href=\"/learn/knowledge/alternative-investments/private-vs-public-markets\">private versus public markets</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "The decision runs in six steps, from naming the purpose to living as a listed company; at Jio Platforms, one purpose, repaying a subsidiary's debt, took ₹27,500 crore of ₹29,717.9 crore of net proceeds.",
+   "body_html": "<p>The choice belongs to the board and the owners. The steps below take its questions in order, with evidence from Indian offer documents at each one.</p><h3>Step 1: name the purpose</h3><p>The starting question is what listing is for. Four purposes appear in the prospectuses read for this document, often two or three together.</p><ul><li><b>Growth capital.</b> New money for capacity, technology, marketing or new markets. Meesho's prospectus set aside ₹1,390 crore for cloud infrastructure, ₹1,020 crore for marketing and brand, and ₹480 crore for the pay of technology staff. None of its named uses was debt.</li><li><b>Debt repayment.</b> Share capital replaces loans, so interest falls and lenders' claims shrink. Jio Platforms set aside 92.54% of its net proceeds for this; Oravel Stays, the company behind OYO, 80.63%, enough for about a third of the loan concerned.</li><li><b>Exit for shareholders.</b> Founders, funds or a parent company sell. LG Electronics India was a sale by its promoter from end to end, worth ₹11,604.7 crore.</li><li><b>Standing and a market price.</b> LG Electronics India's prospectus gave visibility, brand image, liquidity and a public market for the shares as what the company itself expected from listing. These bring no cash on the day.</li></ul><h3>Step 2: compare the alternatives</h3><p>Economists describe the choice as a trade-off between a need for outside money and the costs of getting it from the public. A staff paper of the US Federal Reserve, published in November 2025, tested this on American private companies. It found that a company whose investment needs exceeded its internal cash by one standard deviation more than its peers' was 73% more likely to go public. In plain words, companies tend to list when their plans outgrow their own cash.</p><p>Debt is the usual rival. It leaves ownership untouched, but it has to be serviced in bad years as well as good ones. Private equity is the other rival. It needs no public offer document, but the investor will want an exit, and an IPO is one way to provide it. That is why early investors price a future exit into what they pay on the way in, as the worked example on <a href=\"/learn/economy/valuing-a-pre-revenue-startup\">valuing a pre-revenue startup</a> shows. How a company weighs borrowing against share capital is covered in <a href=\"/learn/knowledge/corporate-finance/capital-structure\">capital structure</a>.</p><h3>Step 3: make the company fit to list</h3><p>It needs audited accounts in the required form, a board with independent directors, an audit committee, and a clean record of who owns what. The board and committee tests are explained on FinLit's page on <a href=\"/learn/economy/credit-ratings-and-independent-directors\">credit ratings and independent directors</a>. The eligibility tests for the IPO itself are in the introduction linked above. Companies whose holding company sits abroad face one more task, described next.</p><h3>The reverse flip: moving the holding company home first</h3><p>A reverse flip is a change of a startup's home. Many startups that operate in India have been owned through a parent company incorporated somewhere else. Meesho's parent was a Delaware company, Meesho Inc., incorporated on 10 May 2016. Pine Labs' parent was in Singapore. Founders and investors held shares in the foreign parent, and the parent held the Indian business. A reverse flip turns this the right way up for an Indian listing: the foreign parent is merged into the Indian company, the parent disappears, and its shareholders receive shares of the Indian company in exchange.</p><p>Why do it before an IPO? The first reason is mechanical. The company that lists in India is the Indian company. If the investors own the foreign parent, they do not directly hold the shares that will trade, so they cannot offer them in the IPO or later trade them on the exchange. After the merger they do. At Pine Labs, shareholders of the Singapore parent received 12,71,775 shares of the Indian company for every 10,000 shares they had held, and existing holders then sold ₹1,819.9 crore in its IPO.</p><p>The second reason is simplicity. Meesho's prospectus lists the aims of its scheme: a simpler group structure without cross-border management or control, separate companies for separate businesses, and better governance and reporting with more flexibility to raise money later.</p><p>The third reason is that the rules now make room for it. Normally, shares sold in a Main Board IPO have to have been held for at least one year before the draft is filed. Shares received in a merger would fail that test if the clock restarted on the merger date. SEBI's issue rules (the ICDR Regulations, 2018) exempt shares received under a scheme approved by a court or tribunal, if the business and invested capital are more than a year old. Since 9 September 2025 the exemption also covers shares that come from converting fully paid convertible securities received in such a scheme. SEBI's annual report for 2025-26 says that these changes, along with easier rules on promoters' contribution and founders' stock options, were made to help startups relocating to India.</p><p>The fourth reason is a lighter approval path. An inbound merger, in which the surviving company is Indian, is treated as having the RBI's prior approval if it follows the RBI's 2018 regulations. Since 17 September 2024 the company-law rules have also let a foreign holding company merge into its wholly owned Indian subsidiary by a fast-track route, with the RBI's prior approval for both companies.</p><p>It is not free, and it is not quick. Meesho's board approved its scheme in April 2024, the tribunal in Bengaluru approved it in May 2025, and the merger took effect on 21 June 2025. Its accounts show ₹68.1 crore of business-combination expenses in 2024-25 and ₹98.8 crore more in the next six months. Pine Labs needed the High Court in Singapore in May 2024, the tribunal in Chandigarh in April 2025 and an appellate tribunal order in May 2025. Two gaps remain. FinLit has not verified how India taxes shareholders or companies in a reverse flip, and it has not found an official count of how many companies have done one.</p><h3>Step 4: choose the size and the mix</h3><p>The next choices are how much of the company to offer and how much of that will be new shares. A large fresh issue brings more cash and more dilution. A large sale brings the owners more cash and the company none. Regulation sets the outer limits: a minimum share for the public that depends on the company's size, limits on how much large holders may sell when a company without the required profit record lists through the institutional route, and caps on money raised for unspecified purposes. The India section below sets them out. Recent choices vary widely. Meesho's offer was 21.60% sale, Zetwerk's 43.54%, Pine Labs' 46.67%, Paras Healthcare's 65.52%, and Jio Platforms' and Oravel Stays' nil.</p><h3>Step 5: pay for the issue and live with the price</h3><p>Merchant bankers, lawyers, auditors, registrars, advertising and filing fees are paid out of the proceeds or by the sellers. LG Electronics India's prospectus put the bankers' fees alone at ₹225.94 crore, 69.10% of all its offer expenses. What the bankers do for that is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>. The offer price then sets what each new share brings in. The full sequence from draft to listing is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process end to end</a>.</p><h3>Step 6: live as a listed company</h3><p>Listing day is the start of the bargain's other half. The company publishes results every quarter, announces large events within hours, reports how it used the issue money, and puts its executives under insider-trading rules, which are explained on the page on <a href=\"/learn/economy/insider-trading-rules-and-trading-window\">insider trading rules and the trading window</a>. In return it can come back for more money by quicker routes than an IPO. Listed companies raised ₹2,62,240 crore through placements to institutions, preferential allotments and rights issues in 2025-26, which is 1.39 times what all IPOs raised. That continuing access is one of the less visible reasons to list.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Four motives explain most listings: capital for growth, repayment of debt, exit for owners, and standing in the market; the 133 mixed IPOs of 2025-26 combined them, with ₹58,166 crore fresh and ₹57,735 crore sold.",
+   "body_html": "<p>Companies that go public can be grouped by what they want from it, by who is selling, and by how large they are. The groups overlap, and a single issue often belongs to several.</p><h3>By purpose</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Purpose</th><th>Form it takes</th><th>Who receives the money</th><th>Dated example</th></tr></thead><tbody><tr><td>Growth</td><td>Fresh issue</td><td>The company</td><td>Meesho, December 2025: cloud systems, marketing, technology staff</td></tr><tr><td>Debt repayment</td><td>Fresh issue</td><td>The company, then its lenders</td><td>Jio Platforms, October 2026: ₹27,500 crore to prepay a subsidiary's borrowings</td></tr><tr><td>Exit</td><td>Offer for sale</td><td>Selling shareholders</td><td>LG Electronics India, October 2025: the promoter sold 15.00%</td></tr><tr><td>Growth or debt with part exit</td><td>Both</td><td>Split between company and sellers</td><td>Zetwerk, October 2026: ₹2,830 crore fresh, ₹2,182.3 crore sold</td></tr><tr><td>Standing, price, liquidity</td><td>Any</td><td>Nobody directly</td><td>Stated by LG Electronics India as the company's own benefit</td></tr></tbody></table></div><p>Growth and debt repayment both strengthen the company, but in different ways. Growth money is spent on something new, so its result depends on whether the project works. Debt money buys certainty: interest stops from the day of repayment, but no new factory or product exists afterwards.</p><p>Acquisitions are a fifth purpose, and a vaguer one. Zetwerk set aside ₹533.8 crore for unidentified acquisitions and general corporate purposes together. Pine Labs' figure for the same pair was ₹626.3 crore. A listed company can in principle also pay for an acquisition with its own shares, because the seller receives something with a market price. FinLit read no dated Indian case of a newly listed company doing so, and therefore offers no example.</p><h3>By who is selling</h3><ul><li><b>A parent company.</b> It keeps control and turns a slice into cash. The LG Electronics India sale is of this kind. Listing also gives the parent a public value for what it keeps.</li><li><b>Private equity and venture funds.</b> A fund has a limited life and has to return cash to its own investors, so an exit is built into the investment. At Paras Healthcare the investor Commelina sold 56.49% of its shares for ₹650 crore. They had cost it ₹114.15 each on average, and the offer price was ₹693. That is 6.07 times cost, before any adjustment for the years the money was tied up. How such funds work is in <a href=\"/learn/knowledge/alternative-investments/private-equity\">private equity</a>.</li><li><b>A founder or promoter.</b> Paras Healthcare's promoter went from 72.80% to 63.95%, partly because new shares were created and partly through his own sale.</li><li><b>Nobody.</b> In a pure fresh issue the owners keep every share and are diluted only by the new ones. Jio Platforms and Oravel Stays were both of this kind.</li></ul><h3>By size and platform</h3><p>Size changes the typical motive. On the platforms for small and medium enterprises, 257 companies raised ₹11,587 crore in 2025-26, an average of ₹45.1 crore, and SEBI's long study found the sale share there generally between 0% and 27%. Small companies list mainly for capital. On the Main Board, 109 companies raised about ₹1.8 lakh crore, with a median issue of ₹760 crore, and from 2016 onwards issues of ₹1,000 crore and more generally had a sale share of 60% to 90%. Large companies more often list so that owners can sell. The small-company route has its own rules, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Selling shareholders took 57.57% of 2025-26 IPO money, against 61.29% a year earlier; the same handful of ratios shows who gains and what listing costs in any one issue.",
+   "body_html": "<p>The reasons for going public can be measured from an offer document with a few divisions. Each example below uses figures from SEBI's annual report or from the named offer document. Prospectuses print amounts in millions of rupees; ₹10 million is ₹1 crore.</p><h3>Sale share: who gets the money</h3><p>Sale share = offer for sale ÷ total issue. For all IPOs of 2025-26, the pure sales (₹50,849 crore) and the sale part of mixed issues (₹57,735 crore) add up to ₹1,08,584 crore. Divided by ₹1,88,616 crore, that is 57.57%. The year before, ₹1,05,624 crore of ₹1,72,328 crore gives 61.29%. For single issues: Meesho 21.60%, Zetwerk 43.54%, Pine Labs 46.67%, Paras Healthcare 65.52%. A share of nil means that all the money, less expenses, stays in the business. A share of 100% means that none does.</p><h3>Debt share of net proceeds: how much is repair and how much is growth</h3><p>Debt share = amount set aside for repayment ÷ net proceeds, where net proceeds = fresh issue less the company's share of the expenses. Every figure here uses that base. Jio Platforms' net proceeds were ₹301,876 million less ₹4,697 million, which is ₹297,179 million. Of that, ₹275,000 million was for debt: 92.54%. Pine Labs set aside ₹5,320 million of ₹19,783.34 million, or 26.89%, and planned the rest for technology, checkout devices, units abroad and general purposes. Zetwerk's two repayments were ₹21,600 million of ₹26,938.38 million, or 80.18%. Meesho named no debt, and its three growth uses came to 70.70% of net proceeds of ₹40,878.30 million.</p><h3>Dilution: what existing owners give up</h3><p>Dilution = new shares ÷ total shares after the issue. Each existing owner's percentage shrinks in that proportion even if no share is sold. Jio Platforms' new shares were 2.93% of its capital after the issue. On a fully diluted basis, which counts convertible securities and stock options, Reliance Industries' 66.35% therefore became 66.35% × (1 − 2.93%) = 64.41%, the figure printed in the prospectus. On paid-up capital alone the same holding is 66.43% before and 64.48% after. At Oravel Stays the largest promoter went from 39.95% on a fully diluted basis to 34.37%, a change of -13.97% in the size of its stake, without a sale. Percentage is not value: a smaller share of a company that has just received cash can be worth the same or more.</p><h3>Issue cost: the price of raising the money</h3><p>Issue cost = total issue expenses ÷ issue size. The nine prospectuses below give the figures as estimates made before the final bills.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company</th><th>Issue size (₹ crore)</th><th>Expenses (₹ million)</th><th>Cost</th><th>Tax in the total</th></tr></thead><tbody><tr><td>Mahanadi Coalfields (Nov 2026)*</td><td>8,981.1</td><td>1,060.53</td><td>1.18%</td><td>Included</td></tr><tr><td>Jio Platforms (Oct 2026)</td><td>30,187.6</td><td>4,697</td><td>1.56%</td><td>GST excluded</td></tr><tr><td>LG Electronics India (Oct 2025)</td><td>11,604.7</td><td>3,269.79</td><td>2.82%</td><td>Included</td></tr><tr><td>Meesho (Dec 2025)</td><td>5,421.2</td><td>2,069.62</td><td>3.82%</td><td>Included</td></tr><tr><td>Paras Healthcare (Oct 2026)</td><td>1,450</td><td>663.67</td><td>4.58%</td><td>Included</td></tr><tr><td>Zetwerk (Oct 2026)</td><td>5,012.3</td><td>2,411.26</td><td>4.81%</td><td>Included</td></tr><tr><td>Pine Labs (Nov 2025)</td><td>3,899.9</td><td>1,940</td><td>4.97%</td><td>Included</td></tr><tr><td>Carlsberg India (Dec 2026)</td><td>3,672.8</td><td>1,915.75</td><td>5.22%</td><td>Included</td></tr><tr><td>Oravel Stays (Dec 2026)</td><td>3,350</td><td>2,338.05</td><td>6.98%</td><td>Included</td></tr></tbody></table></div><p>* The Mahanadi Coalfields figure is not like for like. Its prospectus says the bankers themselves bore advertising, printing and their own lawyers' fees; the other tables carry advertising and legal fees in the total. It is left out of the range quoted in this document, which starts at Jio Platforms' 1.56%, a figure that leaves out GST.</p><p>It is tempting to read the table as “a bigger issue costs a lower percentage”. The figures do not support that as a rule. Paras Healthcare, the smallest issue here, paid a lower percentage than Zetwerk, Pine Labs, Carlsberg India and Oravel Stays, all of them larger. Zetwerk and Meesho raised similar sums and paid 4.81% and 3.82%. These are nine issues chosen for this document, not a survey. Oravel Stays' own prospectus prints 6.97%; the division gives 6.98%.</p><h3>Leverage after the issue</h3><p>Debt-equity ratio = borrowings ÷ shareholders' funds. Paras Healthcare showed the effect of its own plan. Repaying ₹3,750 million would take borrowings from ₹8,888.93 million to ₹5,138.93 million, a cut of 42.19%. It estimated that the ratio would fall from 2.00 times at 30 June 2026 to 1.15 times. That estimate counts only the repayment, not the extra share capital, so it isolates one effect rather than forecasting the balance sheet.</p><h3>Exit multiple: what an early investor made</h3><p>Exit multiple = price per share received ÷ average cost per share. For Commelina at Paras Healthcare, ₹693, the final offer price, ÷ ₹114.15 is 6.07 times. The multiple ignores time. A yearly rate needs the dates of purchase, which this document does not have. Whether the offer price is reasonable for a new shareholder is a separate question, treated in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Indian rules decide how much must be offered (25% of the smallest companies, 2.5% as the floor for the largest), who may sell, how money may be used, and what a listed company owes the market.",
+   "body_html": "<p>Four sets of rules shape the decision. The Securities Contracts (Regulation) Rules fix the minimum public share. SEBI's ICDR (Issue of Capital and Disclosure Requirements) Regulations govern the issue. Its LODR (Listing Obligations and Disclosure Requirements) Regulations govern life after listing. SEBI's Delisting Regulations govern the way out. The rules table at the end of this section gives each instrument and date; the paragraphs here explain what each does to the choice.</p><h3>How much of the company has to be offered</h3><p>An owner who fears losing control asks this first. The answer depends on the value of the company at the offer price. The present tiers date from 13 March 2026, which left those up to ₹4,000 crore as they were and eased those above ₹50,000 crore. Up to ₹1,600 crore, at least 25% goes to the public. Between ₹1,600 crore and ₹4,000 crore, the offer has to be worth at least ₹400 crore. Between ₹4,000 crore and ₹50,000 crore, it is at least 10%. Above that the percentage falls and a minimum amount applies: ₹1,000 crore and 8% up to ₹1 lakh crore, ₹6,250 crore and 2.75% up to ₹5 lakh crore, and ₹15,000 crore and 1% beyond, with a floor of 2.5% of each class of shares. Jio Platforms offered 2.93% under this last tier; the earlier rule asked at least 5% of any company above ₹1 lakh crore.</p><p>A small first offer is a delay and not an exemption. The middle tiers have three or five years to reach 25%. A company above ₹1 lakh crore that lists with less than 15% in public hands has five years to reach 15% and ten to reach 25%. After that a listed company keeps public shareholding at 25% or more, and has twelve months to repair a shortfall, or two years if it is a public sector company. An owner who lists a sliver is therefore agreeing to give up a quarter in time.</p><h3>Who may sell, and who has to stay</h3><p>The rules let owners sell but make them stay invested. Promoters are required to contribute at least 20% of the capital after the issue, if the company has an identifiable promoter, and that part is locked in for 18 months. The period is three years when most of the fresh money is for capital spending, which since 8 March 2025 includes repaying loans taken for capital spending. So listing to clear project loans can tie a promoter down for longer. Other pre-issue holders are generally locked in for six months. The full schedules are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes\">IPO lock-in and shareholding changes</a>, and who may sell what is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p><p>A company that does not meet the profit tests can list through the institutional route of Regulation 6(2), as Meesho did. There, sellers face an extra limit. Someone who owns more than 20% may offer at most half of that holding, and someone with less than 20% may offer at most 10% of the company's pre-issue capital. Since 8 March 2025 the count starts from the date of the draft and includes shares sold privately before the issue.</p><h3>What the money may be used for</h3><p>Fresh money has to be tied to stated objects. General corporate purposes may take no more than 25% of the issue, acquisitions not yet identified no more than 25%, and the two together no more than 35%. A credit rating agency already monitors the spending in larger fresh issues, and SEBI's board decided on 22 December 2026 to widen that check. The decision, its reporting deadlines and its status are on FinLit's page on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>.</p><h3>The duties that begin on listing day</h3><p>The LODR Regulations turn “being public” into a timetable. The deadlines below are the ones that shape the working year of a listed company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Duty</th><th>Deadline or test</th><th>Late or missing</th></tr></thead><tbody><tr><td>Outcome of a board meeting</td><td>30 minutes after it closes; 3 hours in most cases when it closes after trading hours</td><td>Fine not verified</td></tr><tr><td>Other material events</td><td>12 hours if they arise inside the company, 24 hours if outside</td><td>Fine not verified</td></tr><tr><td>Quarterly results</td><td>45 days after the quarter ends</td><td>₹5,000 a day</td></tr><tr><td>Audited annual results</td><td>60 days after the year ends</td><td>₹5,000 a day</td></tr><tr><td>Shareholding pattern</td><td>21 days after the quarter ends</td><td>₹2,000 a day</td></tr><tr><td>Annual report</td><td>As the regulations set</td><td>₹2,000 a day</td></tr><tr><td>Statement of any deviation in the use of issue money</td><td>Every quarter</td><td>₹1,000 a day</td></tr><tr><td>Related-party disclosures</td><td>As the regulations set</td><td>₹5,000 a day</td></tr></tbody></table></div><p>Some events, listed in a schedule, are always announced. Others are tested for size, and one test is the lowest of 2% of turnover, 2% of net worth and 5% of average profit or loss after tax. A company with thin profits reaches that line quickly. The audit committee needs at least three directors, two-thirds of them independent, and meets at least four times a year with no gap above 120 days. The secretarial auditor has to be peer-reviewed and rotates. Material dealings with related parties are now identified by turnover-based thresholds, which matters for family groups whose unlisted companies trade with the listed one.</p><p>The fines are small beside the revenue of a large company. They are only the first step. If the default goes on, the exchange can have the promoters' whole shareholding frozen, restrict and then suspend trading, and start compulsory delisting six months after suspension. For most companies the larger costs are staff, systems, auditors, lawyers and management time. LG Electronics India and Oravel Stays, which had 121 subsidiaries to bring under one set of controls, both warned of such costs in their risk factors. Neither gave a figure. FinLit has not verified what an Indian company spends each year to stay listed. How the rulebook fits together is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework\">the IPO regulatory framework</a>.</p><h3>Bringing the holding company home</h3><p>For a startup with a foreign parent, five provisions decide whether a reverse flip and an IPO fit together. First, the ICDR exempts shares received under an approved scheme from the one-year holding test for a sale, provided the business and the capital are older than a year. Second, from 9 September 2025 the exemption also covers shares from convertible securities received in the scheme. Third, from 8 September 2025 a founder named as a promoter may keep and exercise options granted at least one year before the draft is filed. Fourth, company law asks for the RBI's prior approval of a merger with a foreign company, and the RBI's cross-border merger regulations treat an inbound merger that follows them as having it. One that does not follow them has no such cover. Shares then go to non-residents under the foreign-investment rules on price, entry route and sector, and foreign borrowings and assets that Indian rules do not allow have to be brought into line within two years. Fifth, since 17 September 2024 a foreign holding company has been able to merge into its wholly owned Indian subsidiary by the fast-track route. Rule 25A(5) asks both companies to obtain the RBI's prior approval, which the RBI's regulations treat as given when the merger follows them. The Indian company makes the application to the central government. The amended rules of September 2025 repeat this case in their list of mergers that may use the route.</p><p>What is not covered here matters as much. The income tax department's site refused automated access when this document was prepared, so FinLit has not verified how Indian tax law treats the companies, the investors or the option holders in a reverse flip. General rules on gains from shares are in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>, which does not deal with this case.</p><h3>The way back out</h3><p>Listing can be undone, but not cheaply. A voluntary delisting needs a special resolution in which public votes in favour are at least twice those against. The acquirer's offer succeeds only if its holding reaches 90%. If it fails, the acquirer bears the costs and no new offer may be made for six months. Since 25 September 2024 a fixed price at least 15% above the floor price has been allowed for frequently traded shares. Shareholders who stay out can still tender at the delisting price for at least a year, and the company may not apply to relist for three years. For an owner, going public is close to a one-way decision. What a shareholder faces in a delisting is explained in <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">IPOs, open offers, delisting, QIPs and bonus issues</a>.</p><h3>Changes announced, not yet in force</h3><p>Six announcements could change the calculation. The board meeting that approved wider monitoring also approved a new SME framework, including who may use the SME platform, sales by owners and lock-ins; it is outlined on the board decisions page above. Wider monitoring of issue money would add a reporting duty to small fresh issues. A sub-group formed on 16 November 2026 will review the ICDR's rules on eligibility, lock-in, allotment, disclosure, pricing and due diligence, so it could alter both the ease of listing and the time owners stay locked in. A working group formed on 4 November 2026 will look at the Innovators Growth Platform, including whether it suits companies without revenue. The first report of the LODR Working Group also covers penalties and related-party rules. A consultation paper of 24 December 2026 proposes automatic trading freezes for insiders around every price-sensitive event, phased in by company size from 1 April 2027 in the draft. The Corporate Laws (Amendment) Bill, 2026 would change which tribunal hears a merger and the vote a fast-track merger needs, which bears on reverse flips. It went to a Joint Committee of both Houses on 23 March 2026 and the committee's report was presented on 3 August 2026. The report recommends a fair-value exit or buyout option for shareholders who dissent from a fast-track merger. The Bill was not among those passed in the Monsoon Session that ended on 13 August, and Parliament's bills record listed it as pending on 24 December 2026. None of these is in force.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Across OECD countries, delistings have outnumbered new listings in almost every year since 2008, while Asia's share of global IPO money rose from 29% in 2000-2008 to 48% in 2009-2025.",
+   "body_html": "<p>India's crowd of new listings is not the world's pattern. The OECD reports that its member countries have lost more listed companies than they gained in almost every year since 2008. Companies there are also waiting longer: the median age at IPO rose from 8 years in 2008 to 15 years in 2025. The balance has moved to Asia, though 2025 was a slower year there. Companies raised about US$76 billion in 854 IPOs, against a three-year average (2022-2024) of US$85 billion and 882 IPOs.</p><h3>Who gets the money elsewhere</h3><p>SEBI compared the sale share of IPOs across markets, using Bloomberg data. China and Hong Kong show 0% to 4%, the United States 6% to 29%, and South Korea 7% to 49%. India's study for April 2011 to December 2025 shows 63%, or ₹5 lakh crore of ₹7.9 lakh crore. In the other markets named, an IPO is mainly a way for the company to raise capital. In India's larger issues it has more often been a way for owners to sell. On India's Main Board the sale share was below 50% in 2011 to 2015, above 60% from 2016, and 87% at its peak in 2020. One shift is worth noting: IPOs that were more than 70% sale fell from over half of the total in 2017 to 2021 to about one-fourth in recent years.</p><h3>Does listing help companies grow?</h3><p>Two studies read for this document measure it. The Federal Reserve paper compared US companies that listed with similar ones that stayed private. Four years on, capital spending and total assets had risen by over 40% relative to the private group. Borrowing costs fell by 0.38 percentage points after allowing for risk, so listing helped with lenders as well as with shareholders. Leverage fell at first, but after four years it was not significantly different from that of the private companies, which suggests that they borrowed again to grow.</p><p>The World Bank looked at low- and middle-income countries, where about 14,000 firms used capital markets for the first time between 2000 and 2022. An equity issue went with a 13% rise in physical capital, against 5% for a bond issue. Both results describe averages. Neither study is about India, and FinLit found no official study that follows Indian companies after listing and compares them with similar private ones.</p><h3>What it costs elsewhere</h3><p>The OECD puts underwriting fees typically at 2% to 8% of the money raised, and says they make up more than 60% of total IPO costs in the markets it cites. LG Electronics India's bankers took 69.10% of its offer expenses, in line with that. The totals in the metrics section, 1.56% to 6.98% of the issue, include more than underwriting, so the two ranges should not be compared directly. Pages of the US Securities and Exchange Commission refused access when this document was prepared, so its cost and listing figures are not used.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Seven companies show the motives in practice: two repaid debt, one was a promoter's sale, one mixed both, two came home from abroad first, and one, ICICI Securities, left the market in March 2025.",
+   "body_html": "<h3>Jio Platforms, October 2026: new shares to repay debt</h3><p>What happened. Jio Platforms offered 27,00,00,000 new shares at ₹1,119 and raised ₹30,187.6 crore, by its prospectus of 24 October 2026. No existing holder sold. Shares worth ₹500 crore were reserved for employees, at a discount of ₹54 a share.</p><p>Why. Of net proceeds of ₹29,717.9 crore, ₹27,500 crore was set aside to prepay borrowings of its telecom subsidiary, Reliance Jio Infocomm. The remaining ₹2,217.9 crore was for general corporate purposes. This is the debt motive in almost pure form: 92.54% of the money replaced loans with share capital.</p><p>What changed. Reliance Industries' stake went from 66.35% to 64.41% on a fully diluted basis, through dilution alone. The issue was only 2.93% of the company, which the rules before 13 March 2026, with their 5% floor for the largest companies, would not have allowed. A company of that size then has to raise its public share over the following years. The expenses, ₹469.7 crore before GST, came to 1.56% of the issue.</p><h3>LG Electronics India, October 2025: a promoter's sale</h3><p>What happened. The promoter sold 10,18,15,859 shares, 15.00% of the company, for ₹11,604.7 crore. The prospectus of 9 October 2025 shows no fresh issue, so the Indian company received nothing.</p><p>Why. For the promoter the reason was cash and a public value for the stake it kept. For the company, the prospectus names greater visibility and brand image, liquidity and a public market for its shares. Its risk factors give the other side: legal, accounting and governance expenses that an unlisted company does not bear, and management attention drawn away from the business.</p><p>What changed. The company took on the duties of a listed company without receiving capital for them. The promoter bore the offer expenses of ₹326.98 crore, 2.82% of the offer, except listing fees and audit fees unrelated to the offer. A company can go public when it needs no money, because its owner does the deciding.</p><h3>Oravel Stays (OYO), December 2026: capital to repay part of a loan</h3><p>What happened. The company behind OYO made an entirely fresh issue of ₹3,350 crore at ₹13 a share, by its prospectus of 15 December 2026. It was a second attempt: an earlier draft had been withdrawn in 2024.</p><p>Why. ₹2,512.5 crore, 80.63% of the net proceeds, was to prepay part of a term loan owed jointly by its Singapore, US and Netherlands subsidiaries. That is up to 32.39% of the ₹7,756.4 crore of principal outstanding at 30 September 2026, so about two-thirds of the loan remains. As with Jio Platforms, share capital with no repayment date replaces debt that has one.</p><p>What changed. SVF India, the largest promoter, went from 39.95% on a fully diluted basis to 34.37% without a sale. Issue expenses of ₹233.8 crore took 6.98% of the money, the highest share in the sample. The company, with 121 subsidiaries, told investors that listing would raise its compliance costs and strain its resources.</p><h3>Paras Healthcare, October 2026: part repair, part exit</h3><p>What happened. The hospital company raised ₹1,450 crore: ₹500 crore of new capital and ₹950 crore of sales by its promoter and an investor, by its prospectus of 23 October 2026.</p><p>Why. Two motives met in one issue. The company planned to use ₹375 crore against borrowings of ₹888.9 crore. The investor Commelina sold 56.49% of its shares, bought at an average of ₹114.15, for ₹650 crore and kept the rest. Of every ₹100 raised, ₹65.52 went to sellers.</p><p>What changed. The company estimated a debt-equity ratio of 1.15 times against 2.00 before, counting the repayment alone. The promoter's stake went from 72.80% to 63.95%, still a clear majority. A high sale share and a benefit to the company can sit in the same issue.</p><h3>Meesho, 2025: home from Delaware, then a growth issue</h3><p>What happened. Meesho's holding company, Meesho Inc., was a Delaware corporation. The board approved a composite scheme on 26 April 2024, the National Company Law Tribunal in Bengaluru approved it on 27 May 2025, and the parent merged into the Indian company on 21 June 2025. The prospectus is dated 5 December 2025: ₹5,421.2 crore at ₹111 a share, made up of a fresh issue of ₹4,250 crore and a sale of 10,55,13,839 shares for ₹1,171.2 crore.</p><p>Why. The scheme aimed at a simpler group without cross-border management or control, with separate companies for separate businesses and more freedom to raise funds. The issue money was for growth: cloud infrastructure, marketing and technology staff, with the rest for acquisitions and general purposes.</p><p>What changed. The accounts show what the move cost. Expenses for the business combination were ₹13.1 crore in 2023-24, ₹68.1 crore in 2024-25 and ₹98.8 crore in the six months to September 2025, ₹179.9 crore in all. The 2024-25 sum included ₹25 crore provided for stamp duty and ₹11.4 crore for fees on higher authorised capital. Total exceptional items that year were far larger, ₹1,346.4 crore, but the combination was only 5.06% of them. The rest concerned the founders' stock options: ₹733.8 crore, or 54.50%, was tax the company paid when they exercised them on 31 March 2025, and ₹544.5 crore came from changing and speeding them up. The offer itself cost ₹206.96 crore, 3.82% of its size.</p><h3>Pine Labs, 2024 to 2025: home from Singapore, through courts in two countries</h3><p>What happened. Pine Labs' parent was a Singapore company. The High Court there made its order on 9 May 2024, and the tribunal in Chandigarh made its own on 9 April 2025, which is read with an appellate tribunal's order of 1 May 2025. The parent then merged into the Indian company, and those who were its shareholders on 6 June 2025 received 12,71,775 Indian shares for every 10,000 held. The prospectus is dated 11 November 2025: ₹2,080 crore of new capital and ₹1,819.9 crore of sales.</p><p>Why. The merger put the investors' shares, and the staff's, in the company that would list. Staff who held options in the Singapore parent received 6,15,79,961 options in India, so their ownership was carried over rather than cancelled. The IPO money had four uses: ₹532 crore for debt, ₹60 crore for subsidiaries abroad, ₹760 crore for technology and checkout devices, and ₹626.3 crore for general purposes and unidentified acquisitions.</p><p>What changed. The staff option pool stood at 10,20,98,072 options, of which 85.34% had been granted by the prospectus date. For those employees, listing turned options into something that can be sold on an exchange once the scheme and lock-in rules allow. Offer expenses were about ₹194 crore. How such plans work is in <a href=\"/learn/knowledge/ipo-and-capital-raising/esops-and-sweat-equity\">ESOPs and sweat equity</a>.</p><h3>ICICI Securities, 2023 to 2025: a listed company leaves</h3><p>What happened. On 29 June 2023 the board of ICICI Securities approved a scheme to take its shares off the exchanges. ICICI Bank held 74.85% and the public 25.15% at 31 March 2023. Under the scheme, public shareholders were to be allotted 67 ICICI Bank shares for every 100 they held, and their old shares were to be cancelled. The tribunal in Mumbai sanctioned it by orders of 21 August 2024, and the record date for delisting was 24 March 2025.</p><p>Why. The board letter spoke of business synergies with the bank. A plain merger was not open to it, because the bank may not run a broking business within itself, so the scheme kept the company as a separate, wholly owned subsidiary.</p><p>What changed. The company no longer has public shareholders of its own; they became shareholders of the bank. From the board's approval to the record date took about twenty-one months. When a parent prefers full ownership to a public price, the reasons for listing no longer hold.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For investors the motive decides where the money works: of ₹1,88,616 crore put into Indian IPOs in 2025-26, ₹80,032 crore entered company balance sheets and ₹1,08,584 crore changed owners.",
+   "body_html": "<h3>For the company</h3><p>A fresh issue changes the balance sheet at once: cash and share capital go up, and debt goes down if that was the plan. The slower effects come from being listed. Lenders can see audited results every quarter and a market value every day, which is one likely reason that US companies' borrowing costs fell after listing. Further capital can be raised from institutions or existing shareholders, by the routes compared in <a href=\"/learn/knowledge/ipo-and-capital-raising/fpo-rights-qip-preferential-compared\">FPO, rights, QIP and preferential issue</a>.</p><h3>For existing owners</h3><p>Owners gain a price and an exit, and lose some control and privacy. Dealings between the listed company and their other businesses come under disclosure.</p><h3>For employees</h3><p>Stock options in an unlisted company are a promise that is hard to spend. Listing gives the shares a price and buyers. Jio Platforms reserved ₹500 crore of its issue for staff, and Pine Labs carried its Singapore options over to India before listing. The Meesho case shows the other side: when options are exercised, tax falls due on them, and in its founders' case the company itself paid ₹733.8 crore.</p><h3>For investors who apply</h3><p>The motive tells an investor what the money will do. In a growth issue it depends on projects not yet completed. In a debt issue the saving in interest can be estimated from the prospectus, but no new business is created. In an offer for sale the investor takes over a seller's position, and the company is no richer than before. None of the three is better by nature.</p><p>The company and its owners choose the moment and know the business better than any applicant. How newly listed shares have behaved afterwards is a different question, covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance\">listing and post-listing performance</a>.</p><h3>For the market</h3><p>New listings widen the choice of companies that can be owned through an exchange, and an exit through an IPO returns cash to funds that can back the next set of private companies. The exchanges, depositories and bankers that serve this activity earn from it, as FinLit's <a href=\"/learn/sectors/financial-services/capital-markets\">capital markets sector page</a> describes. The traffic also runs the other way: in 2025-26 BSE removed 60 companies and NSE 13. Of BSE's 60, 31 were compulsory, 51.67% of the total, and 12 voluntary.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Listing has costs that no prospectus read here puts a yearly figure on, and it is hard to reverse: a voluntary delisting needs the acquirer to reach 90% and bars relisting for three years.",
+   "body_html": "<h3>Risks for a company that lists</h3><ul><li><b>A cost that never ends.</b> The issue expense is paid once; audits, filings, listing fees and compliance staff are paid every year. Several companies warn of this in words. None of those read gives an amount, so the running cost cannot be compared with the benefit from public documents alone.</li><li><b>Money that does not solve the problem.</b> Repaying loans lowers interest, but a business that kept needing loans may need them again.</li><li><b>Loss of control by instalments.</b> A company that lists with a small public share has to go to 25% in time. Later sales or issues of new shares come whether or not the price then suits the owners.</li><li><b>Paying without listing.</b> If an offer is withdrawn or fails, the bills to that date remain. LG Electronics India's prospectus says its bankers and lawyers would keep the fees already earned, with the company paying first and the seller reimbursing it. Oravel Stays shows it. The company behind OYO withdrew an earlier draft, told SEBI on 17 May 2024 and wrote off ₹57.4 crore of issue expenses as an exceptional item. A later attempt reached its prospectus in December 2026. The full timeline is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process end to end</a>.</li><li><b>Distraction.</b> Preparing an offer document takes senior people away from the business, and a reverse flip before it adds about a year of approvals, as Meesho and Pine Labs show.</li></ul><h3>Risks for the investor reading the motive</h3><ul><li><b>Taking the stated purpose as the whole reason.</b> The objects section says how fresh money will be used. It does not say why the owners chose this year, or what an early investor's own deadline is.</li><li><b>Reading a sale as a warning, or a fresh issue as a good sign.</b> Neither follows. The sale share shows where the money goes, not what the shares are worth.</li><li><b>Vague purposes.</b> General corporate purposes and unidentified acquisitions can together take up to 35% of an issue. That much of the plan can be unknown on the day of application.</li><li><b>Estimates.</b> Expenses, debt ratios and uses of money in a prospectus are the company's own estimates. Checks on the accounts behind them are described in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>, and warning signs in the disclosures in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>.</li></ul><h3>Drafts, red herring prospectuses and final figures</h3><p>An offer document goes through stages, and its figures firm up only at the last one. A draft can still change in size, mix and purpose. A red herring prospectus is close to final but lacks the price and the exact amounts. A prospectus has both. Razorpay is a live example of the first stage: its draft filing of 2 December 2026 proposes a fresh issue of up to ₹2,700 crore and a sale of up to 30,64,05,678 shares by holders who received Indian shares when Razorpay Inc. merged into the company. Those are proposals in a draft, not an issue that has taken place.</p><h3>Limits of the evidence</h3><p>The cases were chosen because each shows a motive clearly. They are not a random sample, and nothing about Indian IPOs in general can be concluded from their average. SEBI's report says it looked at the use of proceeds across a large set of IPOs, but it prints no split by purpose, so FinLit has no official total for how much Indian IPO money goes to debt, growth or acquisitions. The growth studies come from the United States and from groups of developing countries. The Indian tax treatment of a reverse flip was not verified. This document explains why companies list; it takes no view on any company or issue named in it.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "SEBI's annual report gives the yearly split of IPO money; the last one, published on 6 August 2026, showed ₹80,032 crore of fresh capital for companies, 42.4% of the total.",
+   "body_html": "<ul><li><b>The fresh and sale split.</b> Table 3.1 of SEBI's annual report is the source for the shares used here. The 2025-26 edition came out in August 2026.</li><li><b>The gap between IPOs and later fund-raising.</b> The same report counts placements, preferential allotments and rights issues. Preferential allotments rose 76.3% in 2025-26 while placements to institutions fell from ₹1,35,597 crore to ₹67,853 crore, so the easiest route for a listed company changes from year to year.</li><li><b>SEBI's rule changes.</b> The wider monitoring of issue money was decided on 22 December 2026 and has no start date yet. The <a href=\"/learn/economy/sebi-board-meeting-decisions\">board decisions page</a> follows it.</li><li><b>The ICDR sub-group and the Innovators Growth Platform group.</b> Both were formed in November 2026. A consultation paper from either would show whether listing becomes easier for young companies, and whether lock-ins change.</li><li><b>The trading-freeze consultation.</b> Comments close on 14 January 2027, and the draft's first phase is dated 1 April 2027.</li><li><b>The Corporate Laws (Amendment) Bill, 2026.</b> If passed, it would change the vote and the tribunal for mergers, including those that bring a holding company home. The Joint Committee's report was presented on 3 August 2026, and the Bill was listed as pending on 24 December 2026. A vote in either House is the next record to look for.</li><li><b>Offer documents as they are filed.</b> The objects section, the capital structure table and the table of issue expenses answer the three questions of this document: why, who gives up what, and at what cost. Issues that are open, upcoming or recently listed are on the <a href=\"/learn/tools/ipo\">IPO tool</a>.</li><li><b>Delistings.</b> SEBI's annual report also counts companies leaving. Voluntary exits were 12 on BSE and 10 on NSE in 2025-26. SEBI's chairman said on 12 June 2026 that SEBI will review the delisting framework further; he gave no date.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Companies list for capital, debt relief, owners' exits and standing; comparable Indian issue costs in the sample ran from 1.56% to 6.98%, and startups “reverse flip” so that investors hold the shares that will trade.",
+   "body_html": "<details class=\"kd-dd\"><summary>Why do companies go public?</summary><div><p>For four main reasons: to raise capital for growth, to repay debt, to let existing owners sell part of their holding, and to gain a public price, visibility and easier fund-raising later. Most Indian IPOs by number, 214 of 366 in 2025-26, were purely to bring money into the company. By value, 57.57% of the money went to sellers.</p></div></details><details class=\"kd-dd\"><summary>Why do so many startups &quot;reverse flip&quot; their domicile back to India before an IPO?</summary><div><p>Because the company that lists in India is the Indian company, and investors who own a foreign parent do not directly hold its shares. In a reverse flip the foreign parent merges into the Indian company, and founders, investors and staff receive Indian shares, which they can then sell in the IPO or trade after listing. It also leaves one simpler company to explain: Meesho said its scheme would end cross-border management or control and give more flexibility to raise funds. Rules help too. Shares received in an approved merger scheme are exempt from the one-year holding test for a sale in the IPO; since September 2025 this covers shares converted from convertible securities, and founders may keep options granted at least a year before the draft. An inbound merger that follows the RBI's regulations is treated as having its prior approval. The price is time and money. Meesho's Delaware parent merged in June 2025, 14 months after the board's approval, and the combination cost ₹68.1 crore in 2024-25 and ₹98.8 crore in the next half-year. Separately, that year's accounts carried ₹733.8 crore of tax paid for its founders on stock options and ₹544.5 crore from changing the options. Pine Labs needed orders from a court in Singapore and tribunals in India. FinLit has not verified the Indian tax treatment or an official count of such moves.</p></div></details><details class=\"kd-dd\"><summary>Why would a company list if it receives none of the money?</summary><div><p>Because its owners decide, and they gain. In a pure offer for sale the owner turns part of its stake into cash and obtains a public value for the rest. The company gets visibility, liquidity in its shares and a standing that can help later fund-raising. LG Electronics India listed this way in October 2025: its promoter sold 15.00% for ₹11,604.7 crore. The company took on the reporting duties without new capital.</p></div></details><details class=\"kd-dd\"><summary>Does the founder or parent lose control when a company goes public?</summary><div><p>Not usually at the start. Reliance Industries still held 64.41% of Jio Platforms after the issue on a fully diluted basis, and the promoter of Paras Healthcare 63.95%. The share falls over time, because a listed company has to reach and keep at least 25% in public hands. Even an owner with a majority then needs minority shareholders' votes for some decisions, such as a voluntary delisting.</p></div></details><details class=\"kd-dd\"><summary>How much does it cost a company to do an IPO in India?</summary><div><p>In eight comparable prospectuses from October 2025 to December 2026, total expenses were estimated at 1.56% to 6.98% of the issue. A ninth, Mahanadi Coalfields, printed 1.18%, but its bankers bore some costs that the others count. Size did not settle the percentage: a ₹1,450 crore issue paid 4.58%, and one of ₹3,672.8 crore paid 5.22%. Most totals include taxes and one excludes GST, so they are not strictly comparable. In an offer for sale the seller normally bears most of the bill.</p></div></details><details class=\"kd-dd\"><summary>What is the yearly cost of staying listed?</summary><div><p>FinLit has not found a rupee figure in any official document or prospectus it read. Companies describe it in words: more legal, accounting, governance and compliance work, and management time. What can be stated is the price of being late, such as ₹5,000 a day for quarterly or annual results and ₹2,000 a day for the annual report.</p></div></details><details class=\"kd-dd\"><summary>Can IPO money be used to repay loans?</summary><div><p>Yes, if the offer document names it as an object of the fresh issue. Jio Platforms set aside ₹27,500 crore in 2026, and Oravel Stays ₹2,512.5 crore for about a third of a term loan. The benefit is lower interest and less risk in bad years. Money from an offer for sale cannot do this, since it never reaches the company.</p></div></details><details class=\"kd-dd\"><summary>Do companies grow faster after listing?</summary><div><p>On average they invest more, in the studies available. US companies' capital spending and assets rose by over 40% against similar private companies in four years. In low- and middle-income countries an equity issue went with a 13% rise in physical capital. These are averages from other markets, and companies that list are often those with plans to grow. No comparable official study of Indian companies was found.</p></div></details><details class=\"kd-dd\"><summary>Can a listed company go back to being private?</summary><div><p>Yes, but the bar is high. Public votes in favour have to be at least twice those against, and the acquirer has to reach 90% of the shares. A listed subsidiary can also leave through a tribunal scheme that swaps its shares for its parent's. ICICI Securities did so in March 2025, at 67 ICICI Bank shares for every 100. After a voluntary delisting the company may not apply to relist for three years.</p></div></details><h3>Glossary</h3><ul><li><b>Going public</b>: offering shares to outside investors for the first time and listing them on a stock exchange.</li><li><b>Growth capital</b>: money raised to expand a business, as opposed to repaying lenders or paying out owners.</li><li><b>Exit</b>: the sale of a holding by an early investor or owner, in whole or in part.</li><li><b>Objects of the offer</b>: the section of an offer document that states what the money is for.</li><li><b>Net proceeds</b>: the fresh issue less the company's share of the expenses.</li><li><b>Dilution</b>: the fall in an existing owner's percentage when new shares are created.</li><li><b>Reverse flip</b>: moving a startup's holding company back to India, usually by merging the foreign parent into the Indian company.</li><li><b>Inbound merger</b>: a cross-border merger in which the surviving company is Indian.</li><li><b>Exceptional items</b>: large one-off costs or gains that accounts show separately from ordinary business.</li><li><b>Promoter</b>: the person or company that controls the issuer and is named as such in the offer document.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on 38 primary sources, all read on 24 December 2026: SEBI's regulations and reports, Government rules, RBI regulations, Parliament's records, ten offer documents, company filings, and OECD, World Bank and Federal Reserve studies.",
+   "body_html": "<p>FinLit built this document from primary sources only. The market totals come from SEBI's Annual Report 2025-26. The rules come from SEBI's consolidated regulations, the Securities Contracts (Regulation) Rules, the RBI's cross-border merger regulations, the Gazette and the records of Parliament. The company figures come from offer documents filed with SEBI and from ICICI Securities' own filings. The nine offer documents used for issue costs are final prospectuses. Razorpay's is a draft and is named as such where its figures appear. A company's own statement about its reasons is reported as what the document says.</p><p>The shares of IPO money, dilution, debt shares, issue costs and multiples were computed in code from the printed figures. Amounts printed in millions of rupees were converted to crore by dividing by ten. Start dates of some regulations were worked out from their commencement clauses and Gazette dates.</p><p>Not covered, because no source read supplies it: the yearly cost of staying listed, the Indian tax treatment of a reverse flip, an official split of IPO money by purpose, and a share-swap acquisition by a newly listed company. SEBI's older circulars were found by search and not from a full list, so an item from January to July 2026 may be missing.</p>"
+  }
+ ]
+}
