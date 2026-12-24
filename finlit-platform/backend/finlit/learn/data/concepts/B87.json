@@ -1,0 +1,115 @@
+{
+ "doc_id": "B87",
+ "path": "/learn/economy/rupee-against-dollar-euro-yuan",
+ "title": "The rupee against the dollar, euro and yuan over ten years",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Trade and the rupee",
+ "sub": "Ten years of the rupee against the US dollar, the euro and the Chinese yuan, year by year, from the Federal Reserve's rates.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Federal Reserve H.10</b>, rates to 18 Dec 2026</span><span>Next release <b>H.10, each Monday</b></span><span>Source: Federal Reserve</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Trade and the rupee",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Exchange rate": "The price of one currency in another; here, rupees for one dollar, euro or yuan.",
+  "Cross rate": "An exchange rate between two currencies worked out through a third, here the US dollar.",
+  "Depreciation": "A fall in a currency's value against another: more of it is needed to buy the same amount of the other."
+ },
+ "questions": [
+  "How has the rupee done against the dollar, euro and yuan over 10 years?",
+  "Why is a rise in rupees per dollar a fall in the rupee?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How has the rupee done against the dollar, euro and yuan over 10 years?",
+   "a": "Weaker against all three, 16 Dec 2016 to 18 Dec 2026: ₹ per dollar +36.1%, per euro +39.2%, per yuan +41.3% (Federal Reserve H.10; crosses FinLit's).",
+   "src": "From The rupee against the dollar, euro and yuan › Ten years · Federal Reserve"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "From 16 Dec 2016 to 18 Dec 2026 the rupee weakened against the dollar, the euro and the yuan: a dollar cost 36.1% more rupees, a euro 39.2% more and a yuan 41.3% more.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Rupees per dollar</small><b>₹92.31</b><span>18 Dec 2026 · was ₹67.82</span></div><div class=\"kd-tile\"><small>Rupees per euro</small><b>₹98.71</b><span>18 Dec 2026 · was ₹70.91</span></div><div class=\"kd-tile\"><small>Rupees per yuan</small><b>₹13.77</b><span>18 Dec 2026 · was ₹9.75</span></div><div class=\"kd-tile\"><small>Rupee against the dollar</small><b>−26.5%</b><span>Ten years · Federal Reserve</span></div><div class=\"kd-tile\"><small>Rupee against the euro</small><b>−28.2%</b><span>Ten years · FinLit's cross</span></div><div class=\"kd-tile\"><small>Rupee against the yuan</small><b>−29.2%</b><span>Ten years · FinLit's cross</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "How to read a rupee rate",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A rise in rupees per dollar is a fall in the rupee: more rupees are needed for the same dollar, so each rupee is worth less.",
+   "body_html": "<p>An <span class=\"kd-term\">Exchange rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Exchange rate\" aria-label=\"What is Exchange rate?\">i</button> quoted as rupees per dollar rises when the rupee weakens. The Federal Reserve publishes the dollar's rate against each currency; the rupee's rate against the euro and the yuan here is a <span class=\"kd-term\">Cross rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Cross rate\" aria-label=\"What is Cross rate?\">i</button>, the rupees per dollar multiplied by the dollars per euro, or divided by the yuan per dollar. The rupee's <span class=\"kd-term\">Depreciation</span><button type=\"button\" class=\"kd-i\" data-g=\"Depreciation\" aria-label=\"What is Depreciation?\">i</button> is worked on what a rupee is worth in dollars: 1 ÷ rupees per dollar.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 76
+  },
+  {
+   "no": 3,
+   "key": "ten",
+   "title": "Ten years, year by year",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Rupees per dollar rose in 9 of the ten years to 18 Dec 2026; the euro and yuan rates also carry the dollar's own swings against them, so they rose less steadily.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Date</th><th>₹ per US dollar</th><th>₹ per euro</th><th>₹ per yuan</th></tr></thead><tbody><tr><td>30 Dec 2016</td><td>₹67.92</td><td>₹71.67</td><td>₹9.78</td></tr><tr><td>29 Dec 2017</td><td>₹63.83</td><td>₹76.74</td><td>₹9.81</td></tr><tr><td>31 Dec 2018</td><td>₹69.58</td><td>₹79.71</td><td>₹10.12</td></tr><tr><td>31 Dec 2019</td><td>₹71.36</td><td>₹80.12</td><td>₹10.25</td></tr><tr><td>31 Dec 2020</td><td>₹73.01</td><td>₹89.29</td><td>₹11.19</td></tr><tr><td>30 Dec 2021</td><td>₹74.39</td><td>₹84.19</td><td>₹11.67</td></tr><tr><td>30 Dec 2022</td><td>₹82.72</td><td>₹88.49</td><td>₹11.99</td></tr><tr><td>29 Dec 2023</td><td>₹83.19</td><td>₹92.02</td><td>₹11.72</td></tr><tr><td>31 Dec 2024</td><td>₹85.55</td><td>₹88.55</td><td>₹11.72</td></tr><tr><td>31 Dec 2025</td><td>₹89.84</td><td>₹105.44</td><td>₹12.85</td></tr><tr><td>18 Dec 2026</td><td>₹92.31</td><td>₹98.71</td><td>₹13.77</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Against</th><th>16 Dec 2016</th><th>17 Dec 2021</th><th>18 Dec 2026</th><th>Rupees per unit, ten years</th><th>Rupee's value, ten years</th><th>A year (compound)</th></tr></thead><tbody><tr><td>US dollar</td><td>₹67.82</td><td>₹75.98</td><td>₹92.31</td><td>+36.1%</td><td>−26.5%</td><td>−3.1%</td></tr><tr><td>euro</td><td>₹70.91</td><td>₹85.68</td><td>₹98.71</td><td>+39.2%</td><td>−28.2%</td><td>−3.4%</td></tr><tr><td>Chinese yuan</td><td>₹9.75</td><td>₹11.92</td><td>₹13.77</td><td>+41.3%</td><td>−29.2%</td><td>−3.5%</td></tr></tbody></table></div><p>Each year's last business day with a rate in New York; the latest is 18 Dec 2026. Source: the Federal Reserve's H.10 rates; the euro and yuan rates in rupees are FinLit's cross. What moves the rupee, and India's reserves, is in <a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: The rupee and forex reserves</a>; whether price levels explain it, in <a class=\"kd-lk2\" href=\"/learn/economy/purchasing-power-parity\">FinLit: Purchasing power parity</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 182
+  },
+  {
+   "no": 4,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on the rupee's ten years.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How has the rupee done against the dollar, euro and yuan over 10 years?</summary><div><p>It weakened against all three. From 16 Dec 2016 to 18 Dec 2026 a dollar went from ₹67.82 to ₹92.31 (+36.1%), a euro from ₹70.91 to ₹98.71 (+39.2%) and a yuan from ₹9.75 to ₹13.77 (+41.3%); put the other way, the rupee lost 26.5%, 28.2% and 29.2% of its value against them, about 3.1%, 3.4% and 3.5% a year. Source: the Federal Reserve's H.10 rates; the euro and yuan in rupees are FinLit's cross of the Fed's dollar rates.</p></div></details><details class=\"kd-dd\"><summary>Why is a rise in rupees per dollar a fall in the rupee?</summary><div><p>Because more rupees are needed for each dollar. If a dollar costs ₹67.82 and later ₹92.31, each rupee is worth 1 ÷ 67.82 = 0.0147 dollars at first and 1 ÷ 92.31 = 0.0108 later: 26.5% less. The percentage rise in rupees per dollar (36.1%) is larger than the rupee's percentage fall, because the two are worked on different bases.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 166
+  },
+  {
+   "no": 5,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rates are the Federal Reserve's H.10 noon buying rates in New York, to 18 Dec 2026, read 24 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Indian rupee (rupees per dollar), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, euro (dollars per euro), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Chinese yuan (yuan per dollar), to 18 Dec 2026, read 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 56
+  }
+ ]
+}
