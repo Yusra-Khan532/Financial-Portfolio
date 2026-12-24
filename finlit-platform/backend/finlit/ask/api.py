@@ -493,9 +493,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
                                    "card": cd["kind"], "level": "brief", "counted": card_counted,
                                    **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
+                                   # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
+                                   **({"followups": list(cd["followups"])} if cd.get("followups") else {}), **({"parts": cd["parts"]} if cd.get("parts") else {}),
                                    # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
                                                  **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
+                                                 **({"followups": list(cd["followups"])} if cd.get("followups") else {}),
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
@@ -1038,8 +1041,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("replace", {"text": fb["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
                                "engine": ladder.engine_of(rung), "fallback": rung, "reason": why or "failed", "counted": False,
+                               **shaped_done(fb),
                                **({"check": {"style": "v2" if v2 else "v1", "engine": ladder.engine_of(rung), "model": None, "kind": None, "stop": "fallback",
-                                             "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
+                                             "usage": {}, "fallback": rung, "reason": why, **shaped_check(fb)}} if checking else {})})
             return
         await gw.aclose()
         not_counted = False                  # task #875: an answer with no written words (only what FinLit read) does not use one of the month's
@@ -1337,12 +1341,24 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
                            "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
                            "fallback": fb["rung"], "reason": reason, "counted": counted,
+                           **shaped_done(fb),
                            # the Answer check reads the engine from done.check, as on every other path (the clarify rule needs it, #873)
                            **({"check": {"engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]), "model": None,
                                          "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
-                                         "fallback": fb["rung"], "reason": reason}} if checking else {}),
+                                         "fallback": fb["rung"], "reason": reason, **shaped_check(fb)}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:
+    """The explained shape's extras on a FinLit-data answer (ask/explain.py, ASK_EXPLAIN on): done.followups for the panel's chips (#2584) and
+    done.parts for the panel and the graders, exactly as the card answers send them. Empty when the answer was not shaped. Pure: tested."""
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {})}
+
+
+def shaped_check(fb: Dict[str, Any]) -> Dict[str, Any]:
+    """done.check's copy of the follow-ups, which the graders' explains check reads (the shape library's followups_of). Pure: tested."""
+    return {"followups": list(fb["followups"])} if fb.get("followups") else {}
 
 
 def answer_subject(kind: str, question: str, early: Optional[Dict[str, Any]], symbol: Optional[str], wn: Optional[Dict[str, Any]]) -> Dict[str, str]:
