@@ -300,6 +300,29 @@ GDP has usually been ...") explains it rather than repeating it. Pure: tested.""
     return len(mine) >= 2 and mine <= {_key(f) for f in figures_in(a_body)} and not years
 
 
+_FAQ_ECHO = re.compile(r"^- \*\*([^*]{3,200}\?)\*\*\s+(?=\S)")
+
+
+def _same_question(a: str, b: str) -> bool:
+    """Two questions asking the same thing: at least 70% of the shorter one's content words are in the other (word stems of 5 letters)."""
+    def words(t: str) -> set:
+        return {w.lower()[:5] for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", t or "") if w.lower() not in _STOP}
+    x, y = words(a), words(b)
+    return bool(x and y) and len(x & y) >= 0.7 * min(len(x), len(y))
+
+
+def lead_line(line: str, question: str) -> str:
+    """The lead's line as shown: tidied as the lead (tidy), and a Learn FAQ's bold question left off when it only repeats the member's question
+    ("**What is the 10-year bond yield in India?** 7.34% ..." for "What is India's 10-year government bond yield today?"), so the first words
+    are the answer (the owner's D1). A FAQ asked another way keeps its question: it says which question the answer is to. Removes words only.
+    Pure: tested."""
+    out = tidy(line, lead=True)
+    m = _FAQ_ECHO.match(out)
+    if m and _same_question(m.group(1), question):
+        out = "- " + out[m.end():]
+    return out
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
@@ -370,17 +393,21 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
         missing["meaning"] = why_none or "No plain-words reading of this figure is held beside it."
     if not context:
         missing["context"] = "No earlier period, peer or driver is held beside this figure."         # said once, never per dropped line
-    if not watch:
-        missing["watch"] = "No dated event to watch is held for this."
-    out: List[str] = [tidy(y, lead=True) for y in lead_block] + [""]
+    # the owner's ten points (24 Dec 2026, BROWSER-MULTIBAGG M9/M10): the answer comes first (D1), so the lead carries no "From FinLit Learn:"
+    # header and no bold FAQ question that only repeats the member's own; "What to watch" is drawn only when a dated thing to watch is held
+    # (it is optional in the shape, and a reason line there read as filler, D7/D9)
+    lead_out = [lead_line(y, question) for y in lead_block if y.strip() != "From FinLit Learn:"]
+    out: List[str] = lead_out + [""]
     out += [HEADINGS[0]] + ([tidy(f"- {p}", shown=lead_block) for p in meaning] if meaning else [missing["meaning"]]) + [""]
-    out += [HEADINGS[1]] + ([tidy(y, shown=lead_block) for y in context_lines] if context else [missing["context"]]) + [""]
-    out += [HEADINGS[2]] + ([tidy(y, shown=lead_block) for y in watch_lines] if watch else [missing["watch"]])
+    out += [HEADINGS[1]] + ([tidy(y, shown=lead_block) for y in context_lines] if context else [missing["context"]])
+    if watch:
+        out += ["", HEADINGS[2]] + [tidy(y, shown=lead_block) for y in watch_lines]
     # every held line is in the text word for word (or tidied: ended at its last full sentence where the word limit cut it, or a glance strip
     # left off), unless a named filter left it out: a line off the question's subject, a "not stored yet" line, a line repeating only the
     # lead's figures, or a header with nothing left under it
     kept = set(out)
-    if any(x.strip() and x not in kept and tidy(x, shown=lead_block) not in kept and tidy(x, lead=True) not in kept and x not in dropped and x not in lead_block
+    if any(x.strip() and x not in kept and tidy(x, shown=lead_block) not in kept and lead_line(x, question) not in kept and x not in dropped
+           and x not in lead_block
            and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
