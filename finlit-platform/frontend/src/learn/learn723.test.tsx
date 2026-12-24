@@ -155,7 +155,7 @@ describe("the hub's Knowledge Centre (KNOWLEDGE-CENTRE.md)", () => {
   const K = [
     { doc_id: "K039", name: "Mutual Funds: Complete Introduction", group: "Mutual Funds, ETFs & Fund Investing", to: "/learn/knowledge/mutual-funds/mutual-funds-introduction" },
     { doc_id: "K062", name: "SIP, Lumpsum and Step-up SIP", group: "Mutual Funds, ETFs & Fund Investing", to: "/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip" },
-    { doc_id: "K084", name: "IPO: Complete Introduction", group: "IPO, Primary Markets & Capital Raising", to: "/learn/knowledge/ipo-and-capital-raising/ipo-introduction" },
+    { doc_id: "K084", name: "Initial Public Offerings: Complete Introduction", group: "IPO, Primary Markets & Capital Raising", to: "/learn/knowledge/ipo-and-capital-raising/ipo-introduction" },
   ];
   it("is absent until a K document is written, and leaves Indices and tools as they were", () => {
     const { container } = wrap(<HubView h={hub()} />);
