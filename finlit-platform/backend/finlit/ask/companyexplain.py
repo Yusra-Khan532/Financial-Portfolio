@@ -1,0 +1,154 @@
+"""A written company answer from FinLit's own data (B7, 25 Dec 2026; the owner's member run M9/M10: company questions got the price card, "never
+says what Titan does", "HDFC Bank's Sep 2026 quarter is on its page and was never used"). The pieces a company explainer is built from, each
+from FinLit's own figures and each cited, in the shape of the question:
+
+  - the latest quarter against the same quarter a year earlier (and the quarter before), as a small table, with a one-line verdict that only
+    restates the held figures ("net profit was ₹19,510 Cr, up 4.7% on a year earlier");
+  - "what went well" and "what did not", when the member asks it that way: the measures that rose and the measures that fell, each said with
+    its figure; a sign is a fact, never a judgement of the company;
+  - the five-year growth of sales and profit from the company card, each with what it means in plain words.
+
+Pure: tested in tests/test_company_explainer.py. Describes; never advises.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Any, Dict, List, Optional, Sequence
+
+from ..report_format import fmt_unit
+from .resultscard import LENDER_OP, MEASURES, _num
+
+WENT = re.compile(r"\bwent (?:well|right)\b|\bwhat (?:did not|didn't|went wrong)\b|\bgood and (?:the )?bad\b|\bpositives?\b|\bnegatives?\b", re.I)
+SRC = "FinLit company report, quarterly results"
+
+
+def asks_well_and_not(question: str) -> bool:
+    """The member asked for what went well and what did not (the run's Q2): those become the answer's headings."""
+    return bool(WENT.search(question or ""))
+
+
+def _shown(key: str, v: float) -> str:
+    return "₹" + fmt_unit(v) if key == "eps" else fmt_unit(v, "Cr")
+
+
+def _said(key: str, v: float) -> str:
+    """A figure as a sentence says it: a negative profit is "a loss of ₹120 Cr", never "₹−120 Cr"."""
+    if v < 0 and key in ("net_profit", "operating_profit"):
+        return "a loss of " + _shown(key, -v)
+    return _shown(key, v)
+
+
+def _pct(now: Optional[float], then: Optional[float]) -> Optional[float]:
+    """The change in per cent, only when both figures are positive (a loss gives no percentage, as in the results card)."""
+    if now is None or then is None or now <= 0 or then <= 0:
+        return None
+    return (now / then - 1) * 100
+
+
+def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
+    """The latest quarter's measures beside the same quarter a year earlier and the quarter before, from the company report's quarterly results.
+    Empty: no quarter with a revenue or a net profit."""
+    q = (((fin or {}).get("quarterly") or {}).get("pl")) or {}
+    per, ends, rows = q.get("periods") or [], q.get("periodEnds") or [], q.get("rows") or {}
+    if not per:
+        return []
+    latest = next((i for i in range(len(per) - 1, -1, -1) if _num((rows.get("revenue") or [None] * len(per))[i]) is not None
+                   or _num((rows.get("net_profit") or [None] * len(per))[i]) is not None), None)
+    if latest is None:
+        return []
+    year_ago = None
+    end = ends[latest] if latest < len(ends) else None
+    if end:
+        try:
+            e = date.fromisoformat(str(end)[:10])
+            year_ago = next((i for i, x in enumerate(ends) if x and (date.fromisoformat(str(x)[:10]).year, date.fromisoformat(str(x)[:10]).month)
+                             == (e.year - 1, e.month)), None)
+        except ValueError:
+            year_ago = None
+    before = latest - 1 if latest > 0 else None
+    basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    out: List[Dict[str, Any]] = []
+    for key, label in MEASURES:
+        vals = rows.get(key) or []
+        now = _num(vals[latest]) if latest < len(vals) else None
+        if now is None:
+            continue
+        ya = _num(vals[year_ago]) if year_ago is not None and year_ago < len(vals) else None
+        qb = _num(vals[before]) if before is not None and before < len(vals) else None
+        out.append({"key": key, "label": (LENDER_OP if key == "operating_profit" and lender else label), "short": label,
+                    "now": now, "year_ago": ya, "before": qb, "yoy": _pct(now, ya), "qoq": _pct(now, qb),
+                    "period": per[latest], "year_period": per[year_ago] if year_ago is not None else None,
+                    "before_period": per[before] if before is not None else None, "basis": basis})
+    return out
+
+
+def _cite(rows: Sequence[Dict[str, Any]]) -> str:
+    basis = rows[0].get("basis") if rows else ""
+    return f"[{SRC}" + (f" · {basis}" if basis else "") + "]"
+
+
+def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
+    """The one-line answer for a results question: the quarter, its net profit (or revenue) and the change on a year earlier, restated from the
+    held figures only, cited. None: no figure to say."""
+    by = {r["key"]: r for r in rows}
+    main = by.get("net_profit") or by.get("revenue")
+    if not main:
+        return None
+    line = f"In the {main['period']} quarter, {name}'s {main['short'].lower()} was {_said(main['key'], main['now'])}"
+    if main["yoy"] is not None:
+        line += f", {'up' if main['yoy'] >= 0 else 'down'} {abs(main['yoy']):.1f}% on the {main['year_period']} quarter"
+    elif main["year_ago"] is not None:
+        line += f", against {_said(main['key'], main['year_ago'])} in the {main['year_period']} quarter"
+    rev = by.get("revenue")
+    if main is not rev and rev and rev["yoy"] is not None:
+        line += f", on revenue {'up' if rev['yoy'] >= 0 else 'down'} {abs(rev['yoy']):.1f}%"
+    return line + f". {_cite(rows)}"
+
+
+def table(rows: Sequence[Dict[str, Any]]) -> List[str]:
+    """The quarter as a small Markdown table (the panel draws it): measure | latest | a year earlier | change. Empty: fewer than two measures."""
+    if len(rows) < 2:
+        return []
+    head = rows[0]
+    out = [f"| {head['period']} quarter | {head['period']} | {head['year_period'] or 'A year earlier'} | Change |", "|---|---|---|---|"]
+    for r in rows:
+        then = _shown(r["key"], r["year_ago"]) if r["year_ago"] is not None else "—"
+        chg = f"{r['yoy']:+.1f}%" if r["yoy"] is not None else "—"
+        out.append(f"| {r['short']} | {_shown(r['key'], r['now'])} | {then} | {chg} |")
+    return out
+
+
+def well_and_not(rows: Sequence[Dict[str, Any]]) -> Dict[str, List[str]]:
+    """What rose and what fell, each with its figure, on a year earlier first and then on the quarter before (the run's Q2 headings). A sign is
+    a fact about the figure; nothing here judges the company. Pure: tested."""
+    up: List[str] = []
+    down: List[str] = []
+    for r in rows:
+        if r["yoy"] is not None:
+            (up if r["yoy"] >= 0 else down).append(
+                f"{r['short']} {'rose' if r['yoy'] >= 0 else 'fell'} {abs(r['yoy']):.1f}% on a year earlier, to {_shown(r['key'], r['now'])}.")
+        if r["qoq"] is not None and (r["yoy"] is None or (r["qoq"] >= 0) != (r["yoy"] >= 0)):
+            (up if r["qoq"] >= 0 else down).append(
+                f"{r['short']} {'rose' if r['qoq'] >= 0 else 'fell'} {abs(r['qoq']):.1f}% on the quarter before ({r['before_period']}).")
+    return {"well": up, "not": down}
+
+
+GROWTH_LABELS = (("sales cagr", "Sales"), ("profit cagr", "Profit"))
+
+
+def growth_lines(metrics: Sequence[Dict[str, Any]], sym: str) -> List[str]:
+    """The five-year growth of sales and profit from the company card's key figures ("Sales CAGR", "Profit CAGR"), said as a yearly compounded
+    rate over its span, cited to the company page. Pure: tested."""
+    out: List[str] = []
+    for m in metrics or []:
+        label = str(m.get("label") or m.get("key") or "").lower()
+        v = _num(m.get("value"))
+        for key, word in GROWTH_LABELS:
+            if key in label and v is not None:
+                period = str(m.get("period") or "5Y")
+                years = re.search(r"(\d+)\s*y", period.lower())
+                span = f"{years.group(1)} years" if years else period
+                out.append(f"{word} grew {v:.1f}% a year, compounded, over the last {span}. (FinLit's {sym} company page, "
+                           f"finlitventures.com/stocks/{sym})")
+    return out
