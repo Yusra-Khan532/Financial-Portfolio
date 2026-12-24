@@ -53,8 +53,7 @@ def test_the_shape_with_the_answer_first_and_every_held_line_kept(on):
     got = explain.compose(Q_FLOW, FLOWS)
     assert got is not None
     text = "\n".join(got["lines"])
-    assert got["lines"][0] == explain.lead_line(FLOWS[1], Q_FLOW)  # the direct answer first, with its cite (no "From FinLit Learn:" before it)
-    assert got["lines"][0].startswith("- They bought a net ₹1,35,912 Cr")   # its bold FAQ question only repeated the member's: left off
+    assert got["lines"][0] == FLOWS[1]                            # the direct answer first, verbatim with its cite (no "From FinLit Learn:" before it)
     assert "From FinLit Learn:" not in got["lines"][:2]
     assert sections(text) == ["1. What it means", "2. Context"]   # no dated thing to watch is held: no "What to watch" at all
     assert FLOWS[2] in got["lines"]                               # every held fact line is still there, verbatim
@@ -160,8 +159,7 @@ def test_a_plain_sentence_from_the_answers_own_document_reads_it(on):
     assert m.startswith("A count over five years shows what happened in those years only") and "(FinLit Learn: How often the market falls" in m
     assert m == lines[2][2:]                                      # the whole piece, verbatim, cite and all
     assert "\n".join(got["lines"]).count("A count over five years") == 1     # said once: moved, never repeated
-    # every held line still there, word for word; the lead without its bold FAQ question, which only repeated the member's own (D1)
-    assert lines[1].replace("**How often does the market fall 10% or more in a year?** ", "") in got["lines"] and lines[2] in got["lines"]
+    assert lines[1] in got["lines"] and lines[2] in got["lines"]  # every held line still there, word for word
 
 
 # ------------------------------------------------------------------ the coordinator's filters (24 Dec 2026): the shape makes whatever is in it look authoritative
@@ -204,7 +202,7 @@ def test_d_a_cut_piece_ends_at_a_sentence(on):
     got = explain.compose("Is the US economy slowing?", lines)
     lead = got["lines"][0]
     assert "…" not in lead and "after September and" not in lead
-    assert lead.startswith("- The US figures point in different directions. Real GDP grew")      # the repeated FAQ question left off (D1)
+    assert lead.startswith("- **Is the US economy slowing?** The US figures point in different directions.")
     assert lead.endswith("(FinLit Learn: The US economy › Questions people ask › Is the US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)")
 
 
@@ -357,16 +355,8 @@ def test_p_a_step_number_is_never_a_sentence_of_its_own():
 
 
 # the owner's ten points (24 Dec 2026, BROWSER-MULTIBAGG M9/M10): D1 DIRECT, the first two sentences answer the question
-def test_q_the_lead_opens_with_the_answer_not_a_header_or_the_repeated_question(on):
+def test_q_the_lead_opens_with_the_answer_block_not_a_header(on):
     got = explain.compose("Is the US economy slowing?", ["From FinLit Learn:", "- **Is the US economy slowing?** The US figures point in "
                           "different directions: GDP grew 4.3% a year in Jul–Sep 2026. (FinLit Learn: The US economy › Questions people ask › Is the "
                           "US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)"])
-    assert got["lines"][0].startswith("- The US figures point in different directions: GDP grew 4.3%")
-
-
-def test_r_a_faq_asked_another_way_keeps_its_question():
-    line = ("- **Is this viral message about a stock tip genuine?** Check it against SEBI's list: 1,119 advisers. (FinLit Learn: Stock tips › "
-            "Questions people ask › Is this viral message genuine? · 24 Dec 2026, x#faq)")
-    q = "What is the difference between a SEBI-registered investment adviser and a research analyst?"
-    assert explain.lead_line(line, q) == line                     # it says which question the answer is to
-    assert explain.lead_line(line, "Is this viral message about a stock tip genuine?").startswith("- Check it against SEBI's list")
+    assert got["lines"][0].startswith("- **Is the US economy slowing?** The US figures point in different directions: GDP grew 4.3%")

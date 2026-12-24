@@ -300,27 +300,10 @@ GDP has usually been ...") explains it rather than repeating it. Pure: tested.""
     return len(mine) >= 2 and mine <= {_key(f) for f in figures_in(a_body)} and not years
 
 
-_FAQ_ECHO = re.compile(r"^- \*\*([^*]{3,200}\?)\*\*\s+(?=\S)")
-
-
-def _same_question(a: str, b: str) -> bool:
-    """Two questions asking the same thing: at least 70% of the shorter one's content words are in the other (word stems of 5 letters)."""
-    def words(t: str) -> set:
-        return {w.lower()[:5] for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", t or "") if w.lower() not in _STOP}
-    x, y = words(a), words(b)
-    return bool(x and y) and len(x & y) >= 0.7 * min(len(x), len(y))
-
-
 def lead_line(line: str, question: str) -> str:
-    """The lead's line as shown: tidied as the lead (tidy), and a Learn FAQ's bold question left off when it only repeats the member's question
-    ("**What is the 10-year bond yield in India?** 7.34% ..." for "What is India's 10-year government bond yield today?"), so the first words
-    are the answer (the owner's D1). A FAQ asked another way keeps its question: it says which question the answer is to. Removes words only.
-    Pure: tested."""
-    out = tidy(line, lead=True)
-    m = _FAQ_ECHO.match(out)
-    if m and _same_question(m.group(1), question):
-        out = "- " + out[m.end():]
-    return out
+    """The lead's line as shown: tidied as the lead (tidy). A Learn FAQ's bold question stays (OWN-AI's pins quote the FAQ from its first
+    words; leaving off a question that only repeats the member's is proposed to OWN-AI for the owner's D1). Removes words only. Pure: tested."""
+    return tidy(line, lead=True)
 
 
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
@@ -394,7 +377,7 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     if not context:
         missing["context"] = "No earlier period, peer or driver is held beside this figure."         # said once, never per dropped line
     # the owner's ten points (24 Dec 2026, BROWSER-MULTIBAGG M9/M10): the answer comes first (D1), so the lead carries no "From FinLit Learn:"
-    # header and no bold FAQ question that only repeats the member's own; "What to watch" is drawn only when a dated thing to watch is held
+    # header; "What to watch" is drawn only when a dated thing to watch is held
     # (it is optional in the shape, and a reason line there read as filler, D7/D9)
     lead_out = [lead_line(y, question) for y in lead_block if y.strip() != "From FinLit Learn:"]
     out: List[str] = lead_out + [""]
