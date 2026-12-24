@@ -109,6 +109,7 @@ IDLE_YIELD_S = 600
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
 # run. A deploy's drain still stops it (it is resumable and continues after the move).
 NO_PROMISE_DUE_H = 48.0
+MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what members see change through the market day; see Supervisor._member_live
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
 # take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
@@ -640,11 +641,26 @@ class Supervisor:
         else:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        # 24 Dec 2026 (for #899, the coordinator at 07:55 UTC: finedge-export 71 hours without completing, stopped 17 s into each start "for
+        # lab-rsi"): an overdue no-promise job no longer steps aside in market hours for any job that runs alone, only for members' live work
+        # (_member_live). Off market hours it keeps the earlier rule (it never steps aside while overdue). An idle one still steps aside.
+        member_live = self._member_live(plan.yield_for, plan, now)
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
-                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
-                                        and r.job.name not in plan.idle) for r in live):
+                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now)
+                                        and (not market_open(now) or not member_live) and r.job.name not in plan.idle) for r in live):
             return []
         return live
+
+    def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
+        """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
+        (MEMBER_LIVE_JOBS), a live-price job past its interval (market_stale_min), or a job past a market-facing promise (_market_facing).
+        lab-rsi's 15-minute heatmap and the other run-alone jobs are not: they wait for an overdue job's slice and run right after it."""
+        job = self.jobs.get(name) if name else None
+        if job is None:
+            return False
+        if name in MEMBER_LIVE_JOBS or self.market_stale_min(job, plan.states.get(name), now) is not None:
+            return True
+        return name in plan.late_due and self._market_facing(job)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
