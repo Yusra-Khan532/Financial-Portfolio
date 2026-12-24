@@ -1525,7 +1525,8 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         if len(found) != 1:
             return None
         sym = found[0]
-        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        own = await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding")
+        lines = PG.holder_lines(own, question)
         if not lines:
             return None
         try:
@@ -1535,9 +1536,13 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     except Exception as e:           # the pattern not read: the ladder goes on
         log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
         return None
-    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
-                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
-                         "subject": {"kind": "company", "id": sym}})
+    card = {"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+            "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+            "subject": {"kind": "company", "id": sym}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.holders_parts(name, sym, own, lines, question), question)
+    return passes_guard(card)
 
 
 async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:

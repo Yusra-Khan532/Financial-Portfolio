@@ -172,3 +172,21 @@ def test_results_meaning_follows_the_directions():
                             (-5.0, -3.0, "both sales and profit were lower")):
         p = S.results_parts("X Ltd", "X", "Sep 2026", ["- Revenue: ₹1 Cr [s t u]"], [], {"revenue": rev, "net_profit": npf})
         assert words in p.meaning[0]
+
+
+async def test_on_a_named_companys_holders_explain(on, monkeypatch):
+    from finlit.ask import companies, pagecards as PG
+    from test_page_cards import OWN, gw_for
+    monkeypatch.setenv("ASK_CARDS", "on")
+    companies._cache.update(at=0.0, names=[], symbols=set())
+    c = await cards.holders_card(gw_for(**{"/api/stocks/RELIANCE/ownership": OWN}), "Have FIIs or mutual funds been buying Reliance Industries?")
+    companies._cache.update(at=0.0, names=[], symbols=set())
+    _explains(c, "Have FIIs or mutual funds been buying Reliance Industries?")
+    lines = c["text"].split("\n")
+    assert lines[0] == ("Reliance Industries Ltd (RELIANCE): what institutions hold, from its shareholding pattern for Jun 2026. "
+                        "[FinLit shareholding pattern · Jun 2026 filing]")
+    assert lines[1].startswith("- Foreign institutions (FII): 17.2% of the shares (Jun 2026), down 1.47 points from Mar 2026")
+    assert c["parts"]["meaning"] == ["Foreign institutions own a smaller share than a year earlier; domestic institutions own a larger share than a year earlier."]
+    assert c["parts"]["context"][0].startswith("Mutual funds are part of the domestic institutions")
+    assert all(PG.asks_holders(q) for q in c["followups"])
+    assert not any(w in c["text"].lower() for w in ("buying", "selling", "bullish", "bearish", "confidence"))     # describes shares owned, never why

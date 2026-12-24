@@ -274,3 +274,43 @@ def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes:
     return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
                    context=context, missing=missing | ({} if context else {"context": "No checked words of this quarter's results filing are held yet."}),
                    followups=[f"How does {name}'s revenue growth compare with its peers?", f"What is {name}'s P/E?"])
+
+
+# ------------------------------------------------------------------------------------------------ who holds a company: institutions
+def holders_parts(name: str, sym: str, own: Dict[str, Any], lines: List[str], question: str) -> Optional[A.Parts]:
+    """The holders card as Parts: the lead names the filing, the institutions' lines follow it; "What it means" says, from the year's changes
+    alone, whether foreign and domestic institutions own more or less of the company than a year earlier (never why, never what next);
+    Context is the other holder groups the filing shows, and the mutual-funds line when asked; the follow-ups ask for the change by quarter and
+    the domestic institutions' share."""
+    if not lines:
+        return None
+    latest = {x.get("key"): x for x in (own or {}).get("latest") or [] if isinstance(x, dict)}
+    per = (own or {}).get("periods") or []
+    as_of = (own or {}).get("asOf") or (per[-1] if per else "")
+    if not as_of:
+        return None
+    src = f"[FinLit shareholding pattern · {as_of} filing]"
+    inst = [x for x in lines if not x.startswith("- Mutual funds")]
+    mf = [x for x in lines if x.startswith("- Mutual funds")]
+
+    def way(d: Any) -> Optional[str]:
+        if not isinstance(d, (int, float)):
+            return None
+        return "a larger share than" if d >= 0.005 else ("a smaller share than" if d <= -0.005 else "the same share as")
+    said = []
+    for key, who in (("fii", "foreign institutions"), ("dii", "domestic institutions")):
+        w = way((latest.get(key) or {}).get("change1yPts"))
+        if w:
+            said.append(f"{who} own {w} a year earlier")
+    missing: Dict[str, str] = {}
+    meaning = [("; ".join(said) + ".")[0].upper() + ("; ".join(said) + ".")[1:]] if said else []
+    if not said:
+        missing["meaning"] = "No change over a year is held for the institutions in this filing."
+    context = [f"{x['label']}: {x['value']:g}% of the shares ({as_of}) {src}" for k, x in latest.items()
+               if k not in ("fii", "dii") and isinstance(x.get("value"), (int, float)) and x.get("label")][:2]
+    context += [x[2:] for x in mf]
+    if not context:
+        missing["context"] = "No other holder group is held in this filing."
+    return A.Parts(lead=f"{name} ({sym}): what institutions hold, from its shareholding pattern for {as_of}. {src}",
+                   lead_points=[x[2:] if x.startswith("- ") else x for x in inst], meaning=meaning, context=context[:3], missing=missing,
+                   followups=[f"How did {name}'s FII holding change over the last four quarters?", f"What is the DII holding in {name}?"])
