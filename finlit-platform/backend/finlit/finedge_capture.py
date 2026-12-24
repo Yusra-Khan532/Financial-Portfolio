@@ -681,11 +681,31 @@ class KeyRefused(Exception):
         self.status = status
 
 
+# 24 Dec 2026 (for #899; the coordinator, after the owner's renewal note: "fetch all the data ... run the jobs now"): the exchange's trading holidays
+# this capture paces at the night pace (its own window only: the site's visitor lane, site_first, and every other job's market hours are unchanged).
+# Only days held from a source; more can be given without a code change in FINEDGE_CAPTURE_HOLIDAYS (comma-separated YYYY-MM-DD; a value that is not
+# a date is ignored). NSE's holiday page refuses automated clients, so the list was not fetched; a day is added here only from a source.
+EXCHANGE_HOLIDAYS = frozenset({date(2026, 12, 25)})
+EXCHANGE_HOLIDAYS_SOURCE = ("Christmas (25 Dec) is an NSE trading holiday every year (NSE's annual holiday circular); the list was not fetched (NSE "
+                            "refuses automated clients); further dates go in FINEDGE_CAPTURE_HOLIDAYS")
+
+
+def exchange_holidays() -> frozenset:
+    """EXCHANGE_HOLIDAYS plus any valid date in FINEDGE_CAPTURE_HOLIDAYS. Pure apart from the environment: tested."""
+    extra = set()
+    for part in (os.getenv("FINEDGE_CAPTURE_HOLIDAYS") or "").split(","):
+        try:
+            extra.add(date.fromisoformat(part.strip()))
+        except ValueError:
+            continue
+    return EXCHANGE_HOLIDAYS | frozenset(extra)
+
+
 def market_hours(now: Optional[datetime] = None) -> bool:
-    """09:00-16:00 IST on weekdays. NSE trading holidays are not known in advance anywhere in this code (the other jobs learn a holiday only from a
-    session's missing data), so a weekday holiday is paced as a market day: slower, never faster."""
+    """09:00-16:00 IST on weekdays that are not an exchange holiday (exchange_holidays). A holiday not in the list is paced as a market day: slower,
+    never faster."""
     t = (now or datetime.now(IST)).astimezone(IST)
-    return t.weekday() < 5 and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
+    return t.weekday() < 5 and t.date() not in exchange_holidays() and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
 
 
 def pace(now: Optional[datetime] = None, throttled: bool = False, recent: int = 0) -> float:
@@ -713,7 +733,7 @@ def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night:
     t = (now or datetime.now(IST)).astimezone(IST)
     if market_hours(t):
         return day
-    if t.weekday() < 5 and (t.hour, t.minute) < MARKET_FROM:
+    if t.weekday() < 5 and t.date() not in exchange_holidays() and (t.hour, t.minute) < MARKET_FROM:
         to_open = (MARKET_FROM[0] * 60 + MARKET_FROM[1]) - (t.hour * 60 + t.minute)
         return max(1.0, min(night, to_open - 1))
     return night

@@ -53,8 +53,9 @@ def test_the_shape_with_the_answer_first_and_every_held_line_kept(on):
     got = explain.compose(Q_FLOW, FLOWS)
     assert got is not None
     text = "\n".join(got["lines"])
-    assert got["lines"][:2] == FLOWS[:2]                          # the direct answer: its block, verbatim, header, cite and all
-    assert sections(text) == ["1. What it means", "2. Context", "3. What to watch"]
+    assert got["lines"][0] == FLOWS[1]                            # the direct answer first, verbatim with its cite (no "From FinLit Learn:" before it)
+    assert "From FinLit Learn:" not in got["lines"][:2]
+    assert sections(text) == ["1. What it means", "2. Context"]   # no dated thing to watch is held: no "What to watch" at all
     assert FLOWS[2] in got["lines"]                               # every held fact line is still there, verbatim
     assert "sold more" in text                                    # net sellers, read in plain words, with the held sign
 
@@ -72,9 +73,11 @@ def test_a_held_explainer_and_a_held_watch_line_are_used_verbatim(on):
     assert got["parts"]["watch"] == [NEUTRAL[3][2:]]
 
 
-def test_a_part_with_nothing_held_is_one_reason_line(on):
+def test_an_empty_watch_is_left_out(on):
+    # (a part with nothing held as one reason line, said once: test_c below)
     got = explain.compose(Q_CAGR, CAGR)
-    assert got["parts"]["watch"] == [] and got["parts"]["missing"]["watch"].startswith(("No ", "Nothing ", "FinLit holds no"))
+    assert got["parts"]["watch"] == [] and "watch" not in got["parts"]["missing"]          # optional in the shape: no filler line
+    assert not any("What to watch" in x or "No dated event" in x for x in got["lines"])
 
 
 def test_no_qualifying_answer_line_leaves_the_text_alone(on):
@@ -348,3 +351,91 @@ def test_o_a_cut_how_to_piece_ends_at_a_whole_step():
 def test_p_a_step_number_is_never_a_sentence_of_its_own():
     assert explain._sentences("To compare, set each against 84.50.\n1. Find the rate.\n2. Ask each bank.") == [
         "To compare, set each against 84.50.", "1. Find the rate.", "2. Ask each bank."]
+
+
+
+# the owner's ten points (24 Dec 2026, BROWSER-MULTIBAGG M9/M10): D1 DIRECT, the first two sentences answer the question
+def test_q_the_lead_opens_with_the_answer_block_not_a_header(on):
+    got = explain.compose("Is the US economy slowing?", ["From FinLit Learn:", "- **Is the US economy slowing?** The US figures point in "
+                          "different directions: GDP grew 4.3% a year in Jul–Sep 2026. (FinLit Learn: The US economy › Questions people ask › Is the "
+                          "US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)"])
+    assert got["lines"][0].startswith("- **Is the US economy slowing?** The US figures point in different directions: GDP grew 4.3%")
+
+
+# the owner's D2 EXPLAINS: when no held line reads the figure, the Glossary's plain meaning of the measure asked (FinLit's own text, cited)
+def test_s_the_glossarys_meaning_of_the_measure_asked_fills_what_it_means(on):
+    lines = ["- TITAN operating margin: 12.1% in Jul–Sep 2026, against 11.4% a year earlier (FinLit's results data, finlitventures.com/stocks/TITAN)"]
+    got = explain.compose("What is Titan's operating margin?", lines)
+    m = got["parts"]["meaning"]
+    assert m and m[0].startswith("Operating margin (OPM): The share of revenue left after operating costs")
+    assert "(FinLit Glossary: Operating margin (OPM), finlitventures.com/glossary#operating-margin-opm)" in m[0]
+    assert explain.figures_not_held(m[0], lines) == []            # no figure the lines do not hold
+
+
+@pytest.mark.parametrize("question", [
+    "What is India's current account deficit as a share of GDP?",       # "current account" (a bank deposit) is the front of a longer term
+    "What do promoter pledging and promoter selling tell an investor?",  # "promoter" is the front of "promoter pledging"
+    "Is the stock market open on this holiday?",                        # no measure named
+])
+def test_t_no_glossary_meaning_for_the_front_of_a_longer_term_or_no_measure(question):
+    assert explain.glossary_meaning(question, "- x (FinLit Learn: X · 24 Dec 2026, finlitventures.com/learn/x)") is None
+
+
+def test_u_a_glossary_meaning_is_never_the_guarded_target_price_and_never_a_figure_or_a_cause(monkeypatch):
+    from finlit.ask import pages
+    fake = [{"term": "Target price", "meaning": "An analyst's estimate of a share's future price.", "why": "It is an opinion.", "id": "tp"},
+            {"term": "Book value", "meaning": "Assets less liabilities, about 120 crore here.", "why": "x", "id": "bv"},
+            {"term": "Gross margin", "meaning": "Revenue less the cost of goods sold.", "why": "It falls because of input costs.", "id": "gm"}]
+    monkeypatch.setattr(pages, "glossary_terms", lambda: fake)
+    monkeypatch.setattr(explain, "_GLOSS_PHRASES", {})
+    for q in ("What is the target price of TCS?", "What is the book value of TCS?", "What is the gross margin of TCS?"):
+        assert explain.glossary_meaning(q, "- x") is None, q
+
+
+def test_w_b3s_answershape_reads_the_composed_text_as_its_parts(on):
+    # one shape on every path: the graders' explains check (answershape.parse / problems) reads what the composer wrote
+    from finlit.ask import answershape
+    got = explain.compose(Q_FLOW, FLOWS)
+    p = answershape.parse("\n".join(got["lines"]), got["followups"])
+    assert p.lead == FLOWS[1]
+    assert p.meaning == got["parts"]["meaning"]
+    assert p.context == got["parts"]["context"] or p.missing.get("context") == got["parts"]["missing"].get("context")
+    assert p.watch == [] and p.followups == got["followups"]
+    assert not [x for x in answershape.followup_problems(Q_FLOW, got["followups"])]       # describe-only follow-ups, by B3's own rule
+
+
+def test_x_the_term_the_question_names_first_and_never_a_denominator():
+    q = "What is a QIP, and why do companies use it instead of a rights issue?"
+    assert explain.glossary_meaning(q, "- x").startswith("QIP (qualified institutions placement):")
+    assert explain.glossary_meaning("What is India's fiscal deficit as a share of GDP?", "- x").startswith("Fiscal deficit:")
+
+
+# the owner's D9: two or three follow-ups FinLit answers from what it holds (B3's chips, #2584)
+def test_y_follow_ups_come_from_the_faqs_the_answers_own_lines_cite_and_the_glossary_term():
+    shown = ["- China grew 4.8% (FinLit Learn: China › Questions people ask › How is China's economy doing now? · 24 Dec 2026, x#faq)",
+             "- Property (FinLit Learn: China property › Questions people ask › How deep is China's property crisis? · 24 Dec 2026, x#faq)",
+             "- Tips (FinLit Learn: Tips › Questions people ask › Should I buy Chinese stocks now? · 24 Dec 2026, x#faq)"]
+    got = explain.followups_for("How exposed is the world economy to a slowdown in China?", shown, glossary_term="Gross domestic product (GDP)")
+    assert got == ["How is China's economy doing now?", "How deep is China's property crisis?", "What is Gross domestic product?"]
+    assert explain.followups_for("How is China's economy doing now?", shown[:1]) == []        # never the member's own question back
+    from finlit.ask import answershape
+    assert not answershape.followup_problems("How exposed is the world economy to a slowdown in China?", got)
+
+
+# OWN-AI's blocks (24 Dec 2026): drivers are Context, the watch lead is What to watch, never "What it means"; the headers are not drawn in a part
+def test_z_own_ais_drivers_block_is_context_and_its_watch_block_is_watch(on):
+    lines = ["- India's CPI inflation was 6.09% in Oct 2026. (FinLit Learn: Inflation › Questions people ask › What is inflation now? · 24 Dec 2026, "
+             "finlitventures.com/learn/economy/inflation#faq)",
+             "", explain.DRIVERS_HEAD,
+             "- Food prices drive most of the swings: vegetables alone moved CPI by more than a point. (FinLit Learn: Inflation › What moves it · "
+             "24 Dec 2026, finlitventures.com/learn/economy/inflation#drivers)",
+             "", explain.WATCH_HEAD,
+             "- November CPI is due on 12 Dec 2026. (FinLit Learn: Inflation › What to watch next · 24 Dec 2026, finlitventures.com/learn/economy/inflation#watch)"]
+    got = explain.compose("What is India's CPI inflation now?", lines)
+    p = got["parts"]
+    assert p["context"] == [lines[3][2:]] and "context" not in p["missing"]
+    assert p["watch"] == [lines[6][2:]]
+    assert lines[3][2:] not in p["meaning"]
+    text = "\n".join(got["lines"])
+    assert explain.DRIVERS_HEAD not in text and explain.WATCH_HEAD not in text
+    assert text.index("2. Context") < text.index("Food prices") < text.index("3. What to watch") < text.index("November CPI")

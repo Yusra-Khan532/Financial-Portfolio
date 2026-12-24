@@ -31,10 +31,11 @@ def test_a_job_process_gets_a_job_sized_statement_limit_and_the_website_keeps_it
     monkeypatch.delenv("FINLIT_DB_COMMAND_TIMEOUT", raising=False)
     monkeypatch.delenv("FINLIT_JOB_NAME", raising=False)
     assert S.command_timeout() == 10 and S.connect_timeout() == 15
+    assert S.command_timeout(300) == 300                    # a long command run by hand (worker.BY_HAND_LONG)
     monkeypatch.setenv("FINLIT_JOB_NAME", "lab-rsi")
-    assert S.command_timeout() == 120 and S.connect_timeout() == 60
+    assert S.command_timeout() == S.command_timeout(300) == 120 and S.connect_timeout() == 60
     monkeypatch.setenv("FINLIT_DB_COMMAND_TIMEOUT", "45")
-    assert S.command_timeout() == 45
+    assert S.command_timeout() == S.command_timeout(300) == 45
     monkeypatch.setenv("FINLIT_DB_COMMAND_TIMEOUT", "nonsense")
     assert S.command_timeout() == 120
 
