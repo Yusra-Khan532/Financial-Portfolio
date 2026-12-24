@@ -247,6 +247,16 @@ Every value keeps its document, page, period and filing date, as every registry 
 - **Still with no entry:** Auto Components, Textiles, Media and Entertainment, Healthcare Equipment, Diversified, the trading, utility and
   public-service industries. None of them prints one operating figure that most of its companies share.
 
+## Each reader takes its turn (23 Dec 2026, from the live run of 22:42Z)
+
+The job reads at most `--limit` documents a run across all its readers (`service.run`). Until now they were taken results-first and
+newest-first over every industry together. The newer results filings of thirty-odd industries then filled each run, and the banks' October
+results filings (`bank-results-3`) were not reached: one bank filing read in two runs.
+
+`service.order` now keeps each reader's own order (results first, newest first) and lets the readers take turns, one document each, in
+`READERS` order. The banks', insurers' and lenders' formats come first. Nothing is skipped; only the order changes. The number of documents a
+run reads, and so its memory and time, is the same.
+
 ## The deck readers' first live run (23 Dec 2026, 10:03Z, A13's samples)
 
 `it-deck-1` read 69 files and kept 2 values, `pharma-deck-1` 75 and 13, `cement-deck-1` 16 and 0. Most of the dropped counts are documents

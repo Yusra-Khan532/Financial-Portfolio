@@ -396,7 +396,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1850,13 +1850,16 @@ ETF_KINDS: Tuple[Tuple[str, str, str, str], ...] = (      # (pattern, category, 
     (r"\bgold\b", "gold", "", "Gold"), (r"\bsilver\b", "silver", "", "Silver"), (r"\bliquid\b", "liquid", "", "Liquid / overnight"),
     (r"\bgilt\b|\bg-?sec\b", "gsec", "", "G-Sec / gilt"), (r"\bnifty it\b|\bit etfs?\b", "it", "", "IT"),
     (r"\bpharma\b|\bhealthcare\b", "health", "", "Healthcare and pharma"), (r"\bcpse\b|\bpsu etfs?\b", "psu", "", "PSU / PSE"),
-    (r"\bnasdaq(?: 100)?\b", "intl", "nasdaq", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
+    (r"\bnasdaq(?:[- ]?100)?\b", "intl", "nasdaq 100", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
     (r"\bhang seng\b", "intl", "hang seng", "Hang Seng"), (r"\binternational\b|\bglobal\b|\bus stocks?\b|\bforeign\b", "intl", "", "International"),
 )
 _ETF_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|cheapest|most|list|rank\w*|give exposure|track(?:s|ing)? the|follow)\b", re.I)
 _ETF_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bthis etf\b|\bcompare\b|\bversus\b|\bvs\b|\bdifference\b|"
                       r"\bwhat (?:is|are) (?:an? )?\w*\s?etfs?\b|\bhow (?:does|do|can|is|are)\b|\bsovereign\b|\btaxed\b|\bbitcoin\b|\bin the world\b", re.I)
 ETFS_SHOWN = 8
+# ETF-10 (the coordinator, 23 Dec 2026): what each overseas ETF tracks, by its symbol, for a display name that leaves the index out
+# ("MOTILAL OS N100 ETF"); and the Nasdaq Q-50 (MONQ50), a different index from the Nasdaq 100 (Learn B58), said and left out of that list.
+ETF_TRACKS = {"MON100": "nasdaq 100", "MONQ50": "nasdaq q-50", "MAFANG": "nyse fang+", "MASPTOP50": "s&p 500 top 50", "HNGSNGBEES": "hang seng"}
 
 
 def etf_ask(question: str) -> Optional[Dict[str, Any]]:
@@ -1901,16 +1904,30 @@ def etf_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
     if data is None:
         return ["- FinLit could not read its ETF data right now, so no ETF is listed; nothing is guessed. Ask again in a few minutes."]
     rows = [e for e in data.get("items") or [] if isinstance(e, dict) and e.get("symbol")]
-    if ask.get("q"):                                         # words within international: each ETF's own name must carry them
+    if not rows:                                             # this read gave no ETF at all: never said as "no such ETF" (ETF-10)
+        return ["- FinLit's ETF list holds no ETFs in this read (the list may still be loading), so none is listed here; nothing is guessed. "
+                "The full list is at finlitventures.com/etfs."]
+    aside: List[str] = []
+    if ask.get("q"):                                         # words within international: each ETF's name, symbol or tracked index must carry them
         words = [w for w in re.findall(r"[a-z0-9]+", ask["q"].lower().replace("&", " ")) if w not in ("s", "p")] or ["500"]
-        rows = [e for e in rows if all(w in str(e.get("name") or "").lower() for w in words)]
-    if not rows:
-        return [f"- FinLit's ETF list holds no {ask['label']} ETF with this figure; nothing is guessed (finlitventures.com/etfs)."]
+
+        def says(e: Dict[str, Any]) -> str:
+            return f"{e.get('name') or ''} {e.get('symbol')} {ETF_TRACKS.get(str(e.get('symbol')), '')}".lower()
+        gave = len(rows)
+        if "nasdaq" in words:                                # the Nasdaq Q-50 is another index (Learn B58): said, not listed
+            aside = [f"- {e.get('name')} ({e['symbol']}) tracks the Nasdaq Q-50, a different index from the Nasdaq 100; it is left out."
+                     for e in rows if re.search(r"\bq[- ]?50\b", says(e)) or e.get("symbol") == "MONQ50"]
+            rows = [e for e in rows if not (re.search(r"\bq[- ]?50\b", says(e)) or e.get("symbol") == "MONQ50")]
+        rows = [e for e in rows if all(w in says(e) for w in words)]
+        if not rows:
+            return [f"- FinLit's ETF list holds no ETF named for the {ask['label']} among the {gave} it gave in this group (names and symbols "
+                    "checked); nothing is guessed (finlitventures.com/etfs)."] + aside
     by = {"ter": "lowest expense ratio first", "turnover": "most traded first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
     out = [f"- {ask['label']} ETFs listed in India, {by}, from FinLit's ETF data (exchange prices, AMFI NAVs and expense ratios"
            + (f", as of {data['asOf']}" if data.get("asOf") else "") + "). Past returns do not say what an ETF will do; this is a list, not a "
            "recommendation (finlitventures.com/etfs):"]
     out += [_etf_line(e) for e in rows[:ETFS_SHOWN]]
+    out += aside
     if ask.get("tracking"):
         out.append(f"- Tracking error against the index is worked out on each ETF's own page (for example finlitventures.com/etfs/{rows[0]['symbol']}) "
                    "and at finlitventures.com/etfs/compare-index-funds; it is not worked out here, and nothing is guessed.")
@@ -2795,6 +2812,188 @@ async def sector_move_read(gw: Any, span: str) -> List[str]:
     return sector_move_lines(span, feed, board)
 
 
+# OWN-AI (train 25, 23 Dec 2026): "When is the next RBI MPC, FOMC and ECB meeting?" (CBK-03) and "What did the Fed decide at its last meeting,
+# and how did members vote?" (CBK-02) were "not held" with no model, though the Global Desk's economic calendar (/api/world/calendar, behind
+# the desk switch) carries a policy tile: for the RBI, the Fed, the ECB and the Bank of Japan, the next meeting's date and time in IST and the
+# last decision's figure with the one before it. Dates and figures as the calendar holds them; a vote split, the statement's wording, the
+# projections and any forecast of the next decision are not in the tile and are said as not held. The repo rate on its own stays with the
+# India economy card.
+POLICY_BANKS: Tuple[Tuple[str, str, str], ...] = (
+    (r"\brbi\b|\breserve bank\b|\bmpc\b|\bmonetary policy committee\b", "in-rbi-policy", "RBI Monetary Policy Committee"),
+    (r"\bfed\b|\bfomc\b|\bfederal reserve\b", "us-fomc", "US Federal Reserve (FOMC)"),
+    (r"\becb\b|\beuropean central bank\b", "ea-ecb", "European Central Bank"),
+    (r"\bboj\b|\bbank of japan\b", "jp-boj", "Bank of Japan"),
+)
+_POLICY_NEXT = re.compile(r"\bnext (?:\w+ )?(?:\w+ )?meetings?\b|\bwhen is the next\b|\bupcoming (?:policy )?meetings?\b|\bmeeting dates?\b", re.I)
+_POLICY_LAST = re.compile(r"\blast (?:\w+ )?meeting\b|\bdecide[ds]?\b|\blatest (?:policy )?decision\b|\blast decision\b|\blatest meeting\b", re.I)
+_POLICY_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bexpect\w*\b|\bprice[ds]?\b|\bodds\b|\bforecast\w*\b|\bpredict\w*\b|"
+                         r"\bdot plot\b|\bminutes\b|\bwording\b|\bproject(?:ed|ion|ions)?\b|\bhow does\b|\baffect\w*\b|\bimpact\w*\b|\bwhy\b", re.I)
+
+
+def policy_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"codes", "next", "last", "votes"} for the next meeting dates or the last decision of the RBI, the Fed, the ECB or the Bank of Japan;
+    None for a forecast, priced odds, the dot plot, minutes, wording, projections, effects or a reason. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _POLICY_NOT.search(q):
+        return None
+    codes = [c for rx, c, _ in POLICY_BANKS if re.search(rx, q, re.I)]
+    nxt, last = bool(_POLICY_NEXT.search(q)), bool(_POLICY_LAST.search(q))
+    if not codes or not (nxt or last):
+        return None
+    return {"codes": codes, "next": nxt, "last": last, "votes": bool(re.search(r"\bvot(?:e|ed|es|ing)\b|\bdissent\w*\b", q, re.I))}
+
+
+def policy_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """Each central bank asked: its next meeting (IST) and, when asked, its last decision against the one before, from the calendar's policy
+    tile. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world/calendar)"]
+    items = (((data or {}).get("tiles") or {}).get("policy") or {}).get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return ["- FinLit could not read its economic calendar right now, so no meeting dates are given; nothing is guessed. Ask again in a few minutes."]
+    by = {str(x.get("code")): x for x in items if isinstance(x, dict)}
+    out = ["- From the Global Desk's economic calendar, policy meetings (finlitventures.com/world/calendar), times in IST; they describe the "
+           "schedule and past decisions, not what comes next:"]
+    for code in ask["codes"]:
+        name = next(n for _, c, n in POLICY_BANKS if c == code)
+        x = by.get(code)
+        if not x:
+            out.append(f"- {name}: FinLit's economic calendar holds no meeting for it; nothing is guessed.")
+            continue
+        bits = []
+        if ask.get("next") or not ask.get("last"):
+            n = x.get("next") or {}
+            bits.append(f"next meeting {n['ist']}" + (f" ({n['note']})" if n.get("note") else "") if n.get("ist") else
+                        f"next meeting not held ({str(x.get('nextWhy') or 'no future date read yet').rstrip('.')})")
+        if ask.get("last"):
+            la = x.get("last") or {}
+            if la.get("value") not in (None, ""):
+                bits.append(f"last decision {la.get('ist')}: rate {la['value']}" + (f", against {la['prior']} before" if la.get("prior") not in (None, "") else "")
+                            + (f" ({la['source']})" if la.get("source") else ""))
+            else:
+                bits.append(f"last decision not held ({str(x.get('lastWhy') or 'no decision figure read yet').rstrip('.')})")
+        out.append(f"- {name}: " + "; ".join(bits) + (f" [source: {x['source']}]" if x.get("source") else "") + ".")
+    if ask.get("votes"):
+        out.append("- How members voted: FinLit's calendar holds the decision's figure, not the vote split; nothing is guessed. The central bank's own "
+                   "statement gives it.")
+    return out
+
+
+async def policy_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The calendar (one day: the policy tile does not depend on the span), then policy_lines; the desk closed is said in its words."""
+    day = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date().isoformat()
+    try:
+        data = await gw.json("/api/world/calendar", {"from": day, "to": day}, subject="The Global Desk's economic calendar")
+        return policy_lines(ask, data if isinstance(data, dict) else None)
+    except Exception as e:
+        return policy_lines(ask, None, str(e))
+
+
+# OWN-AI (train 25, 23 Dec 2026): one named economic release from the Global Desk's economic calendar (/api/world/calendar, behind the desk
+# switch). "What did the latest US jobs report show (payrolls, unemployment, wages)?" (ECO-12), "What were India's manufacturing and services
+# PMIs this month?" (ECO-16), "When is the next US CPI release, and at what time in India?" (NEW-15) and "How are US crude inventories and rig
+# counts trending?" (CMD-06) were "not held" with no model, though the calendar holds each release's IST time, actual, published forecast and
+# prior. The latest reading against its forecast and prior, the next date, or the recent readings for a trend; what the calendar does not
+# carry (rig counts) is said as not held; causes and forecasts of the figures are not given.
+RELEASES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
+    (r"\b(?:us |u\.s\. |american )?jobs report\b|\bnon-?farm payrolls?\b|\bus payrolls?\b", ("us-payrolls", "us-unemployment", "us-earnings"),
+     "US jobs report"),
+    (r"\b(?:us|u\.s\.|american) (?:cpi|consumer price index|consumer prices)\b", ("us-cpi",), "US CPI"),
+    (r"\bindia'?s? (?:hsbc )?(?:manufacturing|services|composite|flash)?(?: and (?:manufacturing|services))?\s*pmis?\b|"
+     r"\bindian? (?:manufacturing|services) pmis?\b", ("in-pmi-mfg", "in-pmi-svc"), "India PMIs (HSBC)"),
+    (r"\b(?:us )?crude (?:oil )?(?:inventories|stocks|stockpiles)\b", ("us-crude-stocks",), "US crude oil inventories (EIA)"),
+)
+_RELEASE_NOT = re.compile(r"\bwhy\b|\bwhat drove\b|\bdrivers?\b|\bdifference between\b|\bwhat is (?:us |the )?(?:core )?pce\b|\bshould\b|\bbuy\b|"
+                          r"\bsell\b|\bwill\b|\bwould\b|\bif\b|\bexpect\w*\b|\baffect\w*\b|\bimpact\w*\b|\brevis\w*\b|\bhow (?:is|are) .{0,20} calculated\b", re.I)
+RELEASE_TREND_N = 6
+
+
+def release_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"codes", "label", "mode": "last" | "next" | "trend", "rigs"} for one named release's latest reading, next date or recent readings;
+    None for a cause, a concept, a revision, a forecast or advice. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _RELEASE_NOT.search(q):
+        return None
+    hit = next(((codes, label) for rx, codes, label in RELEASES if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    if re.search(r"\bnext\b|\bwhen is\b|\bwhen does\b|\bupcoming\b|\bdue\b", q, re.I):
+        mode = "next"
+    elif re.search(r"\btrend\w*\b|\bover the (?:last|past)\b|\brecent (?:weeks|months)\b|\blast (?:few|\d+) (?:weeks|months|readings)\b", q, re.I):
+        mode = "trend"
+    elif re.search(r"\blatest\b|\blast\b|\bthis month\b|\bshow(?:ed)?\b|\bwhat (?:was|were|is|are)\b|\bnow\b", q, re.I):
+        mode = "last"
+    else:
+        return None
+    return {"codes": list(hit[0]), "label": hit[1], "mode": mode, "rigs": bool(re.search(r"\brigs?\b|\brig counts?\b", q, re.I))}
+
+
+def release_span(mode: str, today: _dt.date) -> Tuple[str, str]:
+    """The calendar days to read: ahead for the next date, behind for a reading or a trend (the route serves at most 62 days)."""
+    return ((today.isoformat(), (today + _dt.timedelta(days=62)).isoformat()) if mode == "next" else
+            ((today - _dt.timedelta(days=62)).isoformat(), today.isoformat()))
+
+
+def release_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "", now_iso: str = "") -> List[str]:
+    """The release's latest reading (actual, published forecast with its source, prior), its next date, or its recent readings, from the
+    calendar rows. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world/calendar)"]
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        return ["- FinLit could not read its economic calendar right now, so no release is given; nothing is guessed. Ask again in a few minutes."]
+    now = now_iso or _dt.datetime.now(_dt.timezone.utc).isoformat()
+    rows = sorted((e for e in data["events"] if isinstance(e, dict) and e.get("code") in ask["codes"] and e.get("at")), key=lambda e: str(e["at"]))
+    out = [f"- {ask['label']}, from the Global Desk's economic calendar (finlitventures.com/world/calendar), times in IST; figures as released, "
+           "forecasts as their sources publish them, not FinLit's view:"]
+    for code in ask["codes"]:
+        mine = [e for e in rows if e["code"] == code]
+        if ask["mode"] == "next":
+            ahead = [e for e in mine if str(e["at"]) >= now]
+            if not ahead:
+                out.append(f"- FinLit's economic calendar holds no coming {code_title(mine, code)} in the next 62 days; nothing is guessed.")
+                continue
+            e = ahead[0]
+            fc = e.get("forecast") if isinstance(e.get("forecast"), dict) else None
+            out.append(f"- Next {e.get('title')} ({e.get('countryName')}): {e.get('ist')}" + (f"; {fc.get('label')} ({fc.get('source')}) {fc['value']}"
+                       if fc and fc.get("value") not in (None, "") else "") + (f"; prior {e['prior']}" if e.get("prior") not in (None, "") else "") + ".")
+            continue
+        done = [e for e in mine if str(e["at"]) < now and e.get("actual") not in (None, "")]
+        if not done:
+            out.append(f"- FinLit's economic calendar holds no released {code_title(mine, code)} in the last 62 days; nothing is guessed.")
+            continue
+        if ask["mode"] == "trend":
+            pts = done[-RELEASE_TREND_N:]
+            out.append(f"- {pts[-1].get('title')}, the last {len(pts)} releases: " + "; ".join(f"{e.get('ist', '').split(',')[0]} {e['actual']}" for e in pts) + ".")
+            continue
+        e = done[-1]
+        fc = e.get("forecast") if isinstance(e.get("forecast"), dict) else None
+        bits = [f"actual {e['actual']}"] + ([f"{fc.get('label')} ({fc.get('source')}) {fc['value']}"] if fc and fc.get("value") not in (None, "") else []) + \
+            ([f"prior {e['prior']}"] if e.get("prior") not in (None, "") else [])
+        out.append(f"- {e.get('title')} ({e.get('ist')}): " + "; ".join(bits) + ".")
+    if ask.get("rigs"):
+        out.append("- Rig counts: FinLit's calendar does not hold the weekly rig count; nothing is guessed.")
+    return out
+
+
+def code_title(rows: List[Dict[str, Any]], code: str) -> str:
+    return str(rows[-1].get("title")) if rows else {"us-payrolls": "US nonfarm payrolls", "us-unemployment": "US unemployment rate",
+                                                     "us-earnings": "US average hourly earnings", "us-cpi": "US CPI",
+                                                     "in-pmi-mfg": "India manufacturing PMI", "in-pmi-svc": "India services PMI",
+                                                     "us-crude-stocks": "US crude oil inventories"}.get(code, code)
+
+
+async def release_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The calendar over the span the mode needs, then release_lines; the desk closed is said in its words."""
+    a, b = release_span(ask["mode"], _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date())
+    try:
+        data = await gw.json("/api/world/calendar", {"from": a, "to": b}, subject="The Global Desk's economic calendar")
+        return release_lines(ask, data if isinstance(data, dict) else None)
+    except Exception as e:
+        return release_lines(ask, None, str(e))
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2873,6 +3072,20 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    release = release_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def release_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_release", "data": {"lines": await release_read(gw, release)}}),   # type: ignore[arg-type]
+                "error": False}
+    if release:
+        jobs.insert(0, ("get_release", {"codes": release["codes"], "mode": release["mode"]}, release_job()))
+    policy = policy_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def policy_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_policy_meetings", "data": {"lines": await policy_read(gw, policy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if policy:
+        jobs.insert(0, ("get_policy_meetings", {"codes": policy["codes"]}, policy_job()))
     secty = sector_move_ask(question) if hasattr(gw, "json") and not named else None
 
     async def sector_move_job() -> Dict[str, Any]:

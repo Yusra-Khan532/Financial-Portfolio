@@ -88,7 +88,8 @@ def parse_body(raw: Any) -> Optional[dict]:
         return None
     if not isinstance(body, dict) or not body.get("periods") or not isinstance(body.get("series"), dict):
         return None
-    return body
+    from .normalize.ownership import guard_stored   # 23 Dec 2026 (for #899): #2457's rules on a section built before them
+    return guard_stored(body)[0]
 
 
 def comparable(body: dict) -> bool:
