@@ -115,3 +115,15 @@ def test_d5_the_glossary_parenthetical_is_sourced_but_undated():
     line = "- Operating margin is operating profit as a share of revenue, 18.2% here. (FinLit Glossary: Operating margin (OPM), finlitventures.com/glossary#operating-margin-opm)"
     assert G.sourced_lines(line) == (1, 1, 0)
     assert G.d5_sourced(line, {})[0] == 4
+
+
+def test_d6_a_definition_needs_no_period_and_d7_reads_a_sectioned_answer_as_standard_length():
+    from finlit.ask import cards
+    import os
+    os.environ["ASK_EXPLAIN"] = "on"
+    try:
+        c = cards.glossary_card("What is market capitalisation, and how is it different from enterprise value?")
+    finally:
+        os.environ.pop("ASK_EXPLAIN", None)
+    g = G.grade(c["text"], {"followups": c["followups"]}, "What is market capitalisation, and how is it different from enterprise value?")
+    assert g["D6"] == 4 and g["D7"] == 5, g["why"]

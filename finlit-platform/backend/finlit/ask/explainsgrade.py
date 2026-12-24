@@ -152,9 +152,15 @@ def d5_sourced(text: str, m: Dict[str, Any]) -> tuple:
     return (2, f"{share:.0%} of figure lines sourced") if share > 0 else (1, "no source named")
 
 
+_UNDATED_SRC = re.compile(r"^\[?\(?\s*FinLit (?:Glossary|KPI registry)\b", re.I)
+
+
 def d6_current(p: A.Parts, text: str, m: Dict[str, Any]) -> tuple:
     if re.search(r"from the figures in your question", p.lead or "", re.I):
         return 5, "worked out from the question's own figures: no period to name"
+    srcs = [x.strip("[]() ") for x in _SRC_FORMS.findall(text or "")]
+    if srcs and all(_UNDATED_SRC.match(x) for x in srcs):
+        return 4, "a definition from the Glossary or the registry: no period to name"
     if A.DATE.search(p.lead or ""):
         return 5, "the lead names its period"
     if A.DATE.search(text or ""):
@@ -167,6 +173,8 @@ def d7_readable(text: str, m: Dict[str, Any], kind: Optional[str], level: Option
     bad = []
     if notes.found(text):
         bad.append("a working note")
+    if level not in ("brief", "standard", "deep"):       # a stored answer keeps no level: a sectioned answer is a standard one, else brief
+        level = "standard" if int(m.get("sections") or 0) or int(m.get("tables") or 0) else None
     probs = shape.problems(m, kind, level)
     if probs:
         bad.append(f"{len(probs)} shape problem(s)")
