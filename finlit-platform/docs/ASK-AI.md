@@ -1259,6 +1259,20 @@ buckets from its 3rd), graded by the same pass rule. The bank's totals are kept 
 prompts (scorecard row "Head-to-head"). The changed set makes the job due; it now starts only in the quiet hours (21:30 to 08:30 IST, `irisjob.quiet_hours`: about an
 hour of answers), within a 150-minute limit. Model cost: one answer and one grade per prompt, about 100 a run, weekly or when the set changes.
 
+## The owner's recheck as an Answer check set, and its scorecard row (task #867, 23 Dec 2026)
+
+- **The grader** (`ask/recheck867.py`, `scripts/recheck_867.py`): the owner's signed-in recheck returns a FINAL REPORT table (one row per check,
+  PASS / FAIL / NOT TESTABLE, a copied excerpt). The script checks each excerpt (or the whole answer) by code against the recheck prompt's own
+  rule, sets each row beside the 22 Dec result (fixed, still fails, regressed, new) and writes the workspace note: a LIVE PROOF summary when
+  every check passes, otherwise the fails with their excerpts. E-mail addresses and phone numbers are removed from excerpts.
+- **The set "recheck"** (Console > FinLit AI > Answer check, "Owner recheck (#867)"): the 9 recheck questions that need no member's own data
+  (checks 5, b, 6, d, d2, c, 1, 11, 12, 14, 8, 9), asked as the administrator with `check` on, each whole answer graded by code (no grader
+  model): pass only when every check it carries is met, plus "no internal tool names" (2) and "no competitor" (4) on every answer. Not kept as
+  training pairs. The owner keeps the member-data checks: f, g, f2, e, 7.
+- **The scorecard's 13th row, "Owner recheck"**: the newest "recheck" run: checks passed of those graded, the fails with their reason, the
+  questions asked, and the owner's remaining checks. Met when a whole run passes every check; short when any check fails; partial when the run
+  was cut short or an answer was not measured; not measured before the first run.
+
 ## Shareholding screen (task #561, 6 Dec 2026)
 
 The team's head-to-head of 6 Dec 2026 asked for lists across an index ("Nifty 50 stocks where MF ownership rose more than 1 pt and FPI fell more
@@ -1431,6 +1445,13 @@ the listed questions, and written answers stay on the paid plans of 27 Nov eithe
 - Counted as "computed" and "card" in `ask:served:<day>`, plus `open_card` for the cards given here.
 - The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
   open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
+
+## The owner's recheck set asked by the server after each deploy (task #867, job ai-recheck)
+
+The Answer check's set "recheck" (the owner's recheck questions that need no member's own data, `ask/recheck867.py`) is asked by the job
+`ai-recheck` (`finlit/ask/recheckjob.py`, docs/JOBS.md) after each deploy (the code version changed since its last run) or once a week, in the
+quiet hours only, on FinLit's own path (no outside key), at most five questions a minute, each answer graded by code. The run shows in Console >
+Answer check (started by "ai-recheck job") and on the scorecard's Owner recheck row. The owner keeps only the member-data checks (f, g, f2, e, 7).
 
 ## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
 

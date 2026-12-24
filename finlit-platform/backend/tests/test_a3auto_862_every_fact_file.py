@@ -3,6 +3,7 @@ note against the 75-word paragraph cap: two fact files built before yearly resul
 items carry no "years") stopped the balance sheets section with a StopIteration, so their whole report could not be written."""
 from __future__ import annotations
 
+import copy
 import json
 import re
 from pathlib import Path
@@ -43,11 +44,23 @@ def test_every_stored_fact_file_builds_a_report_with_every_section():
     assert stopped == []
 
 
-@pytest.mark.parametrize("doc_id", ["A-B-metals-mining--ferrous-metals--pig-iron",   # 23 Dec 2026: Insurance Distributors' company is stored now
-                                    "A-B-utilities--other-utilities--multi-utilities"])   # (yearly results), so another real file without years
+def _build_facts(f: dict, doc_id: str):
+    from finlit.learn.autowrite import handles, sections
+    reg = handles.Registry(f)
+    rep = sections.skeleton(f, reg, doc_id=doc_id)
+    doc, _held = sections.assemble(rep, reg, _writerlike(rep), check=lambda *a: [])
+    return doc
+
+
+@pytest.mark.parametrize("doc_id", ["A-B-metals-mining--ferrous-metals--pig-iron",
+                                    "A-B-utilities--other-utilities--multi-utilities",
+                                    "A-I-capital-goods--industrial-manufacturing"])
 def test_a_fact_file_without_yearly_results_names_no_year_and_says_last_year(doc_id):
-    p = ROOT / "docs" / "learn-deep" / "facts" / f"{doc_id}.json"
-    f, doc = _build(p)
-    assert not any(r.get("years") for r in f["results_top"])          # the case: results items without yearly periods
+    # 23 Dec 2026: the case is made here (results items with their yearly periods taken away), not found in a stored file, because stored
+    # files fill in: Insurance Distributors gained yearly results the day this test was written, and Pig Iron and Multi Utilities will too.
+    f = copy.deepcopy(json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{doc_id}.json").read_text(encoding="utf-8")))
+    for r in f["results_top"]:
+        r.pop("years", None)
+    doc = _build_facts(f, doc_id)
     bs = next(s["body_html"] for s in doc["sections"] if s["key"] == "bs")
     assert "Net profit last year ₹ Cr" in re.sub(r"\s+", " ", bs)
