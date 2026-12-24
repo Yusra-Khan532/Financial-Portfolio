@@ -1349,38 +1349,15 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
 
 
 def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """A Glossary definition card through the advice guard, judged with the term's own name and aliases taken out (AI-CONTENT's EST-11 blocker,
-    23 Dec 2026: the guard holds "target price" itself, so the definition of a target price, which says FinLit gives none, was dropped whole,
-    though the advice gate answers "What is a target price?" by design). When the name alone tripped the guard, the card is served without its
-    worked example (a company's target is a target, whatever explains it) and never when it names a company; a definition whose other words
-    advise is dropped as before. Pure over the data file: tested."""
-    from .service import reads_like_advice
-    card = define_card(t)
-    if not reads_like_advice(card["text"]):
-        return card
-    names = sorted({str(x) for x in [t.get("term"), *(t.get("aliases") or [])] if x and len(str(x)) >= 3}, key=len, reverse=True)
-    if not names:
-        return None
-    name_rx = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")s?\b", re.I)
-    bare = define_card(dict(t, example=None))
-    body = re.sub(r"\[[^\]]*\]", " ", bare["text"])                # the Glossary source tag names the term too
-    if reads_like_advice(name_rx.sub(" the term ", body)) or _names_a_company(body) or _PRICE_FIGURE.search(body):
-        return None
-    return bare
-
-
-# A price in rupees ("₹2,000", "Rs 450", "INR 1,200", "2,000"): beside a term the guard holds, a figure reads as a target (the coordinator,
-# 23 Dec 2026); a period ("usually 12 months") is no price
-_PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\b\d{1,3}(?:,\d{2,3})+\b")
-
-
-def _names_a_company(text: str) -> bool:
-    """A company named in a definition: "Ltd" or "Limited", or a ticker in capitals that is no measure or agency (EPS, P/E, SEBI, RBI). Pure."""
-    from .ontopic import _AGENCIES, _MEASURES
-    if re.search(r"\b(?:Ltd|Limited|Inc)\b", text):
-        return True
-    return any(w.lower() not in _MEASURES | _AGENCIES | {"us", "uk", "eu", "fii", "dii", "fpi", "ipo", "nav", "kyc"}
-               for w in re.findall(r"\b[A-Z]{2,}\b", text))
+    """A Glossary definition card through the advice guard (service.reads_like_advice). A term the guard holds by name (service.DEFINE_ONLY:
+    "target price", AI-CONTENT's EST-11 entry) is tried again without its worked example when the whole card fails: a company's target is a
+    target, whatever explains it, and the shared judge frees the definition only with no company and no price in it. Pure over the data
+    file apart from the company index: tested."""
+    from .service import DEFINE_ONLY
+    card = passes_guard(define_card(t))
+    if card is None and str(t.get("term") or "").strip().lower() in DEFINE_ONLY:
+        card = passes_guard(define_card(dict(t, example=None)))
+    return card
 
 
 def glossary_card(question: str) -> Optional[Dict[str, Any]]:
@@ -1695,6 +1672,12 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         from .taxcards import regime_card
         card = passes_guard(regime_card(question))
     if card is None:
+        from .service import _DEFINE_ONLY_NAME
+        if _DEFINE_ONLY_NAME.search(question):    # the advice guard frees a target price's definition only once it can rule out a company
+            try:
+                await C.load(gw)
+            except Exception:                     # no company list: the definition stays held back, never served unchecked
+                log.warning("ask cards: the company list was not read for a definition", exc_info=True)
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)

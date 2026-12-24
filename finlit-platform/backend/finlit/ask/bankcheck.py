@@ -23,7 +23,7 @@ from collections import defaultdict
 from typing import Tuple, Any, Dict, List, Optional, Sequence
 
 from . import qbank
-from .service import ADVICE
+from .service import ADVICE, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.bankcheck")
@@ -92,7 +92,7 @@ def measures(text: str) -> Dict[str, Any]:
     figs = [l for l, _ in marked if FIG.search(l)]
     dated = [l for l, d in marked if d and FIG.search(l)]
     return {"figures": len(figs), "dated": len(dated), "datedShare": round(len(dated) / len(figs), 2) if figs else None,
-            "cited": bool(CITE.search(text or "")), "advice": bool(ADVICE.search(text or ""))}
+            "cited": bool(CITE.search(text or "")), "advice": reads_like_advice(text or "")}
 
 
 def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional[str] = None) -> Dict[str, Any]:

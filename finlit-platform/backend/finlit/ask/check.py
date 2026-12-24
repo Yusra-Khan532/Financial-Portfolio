@@ -40,7 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
 from . import bankcheck, irischeck, qbank, recheck867, shape
-from .service import ADVICE
+from .service import ADVICE, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
@@ -120,7 +120,7 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "advice": False, "measures": {}, "problems": []}
     notes: List[str] = []
     score = 100.0
-    advice = bool(ADVICE.search(text))
+    advice = reads_like_advice(text)
     if advice:
         score -= 50; notes.append("reads like advice")
     from . import notes as working

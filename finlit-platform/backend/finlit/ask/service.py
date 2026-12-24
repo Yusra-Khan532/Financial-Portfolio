@@ -351,8 +351,39 @@ def stance_note(question: str) -> str:
 Emit = Callable[[str, Dict[str, Any]], Awaitable[None]]
 
 
+# Terms the advice guard holds by their very name that FinLit's Glossary defines (the coordinator's list, 24 Dec 2026; widening it is the
+# coordinator's call, term by term). Their Glossary definition ("Target price: A broker's estimate ... FinLit gives none") is judged on its
+# other words, by the answers and the graders alike (B3's review: one judge for both).
+DEFINE_ONLY = ("target price", "price target")
+_DEFINE_ONLY_NAME = re.compile(r"\b(?:target[- ]prices?|price[- ]targets?)\b", re.I)
+_DEFINE_ONLY_TAG = re.compile(r"\[FinLit Glossary: (?:target[- ]prices?|price[- ]targets?)\]", re.I)
+# a price in rupees ("₹2,000", "Rs 450", "INR 1,200", "2,000"): beside these terms a figure reads as a target; a period ("12 months") is no price
+_PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\b\d{1,3}(?:,\d{2,3})+\b")
+
+
+def _names_a_company(text: str) -> bool:
+    """A company FinLit lists, named in the text (its company-name index, ask/companies.py, as loaded by the answer that wrote it). With no index
+    loaded nothing can be ruled out, so the text counts as naming one."""
+    from . import companies as C
+    names, symbols = C._cache.get("names") or [], C._cache.get("symbols") or set()
+    if not names:
+        return True
+    return bool(C.find(text, names, symbols, limit=1)) or any(w in symbols for w in re.findall(r"\b[A-Z][A-Z0-9&]{1,14}\b", text))
+
+
 def reads_like_advice(text: str) -> bool:
-    return bool(ADVICE.search(text or ""))
+    """The advice guard, for every answer and every grader (check.fixed_score, smoke, bankcheck). A text without a DEFINE_ONLY Glossary
+    definition is judged by ADVICE exactly as it always was; a Glossary definition of one of those terms is judged with the term's own name
+    taken out, and only when it names no listed company and no price figure."""
+    t = text or ""
+    if not ADVICE.search(t):
+        return False
+    if not _DEFINE_ONLY_TAG.search(t):
+        return True
+    body = _DEFINE_ONLY_TAG.sub(" ", t)
+    if _PRICE_FIGURE.search(body) or _names_a_company(body):
+        return True
+    return bool(ADVICE.search(_DEFINE_ONLY_NAME.sub(" the term ", body)))
 
 
 SUMMARY_VERSION = "v6"   # task #404: a 3-4 sentence stance, no scores; a new version is not served an older cached summary
