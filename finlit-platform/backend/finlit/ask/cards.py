@@ -1755,6 +1755,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = None
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
         card = await versus_card(gw, question)
+    if card is None:                          # B3 (24 Dec 2026, M9 Q17): standalone against consolidated, side by side (ask/basiscard.py)
+        from .basiscard import basis_card
+        card = passes_guard(await basis_card(gw, question, page_symbol))
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
