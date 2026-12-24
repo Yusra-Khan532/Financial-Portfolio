@@ -162,6 +162,68 @@ def followups_for(question: str) -> List[str]:
     return out[:3]
 
 
+# the coordinator's filters (24 Dec 2026): the shape makes whatever is in it look authoritative, so it carries nothing off the question's
+# subject, nothing that only says a figure is not stored yet, and no piece cut mid-sentence
+_NOT_YET = re.compile(r"\bholds? no (?:current )?[^.;:]{0,60}?figure(?: yet)?\b|\bno figure stored yet\b|\bnot read yet\b", re.I)
+_STOP = set("what which when where does about with from that this have will there their much many most more than into over under year years "
+            "today latest now last next india indian finlit learn the and for are how why who is it its of to in on a an".split())
+
+
+_SYN = {"fiis": "fii", "fpis": "fii", "fii": "fii", "fpi": "fii", "foreign": "fii", "diis": "dii", "domestic": "dii", "sold": "sell",
+        "selling": "sell", "sellers": "sell", "seller": "sell", "bought": "buy", "buying": "buy", "buyers": "buy", "buyer": "buy"}
+
+
+def _topic_words(text: str) -> set:
+    """The text's lower-case content words (a capitalised word is a name, judged whole in _names), with one word for each thing named two
+    ways ("FIIs", "FPIs" and "foreign investors" are one; "sold" is "sell")."""
+    out = set()
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9-]{2,}", text or ""):
+        low = w.lower()
+        if low in _SYN:
+            out.add(_SYN[low])
+        elif w[0].islower() and len(low) >= 4 and low not in _STOP:
+            out.add(low[:5])
+    return out
+
+
+def _names(text: str) -> set:
+    """Each run of capitalised words, whole, a number in it kept ("Atlanta Fed GDPNow", "Atlanta Electricals", "Nifty 50"), the first word
+    of a sentence aside."""
+    return {m.group(0).lower() for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b[A-Z][\w&.'-]*(?:\s+(?:[A-Z][\w&.'-]*|\d{1,4}\b))+", text or "")}
+
+
+def off_subject(line: str, question: str, lead_doc: str) -> bool:
+    """A Learn piece from another document than the answer's that shares nothing with the question: no topic word (its document's or its
+    own) and no whole name ("Atlanta Electricals" is not "Atlanta Fed GDPNow"). Lines read for the question by name (a company card, a
+    KPI) carry no Learn cite and are never left out here. Pure: tested."""
+    d = _DOC.search(line or "")
+    if not d:
+        return False
+    doc = d.group(1).strip()
+    if doc == lead_doc:
+        return False
+    cite = _CITE_HEAD.search(line)
+    body = line[2:cite.start()] if cite else line[2:]
+    q = _topic_words(question)
+    return not ((_topic_words(doc) | _topic_words(body)) & q) and not (_names(body) & _names(question))
+
+
+def trim_cut(line: str) -> str:
+    """A piece cut at "…" by the word limit, ended at its last full sentence instead, its cite kept; unchanged when it holds no full sentence
+    before the cut. Removes words only, never adds one. Pure: tested."""
+    cite = _CITE_HEAD.search(line or "")
+    body = line[:cite.start()].rstrip() if cite else (line or "").rstrip()
+    if not body.endswith("…"):
+        return line
+    head = body[:-1]
+    stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", head)]
+    lead = re.match(r"^- \*\*[^*]+\*\*\s*", head)                # the FAQ's own question is never the only sentence kept
+    stops = [i for i in stops if not lead or i > lead.end()]
+    if not stops:
+        return line
+    return head[:stops[-1]] + (" " + cite.group(0).strip() if cite else "")
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
@@ -190,6 +252,9 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     else:                                              # independent pieces, each with its own cite (a Learn block): the answer alone leads
         lead_block = [y for y in block[:block.index(answer)] if not y.startswith("- ")] + [answer]
     rest = [y for b in blocks for y in b if not any(y is z for z in lead_block)]
+    lead_doc = (_DOC.search(answer).group(1).strip() if _DOC.search(answer) else "")
+    dropped = {y for y in rest if y.startswith("- ") and (_NOT_YET.search(y) or off_subject(y, question, lead_doc))}
+    rest = [y for y in rest if y not in dropped]
     others = [y for y in rest if y.startswith("- ")]
     meaning, why_none = _meaning_of(answer, others)
     taken = {y for y in others if y[2:].strip() in meaning}
@@ -197,9 +262,15 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     taken |= set(watch_lines)
     context_lines = [y for y in rest if y not in taken]
     # a block header left with no point of its own under it ("From FinLit Learn:") is dropped from the context
-    def orphan(k: int, y: str) -> bool:                # a header ending in ":" with no point after it is the only line ever left out
-        return not y.startswith("- ") and y.rstrip().endswith(":") and not any(z.startswith("- ") for z in context_lines[k + 1:k + 2])
-    context_lines = [y for k, y in enumerate(context_lines) if not orphan(k, y)]
+    def orphan(k: int, y: str) -> bool:                # a header ending in ":" with no point of its own after it
+        nxt = context_lines[k + 1:k + 2]
+        return y.rstrip().endswith(":") and not (nxt and nxt[0].startswith("- ") and not nxt[0].rstrip().endswith(":"))
+    while True:
+        keep = [y for k, y in enumerate(context_lines) if not orphan(k, y)]
+        dropped |= set(context_lines) - set(keep)
+        if keep == context_lines:
+            break
+        context_lines = keep
     held = list(lines)
     held_text = "\n".join(held)
     for s_ in meaning:
@@ -215,17 +286,18 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     if not meaning:
         missing["meaning"] = why_none or "No plain-words reading of this figure is held beside it."
     if not context:
-        missing["context"] = "No earlier period, peer or driver is held beside this figure."
+        missing["context"] = "No earlier period, peer or driver is held beside this figure."         # said once, never per dropped line
     if not watch:
         missing["watch"] = "No dated event to watch is held for this."
-    out: List[str] = list(lead_block) + [""]
-    out += [HEADINGS[0]] + ([f"- {p}" for p in meaning] if meaning else [missing["meaning"]]) + [""]
-    out += [HEADINGS[1]] + (context_lines if context else [missing["context"]]) + [""]
-    out += [HEADINGS[2]] + (watch_lines if watch else [missing["watch"]])
-    # every held line is still in the text, word for word, "- " and all (no fact, note or source is ever dropped by the shape); only a
-    # header with nothing under it may go
+    out: List[str] = [trim_cut(y) for y in lead_block] + [""]
+    out += [HEADINGS[0]] + ([trim_cut(f"- {p}") for p in meaning] if meaning else [missing["meaning"]]) + [""]
+    out += [HEADINGS[1]] + ([trim_cut(y) for y in context_lines] if context else [missing["context"]]) + [""]
+    out += [HEADINGS[2]] + ([trim_cut(y) for y in watch_lines] if watch else [missing["watch"]])
+    # every held line is in the text word for word (or ended at its last full sentence, where the word limit cut it), unless a named filter
+    # left it out: a line off the question's subject, a "not stored yet" line, or a header with nothing left under it
     kept = set(out)
-    if any(x.strip() and x not in kept and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
+    if any(x.strip() and x not in kept and trim_cut(x) not in kept and x not in dropped and x not in lead_block
+           and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
             "followups": followups_for(question)}

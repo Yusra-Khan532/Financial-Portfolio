@@ -154,3 +154,47 @@ def test_a_plain_sentence_from_the_answers_own_document_reads_it(on):
     assert m == lines[2][2:]                                      # the whole piece, verbatim, cite and all
     assert "\n".join(got["lines"]).count("A count over five years") == 1     # said once: moved, never repeated
     assert lines[1] in got["lines"] and lines[2] in got["lines"]  # every held line still there, word for word
+
+
+# ------------------------------------------------------------------ the coordinator's filters (24 Dec 2026): the shape makes whatever is in it look authoritative
+GDPNOW = ["From FinLit Learn:",
+          "- **What does the Atlanta Fed GDPNow estimate say for this quarter?** The Atlanta Fed's GDPNow estimate for this quarter is 0.8% US real "
+          "GDP growth at an annual rate, as of 23 Dec 2026. (FinLit Learn: The Atlanta Fed's GDPNow › Questions people ask › What does the Atlanta Fed "
+          "GDPNow estimate say for this quarter? · 24 Dec 2026, finlitventures.com/learn/economy/atlanta-fed-gdpnow#faq)",
+          "- GDPNow is a Nowcast: a model that adds up GDP's parts from the month's data as they are released, with no judgment added. (FinLit Learn: "
+          "The Atlanta Fed's GDPNow › What GDPNow is · 24 Dec 2026, finlitventures.com/learn/economy/atlanta-fed-gdpnow#what)",
+          "- Atlanta Electricals makes power and distribution transformers for utilities. Worth ₹ 10,349 Cr on 20 Dec 2026. (FinLit Learn: Heavy "
+          "Electrical Equipment › Company snapshots › Atlanta Electricals · 24 Dec 2026, finlitventures.com/learn/sectors/capital-goods/x#cos)"]
+Q_GDPNOW = "What does the Atlanta Fed GDPNow estimate say for this quarter?"
+
+
+def test_b_a_context_line_on_another_subject_is_left_out(on):
+    got = explain.compose(Q_GDPNOW, GDPNOW)
+    text = "\n".join(got["lines"])
+    assert "Atlanta Electricals" not in text
+    assert got["parts"]["context"] == [] and got["parts"]["missing"]["context"].startswith("No ")
+
+
+GST = ["- Gross collections were about ₹2.31 lakh Cr in October (+22.9%). (FinLit Learn: GST collections › History · 24 Dec 2026, "
+       "finlitventures.com/learn/economy/gst-collections#hist)",
+       "", "- From the official monthly releases FinLit keeps, as published (each with its release); they describe the economy, not where it goes next:",
+       "- GST collections, gross: FinLit's official monthly data holds no figure yet (not read yet); nothing is guessed.",
+       "- GST collections, net: FinLit's official monthly data holds no figure yet (not read yet); nothing is guessed."]
+
+
+def test_c_not_yet_stored_lines_are_left_out_and_the_reason_is_said_once(on):
+    got = explain.compose("How much GST did the government collect last month?", GST)
+    text = "\n".join(got["lines"])
+    assert "holds no figure yet" not in text and "From the official monthly releases" not in text
+    assert text.count("No earlier period, peer or driver is held") == 1
+
+
+def test_d_a_cut_piece_ends_at_a_sentence(on):
+    lines = ["- **Is the US economy slowing?** The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep "
+             "2026, but payrolls were essentially unchanged in November 2026 after September and… (FinLit Learn: The US economy › Questions people "
+             "ask › Is the US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)"]
+    got = explain.compose("Is the US economy slowing?", lines)
+    lead = got["lines"][0]
+    assert "…" not in lead and "after September and" not in lead
+    assert lead.startswith("- **Is the US economy slowing?** The US figures point in different directions.")
+    assert lead.endswith("(FinLit Learn: The US economy › Questions people ask › Is the US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)")
