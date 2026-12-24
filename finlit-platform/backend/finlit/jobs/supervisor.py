@@ -90,6 +90,7 @@ CAPTURE_GIVES_WAY = ("data-shadow",)
 # turn whatever is late, so it can never be starved (Supervisor._market_late, _due_by_passed).
 MARKET_PROMISE_H = 12.0
 DUE_BY_PASSED_MAX_S = 2 * 3600
+DUE_BY_LATE_HOLD_MAX_S = 30 * 60      # a due_by job waits behind a late job that does not fit at most this long in a row (outside market hours)
 # 22 Dec 2026 (for #899, the coordinator from A13's 13:46Z reading: company-mix had never run after 5 hours, each time behind another run-alone job):
 # in active hours a job past an active promise and the held run-alone claim were ordered before every starved job, and on this host results,
 # market-mood and calendars are late again every cycle, so a starved light job had no bound. A starved job waiting longer than its own rhythm plus
@@ -412,6 +413,16 @@ class Supervisor:
                     return f"waiting for {name} (one {job.group} job at a time)"
         overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None and not market_open(now)   # #899; never in market hours
         late = self._late_memory_wait(plan, now) if yields_to_move(job) and (not overdue or job.name in plan.demoted) else None
+        # 24 Dec 2026 (for #899, the coordinator at 12:47 UTC): from 11:48 the capture (a due_by job, about 180 MB) waited behind score-mf, late
+        # and waiting for 350 MB that the host did not have (248 MB free, MemAvailable about 230-330), while 248 MB would have run the capture:
+        # both stood still. Outside market hours a due_by job passed over (plan.demoted, counted in _due_by_passed) for DUE_BY_LATE_HOLD_MAX_S
+        # in a row no longer waits for a late job that does not fit: it starts beside it when it fits in the memory free now. If it does not fit
+        # either, it keeps waiting behind the late job (it never takes a run-alone turn ahead of it). The late job keeps its place ahead of it in
+        # the order, so it takes the next free memory first; the count starts again once the due_by job has run. In market hours nothing changes.
+        if (late and job.due_by and job.name in plan.demoted and not market_open(now)
+                and now.timestamp() - self._due_by_passed.get(job.name, now.timestamp()) >= DUE_BY_LATE_HOLD_MAX_S
+                and free_mb - reserved["mb"] >= self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)):
+            late = None
         if late:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
