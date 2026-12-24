@@ -127,4 +127,5 @@ def test_the_groups_own_count_is_live_or_dated():
     assert not flagged("<p>Medians cover the 41 companies worth ₹100 Cr or more.</p>")                    # a part of the group
     assert not flagged("<p>FinLit counts 40 listed banks.</p>")                                           # not the group's count
     assert not flagged("<table><tr><td>41 companies</td></tr></table>")                                   # tables are fixed rows
-    assert any("task #834" in w for w in A.faults(_doc("<p>The 41 companies earned more.</p>"), facts)[1])   # a warning, for now
+    errs, warns = A.faults(_doc("<p>The 41 companies earned more.</p>"), facts)
+    assert any("task #834" in e for e in errs) and not any("task #834" in w for w in warns)   # an error since 24 Dec 2026 (it was a warning)

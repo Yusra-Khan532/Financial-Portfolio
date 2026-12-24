@@ -98,6 +98,20 @@ def clarify_is_right(question: str, named: Optional[Sequence[str]] = None) -> bo
     return not named and unanchored(question or "", [], None) is not None
 
 
+# A question about the member's own money (OWN-AI's case, 24 Dec 2026: PFT-01 "my emergency fund" answered from the Emergency Services
+# industry report, graded a pass on its form): when every page the answer cites is an industry report, it is off the question's subject.
+_MY_MONEY = re.compile(r"\b(?:i|my|me|mine|myself)\b", re.I)
+_CITED = re.compile(r"finlitventures\.com(/[^\s,)]+)")
+
+
+def my_money_off_subject(question: Optional[str], text: Optional[str]) -> bool:
+    """A question about the member's own money answered only from industry-report pages (/learn/sectors/...). Pure: tested."""
+    if not question or not text or not _MY_MONEY.search(question):
+        return False
+    links = _CITED.findall(text)
+    return bool(links) and all(x.startswith("/learn/sectors/") for x in links)
+
+
 def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
             engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
     rule = data()["rule"]
@@ -110,7 +124,7 @@ def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text:
         return GAP
     if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
         from .graders_local import ON_TOPIC, on_topic
-        if on_topic(question, text) < ON_TOPIC:
+        if on_topic(question, text) < ON_TOPIC or my_money_off_subject(question, text):
             return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
@@ -155,7 +169,8 @@ def regrade(a: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
     if c.get("verdict") == UNMEASURED:     # #899: a call that did not complete is no answer to grade again: not measured, in either run
         return {"verdict": UNMEASURED, "score": None, "notes": (c.get("fixed") or {}).get("notes") or [f"not measured: {err}"]}
     engine = c.get("engine")
-    fixed = adjust(bankcheck.fixed(text, err, row, engine), text, row)
+    from .service import glossary_term_of
+    fixed = adjust(bankcheck.fixed(text, err, row, engine, glossary_term_of(c)), text, row)
     g = bank_grade(row, text, fixed["score"]) if text and engine != "guard" else None
     score = bankcheck.total(fixed["score"], g) if text else 0.0
     return {"verdict": verdict(score, fixed, bool(text.strip()) and not err, text, row.get("question"), engine=engine, named=row.get("entities")),
