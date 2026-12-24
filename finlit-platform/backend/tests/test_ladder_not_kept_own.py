@@ -99,3 +99,8 @@ def test_a_learn_faq_written_for_the_question_is_never_told_not_kept():
     fb = ("- GDPNow is 0.8% ... (FinLit Learn: The Atlanta Fed's GDPNow › Questions people ask › What is the GDPNow (Atlanta Fed) estimate? · 23 Dec 2026, "
           "finlitventures.com/learn/economy/atlanta-fed-gdpnow#faq)")
     assert ladder.faq_answers(qb, [fb]) and not ladder.faq_answers("What is the GDPNow estimate?", [fb])
+    # OWN-AI's review of #2522: the question is read up to 200 characters, so a long line with no dated cite ends quickly and matches nothing
+    long_line = "- x (FinLit Learn: A › Questions people ask › " + "word · " * 5000 + "end)"
+    assert not ladder.faq_answers(qb, [long_line])
+    q200 = "What " + "a" * 190 + "?"                                              # a 196-character question still matches its own FAQ
+    assert ladder.faq_answers(q200, [f"- y (FinLit Learn: B › Questions people ask › {q200} · 24 Dec 2026, finlitventures.com/learn/x#faq)"])
