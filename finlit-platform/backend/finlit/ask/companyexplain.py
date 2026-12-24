@@ -187,3 +187,50 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
     if watch:
         items.append({"part": "watch", "text": watch, "source": page, "date": as_of})
     return {"company": name, "symbol": sym, "asOf": as_of or end, "items": items}
+
+
+def render(pack_: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
+    """The pack in the house shape (answershape's parts, so the panel and the graders read it as every shaped answer): the direct answer first
+    (the quarter's verdict for a results question, else what the company does), the quarter's table under it, "What went well" and "What did
+    not" as points under the lead when asked, then "What it means", "Context" and "What to watch" (each only when held; a missing meaning or
+    context is one reason line), and the follow-ups apart. None: nothing to say. Pure: tested."""
+    from .resultscard import asks_results
+    from .answershape import _JUDGE
+    by: Dict[str, List[Dict[str, Any]]] = {}
+    for it in (pack_ or {}).get("items") or []:
+        by.setdefault(it["part"], []).append(it)
+    name = (pack_ or {}).get("company") or ""
+    quarter = (by.get("quarter") or [None])[0]
+    about = (by.get("about") or [None])[0]
+    results_first = asks_results(question) or asks_well_and_not(question)
+    lead = (quarter if results_first else about) or quarter or about
+    if lead is None:
+        return None
+    lines: List[str] = [lead["text"]]
+    if quarter is not None and by.get("table") and (results_first or lead is quarter):
+        lines += [""] + by["table"][0]["text"].split("\n")
+    if by.get("well") or by.get("not"):
+        lines += [""] + [f"- What went well: {x['text']}" for x in by.get("well", [])] + [f"- What did not: {x['text']}" for x in by.get("not", [])]
+    meaning = [about["text"]] if about is not None and lead is not about else []
+    context = ([quarter["text"]] if quarter is not None and lead is not quarter else []) + [x["text"] for x in by.get("growth", [])]
+    context += [x["text"] for x in by.get("risk", [])]
+    watch = [x["text"] for x in by.get("watch", [])][:2]
+    parts = {"meaning": meaning[:2], "context": context[:3], "watch": watch, "missing": {}}
+    n = 0
+    for key, head, reason in (("meaning", "What it means", f"No plain-words reading of {name}'s figures is held beside them."),
+                              ("context", "Context", f"No earlier period, peer or driver is held beside {name}'s figures."),
+                              ("watch", "What to watch", None)):
+        items = parts[key]
+        if not items and reason is None:
+            continue
+        n += 1
+        lines += ["", f"{n}. {head}"]
+        if items:
+            lines += [f"- {x}" for x in items]
+        else:
+            parts["missing"][key] = reason
+            lines.append(reason)
+    asks = [f"What were {name}'s latest quarterly results?" if not results_first else f"How has {name}'s business changed over five years?",
+            f"How is {name} valued against its own history?", f"What are the main risks for {name}'s business?"]
+    followups = [q for q in asks if not _JUDGE.search(q)][:3]
+    return {"text": "\n".join(lines), "parts": parts, "followups": followups, "asOf": (pack_ or {}).get("asOf")}

@@ -77,3 +77,24 @@ def test_the_evidence_pack_is_one_list_for_the_composer_and_the_writer():
     plain = X.pack("What were HDFC Bank's latest results?", "HDFC Bank", "HDFCBANK", HDFC, lender=True)
     assert "well" not in [i["part"] for i in plain["items"]] and plain["asOf"] == "2026-09-30"      # asked plainly: no went-well headings
     assert X.pack("Tell me about X", "X", "X", {}, lender=False)["items"] == []                       # nothing held: nothing invented
+
+
+def test_the_pack_renders_in_the_house_shape_the_graders_read():
+    from finlit.ask import answershape
+    metrics = [{"label": "Sales CAGR", "value": 22.0, "unit": "%", "period": "5Y"}]
+    p = X.pack(Q2, "HDFC Bank", "HDFCBANK", HDFC, lender=True, metrics=metrics, about="HDFC Bank is a private-sector bank. (synthetic)")
+    got = X.render(p, Q2)
+    text = got["text"]
+    assert text.startswith("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr")      # the answer first (D1)
+    assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in text                              # the table under it (D8)
+    assert "- What went well: Net profit rose 6.2% on a year earlier, to ₹17,000 Cr." in text        # the question's own parts (habit 3)
+    assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026)." in text
+    parsed = answershape.parse(text, got["followups"])
+    assert parsed.lead == text.split("\n")[0]
+    assert parsed.meaning == ["HDFC Bank is a private-sector bank. (synthetic)"] and parsed.context and parsed.watch == []
+    assert not answershape.followup_problems(Q2, got["followups"]) and len(got["followups"]) == 3
+    about = X.render(X.pack("Tell me about HDFC Bank.", "HDFC Bank", "HDFCBANK", HDFC, lender=True,
+                            about="HDFC Bank is a private-sector bank. (synthetic)"), "Tell me about HDFC Bank.")
+    assert about["text"].startswith("HDFC Bank is a private-sector bank.")                         # a broad ask leads with what it does
+    assert "In the Sep 2026 quarter" in "\n".join(about["parts"]["context"])
+    assert X.render({"items": []}, Q2) is None
