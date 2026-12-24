@@ -31,8 +31,8 @@ def test_text_and_table_rows_are_read_as_a_reader_sees_them():
 
 
 def test_no_stored_piece_text_or_table_row_in_the_library_carries_an_entity():
-    """Every entity is read once, as the page shows it. The only ones left are those the page itself shows, because its HTML escapes them twice
-    ("&amp;amp;" shows "&amp;"): a fault in the report's text, routed to its generator's owner and listed here, so a new one fails this test."""
+    """Every entity is read once, as the page shows it. None is left: the one page that escaped an entity twice ("&amp;amp;" showed "&amp;", a
+    link text in the refineries report) was fixed at its source by #2581 (A3-auto, 24 Dec 2026), and a new one fails this test."""
     bad, shown = [], []
     for doc_id, view in content.every_view():
         d = loader.checked(content.stored(doc_id, view))[0]
@@ -42,8 +42,7 @@ def test_no_stored_piece_text_or_table_row_in_the_library_carries_an_entity():
                 for e in _entities(t):
                     (shown if "&amp;" + e[1:] in body[p["section_key"]] else bad).append((doc_id, view, p["section_key"], e))
     assert not bad, bad[:10]
-    # 24 Dec 2026: one link text in the refineries report, "Mangalore Refinery &amp;amp; Petrochemicals", read in its text and in what it embeds
-    assert {(d, s) for d, _, s, _ in shown} <= {("A-B-oil-gas-consumable-fuels--petroleum-products--refineries-marketing", "cos")}, shown
+    assert not shown, shown[:10]
 
 
 def test_the_content_hash_moves_so_the_pieces_are_written_again():
