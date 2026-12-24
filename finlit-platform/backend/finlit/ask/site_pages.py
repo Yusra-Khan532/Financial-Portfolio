@@ -266,13 +266,13 @@ PAGES: Tuple[Page, ...] = (
          (R("/api/etf-vs-index/options", rows=40),), r"\b(etf (?:vs|or|against) index fund|index fund (?:vs|or) etf)\b", (r"^/etfs/compare-index-funds/?$",)),
     # ---------------------------------------------------------------------------------------------------- FinLit Learn docs (task #640)
     Page("learn_docs", "FinLit Learn docs", "/learn",
-         "FinLit Learn's sector, industry and economy docs: each section's one-line answer, text and tables as this member's plan opens them, with the "
+         "FinLit Learn's sector, industry, economy and Knowledge Centre docs: each section's one-line answer, text and tables as this member's plan opens them, with the "
          "doc, section and as-of date to cite; with id, one doc (its address, for example /learn/economy/cpi-inflation); with a query, also the parts "
          "of the docs (each sub-heading, company profile or question, Full reports included) that answer it best, searched across every doc when no "
          "id is given",
          (R("/api/learn/ai", id="{id}", q="{query}", rows=20),),
-         r"\b(finlit learn|learn docs?|sector docs?|industry docs?|economy docs?|index docs?|tool guides?)\b",
-         (r"^/learn/?$", r"^(?P<id>/learn/(?:sectors|economy|indices|tools)/[A-Za-z0-9/_-]+?)/?$"), "the doc's address, for example /learn/economy/cpi-inflation"),
+         r"\b(finlit learn|learn docs?|sector docs?|industry docs?|economy docs?|index docs?|tool guides?|knowledge cent(?:re|er))\b",
+         (r"^/learn/?$", r"^(?P<id>/learn/(?:sectors|economy|indices|tools|knowledge)/[A-Za-z0-9/_-]+?)/?$"), "the doc's address, for example /learn/economy/cpi-inflation"),
 )
 
 BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}

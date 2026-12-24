@@ -379,3 +379,10 @@ def test_long_rule_tables_are_cut_into_runs_the_chunker_keeps_under_480_words():
     ps = [p for p in chunker.pieces(pk, "d") if p["section_key"] == "india"]
     assert ps and all(len(p["text"].split()) + sum(len(r.split()) for r in p["table_rows"]) <= 480 for p in ps)
     assert sum(len(p["table_rows"]) for p in ps) >= 20
+
+
+def test_finlit_ai_reads_a_knowledge_centre_page_as_a_learn_doc_by_its_address():
+    from finlit.ask import site_pages as SP
+    page, args = SP.page_for_path("/learn/knowledge/mutual-funds/mutual-funds-introduction")
+    assert page.key == "learn_docs" and args == {"id": "/learn/knowledge/mutual-funds/mutual-funds-introduction"}
+    assert any(p.key == "learn_docs" for p in SP.pages_for("What does the Knowledge Centre say about SIPs?"))
