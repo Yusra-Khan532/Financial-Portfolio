@@ -1,0 +1,187 @@
+n,doc_id,category_no,category,title,scope_from_roadmap,wave
+1,K001,1,Macroeconomics & Economic Indicators,GDP – Gross Domestic Product,"Meaning, production/income/expenditure approaches, nominal vs real GDP, GDP deflator, per-capita GDP, quarterly estimates, sector contribution and limitations.",2
+2,K002,1,Macroeconomics & Economic Indicators,"Inflation: CPI, WPI and Core Inflation","How price indices are constructed, headline vs core inflation, food/fuel effects, base effects, inflation expectations and implications for households and markets.",2
+3,K003,1,Macroeconomics & Economic Indicators,Interest Rates and the Cost of Money,"Policy rates, lending/deposit rates, real vs nominal rates, term structure, rate transmission and the effect on borrowers, savers and asset valuations.",2
+4,K004,1,Macroeconomics & Economic Indicators,Monetary Policy,"Objectives, tools, policy corridor, liquidity operations, inflation targeting, policy transmission and examples from RBI, Federal Reserve and other central banks.",2
+5,K005,1,Macroeconomics & Economic Indicators,Fiscal Policy and Government Budgeting,"Taxation, government spending, automatic stabilisers, fiscal stance, budget cycle and the effect of fiscal decisions on growth and inflation.",2
+6,K006,1,Macroeconomics & Economic Indicators,"Fiscal Deficit, Revenue Deficit and Primary Deficit","Definitions, formulas, financing, quality of deficit, implications for borrowing costs and debt sustainability.",2
+7,K007,1,Macroeconomics & Economic Indicators,Government Debt and Debt-to-GDP,"Public debt, central/state debt, domestic vs external debt, maturity profile, interest burden, sustainability and sovereign risk.",2
+8,K008,1,Macroeconomics & Economic Indicators,Unemployment and Labour Market Indicators,"Unemployment measures, labour-force participation, employment-to-population ratio, formal/informal work, wages and underemployment.",2
+9,K009,1,Macroeconomics & Economic Indicators,Industrial Production and IIP,"Index of Industrial Production, sector weights, manufacturing/mining/electricity trends, revisions and interpretation.",2
+10,K010,1,Macroeconomics & Economic Indicators,Purchasing Managers’ Index (PMI),"Manufacturing and services PMI, diffusion indices, new orders, output, employment, supplier delivery times and practical interpretation.",2
+11,K011,1,Macroeconomics & Economic Indicators,Consumer Confidence and Household Spending,"Sentiment surveys, consumption indicators, savings, disposable income, retail sales and the link to corporate earnings.",2
+12,K012,1,Macroeconomics & Economic Indicators,Balance of Payments,"Current account, capital and financial accounts, errors and omissions, reserves, financing and external vulnerability.",2
+13,K013,1,Macroeconomics & Economic Indicators,Current Account Deficit and Trade Balance,"Goods and services trade, remittances, primary income, trade deficit drivers, financing and currency implications.",2
+14,K014,1,Macroeconomics & Economic Indicators,Foreign Exchange Reserves,"Reserve composition, adequacy, import cover, intervention, valuation changes and the role of reserves in external stability.",2
+15,K015,1,Macroeconomics & Economic Indicators,Exchange Rates and Currency Regimes,"Spot/forward rates, appreciation/depreciation, devaluation, managed float, pegs, purchasing power parity and interest-rate parity.",2
+16,K016,1,Macroeconomics & Economic Indicators,Yield Curve and Term Structure,"Government yield curves, normal/flat/inverted curves, expectations, term premium, recession signals and limitations.",2
+17,K017,1,Macroeconomics & Economic Indicators,Economic Cycles and Recessions,"Expansion, peak, contraction and recovery; leading/lagging indicators; output gaps; recession definitions and sector sensitivity.",2
+18,K018,1,Macroeconomics & Economic Indicators,Productivity and Potential GDP,"Labour and capital productivity, total factor productivity, capacity utilisation, potential output and long-term growth drivers.",2
+19,K019,1,Macroeconomics & Economic Indicators,Commodity Prices and Imported Inflation,"Crude oil, gas, metals and food commodities; supply-demand shocks, pass-through to inflation, currency effects and company margins.",2
+20,K020,1,Macroeconomics & Economic Indicators,Economic Indicators Dashboard,"A practical framework to track leading, coincident and lagging indicators, release calendars, revisions, sources and interpretation.",2
+21,K021,2,"Global Economy, Institutions & Financial Markets",Global Financial System: How It Works,"Participants, markets, intermediaries, cross-border capital flows, settlement systems and the relationship between banks and markets.",2
+22,K022,2,"Global Economy, Institutions & Financial Markets",United States Financial Markets,"NYSE, Nasdaq, S&P; 500, Dow Jones, Russell indices, Treasury market, market hours, regulators and benchmark interpretation.",2
+23,K023,2,"Global Economy, Institutions & Financial Markets",European Financial Markets,"Major exchanges and indices, euro-area structure, sovereign bond markets, ECB role and differences across European economies.",2
+24,K024,2,"Global Economy, Institutions & Financial Markets",Asian Financial Markets,"Japan, China, Hong Kong, South Korea and other regional markets; major indices, market structure, currency and policy factors.",2
+25,K025,2,"Global Economy, Institutions & Financial Markets",Global Central Banks,"Mandates and policy frameworks of the Federal Reserve, ECB, Bank of England, Bank of Japan and RBI; policy divergence and spillovers.",2
+26,K026,2,"Global Economy, Institutions & Financial Markets",Global Bond Markets,"Sovereign and corporate issuance, benchmark yields, credit spreads, duration, foreign ownership and cross-border bond flows.",2
+27,K027,2,"Global Economy, Institutions & Financial Markets",Global Foreign Exchange Markets,"Currency pairs, spot/forward/swap markets, participants, liquidity, hedging and drivers of major currencies.",2
+28,K028,2,"Global Economy, Institutions & Financial Markets",Global Commodity Markets,"Crude benchmarks, natural gas, gold, silver, copper and agricultural commodities; exchanges, contracts and price discovery.",2
+29,K029,2,"Global Economy, Institutions & Financial Markets","International Trade, Tariffs and Trade Agreements","Tariffs, quotas, non-tariff barriers, free-trade agreements, trade balances, supply chains and effects on companies.",2
+30,K030,2,"Global Economy, Institutions & Financial Markets","IMF: Mandate, Lending and Surveillance","Special Drawing Rights, balance-of-payments support, conditionality, country surveillance and crisis programmes.",2
+31,K031,2,"Global Economy, Institutions & Financial Markets",World Bank Group,"IBRD, IDA, IFC, MIGA and ICSID; development finance, private-sector funding and project evaluation.",2
+32,K032,2,"Global Economy, Institutions & Financial Markets",WTO and Global Trade Rules,"Core principles, dispute settlement, trade negotiations, subsidies, safeguards and current institutional challenges.",2
+33,K033,2,"Global Economy, Institutions & Financial Markets",Bank for International Settlements (BIS),"Central-bank cooperation, Basel standards, global liquidity and financial stability research.",2
+34,K034,2,"Global Economy, Institutions & Financial Markets",Sovereign Credit Ratings,"Rating scales, outlooks, default risk, rating methodologies, country ceilings and the effect on borrowing costs.",2
+35,K035,2,"Global Economy, Institutions & Financial Markets",Global Liquidity and the US Dollar,"Dollar funding, offshore dollar markets, central-bank swap lines, liquidity cycles and global risk appetite.",2
+36,K036,2,"Global Economy, Institutions & Financial Markets",Developed vs Emerging Markets,"Market classification, growth, institutions, currency and governance risks, capital flows and benchmark differences.",2
+37,K037,2,"Global Economy, Institutions & Financial Markets",Geopolitics and Financial Markets,"Sanctions, conflicts, elections, trade restrictions, energy security and transmission to currencies, commodities and equities.",2
+38,K038,2,"Global Economy, Institutions & Financial Markets",Global Financial Crises: Case Studies,"Asian financial crisis, global financial crisis, euro-area debt crisis and other episodes; causes, transmission and policy response.",2
+39,K039,3,"Mutual Funds, ETFs & Fund Investing",Mutual Funds: Complete Introduction,"Fund structure, sponsor, trustee, AMC, custodian, registrar, unit holders, NAV, scheme documents and the flow of investor money.",1
+40,K040,3,"Mutual Funds, ETFs & Fund Investing",Mutual Fund Categories in India,"Equity, debt, hybrid, solution-oriented and other scheme categories; SEBI categorisation framework and category limits.",1
+41,K041,3,"Mutual Funds, ETFs & Fund Investing",Large-Cap Funds,"Investment universe, benchmark, portfolio construction, concentration, performance drivers and risks.",1
+42,K042,3,"Mutual Funds, ETFs & Fund Investing",Mid-Cap Funds,"Market-cap definition, liquidity, earnings growth, valuation cycles, drawdowns and portfolio risk.",1
+43,K043,3,"Mutual Funds, ETFs & Fund Investing",Small-Cap Funds,"Small-company exposure, liquidity risk, valuation sensitivity, capacity constraints and long-term volatility.",1
+44,K044,3,"Mutual Funds, ETFs & Fund Investing",Flexi-Cap and Multi-Cap Funds,"Allocation flexibility, minimum allocation rules, portfolio construction and differences in risk exposure.",1
+45,K045,3,"Mutual Funds, ETFs & Fund Investing",ELSS Funds,"Tax-saving structure, lock-in, equity exposure, tax treatment and comparison with other tax-saving routes.",1
+46,K046,3,"Mutual Funds, ETFs & Fund Investing",Sectoral and Thematic Funds,"Sector concentration, theme definition, cycle timing, valuation risk and examples such as banking, IT and pharma.",1
+47,K047,3,"Mutual Funds, ETFs & Fund Investing","Value, Contra and Focused Funds","Investment philosophy, portfolio concentration, style cycles, valuation discipline and tracking performance.",1
+48,K048,3,"Mutual Funds, ETFs & Fund Investing",Dividend Yield Funds,"Dividend-based screening, payout sustainability, sector bias and distinction between fund distributions and company dividends.",1
+49,K049,3,"Mutual Funds, ETFs & Fund Investing",Debt Mutual Funds: Complete Guide,"Debt instruments, maturity, duration, credit quality, accrual vs mark-to-market returns and major risk factors.",1
+50,K050,3,"Mutual Funds, ETFs & Fund Investing","Liquid, Overnight and Money-Market Funds","Instrument maturity, liquidity, settlement, portfolio quality and comparison with bank deposits.",1
+51,K051,3,"Mutual Funds, ETFs & Fund Investing",Corporate Bond and Banking & PSU Funds,"Issuer quality, spread, duration, concentration, credit events and benchmark selection.",1
+52,K052,3,"Mutual Funds, ETFs & Fund Investing",Gilt and Government Securities Funds,"Sovereign securities, interest-rate sensitivity, duration risk, yield movements and holding-period considerations.",1
+53,K053,3,"Mutual Funds, ETFs & Fund Investing",Credit Risk Funds,"Credit ratings, spread income, default and downgrade risk, liquidity and portfolio concentration.",1
+54,K054,3,"Mutual Funds, ETFs & Fund Investing",Hybrid Mutual Funds,"Equity-debt mix, conservative/aggressive hybrids, rebalancing and risk characteristics.",1
+55,K055,3,"Mutual Funds, ETFs & Fund Investing",Balanced Advantage and Dynamic Asset Allocation Funds,"Model-driven allocation, valuation indicators, hedging, allocation bands and limitations.",1
+56,K056,3,"Mutual Funds, ETFs & Fund Investing",Multi-Asset Allocation Funds,"Equity, debt, gold and other asset exposure; diversification, correlation and rebalancing.",1
+57,K057,3,"Mutual Funds, ETFs & Fund Investing",Index Funds,"Index construction, replication, tracking difference, expense ratio and passive-investing mechanics.",1
+58,K058,3,"Mutual Funds, ETFs & Fund Investing",Exchange-Traded Funds (ETFs),"Creation/redemption, market makers, iNAV, bid-ask spreads, liquidity and tracking difference.",1
+59,K059,3,"Mutual Funds, ETFs & Fund Investing",Fund of Funds,"Underlying fund selection, layered costs, asset allocation and international fund-of-funds structures.",1
+60,K060,3,"Mutual Funds, ETFs & Fund Investing",International Mutual Funds,"Overseas exposure, currency risk, country concentration, taxation and regulatory constraints.",1
+61,K061,3,"Mutual Funds, ETFs & Fund Investing",Gold and Silver Funds,"Physical-backed structures, ETFs and fund-of-funds routes, tracking, costs and metal-price drivers.",1
+62,K062,3,"Mutual Funds, ETFs & Fund Investing","SIP, Lumpsum and Step-up SIP","Contribution mechanics, cash-flow timing, rupee-cost averaging, return calculation and common misconceptions.",1
+63,K063,3,"Mutual Funds, ETFs & Fund Investing",SWP and STP,"Withdrawal and transfer mechanics, cash-flow planning, tax events and sequence-of-returns risk.",1
+64,K064,3,"Mutual Funds, ETFs & Fund Investing",Direct vs Regular Plans,"Distribution commission, expense ratio, advice/distribution distinction, suitability and cost impact over time.",1
+65,K065,3,"Mutual Funds, ETFs & Fund Investing",Growth vs IDCW Options,"NAV mechanics, distribution taxation, cash-flow implications and why IDCW is not an extra return.",1
+66,K066,3,"Mutual Funds, ETFs & Fund Investing","NAV, AUM and Expense Ratio","Calculation of NAV, assets under management, total expense ratio, daily valuation and scale effects.",1
+67,K067,3,"Mutual Funds, ETFs & Fund Investing","Exit Load, Redemption and Settlement","Exit-load rules, redemption cut-offs, settlement cycles, liquidity and exceptional circumstances.",1
+68,K068,3,"Mutual Funds, ETFs & Fund Investing",Mutual Fund Taxation in India,"Equity and debt scheme taxation, holding periods, capital gains, TDS where relevant and the need to verify current law.",1
+69,K069,3,"Mutual Funds, ETFs & Fund Investing","Mutual Fund KYC, Nomination and Account Operations","KYC, FATCA/CRS declarations, nominees, bank mandates, folios, transmission and investor servicing.",1
+70,K070,3,"Mutual Funds, ETFs & Fund Investing","Scheme Documents: SID, KIM and SAI","Purpose, key sections, investment mandate, risk factors, fees, benchmark and how to read scheme documents.",1
+71,K071,3,"Mutual Funds, ETFs & Fund Investing",Riskometer and Scheme Risk Classification,"Risk levels, underlying exposures, market/credit/liquidity risks and how risk labels can change.",1
+72,K072,3,"Mutual Funds, ETFs & Fund Investing",Mutual Fund Portfolio Disclosure,"Monthly portfolios, factsheets, top holdings, sector allocation, derivatives and portfolio changes.",1
+73,K073,3,"Mutual Funds, ETFs & Fund Investing",How to Analyse a Mutual Fund,"A repeatable framework covering mandate, consistency, risk, costs, manager, portfolio and benchmark.",1
+74,K074,3,"Mutual Funds, ETFs & Fund Investing",Fund Manager Analysis,"Tenure, investment philosophy, decision consistency, team structure, fund-house processes and attribution.",1
+75,K075,3,"Mutual Funds, ETFs & Fund Investing",Rolling Returns vs Point-to-Point Returns,"Return windows, consistency, survivorship bias, benchmark comparisons and interpretation.",1
+76,K076,3,"Mutual Funds, ETFs & Fund Investing",CAGR vs XIRR for Funds,"Compounding, irregular cash flows, SIP return calculation and limitations of headline returns.",1
+77,K077,3,"Mutual Funds, ETFs & Fund Investing","Alpha, Beta and R-Squared","Definitions, calculation intuition, benchmark dependence and practical interpretation.",1
+78,K078,3,"Mutual Funds, ETFs & Fund Investing","Sharpe, Sortino and Information Ratios","Risk-adjusted performance, downside risk, tracking error and interpretation pitfalls.",1
+79,K079,3,"Mutual Funds, ETFs & Fund Investing",Standard Deviation and Maximum Drawdown,"Volatility, peak-to-trough loss, recovery time and risk communication.",1
+80,K080,3,"Mutual Funds, ETFs & Fund Investing",Tracking Error and Tracking Difference,"Index-fund and ETF performance gaps, fees, cash drag, replication and liquidity.",1
+81,K081,3,"Mutual Funds, ETFs & Fund Investing",Portfolio Turnover and Concentration,"Trading activity, transaction costs, top holdings, sector exposure and portfolio stability.",1
+82,K082,3,"Mutual Funds, ETFs & Fund Investing",Mutual Fund Portfolio Overlap,"Common holdings, look-through exposure, correlation and diversification quality.",1
+83,K083,3,"Mutual Funds, ETFs & Fund Investing",Benchmark Selection and Peer Comparison,"Appropriate benchmark, category peers, style drift, survivorship and apples-to-apples comparison.",1
+84,K084,4,"IPO, Primary Markets & Capital Raising",IPO: Complete Introduction,"Why companies list, benefits and costs of listing, public shareholders, exchanges and the primary-market process.",1
+85,K085,4,"IPO, Primary Markets & Capital Raising",Why Companies Go Public,"Growth capital, debt reduction, shareholder exits, brand visibility, governance and public-market obligations.",1
+86,K086,4,"IPO, Primary Markets & Capital Raising",Fresh Issue vs Offer for Sale,"Use of proceeds, selling shareholders, dilution, company cash inflow and interpretation in an offer document.",1
+87,K087,4,"IPO, Primary Markets & Capital Raising",IPO Process in India: End to End,"Appointment of intermediaries, due diligence, DRHP, observations, RHP, bidding, allotment, refunds and listing.",1
+88,K088,4,"IPO, Primary Markets & Capital Raising",Book Building and Price Discovery,"Demand discovery, price band, bids, cut-off bids, book closure and final issue price.",1
+89,K089,4,"IPO, Primary Markets & Capital Raising",Fixed-Price IPOs,"Fixed offer price, application process, demand measurement and comparison with book building.",1
+90,K090,4,"IPO, Primary Markets & Capital Raising",IPO Price Band and Cut-off Price,"How the band is set, investor bidding choices and implications for retail applicants.",1
+91,K091,4,"IPO, Primary Markets & Capital Raising","IPO Subscription: QIB, NII and Retail","Investor categories, reservation, subscription multiples, allocation rules and what subscription data does not prove.",1
+92,K092,4,"IPO, Primary Markets & Capital Raising",IPO Allotment and Basis of Allotment,"Oversubscription, lottery/ proportionate allocation where applicable, registrar role and status checks.",1
+93,K093,4,"IPO, Primary Markets & Capital Raising",Grey Market Premium (GMP),"Unofficial market, limitations, lack of exchange regulation, volatility and why GMP is not a reliable valuation.",1
+94,K094,4,"IPO, Primary Markets & Capital Raising",IPO Valuation,"P/E, EV/EBITDA, P/B, DCF, peer selection, growth assumptions and valuation sensitivity.",1
+95,K095,4,"IPO, Primary Markets & Capital Raising",IPO Financial Statement Analysis,"Revenue quality, margins, cash conversion, debt, working capital, related parties and restated financials.",1
+96,K096,4,"IPO, Primary Markets & Capital Raising",DRHP Analysis,"Business model, industry, risk factors, promoter details, litigation, objects of issue and financial disclosures.",1
+97,K097,4,"IPO, Primary Markets & Capital Raising",RHP and Final Offer Document Analysis,"Changes from DRHP, final price, offer size, allocation, updated risks and issue terms.",1
+98,K098,4,"IPO, Primary Markets & Capital Raising",IPO Risk Factors and Governance Red Flags,"Customer concentration, litigation, contingent liabilities, promoter transactions, auditor observations and use-of-proceeds risks.",1
+99,K099,4,"IPO, Primary Markets & Capital Raising",Anchor Investors and Institutional Demand,"Anchor allocation, investor profile, lock-in rules and the limits of reading demand signals.",3
+100,K100,4,"IPO, Primary Markets & Capital Raising",IPO Lock-in and Shareholding Changes,"Promoter and pre-IPO investor holdings, lock-in schedules, free float and potential supply overhang.",3
+101,K101,4,"IPO, Primary Markets & Capital Raising",SME IPOs,"SME exchange framework, eligibility, liquidity, disclosure, market-making and investor risks.",3
+102,K102,4,"IPO, Primary Markets & Capital Raising",Mainboard vs SME IPOs,"Eligibility, issue process, trading liquidity, lot sizes, disclosure and risk differences.",3
+103,K103,4,"IPO, Primary Markets & Capital Raising",IPO Listing and Post-Listing Performance,"Listing price, volatility, price discovery, lock-in expiries, earnings delivery and long-term tracking.",3
+104,K104,4,"IPO, Primary Markets & Capital Raising",IPO Underwriting and Merchant Bankers,"Book-running lead managers, syndicate members, underwriting, due diligence and issue management.",3
+105,K105,4,"IPO, Primary Markets & Capital Raising",FPO – Follow-on Public Offer,"Purpose, types, pricing, dilution, use of proceeds and comparison with IPO.",3
+106,K106,4,"IPO, Primary Markets & Capital Raising",Rights Issues,"Entitlement ratio, record date, rights price, renunciation, dilution and shareholder choices.",3
+107,K107,4,"IPO, Primary Markets & Capital Raising",Preferential Allotment and Private Placement,"Pricing rules, eligible investors, dilution, lock-in and disclosure considerations.",3
+108,K108,4,"IPO, Primary Markets & Capital Raising",Qualified Institutions Placement (QIP),"Institutional fundraising, pricing, eligible investors, dilution and use of proceeds.",3
+109,K109,4,"IPO, Primary Markets & Capital Raising",Offer for Sale through Exchange Mechanism,"OFS process, floor price, seller categories, retail participation and settlement.",3
+110,K110,4,"IPO, Primary Markets & Capital Raising",Bonus Issues and Stock Splits,"Share-count changes, face value, price adjustment and why these do not create economic value by themselves.",3
+111,K111,4,"IPO, Primary Markets & Capital Raising",Share Buybacks,"Tender offer and open-market routes, capital allocation, EPS effects, taxation and valuation considerations.",3
+112,K112,4,"IPO, Primary Markets & Capital Raising",ESOPs and Sweat Equity,"Employee incentives, vesting, exercise, dilution, accounting expense and shareholder impact.",3
+113,K113,4,"IPO, Primary Markets & Capital Raising",Green Shoe Option,"Over-allotment, stabilisation mechanism, stabilising agent and post-listing price support mechanics.",3
+114,K114,4,"IPO, Primary Markets & Capital Raising","FPO, Rights, QIP and Preferential Issue: Comparison","Decision framework comparing cost, speed, investor base, dilution and regulatory requirements.",3
+115,K115,4,"IPO, Primary Markets & Capital Raising",IPO Regulatory Framework in India,"SEBI ICDR framework, stock-exchange roles, disclosures, eligibility and a reminder to verify current regulations.",3
+116,K116,5,Alternative Investments & Private Capital,Private Equity: Complete Guide,"Fund structure, limited/general partners, buyouts, growth equity, value creation, exits, IRR, MOIC and carried interest.",4
+117,K117,5,Alternative Investments & Private Capital,Venture Capital,"Seed through later-stage rounds, investment thesis, term sheets, dilution, portfolio construction and exits.",4
+118,K118,5,Alternative Investments & Private Capital,Hedge Funds,"Fund structures, long-short, market-neutral, macro, event-driven, arbitrage, leverage and liquidity terms.",4
+119,K119,5,Alternative Investments & Private Capital,Private Credit,"Direct lending, unitranche, mezzanine, distressed debt, covenants, underwriting and default risk.",4
+120,K120,5,Alternative Investments & Private Capital,Real Estate Private Funds,"Property acquisition, development, rental income, leverage, valuation, fund life and exit routes.",4
+121,K121,5,Alternative Investments & Private Capital,Sovereign Wealth Funds,"Mandates, funding sources, governance, asset allocation and role in global capital markets.",4
+122,K122,5,Alternative Investments & Private Capital,Pension Funds and Retirement Institutions,"Defined benefit vs defined contribution, liabilities, asset allocation and long-horizon investing.",4
+123,K123,5,Alternative Investments & Private Capital,Endowment Funds and Foundations,"Spending rules, investment pools, liquidity, governance and intergenerational objectives.",4
+124,K124,5,Alternative Investments & Private Capital,Infrastructure Funds,"Project finance, concession models, cash flows, regulation, leverage and valuation.",4
+125,K125,5,Alternative Investments & Private Capital,InvITs and Infrastructure Yield Vehicles,"Trust structure, assets, distributions, leverage, valuation and risks.",3
+126,K126,5,Alternative Investments & Private Capital,Distressed Asset Investing,"Special situations, restructuring, recovery value, legal process and downside protection.",4
+127,K127,5,Alternative Investments & Private Capital,Fund of Funds in Private Markets,"Underlying manager selection, diversification, fee layering and liquidity constraints.",4
+128,K128,5,Alternative Investments & Private Capital,Family Offices,"Governance, investment policy, succession, direct investing and reporting.",4
+129,K129,5,Alternative Investments & Private Capital,Institutional Investing,"Mandates, investment committees, fiduciary duties, manager selection and performance evaluation.",4
+130,K130,5,Alternative Investments & Private Capital,AIFs in India,"Category I, II and III AIFs, regulatory framework, fund terms, eligible investors and risk disclosures.",4
+131,K131,5,Alternative Investments & Private Capital,Private vs Public Markets,"Liquidity, disclosure, valuation frequency, governance, access and risk-return trade-offs.",4
+132,K132,6,Financial Instruments & Structured Products,Government and Corporate Bonds,"Issuer, coupon, maturity, price, yield, seniority, covenants and credit risk.",3
+133,K133,6,Financial Instruments & Structured Products,Treasury Bills,"Discount instruments, auctions, maturity, yield calculation and short-term government funding.",3
+134,K134,6,Financial Instruments & Structured Products,Commercial Paper and Certificates of Deposit,"Issuer types, tenor, discounting, rollover and credit/liquidity risks.",3
+135,K135,6,Financial Instruments & Structured Products,Zero-Coupon and Deep-Discount Bonds,"No periodic coupon, accretion, yield calculation and interest-rate sensitivity.",3
+136,K136,6,Financial Instruments & Structured Products,Convertible Bonds and Debentures,"Conversion terms, embedded equity option, dilution and valuation.",3
+137,K137,6,Financial Instruments & Structured Products,Perpetual Bonds and AT1 Instruments,"No fixed maturity, call features, loss absorption and regulatory capital context.",3
+138,K138,6,Financial Instruments & Structured Products,Municipal Bonds,"Local-government borrowing, revenue sources, credit assessment and project financing.",5
+139,K139,6,Financial Instruments & Structured Products,Mortgage-Backed Securities (MBS),"Mortgage pools, pass-through cash flows, prepayment risk and tranche structures.",5
+140,K140,6,Financial Instruments & Structured Products,Asset-Backed Securities (ABS),"Receivables pools, originators, servicers, credit enhancement and cash-flow waterfalls.",5
+141,K141,6,Financial Instruments & Structured Products,Collateralised Debt Obligations (CDOs),"Collateral pools, tranching, waterfalls, correlation and lessons from the financial crisis.",5
+142,K142,6,Financial Instruments & Structured Products,Credit Default Swaps (CDS),"Protection buyer/seller, reference entity, spread, credit events and counterparty risk.",5
+143,K143,6,Financial Instruments & Structured Products,Interest Rate Swaps,"Fixed-floating cash flows, swap rates, valuation intuition and hedging applications.",5
+144,K144,6,Financial Instruments & Structured Products,Currency Swaps and Cross-Currency Swaps,"Principal and interest exchanges, funding, basis and currency risk management.",5
+145,K145,6,Financial Instruments & Structured Products,Futures and Forwards,"Standardised vs customised contracts, margin, settlement, basis and hedging.",5
+146,K146,6,Financial Instruments & Structured Products,Options and Options Strategies,"Calls, puts, payoff diagrams, Greeks, spreads, covered calls and protective puts.",5
+147,K147,6,Financial Instruments & Structured Products,Repo and Reverse Repo Markets,"Collateralised borrowing, haircut, repo rate, settlement and liquidity management.",5
+148,K148,6,Financial Instruments & Structured Products,Securitisation,"Asset pooling, transfer, SPVs, tranching, credit enhancement and servicing.",5
+149,K149,6,Financial Instruments & Structured Products,Structured Finance,"Transaction architecture, cash-flow waterfalls, credit enhancement and structural risks.",5
+150,K150,6,Financial Instruments & Structured Products,Special Purpose Vehicles (SPVs),"Legal isolation, bankruptcy remoteness, governance, use cases and limitations.",5
+151,K151,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Investment Banking: Complete Overview,"Advisory, capital raising, underwriting, sales and trading, research and transaction economics.",5
+152,K152,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Mergers and Acquisitions,"Strategic rationale, deal structures, valuation, synergies, financing, due diligence and integration.",5
+153,K153,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Leveraged Buyouts,"Sources and uses, debt tranches, cash-flow sweep, returns, IRR, MOIC and sensitivity analysis.",5
+154,K154,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Enterprise Value vs Equity Value,"Market capitalisation, debt, cash, minority interest, preferred stock and valuation bridges.",5
+155,K155,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Discounted Cash Flow Valuation,"Forecasting, free cash flow, WACC, terminal value, discounting and sensitivity analysis.",5
+156,K156,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Comparable Company Analysis,"Peer selection, trading multiples, adjustments and interpretation.",5
+157,K157,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Precedent Transaction Analysis,"Transaction multiples, control premium, deal context and limitations.",5
+158,K158,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Cost of Capital and WACC,"Cost of equity, cost of debt, tax shield, capital weights and application.",5
+159,K159,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Capital Structure,"Debt vs equity, leverage, financial flexibility, cost of capital and distress risk.",5
+160,K160,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Dividend Policy and Share Buybacks,"Payout ratios, residual policy, signalling, reinvestment and shareholder returns.",5
+161,K161,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Corporate Restructuring,"Demerger, spin-off, slump sale, divestment, turnaround and value implications.",5
+162,K162,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Bankruptcy and Insolvency,"Insolvency triggers, creditor hierarchy, restructuring, liquidation and India’s IBC framework.",5
+163,K163,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Financial and Commercial Due Diligence,"Quality of earnings, working capital, customer concentration, contracts, market sizing and red flags.",5
+164,K164,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Portfolio Diversification and Asset Allocation,"Correlation, risk contribution, strategic allocation and diversification limits.",5
+165,K165,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Strategic vs Tactical Asset Allocation,"Long-term policy weights, shorter-term tilts, governance and rebalancing.",5
+166,K166,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Portfolio Rebalancing,"Calendar and threshold approaches, costs, taxes and drift control.",5
+167,K167,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Factor Investing,"Value, quality, momentum, size and low-volatility factors; definitions, evidence and implementation risks.",5
+168,K168,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Smart Beta and Quantitative Investing,"Rules-based indices, factor portfolios, model design, turnover, capacity and backtest pitfalls.",5
+169,K169,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Algorithmic Trading,"Execution algorithms, market microstructure, slippage, transaction costs and operational risks.",5
+170,K170,7,"Corporate Finance, Investment Banking & Portfolio Strategy",Portfolio Hedging and Risk Management,"Hedge objectives, derivatives, position sizing, stress testing and basis risk.",5
+171,K171,8,Financial Glossary & Market Concepts,Alpha and Beta,"Active return, market sensitivity, benchmark dependence and estimation caveats.",2
+172,K172,8,Financial Glossary & Market Concepts,Sharpe and Sortino Ratios,Excess return per unit of total or downside risk; assumptions and interpretation.,2
+173,K173,8,Financial Glossary & Market Concepts,Maximum Drawdown and Recovery,"Peak-to-trough loss, recovery period, underwater curve and investor experience.",2
+174,K174,8,Financial Glossary & Market Concepts,Volatility and Standard Deviation,"Return dispersion, annualisation, realised vs implied volatility and limitations.",2
+175,K175,8,Financial Glossary & Market Concepts,Duration and Convexity,"Bond price sensitivity, modified/effective duration, convexity and rate-shock examples.",2
+176,K176,8,Financial Glossary & Market Concepts,Yield to Maturity and Yield to Call,"Bond cash flows, reinvestment assumptions, call features and yield comparison.",2
+177,K177,8,Financial Glossary & Market Concepts,Credit Spread and Risk Premium,"Spread over benchmark, default/liquidity compensation and spread movements.",2
+178,K178,8,Financial Glossary & Market Concepts,Liquidity Premium,"Compensation for illiquidity, bid-ask spreads, market depth and liquidity risk.",2
+179,K179,8,Financial Glossary & Market Concepts,Market Capitalisation and Free Float,"Equity value, free-float market cap, index weighting and investability.",2
+180,K180,8,Financial Glossary & Market Concepts,Market Breadth,"Advancers/decliners, new highs/lows, breadth thrusts and market internals.",2
+181,K181,8,Financial Glossary & Market Concepts,FII/FPI and DII Flows,"Investor classifications, flow data, cash vs derivatives and interpretation limits.",2
+182,K182,8,Financial Glossary & Market Concepts,FDI vs FPI,"Control/influence vs portfolio exposure, regulatory routes and macroeconomic implications.",2
+183,K183,8,Financial Glossary & Market Concepts,"Leverage, Margin and Short Selling","Borrowing, collateral, margin calls, short mechanics and risks.",3
+184,K184,8,Financial Glossary & Market Concepts,Insider Trading and Front Running,"Prohibited conduct, information asymmetry, market integrity and regulatory framework.",3
+185,K185,3,"Mutual Funds, ETFs & Fund Investing",National Pension System (NPS),"Added by the coordinator, 24 Dec 2026: named in the roadmap's wave 3 but without a document number. Tiers, PFRDA framework, fund managers and asset classes, active and auto choice, annuity at exit, tax treatment and comparison with other retirement routes.",3
+186,K186,5,Alternative Investments & Private Capital,REITs in India,"Added by the coordinator, 24 Dec 2026: named in the roadmap's wave 3 but without a document number. Trust structure, SEBI REIT regulations, distributions, leverage limits, valuation, listed REITs, SM REITs and risks.",3
