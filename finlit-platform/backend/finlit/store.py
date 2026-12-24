@@ -1431,6 +1431,48 @@ class Store:
     PRUNE_COPY_ENDPOINT = "financials:pl:annual"   # the capture's statement answer a dropped company must have (prune_guard, "no-copy")
     PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
 
+    # 22 Dec 2026 (the coordinator, from A3-odd-2's gap notes: Rajesh Power, the only company in Multi Utilities; 4 of the 5 Jute companies; 9 of the
+    # 12 in Road Transport had no stored results): the companies of Learn's industry docs that have no stored report, outside the top set, judged by
+    # their own doc (learn/gapset.py): those whose doc has a Full report first, then those of the A3-extra docs, each by rank, at most
+    # LEARN_GAP_LIMIT. ingest-all gives them a share of each run (worker.LEARN_GAP_PER_RUN); prune's guard (iii) above already keeps every company
+    # of a Full-report doc's group, the macro and sector docs included, so a loaded one stays. A company whose last attempt failed or was refused (a
+    # BSE-only code the provider does not hold) waits LEARN_GAP_RETRY_H before it is asked again, so it never takes the share night after night.
+    LEARN_GAP_LIMIT = int(os.getenv("LEARN_GAP_LIMIT") or 300)
+    LEARN_GAP_RETRY_H = 72
+
+    async def learn_gap_symbols(self, statement: str = "consolidated", limit: Optional[int] = None, cap: Optional[int] = None) -> List[Tuple[str, str]]:
+        """[(symbol, kind)] of the Learn gap set, in load order: kind "named" (a deep report named it, gapset.named(); any rank) first, then
+        "report" (its own doc has a Full report) before "extra" (its own doc is an A3-extra doc), each by rank, those only outside the top `limit`;
+        every one with no stored summary and not refused within LEARN_GAP_RETRY_H; at most `cap` (LEARN_GAP_LIMIT)."""
+        cap = self.LEARN_GAP_LIMIT if cap is None else cap
+        if cap <= 0:
+            return []
+        from .learn import gapset
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(
+                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                "SELECT r.symbol, r.rn, c.macro_sector, c.sector, c.industry, c.basic_industry FROM ranked r "
+                "JOIN company_classification c ON c.symbol = r.symbol "
+                "LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "
+                "WHERE r.rn > $2 AND s.symbol IS NULL "
+                "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
+                "ORDER BY r.rn", statement, limit or 0, self.LEARN_GAP_RETRY_H)
+            # the named companies (gapset.named(): refills a deep report asked for), at any rank, while they have no stored summary
+            named = await conn.fetch(
+                "SELECT n.symbol FROM unnest($2::text[]) WITH ORDINALITY AS n(symbol, i) "
+                "LEFT JOIN snapshots s ON s.symbol = n.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = n.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "
+                "WHERE s.symbol IS NULL "
+                "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
+                "ORDER BY n.i", statement, gapset.named(), self.LEARN_GAP_RETRY_H)
+        first = [(r["symbol"], gapset.NAMED) for r in named]
+        seen = {s for s, _ in first}
+        picked = [(r["symbol"], gapset.kind_of(dict(r))) for r in rows if r["symbol"] not in seen]
+        return (first + [(s, k) for s, k in picked if k == gapset.REPORT] + [(s, k) for s, k in picked if k == gapset.EXTRA])[:cap]
+
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
         """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results",
         "report", "cited" (23 Dec 2026: a live deep report links it) or "no-copy". Never raises for the report or cited parts (logged; the others

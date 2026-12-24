@@ -18,7 +18,8 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
-from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
+from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, effective_retry_at, evaluate,
+                  retry_delay_min, sla_status, RETRY_STEPS_MIN)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
@@ -109,6 +110,7 @@ IDLE_YIELD_S = 600
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
 # run. A deploy's drain still stops it (it is resumable and continues after the move).
 NO_PROMISE_DUE_H = 48.0
+MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what members see change through the market day; see Supervisor._member_live
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
 # take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
@@ -152,6 +154,21 @@ STOP_TEXT = "the supervisor was stopped"
 
 class LockHeld(RuntimeError):
     pass
+
+
+# 24 Dec 2026 (the coordinator, member-visible, from the live table at 07:48-07:51 UTC): prices stood at 10:31 IST for 2 h 50 min with the market
+# open. listing (it alone writes the screener's and the ticker's prices) waited behind lab-rsi's run-alone turn, which waited for finedge-export,
+# and finedge-export was started again ("retrying after killed") inside that waiting turn, so the turn never came and nothing behind it moved.
+# In market hours a run-alone turn never holds a job that owns one of these datasets: it starts beside the waiting turn when the memory gate lets it
+# (_blocker). A job's retry does not start while another job's run-alone turn waits for the lane to empty, so the turn comes (_blocker). A running
+# job with a date to finish by, overdue or behind its pace, keeps its slice against a run-alone claimant in market hours; a late job waiting for
+# memory still gets it first (_alone_yields).
+MARKET_LIVE_OWNS = frozenset({"quotes", "ticker"})
+
+
+def market_live(job: Job) -> bool:
+    """A job that owns a dataset members see move through the trading day (listing, quotes). Pure: tested."""
+    return bool(MARKET_LIVE_OWNS & set(job.owns or ()))
 
 
 @dataclass
@@ -350,6 +367,16 @@ class Supervisor:
         for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
             if job.name in self.jobs[name].prerequisites:
                 return f"waiting for {name} to finish first (it reads this job's output)"
+        claim = self._alone_claim
+        # never the sector build inside its start hours (#898) nor a late market-facing job's retry (#2535: candles, price-sections): C2's review
+        if (claim and claim != job.name and claim not in self.running and claim in plan.verdicts and plan.verdicts[claim].due
+                and not (market_open(now) and market_live(job)) and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
+                and not (job.name in plan.late_due and self._market_facing(job))):
+            st = plan.states.get(job.name)
+            retry_at = effective_retry_at(st, now) if st is not None else None
+            if retry_at is not None and now >= retry_at:
+                return (f"waiting: {claim}'s run-alone turn waits for the jobs running to finish; this retry starts after that turn "
+                        "(24 Dec 2026: a retry started inside the waiting turn kept it from ever coming)")
         if plan.first and plan.first != job.name and job.cls in LONG_CLASSES:
             return f"waiting: the {plan.first} job has this time to itself (owner, 21 Nov 2026); this one starts when it has finished"
         if plan.deploy_hold and job.cls in LONG_CLASSES and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
@@ -388,7 +415,7 @@ class Supervisor:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
             return f"waiting: {late} is late and needs the memory first (this job has no time promise; it starts once {late} has started)"
-        if plan.alone and plan.alone != job.name:
+        if plan.alone and plan.alone != job.name and not (market_open(now) and market_live(job)):
             why = self._between_ok(job, plan, free_mb, reserved, now)
             if why:
                 return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first{why}"
@@ -639,12 +666,40 @@ class Supervisor:
             plan.yield_for = late
         else:
             plan.yield_for = alone.name
+            # 24 Dec 2026 (the frozen prices): when the run-alone claimant is not members' live work but a late job waiting for memory is
+            # (listing past its market hour), that job is what a running no-promise job steps aside for
+            if market_open(now) and not self._member_live(alone.name, plan, now):
+                late = self._late_memory_wait(plan, now)
+                if late is not None and self._member_live(late, plan, now):
+                    plan.yield_for = late
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        # 24 Dec 2026 (for #899, MEM with the coordinator at 07:55 UTC: finedge-export 71 hours without completing, stopped 17 s into each start
+        # "for lab-rsi"): an overdue no-promise job, or a due_by job behind its pace line, no longer steps aside in market hours for any job that
+        # runs alone, only for members' live work (_member_live). Off market hours it keeps the earlier rule (it never steps aside while overdue).
+        # An idle one still steps aside.
+        member_live = self._member_live(plan.yield_for, plan, now)
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
-                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
-                                        and r.job.name not in plan.idle) for r in live):
+                               and not (self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
             return []
         return live
+
+    def _keeps_slice(self, r: Running, plan: Plan, now: datetime, member_live: bool) -> bool:
+        """A running no-promise job that is overdue (no_promise_overdue), or a due_by job behind its pace line (plan.behind), keeps its slice:
+        off market hours always (the earlier rule), in market hours unless what it would step aside for is members' live work. Pure: tested."""
+        overdue = self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) is not None or bool(r.job.due_by and r.job.name in plan.behind)
+        return overdue and (not market_open(now) or not member_live)
+
+    def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
+        """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
+        (MEMBER_LIVE_JOBS), a job owning a market-hours dataset (market_live: listing), a live-price job past its interval (market_stale_min), or
+        a job past a market-facing promise (_market_facing). lab-rsi's 15-minute heatmap and the other run-alone jobs are not: they wait for an
+        overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
+        job = self.jobs.get(name) if name else None
+        if job is None:
+            return False
+        if name in MEMBER_LIVE_JOBS or market_live(job) or self.market_stale_min(job, plan.states.get(name), now) is not None:
+            return True
+        return name in plan.late_due and self._market_facing(job)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
@@ -1215,6 +1270,11 @@ class Supervisor:
         st.consecutive_failures += 1
         held = st.consecutive_failures >= job.max_attempts
         delay = HELD_RETRY_MIN if held else retry_delay_min(st.consecutive_failures)
+        if job.interval_market and market_open(now):
+            # 24 Dec 2026 (C2's review of the frozen-prices fix): a market-interval job (quotes, listing) that fails in market hours is tried again
+            # at its own slower rhythm at most, and never held there: one frozen-feed minute ("stored nothing newer") must not stop the prices for
+            # 30 to 120 minutes
+            delay, held = min(delay, job.interval_idle_min or job.interval_min or RETRY_STEPS_MIN[0]), False
         st.retry_at = now + timedelta(minutes=delay)
         if held:
             st.held_until, st.held_reason = st.retry_at, f"failed {st.consecutive_failures} times in a row; last: {reason or status}"[:300]

@@ -159,8 +159,32 @@ IT = Industry(
             sources=("vertical_bfsi",), comparable=False,
             segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
                                  r"(?: \(bfsi\))?")),
+        # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
+        Kpi("employee_cost_pct", "Employee cost, % of revenue", "Worked out by FinLit from the results filing's own lines "
+            "(kpireg/results_derived.py): 100 x employee benefits expense / revenue from operations.", "%",
+            (RESULTS,), "How much of the revenue goes to the people who deliver the work.",
+            "Only when the results filing prints both lines (RESULTS-READER's reader, tied to the filing's totals); a line not printed leaves "
+            "no figure, never a guess. A figure the company prints itself for the quarter is shown first.",
+            sources=("employee_cost_pct",)),
     ),
 )
+
+# A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern, second batch): the EBITDA margin worked out from the results filing's own lines,
+# the same formula for every company (kpireg/results_derived.py); in capital goods, construction, cement, steel and non-ferrous metals
+EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+                    "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
+                    "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
+                    "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line "
+                    "printed as zero counts as zero, a line not printed (finance costs or depreciation included) leaves no figure, never a guess. "
+                    "A figure the company prints itself for the quarter is shown first.",
+                    sources=("ebitda_margin",))
+
+# A13 (24 Dec 2026, the third batch): pharma's gross margin, worked out from the results filing's own lines, the same formula for every company
+PHARMA_GROSS_MARGIN = Kpi("gross_margin", "Gross margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+                          "100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / "
+                          "revenue from operations.", "%", (RESULTS,), "What is left of revenue after the cost of materials and bought-in goods.",
+                          "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a "
+                          "line printed as zero counts as zero, a line not printed leaves no figure, never a guess.", sources=("gross_margin",))
 
 PHARMA = Industry(
     key="pharma", name="Pharmaceuticals & Biotechnology",
@@ -181,6 +205,8 @@ PHARMA = Industry(
             sources=("anda_filed",), comparable=False),
         Kpi("anda_pending", "ANDAs pending approval", "ANDAs awaiting US FDA approval at the end of the quarter.", "count", (DECK,),
             "US products still to be approved.", _OWN + " Only companies selling generics in the US file ANDAs.", sources=("anda_pending",)),
+        PHARMA_GROSS_MARGIN,
+        EBITDA_MARGIN,
     ),
 )
 
@@ -205,6 +231,7 @@ CEMENT = Industry(
             "What making and selling each tonne cost; companies differ on what is in it (freight, other operating income).",
             _OWN + " When the company prints neither its cost per tonne nor both its realisation and EBITDA per tonne, there is no figure.",
             sources=("cost_per_tonne",), comparable=False),
+        EBITDA_MARGIN,
     ),
 )
 
@@ -233,6 +260,14 @@ AUTOS = Industry(
             "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",), comparable=False),
         Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
             "How much of the volume is electric.", _OWN, sources=("ev_share",), comparable=False),
+        # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
+        Kpi("material_cost_pct", "Material cost, % of revenue", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+            "100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations.", "%",
+            (RESULTS,), "How much of the revenue goes on materials and bought-in goods; it moves with commodity prices and the mix.",
+            "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line printed "
+            "as zero counts as zero, a line not printed leaves no figure, never a guess. A figure the company prints itself for the quarter is "
+            "shown first.",
+            sources=("material_cost_pct",)),
     ),
 )
 
@@ -361,7 +396,8 @@ POWER = Industry(
           _k("generation_mu", "Electricity generated", "Electricity generated in the quarter, million units (MU).", "mu", "The power actually produced.",
              "A company without generation has none."),
           _k("renewable_share", "Renewable share of capacity", "Solar, wind and hydro capacity as a % of total capacity.", "%",
-             "How much of the capacity is renewable.")),
+             "How much of the capacity is renewable."),
+          EBITDA_MARGIN),
 )
 TELECOM = Industry(
     key="telecom", name="Telecom - Services", note="Telecom companies print customers and revenue per user in the quarterly fact sheet; tower companies print towers.",
@@ -369,7 +405,9 @@ TELECOM = Industry(
     kpis=(_k("subscribers", "Subscribers", "Customers at the end of the quarter.", "count", "The size of the customer base.", "A tower company has none."),
           _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none.", comparable=False),
           _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it.", comparable=False),
-          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count", "The size of a tower company's network.", "Only tower companies print it.")),
+          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count",
+             "The size of a tower company's network.", "Only tower companies print it."),
+          EBITDA_MARGIN),
 )
 STEEL = Industry(
     key="steel", name="Ferrous Metals", note="Steel makers print production, sales and EBITDA per tonne in the quarterly presentation or production update.",
@@ -377,7 +415,9 @@ STEEL = Industry(
     kpis=(_k("steel_sales", "Steel sales volume", "Steel sold in the quarter, million tonnes.", "mt", "How much steel the company sold."),
           _k("steel_production", "Crude steel production", "Crude steel produced in the quarter, million tonnes.", "mt", "How much steel the plants made."),
           _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold.", comparable=False),
-          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa", "How much steel the plants can make in a year.")),
+          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa",
+             "How much steel the plants can make in a year."),
+          EBITDA_MARGIN),
 )
 NONFERROUS = Industry(
     key="nonferrous", name="Non - Ferrous Metals", note="Aluminium, copper and zinc producers print production and sales volumes in the quarterly presentation.",
@@ -385,7 +425,8 @@ NONFERROUS = Industry(
     kpis=(_k("metal_production", "Metal production", "Metal produced in the quarter, thousand tonnes.", "kt", "How much metal the plants made."),
           _k("metal_sales", "Metal sales volume", "Metal sold in the quarter, thousand tonnes.", "kt", "How much metal the company sold."),
           _k("nf_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of metal sold.", "rs_t", "Profit on each tonne sold.",
-             "Few producers print it.", comparable=False)),
+             "Few producers print it.", comparable=False),
+          EBITDA_MARGIN),
 )
 FMCG = Industry(
     key="fmcg", name="Fast Moving Consumer Goods", note="Consumer goods companies print volume growth and margins in the presentation or the call, each on its own basis.",
@@ -393,7 +434,11 @@ FMCG = Industry(
             ("industry", "Household Products"), ("industry", "Beverages")),
     kpis=(_k("volume_growth", "Underlying volume growth", "Growth in the quantity sold over the same quarter a year ago, as the company prints it.", "%",
              "Growth from selling more, not from prices.", "Many companies say it only in words.", comparable=False),
-          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials.", comparable=False),
+          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue, as the company prints it; where it does "
+             "not, worked out from the results filing: 100 x (revenue from operations - (cost of materials consumed + purchases of "
+             "stock-in-trade + changes in inventories)) / revenue from operations.", "%", "What is left after the cost of materials.",
+             "A line printed as zero counts as zero; a line not printed leaves no figure, never a guess. A figure the company prints itself "
+             "for the quarter is shown first.", filed=(RESULTS, DECK, CALL), comparable=False),
           _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
              "How much the company spends on its brands.", comparable=False)),
 )
@@ -419,7 +464,8 @@ CAPGOODS = Industry(
              "A company selling from stock has none."),
           _k("order_inflow", "Order inflow", "New orders received in the quarter.", "cr", "New work won in the quarter."),
           _k("book_to_bill", "Book-to-bill", "Order book as a multiple of the last twelve months' revenue, as printed.", "x",
-             "How many years of revenue the orders in hand cover.", comparable=False)),
+             "How many years of revenue the orders in hand cover.", comparable=False),
+          EBITDA_MARGIN),
 )
 AIRLINES = Industry(
     key="airlines", name="Airline", note="Airlines print passengers, load factor and fleet in the quarterly presentation.",
@@ -524,7 +570,8 @@ CONSTRUCTION = Industry(
     kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter, Rs crore.", "cr", "How much work is booked and not yet done."),
           _k("order_inflow", "Order inflow", "New orders won in the quarter, Rs crore.", "cr", "How much new work came in."),
           _k("book_to_bill", "Book-to-bill", "The order book as a multiple of the last twelve months' revenue, as the company prints it.", "x",
-             "How many years of revenue the order book covers.", comparable=False)),
+             "How many years of revenue the order book covers.", comparable=False),
+          EBITDA_MARGIN),
 )
 _AMC, _BROKER, _DEPOSITORY = ("Asset Management Company",), ("Stockbroking & Allied",), ("Depositories, Clearing Houses and Other Intermediaries",)
 CAPMARKETS = Industry(
@@ -643,7 +690,7 @@ def find(name_or_slug: str) -> Optional[Tuple[Industry, str, str]]:
     "banks"). None when the registry does not cover it yet. Pure."""
     want = slug(name_or_slug)
     for ind in INDUSTRIES:
-        if want == ind.key:
+        if want in (ind.key, slug(ind.key)):              # "transport_infra" and "transport-infra" alike
             return ind, ind.levels[0][0], ind.levels[0][1]
         for level, nse in ind.levels:
             if want == slug(nse):

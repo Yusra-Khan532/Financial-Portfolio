@@ -3441,6 +3441,37 @@
   "readAt": "2026-12-23",
   "companies": [
    {
+    "symbol": "519566",
+    "name": "Simran Farms Ltd",
+    "holders": {
+     "promoter": {
+      "from": 42.27,
+      "to": 42.27,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 57.73,
+      "to": 57.73,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
     "symbol": "530741",
     "name": "Ovobel Foods Ltd",
     "holders": {
@@ -3574,24 +3605,28 @@
     "name": "Venky's (India) Ltd",
     "holders": {
      "promoter": {
-      "from": 0.0,
-      "to": 56.11,
-      "change": 56.11
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no promoter figure in the Jun 2026 filing"
      },
      "fii": {
-      "from": 0.0,
-      "to": 2.02,
-      "change": 2.02
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no fii figure in the Jun 2026 filing"
      },
      "dii": {
-      "from": 0.0,
-      "to": 0.14,
-      "change": 0.14
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no dii figure in the Jun 2026 filing"
      },
      "public": {
-      "from": 0.0,
-      "to": 41.74,
-      "change": 41.74
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no public figure in the Jun 2026 filing"
      },
      "pledge": {
       "from": 0.0,
@@ -3605,49 +3640,49 @@
    "promoter": {
     "label": "Promoters",
     "companies": 4,
-    "rose": 1,
-    "fell": 0,
-    "held": 3,
-    "medianChange": 0.0,
-    "noData": 1
-   },
-   "fii": {
-    "label": "Foreign institutions (FII/FPI)",
-    "companies": 4,
-    "rose": 1,
-    "fell": 2,
-    "held": 1,
-    "medianChange": -0.27,
-    "noData": 1
-   },
-   "dii": {
-    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
-    "companies": 4,
-    "rose": 1,
-    "fell": 2,
-    "held": 1,
-    "medianChange": -0.01,
-    "noData": 1
-   },
-   "public": {
-    "label": "Retail & others",
-    "companies": 4,
-    "rose": 3,
-    "fell": 0,
-    "held": 1,
-    "medianChange": 2.21,
-    "noData": 1
-   },
-   "pledge": {
-    "label": "Promoter shares pledged (% of promoter shares)",
-    "companies": 4,
     "rose": 0,
     "fell": 0,
     "held": 4,
     "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 2,
+    "held": 2,
+    "medianChange": -0.27,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 2,
+    "held": 2,
+    "medianChange": -0.01,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 4,
+    "rose": 2,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.28,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
     "noData": 1,
     "withPledge": 0,
-    "ofWithFigures": 4,
+    "ofWithFigures": 5,
     "medianPledgeAmongPledged": null,
     "largest": []
    }
@@ -3664,27 +3699,27 @@
    "from": "Jun 2026",
    "to": "Sep 2026",
    "promoter": {
-    "from": 43.91,
-    "to": 63.88,
-    "change": 19.97,
+    "from": 67.58,
+    "to": 67.58,
+    "change": 0.0,
     "companies": 4
    },
    "fii": {
-    "from": 2.09,
-    "to": 1.52,
-    "change": -0.57,
+    "from": 3.17,
+    "to": 1.22,
+    "change": -1.95,
     "companies": 4
    },
    "dii": {
-    "from": 1.33,
-    "to": 1.11,
-    "change": -0.22,
+    "from": 2.01,
+    "to": 1.6,
+    "change": -0.41,
     "companies": 4
    },
    "public": {
-    "from": 17.08,
-    "to": 33.49,
-    "change": 16.41,
+    "from": 27.23,
+    "to": 29.6,
+    "change": 2.36,
     "companies": 4
    }
   }
@@ -3693,6 +3728,6 @@
   "statements": "2026-12-23T08:18:28+00:00",
   "macro": "2026-12-23T08:18:28+00:00",
   "schemes": "2026-12-23T08:18:28+00:00",
-  "ownership": "2026-12-23T08:18:28+00:00"
+  "ownership": "2026-12-24T07:17:30+00:00"
  }
 }
