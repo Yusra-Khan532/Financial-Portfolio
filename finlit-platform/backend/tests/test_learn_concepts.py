@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B81": {"FIS-10": "Why do credit rating agencies care about a country's fiscal deficit?"},
     "B80": {"CMD-03": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?"},
     "B79": {"ETF-03": "What are smart-beta or factor ETFs (momentum, low volatility, quality)?"},
     "B78": {"EDU-10": "What is the DuPont breakdown of ROE?"},
@@ -48,7 +49,8 @@ ASKED = {
     "B58": {"PRT-03": "How much international exposure should an Indian investor have, and why?",
             "ETF-10": "Which ETFs give exposure to the Nasdaq 100 from India?"},
     "B42": {"CBK-03": "When is the next RBI MPC, FOMC and ECB meeting?",
-            "CBK-10": "What is the neutral interest rate, and where do central banks think it is?"},
+            "CBK-10": "What is the neutral interest rate, and where do central banks think it is?",
+            "FIS-17": "How does fiscal policy affect inflation and interest rates?"},
     "B43": {"BND-10": "What are state development loans, and why do they yield more than G-secs?",
             "BND-17": "How can I buy government bonds through RBI Retail Direct?"},
     "B44": {"REG-03": "What are the insider trading rules, including the trading window?"},
@@ -106,6 +108,7 @@ NEXT_RELEASE = {
     "B77": date(2027, 2, 15),    # Q3 FY27 results
     "B78": date(2027, 6, 30),    # FY27 annual results
     "B80": date(2027, 1, 12),    # EIA Short-Term Energy Outlook
+    "B81": date(2027, 2, 1),    # Union Budget 2027-28
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -116,7 +119,9 @@ GRACE = timedelta(days=14)
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
-                "What happens to global markets if the yen carry trade unwinds?": 3}
+                "What happens to global markets if the yen carry trade unwinds?": 3,
+                # B42's own FAQ answer first and second; B81 (fiscal deficits and ratings) shares "fiscal", a rare word, and takes two places
+                "How does fiscal policy affect inflation and interest rates?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
