@@ -264,3 +264,20 @@ def test_the_kept_checks_name_the_term_for_a_regrade():
 def test_the_gate_refuses_a_decision_beside_a_meaning_asked_for_any_term():
     # B3: the new define_term shape reads any Glossary term; the gate runs first and refuses a decision in the same question
     assert advice.advice_intent("Should I buy a multibagger? What does it mean?") is not None
+
+
+# B3's last check: ensure() against the real test database (migrations applied), so a wrong table or column name cannot hide behind the stub
+from test_integration import ingested, store  # noqa: E402,F401
+
+
+async def test_ensure_reads_the_real_companies_table(store, monkeypatch):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO companies (symbol, name) VALUES ('INFY', 'Infosys Limited'), ('TCS', 'Tata Consultancy Services Limited') "
+                           "ON CONFLICT (symbol) DO NOTHING")
+    monkeypatch.setitem(companies._cache, "names", [])
+    monkeypatch.setitem(companies._cache, "symbols", set())
+    assert await companies.ensure(store.pool) is True
+    assert companies._cache["names"] and "INFY" in companies._cache["symbols"] and "TCS" in companies._cache["symbols"]
+    assert service.reads_like_advice(card_text(meaning="A broker's estimate, like Infosys's target price; an opinion, not a fact."),
+                                     glossary_term=TERM)                                     # the real index finds Infosys
+    assert not service.reads_like_advice(card_text(), glossary_term=TERM)
