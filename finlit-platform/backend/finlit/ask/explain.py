@@ -250,12 +250,13 @@ def trim_cut(line: str) -> str:
     return kept + (" " + cite.group(0).strip() if cite else "")
 
 
-def strip_glance(line: str, lead: bool = False) -> str:
+def strip_glance(line: str, lead: bool = False, shown: Sequence[str] = ()) -> str:
     """An "At a glance" piece (cite anchor #glance) ends at its last full sentence when what follows is the page's figure strip run together
     as text: two or more figures after the last full sentence with no sentence of their own ("10-year G-sec 7.34% 4 Dec · FBIL Repo rate
     6.00% ...", "Registered investment advisers 1,119 SEBI list, as on 23 Dec 2026 ..."), its cite kept. As the lead it is unchanged when
-    the sentences before the strip hold no figure (the answer keeps its figure); elsewhere the plain sentences are what the part needs.
-    Removes words only. Pure: tested."""
+    the sentences before the strip hold no figure (the answer keeps its figure). Elsewhere it is left off when the sentences keep a figure,
+    or when every figure of the strip is in `shown` (the lead's lines): a strip never takes away the answer's only figures (CTY-US-03's "7"
+    and "30%" were only in its strip). Removes words only. Pure: tested."""
     cite = _CITE_HEAD.search(line or "")
     if not cite or "#glance" not in cite.group(0):
         return line
@@ -264,14 +265,16 @@ def strip_glance(line: str, lead: bool = False) -> str:
     if not stops or len(figures_in(body[stops[-1]:])) < 2:
         return line
     kept = body[:stops[-1]]
-    if lead and not figures_in(kept[2:]):
-        return line
+    if not figures_in(kept[2:]):
+        held = {_key(f) for x in shown for f in figures_in(x)}
+        if lead or not {_key(f) for f in figures_in(body[stops[-1]:])} <= held:
+            return line
     return kept + " " + cite.group(0).strip()
 
 
-def tidy(line: str, lead: bool = False) -> str:
+def tidy(line: str, lead: bool = False, shown: Sequence[str] = ()) -> str:
     """A held line as the shape shows it: a cut piece ended at a sentence (trim_cut), a glance strip left off (strip_glance)."""
-    return strip_glance(trim_cut(line), lead)
+    return strip_glance(trim_cut(line), lead, shown)
 
 
 def repeats_lead(line: str, answer: str) -> bool:
@@ -282,9 +285,9 @@ GDP has usually been ...") explains it rather than repeating it. Pure: tested.""
     cite = _CITE_HEAD.search(line or "")
     if line is answer or not cite or "#glance" not in cite.group(0):
         return False
-    shown = tidy(line)                                  # judged as shown: a strip or a cut tail left off is not in the answer
-    cite = _CITE_HEAD.search(shown)
-    body = shown[2:cite.start()] if cite else shown[2:]
+    seen = tidy(line, shown=[answer])                   # judged as shown: a strip or a cut tail left off is not in the answer
+    cite = _CITE_HEAD.search(seen)
+    body = seen[2:cite.start()] if cite else seen[2:]
     a_cite = _CITE_HEAD.search(answer or "")
     a_body = (answer or "")[:a_cite.start()] if a_cite else (answer or "")
     mine = {_key(f) for f in figures_in(body)}
@@ -365,14 +368,14 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     if not watch:
         missing["watch"] = "No dated event to watch is held for this."
     out: List[str] = [tidy(y, lead=True) for y in lead_block] + [""]
-    out += [HEADINGS[0]] + ([tidy(f"- {p}") for p in meaning] if meaning else [missing["meaning"]]) + [""]
-    out += [HEADINGS[1]] + ([tidy(y) for y in context_lines] if context else [missing["context"]]) + [""]
-    out += [HEADINGS[2]] + ([tidy(y) for y in watch_lines] if watch else [missing["watch"]])
+    out += [HEADINGS[0]] + ([tidy(f"- {p}", shown=lead_block) for p in meaning] if meaning else [missing["meaning"]]) + [""]
+    out += [HEADINGS[1]] + ([tidy(y, shown=lead_block) for y in context_lines] if context else [missing["context"]]) + [""]
+    out += [HEADINGS[2]] + ([tidy(y, shown=lead_block) for y in watch_lines] if watch else [missing["watch"]])
     # every held line is in the text word for word (or tidied: ended at its last full sentence where the word limit cut it, or a glance strip
     # left off), unless a named filter left it out: a line off the question's subject, a "not stored yet" line, a line repeating only the
     # lead's figures, or a header with nothing left under it
     kept = set(out)
-    if any(x.strip() and x not in kept and tidy(x) not in kept and tidy(x, lead=True) not in kept and x not in dropped and x not in lead_block
+    if any(x.strip() and x not in kept and tidy(x, shown=lead_block) not in kept and tidy(x, lead=True) not in kept and x not in dropped and x not in lead_block
            and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},

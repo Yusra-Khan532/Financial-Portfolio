@@ -308,3 +308,10 @@ def test_l_a_glance_pieces_plain_sentence_is_kept_as_its_meaning_without_the_str
     assert "Registered investment advisers 1,119 SEBI list" not in "\n".join(got["lines"])
     lead = [x for x in got["lines"] if x.startswith("- Check it against SEBI's list")]
     assert lead and "1,119 investment advisers and 2,510 research analysts" in lead[0]          # the lead keeps its figures
+
+
+def test_m_a_strip_holding_the_answers_only_figures_stays(on):
+    # CTY-US-03 on the 623 bank: "7" and "30%" were only in the glance strip; leaving it off left the answer with no figure at all
+    got = explain.compose(REAL["CTY-US-03"]["question"], REAL["CTY-US-03"]["lines"])
+    text = "\n".join(got["lines"])
+    assert "Example weight 30%" in text and "Companies 7" in text          # ("S&P 500" in a name is not an answer figure)
