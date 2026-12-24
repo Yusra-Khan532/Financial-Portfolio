@@ -233,7 +233,7 @@ wait_healthy() {  # wait_healthy -> 0 when the website container `app` answers, 
 # At rest only `app` runs, so every command and page that names `app` works as before.
 # Memory: the two websites overlap only during 1 to 3 (1 to 3 minutes). The server has 2 GB of RAM plus the swapfile bootstrap.sh makes (SWAP_GB, 2 GB
 # by default; an existing swap is kept as it is, so the real size is read, never assumed). Before app-b starts, the server's MemAvailable + SwapFree
-# (/proc/meminfo, now) must hold app-b's whole ceiling (APP_MEM_LIMIT, 500m) plus HANDOFF_RESERVE_MB (300): then the overlap cannot run the server out
+# (/proc/meminfo, now) must hold app-b's whole ceiling (APP_MEM_LIMIT, 600m) plus HANDOFF_RESERVE_MB (300): then the overlap cannot run the server out
 # of memory, so the kernel never has to pick a victim outside app-b's own limit (Postgres, protected with oom_score_adj -300, least of all). With less
 # free, the old in-place restart is used (visitors wait while app restarts) and the log says so with the figures.
 HANDOFF_SETTLE_S="${HANDOFF_SETTLE_S:-8}"   # longer than Caddy's active check (every 2 s) and its passive window (5 s): Caddy has seen the change
@@ -267,9 +267,9 @@ free_mb() {   # memory and swap the server has free now, in MB (empty when it ca
   awk '/^MemAvailable:/ {a=$2} /^SwapFree:/ {s=$2} END {if (a != "") print int((a + s) / 1024)}' "${MEMINFO:-/proc/meminfo}"
 }
 
-app_limit_mb() {  # the website container's memory ceiling in MB: APP_MEM_LIMIT from the env file (500m, 600M, 1g or bytes), default 500
+app_limit_mb() {  # the website container's memory ceiling in MB: APP_MEM_LIMIT from the env file (500m, 600M, 1g or bytes), default 600 (compose's default)
   local v n; v="$(envval APP_MEM_LIMIT 2>/dev/null | tr 'A-Z' 'a-z')"; v="${v%b}"; n="${v%[kmg]}"
-  case "$n" in ''|*[!0-9]*) echo 500; return ;; esac
+  case "$n" in ''|*[!0-9]*) echo 600; return ;; esac
   case "$v" in *g) echo $((n * 1024)) ;; *m) echo "$n" ;; *k) echo $((n / 1024)) ;; *) echo $((n / 1048576)) ;; esac
 }
 
