@@ -501,6 +501,19 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             else:
                 warn.append(f"{i.where}: {i.what} [{i.rule}]")
+    # the publish check also reads what the page builds from the data (the rules, changes and calcs tables), so run its call-word rule on
+    # the built sections too: "Promoters must hold at least 20%" in a rules table passed here and failed the publish (KC-3, 24 Dec 2026)
+    try:
+        built = to_pack(doc).get("sections") or []
+    except Exception:  # pragma: no cover - a document too broken to build fails on its other errors
+        built = []
+    seen = set(err)
+    for s in built:
+        for i in checks.run_section(did, s):
+            e = f"advice: {i.where}: {i.what}"
+            if i.rule == "call_words" and e not in seen:
+                err.append(e)
+                seen.add(e)
     if total < MIN_WORDS:
         err.append(f"depth: {total} words of prose (floor {MIN_WORDS})")
     cases = next((s for s in secs if s.get("key") == "cases"), {})
