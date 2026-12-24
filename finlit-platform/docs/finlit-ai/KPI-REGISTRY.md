@@ -268,15 +268,20 @@ KPI's definition in the registry:
 | Fast Moving Consumer Goods | gross margin (when the company prints none) | 100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / revenue from operations |
 | IT - Software | employee cost, % of revenue (new) | 100 x employee benefits expense / revenue from operations |
 | Automobiles | material cost, % of revenue (new) | 100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations |
+| Capital Goods, Construction, Cement & Cement Products, Ferrous Metals, Non - Ferrous Metals | EBITDA margin (new, second batch) | 100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations |
 
-- **Missing lines:** revenue and the formula's main line must be printed, else the cell is a gap with its reason. Purchases of stock-in-trade
-  and changes in inventories, which Schedule III lets a company leave out when nil, count as nil, and the basis says so.
+- **Missing lines:** every line the formula uses must be in the filing's column. A line printed as zero counts as zero, and the basis says
+  so. A line not in the column gives a gap with its reason, never a nil: a guess would understate EBITDA for capital-heavy companies (the
+  coordinator, 24 Dec 2026). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so that is a gap too. Each industry table
+  counts what the formulas gave and why the rest did not (`derived: {values, gaps}`).
+- **EBITDA margin:** leaves out other income and exceptional items. A loss-making quarter keeps its negative margin (range -60 to 80%).
 - **Which column:** consolidated before standalone; the filing's own quarter before the same quarter printed as a comparative; a restated
   column is never used. A value outside the KPI's plausible range is dropped.
 - **Recomputable:** the figure is worked out from the lines as quoted, in Rs crore to two decimals, so it recomputes from its own quote (a
   test does it for every derived KPI). It keeps the filing's link, page and date, `source: "derived"`, and the formula in its basis.
-- **Printed wins:** a figure the company prints itself for the quarter always wins (`service.pick`: printed before worked out, whatever the
-  document). The table's rule says which figures are worked out.
+- **Printed wins, alone:** a figure the company prints itself for the quarter always wins (`service.pick`: printed before worked out,
+  whatever the document), and the table shows it alone, one cell a quarter, never the worked-out figure beside it (tested). The table's rule
+  says which figures are worked out.
 
 ## The deck readers' first live run (23 Dec 2026, 10:03Z, A13's samples)
 

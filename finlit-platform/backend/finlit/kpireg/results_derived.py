@@ -7,10 +7,13 @@ Each KPI here is one formula over named lines of ONE filing's ONE column (a quar
   / revenue from operations;
 - employee cost share (IT): 100 x employee benefits expense / revenue from operations;
 - material cost share (Autos): 100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from
-  operations.
+  operations;
+- EBITDA margin (capital goods, construction, cement, steel, non-ferrous metals; 24 Dec 2026): 100 x (revenue from operations - total
+  expenses + finance costs + depreciation and amortisation) / revenue from operations (other income and exceptional items left out).
 Rules (each tested, tests/test_kpi_registry_887_results_derived.py):
-- revenue from operations and the formula's main line must be printed; a line Schedule III lets a company leave out when it is nil (purchases of
-  stock-in-trade, changes in inventories) counts as nil, and the basis names it; any other missing line gives a gap with its reason;
+- every line the formula uses must be in the filing's column: a line printed as zero counts as zero (the basis names it); a line not in the
+  column gives a gap with its reason, never a nil (the coordinator, 24 Dec 2026: a guess would understate EBITDA for capital-heavy
+  companies). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so that is a gap too;
 - the column is the consolidated one when the filing prints it, else the standalone; the filing's own quarter (role current) before the same
   quarter printed as a comparative in a later filing; a restated column is never used;
 - the figure is worked out from the lines as quoted (in Rs crore, to two decimals), so it recomputes from its own quote; a value outside the
@@ -36,6 +39,9 @@ MATERIALS = ("costOfMaterialsConsumed", "cost of materials consumed")
 PURCHASES = ("purchasesOfStockInTrade", "purchases of stock-in-trade")
 INVENTORIES = ("changesInInventories", "changes in inventories")
 EMPLOYEES = ("employeeBenefitExpense", "employee benefits expense")
+EXPENSES = ("expenses", "total expenses")
+FINANCE = ("financeCosts", "finance costs")
+DEPRECIATION = ("depreciationAndAmortisation", "depreciation and amortisation")
 
 
 @dataclass(frozen=True)
@@ -50,15 +56,23 @@ class Formula:
     lo: float
     hi: float
     text: str
+    plus: Tuple[Tuple[str, str], ...] = ()     # lines added back to a margin (finance costs, depreciation); nil when not printed
 
     def compute(self, parts: Dict[str, float]) -> float:
         """The KPI from the lines in Rs crore, by label. Pure."""
         rev = parts[REVENUE[1]]
         total = sum(parts.get(label, 0.0) for _, label in self.needed + self.nil_ok)
-        return 100.0 * (rev - total) / rev if self.kind == "margin" else 100.0 * total / rev
+        back = sum(parts.get(label, 0.0) for _, label in self.plus)
+        return 100.0 * (rev - total + back) / rev if self.kind == "margin" else 100.0 * total / rev
 
 
 _MAT_TEXT = "cost of materials consumed + purchases of stock-in-trade + changes in inventories"
+_EBITDA_TEXT = "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations"
+
+
+def _ebitda(industry: str) -> "Formula":
+    # A13 (24 Dec 2026, the second batch): the operating margin before interest, depreciation and other income, the same for every company
+    return Formula(industry, "ebitda_margin", "margin", (EXPENSES,), (), -60.0, 80.0, _EBITDA_TEXT, plus=(FINANCE, DEPRECIATION))
 FORMULAS: Dict[Tuple[str, str], Formula] = {(f.industry, f.kpi): f for f in (
     Formula("fmcg", "gross_margin", "margin", (MATERIALS,), (PURCHASES, INVENTORIES), 0.0, 95.0,
             f"100 x (revenue from operations - ({_MAT_TEXT})) / revenue from operations"),
@@ -66,6 +80,7 @@ FORMULAS: Dict[Tuple[str, str], Formula] = {(f.industry, f.kpi): f for f in (
             "100 x employee benefits expense / revenue from operations"),
     Formula("autos", "material_cost_pct", "share", (MATERIALS,), (PURCHASES, INVENTORIES), 5.0, 95.0,
             f"100 x ({_MAT_TEXT}) / revenue from operations"),
+    *(_ebitda(k) for k in ("capgoods", "construction", "cement", "steel", "nonferrous")),
 )}
 KEYS = {k for k, _ in FORMULAS}
 _ROLE = {"current": 0, "comparative": 1}
@@ -122,12 +137,14 @@ def derive(industry: str, rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str
         if isinstance(row, str):                          # jsonb as text, as asyncpg gives it without a codec
             row = json.loads(row)
         for f in formulas:
-            missing = [label for field, label in (REVENUE,) + f.needed if row.get(field) is None]
+            # every line the formula uses must be in the column: a line printed as zero is there (0); a line not there gives a gap, never a
+            # nil (the coordinator, 24 Dec 2026). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so it is a gap too.
+            missing = [label for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus if row.get(field) is None]
             if missing:
                 gap(f"{f.kpi}: {missing[0]} not printed")
                 continue
-            parts = {label: _cr(row[field]) for field, label in (REVENUE,) + f.needed + f.nil_ok if row.get(field) is not None}
-            nil = [label for field, label in f.nil_ok if row.get(field) is None]
+            parts = {label: _cr(row[field]) for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus}
+            nil = [label for field, label in f.nil_ok + f.plus if float(row[field]) == 0.0]
             if parts[REVENUE[1]] <= 0:
                 gap(f"{f.kpi}: revenue from operations not above zero")
                 continue
@@ -137,7 +154,7 @@ def derive(industry: str, rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str
                 continue
             quote = "; ".join(f"{label} Rs {_fmt(v)} cr" for label, v in parts.items())
             basis = (f"worked out by FinLit from the results filing's {r['basis']} column: {f.text}"
-                     + (f"; {', '.join(nil)}: not printed, nil in Schedule III's format" if nil else ""))
+                     + (f"; {', '.join(nil)}: printed as zero" if nil else ""))
             vals.append({"id": None, "symbol": r["symbol"], "kpi": f.kpi, "period": _label_of(r["period_end"]), "period_end": r["period_end"],
                          "value": value, "unit": "%", "basis": basis, "link": r["source_link"], "kind": RESULTS, "filed": r.get("filed"),
                          "page": r.get("page"), "quote": quote, "made_at": r.get("read_at"), "source": "derived"})

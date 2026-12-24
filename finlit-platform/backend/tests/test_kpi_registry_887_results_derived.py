@@ -54,10 +54,14 @@ def test_a_line_the_filing_does_not_print_gives_a_gap_never_a_guess():
     assert vals == [] and gaps == {"employee_cost_pct: employee benefits expense not printed": 1}
     vals, gaps = RD.derive("fmcg", [_row(revenueFromOperations=None)])
     assert vals == [] and gaps.get("gross_margin: revenue from operations not printed") == 1
-    # a trader's lines that are not printed (no purchases, no inventory change) are nil in Schedule III's format, and the basis says so
-    vals, _ = RD.derive("fmcg", [_row(purchasesOfStockInTrade=None, changesInInventories=None)])
+    # a line printed as zero counts as zero and the basis says so; a line not printed is a gap, never a nil (the coordinator, 24 Dec 2026)
+    vals, _ = RD.derive("fmcg", [_row(purchasesOfStockInTrade=0, changesInInventories=0)])
     v = vals[0]
-    assert v["value"] == round(100 * (4000 - 1500) / 4000, 2) and "not printed, nil" in v["basis"]
+    assert v["value"] == round(100 * (4000 - 1500) / 4000, 2) and "purchases of stock-in-trade, changes in inventories: printed as zero" in v["basis"]
+    vals, gaps = RD.derive("fmcg", [_row(purchasesOfStockInTrade=None)])
+    assert vals == [] and gaps == {"gross_margin: purchases of stock-in-trade not printed": 1}
+    vals, gaps = RD.derive("autos", [_row("ZZAUTO", changesInInventories=None)])
+    assert vals == [] and gaps == {"material_cost_pct: changes in inventories not printed": 1}
 
 
 def test_a_value_outside_its_plausible_range_or_a_revenue_of_zero_is_dropped_and_counted():
@@ -79,7 +83,7 @@ def test_one_value_a_quarter_consolidated_before_standalone_and_the_current_colu
 
 
 def test_an_industry_with_no_derived_kpi_gives_nothing():
-    assert RD.derive("banks", [_row()]) == ([], {}) and RD.derive("cement", [_row()]) == ([], {})
+    assert RD.derive("banks", [_row()]) == ([], {}) and RD.derive("hotels", [_row()]) == ([], {})
 
 
 # ---------------------------------------------------------------------------------------------------- the registry and the table
@@ -90,7 +94,8 @@ def test_the_derived_kpis_are_registry_kpis_with_their_formula_and_one_vocabular
         assert R.RESULTS in k.filed and k.unit == "%" and k.unit == K.ALL_KEYS[kpi].unit, kpi
         assert set(ind.kpi_ids) == {m.key for m in K.MEASURES[key]}, key
         assert RD.FORMULAS[(key, kpi)].text in k.definition                                              # the formula is the definition
-    assert set(RD.FORMULAS) == {("fmcg", "gross_margin"), ("it", "employee_cost_pct"), ("autos", "material_cost_pct")}
+    assert {("fmcg", "gross_margin"), ("it", "employee_cost_pct"), ("autos", "material_cost_pct")} <= set(RD.FORMULAS)     # and the EBITDA margins (_2)
+    assert {k for k, kpi in RD.FORMULAS if kpi == "ebitda_margin"} == {"capgoods", "construction", "cement", "steel", "nonferrous"}
 
 
 def test_a_figure_the_company_prints_wins_over_the_worked_out_one_for_the_same_quarter():
@@ -141,7 +146,7 @@ async def test_the_industry_table_shows_the_worked_out_kpi_from_the_stored_resul
             cells = body["companies"][0]["kpis"]["employee_cost_pct"]
             got = next(x for x in cells if x.get("value") is not None)
             assert got["value"] == 55.0 and got["source"] == "derived" and got["document"]["link"] == r["source_link"]
-            assert "worked out by FinLit" in body["rule"]
+            assert "worked out by FinLit" in body["rule"] and body["derived"] == {"values": 1, "gaps": {}}     # counted per industry table
         finally:
             await c.execute("DELETE FROM filing_statement_rows WHERE symbol = 'ZZ887RD'")
             await c.execute("DELETE FROM company_classification WHERE symbol = 'ZZ887RD'")

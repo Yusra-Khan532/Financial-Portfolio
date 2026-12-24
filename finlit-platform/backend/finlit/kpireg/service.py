@@ -370,6 +370,7 @@ async def _docs(conn: Any, symbols: Sequence[str], since: date) -> Tuple[List[Di
 async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today: Optional[date] = None,
                          symbols: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     today = today or date.today()
+    derived_count: Optional[Dict[str, Any]] = None
     companies = await _companies(conn, level, nse, symbols)
     syms = [c["symbol"] for c in companies]
     since = today - timedelta(days=QUARTERS * 92 + 200)
@@ -377,15 +378,16 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     if "cost_per_tonne" in ind.kpi_ids:
         values += derive_cost(values)
     if ind.key in RDV.KEYS and syms:                # worked out from the results filing's own lines (#887, 24 Dec 2026)
-        derived, _ = RDV.derive(ind.key, [dict(r) for r in await conn.fetch(
+        derived, gaps = RDV.derive(ind.key, [dict(r) for r in await conn.fetch(
             "SELECT symbol, basis, statement, period_end, row, role, source_link, filed, page, reader, read_at FROM filing_statement_rows "
             "WHERE symbol = ANY($1::text[]) AND statement = 'pl_quarterly' AND superseded_at IS NULL AND period_end >= $2", syms, since)])
         values += derived
+        derived_count = {"values": len(derived), "gaps": gaps}     # what the formulas gave and why the rest did not, counted (the coordinator)
     docs, read = await _docs(conn, syms, since) if syms else ([], {})
     titles = {d["link"]: d["title"] for d in docs if d.get("title")}
     body = table(ind, companies, values, docs, read, today, titles)
     return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
-            "kpis": R.public(ind)["kpis"], "note": ind.note, **body,
+            "kpis": R.public(ind)["kpis"], "note": ind.note, **body, **({"derived": derived_count} if derived_count is not None else {}),
             "rule": ("Each figure is the company's own, copied from the document, page and line given with it; a figure marked derived is worked "
                      "out by FinLit from that document's own lines, with its formula in the basis, and only where the company prints none. A blank "
                      "gives its reason. Describes the companies' filings; not a recommendation.")}
