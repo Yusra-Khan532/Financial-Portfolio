@@ -523,7 +523,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": shapedcards.level_of(cd), "counted": card_counted,
+                                   "card": cd["kind"], "level": cd.get("level") or shapedcards.level_of(cd), "counted": card_counted,
                                    **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                    # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
                                    **({"followups": list(cd["followups"])} if cd.get("followups") else {}), **({"parts": cd["parts"]} if cd.get("parts") else {}),
@@ -531,7 +531,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
                                                  **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                                  **({"followups": list(cd["followups"])} if cd.get("followups") else {}),
-                                                 "level": shapedcards.level_of(cd),
+                                                 "level": cd.get("level") or shapedcards.level_of(cd),     # the same level as the done
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
