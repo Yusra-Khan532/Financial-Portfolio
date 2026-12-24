@@ -69,3 +69,11 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
   that answers: the Gazette text of the Act or Finance Act (egazette.gov.in, or the same Gazette PDF hosted on a government site), CBDT
   notifications, Lok Sabha / Rajya Sabha bill text. A figure no answering primary source confirms is a gap; "not verified" never ships.
 - Never cite a third-party copy (a law firm's or a news site's copy of a Gazette) as a source.
+
+## Undated SEBI board memoranda (ruling for the lanes, 24 Dec 2026)
+- A board memorandum (sebi.gov.in/sebi_data/meetingfiles/...) that prints no date of its own may be used only when **both** hold: a dated
+  SEBI press release on that board meeting names the same agenda item, **and** the memorandum itself ties it to that meeting (it names the
+  meeting or its agenda item, or its file sits in that meeting's folder). Its source entry then reads `"document": "<title>: undated
+  memorandum, for the board meeting of <date>"`, with `published` the meeting date, and `section` names what ties it.
+- The board's **decision** is cited to the press release (or the circular or regulation that followed), never to the memorandum, which only
+  shows what was proposed. A memorandum that cannot be tied this way is not used: take the fact from a dated SEBI document or leave it out.
