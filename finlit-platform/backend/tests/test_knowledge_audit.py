@@ -251,7 +251,22 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
     assert d["rules"][0]["effective"] + ": in force under the consolidated text of this date (start date not verified)" in india
     d["rules"][0]["effective_basis"] = "guessed"
     assert errors_with(d, "rules")
+    for basis, said in (("issue", "the date of the circular (no separate start date printed)"),
+                        ("count", "counted by FinLit from the period the instrument sets (no date printed)")):   # KC-1, 24 Dec 2026
+        d["rules"][0]["effective_basis"] = basis
+        assert not errors_with(d, "rules")
+        assert d["rules"][0]["effective"] + ": " + said in knowledge.to_pack(d)["sections"][5]["body_html"]
 
+
+
+def test_a_call_phrase_in_a_rules_table_fails_the_audit_as_it_fails_the_publish():
+    """KC-3 (24 Dec 2026): "Promoters must hold at least 20%" sat in the rules table, which the page builds from `rules`; the publish check
+    held it while the audit, reading only the stored sections, passed it."""
+    d = good()
+    d["rules"][0]["rule"] = "Promoters must hold at least 20% of the post-issue capital."
+    assert errors_with(d, "advice")
+    d["rules"][0]["rule"] = "The minimum promoters' contribution is 20% of the post-issue capital."
+    assert not errors_with(d, "advice")
 
 
 def test_a_source_or_link_on_a_closed_site_fails():
@@ -351,6 +366,7 @@ def test_kcalc_examples_match_hand_checked_values():
     assert round(kcalc.dilution(900, 100), 2) == 0.1
     assert round(kcalc.ratio(54.64, 100), 4) == 0.5464 and kcalc.after_charge(50000, 0.01) == 49500
     assert kcalc.charge_at(100000, 0.125) == 12500 and kcalc.less(25000, 3125) == 21875
+    assert kcalc.amount_for(150, 20) == 3000 and kcalc.amount_for(2, 151) == 302 and round(kcalc.amount_for(0.07, 14), 2) == 0.98
 
 
 
