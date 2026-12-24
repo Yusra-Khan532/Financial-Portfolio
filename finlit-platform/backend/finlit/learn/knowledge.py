@@ -29,6 +29,7 @@ import hashlib
 import html as _html
 import json
 import re
+from urllib.parse import urlsplit
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -95,6 +96,9 @@ PROVIDERS = re.compile(r"\b(?:anthropic|claude|openai|chat-?gpt|gpt-?\d\w*|gemin
                        r"large language model|llm)s?\b", re.I)
 OTHER_SITES = re.compile(r"multibagg|\bvalue ?research\b|\bmorningstar\b|\bmoneycontrol\b|\bscreener\.in\b|\bchittorgarh\b|\bgroww\b|\bzerodha\b|"
                          r"\bet ?money\b|\btickertape\b|\btrendlyne\b", re.I)
+# sites closed to FinLit's fetching (finlit-platform/CLAUDE.md): they refuse automated clients, so no document may rest on them, whether a page
+# once loaded or not (coordinator, 24 Dec 2026: NSE; BSE, CRISIL and NITI Aayog before it)
+CLOSED_HOSTS = ("nseindia.com", "bseindia.com", "bse.com", "crisil.com", "niti.gov.in")  # each with its subdomains (nsearchives.nseindia.com)
 NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
 YEAR = re.compile(r"^(?:18|19|20)\d\d$")
 DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -231,12 +235,20 @@ def _tables(title: str, head: str, rows: List[str]) -> str:
     return "".join(parts)
 
 
+def _rule_date(r: Dict[str, Any]) -> str:
+    """A rule's date cell. effective_basis "start" (the default) is the day the rule took effect; "consolidated" is the date of the
+    consolidated text or master circular that carries a rule whose own start date was not read (K190, 24 Dec 2026), shown as such so the
+    column never presents it as a start date."""
+    d = r.get("effective") or ""
+    return f"{d}: in force under the consolidated text of this date (start date not verified)" if r.get("effective_basis") == "consolidated" else d
+
+
 def _rules_html(doc: Dict[str, Any]) -> str:
     out = ""
     rules = doc.get("rules") or []
     if rules:
         rows = [f"<tr><td>{_html.escape(r.get('rule') or '')}</td><td>{_html.escape(r.get('instrument') or '')}</td>"
-                f"<td>{_html.escape(r.get('effective') or '')}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
+                f"<td>{_html.escape(_rule_date(r))}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
                 for r in rules]
         out += _tables("Rules in force", "<th>Rule</th><th>Instrument</th><th>In force from</th><th>Source</th>", rows)
     ch = doc.get("announced_changes") or []
@@ -429,7 +441,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           library: Optional["Library"] = None, today: Optional[date] = None,
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
-    section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, link, must_link, duplicate, as_of, rules, changes,
+    section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
     questions, aspects, reviewed, refresh, schema."""
     err: List[str] = []
     warn: List[str] = []
@@ -500,6 +512,10 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         err.append(f'provider: names an AI model or its maker: "{m.group(0)}"')
     for m in OTHER_SITES.finditer(raw):
         err.append(f'other_site: names another investing site: "{m.group(0)}"')
+    for u in re.findall(r"https?://[^\s\"'<>]+", raw):
+        host = (urlsplit(u).hostname or "").lower()
+        if any(host == h or host.endswith("." + h) for h in CLOSED_HOSTS):
+            err.append(f"closed_site: rests on or links a site closed to FinLit's fetching: {u}")
 
     # sources: each dated (published and read), each used
     srcs = {s.get("id"): s for s in doc.get("sources") or []}
@@ -571,6 +587,8 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     for r in rules:
         if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
+        if r.get("effective_basis", "start") not in ("start", "consolidated"):
+            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect) or 'consolidated' (the date of the text carrying it)")
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:
