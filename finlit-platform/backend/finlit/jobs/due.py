@@ -143,7 +143,7 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
         # 24 Dec 2026: in market hours a run within market_hours of the later of the last success and today's open (the frozen listing, 07:48Z)
         from datetime import time as _time
         opened = datetime.combine(ist(now).date(), _time(9, 15), IST)
-        start = max(anchor, opened) if anchor.tzinfo else max(anchor.replace(tzinfo=opened.tzinfo), opened)
+        start = max(anchor, opened)     # stored times are timezone-aware UTC (as the age above needs); C2's review: no naive branch
         mdeadline = start + timedelta(hours=sla.market_hours)
         if mdeadline < deadline:
             deadline, span = mdeadline, sla.market_hours
