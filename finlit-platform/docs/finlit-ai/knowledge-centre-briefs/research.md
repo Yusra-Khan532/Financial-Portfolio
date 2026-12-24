@@ -6,13 +6,14 @@ impact on investors and markets, risks and limitations, what to monitor, FAQs an
 only from your pack, and a separate CHECKER will re-read every source you cite. So every item must be exact and re-checkable.
 
 ## Source hierarchy (only these)
-- India: RBI, SEBI (sebi.gov.in), AMFI (amfiindia.com), NSE (nseindia.com), Ministry of Finance / Income Tax Department / CBDT
+- India: RBI, SEBI (sebi.gov.in), AMFI (amfiindia.com), Ministry of Finance / Income Tax Department / CBDT
   (incometaxindia.gov.in, indiabudget.gov.in), MOSPI/NSO, DPIIT, CCI, IBBI, PFRDA, IRDAI, NSDL/CDSL, NPCI, India Code (legislation).
 - Global: IMF, World Bank, BIS, WTO, OECD, Federal Reserve/FRED, ECB, Bank of England, US Treasury, US SEC, ICI (Investment Company
   Institute) for global fund statistics, IOSCO.
 - Filings: offer documents (DRHP/RHP), SIDs, KIMs, SAI, factsheets, index methodology documents, annual reports.
 NOT allowed as sources: news sites, blogs, brokers, other investing websites (never copy any outside site's text).
-Never fetch bse.com / bseindia.com, crisil.com, niti.gov.in. Never work around a site's refusal (no mirrors, caches, other user agents);
+Never fetch nseindia.com / nsearchives.nseindia.com (closed to us from 24 Dec 2026, even where a page loads), bse.com / bseindia.com, crisil.com,
+niti.gov.in. Exchange figures come from SEBI, the Finance Act or the Gazette instead; an exchange's own charge no other primary source prints is a gap. Never work around a site's refusal (no mirrors, caches, other user agents);
 never disable TLS checks. If a primary page is refused, use another primary source or record the gap.
 
 ## What to record

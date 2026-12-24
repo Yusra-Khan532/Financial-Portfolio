@@ -97,3 +97,7 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
   documents written and failed CI on its own pull request, because other documents' pieces had masked it.
 - **FAQ headings avoid the "What happens ... if" form**: they match the guard's "What happens to global markets if the yen carry trade
   unwinds?" and take B55's places (K062 and K190, 24 Dec 2026).
+- **Closed sites.** No source, fact or link may rest on nseindia.com, nsearchives.nseindia.com, bseindia.com, bse.com, crisil.com or niti.gov.in
+  (they refuse automated clients; finlit-platform/CLAUDE.md). The audit fails such a URL (`closed_site`). STT comes from the Finance Act, stamp
+  duty from the Indian Stamp Act schedule, SEBI's fee from SEBI, settlement from SEBI's circulars; an exchange's own transaction charge that no
+  other primary source prints is left out and said so (K190, 24 Dec 2026).
