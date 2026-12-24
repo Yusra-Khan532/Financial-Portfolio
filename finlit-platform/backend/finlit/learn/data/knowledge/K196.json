@@ -1,0 +1,2240 @@
+{
+ "schema": 1,
+ "doc_id": "K196",
+ "path": "/learn/knowledge/market-concepts/taxing-your-investments",
+ "title": "Taxing Your Investments in India: Capital Gains, Dividends, Interest, Losses and the 2025 Act",
+ "category": "Financial Glossary & Market Concepts",
+ "sub": "How the Income-tax Act, 2025 taxes capital gains, dividends, interest, F&O income, buybacks, REIT payouts and losses from tax year 2026-2027, with worked examples.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "From 1 April 2026 the Income-tax Act, 2025 taxes short-term gains on listed shares sold with STT at 20% and long-term gains at 12.5% on the part above ₹1,25,000 a year, while dividends and interest are taxed at slab rates.",
+   "body_html": "<p>India changed its income-tax law on 1 April 2026. The Income-tax Act, 2025 (Act No. 30 of 2025) replaced the Income-tax Act, 1961, and the old pair of 'previous year' and 'assessment year' gave way to a single 'tax year', the financial year that starts on 1 April. The rates on investments did not change with the new Act: the rates set from 23 July 2024 by the Finance (No. 2) Act, 2024 were carried into sections 196, 197 and 198 of the new law.</p><p>Listed shares and units of equity-oriented funds become long-term after 12 months; most other assets need more than 24 months. Short-term gains on listed shares sold with securities transaction tax (STT) are taxed at 20%. Long-term gains on them are taxed at 12.5% on the part of the year's total above ₹1,25,000. Other long-term gains are taxed at 12.5% without indexation, with a cap for land and buildings bought before 23 July 2024. Dividends and interest are added to income and taxed at the slab rate, and since 1 April 2026 no expense, not even loan interest, may be deducted from dividends or fund income.</p><p>The Finance Act, 2026 made three investment changes. From 1 April 2026 buyback money is again taxed as a capital gain rather than a dividend, with an extra tax on promoters, and the Sovereign Gold Bond exemption now covers only original subscribers who hold to maturity. STT on futures and options also went up; the Act gives that change no start date of its own, so it applies from the Act's assent on 30 March 2026, although the Bill's Notes on Clauses gave 1 April 2026. Capital losses stay inside the capital gains head and can be carried forward for eight tax years. Each part below explains one of these rules, with worked examples computed in FinLit's calculation and labelled as illustrations.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Investment income in India is taxed under two heads: 'Capital gains' for profit on transferring an asset, and 'Income from other sources' for dividends and interest, under the Income-tax Act, 2025 from 1 April 2026.",
+   "body_html": "<p>A capital gain is the profit made when a capital asset is transferred, for example sold or redeemed. The gain is the sale value less the cost of acquisition, any cost of improvement and the expenses of the transfer. If that figure is negative, the result is a capital loss. This document deals with shares, bonds, mutual fund units, gold and property held as investments; FinLit does not quote here the Act's full definitions of a capital asset and of a transfer.</p><p>The law then sorts every asset by how long it was held. Under section 2(101) of the 2025 Act, a short-term capital asset is one held for not more than 24 months before its transfer. For a security listed on a recognised stock exchange in India, a unit of the Unit Trust of India, a unit of an equity-oriented fund or a zero-coupon bond, the test is 12 months instead. Any asset that is not short-term is long-term. A gain on a short-term asset is a short-term capital gain (STCG); a gain on a long-term asset is a long-term capital gain (LTCG).</p><p>Income that is not a gain on transfer is taxed differently. Dividends are always chargeable under 'Income from other sources' (section 92(2)(a)). Interest on securities falls under the same head unless it is business income (section 92(2)(e)). Income under this head is added to the rest of a person's income and taxed at that person's slab rate, whereas several kinds of capital gain carry a special flat rate whatever the slab.</p><p>Two further terms frame everything below. A 'tax year' is the twelve-month financial year starting on 1 April (section 3); tax year 2026-27 is the first one under the new Act. Tax deducted at source (TDS) is tax that the payer (a company, a bank, a fund) withholds before paying and deposits for the recipient. TDS is not the final tax: the recipient's actual liability is worked out on the return, and TDS already deducted counts against it.</p><p>The rates for the year come from the Finance Act, not the Income-tax Act alone. The Finance Act, 2026 charges tax for the tax year starting 1 April 2026 under the 2025 Act, at the rates in Part I-B of its First Schedule, with surcharge on top. It also charges tax for the assessment year starting 1 April 2026 under the 1961 Act, for income still assessed under the old law. FinLit's page on <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> keeps the current rates table; this document explains the rules behind it, the exceptions and how the pieces fit together.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Tax on an investment is worked out in five steps: sort the income by head, sort gains by holding period, compute each gain, set off losses, then apply the rate; in the illustration a ₹1,00,000 short-term share gain bears ₹20,000 of tax.",
+   "body_html": "<h3>Step 1: put each receipt under its head</h3><p>A sale, redemption or maturity of an asset goes to 'Capital gains'. A dividend, or interest on a deposit or a bond, goes to 'Income from other sources'. Futures and options that meet the 'specified derivative transaction' conditions in section 66(33) (exchange-traded, through a SEBI-registered intermediary, on a screen-based system, with a time-stamped contract note) are excluded from 'speculative transaction' in section 66(31). Where such trading is carried on as a business, its profit is therefore non-speculative business income. The two definitions do not themselves assign a head of income, and FinLit has not verified a primary source that settles when an investor's F&O profit is business income rather than a capital gain. A speculative transaction is a contract for shares or other commodities settled other than by actual delivery, and a speculation business is treated as a separate business (section 26(3)). The detailed rules for traders are in <a href=\"/learn/knowledge/financial-instruments/equity-derivatives-rules-for-individuals\">Equity Derivatives in India</a>.</p><h3>Step 2: decide whether each gain is short-term or long-term</h3><p>The holding period runs from the date of acquisition to the date of transfer. For shares and units held in a demat account, the law fixes the order in which holdings are treated as sold: first in, first out (section 67(7)(c)). The oldest purchase is sold first, and its cost and date are used.</p><p>Illustration: an investor buys 100 shares of one company on 10 January 2025 and 100 more on 15 March 2026, all in demat, and sells 100 shares on 5 February 2027. Under first-in-first-out, the 100 shares sold are the January 2025 lot. They were held for more than 12 months, so the gain is long-term, even though the investor also holds shares bought less than a year earlier. The March 2026 lot keeps its own date and cost for a later sale.</p><h3>Step 3: compute the gain</h3><p>Gain equals the full value of the consideration less the cost of acquisition, the cost of improvement and the transfer expenses. Securities transaction tax is not deductible in computing a capital gain (section 72(3)), and neither is interest already claimed elsewhere. STT is deductible in computing business income where the trades are entered into in the course of a business and their income is taxed under that head (section 32(k)). Special cost rules replace the actual cost in some cases: listed shares and equity fund units bought before 1 February 2018 use the grandfathered cost explained in the metrics part, and assets held since before 1 April 2001 may use their fair market value on that date (section 90(9)).</p><h3>Step 4: set off losses</h3><p>Within the year, a short-term capital loss can be set off against any capital gain, short or long; a long-term capital loss only against a long-term gain (section 108(2)). A capital loss can never reduce salary, interest, dividend or any other head (section 109(2)). What is left is carried forward, as the India part explains.</p><h3>Step 5: apply the rate, then surcharge and cess</h3><p>Each kind of gain has its own rate (the types part lists them). Income under 'Income from other sources' is taxed at the slab rate of the regime the person uses; FinLit's page on <a href=\"/learn/economy/old-vs-new-tax-regime\">old versus new tax regime</a> sets out the two slab tables and when one costs less than the other. Surcharge then applies for high incomes, and the Health and Education Cess of 4% is added to tax plus surcharge.</p><p>Illustration (an assumption, not data): a resident individual with total income below ₹50,00,000, so that no surcharge applies, and other income at least equal to the amount not chargeable to tax, sells listed shares through the exchange with STT within 12 months of purchase and makes a short-term gain of ₹1,00,000. Section 196 taxes it at 20%, so the tax is ₹20,000. Adding the 4% cess gives ₹20,800. FinLit's calculation produced both figures. The same gain would carry the same 20% whatever the person's slab, which is what a special rate means.</p><p>A tax figure is only half the story for an investor comparing returns. A return after tax can be measured on the actual dated cash flows (purchase, dividends, tax paid, sale) using FinLit's <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR on dated cash flows</a> page, which shows how the timing of each flow changes the annual return.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Investment income falls into five tax treatments: 20% on STT-paid short-term equity gains, 12.5% on long-term gains (above ₹1,25,000 for listed equity), slab rate for other short-term gains, slab rate for dividends and interest, and business income for F&O carried on as a business.",
+   "body_html": "<p>The rate depends on two questions at once: what the asset is, and how long it was held. The table below groups the main investments by the section of the 2025 Act that taxes them; the full rates table with the 2024 history is on FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> page.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Income</th><th>Section</th><th>Treatment</th></tr></thead><tbody><tr><td>STCG on listed equity shares, equity-oriented fund units and business trust units, sale chargeable to STT</td><td>Section 196</td><td>20%</td></tr><tr><td>LTCG on the same assets (STT conditions met)</td><td>Section 198</td><td>12.5% on the year's total above ₹1,25,000</td></tr><tr><td>Other LTCG (unlisted shares, bonds, gold, property, other fund units)</td><td>Section 197</td><td>12.5%, no indexation; land or building bought before 23 July 2024 capped</td></tr><tr><td>Other STCG</td><td>no special rate</td><td>Slab rate</td></tr><tr><td>Specified Mutual Fund units bought on or after 1 April 2023, Market Linked Debentures, unlisted bonds and debentures from 23 July 2024</td><td>Section 76</td><td>Short-term whatever the holding period</td></tr><tr><td>Dividends, interest</td><td>Section 92</td><td>Slab rate, Income from other sources</td></tr><tr><td>Futures and options meeting the specified-derivative conditions</td><td>Sections 66(31) and 66(33)</td><td>Not a speculative transaction; where carried on as a business, non-speculative business income at slab rate</td></tr></tbody></table></div><h3>Equity: shares, equity funds and business trusts</h3><p>Sections 196 and 198 cover three assets: equity shares, units of an equity-oriented fund and units of a business trust (a SEBI-registered REIT or InvIT, section 2(21)). The 20% short-term rate applies only where the sale is chargeable to STT. The long-term rate under section 198 needs STT paid on both purchase and sale for a share, and on sale for a fund or business trust unit, though the Government may notify modes of purchase that are exempt from the purchase condition, and trades on an exchange in an International Financial Services Centre paid in foreign currency are exempt from the condition altogether. A fund counts as equity-oriented when at least 65% of its money is in domestic listed equity; how that test works for each fund type is covered in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><h3>Everything else that is long-term</h3><p>Section 197 taxes every other long-term gain at 12.5% without indexation: unlisted shares (listed and unlisted are defined by listing on a recognised exchange in India), listed bonds, gold, silver, and land or buildings. For land or a building that a resident individual or HUF bought before 23 July 2024, the law keeps a ceiling: the tax cannot exceed the tax that would be due at 20% on the gain computed with indexed cost (section 197(3)). Indexed cost raises the purchase price by the Cost Inflation Index, which the Government notifies having regard to 75% of the rise in the urban Consumer Price Index.</p><h3>Gains that are always short-term</h3><p>Section 76 overrides the holding period for three groups. Units of a Specified Mutual Fund bought on or after 1 April 2023 and Market Linked Debentures give short-term gains however long they are held, and so do unlisted bonds and debentures transferred, redeemed or maturing on or after 23 July 2024. A Specified Mutual Fund is one with more than 65% in debt and money market instruments; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> explains which schemes fall inside it. Because section 196 applies only to STT-paid equity, these short-term gains are taxed at the slab rate.</p><h3>Income that is not a gain</h3><p>Dividends and interest are slab-rate income. So is income from fund units other than capital gains. Distributions from a business trust keep the character they had in the trust: the interest part is taxed as interest, the rental part as rent, and repayments of capital reduce the cost of the units (the India part covers the rule).</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "For listed shares bought before 1 February 2018, cost is the higher of actual cost and the lower of the 31 January 2018 top price and the sale value: in the illustration that cuts the taxable gain from ₹1,75,000 to ₹25,000.",
+   "body_html": "<h3>Capital gain</h3><p>Gain = full value of consideration − cost of acquisition − cost of improvement − transfer expenses. Section 76 writes the same idea for deemed short-term gains as X = A − B − C, where A is the consideration, B the cost and C the transfer expenditure. STT is never part of C.</p><h3>Taxable long-term gain on listed equity</h3><p>Taxable LTCG = the year's total section 198 gains − ₹1,25,000 (if positive). Tax = taxable LTCG × 12.5%. The ₹1,25,000 is a yearly amount for the person across all such gains, not a limit per share or per fund.</p><h3>Grandfathered cost (section 90(7) and (8))</h3><p>The law sets the cost of a share, equity fund unit or business trust unit bought before 1 February 2018 as the higher of (a) the actual cost and (b) the lower of the fair market value and the sale value. For an asset listed on 31 January 2018, the fair market value is the highest price quoted on the exchange that day, or on the last trading day before it if there was no trade. For an unlisted fund unit, it is the unit's net asset value on 31 January 2018.</p><p>Worked illustration (assumed figures, not data; surcharge and cess ignored): an investor bought 1,000 listed shares in 2015 at ₹100 each on a recognised stock exchange, with STT paid on the purchase. Their highest quoted price on 31 January 2018 was ₹250. The investor sells all of them through the exchange, with STT, at ₹400 each in tax year 2026-27, has no other section 198 gains that year and no transfer expenses.</p><ul><li>Grandfathered cost: the lower of ₹250 and ₹400 is ₹250; the higher of ₹100 and ₹250 is ₹250.</li><li>Gain per share: ₹400 − ₹250 = ₹150. Total gain on 1,000 shares: ₹1,50,000.</li><li>Taxable after the ₹1,25,000 yearly amount: ₹25,000. Tax at 12.5%: ₹3,125.</li><li>Without grandfathering, the gain per share would be ₹400 − ₹100 = ₹300, the total ₹3,00,000, the taxable part ₹1,75,000 and the tax ₹21,875.</li></ul><p>The result depends on the STT paid at purchase. For an equity share, section 198(1)(c)(i) requires STT on both the acquisition and the transfer, unless the mode of purchase is one the Government has notified as exempt, and section 90(7) applies only to assets referred to in section 198. Without the purchase condition, neither the grandfathered cost nor the ₹1,25,000 amount would apply to these shares.</p><p>The rule also stops grandfathering from creating a loss. In the second case the same shares are sold at ₹200 each. The lower of ₹250 and ₹200 is ₹200, and the higher of ₹100 and ₹200 is ₹200, so the cost equals the sale value and the gain is nil: neither a gain nor a loss. All figures in this part were produced by FinLit's calculation. The Cost Inflation Index plays no part in this rule for listed shares; it matters only for certain shares unlisted on 31 January 2018 and for the land and building ceiling. FinLit has not verified any Cost Inflation Index value and prints none.</p><h3>Loss set-off</h3><p>Net short-term gain = short-term gains − short-term losses of the year. Illustration (assumed figures): a short-term gain of ₹1,00,000 and a short-term loss of ₹80,000 on STT-paid listed shares leave ₹20,000, taxed at 20%: ₹4,000. If the ₹80,000 loss were long-term instead, it could not touch the short-term gain; the full ₹1,00,000 would be taxed at 20% (₹20,000), and the long-term loss would wait for a long-term gain, in this year or a later one.</p><h3>Withholding</h3><p>TDS = payment × rate when the payment crosses the threshold. Illustration (assumed figures): a resident individual receives dividends of ₹15,000 in a year from one domestic company by bank transfer. That is above ₹10,000, so the company deducts 10%: ₹1,500. The dividend is still taxed at the person's slab rate on the return, and the ₹1,500 is credited against that tax.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "The Income-tax Act, 2025 (No. 30 of 2025, assented 21 August 2025) has been in force since 1 April 2026; the Finance Act, 2026 sets the year's rates and made five investment changes, four from that date and higher STT from 30 March 2026.",
+   "body_html": "<h3>The law in force</h3><p>Section 1(3) of the Income-tax Act, 2025 brought it into force on 1 April 2026, and section 536(1) repeals the 1961 Act, with savings. FinLit read the Act from the Bill as passed by both Houses of Parliament, whose cover records assent on 21 August 2025 as Act No. 30 of 2025; the sources part explains why. The Finance Act, 2026 (No. 4 of 2026, assent 30 March 2026; sections 2 to 129 in force from 1 April 2026) sets the rates for tax year 2026-27 and amends the new Act. Two later instruments touch investments: the Income-tax (Amendment) Ordinance, 2026, published 5 June 2026, and the Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026), which replaced it and is deemed in force from 1 April 2026.</p><h3>Capital gains rates and their 1961 equivalents</h3><p>The rates in sections 196 to 198 are those set from 23 July 2024. The Finance (No. 2) Act, 2024 raised the section 111A short-term rate of the 1961 Act from 15% to 20%, raised the section 112A long-term rate from 10% to 12.5% with the exempt amount at ₹1.25 lakh, and moved other long-term gains under section 112 from 20% with indexation to 12.5% without. The same Act cut the general holding period in section 2(42A) from thirty-six to 24 months. In the new law these become section 196 (for 111A), section 198 (for 112A), section 197 (for 112) and section 2(101) (for 2(42A)), and section 76 replaces section 50AA. The Finance Act, 2026 charges the 1961 Act's sections 111A, 112 and 112A and the 2025 Act's sections 196, 197 and 198 side by side, which supports those three pairs. The section 2(101) and section 76 pairs rest on FinLit's comparison of the provisions, not on a statement in any Finance Act. FinLit gives no other pairs.</p><h3>Low incomes and the rebate</h3><p>For a resident individual or HUF whose other income is below the amount not chargeable to tax, the special-rate gains are first reduced by the shortfall before the rate applies (sections 196(2), 197(2), 198(3)). Under the default new regime, the rebate of up to ₹60,000 for income not above twelve lakh rupees is computed on tax that excludes the tax on section 198 gains (section 198(7)), and section 156(3) provides that the rebate shall not exceed the income-tax payable at the slab rates of section 202(1). FinLit reads that cap as leaving tax at the special rates of sections 196, 197 and 198 outside the rebate. The practical effect of the rebate is set out on FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> page.</p><h3>Dividends</h3><p>Dividends are taxed in the shareholder's hands at the slab rate. As enacted, section 93(2) allowed interest expense up to 20% of the dividend or fund income as a deduction. The Finance Act, 2026 replaced it from 1 April 2026: no deduction at all is allowed against dividends or income from mutual fund units. A domestic company deducts TDS of 10% on dividends to residents, except that it need not deduct for an individual paid other than in cash whose dividends for the year do not exceed ₹10,000. Non-resident individuals and foreign companies are taxed at 20% on dividends (10% on dividends from an IFSC unit) under section 207. FinLit has not verified treaty rates; matters for non-residents are covered in <a href=\"/learn/knowledge/market-concepts/investing-in-india-as-an-nri\">Investing in India as an NRI</a>.</p><h3>Interest</h3><p>Interest is slab-rate income. The payer withholds at the rate in force, 10% for a resident other than a company, once the year's interest crosses a threshold: ₹10,000 for interest on securities and for interest from most other payers, and ₹50,000 for a bank, co-operative bank or post office (₹1,00,000 for a senior citizen, a resident aged 60 or more). No TDS applies to interest on Central or State Government securities, except named taxable bonds such as the Floating Rate Savings Bonds, 2020 (Taxable). A resident individual whose tax on estimated income is nil may give a declaration for no deduction; for a person under 60, it is not available once the year's aggregate such income exceeds the maximum amount not chargeable to tax. FinLit has not confirmed the old 1961 Act thresholds, so it does not compare them.</p><h3>Buybacks</h3><p>From 1 October 2024 to 31 March 2026, a company's payment for buying back its own shares was taxed as a dividend, and the shareholder's sale value was deemed nil, so the cost became a capital loss. The Finance Act, 2026 ended this from 1 April 2026: buyback money is no longer a dividend, and the shareholder computes an ordinary capital gain under section 69(1). A promoter pays additional income-tax on top: 2% (a domestic-company promoter) or 10% (other promoters) on short-term gains, and 9.5% or 17.5% on long-term gains. For a listed company, a promoter is as defined in SEBI's Buy-Back Regulations; otherwise a Companies Act promoter or a holder of more than 10%. The corporate side of buybacks is in <a href=\"/learn/knowledge/ipo-and-capital-raising/share-buybacks\">Share Buybacks</a>.</p><h3>Gold, REITs and InvITs, and tax-free bonds</h3><p>Redeeming a Sovereign Gold Bond is not a transfer, and so is tax-free, only if an individual held it from original issue until maturity; the Finance Act, 2026 rule covers every Sovereign Gold Bond scheme. A bond bought on the exchange no longer qualifies on redemption. Converting gold into an Electronic Gold Receipt and back is not a transfer either. <a href=\"/learn/knowledge/financial-instruments/sovereign-gold-bonds-and-gold-routes\">Sovereign Gold Bonds and Exchange Gold Routes</a> covers the gold routes.</p><p>Business trust distributions keep their nature (section 223(1)). Schedule V serial 5 keeps a unit holder's distributed income outside total income except the proportion that is of the same nature as interest from a special purpose vehicle (SPV) or a REIT's rent from real estate it owns directly; those parts are taxable to the unit holder. As enacted, serial 5 also denied the exemption on the proportion of the nature of dividends from an SPV that had opted for section 200. The Taxation and Other Laws (Amendment) Act, 2026 omitted that clause, deemed from 1 April 2026, so from that date the SPV-dividend part of a distribution is not taxed in the unit holder's hands. The same Act set the surcharge on a domestic company taxed under section 200 or 201 at 25% where the company is such an SPV, against 10% for other such companies, also deemed from 1 April 2026. Other distributions reduce the unit's cost (section 72(4)); amounts above the issue price are taxed as a 'specified sum' under Income from other sources (section 92(2)(k)). The trust deducts TDS of 10%, with no threshold, on distributed income of the nature of SPV interest, SPV dividend and REIT rent (section 393(1) Table serial 4(ii)); section 393(4) removes it from the dividend part where the SPV has not opted for section 200. <a href=\"/learn/knowledge/alternative-investments/reits\">REITs in India</a> explains the trusts themselves.</p><p>Interest on notified Central Government bonds and on notified bonds of a local authority or State Pooled Finance Entity is excluded from total income (Schedule II serials 11 and 13): these are tax-free bonds. Schedule II serial 17 adds a third group: any income covered by section 10(15)(iii), 10(15)(iv)(c) to (h) or 10(36) of the Income-tax Act, 1961 stays outside total income, on the conditions that the 1961 Act set. Tax-free bond interest whose exemption rests on one of those 1961 clauses therefore stays exempt under the 2025 Act. FinLit has not read the 1961 text of those clauses from a primary source, so it does not list which bonds each covers. Under section 85, a long-term gain on land or a building is not charged to the extent it is invested within six months in a bond of the National Highways Authority of India or REC Limited (or another notified bond) issued on or after 1 April 2018 and redeemable after five years, up to ₹50,00,000 across the year of transfer and the next. Selling the bonds, converting them into money or borrowing against them within five years brings the exempted gain back as income.</p><h3>Home-loan interest</h3><p>For a self-occupied house, section 22(2) caps the deduction for home-loan interest at ₹2,00,000 where the house was bought or built with the loan, the purchase or construction was completed within five years from the end of the tax year in which the money was borrowed, and the lender certifies the interest; in any other case the cap is ₹30,000. Interest for the years before the house was bought or built (pre-construction interest) is claimed in five equal instalments under section 22(1)(c). Section 38 of the Finance Act, 2026 brought those instalments inside the same cap from 1 April 2026; before, the cap covered only the current interest under section 22(1)(b). The new regime allows neither deduction for a self-occupied house, and under it a house property loss cannot be set off against any other head; under the old regime such a loss can reduce other income by at most ₹2,00,000.</p><h3>Securities transaction tax on futures and options</h3><p>Section 159 of the Finance Act, 2026 raised STT on the sale of an option from 0.1% to 0.15% of the premium, on the sale of an exercised option from 0.125% to 0.15% of the intrinsic price, and on the sale of a future from 0.02% to 0.05% of the traded price. The Act's commencement clause, section 1(2)(a), brings sections 2 to 129, section 152(b) and section 156 into force on 1 April 2026; section 158 carries its own date of 1 May 2026, while section 159 is not named and carries no date. The Act's Gazette copy prints the President's assent on 30 March 2026, so section 159 applies from assent on that date: that is FinLit's reading of a provision with no stated start. The Notes on Clauses to the Finance Bill, 2026 gave 1 April 2026. FinLit has not read an exchange or CBDT document that fixes the day the higher rates were first collected. For F&O trades carried on as a business, the STT paid is deductible in computing business income (section 32(k)); the bar in section 72(3) applies only in computing capital gains.</p><h3>Changes announced, and what each does</h3><p>Seven of the eight entries in the table below are already in force. Five came from the Finance Bill, 2026, proposed on 1 February 2026: four took effect on 1 April 2026, and the STT increase applies from the Act's assent on 30 March 2026. The two 2026 amending instruments are deemed in force from 1 April 2026. The one still to come is the depository route: from 1 April 2027 a resident may also give the no-deduction declaration electronically to the depository that holds the units or securities, as an alternative to giving it to each payer. It applies where the income is from units, interest on securities or dividends held with that depository and, for securities, only where they are listed on a recognised stock exchange. It adds a way to file the declaration; it does not change who qualifies. No pending direct-tax bill was found on Parliament's bills list, and the 2027-2028 Budget has not been presented.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States draws its short-term line at one year against India's 12 months for listed equity, taxes most long-term gains at no more than 15%, and lets $3,000 of net capital loss reduce other income.",
+   "body_html": "<p>The US Internal Revenue Service treats an asset held for more than one year as long-term; one year or less is short-term. That is close to India's 12-month test for listed shares, but the US applies the one-year line to all capital assets, while India uses 24 months for most assets other than listed securities and equity fund units.</p><p>For taxable years beginning in 2025, the IRS says the rate on most net capital gain is no higher than 15% for most individuals. A 0% rate applies up to $48,350 of taxable income for a single filer, and 20% above $533,400. Net short-term gains are taxed as ordinary income. India instead uses one flat rate, 12.5%, for long-term gains whatever the income, with the exceptions described in the India part (a ceiling for land and buildings bought before 23 July 2024, and relief where other income is below the amount not chargeable to tax), with ₹1,25,000 a year free of tax for listed equity, and a flat 20% for short-term equity gains rather than the slab rate.</p><p>Losses work differently. In the US, net capital loss can reduce other income by up to $3,000 a year ($1,500 for married filing separately), and the rest is carried forward to later years. India allows no capital loss against any other head at all, but limits the carry-forward to eight tax years.</p><p>The US also has a wash-sale rule. A loss on stock or securities sold is disallowed if substantially identical securities are bought, or a contract or option to acquire them is obtained, within 30 days before or after the sale; the disallowed loss is added to the cost of the new purchase. FinLit found no general rule of that kind in the Income-tax Act, 2025. India's nearest provisions target dividend and bonus stripping (section 175(8) to (10)), described in the risks part.</p><p>FinLit has not verified the rules of other countries for this document. Nor has it verified treaty rates for non-residents; matters for non-residents are covered in <a href=\"/learn/knowledge/market-concepts/investing-in-india-as-an-nri\">Investing in India as an NRI</a>.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five dated changes shaped the rules in force: the 1 April 2023 debt-fund change, the 23 July 2024 rate reset, the 1 October 2024 buyback shift, the 1 April 2026 new Act, and higher F&O STT from 30 March 2026.",
+   "body_html": "<h3>1 April 2023: debt funds lose long-term treatment</h3><p>What happened: the Finance Act, 2023 inserted section 50AA into the 1961 Act, with effect from 1 April 2024. Gains on units of a Specified Mutual Fund bought on or after 1 April 2023, and on Market Linked Debentures, became short-term whatever the holding period. A Specified Mutual Fund then meant one with not more than 35% of its money in the equity shares of domestic companies.</p><p>Why it mattered: before the change, holding such units for the long-term period brought the gain under the long-term treatment. After it, the gain on new purchases is taxed at the slab rate.</p><p>What changed after: the Finance (No. 2) Act, 2024 redefined a Specified Mutual Fund, from 1 April 2026, as one with more than 65% in debt and money market instruments, and extended the rule to unlisted bonds and debentures transferred, redeemed or maturing on or after 23 July 2024. Section 76 of the 2025 Act carries both forward. The fund-by-fund effect is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><h3>23 July 2024: rates and holding periods reset</h3><p>What happened: for transfers on or after 23 July 2024, short-term gains on STT-paid equity rose from 15% to 20%. Long-term gains on listed equity rose from 10% to 12.5%, with the exempt amount raised to ₹1.25 lakh for the year. Other long-term gains moved from 20% with indexation to 12.5% without it. The 36-month holding period for most assets became 24 months, and the words that kept fund units out of the shorter listed-security test were removed.</p><p>Why: the Finance (No. 2) Act, 2024, assented on 16 August 2024, made these changes with effect from 23 July 2024. The Act's text gives no stated reason, and FinLit could not read the explanatory memorandum.</p><p>What changed after: the ₹1.25 lakh amount applies to the year's total across transfers before and after 23 July 2024. Because removing indexation could raise tax on old property, the 2025 Act keeps a ceiling for land or buildings bought before 23 July 2024 by resident individuals and HUFs: the tax cannot exceed 20% with indexed cost (section 197(3)).</p><h3>1 October 2024 to 1 April 2026: buybacks taxed as dividends, then as gains again</h3><p>What happened: from 1 October 2024 a company's payment for buying back its shares was a dividend in the shareholder's hands (section 2(22)(f) of the 1961 Act), and the sale value for capital gains was deemed nil (the proviso to section 46A), so the shares' cost became a capital loss. The 2025 Act as enacted kept the same treatment in sections 2(40)(f) and 69(2).</p><p>Why: the Finance (No. 2) Act, 2024 made the first change. The Finance Act, 2026 reversed it; its Notes on Clauses state the purpose as removing buyback consideration from the scope of dividend.</p><p>What changed after: for buybacks from tax year 2026-27, the shareholder computes an ordinary capital gain, and a promoter pays the additional tax of 2% or 10% on short-term gains and 9.5% or 17.5% on long-term gains. The 2024 rule had taxed the whole payment at the slab rate and left a loss that could only be used against capital gains. Under the 2026 rule only the profit over cost is taxed, at capital gains rates.</p><h3>1 April 2026: the Income-tax Act, 2025 replaces the 1961 Act</h3><p>What happened: the new Act came into force and replaced 'previous year' and 'assessment year' with one 'tax year'. The investment sections were renumbered: section 111A became 196, section 112 became 197, section 112A became 198 and section 50AA became 76.</p><p>Why: section 1(3) of the 2025 Act fixed the date, and section 536 repealed the 1961 Act with savings for what was already under way.</p><p>What changed after: the Finance Act, 2026 set rates for the first tax year under the new law. Losses brought forward under section 74 of the 1961 Act continue to be set off against capital gains for up to eight years from the year in which they were first computed (section 536(2)(n)). A loss carried from the old law is not lost in the switch.</p><h3>30 March 2026: STT on futures and options raised</h3><p>What happened: STT on the sale of an option rose from 0.1% to 0.15% of the premium; on the sale of an option that is exercised, from 0.125% to 0.15% of the intrinsic price; and on the sale of a future, from 0.02% to 0.05% of the traded price.</p><p>Why: clause 143 of the Finance Bill, 2026 proposed it, enacted as section 159 of the Finance Act, 2026. The Act's commencement clause brings sections 2 to 129 into force on 1 April 2026 and does not name section 159, so the increase applies from the Act's assent on 30 March 2026; the Notes on Clauses to the Bill gave 1 April 2026.</p><p>What changed after: STT is still not deductible in computing capital gains (section 72(3)). Where F&O that meets the specified-derivative conditions is carried on as a business, it remains non-speculative business income, and the STT paid on it is deductible in computing that income (section 32(k)). The impact part shows what the higher rates mean for one trade.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "The 2026 changes raised STT on a ₹10,00,000 futures sale from ₹200 to ₹500, 2.5 times; ended the interest deduction against dividends; and brought buyback money back under capital gains rates.",
+   "body_html": "<p>Traders in derivatives feel the STT change on every trade. Illustration (assumed figures): on a futures sale with a traded value of ₹10,00,000, STT at 0.05% is ₹500, against ₹200 at the old 0.02%, 2.5 times as much. On an option sale with a premium of ₹1,00,000, STT at 0.15% is ₹150, against ₹100 at 0.1%, 1.5 times. FinLit's calculation produced these figures. Where these trades are carried on as a business and taxed as business income, the STT paid is deductible in computing that income (section 32(k)), so the increase raises the cost of each trade but also reduces the taxable profit. Only in computing capital gains is STT not deductible (section 72(3)). STT on delivery trades in shares, on intraday trades and on fund redemptions was not part of this change, and FinLit has not verified those rates; trade costs are covered in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">Demat Accounts, Depositories and How a Share Trade Settles</a>.</p><p>Investors who borrowed to buy dividend shares or fund units lost a deduction. Until 31 March 2026 interest of up to 20% of the dividend or fund income could be set against it; from 1 April 2026 nothing can. The whole dividend is now slab-rate income.</p><p>Shareholders who tender shares in a buyback are taxed on the gain, at capital gains rates, instead of on the whole payment at the slab rate. For a promoter the extra tax of up to 17.5% on long-term gains narrows that difference.</p><p>Gold investors now face two paths. A Sovereign Gold Bond held from issue to maturity by the original individual subscriber is redeemed free of capital gains tax. One bought on the exchange and held to maturity is not, and its gain on redemption is taxed like other long-term gains.</p><p>For long-held listed shares the grandfathering rule still matters. In the metrics illustration it reduced the taxable gain from ₹1,75,000 to ₹25,000 and the tax from ₹21,875 to ₹3,125 on the same sale. For funds, the exit load a fund house charges on early redemption is separate from tax and is covered in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>; the tax side of fund redemptions is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risks are rules that differ by date and asset: an asset sold a day inside 12 months is short-term at 20%, and a capital loss not reported in a return filed on time under section 263(1) cannot be carried forward.",
+   "body_html": "<h3>Holding period mistakes</h3><p>Short-term and long-term are decided by date. A listed share sold on the last day of its twelfth month is still short-term, and first-in-first-out decides which lot was sold. An investor who thinks the newest lot was sold may get the period, and therefore the rate, wrong.</p><h3>Losing a loss</h3><p>A capital loss can be carried forward only if it was determined in a return filed under section 263(1) (section 121). A late return loses the right to carry the loss forward. Long-term losses can only ever meet long-term gains, so a long-term loss can expire unused after eight tax years if no long-term gain arrives.</p><h3>Stripping rules</h3><p>Section 175(8) to (10) disallows part of some losses. Where securities or units are bought within three months before the record date for a dividend or income, and sold within three months (securities) or nine months (units) after it, and the dividend or income is exempt, the loss is ignored up to the amount of that dividend or income. Bonus stripping is caught where three things happen together: securities or units are bought within three months before the record date, bonus securities or units are allotted on them without payment, and all or any of the original holding is sold within nine months after the record date while all or any of the bonus holding is kept. The loss on the original holding is then ignored and treated as the cost of the bonus securities or units still held.</p><h3>Tax-loss harvesting: what is and is not known</h3><p>Tax-loss harvesting is the practice of selling an investment that stands at a loss in order to book a capital loss that can be set off against gains under sections 108 and 111, sometimes repurchasing it later. FinLit found no provision in the Income-tax Act, 2025 that names the practice or sets a waiting period like the US wash-sale rule, and no primary source that says whether it is permitted. FinLit therefore does not state that it is allowed or not allowed. The rules that do apply are the set-off and carry-forward rules, first-in-first-out for demat holdings and the stripping rules above.</p><h3>Records and the 31 January 2018 price</h3><p>Grandfathering needs the highest quoted price on 31 January 2018 and proof of the original cost. Without them the cost can be hard to prove.</p><h3>Unverified items</h3><p>FinLit has not verified the following, so the document states none of them: Cost Inflation Index values, the names of return schedules, ITR forms for tax year 2026-27 under the new Act, treaty rates, TDS thresholds under the 1961 Act, STT on delivery, intraday and fund trades, and the text of any CBDT circular, notification or court judgment on these rules. The e-Filing portal's Latest News listing, read on 24 December 2026, names CBDT notifications under the Income-tax Rules, 2026 up to Notification No. 167/2026 of 14 December 2026; FinLit read the listing, not the notifications, and its first page names no Cost Inflation Index notification. The e-Filing portal's notes for assessment year 2026-27, which is still under the 1961 Act, say that a person with business income uses ITR-3 when not eligible for ITR-1, ITR-2 or ITR-4, and that ITR-4 is for a resident with total income up to ₹50 lakh whose business income is computed on a presumptive basis. They also say that ITR-1 and ITR-4 can carry long-term gains under section 112A only up to ₹1,25,000.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Watch the Union Budget for 2027-2028 and its Finance Bill, the depository declaration route due on 1 April 2027, and the ITR forms for tax year 2026-27, which set when and how the rules here change.",
+   "body_html": "<ul><li>The Finance Bill, 2027 and its Notes on Clauses, presented with the Union Budget for 2027-2028: rates for the next tax year and any change to sections 196 to 198, the ₹1,25,000 amount, STT or the loss rules.</li><li>The Finance Act, 2027 in the Gazette, and the commencement dates it gives each section.</li><li>Any bill amending the Income-tax Act, 2025 on Parliament's bills list; none was pending when FinLit last read it.</li><li>Income-tax Rules and CBDT notifications, including the Cost Inflation Index for each tax year, which matters for the land and building ceiling.</li><li>The start of the depository route for no-deduction declarations on 1 April 2027 (Finance Act, 2026 section 84(c)).</li><li>The ITR forms and their notes for tax year 2026-27 on the e-Filing portal: the first returns under the new Act.</li><li>The Gazette copy of Act No. 30 of 2025, to replace the Bill text used here.</li><li>The IRS capital gains pages each year, for the global comparison.</li></ul><p>None of these is a forecast. Each is a document or date whose release changes the facts this page rests on, and FinLit re-reads the Act and each Finance Act when it is published.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Listed shares held over 12 months are taxed at 12.5% on gains above ₹1,25,000 a year, capital losses carry forward for eight tax years, and dividends and interest are slab-rate income.",
+   "body_html": "<details class=\"kd-dd\"><summary>What are the current short-term and long-term capital-gains tax rates on shares?</summary><div><p>For listed shares sold through the exchange with STT: held for 12 months or less, the gain is short-term and taxed at 20% (section 196 of the Income-tax Act, 2025). Held longer, it is long-term and taxed at 12.5% on the part of the year's total long-term equity gains above ₹1,25,000 (section 198). These rates apply to transfers since 23 July 2024 and continue under the 2025 Act from tax year 2026-27. Surcharge on this tax is capped at 15% and the 4% cess is added. Unlisted shares use the 24-month test: long-term gains are taxed at 12.5% under section 197, and short-term gains at the slab rate.</p></div></details><details class=\"kd-dd\"><summary>How are dividends, interest and F&O profits taxed?</summary><div><p>Dividends and interest are added to income under 'Income from other sources' and taxed at the slab rate. Since 1 April 2026 no expense, including loan interest, can be deducted from dividends or fund income. A company deducts 10% TDS on dividends above ₹10,000 a year for an individual paid by bank. Banks, co-operative banks and post offices deduct TDS once interest crosses ₹50,000 (₹1,00,000 for senior citizens); on interest on securities the threshold is ₹10,000. Futures and options traded on an exchange under the specified-derivative conditions are not speculative transactions. Where such trading is carried on as a business, the profit is non-speculative business income taxed at the slab rate, and the STT paid is deductible in computing it (section 32(k)); FinLit has not verified a primary source that decides when an investor's F&O profit is business income rather than a capital gain. A non-speculative business loss carries forward for eight tax years, and a speculation loss for four.</p></div></details><details class=\"kd-dd\"><summary>How do I calculate tax on selling shares I bought in 2015 (grandfathering)?</summary><div><p>Shares bought on a recognised stock exchange before 1 February 2018 with STT paid on the purchase, and sold through the exchange with STT, use a special cost: the higher of the actual cost and the lower of (a) the highest price quoted on 31 January 2018 and (b) the sale price (section 90(7) and (8)). Gain is the sale value less that cost and less transfer expenses; STT is not deductible. The year's total long-term equity gains above ₹1,25,000 are taxed at 12.5%. In FinLit's illustration, 1,000 shares bought at ₹100, quoted at ₹250 on 31 January 2018 and sold at ₹400 give a gain of ₹1,50,000 and tax of ₹3,125, before surcharge and cess. The Cost Inflation Index is not used for listed shares. The rule depends on STT paid at purchase: section 198 requires STT on both the acquisition and the transfer of a share, unless the mode of purchase is notified as exempt.</p></div></details><details class=\"kd-dd\"><summary>Can I set off capital losses against gains, and how many years can I carry them forward?</summary><div><p>Yes, but only inside the capital gains head. A short-term loss can reduce short-term or long-term gains; a long-term loss can reduce only long-term gains (section 108(2)). No capital loss can reduce salary, interest, dividends or any other income (section 109(2)). Any loss left over is carried forward for up to eight tax years on the same rule (section 111), but only if the return was filed under section 263(1) (section 121). Capital losses brought from the 1961 Act carry on for up to eight years from the year in which they were first computed.</p></div></details><details class=\"kd-dd\"><summary>What is tax-loss harvesting, and is it allowed in India?</summary><div><p>Tax-loss harvesting means selling an investment that stands at a loss to book a capital loss that offsets gains under the set-off rules. The Income-tax Act, 2025 does not use the term, and FinLit found no primary source that says whether it is allowed. The Act has no general waiting period like the US 30-day wash-sale rule. It does disallow some losses: dividend stripping (securities or units bought within three months before a record date and sold within three months, for securities, or nine months, for units, after it, with an exempt dividend) and bonus stripping (securities or units bought within three months before the record date, a bonus allotted on them, and the original holding sold within nine months while the bonus holding is kept). For demat holdings the oldest lot is treated as sold first.</p></div></details><details class=\"kd-dd\"><summary>What are tax-free bonds and capital-gains bonds (Section 54EC)?</summary><div><p>Tax-free bonds are bonds whose interest is excluded from total income. The 2025 Act covers three groups: notified Central Government bonds (Schedule II serial 11); notified bonds of local authorities or State Pooled Finance Entities (serial 13); and any income covered by section 10(15)(iii), 10(15)(iv)(c) to (h) or 10(36) of the 1961 Act, which stays exempt on the 1961 conditions (serial 17), so tax-free bond interest exempt under those 1961 clauses stays exempt. FinLit has not read the 1961 text of those clauses, so it does not list the bonds they cover. Capital-gains bonds are covered by section 85 of the 2025 Act. Readers often know them by the 1961 Act's section 54EC, but FinLit has not confirmed from a primary source that section 85 is its exact successor. Under section 85, a long-term gain on land or a building is exempt to the extent it is invested within six months in NHAI or REC bonds (or other notified bonds) redeemable after five years, up to ₹50,00,000. In FinLit's illustration a ₹70,00,000 gain with ₹50,00,000 invested leaves ₹20,00,000 taxable at 12.5%, ₹2,50,000 before surcharge and cess. Selling, converting or borrowing against the bonds within five years reverses the exemption.</p></div></details><details class=\"kd-dd\"><summary>Rent or buy: how does tax change the cost of owning a home compared with renting over 10 years?</summary><div><p>This document covers only the tax side of that comparison. Under the old regime, home-loan interest on a self-occupied house is deductible up to ₹2,00,000 a year where the house was bought or built with the loan, completed within five years from the end of the tax year of borrowing, and the lender certifies the interest; in any other case the cap is ₹30,000 (section 22(2)). From 1 April 2026, section 38 of the Finance Act, 2026 brought pre-construction interest, claimed in five equal instalments, inside the same cap. Under the default new regime no home-loan interest on a self-occupied house is deductible at all. In FinLit's illustration, interest of ₹3,00,000 on a loan that meets the conditions leaves ₹1,00,000 above the old-regime cap, and under the new regime none of it is deductible. Under the old regime a loss from house property can reduce other income by at most ₹2,00,000 (section 109(1)(b)); under the new regime it cannot be set off against any other head (section 202(2)(b)(ii)). A house later sold at a long-term gain is taxed at 12.5%, with the 20%-with-indexation ceiling for one bought before 23 July 2024. Sections 86 and 85 give relief for reinvestment. The renter's side of the tax comparison, the tax treatment of rent paid, is not covered here. A full 10-year comparison also needs rents, prices and loan rates, which FinLit has not verified. It can be run as dated cash flows on the XIRR page.</p></div></details><details class=\"kd-dd\"><summary>How are REIT distributions taxed (interest, dividend, repayment of capital)?</summary><div><p>A REIT or InvIT distribution keeps the character it had in the trust. The interest it received from its special purpose vehicles, and a REIT's own rent, are taxable to the unit holder at the slab rate. The clause that made the unit holder taxable on dividends from a vehicle that had opted for section 200 was omitted, deemed from 1 April 2026, so the dividend part of a distribution is no longer taxed in the unit holder's hands. A repayment of capital is not taxed when received but reduces the cost of the units, and anything received above the issue price is taxed as a 'specified sum'. Residents bear 10% TDS, with no threshold, on the interest, rent and SPV-dividend parts, except that no TDS applies to the dividend part where the SPV has not opted for section 200. A sale of listed units on the exchange is taxed at 20% (short-term) or 12.5% above ₹1,25,000 (long-term).</p></div></details><details class=\"kd-dd\"><summary>Is a Sovereign Gold Bond still tax-free on redemption?</summary><div><p>Only for an individual who subscribed at the original issue and held the bond continuously until it matured. That is the rule from 1 April 2026, and it now covers every Sovereign Gold Bond scheme. A bond bought on the exchange, or sold before maturity, does not qualify, and its gain is taxed as a capital gain.</p></div></details><details class=\"kd-dd\"><summary>How are buybacks taxed now?</summary><div><p>For buybacks from 1 April 2026, the money received is no longer a dividend. The shareholder computes a capital gain: the buyback price less the cost, taxed at the usual short-term or long-term rate. A promoter pays additional tax of 2% or 10% on short-term gains and 9.5% or 17.5% on long-term gains. From 1 October 2024 to 31 March 2026 the whole payment was a dividend and the cost became a capital loss.</p></div></details><h3>Glossary</h3><ul><li><b>Capital gain</b>: the profit on transferring a capital asset: sale value less cost, improvement and transfer expenses.</li><li><b>Short-term capital asset</b>: an asset held for not more than 24 months, or not more than 12 months for listed securities and equity-oriented fund units.</li><li><b>Long-term capital asset</b>: any capital asset that is not short-term.</li><li><b>Tax year</b>: the twelve-month financial year starting on 1 April, the period for which income is taxed under the 2025 Act.</li><li><b>Grandfathering</b>: the rule that sets the cost of listed shares and equity fund units bought before 1 February 2018 by reference to their price on 31 January 2018.</li><li><b>Set-off</b>: reducing a gain by a loss of the same year, within the limits the Act sets.</li><li><b>Carry forward</b>: taking an unused loss into later tax years, up to eight for capital losses.</li><li><b>TDS</b>: tax deducted at source: tax the payer withholds and deposits before paying, credited against the recipient's final tax.</li><li><b>First-in-first-out</b>: the rule that the oldest demat holding is treated as sold first, for both cost and holding period.</li><li><b>Tax-loss harvesting</b>: selling an investment at a loss to book a capital loss that offsets gains.</li><li><b>Dividend stripping</b>: buying shortly before a record date and selling soon after to create a loss; the Act ignores such a loss up to the exempt dividend.</li><li><b>Bonus stripping</b>: buying securities or units within three months before a record date, receiving a bonus on them and selling the original holding within nine months while keeping the bonus; the Act ignores the loss and adds it to the cost of the bonus holding.</li><li><b>Speculative transaction</b>: a contract for shares or commodities settled other than by delivery, except a specified derivative transaction.</li><li><b>Long-term specified asset</b>: a bond under section 85, such as an NHAI or REC bond redeemable after five years, that shelters a gain on land or a building.</li><li><b>Surcharge</b>: an extra charge on tax for high incomes, capped at 15% on tax on dividends and special-rate capital gains.</li><li><b>Health and Education Cess</b>: 4% added to income-tax and surcharge.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on eleven primary sources read on 24 December 2026: the Income-tax Act, 2025 as passed by Parliament, three Finance Acts, the Finance Bill, 2026, two 2026 amending instruments, two e-Filing portal pages and two IRS pages.",
+   "body_html": "<p>FinLit built this document from primary sources only, all read on 24 December 2026. The Income-tax Act, 2025 was read from the text of the Income-tax Bill, 2025 (Bill No. 104 of 2025) as passed by both Houses of Parliament, hosted on sansad.in, whose cover records assent on 21 August 2025 as Act No. 30 of 2025. The official Gazette copy of the Act could not be loaded, so the passed Bill is the text cited; the Rajya Sabha passing date on its cover could not be read. The Finance Acts of 2023, 2024 and 2026, the Income-tax (Amendment) Ordinance, 2026 and the Taxation and Other Laws (Amendment) Act, 2026 were read from Gazette copies on India Code. The Finance Bill, 2026 was read for its Notes on Clauses, which gave 1 April 2026 for the STT increase; the Finance Act itself gives section 159 no date, so the document follows the Act and dates the increase from assent.</p><p>Every worked example was computed in FinLit's calculation from the cited rates, with assumed amounts that are labelled as assumptions; surcharge and cess are left out unless the text says otherwise. Not covered, because no primary source answered when read: the texts of CBDT circulars and notifications, including any Cost Inflation Index notification (the e-Filing portal's Latest News listing was read for what it names), the explanatory memorandum to the Finance Bill, court judgments, return schedule names, ITR forms under the new Act, treaty rates, 1961 Act TDS thresholds, STT on cash-market and fund trades, and 1961 Act equivalents other than those named in the India part. Fund-specific rules are left to <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "Parliament of India (Lok Sabha; bill text hosted on sansad.in)",
+   "document": "The Income-tax Bill, 2025 (Bill No. 104 of 2025) as passed by the Houses of Parliament; cover prints 'Assented to on 21 Aug 2025, Act No. 30 of 2025' (the Income-tax Act, 2025)",
+   "section": "s.1(3); s.2(40), 2(67), 2(68), 2(101), 2(102); s.3; s.22(1)-(2), (5); s.32(k); s.66(31), 66(33); s.67(7); s.69; s.70(1)(x),(y); s.72; s.76; s.85; s.90(7)-(8); s.92(2); s.93; s.108-115, 121; s.156(2)-(3); s.175; s.196-198; s.202; s.207; s.223; s.393(1),(2),(4) (Table Sl.5),(6); s.536(2)(m),(n); Schedule II Sl.11-13, 17; Schedule V Sl.3-5",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary, Part II Section 1, No. 9; hosted on India Code)",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "s.1(2); s.3(1),(3),(4),(15); s.35, 36, 38, 42, 43, 44, 84, 158, 159; First Schedule Part I-B Paragraphs A and F; Part II (rates for deduction of tax at source)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "Parliament of India (Lok Sabha; bill text hosted on sansad.in)",
+   "document": "The Finance Bill, 2026 (Bill No. 3 of 2026) as introduced in Lok Sabha, with Notes on Clauses",
+   "section": "Notes on Clauses: clause 27 (s.2(40)), clause 30 (s.22), clause 28 (s.7), clause 34 (s.69), clause 35 (s.70), clause 36 (s.93), clause 143 (STT, s.98 of Finance (No. 2) Act, 2004)",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/English_FinanceBill21202610322PM.pdf?source=legislation",
+   "published": "2026-02-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary, Part II Section 1, No. 18; hosted on India Code)",
+   "document": "The Finance (No. 2) Act, 2024 (No. 15 of 2024)",
+   "section": "s.3 (amendment of s.2(22) and s.2(42A) of the 1961 Act); s.18 (s.46A); s.20 (s.48); s.21 (s.50AA); s.29 (s.111A); s.30 (s.112); s.31 (s.112A)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/556bf6b5-ea49-42db-a2e5-4f1a4c3c6b35/content",
+   "published": "2024-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary; hosted on India Code)",
+   "document": "The Finance Act, 2023 (No. 8 of 2023)",
+   "section": "s.24 (insertion of s.50AA in the 1961 Act)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/9a2b3b97-508f-4ad7-a914-f81495020220/content",
+   "published": "2023-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary, Part II Section 1, No. 21; hosted on India Code)",
+   "document": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026)",
+   "section": "s.1(2); s.2 (Schedule IV Sl. 13D, 13E)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/0cc736fe-55a6-460c-b8ed-a9dd6931d155/content",
+   "published": "2026-06-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary; hosted on India Code)",
+   "document": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "s.1(2); s.4 (Schedule IV Sl. 13D, 13E); s.5 (Schedule V Sl. 5); s.6 (Finance Act, 2026 s.3(4)(b), 3(12)(b) Sl.9, 9A); s.7 (repeal of Ordinance 2 of 2026)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content",
+   "published": "2026-08-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "Income Tax Department (e-Filing portal, incometax.gov.in)",
+   "document": "Returns and Forms Applicable for Senior citizens and super senior citizens for AY 2026-27",
+   "section": "ITR-1, ITR-2, ITR-3, ITR-4 applicability (ITR-4: presumptive business income); surcharge note; 'Page Last Reviewed or Updated: 29-May-2026'",
+   "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2",
+   "published": "2026-05-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "US Internal Revenue Service",
+   "document": "Topic no. 409, Capital gains and losses",
+   "section": "holding period; capital gains tax rates; limit on deduction and carryover of losses; 'Page Last Reviewed or Updated: 09-Nov-2026'",
+   "url": "https://www.irs.gov/taxtopics/tc409",
+   "published": "2026-11-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "US Internal Revenue Service",
+   "document": "Publication 550 (2025), Investment Income and Expenses (For use in preparing 2025 Returns)",
+   "section": "Chapter 4, Wash Sales; 'Page Last Reviewed or Updated: 30-Apr-2026'",
+   "url": "https://www.irs.gov/publications/p550",
+   "published": "2026-04-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "worked examples in the how, metrics, india and impact sections",
+   "url": "https://finlitventures.com/learn/knowledge/market-concepts/taxing-your-investments",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "Income Tax Department (e-Filing portal, incometax.gov.in)",
+   "document": "Latest News (listing of CBDT notifications and announcements)",
+   "section": "first page of the listing; latest entries dated 15-Dec-2026 and 16-Dec-2026; no publication date printed for the page itself",
+   "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+   "published": "2026-12-16",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The Income-tax Act, 2025 'shall come into force on the 1st April, 2026' (save as otherwise provided).",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.1(3), printed p.1 of Act text",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f2",
+   "text": "The cover of Bill No. 104 of 2025 prints 'As passed by the Houses of Parliament - Lok Sabha on 11th August, 2025', 'Assented to on 21 Aug 2025' and 'Act No. 30 of 2025'.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "cover page",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f3",
+   "text": "'Tax year' means 'the twelve months period of the financial year commencing on the 1st April'; for a business or source newly set up, the tax year runs from the date of set-up or of the source coming into existence and ends with that financial year.",
+   "value": 12,
+   "unit": "months",
+   "source": "s1",
+   "locator": "s.3(1)-(2), p.24",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f4",
+   "text": "The Income-tax Act, 1961 is repealed by section 536(1) of the Income-tax Act, 2025.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.536(1), p.491",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f5",
+   "text": "The Finance Act, 2026 charges income-tax 'for the tax year commencing on the 1st day of April, 2026' under the Income-tax Act, 2025 at the rates in Part I-B of the First Schedule, increased by surcharge; for the assessment year commencing 1 April 2026 it charges tax under the Income-tax Act, 1961 at the rates in Part I-A.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "s.2(1) and s.3(1), pp.2 and 9",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f6",
+   "text": "The Finance Act, 2026 received Presidential assent on 30 March 2026; its sections 2 to 129 come into force on 1 April 2026.",
+   "value": null,
+   "unit": "date",
+   "source": "s2",
+   "locator": "Gazette No. 9 of 30 March 2026, preamble ('received the assent of the President on the 30th March, 2026'); s.1(2)(a), Gazette p.1",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f7",
+   "text": "A 'short-term capital asset' is a capital asset held for 'not more than twenty-four months' immediately preceding the date of its transfer.",
+   "value": 24,
+   "unit": "months",
+   "source": "s1",
+   "locator": "s.2(101)(a), p.20",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f8",
+   "text": "For a security listed on a recognised stock exchange in India, a unit of the Unit Trust of India, a unit of an equity-oriented fund or a zero-coupon bond, 'twelve months' is substituted for 'twenty-four months' in the short-term test.",
+   "value": 12,
+   "unit": "months",
+   "source": "s1",
+   "locator": "s.2(101)(b), p.20",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f9",
+   "text": "A 'long-term capital asset' means a capital asset which is not a short-term capital asset; 'long-term capital gain' and 'short-term capital gain' mean gains from the transfer of such assets.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.2(67), 2(68), 2(102), pp.17 and 21",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f10",
+   "text": "For securities held in a depository, the cost of acquisition and the period of holding are determined on the 'first-in-first-out method'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.67(7)(c), p.105",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f11",
+   "text": "The Finance (No. 2) Act, 2024 substituted 'twenty-four months' for 'thirty-six months' in section 2(42A) of the 1961 Act with effect from 23 July 2024, and omitted the words '(other than a unit)' from its first proviso.",
+   "value": 24,
+   "unit": "months",
+   "source": "s4",
+   "locator": "s.3(b), Gazette p.17",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f12",
+   "text": "Short-term capital gains on an equity share, a unit of an equity-oriented fund or a unit of a business trust, where the sale is chargeable to securities transaction tax, are taxed 'at the rate of 20%'.",
+   "value": 20,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.196(1)(i), pp.220-221",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f13",
+   "text": "Long-term capital gains on an equity share (STT paid on acquisition and transfer) or a unit of an equity-oriented fund or business trust (STT paid on transfer) are taxed on gains 'exceeding ₹ 125000 at the rate of 12.5%'.",
+   "value": 125000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.198(1)-(2), p.222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f14",
+   "text": "Section 198 rate on long-term capital gains on listed equity, equity-oriented fund units and business trust units above the exemption limit.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.198(2)(a), p.222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f15",
+   "text": "The STT condition in sections 196 and 198 does not apply to transactions on a recognised stock exchange in an International Financial Services Centre where consideration is in foreign currency; the Central Government may notify modes of acquisition to which the STT-on-acquisition condition (s.198(1)(c)(i)) does not apply.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.196(3); s.198(4)-(5), pp.221-222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f16",
+   "text": "Where total income includes section 198 long-term capital gains, the rebate under section 156 is allowed from the income-tax on total income as reduced by the tax payable on such capital gains; Chapter VIII deductions are allowed from gross total income as reduced by section 196 and 198 gains. Separately, s.156(3): 'The deduction under sub-section (2), shall not exceed income-tax payable as per the rates provided in section 202(1).'",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.196(4); s.198(6)-(7), pp.221-223; s.156(3), p.186",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f17",
+   "text": "For resident individuals and HUFs whose other income is below the maximum amount not chargeable to tax, section 196, 197 and 198 gains are reduced by the shortfall before the special rate is applied.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.196(2); s.197(2); s.198(3), pp.221-223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f18",
+   "text": "An 'equity oriented fund' is a mutual fund scheme (Schedule VII Sl. 20 or 21) or a ULIP scheme of an insurer (not exempt under Schedule II Sl. 2) that invests at least 65% of total proceeds in equity shares of domestic listed companies; a fund investing in units of another exchange-traded fund qualifies if it invests at least 90% in that fund and that fund invests at least 90% in such equity shares; percentages are computed on the annual average of monthly averages of opening and closing figures.",
+   "value": 65,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.198(8), p.223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f19",
+   "text": "Finance (No. 2) Act, 2024: short-term capital gains under section 111A of the 1961 Act taxed at 'fifteen per cent. for any transfer which takes place before the 23rd day of July, 2024' and 'twenty per cent. for any transfer which takes place on or after the 23rd day of July, 2024'.",
+   "value": 20,
+   "unit": "%",
+   "source": "s4",
+   "locator": "s.29, Gazette p.26",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f20",
+   "text": "Finance (No. 2) Act, 2024: section 112A of the 1961 Act taxed long-term capital gains 'exceeding one lakh twenty-five thousand rupees' at ten per cent. for transfers before 23 July 2024 and twelve and one-half per cent. for transfers on or after 23 July 2024, with the ₹1.25 lakh limit applying on the aggregate of both.",
+   "value": 125000,
+   "unit": "₹",
+   "source": "s4",
+   "locator": "s.31, Gazette pp.27-28",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f21",
+   "text": "Finance (No. 2) Act, 2024: section 112 of the 1961 Act taxed other long-term capital gains of resident individuals/HUFs at twenty per cent. for transfers before 23 July 2024 and twelve and one-half per cent. for transfers on or after 23 July 2024.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s4",
+   "locator": "s.30, Gazette p.26",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f22",
+   "text": "Long-term capital gains (other than those under section 198) are taxed 'at the rate of 12.5%' under section 197(1)(b).",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.197(1)(b), p.221",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f23",
+   "text": "For land or building acquired before 23 July 2024 and transferred by a resident individual or HUF, tax under section 197 is capped: the excess of tax at 12.5% (without indexation) over tax at 20% computed with indexed cost of acquisition and improvement is ignored (E = A - B).",
+   "value": 20,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.197(3), pp.221-222",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f24",
+   "text": "Indexed cost is used only 'for the purposes of item B of the formula in section 197(3)'; the Cost Inflation Index is notified having regard to 75% of the average rise in the Consumer Price Index (urban) for the preceding tax year; indexation runs from the first year held or the year beginning 1 April 2001, whichever is later.",
+   "value": 75,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.72(2), 72(8), pp.117-118",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f25",
+   "text": "Finance (No. 2) Act, 2024 inserted in the second proviso to section 48 of the 1961 Act the words '(which takes place before the 23rd day of July, 2024)' for long-term capital gains with indexation, with effect from 23 July 2024.",
+   "value": null,
+   "unit": "date",
+   "source": "s4",
+   "locator": "s.20, Gazette p.23",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f26",
+   "text": "No deduction is allowed in computing capital gains for securities transaction tax paid, or for interest claimed as a deduction under section 22(1)(b) or Chapter VIII.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.72(3), p.117",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f27",
+   "text": "For non-residents, long-term capital gains on unlisted securities or shares of a company not substantially held by the public are computed without the foreign-currency conversion in section 72(6); for other shares/debentures of an Indian company (other than section 198 equity shares), gains of a non-resident are computed in the foreign currency used to buy them and reconverted.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.197(4); s.72(6), pp.118 and 222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f28",
+   "text": "Grandfathering: for a long-term equity share, equity-oriented fund unit or business trust unit referred to in section 198 'acquired before the 1st February, 2018', cost of acquisition is the higher of (a) actual cost and (b) the lower of fair market value and full value of consideration.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.90(7), p.135",
+   "as_of": "2018-01-31"
+  },
+  {
+   "id": "f29",
+   "text": "Fair market value for grandfathering: for an asset listed on 31 January 2018, 'the highest price of the capital asset quoted on such exchange on that date' (or on the last earlier trading date if not traded); for an unlisted unit, its net asset value on 31 January 2018; for certain shares unlisted on that date, cost indexed to the Cost Inflation Index for tax year 2017-18.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.90(8)(b), p.136",
+   "as_of": "2018-01-31"
+  },
+  {
+   "id": "f30",
+   "text": "For assets that became the property of the assessee before 1 April 2001, cost of acquisition may, at the assessee's option, be the fair market value on 1 April 2001; for land or building that value cannot exceed the stamp duty value on 1 April 2001.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.90(9)(a), 90(10), p.137",
+   "as_of": "2001-04-01"
+  },
+  {
+   "id": "f31",
+   "text": "Gains on transfer, redemption or maturity of 'a unit of a Specified Mutual Fund acquired on or after the 1st April, 2023 or a Market Linked Debenture' are treated as short-term capital gains irrespective of the holding period.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.76(1)-(2)(a), p.123",
+   "as_of": "2023-04-01"
+  },
+  {
+   "id": "f32",
+   "text": "Gains on 'an unlisted bond or an unlisted debenture which is transferred or redeemed or matures on or after the 23rd July, 2024' are treated as short-term capital gains.",
+   "value": null,
+   "unit": "date",
+   "source": "s1",
+   "locator": "s.76(2)(b), p.123",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f33",
+   "text": "Under section 76, short-term capital gain X = A - B - C (consideration less cost less transfer expenditure); no deduction is allowed for securities transaction tax.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.76(3)-(4), pp.123-124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f34",
+   "text": "A 'Specified Mutual Fund' is a mutual fund that 'invests more than 65% of its total proceeds in debt and money market instruments' or a fund that invests 65% or more of its total proceeds in units of such a fund, measured on the annual average of daily closing figures.",
+   "value": 65,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.76(5)(b), p.124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f35",
+   "text": "A 'Market Linked Debenture' is a security with an underlying principal component in the form of a debt security whose returns are linked to market returns on other securities or indices, including any security SEBI classifies or regulates as such.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.76(5)(a), p.124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f36",
+   "text": "Finance Act, 2023 inserted section 50AA in the 1961 Act with effect from 1 April 2024, treating gains on units of a Specified Mutual Fund 'acquired on or after the 1st day of April, 2023' or a Market Linked Debenture as short-term capital gains; it then defined a Specified Mutual Fund as one where 'not more than thirty five per cent. of its total proceeds is invested in the equity shares of domestic companies'.",
+   "value": 35,
+   "unit": "%",
+   "source": "s5",
+   "locator": "s.24, Gazette p.27",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f37",
+   "text": "Finance (No. 2) Act, 2024 substituted the Specified Mutual Fund definition in section 50AA of the 1961 Act, with effect from 1 April 2026, by the 'more than sixty-five per cent. ... in debt and money market instruments' test, and extended section 50AA to unlisted bonds and debentures transferred, redeemed or maturing on or after 23 July 2024.",
+   "value": 65,
+   "unit": "%",
+   "source": "s4",
+   "locator": "s.21, Gazette pp.23-24",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f38",
+   "text": "As enacted, section 70(1)(x) excluded from 'transfer' the redemption 'of Sovereign Gold Bond issued by the Reserve Bank of India under the Sovereign Gold Bond Scheme, 2015 ... by an individual'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.70(1)(x), p.111",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f39",
+   "text": "Finance Act, 2026 substituted section 70(1)(x): redemption of a Sovereign Gold Bond under the 2015 Scheme 'or any subsequent Sovereign Gold Bond Scheme' is not a transfer only 'if held by an individual from the date of original issue till maturity'.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "s.43, Gazette p.43",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f40",
+   "text": "Notes on Clauses: the SGB amendment applies the exemption only to bonds 'subscribed to by an individual at the time of original issue and are held continuously by such individual until redemption upon maturity', and takes effect from 1 April 2026 for tax year 2026-2027 onward.",
+   "value": null,
+   "unit": "date",
+   "source": "s3",
+   "locator": "Notes on Clauses, clause 35, pp.181-182",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f41",
+   "text": "Conversion of gold into an Electronic Gold Receipt issued by a Vault Manager, or of an Electronic Gold Receipt into gold, is not regarded as a transfer; the holding period of the gold counts toward the receipt and vice versa.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.70(1)(y); s.2(101)(c)(B)(XI)-(XII), pp.21 and 111",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f42",
+   "text": "Interest on Gold Deposit Bonds under the Gold Deposit Scheme, 1999 or deposit certificates under the Gold Monetisation Scheme, 2015 notified by the Central Government is not included in total income (condition column: 'Nil').",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule II Sl.12, p.502",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f43",
+   "text": "A 'business trust' means a trust registered as an Infrastructure Investment Trust or a Real Estate Investment Trust under the SEBI regulations of 2014.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.2(21), p.5",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f44",
+   "text": "Income distributed by a business trust to unit holders 'shall be deemed to be of the same nature and in the same proportion in the hands of the unit holder as it had been received by, or accrued to, the business trust'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.223(1), p.254",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f45",
+   "text": "A business trust's interest and dividend received from a special purpose vehicle (Schedule V Sl.3) and a REIT's income from renting real estate it owns directly (Sl.4) are not included in the trust's income; Schedule V Sl.5 denies exemption to unit holders on the proportion of distributed income of the same nature as SPV interest, SPV dividend where the SPV opted for section 200, and REIT rental income.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule V Sl.3-5, pp.520-521",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f46",
+   "text": "A 'specified sum' received by a unit holder from a business trust (distributions not of Schedule V Sl.3/4 nature and not taxed under s.223(2), in excess of the unit's issue price and amounts already taxed) is taxed as 'Income from other sources': specified sum = A - B - C, deemed zero if negative.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.92(2)(k), pp.138-139",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f47",
+   "text": "Amounts received from a business trust that are neither Schedule V Sl.3/4 income nor taxable under s.92(2)(k) or 223(2) are reduced from the cost of acquisition of the unit.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.72(4), p.117",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f48",
+   "text": "Taxation and Other Laws (Amendment) Act, 2026 omitted clause (b) of column D of Schedule V Sl.5 (the SPV-dividend carve-out where the SPV opted for section 200), deemed in force from 1 April 2026.",
+   "value": null,
+   "unit": "date",
+   "source": "s7",
+   "locator": "s.1(2); s.5, Gazette p.6",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f49",
+   "text": "TDS on distributed income of a business trust (Schedule V Sl.3 and 4 nature) paid to a resident unitholder: 10%, threshold 'Nil'.",
+   "value": 10,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.4(ii), p.400",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f50",
+   "text": "'Dividend' as enacted included '(f) any payment by a company on purchase of its own shares from a shareholder as per section 68 of the Companies Act, 2013'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.2(40)(f), p.11",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f51",
+   "text": "Any dividend is chargeable under the head 'Income from other sources'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.92(2)(a), p.138",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f52",
+   "text": "As enacted, the only deduction against dividend income (other than buyback dividend) or income from mutual fund units was interest expense 'limited to 20% of such income'; no deduction was allowed against buyback dividends.",
+   "value": 20,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.93(2), p.142",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f53",
+   "text": "Finance Act, 2026 substituted section 93(2): in respect of any dividend income or income from units of a mutual fund (Schedule VII Sl.20 or 21) or of the UTI specified company, 'no deduction shall be allowed'.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "s.44(b), Gazette p.43",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f54",
+   "text": "TDS on dividend (including on domestic preference shares) declared by a domestic company to a resident: rate 10%, threshold printed in the Table as 'Nil'; tax is deducted before distribution or payment.",
+   "value": 10,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.7, p.402",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f55",
+   "text": "No TDS on dividend to an individual shareholder if the dividend is paid by a mode other than cash and the aggregate dividend paid or likely to be paid in the tax year 'does not exceed ₹10,000'.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.393(4) Table Sl.10(f), p.414",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f56",
+   "text": "A resident individual may furnish a declaration for no TDS on dividends, units income and interest if tax on estimated total income is nil; for persons other than resident individuals aged 60 or more, this does not apply where the aggregate such income exceeds the maximum amount not chargeable to tax.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.393(6) Table and Note, p.416",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f57",
+   "text": "Finance Act, 2026 inserts s.393(6)(b) with effect from 1 April 2027: the no-deduction declaration may also be furnished electronically to a depository where the income is from units, interest on securities or dividends (s.393(1) Table 4(i), 5(i) or 7) and the units or listed securities are held with that depository.",
+   "value": null,
+   "unit": "date",
+   "source": "s2",
+   "locator": "s.84(c), Gazette p.56",
+   "as_of": "2027-04-01"
+  },
+  {
+   "id": "f58",
+   "text": "Non-residents (not companies) and foreign companies: dividend (other than from an IFSC unit) is taxed at 20%; dividend received from a unit in an International Financial Services Centre at 10%; income from mutual fund units purchased in foreign currency at 20%.",
+   "value": 20,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.207(1) Table Sl.1, 2, 7, p.242",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f59",
+   "text": "Rates in force for TDS from a non-resident Indian: dividend under s.207(1) Sl.2 at 10%; other dividend at 20%; 'any investment income' at 20%; 'the whole of the other income' at 30%.",
+   "value": 20,
+   "unit": "%",
+   "source": "s2",
+   "locator": "First Schedule Part II, item 1(b)(i), Gazette pp.89-90",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f60",
+   "text": "Interest on securities is chargeable under 'Income from other sources' if not chargeable as business income; income of every kind not excluded and not chargeable under another head is chargeable under that head.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.92(1), 92(2)(e), pp.137-138",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f61",
+   "text": "TDS on interest on securities paid to a resident: 'Rates in force', threshold ₹10,000.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.5(i), p.400",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f62",
+   "text": "TDS on interest other than interest on securities paid by a banking company, a co-operative bank or a post office (notified deposit scheme): 'Rates in force'; threshold '₹ 1,00,000 in the case of a senior citizen' and '₹ 50,000 in case of person other than senior citizen'.",
+   "value": 50000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.5(ii), p.400",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f63",
+   "text": "TDS on interest other than interest on securities paid by other specified persons: 'Rates in force', threshold ₹10,000.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.5(iii), p.401",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f64",
+   "text": "Rates in force for TDS from a resident person other than a company: interest other than 'Interest on securities' 10%; interest on listed debentures, local authority/statutory corporation debentures and Central or State Government securities 10%.",
+   "value": 10,
+   "unit": "%",
+   "source": "s2",
+   "locator": "First Schedule Part II, item 1(a)(i) and (vi), Gazette pp.88-89",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f65",
+   "text": "No TDS on interest on National Development Bonds, notified debentures, or 'any security of the Central Government or a State Government', other than 8% Savings (Taxable) Bonds, 2003, 7.75% Savings (Taxable) Bonds, 2018, Floating Rate Savings Bonds, 2020 (Taxable) or other notified securities.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.393(4) Table Sl.6(a), p.411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f66",
+   "text": "A 'senior citizen' means an individual resident in India aged sixty years or more at any time during the relevant tax year.",
+   "value": 60,
+   "unit": "years",
+   "source": "s1",
+   "locator": "s.2(100), p.20",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f67",
+   "text": "Income by way of interest, premium on redemption or other payment on securities, bonds, annuity certificates, savings certificates, other certificates issued by the Central Government and deposits, notified by the Central Government subject to conditions and limits, is not included in total income.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule II Sl.11, p.501",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f68",
+   "text": "Interest on bonds issued by a local authority or a State Pooled Finance Entity is not included in total income, as specified by Central Government notification.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule II Sl.13, p.502",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f69",
+   "text": "Income-tax (Amendment) Ordinance, 2026 (deemed in force from 1 April 2026) and then the Taxation and Other Laws (Amendment) Act, 2026 inserted Schedule IV Sl.13D and 13E: interest on a Government security, and capital gains on its sale, exchange or transfer, are exempt for a Foreign Institutional Investor and for the Bank for International Settlements, subject to furnishing prescribed information.",
+   "value": null,
+   "unit": null,
+   "source": "s7",
+   "locator": "s.4(c), Gazette pp.3-4; Ordinance s.2",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f70",
+   "text": "The Taxation and Other Laws (Amendment) Act, 2026 repealed the Income-tax (Amendment) Ordinance, 2026, saving actions taken under it; the Act is deemed in force from 1 April 2026 (save as otherwise provided).",
+   "value": null,
+   "unit": "date",
+   "source": "s7",
+   "locator": "s.1(2), s.7, Gazette pp.1 and 7",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f71",
+   "text": "The Income-tax (Amendment) Ordinance, 2026 was promulgated by the President and published on 5 June 2026; it 'shall be deemed to have come into force on the 1st day of April, 2026'.",
+   "value": null,
+   "unit": "date",
+   "source": "s6",
+   "locator": "s.1(2), Gazette p.2",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f72",
+   "text": "Long-term capital gains from transfer of land or building are not charged to the extent invested within six months in a 'long-term specified asset'; investment from one or more original assets is capped at 'fifty lakh rupees' in a tax year and across the year of transfer and the next tax year.",
+   "value": 5000000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.85(1)-(2), p.129",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f73",
+   "text": "If the long-term specified asset is transferred or converted into money within five years, the exempted gain becomes long-term capital gain of that year; a loan or advance on its security is deemed a conversion.",
+   "value": 5,
+   "unit": "years",
+   "source": "s1",
+   "locator": "s.85(3)-(4), pp.129-130",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f74",
+   "text": "'Long-term specified asset' means a bond 'redeemable after five years and issued on after the 1st April 2018' by the National Highways Authority of India or the Rural Electrification Corporation Limited, or any other bond notified for the section.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.85(6), p.130",
+   "as_of": "2018-04-01"
+  },
+  {
+   "id": "f75",
+   "text": "Section 86 applies to an individual or HUF with long-term capital gains on an asset other than a residential house who buys one residential house in India within one year before or two years after the transfer, or builds one within three years: if the net consideration exceeds the cost of the new house, the gain is not charged in the proportion that the cost of the new house bears to the net consideration; otherwise no gain is charged; further conditions apply.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.86(1)(a)-(b), (i)-(ii), pp.130-131",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f76",
+   "text": "As enacted, section 69(1) deems the difference between cost and consideration on a company's purchase of its own shares or specified securities to be capital gains, and section 69(2) deemed the value of consideration nil where it was of the nature in section 2(40)(f) (buyback dividend).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.69(1)-(2), p.109",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f77",
+   "text": "Finance (No. 2) Act, 2024 inserted section 2(22)(f) in the 1961 Act with effect from 1 October 2024: dividend includes 'any payment by a company on purchase of its own shares from a shareholder in accordance with the provisions of section 68 of the Companies Act, 2013'.",
+   "value": null,
+   "unit": "date",
+   "source": "s4",
+   "locator": "s.3(a), Gazette p.17",
+   "as_of": "2024-10-01"
+  },
+  {
+   "id": "f78",
+   "text": "Finance (No. 2) Act, 2024 inserted a proviso to section 46A of the 1961 Act: for a buy-back on or after 1 October 2024, the value of consideration received by the shareholder 'shall be deemed to be nil' for capital gains.",
+   "value": null,
+   "unit": "date",
+   "source": "s4",
+   "locator": "s.18, Gazette p.22",
+   "as_of": "2024-10-01"
+  },
+  {
+   "id": "f79",
+   "text": "Finance Act, 2026 omitted sub-clause (f) of section 2(40) (buyback payments as dividend) from 1 April 2026; the Notes on Clauses describe the purpose as 'to exclude consideration received on buyback of shares from the scope of dividend'.",
+   "value": null,
+   "unit": "date",
+   "source": "s2",
+   "locator": "s.35(b)(A), Gazette p.41; s3 Notes on Clauses clause 27, p.178",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f80",
+   "text": "Finance Act, 2026 substituted section 69(2): where a company buys back under section 68 of the Companies Act, 2013 and the holder is a promoter, tax on the capital gains is the normal tax plus additional income-tax: on short-term gains under section 196, 2% (promoter a domestic company) or 10% (other promoter); on long-term gains under section 197 or 198, 9.5% or 17.5%.",
+   "value": 9.5,
+   "unit": "%",
+   "source": "s2",
+   "locator": "s.42, Gazette p.42",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f81",
+   "text": "For the buyback additional tax, 'promoter' means, for a listed company, a promoter under regulation 2(k) of the SEBI (Buy-Back of Securities) Regulations, 2018; otherwise a promoter under section 2(69) of the Companies Act, 2013 or a person holding directly or indirectly more than 10% of the shareholding.",
+   "value": 10,
+   "unit": "%",
+   "source": "s2",
+   "locator": "s.42 (new s.69(3)), Gazette p.42",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f82",
+   "text": "Notes on Clauses: the section 69 buyback amendments take effect from 1 April 2026 and apply to tax year 2026-2027 and subsequent years.",
+   "value": null,
+   "unit": "date",
+   "source": "s3",
+   "locator": "Notes on Clauses, clause 34, p.181",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f83",
+   "text": "A short-term capital loss is set off against income from any other capital asset of the year; a long-term capital loss only against income from another long-term capital asset.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.108(2), p.147",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f84",
+   "text": "Loss under the head 'Capital gains' shall not be set off against income under any other head.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.109(2), p.148",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f85",
+   "text": "Loss under 'Income from house property' may be set off against other heads only 'to the extent of ₹ 200000'; business loss may not be set off against 'Salaries'.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.109(1)(a)-(b), p.148",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f86",
+   "text": "Unabsorbed capital losses are carried forward: short-term losses against any capital gains, long-term losses only against long-term capital gains; 'No loss shall be carried forward under this section for more than eight tax years immediately succeeding the tax year for which the loss was first computed.'",
+   "value": 8,
+   "unit": "tax years",
+   "source": "s1",
+   "locator": "s.111(1)-(2), p.148",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f87",
+   "text": "Non-speculative business loss not set off may be carried forward against business profits for not more than eight tax years.",
+   "value": 8,
+   "unit": "tax years",
+   "source": "s1",
+   "locator": "s.112(1)-(2), pp.148-149",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f88",
+   "text": "Loss from a speculation business is set off only against profits of another speculation business and carried forward for not more than four tax years.",
+   "value": 4,
+   "unit": "tax years",
+   "source": "s1",
+   "locator": "s.113(1)-(3), p.149",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f89",
+   "text": "No loss not determined in pursuance of a return filed under section 263(1) shall be carried forward and set off under sections 111(1), 112(1), 113(2), 114(2) or 115(2).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.121, p.158",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f90",
+   "text": "Capital losses brought forward under section 74 of the repealed 1961 Act from tax years beginning before 1 April 2026 are carried forward and set off against capital gains under the 2025 Act 'upto eight financial years immediately succeeding the financial year in which such loss was first computed'; house property, business, speculation, specified business and race-horse losses carry over under 1961 sections 71B, 72, 73, 73A and 74A.",
+   "value": 8,
+   "unit": "financial years",
+   "source": "s1",
+   "locator": "s.536(2)(m)-(n), pp.492-493",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f91",
+   "text": "A 'speculative transaction' is a contract for purchase or sale of any commodity, including stocks and shares, 'periodically or ultimately settled otherwise than by the actual delivery or transfer', excluding among others a 'specified derivative transaction'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.66(31), p.103",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f92",
+   "text": "A 'specified derivative transaction' is trading in derivatives under section 2(ac) of the Securities Contracts (Regulation) Act, 1956 (or eligible commodity derivatives) carried out through a SEBI-registered intermediary, or by banks or mutual funds, electronically on screen-based systems of a recognised stock exchange, supported by a time-stamped contract note.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.66(33), p.103",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f93",
+   "text": "Speculative transactions amounting to a business (speculation business) are deemed a business distinct and separate from any other business.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.26(3), p.50",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f94",
+   "text": "Dividend stripping (s.175(8)): where any securities or unit are bought within three months before the record date and sold within three months (securities) or nine months (unit) after it, and the dividend or income is exempt, the loss is ignored to the extent of the dividend or income. Bonus stripping (s.175(9)-(10)): where any securities or unit are bought within three months before the record date, additional securities or unit are allotted without payment on that holding, and all or any of the original securities or unit are sold within nine months after that date while all or any of the additional securities or unit are kept, the loss is ignored and is deemed the cost of the additional securities or unit held.",
+   "value": 3,
+   "unit": "months",
+   "source": "s1",
+   "locator": "s.175(8)-(10), pp.204-206",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f95",
+   "text": "New tax regime (default under section 202(1)) slab table: up to ₹400000 Nil; ₹400001-800000 5%; ₹800001-1200000 10%; ₹1200001-1600000 15%; ₹1600001-2000000 20%; ₹2000001-2400000 25%; above ₹2400000 30%.",
+   "value": 30,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.202(1) Table, p.227",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f96",
+   "text": "Rebate for a resident individual under section 202(1): if income does not exceed twelve lakh rupees, 100% of income-tax or ₹60000, whichever is less, with marginal relief above twelve lakh rupees.",
+   "value": 60000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.156(2), p.186",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f97",
+   "text": "Under the new regime, total income is computed without deduction under section 22(1)(b) (home-loan interest) for properties referred to in section 21(6) (self-occupied) and without setting off house property loss against any other head.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.202(2)(a)(v), (b)(ii), pp.227-228",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f98",
+   "text": "Home-loan interest deduction for self-occupied property (section 21(6)) is capped at ₹200000 (₹30000 in other cases); annual value is nil for a self-occupied house, for up to two such houses.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.21(6)-(7); s.22(2), (5), pp.47-48",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f99",
+   "text": "Surcharge on tax under sections 196, 197 or 198 for an individual/HUF/AOP/BOI/AJP (Part I-B Paragraph F, Table 1 Sl.1): 10% above ₹5000000 total income; 15% above ₹10000000; 25% above ₹20000000 and 37% above ₹50000000 on income excluding dividend and capital gains; and 'the rate of surcharge on the amount of income-tax computed in respect of that part of income shall not exceed 15%' where total income includes dividend or section 196, 197, 198 capital gains.",
+   "value": 15,
+   "unit": "%",
+   "source": "s2",
+   "locator": "First Schedule Part I-B Paragraph F, Table 1 Sl.1, Gazette pp.86-87",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f100",
+   "text": "For individuals/HUFs/AOPs/BOIs/AJPs taxed under section 202 (new regime), surcharge is 10% above ₹5000000, 15% above ₹10000000, 25% above ₹20000000 (on income excluding dividend and section 196-198 gains), and the surcharge on tax on dividend or section 196, 197, 198 gains 'shall not exceed 15%'.",
+   "value": 25,
+   "unit": "%",
+   "source": "s2",
+   "locator": "s.3(4)(b) Table Sl.10, Gazette pp.13-14",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f101",
+   "text": "Income-tax and surcharge are further increased by 'Health and Education Cess on income-tax' at 4%.",
+   "value": 4,
+   "unit": "%",
+   "source": "s2",
+   "locator": "s.3(15)-(16), Gazette p.29",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f102",
+   "text": "Slab rates for tax year 2026-27 where section 202 does not apply (Part I-B Paragraph A(I): individuals other than those in items (II) and (III), HUFs, AOPs, BOIs and artificial juridical persons): up to ₹250000 Nil; ₹250000-500000 5%; ₹500000-1000000 20%; above ₹1000000 30%.",
+   "value": 30,
+   "unit": "%",
+   "source": "s2",
+   "locator": "First Schedule Part I-B Paragraph A(I), Gazette p.84",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f103",
+   "text": "Finance Act, 2026 raised securities transaction tax (s.98 of the Finance (No. 2) Act, 2004, Table Sl.4): sale of an option in securities from 0.1 per cent. to 0.15 per cent. (of premium); sale of an option where exercised from 0.125 per cent. to 0.15 per cent.; sale of a futures in securities from 0.02 per cent. to 0.05 per cent.",
+   "value": 0.05,
+   "unit": "%",
+   "source": "s2",
+   "locator": "s.159, Gazette p.78",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f104",
+   "text": "Notes on Clauses: the STT increases 'will take effect from 1st April, 2026 and will, accordingly, apply in relation to the tax year 2026-2027 and subsequent years'; the bases are option premium, intrinsic price and the price at which futures are traded.",
+   "value": null,
+   "unit": "date",
+   "source": "s3",
+   "locator": "Notes on Clauses, clause 143, pp.219-220",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f105",
+   "text": "TDS on income in respect of mutual fund units (Schedule VII Sl.20 or 21) paid to a resident: 10%, threshold ₹10,000.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.393(1) Table Sl.4(i), p.400",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f106",
+   "text": "No TDS on income in respect of mutual fund units paid to a resident 'If income is of the nature of capital gain'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.393(4) Table Sl.4, p.411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f107",
+   "text": "TDS on income in respect of mutual fund units paid to a non-resident (not a company) or foreign company: 20%, or the lower treaty rate where the payee furnishes the certificate under section 159(8).",
+   "value": 20,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.393(2) Table Sl.10 and Note 2, pp.407-408",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f108",
+   "text": "Any other sum chargeable under the Act paid to a non-resident (not a company) or foreign company, not being salary, is subject to TDS at 'Rates in force'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.393(2) Table Sl.17, p.408",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f109",
+   "text": "Rates in force for TDS from a non-resident Indian on capital gains: short-term gains under section 196, 20%; long-term gains under section 198 'exceeding ₹ 125000', 12.5%; long-term gains under section 214 or 197(4), 12.5%; other long-term gains, 12.5%.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s2",
+   "locator": "First Schedule Part II, item 1(b)(i)(B)-(E), Gazette p.89",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f110",
+   "text": "e-Filing portal (AY 2026-27, 1961 Act): ITR-1 and ITR-4 may include 'Capital gains u/s 112A up to rs 125000' and cannot be used by a person who has short-term capital gain or long-term capital gain under section 112A exceeding Rs.1.25 lakhs, held unlisted equity shares, or has foreign assets or income.",
+   "value": 125000,
+   "unit": "₹",
+   "source": "s8",
+   "locator": "ITR-1 and ITR-4 notes",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f111",
+   "text": "e-Filing portal: ITR-2 applies to individuals and HUFs 'Not having income under the head Profits or Gains of Business or Profession' and not eligible for ITR-1; ITR-3 to individuals and HUFs 'Having income under the head Profits or Gains of Business or Profession' and 'not eligible for filing ITR-1, 2 or 4'; ITR-4 to a resident individual or HUF (other than not ordinarily resident) or firm (other than LLP) with total income up to ₹ 50 lakh and business income computed on a presumptive basis.",
+   "value": 50,
+   "unit": "₹ lakh",
+   "source": "s8",
+   "locator": "ITR-2, ITR-3 and ITR-4 entries",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f112",
+   "text": "e-Filing portal note (AY 2026-27): 'the maximum rate of surcharge on tax payable on such incomes shall be 15%' for income under sections 111A, 112, 112A and dividend income, except income taxable under sections 115A, 115AB, 115AC, 115ACA and 115E.",
+   "value": 15,
+   "unit": "%",
+   "source": "s8",
+   "locator": "Tax slabs for AY 2026-27, surcharge note",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f113",
+   "text": "IRS: 'if you hold the asset for more than one year before you dispose of it, your capital gain or loss is long-term. If you hold it one year or less, your capital gain or loss is short-term.'",
+   "value": 1,
+   "unit": "year",
+   "source": "s9",
+   "locator": "Topic 409, para 3",
+   "as_of": "2026-11-09"
+  },
+  {
+   "id": "f114",
+   "text": "IRS: for taxable years beginning in 2025 the tax rate on most net capital gain is no higher than 15% for most individuals; 0% applies up to $48,350 taxable income (single), 20% above the 15% thresholds ($533,400 single); net short-term gains are taxed as ordinary income.",
+   "value": 15,
+   "unit": "%",
+   "source": "s9",
+   "locator": "Topic 409, 'Capital gains tax rates'",
+   "as_of": "2026-11-09"
+  },
+  {
+   "id": "f115",
+   "text": "IRS: excess capital loss deductible against other income is limited to the lesser of $3,000 ($1,500 if married filing separately) or the net loss; the rest can be carried forward to later years.",
+   "value": 3000,
+   "unit": "US$",
+   "source": "s9",
+   "locator": "Topic 409, 'Limit on the deduction and carryover of losses'",
+   "as_of": "2026-11-09"
+  },
+  {
+   "id": "f116",
+   "text": "IRS: 'A wash sale occurs when you sell or trade stock or securities at a loss and within 30 days before or after the sale you' buy or acquire substantially identical stock or securities (or a contract or option to buy them); the disallowed loss is added to the cost of the new stock.",
+   "value": 30,
+   "unit": "days",
+   "source": "s10",
+   "locator": "Publication 550 (2025), chapter 4, Wash Sales",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f117",
+   "text": "The 20% rate in section 196 applies only where the asset is an equity share, equity-oriented fund unit or business trust unit and 'the transaction of sale of such equity share or unit is chargeable to securities transaction tax'; sections 196 to 198 set no special rate for other short-term capital gains.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.196(1)(b), p.220",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f118",
+   "text": "Section 197 applies to income 'from the transfer of a long-term capital asset' generally; section 198 applies 'irrespective of anything contained in section 197' only to equity shares, equity-oriented fund units and business trust units meeting the STT condition; for section 197, 'listed securities' are those listed on any recognised stock exchange in India and 'unlisted securities' are all others.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s1",
+   "locator": "s.197(1), 197(6)(b)-(c), pp.221-222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f119",
+   "text": "Total income of a business trust is charged at the maximum marginal rate, subject to sections 196, 197 and 198.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.223(2), p.254",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f120",
+   "text": "Finance Act, 2026 also amended section 7(2)(a) to substitute '(e)' for '(f)', removing buyback payments from the timing rule for deemed dividend; Notes on Clauses give effect from 1 April 2026.",
+   "value": null,
+   "unit": "date",
+   "source": "s2",
+   "locator": "s.36, Gazette p.41; s3 Notes on Clauses clause 28, p.179",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f121",
+   "text": "Assumption chosen for the example, not data: a short-term gain of ₹1,00,000 on listed shares sold with STT within 12 months of purchase, by a resident individual whose total income is below ₹50,00,000, so no surcharge applies, and whose other income is at least the amount not chargeable to tax.",
+   "value": 100000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f122",
+   "text": "Assumption chosen for the example, not data: 1,000 listed shares bought on a recognised stock exchange in 2015 at ₹100 each with STT paid on the purchase, whose highest quoted price on 31 January 2018 was ₹250, sold through the exchange with STT at ₹400 each in tax year 2026-2027 (a second case: sold at ₹200 each); no other section 198 gains in the year and no transfer expenses.",
+   "value": 1000,
+   "unit": "shares (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f123",
+   "text": "Assumption chosen for the example, not data: a resident individual receives dividends of ₹15,000 in a tax year from one domestic company, paid by bank transfer.",
+   "value": 15000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f124",
+   "text": "Assumption chosen for the example, not data: a futures sale with a traded value of ₹10,00,000 and an option sale with a premium of ₹1,00,000.",
+   "value": 1000000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f125",
+   "text": "Assumption chosen for the example, not data: in one tax year a short-term gain of ₹1,00,000 and a short-term loss of ₹80,000 on STT-paid listed shares; in a second case the ₹80,000 loss is long-term instead.",
+   "value": 80000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f126",
+   "text": "Assumption chosen for the example, not data: a resident individual buys a plot of land in August 2024 and sells it in September 2026 with a long-term gain of ₹70,00,000, and invests ₹50,00,000 of it within six months in bonds that qualify under section 85; no other relief is claimed.",
+   "value": 7000000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f127",
+   "text": "Assumption chosen for the example, not data: home-loan interest of ₹3,00,000 paid in a tax year on a self-occupied house, on a loan that meets the section 22(2)(a) conditions.",
+   "value": 300000,
+   "unit": "₹ (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f128",
+   "text": "Assumption chosen for the example, not data: 100 shares of one company bought on 10 January 2025 and 100 more on 15 March 2026, all held in demat; 100 shares sold on 5 February 2027.",
+   "value": 100,
+   "unit": "shares (assumed)",
+   "source": "s11",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f129",
+   "text": "For a self-occupied property (s.21(6)), the aggregate deduction for home-loan interest is capped at ₹ 200000 where the property is acquired or constructed with borrowed capital, the acquisition or construction is completed within five years from the end of the tax year in which the capital was borrowed, and the assessee furnishes a certificate from the person to whom the interest is payable; the cap is ₹30000 'in any other case'. Interest for the period before the tax year of acquisition or construction is deductible in five equal instalments (s.22(1)(c)).",
+   "value": 30000,
+   "unit": "₹",
+   "source": "s1",
+   "locator": "s.22(1)(b)-(c), (2)(a)-(b), pp.47-49",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f130",
+   "text": "Finance Act, 2026 s.38: in s.22(2) of the Income-tax Act, 2025, 'sub-section (1)(b)' is replaced by 'sub-section (1)(b) and (c)', so the cap on self-occupied home-loan interest covers prior-period interest as well.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "s.38, Gazette p.41",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f131",
+   "text": "Notes on Clauses, clause 30: the s.22(2) ceiling of ₹ 2 lakhs 'has not included the deduction of prior-period interest'; the amendment makes the aggregate deduction 'inclusive of prior-period interest payable' and 'will take effect from 1st April, 2026'.",
+   "value": null,
+   "unit": "date",
+   "source": "s3",
+   "locator": "Notes on Clauses, clause 30, p.180",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f132",
+   "text": "A deduction is allowed for 'the amount paid as securities transaction tax' if the taxable securities transactions are entered into in the course of the business during the tax year and the income from them is included in income computed under the head 'Profits and gains of business or profession'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.32(k), p.55",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f133",
+   "text": "Schedule II serial number 17 (Sl. 17): 'Any income covered under section 10(15)(iii) or (15)(iv)(c), (15)(iv)(d), (15)(iv)(e), (15)(iv)(f), (15)(iv)(g) or (15)(iv)(h) or (36) of the Income-tax Act, 1961 ... subject to the conditions as provided therein' is not included in total income; column C conditions: 'Nil'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule II Table Sl.17, p.502",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f134",
+   "text": "No TDS under s.393(1) Table Sl.4(ii) on income from units of a business trust of the nature of SPV dividend (Schedule V Sl.3(b)) 'if the special purpose vehicle ... has not exercised the option under section 200'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.393(4) Table Sl.5, p.411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f135",
+   "text": "For long-term gains on an equity share, s.198 applies only where securities transaction tax has 'been paid on acquisition and transfer of such capital asset' (for an equity-oriented fund unit or business trust unit, on transfer).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "s.198(1)(c)(i)-(ii), p.222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f136",
+   "text": "Finance Act, 2026 s.1(2)(a): 'sections 2 to 129, clause (b) of section 152 and section 156 shall come into force on the 1st day of April, 2026'; s.158 amends the Finance Act, 2001 'with effect from the 1st day of May, 2026'; s.159 (STT, Finance (No. 2) Act, 2004 s.98) is not named in s.1(2) and states no date of its own.",
+   "value": null,
+   "unit": "date",
+   "source": "s2",
+   "locator": "s.1(2)(a), Gazette p.1; ss.158-159, Gazette p.78",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f137",
+   "text": "Taxation and Other Laws (Amendment) Act, 2026 s.6 substitutes serial number 9 of the Tables in Finance Act, 2026 s.3(4)(b) and s.3(12)(b): surcharge on income chargeable under section 200 or 201 is 10% for every domestic company other than a special purpose vehicle referred to in Schedule V [Note 2], and 25% (new Sl.9A) for a domestic company that is such a special purpose vehicle; deemed in force from 1 April 2026.",
+   "value": 25,
+   "unit": "%",
+   "source": "s7",
+   "locator": "s.1(2); s.6, Gazette p.6",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f138",
+   "text": "e-Filing portal Latest News, first page: the Income-tax (Twelfth Amendment) Rules, 2026 'vide Notification No. 167/2026 dated 14th December 2026'; entries name rules inserted in the Income-tax Rules, 2026; no Cost Inflation Index notification appears on that page.",
+   "value": null,
+   "unit": null,
+   "source": "s12",
+   "locator": "Latest News listing, first page (entries dated up to 16-Dec-2026)",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f139",
+   "text": "Schedule V Sl.5: distributed income under s.223 is not included in a business trust unit holder's total income, except that exemption is not allowed on the proportion of the same nature as (a) interest from a special purpose vehicle, (b) as enacted, dividend from a special purpose vehicle that has exercised the option under section 200, and (c) a REIT's rent from real estate it owns directly.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule V Table Sl.5 columns B-D, pp.520-521",
+   "as_of": "2026-04-01"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c_st_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.2
+   },
+   "result": 20000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "20,000"
+  },
+  {
+   "id": "c_st_cess",
+   "fn": "charge_at",
+   "args": {
+    "amount": 20000,
+    "rate": 1.04
+   },
+   "result": 20800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "20,800"
+  },
+  {
+   "id": "c_gf_ps",
+   "fn": "less",
+   "args": {
+    "amount": 400,
+    "minus": 250
+   },
+   "result": 150.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "150"
+  },
+  {
+   "id": "c_gf_gain",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 150
+   },
+   "result": 150000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,50,000"
+  },
+  {
+   "id": "c_gf_taxable",
+   "fn": "less",
+   "args": {
+    "amount": 150000,
+    "minus": 125000
+   },
+   "result": 25000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "25,000"
+  },
+  {
+   "id": "c_gf_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 25000,
+    "rate": 0.125
+   },
+   "result": 3125.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,125"
+  },
+  {
+   "id": "c_ng_ps",
+   "fn": "less",
+   "args": {
+    "amount": 400,
+    "minus": 100
+   },
+   "result": 300.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "300"
+  },
+  {
+   "id": "c_ng_gain",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 300
+   },
+   "result": 300000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,00,000"
+  },
+  {
+   "id": "c_ng_taxable",
+   "fn": "less",
+   "args": {
+    "amount": 300000,
+    "minus": 125000
+   },
+   "result": 175000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,75,000"
+  },
+  {
+   "id": "c_ng_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 175000,
+    "rate": 0.125
+   },
+   "result": 21875.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "21,875"
+  },
+  {
+   "id": "c_div_tds",
+   "fn": "charge_at",
+   "args": {
+    "amount": 15000,
+    "rate": 0.1
+   },
+   "result": 1500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,500"
+  },
+  {
+   "id": "c_fut_new",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000000,
+    "rate": 0.0005
+   },
+   "result": 500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "500"
+  },
+  {
+   "id": "c_fut_old",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000000,
+    "rate": 0.0002
+   },
+   "result": 200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "200"
+  },
+  {
+   "id": "c_opt_new",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0015
+   },
+   "result": 150.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "150"
+  },
+  {
+   "id": "c_opt_old",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.001
+   },
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "100"
+  },
+  {
+   "id": "c_fut_ratio",
+   "fn": "ratio",
+   "args": {
+    "part": 0.05,
+    "whole": 0.02
+   },
+   "result": 2.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.5"
+  },
+  {
+   "id": "c_opt_ratio",
+   "fn": "ratio",
+   "args": {
+    "part": 0.15,
+    "whole": 0.1
+   },
+   "result": 1.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "1.5"
+  },
+  {
+   "id": "c_loss_net",
+   "fn": "less",
+   "args": {
+    "amount": 100000,
+    "minus": 80000
+   },
+   "result": 20000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "20,000"
+  },
+  {
+   "id": "c_loss_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 20000,
+    "rate": 0.2
+   },
+   "result": 4000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "4,000"
+  },
+  {
+   "id": "c_land_taxable",
+   "fn": "less",
+   "args": {
+    "amount": 7000000,
+    "minus": 5000000
+   },
+   "result": 2000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "20,00,000"
+  },
+  {
+   "id": "c_land_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 2000000,
+    "rate": 0.125
+   },
+   "result": 250000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,50,000"
+  },
+  {
+   "id": "c_hl_excess",
+   "fn": "less",
+   "args": {
+    "amount": 300000,
+    "minus": 200000
+   },
+   "result": 100000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,00,000"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "The Income-tax Act, 2025 is in force and the Income-tax Act, 1961 is repealed; income is charged for a 'tax year' (the financial year from 1 April). Replaces the 'previous year'/'assessment year' scheme of the 1961 Act (1961 Act repealed by s.536).",
+   "instrument": "Income-tax Act, 2025 (No. 30 of 2025), s.1(3), s.3, s.536(1)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "Holding period: a capital asset is short-term if held not more than 24 months; 12 months for listed securities (on a recognised stock exchange in India), UTI units, equity-oriented fund units and zero-coupon bonds. Replaces s.2(42A) of the 1961 Act (24-month period from 23 July 2024 under Finance (No. 2) Act, 2024 s.3(b)).",
+   "instrument": "Income-tax Act, 2025, s.2(101)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r3",
+   "rule": "Cost and holding period of securities held in a depository follow first-in-first-out.",
+   "instrument": "Income-tax Act, 2025, s.67(7)(c)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r4",
+   "rule": "STCG on STT-chargeable sales of equity shares, equity-oriented fund units and business trust units: 20%. Replaces s.111A of the 1961 Act (20% for transfers on or after 23 July 2024).",
+   "instrument": "Income-tax Act, 2025, s.196",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r5",
+   "rule": "LTCG on equity shares (STT on acquisition and transfer), equity-oriented fund units and business trust units (STT on transfer): 12.5% on gains exceeding ₹1,25,000. Replaces s.112A of the 1961 Act (12.5% and ₹1.25 lakh from 23 July 2024).",
+   "instrument": "Income-tax Act, 2025, s.198(1)-(2)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "Other LTCG: 12.5% without indexation; for land or building acquired before 23 July 2024 by a resident individual/HUF, tax is limited to tax at 20% with indexation. Replaces s.112 of the 1961 Act as amended by Finance (No. 2) Act, 2024 s.30.",
+   "instrument": "Income-tax Act, 2025, s.197(1), (3); s.72(2), (8)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r7",
+   "rule": "Grandfathering: cost of section 198 equity/fund/business-trust assets acquired before 1 February 2018 is the higher of actual cost and the lower of FMV on 31 January 2018 and sale consideration.",
+   "instrument": "Income-tax Act, 2025, s.90(7)-(8)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r8",
+   "rule": "Gains on Specified Mutual Fund units acquired on or after 1 April 2023 and on Market Linked Debentures are deemed short-term, whatever the holding period; a Specified Mutual Fund invests more than 65% in debt and money market instruments (or 65% or more in such funds). Replaces s.50AA of the 1961 Act.",
+   "instrument": "Income-tax Act, 2025, s.76(1), (2)(a), (5)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r9",
+   "rule": "Gains on unlisted bonds or debentures transferred, redeemed or maturing on or after 23 July 2024 are deemed short-term.",
+   "instrument": "Income-tax Act, 2025, s.76(2)(b)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r10",
+   "rule": "Equity-oriented fund: at least 65% in domestic listed equity (or 90%/90% for a fund of exchange-traded equity funds).",
+   "instrument": "Income-tax Act, 2025, s.198(8)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r11",
+   "rule": "Sovereign Gold Bond redemption is not a transfer only if held by an individual from original issue till maturity (any SGB scheme).",
+   "instrument": "Income-tax Act, 2025, s.70(1)(x) as substituted by Finance Act, 2026 s.43",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r12",
+   "rule": "Conversion of gold into an Electronic Gold Receipt and back is not a transfer.",
+   "instrument": "Income-tax Act, 2025, s.70(1)(y)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r13",
+   "rule": "Business trust (REIT/InvIT) distributions keep their character in unit holders' hands. A unit holder's distributed income is exempt except the proportion of the nature of SPV interest and of a REIT's rent from directly owned real estate, which is taxable. The SPV-dividend proportion (taxable as enacted where the SPV opted for s.200) is not taxable from 1 April 2026 (deemed), after Schedule V Sl.5(b) was omitted (r14). Other distributions reduce unit cost, and any excess over issue price is taxed as 'specified sum' under Income from other sources. TDS to residents: 10%, no threshold, on distributions of Schedule V Sl.3 and Sl.4 nature, but none on the SPV-dividend part where the SPV has not opted for s.200.",
+   "instrument": "Income-tax Act, 2025, s.223(1); s.72(4); s.92(2)(k); Schedule V Sl.3-5; s.393(1) Table Sl.4(ii); s.393(4) Table Sl.5",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r14",
+   "rule": "Schedule V Sl.5 column D clause (b) (SPV dividend where SPV opted for s.200) omitted.",
+   "instrument": "Taxation and Other Laws (Amendment) Act, 2026, s.5",
+   "effective": "2026-04-01",
+   "source": "s7"
+  },
+  {
+   "id": "r15",
+   "rule": "Dividends are taxed in the holder's hands under 'Income from other sources'; no deduction of any expenditure is allowed against dividend or mutual fund unit income.",
+   "instrument": "Income-tax Act, 2025, s.92(2)(a); s.93(2) as substituted by Finance Act, 2026 s.44",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r16",
+   "rule": "TDS on dividend to residents: 10%; no TDS for an individual paid by non-cash mode where the year's dividend does not exceed ₹10,000.",
+   "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.7; s.393(4) Table Sl.10(f)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r17",
+   "rule": "Dividend to non-residents (not companies) and foreign companies taxed at 20% (10% from an IFSC unit); TDS rates in force for an NRI: 20% (10% for IFSC-unit dividend).",
+   "instrument": "Income-tax Act, 2025, s.207(1); Finance Act, 2026 First Schedule Part II item 1(b)(i)(M)-(N)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r18",
+   "rule": "TDS on interest to residents: interest on securities above ₹10,000; bank, co-operative bank and post-office interest above ₹50,000 (₹1,00,000 for senior citizens); other interest above ₹10,000; rate in force 10%. No TDS on Central/State Government securities other than specified taxable bonds (incl. Floating Rate Savings Bonds, 2020 (Taxable)).",
+   "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.5; s.393(4) Table Sl.6(a); Finance Act, 2026 First Schedule Part II item 1(a)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r19",
+   "rule": "Interest on Government securities and capital gains on them are exempt for Foreign Institutional Investors and the Bank for International Settlements, subject to furnishing information.",
+   "instrument": "Income-tax Act, 2025, Schedule IV Sl.13D-13E, inserted by Income-tax (Amendment) Ordinance, 2026 and Taxation and Other Laws (Amendment) Act, 2026 s.4(c)",
+   "effective": "2026-04-01",
+   "source": "s7"
+  },
+  {
+   "id": "r20",
+   "rule": "Interest on Central Government securities/bonds/certificates/deposits notified for exemption (Sl.11), on notified local authority or State Pooled Finance Entity bonds (Sl.13), and any income covered by s.10(15)(iii), 10(15)(iv)(c)-(h) or 10(36) of the 1961 Act on the 1961 conditions (Sl.17), is excluded from total income (tax-free bonds).",
+   "instrument": "Income-tax Act, 2025, Schedule II Sl.11, 13 and 17",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r21",
+   "rule": "LTCG on land or building invested within six months in NHAI/REC (or notified) bonds redeemable after five years is exempt up to ₹50 lakh; transfer, conversion or loan within five years claws back the exemption.",
+   "instrument": "Income-tax Act, 2025, s.85",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r22",
+   "rule": "Buyback: from 1 April 2026 buyback consideration is no longer a dividend; the shareholder is taxed on capital gains (consideration less cost) and promoters pay additional tax of 2%/10% on STCG and 9.5%/17.5% on LTCG. Replaces the 1 October 2024 to 31 March 2026 position (buyback payments as dividend under s.2(22)(f) of the 1961 Act and s.2(40)(f) of the 2025 Act as enacted, with consideration deemed nil for capital gains under s.46A proviso / s.69(2)).",
+   "instrument": "Income-tax Act, 2025, s.69 as amended, s.2(40)(f) omitted, by Finance Act, 2026 s.35(b)(A) and s.42",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r23",
+   "rule": "Buyback payments treated as dividend and buyback consideration deemed nil for capital gains (1961 Act).",
+   "instrument": "Finance (No. 2) Act, 2024 s.3(a) (s.2(22)(f)) and s.18 (s.46A proviso)",
+   "effective": "2024-10-01",
+   "source": "s4"
+  },
+  {
+   "id": "r24",
+   "rule": "Set-off: STCL against any capital gains; LTCL only against LTCG; capital loss not against any other head; house property loss against other heads up to ₹2,00,000 (outside the new regime; under the new regime no such set-off, s.202(2)(b)(ii)); business loss not against salary.",
+   "instrument": "Income-tax Act, 2025, s.108(2), s.109; s.202(2)(b)(ii)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r25",
+   "rule": "Carry-forward: capital losses and non-speculative business losses for eight tax years; speculation business losses for four tax years; only if the loss is determined in a return filed under s.263(1). Losses brought forward under 1961 Act ss.71B, 72, 73, 73A, 74, 74A continue under s.536(2)(m)-(n).",
+   "instrument": "Income-tax Act, 2025, s.111, 112, 113, 121, 536(2)(m)-(n)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r26",
+   "rule": "Exchange-traded derivatives meeting the 'specified derivative transaction' conditions are not speculative transactions; non-delivery settled share transactions otherwise are speculative and a speculation business is a separate business.",
+   "instrument": "Income-tax Act, 2025, s.66(31), (33); s.26(3)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r27",
+   "rule": "Dividend stripping: loss on securities or units bought within three months before the record date and sold within three (securities) or nine (units) months after it is ignored to the extent of exempt dividend or income. Bonus stripping: where securities or units are bought within three months before the record date, bonus securities or units are allotted on them, and all or any of the original holding is sold within nine months while all or any of the bonus holding is kept, the loss is ignored and added to the cost of the bonus securities or units held.",
+   "instrument": "Income-tax Act, 2025, s.175(8)-(10)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r28",
+   "rule": "Surcharge on tax on capital gains under ss.196-198 and on dividends is capped at 15% for individuals, HUFs, AOPs, BOIs and AJPs (both regimes); Health and Education Cess 4% on tax plus surcharge.",
+   "instrument": "Finance Act, 2026 s.3(4)(b) Table Sl.10; First Schedule Part I-B Paragraph F Table 1 Sl.1; s.3(15)-(16)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r29",
+   "rule": "STT on sale of options 0.15% of premium; on sale of options exercised 0.15% of intrinsic price; on sale of futures 0.05% of traded price. Section 159 is not named in the Finance Act, 2026's commencement clause (s.1(2)(a)), so it applies from assent on 30 March 2026; the Bill's Notes on Clauses gave 1 April 2026.",
+   "instrument": "Finance (No. 2) Act, 2004 s.98 Table Sl.4, as amended by Finance Act, 2026 s.159",
+   "effective": "2026-03-30",
+   "source": "s2"
+  },
+  {
+   "id": "r30",
+   "rule": "TDS on mutual fund unit income to residents 10% above ₹10,000, but none where the income is of the nature of capital gain; to non-residents: unit income 20% (or treaty rate), and capital gains at rates in force (STCG s.196 20%; LTCG s.198 above ₹1,25,000 12.5%; other LTCG 12.5%).",
+   "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.4(i); s.393(4) Table Sl.4; s.393(2) Table Sl.10, 17 and Note 2; Finance Act, 2026 First Schedule Part II item 1(b)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r31",
+   "rule": "New tax regime is the default for individuals: slabs from Nil up to ₹4,00,000 to 30% above ₹24,00,000; rebate up to ₹60,000 where income does not exceed ₹12,00,000; rebate is computed on tax excluding tax on s.198 gains and may not exceed income-tax payable at the s.202(1) slab rates.",
+   "instrument": "Income-tax Act, 2025, s.202(1); s.156(2)-(3); s.198(7)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r32",
+   "rule": "Home-loan interest on a self-occupied house (old regime): capped at ₹2,00,000 where acquired or built with the loan, completed within five years from the end of the tax year of borrowing, and certified by the lender; ₹30,000 otherwise. The cap includes prior-period (pre-construction) interest claimed in five instalments under s.22(1)(c), by the Finance Act, 2026 s.38. Not deductible under the new regime (s.202(2)(a)(v)).",
+   "instrument": "Income-tax Act, 2025, s.22(1)(b)-(c), (2), (5), as amended by Finance Act, 2026 s.38; s.202(2)(a)(v)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r33",
+   "rule": "STT paid on taxable securities transactions entered into in the course of a business, whose income is computed under 'Profits and gains of business or profession', is deductible in computing that income; STT is not deductible in computing capital gains (s.72(3)).",
+   "instrument": "Income-tax Act, 2025, s.32(k); s.72(3)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r34",
+   "rule": "Surcharge on income-tax of a domestic company chargeable under s.200 or 201: 10%, or 25% where the company is a special purpose vehicle referred to in Schedule V [Note 2].",
+   "instrument": "Finance Act, 2026 s.3(4)(b) and s.3(12)(b) Table Sl.9 and 9A, as substituted by Taxation and Other Laws (Amendment) Act, 2026 s.6",
+   "effective": "2026-04-01",
+   "source": "s7"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Buyback consideration removed from 'dividend' and taxed as capital gains; additional tax on promoters (2%/10% STCG, 9.5%/17.5% LTCG). Direction: reverses the 1 Oct 2024 dividend treatment.",
+   "stage": "Budget proposal (Finance Bill, 2026 clauses 27, 28, 34), enacted as Finance Act, 2026 s.35, 36, 42 (in force)",
+   "announced": "2026-02-01",
+   "expected": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "a2",
+   "change": "STT raised on F&O: options sale 0.1% to 0.15%; options exercised 0.125% to 0.15%; futures 0.02% to 0.05%. Direction: increase.",
+   "stage": "Budget proposal (Finance Bill, 2026 clause 143), enacted as Finance Act, 2026 s.159 (in force from assent on 30 March 2026: s.159 is not named in s.1(2)(a); the Notes on Clauses gave 1 April 2026)",
+   "announced": "2026-02-01",
+   "expected": "2026-03-30",
+   "source": "s2"
+  },
+  {
+   "id": "a3",
+   "change": "SGB redemption exemption narrowed to individuals holding from original issue till maturity, applied to all SGB schemes. Direction: narrows the exemption for secondary-market buyers; extends it to subsequent schemes.",
+   "stage": "Budget proposal (Finance Bill, 2026 clause 35), enacted as Finance Act, 2026 s.43 (in force)",
+   "announced": "2026-02-01",
+   "expected": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "a4",
+   "change": "Interest-expense deduction (up to 20%) against dividend and mutual fund income removed: no deduction allowed. Direction: removes a deduction.",
+   "stage": "Budget proposal (Finance Bill, 2026 clause 36), enacted as Finance Act, 2026 s.44 (in force)",
+   "announced": "2026-02-01",
+   "expected": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "a5",
+   "change": "Form 15G/15H-type no-TDS declaration may also be furnished electronically to a depository, as an alternative to each payer, for dividends, interest on securities and mutual fund units held with it, where the securities are listed on a recognised stock exchange.",
+   "stage": "enacted, in force from 2027-04-01 (Finance Act, 2026 s.84(c))",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "a6",
+   "change": "Exemption for FIIs and the Bank for International Settlements on interest on and capital gains from Government securities (Schedule IV Sl.13D, 13E). Direction: new exemption.",
+   "stage": "Ordinance promulgated 2026-06-05, replaced by Taxation and Other Laws (Amendment) Act, 2026 (in force, deemed from 2026-04-01)",
+   "announced": "2026-06-05",
+   "expected": "2026-04-01",
+   "source": "s7"
+  },
+  {
+   "id": "a7",
+   "change": "Schedule V Sl.5 clause (b) omitted (SPV dividend carve-out for business trust unit holders where SPV opted for s.200); companion change by s.6 of the same Act: surcharge of 25% on a domestic company that is a Schedule V SPV taxed under s.200 or 201 (10% for other such companies).",
+   "stage": "enacted, Taxation and Other Laws (Amendment) Act, 2026 ss.5-6 (deemed from 2026-04-01)",
+   "announced": "2026-08-17",
+   "expected": "2026-04-01",
+   "source": "s7"
+  },
+  {
+   "id": "a8",
+   "change": "Cap of ₹2,00,000 on self-occupied home-loan interest extended to include prior-period (pre-construction) interest under s.22(1)(c). Direction: narrows the total deduction.",
+   "stage": "Budget proposal (Finance Bill, 2026 clause 30), enacted as Finance Act, 2026 s.38 (in force)",
+   "announced": "2026-02-01",
+   "expected": "2026-04-01",
+   "source": "s3"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What are the current short-term and long-term capital-gains tax rates on shares?",
+   "bank_ids": [
+    "PFT-15"
+   ]
+  },
+  {
+   "q": "How are dividends, interest and F&O profits taxed?",
+   "bank_ids": [
+    "PFT-18"
+   ]
+  },
+  {
+   "q": "Rent or buy: compare the cost of owning a home with renting over 10 years.",
+   "bank_ids": [
+    "ALT-06"
+   ]
+  },
+  {
+   "q": "How do I calculate tax on selling shares I bought in 2015 (grandfathering)?",
+   "bank_ids": [
+    "PFT-16"
+   ]
+  },
+  {
+   "q": "Can I set off capital losses against gains, and how many years can I carry them forward?",
+   "bank_ids": [
+    "PFT-19"
+   ]
+  },
+  {
+   "q": "What is tax-loss harvesting, and is it allowed in India?",
+   "bank_ids": [
+    "PFT-20"
+   ]
+  },
+  {
+   "q": "What are tax-free bonds and capital-gains bonds (Section 54EC)?",
+   "bank_ids": [
+    "BND-21"
+   ]
+  },
+  {
+   "q": "How are REIT distributions taxed (interest, dividend, repayment of capital)?",
+   "bank_ids": [
+    "ALT-03"
+   ]
+  },
+  {
+   "q": "What changed when the Income-tax Act, 2025 replaced the 1961 Act on 1 April 2026?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are buybacks taxed from 1 April 2026?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a Sovereign Gold Bond tax-free on redemption?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/income-tax-and-capital-gains",
+   "/learn/economy/old-vs-new-tax-regime",
+   "/learn/economy/xirr-return-on-dated-cash-flows"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A capital gain is the profit made when a capital asset is transferred"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 1: put each receipt under its head"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The rate depends on two questions at once"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Taxable LTCG = the year's total section 198 gains"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Section 1(3) of the Income-tax Act, 2025 brought it into force on 1 April 2026"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The one still to come is the depository route"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Dividends are taxed in the shareholder's hands at the slab rate"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The US also has a wash-sale rule"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "23 July 2024: rates and holding periods reset"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Traders in derivatives feel the STT change on every trade"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Records and the 31 January 2018 price"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The Finance Bill, 2027 and its Notes on Clauses"
+  },
+  "live": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "A return after tax can be measured on the actual dated cash flows"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 10,
+  "calcs_recomputed": 22,
+  "findings": 11,
+  "fixed": 11,
+  "notes": 17,
+  "notes_open": [
+   "F18: the types table restates the 20% and 12.5% rates also on the linked rates page (kept: it adds the sections and two rows)",
+   "N6: s12 is dated by its newest entry (the page prints no date); the label is in its section field"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read the Income-tax Act, 2025 as amended, each Finance Act and any amending Act when published, and the Notes on Clauses of each Finance Bill; replace the Bill text with the Gazette copy once it loads; re-read the IRS pages yearly.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "Finance Bill, 2027 and its Notes on Clauses (Union Budget 2027-28)",
+   "Finance Act, 2027 in the Gazette",
+   "Amendments to the Income-tax Act, 2025 (sansad.in bills, India Code)",
+   "Income-tax Rules and CBDT notifications (Cost Inflation Index)",
+   "ITR forms for tax year 2026-2027 on the e-Filing portal",
+   "Gazette copy of Act No. 30 of 2025",
+   "IRS Topic 409 and Publication 550"
+  ]
+ },
+ "glossary": {
+  "Capital gain": "The profit on transferring a capital asset: sale value less cost, improvement and transfer expenses.",
+  "Short-term capital asset": "An asset held for not more than 24 months, or not more than 12 months for listed securities and equity-oriented fund units.",
+  "Long-term capital asset": "Any capital asset that is not short-term.",
+  "Tax year": "The twelve-month financial year starting on 1 April, the period for which income is taxed under the 2025 Act.",
+  "Grandfathering": "The rule that sets the cost of listed shares and equity fund units bought before 1 February 2018 by reference to their price on 31 January 2018.",
+  "Set-off": "Reducing a gain by a loss of the same year, within the limits the Act sets.",
+  "Carry forward": "Taking an unused loss into later tax years, up to eight for capital losses.",
+  "TDS": "Tax deducted at source: tax the payer withholds and deposits before paying, credited against the recipient's final tax.",
+  "First-in-first-out": "The rule that the oldest demat holding is treated as sold first, for both cost and holding period.",
+  "Tax-loss harvesting": "Selling an investment at a loss to book a capital loss that offsets gains.",
+  "Dividend stripping": "Buying shortly before a record date and selling soon after to create a loss; the Act ignores such a loss up to the exempt dividend.",
+  "Speculative transaction": "A contract for shares or commodities settled other than by delivery, except a specified derivative transaction.",
+  "Long-term specified asset": "A bond under section 85, such as an NHAI or REC bond redeemable after five years, that shelters a gain on land or a building.",
+  "Surcharge": "An extra charge on tax for high incomes, capped at 15% on tax on dividends and special-rate capital gains.",
+  "Health and Education Cess": "4% added to income-tax and surcharge.",
+  "Bonus stripping": "Buying securities or units within three months before a record date, receiving a bonus on them and selling the original holding within nine months while keeping the bonus; the Act ignores the loss and adds it to the cost of the bonus holding."
+ }
+}
