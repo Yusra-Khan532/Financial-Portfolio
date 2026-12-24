@@ -334,6 +334,8 @@ def lead_line(line: str, question: str) -> str:
     return tidy(line, lead=True)
 
 
+DRIVERS_HEAD = "What moves it (FinLit Learn):"      # OWN-AI's drivers block (ladder.no_model, ASK_EXPLAIN on)
+WATCH_HEAD = "What to watch next (FinLit Learn):"   # OWN-AI's watch block
 _GLOSS_PHRASES: Dict[str, Any] = {}
 # words that may follow a measure's name without making it a longer term ("operating margin of Titan", "P/E for banks", "ROE was")
 _AFTER_TERM = set("was were has had have been be fell rose grew stood stands at by from versus vs compared against across between during "
@@ -433,7 +435,12 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
             dropped |= {y for y in b if y.rstrip().endswith(":") and not any(y is z for z in lead_block)}
     rest = [y for y in rest if y not in dropped]
     others = [y for y in rest if y.startswith("- ")]
-    meaning, why_none = _meaning_of(answer, others)
+    # OWN-AI's blocks (24 Dec 2026): the points under "What moves it (FinLit Learn):" are Context, never a meaning or a watch line; the points
+    # under "What to watch next (FinLit Learn):" are What to watch; neither header is drawn inside a part
+    drivers = [y for b in blocks if b and b[0].strip() == DRIVERS_HEAD for y in b[1:] if y.startswith("- ") and y in rest]
+    watch_block = [y for b in blocks if b and b[0].strip() == WATCH_HEAD for y in b[1:] if y.startswith("- ") and y in rest]
+    rest = [y for y in rest if y.strip() not in (DRIVERS_HEAD, WATCH_HEAD)]
+    meaning, why_none = _meaning_of(answer, [y for y in others if y not in drivers and y not in watch_block])
     gloss_term = None
     if not meaning:                                    # the owner's D2: the Glossary's plain meaning of the measure asked, when no line reads it
         g = glossary_meaning(question, answer)
@@ -441,7 +448,8 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
             meaning = [g]
             gloss_term = g.split(":", 1)[0].strip()
     taken = {y for y in others if y[2:].strip() in meaning}
-    watch_lines = [y for y in others if _WATCH.search(y) and y not in taken][:WATCH_MAX]
+    watch_lines = (watch_block + [y for y in others if _WATCH.search(y) and y not in taken and y not in drivers
+                                  and y not in watch_block])[:WATCH_MAX]
     taken |= set(watch_lines)
     context_lines = [y for y in rest if y not in taken]
     # a block header left with no point of its own under it ("From FinLit Learn:") is dropped from the context

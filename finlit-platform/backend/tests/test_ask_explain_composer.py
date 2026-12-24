@@ -420,3 +420,22 @@ def test_y_follow_ups_come_from_the_faqs_the_answers_own_lines_cite_and_the_glos
     assert explain.followups_for("How is China's economy doing now?", shown[:1]) == []        # never the member's own question back
     from finlit.ask import answershape
     assert not answershape.followup_problems("How exposed is the world economy to a slowdown in China?", got)
+
+
+# OWN-AI's blocks (24 Dec 2026): drivers are Context, the watch lead is What to watch, never "What it means"; the headers are not drawn in a part
+def test_z_own_ais_drivers_block_is_context_and_its_watch_block_is_watch(on):
+    lines = ["- India's CPI inflation was 6.09% in Oct 2026. (FinLit Learn: Inflation › Questions people ask › What is inflation now? · 24 Dec 2026, "
+             "finlitventures.com/learn/economy/inflation#faq)",
+             "", explain.DRIVERS_HEAD,
+             "- Food prices drive most of the swings: vegetables alone moved CPI by more than a point. (FinLit Learn: Inflation › What moves it · "
+             "24 Dec 2026, finlitventures.com/learn/economy/inflation#drivers)",
+             "", explain.WATCH_HEAD,
+             "- November CPI is due on 12 Dec 2026. (FinLit Learn: Inflation › What to watch next · 24 Dec 2026, finlitventures.com/learn/economy/inflation#watch)"]
+    got = explain.compose("What is India's CPI inflation now?", lines)
+    p = got["parts"]
+    assert p["context"] == [lines[3][2:]] and "context" not in p["missing"]
+    assert p["watch"] == [lines[6][2:]]
+    assert lines[3][2:] not in p["meaning"]
+    text = "\n".join(got["lines"])
+    assert explain.DRIVERS_HEAD not in text and explain.WATCH_HEAD not in text
+    assert text.index("2. Context") < text.index("Food prices") < text.index("3. What to watch") < text.index("November CPI")
