@@ -108,3 +108,10 @@ def test_d5_one_definition_of_sourced_takes_every_form_finlit_writes(line):
 
 def test_d5_a_parenthetical_that_names_no_source_is_not_a_source():
     assert G.sourced_lines("Revenue grew 7.9% (the fastest in five years).") == (1, 0, 0)
+
+
+def test_d5_the_glossary_parenthetical_is_sourced_but_undated():
+    """B7's Glossary meaning lines cite '(FinLit Glossary: <term>, finlitventures.com/glossary#<id>)': sourced, and undated (the Glossary is)."""
+    line = "- Operating margin is operating profit as a share of revenue, 18.2% here. (FinLit Glossary: Operating margin (OPM), finlitventures.com/glossary#operating-margin-opm)"
+    assert G.sourced_lines(line) == (1, 1, 0)
+    assert G.d5_sourced(line, {})[0] == 4

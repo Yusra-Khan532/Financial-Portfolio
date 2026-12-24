@@ -119,9 +119,10 @@ def d4_correct(text: str, d: Dict[str, Any]) -> tuple:
 
 # SOURCED, one definition for the cards and B7's composer (settled 24 Dec 2026): a line with a figure is sourced when it names its source in any
 # of the three forms FinLit writes: a [bracket] ("[results filing, 16 Oct 2026, p.3]"), a "Source: …" clause, or a trailing parenthetical
-# that names FinLit or a document ("(FinLit Learn: … · 24 Dec 2026, …)"); dated when that source carries a date.
+# that names FinLit or a document ("(FinLit Learn: … · 24 Dec 2026, …)", "(FinLit Glossary: <term>, finlitventures.com/glossary#…)"); dated when
+# that source carries a date (the Glossary is undated: sourced, not dated).
 _SRC_FORMS = re.compile(r"\[[^\]\n]{3,200}\]|\bSources?:\s*[^\n]{3,}|\((?:[^()\n]{0,40}\b(?:FinLit|filing|report|presentation|transcript|"
-                        r"exchange|RBI|SEBI|NSE|BSE|AMFI|IMF|ministry|MoSPI|DGCI|company|annual|quarterly|results)\b[^()\n]{0,200})\)", re.I)
+                        r"exchange|RBI|SEBI|NSE|BSE|AMFI|IMF|ministry|MoSPI|DGCI|company|annual|quarterly|results)\b(?:[^()\n]|\([^()\n]{0,40}\)){0,200})\)", re.I)
 
 
 def sourced_lines(text: str) -> tuple:
