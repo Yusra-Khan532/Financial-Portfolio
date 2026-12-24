@@ -1631,6 +1631,9 @@ class Store:
         if section == "financials":
             from .normalize.sanity import guard_body
             hit = guard_body(bytes(hit[0]), hit[1])
+        if section == "ownership":   # 23 Dec 2026 (for #899): #2457's rules on a section built before them (normalize/ownership.guard_body)
+            from .normalize.ownership import guard_body as own_guard
+            hit = own_guard(bytes(hit[0]), hit[1])
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
         return hit

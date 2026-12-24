@@ -209,7 +209,7 @@ def _key(f, reg, c, w) -> Tuple[str, Dict[str, str]]:
         items.append(("Profit", f"Their net profit {measures.BASIS_NET_PROFIT} {c('q.net_profit_yoy', 'rose')} {c('q.net_profit_yoy')} "
                                 f"to {c('q.net_profit')}."))
     if reg.has("g.q_grew"):
-        items.append(("Spread", f"Net profit grew at {c('g.q_grew')} companies and fell at {c('g.q_fell')} in {c('q.label') if reg.has('q.label') else 'the latest quarter'}."))
+        items.append(("Spread", f"Net profit grew at {c('g.q_grew')} companies with results for {c('q.label') if reg.has('q.label') else 'the latest quarter'} and fell at {c('g.q_fell')}, each on a year earlier."))
     if reg.has("g.median_pe"):
         items.append(("Valuation", f"The median P/E is {c('g.median_pe')} across the {c('g.with_pe')} companies worth ₹100 Cr or more with a profit "
                                    f"over the last four quarters."))
@@ -385,7 +385,7 @@ def _profit(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     blocks = [Block(slot=Slot("profit.read", "Operating margin over the five quarters for the leaders: who widened and who narrowed, and why as the "
                               "companies reported it; how margins held when input costs moved (history only); the main input and other costs "
                               "that move margins, with their official price series where the pack gives them.", (250, 400), ("r.", "q.", "p.", "c."),
-                              fallback="The combined operating margin of the {{q.companies}} companies was {{q.op_margin}} in {{q.label}}, against "
+                              fallback="The combined operating margin of the {{q.companies}} companies with five quarters of results was {{q.op_margin}} in {{q.label}}, against "
                                        "{{q.op_margin_yago}} a year earlier." if reg.has("q.op_margin") else "",
                               aspects=("pricing_power", "inputs", "energy_labour", "margins_5y")))]
     ev: Dict[str, str] = {}
@@ -459,6 +459,10 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                 doc = esc(f"{d.get('kind') or 'filing'}{', page ' + str(d['page']) if d.get('page') else ''}")
                 if host and any(host == o or host.endswith("." + o) for o in checks.OFFICIAL):
                     doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a>'
+                elif host and (d.get("link") or "").startswith("https://"):
+                    # a filing on the company's own site keeps its link and says where it is: the audit's known official_source warning,
+                    # never unlinked to clear it (the coordinator's rule, 23 Dec 2026, #862)
+                    doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a> {esc("(on the company’s own site)")}'
                 rows.append([link(co["symbol"], names.get(co["symbol"], co["symbol"])), esc(v.get("label") or v.get("measure")), esc(v["asPrinted"]),
                              esc(v.get("period") or ""), doc])
         if rows:
@@ -648,8 +652,9 @@ def _watch(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
 def _cos(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     L = leaders(f)
     top = L[:SNAPSHOTS]
-    blocks = [Block(html=f"<p>The {len(top)} largest companies by market value, each with its latest quarter and its ratios. Figures are FinLit "
-                         f"data: market values and ratios of {esc(reg.day)}, results as each company reported them.</p>")]
+    # dated in its own sentence: when the snapshots cover the whole group, their number is the group's count (task #834's bare-count rule)
+    blocks = [Block(html=f"<p>The {len(top)} largest companies by market value in FinLit's data of {esc(reg.day)}, each with its latest quarter "
+                         f"and its ratios: market values and ratios of that day, results as each company reported them.</p>")]
     for x in top:
         s = x["symbol"]
         nm = short_name(x["name"])
@@ -880,6 +885,13 @@ def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted:
     return out
 
 
+def tree_path(doc_id: Optional[str]) -> Optional[str]:
+    """The Learn address (tree slug) of a doc, or None for a doc outside the tree. Every deep report's "path" is this address: the page, live
+    checks and links open the report there (#862; a hand-built report went to main with "path": null, coordinator 24 Dec 2026)."""
+    from .. import tree          # here, not at the top: the tree is not needed to build a skeleton for a synthetic doc
+    return (tree.by_id().get(doc_id or "") or {}).get("slug") or None
+
+
 def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Optional[str] = None, level: Optional[str] = None,
              title: Optional[str] = None, path: Optional[str] = None, facts_path: Optional[str] = None) -> Report:
     reg = reg or Registry(facts)
@@ -931,7 +943,8 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
     for a_, (_t, why) in owed.items():
         if a_ not in aspects_mod.not_applicable(level, industry):
             asp[a_] = {"status": "no_data", "reason": why}
-    return Report(doc_id or facts.get("doc_id") or "", level, title or g.get("name") or facts.get("industry") or "", path or facts.get("path"),
+    did = doc_id or facts.get("doc_id") or ""
+    return Report(did, level, title or g.get("name") or facts.get("industry") or "", tree_path(did) or path or facts.get("path"),
                   facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp,
                   quarters=list(_q(facts)))
 
@@ -1050,7 +1063,10 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
                          "lead": lead_html, "body_html": body, "blocks": [], "lenses": list(LENSES[s.key]),
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     asp = _slot_aspects(rep, sections, written, held)
-    doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
+    path = tree_path(rep.doc_id) or rep.path          # a doc in the tree always carries its tree address, whatever the skeleton was given
+    if not path:
+        raise ValueError(f"deep report {rep.doc_id!r} has no path: it is not in the Learn tree and the skeleton was given none")
+    doc = {"doc_id": rep.doc_id, "path": path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
            "standard": STANDARD, "aspects": asp, "writer": {"by": "a3-auto", "held": sorted(held)},
            # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other

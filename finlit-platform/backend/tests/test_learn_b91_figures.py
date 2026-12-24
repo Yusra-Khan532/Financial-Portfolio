@@ -86,3 +86,19 @@ def test_riskometer_levels():
     risk, md = FX["facts"]["riskometer"], D["maxDrawdown"]
     assert risk["value"] == risk["benchmarkRisk"] == "Very High" and f"Very High (level 6) on {_day(date.fromisoformat(risk['asOf']))}" in a
     assert f"fell {abs(md['value'])}% from {_day(date.fromisoformat(md['peak']))} to {_day(date.fromisoformat(md['trough']))}" in a
+
+
+def test_what_a_mutual_fund_is_cost_and_units():
+    a = _faq("What is a mutual fund, and how is it different from buying stocks directly?")
+    ter = float(FX["facts"]["terDirect"]["value"].split("%")[0])
+    assert f"charged {ter:.2f}% a year on 8 Nov 2026" in a and f"about {_inr(ter / 100 * 100000)} a year on a ₹1,00,000 holding" in a
+    assert f"bought {10000 / D['nav']:.2f} units" in a and f"{10000 // 1000} shares of one company" in a
+    assert "registered with SEBI" in a and "trust" in a
+
+
+def test_the_worked_example_is_named_dated_and_labelled_past_returns():
+    what = next(s for s in pack.doc("B91")["sections"] if s["key"] == "what")["body_html"]
+    assert f"Direct Plan – Growth (AMFI code {D['code']}) and Regular Plan – Growth ({R['code']})" in what
+    assert f"with NAVs to {_day(date.fromisoformat(D['navDate']))}" in what and "past returns, not a guide to future ones" in what
+    for q in ("What is the difference between direct and regular plans?", "What is the difference between point-to-point and rolling returns?"):
+        assert "These are past returns, not a guide to future ones." in _faq(q)
