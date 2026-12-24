@@ -315,3 +315,36 @@ def test_m_a_strip_holding_the_answers_only_figures_stays(on):
     got = explain.compose(REAL["CTY-US-03"]["question"], REAL["CTY-US-03"]["lines"])
     text = "\n".join(got["lines"])
     assert "Example weight 30%" in text and "Companies 7" in text          # ("S&P 500" in a name is not an answer figure)
+
+
+# AI-CONTENT/OWN-AI (#2595, post-launch): a how-to piece keeps its numbered steps on their own lines inside ONE held line, the cite on the
+# last line; the composer keeps it as one held block, in order, never a held line per step
+STEPS = ("- To compare banks' rupee rates, set each against the day's reference rate of 84.50.\n1. Find the reference rate for the day."
+         "\n2. Ask each bank for its rate and fees.\n3. Work out the total rupees, 2.4% apart at most.\n4. Add the fees. (FinLit Learn: "
+         "Sending money abroad › How to compare · 24 Dec 2026, finlitventures.com/learn/economy/remittances#how)")
+
+
+def test_n_a_how_to_piece_keeps_its_steps_together_with_the_cite_on_the_last_line(on):
+    lines = ["From FinLit Learn:", STEPS,
+             "- A bank's rate is its rupees per dollar after its margin. (FinLit Learn: Sending money abroad › What it is · 24 Dec 2026, "
+             "finlitventures.com/learn/economy/remittances#what)"]
+    got = explain.compose("How do I compare banks' rupee rates when sending money abroad?", lines)
+    assert STEPS in got["lines"]                                          # the piece whole: every step, in order, the cite after step 4
+    text = "\n".join(got["lines"])
+    assert text.index("\n1. Find") < text.index("\n2. Ask") < text.index("\n3. Work") < text.index("\n4. Add the fees. (FinLit Learn:")
+    assert not any(x.startswith(("1. Find", "2. Ask", "3. Work", "4. Add")) for x in got["lines"])     # no step is a held line of its own
+
+
+def test_o_a_cut_how_to_piece_ends_at_a_whole_step():
+    cut = ("- To compare banks' rupee rates, set each against the day's reference rate of 84.50.\n1. Find the reference rate for the day."
+           "\n2. Ask each bank for its rate and fees.\n3. Work out the total… (FinLit Learn: Sending money abroad › How to compare · 24 Dec 2026, "
+           "finlitventures.com/learn/economy/remittances#how)")
+    got = explain.trim_cut(cut)
+    assert got.startswith("- To compare banks' rupee rates, set each against the day's reference rate of 84.50.\n1. Find the reference rate "
+                          "for the day.\n2. Ask each bank for its rate and fees. (FinLit Learn:")
+    assert "3. Work out" not in got
+
+
+def test_p_a_step_number_is_never_a_sentence_of_its_own():
+    assert explain._sentences("To compare, set each against 84.50.\n1. Find the rate.\n2. Ask each bank.") == [
+        "To compare, set each against 84.50.", "1. Find the rate.", "2. Ask each bank."]

@@ -95,7 +95,8 @@ def figures_not_held(sentence: str, held: Sequence[str]) -> List[str]:
 
 
 def _sentences(text: str) -> List[str]:
-    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])", text or "") if s.strip()]
+    """The text's sentences; a how-to step's number ("\n1. Find ...") starts a sentence and is never one of its own."""
+    return [s for s in re.split(r"(?<=[.!?])(?<!\n\d\.)(?<!\n\d\d\.)\s+(?=[A-Z0-9₹(\"'])", text or "") if s.strip()]
 
 
 # plain-words readings built only from the answer's own figures (the composer's templates; each passes figures_not_held)
@@ -226,6 +227,10 @@ def off_subject(line: str, question: str, lead_doc: str) -> bool:
             and not (_one_word_names(question) & body_words))
 
 
+# a sentence's end: a full stop, "!" or "?" before a space or line break, but never a how-to step's number at the start of a line ("\n3. ")
+_SENT_END = re.compile(r"(?<!\n\d)(?<!\n\d\d)[.!?](?=\s)")
+
+
 def trim_cut(line: str) -> str:
     """A piece cut at "…" by the word limit, ended at its last full sentence or clause ("; ", ", but ", ", while ") instead, its cite kept.
     Unchanged when nothing comes before the cut but the FAQ's own question, or when the ended piece would hold no figure while the cut tail
@@ -235,7 +240,7 @@ def trim_cut(line: str) -> str:
     if not body.endswith("…"):
         return line
     head = body[:-1]
-    stops = [(m.end(), m.end()) for m in re.finditer(r"[.!?](?=\s)", head)]
+    stops = [(m.end(), m.end()) for m in _SENT_END.finditer(head)]
     stops += [(m.start(), m.start() + 1) for m in re.finditer(r";\s|,\s(?:but|while|although|though)\s", head)]
     lead = re.match(r"^- \*\*[^*]+\*\*\s*", head)                # the FAQ's own question is never the only sentence kept
     stops = sorted((cut, end) for cut, end in stops if not lead or cut > lead.end())
@@ -261,7 +266,7 @@ def strip_glance(line: str, lead: bool = False, shown: Sequence[str] = ()) -> st
     if not cite or "#glance" not in cite.group(0):
         return line
     body = line[:cite.start()].rstrip()
-    stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", body)]
+    stops = [m.end() for m in _SENT_END.finditer(body)]
     if not stops or len(figures_in(body[stops[-1]:])) < 2:
         return line
     kept = body[:stops[-1]]
