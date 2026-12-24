@@ -62,7 +62,7 @@ def asks(question: str, history: Optional[Iterable[Any]] = None, whatsnew: Any =
 OUTSIDE_BLOCKS = frozenset({
     "route",       # routing.note: which FinLit tools and which sites this kind of question uses
     "stance",      # service.stance_note: the describe-never-advise reminder for a stance question
-    "page",        # site_pages.page_note: the public FinLit page asked from (never an account page, see ACCOUNT_PAGE)
+    "page",        # site_pages.page_note: the public FinLit page asked from (only a page on PUBLIC_PAGE)
     "own_report",  # ownreports.preread: FinLit's own industry report to read first
     "demerger",    # companies.demerger_note: a name that is two listed companies
     "world",       # world_ai.note: the Global Desk's tools and wording
@@ -97,10 +97,21 @@ class Blocks:
 
 # The member's own pages: asked from one of them, the page is not named to the writer (the coordinator, 24 Dec 2026). A company's, fund's or
 # Learn page may be named.
-ACCOUNT_PAGE = re.compile(r"^/(?:holdings|portfolio|mf-portfolio|etf-portfolio|watchlists?|alerts|account|settings|profile|brief|research-reports"
-                          r"|billing|plans?/me|me|world/(?:alerts|digest))(?:[/?#]|$)", re.I)
+# The coordinator's review (24 Dec 2026): fail closed here too. A page is named to the writer only when it is on this short public list
+# (frontend/src/App.tsx routes): a company, fund, ETF, IPO, sector, news, results, Learn, glossary or Global Desk page, without its query
+# string. Any other page (an account page, a member page added later, the Console) is not named.
+PUBLIC_PAGE = re.compile(r"^/(?:stocks/[A-Za-z0-9&._-]{1,20}|companies(?:/[A-Za-z])?"
+                         r"|funds(?:/(?:\d{1,8}(?:/similar)?|compare|insights|screener))?"
+                         r"|etfs(?:/(?:compare|compare-index-funds|[A-Za-z0-9&._-]{1,20}))?"
+                         r"|ipo(?:/(?:all|[A-Za-z0-9._-]{1,60}))?"
+                         r"|sectors(?:/(?:rotation|[a-z0-9-]{1,60}))?|sector-rotation"
+                         r"|news(?:/journal(?:/[a-z0-9-]{1,120})?)?|results(?:/quarter)?"
+                         r"|learn(?:/[a-z0-9/_-]{1,160})?|glossary(?:/[A-Za-z0-9_-]{1,80})?"
+                         r"|world(?:/(?:brief|calendar|gauges|markets|methodology|sectors|sources|drivers(?:/[A-Za-z0-9_-]{1,40})?"
+                         r"|story/[A-Za-z0-9_-]{1,80}))?)/?$")
 
 
 def public_page(path: Optional[str]) -> Optional[str]:
-    """The page to name to the writer: None for an account page."""
-    return None if not path or ACCOUNT_PAGE.match(path) else path
+    """The page to name to the writer, without its query string or fragment; None unless it is on PUBLIC_PAGE."""
+    bare = re.split(r"[?#]", path or "", maxsplit=1)[0]
+    return bare if bare and PUBLIC_PAGE.match(bare) else None

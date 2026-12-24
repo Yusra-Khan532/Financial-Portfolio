@@ -314,10 +314,17 @@ def test_the_note_is_built_from_listed_blocks_only():
 
 
 @pytest.mark.parametrize("page,named", [("/portfolio", None), ("/holdings", None), ("/watchlist", None), ("/watchlists", None), ("/alerts", None),
-                                        ("/account/ai", None), ("/mf-portfolio", None), ("/world/alerts", None), ("/brief", None),
-                                        ("/stocks/RELIANCE", "/stocks/RELIANCE"), ("/learn/banks", "/learn/banks"), ("/funds/120503", "/funds/120503"),
-                                        ("/world", "/world"), (None, None)])
-def test_an_account_page_is_never_named_to_the_writer(page, named):
+                                        ("/account/ai", None), ("/mf-portfolio", None), ("/world/alerts", None), ("/world/digest", None),
+                                        ("/brief", None), ("/my-investments", None), ("/console", None), ("/dashboard", None),
+                                        ("/a-member-page-added-later", None), ("/stocks/RELIANCE/../../portfolio", None), ("", None), (None, None),
+                                        ("/stocks/RELIANCE", "/stocks/RELIANCE"), ("/stocks/RELIANCE?tab=holdings&u=42", "/stocks/RELIANCE"),
+                                        ("/learn/banks", "/learn/banks"), ("/funds/120503", "/funds/120503"), ("/etfs/NIFTYBEES", "/etfs/NIFTYBEES"),
+                                        ("/ipo/all", "/ipo/all"), ("/sectors/banks", "/sectors/banks"), ("/news#top", "/news"),
+                                        ("/results/quarter", "/results/quarter"), ("/glossary/roe", "/glossary/roe"), ("/world", "/world"),
+                                        ("/world/drivers/US10Y", "/world/drivers/US10Y")])
+def test_only_a_page_on_the_public_list_is_named_to_the_writer(page, named):
+    """Fail closed (the coordinator's review): a page not on owndata.PUBLIC_PAGE, a member page added later included, is never named, and a
+    public page goes without its query string."""
     assert owndata.public_page(page) == named
 
 
