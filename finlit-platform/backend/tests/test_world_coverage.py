@@ -333,7 +333,7 @@ def test_the_register_serves_coverage_from_the_files_first():
 def test_the_world_gdelt_job_is_declared():
     job = {j.name: j for j in build_jobs()}["world-gdelt"]
     assert job.args == ("refresh-world-gdelt", "--max-minutes", "5") and job.cls == "light" and job.interval_min == 15
-    assert job.sla.kind == "hours" and job.max_runtime_min > 5 and job.weight_mb <= 150
+    assert job.sla.kind == "hours" and job.max_runtime_min > 5 and job.weight_mb == 200   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert "world-gdelt" in LIMIT_POLICY and "429" in LIMIT_POLICY["world-gdelt"]
     jobs_md = (DOCS / "JOBS.md").read_text(encoding="utf-8")
     assert "| world-gdelt (`refresh-world-gdelt --max-minutes 5`" in jobs_md
