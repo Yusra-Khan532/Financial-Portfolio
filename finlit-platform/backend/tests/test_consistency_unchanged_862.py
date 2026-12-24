@@ -86,9 +86,9 @@ def _paras(h):
             yield t
 
 
-def test_over_every_deep_report_on_file_only_the_real_ones_are_caught():
-    """Measured on 24 Dec 2026: 252 paragraphs were flagged; now 6, all real. A new hit is either a new real mismatch (fix its sentence) or a
-    correct use the rule misreads (add it to CORRECT and fix the rule)."""
+def test_no_deep_report_on_file_says_unchanged_of_two_different_figures():
+    """Measured on 24 Dec 2026: 252 paragraphs were flagged; 6 were real, and their words now match their figures (eased, narrowed, up from).
+    A new hit is either a new real mismatch (fix its sentence) or a correct use the rule misreads (add it to CORRECT and fix the rule)."""
     import html
     hits = []
     for p in sorted(DEEP.glob("A-*.json")):
@@ -98,7 +98,7 @@ def test_over_every_deep_report_on_file_only_the_real_ones_are_caught():
                 for t in _paras(s.get(part)):
                     if unchanged_mismatch(html.unescape(t)):
                         hits.append(d["doc_id"])
-    assert len(hits) <= 6, hits
+    assert hits == [], hits
 
 
 def test_the_runner_holds_a_slot_that_says_unchanged_of_two_different_figures():
