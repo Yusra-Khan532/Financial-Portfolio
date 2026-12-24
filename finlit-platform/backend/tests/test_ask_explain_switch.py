@@ -77,3 +77,20 @@ async def test_the_console_switch_ships_off_and_moves_at_once(app):  # noqa: F81
         assert (await admin.put("/api/admin/features/ask_explain", json={"enabled": False})).status_code == 200
     assert await explainswitch.enter(app.state.store.pool) is False
     await admin.aclose()
+
+
+# B3's two points (24 Dec 2026): one switch for the cards and the composer
+def test_the_kept_card_version_follows_the_questions_switch():
+    from finlit.ask import answershape, cards
+    explainswitch._request.set(True)
+    assert answershape.enabled() is True and cards.version() == cards.VERSION + "s"       # this question's shaped cards keep their own key
+    explainswitch._request.set(False)
+    assert answershape.enabled() is False and cards.version() == cards.VERSION            # a question with the switch off: today's key, never mixed
+
+
+def test_outside_a_question_the_nightly_precompute_keeps_todays_cards(monkeypatch):
+    from finlit.ask import answershape, cards
+    explainswitch._request.set(None)                            # no question: the night's run
+    assert answershape.enabled() is False and cards.version() == cards.VERSION
+    monkeypatch.setenv("ASK_EXPLAIN", "on")                      # only the test and bank override turns it on there
+    assert answershape.enabled() is True and cards.version() == cards.VERSION + "s"

@@ -24,9 +24,11 @@ HEADS = (("meaning", "What it means"), ("context", "Context"), ("watch", "What t
 
 
 def enabled() -> bool:
-    """The one switch for the shape on every answer path (B7's composer and the answer cards): ASK_EXPLAIN=on. Off, every answer is as today."""
-    import os
-    return os.environ.get("ASK_EXPLAIN", "").strip().lower() in ("on", "1", "true", "yes")
+    """The one switch for the shape on every answer path (B7's composer and the answer cards): the Console's release flag as read for this
+    question (ask/explainswitch.py), or ASK_EXPLAIN=on in tests and bank runs. Outside a question (the nightly precompute) it is off unless
+    ASK_EXPLAIN=on, so the night never keeps shaped cards while the flag is off. Off, every answer is as today."""
+    from .explainswitch import on
+    return on()
 MOST = {"meaning": 2, "context": 3, "watch": 2}
 FOLLOWUPS_MIN, FOLLOWUPS_MAX = 2, 3
 
