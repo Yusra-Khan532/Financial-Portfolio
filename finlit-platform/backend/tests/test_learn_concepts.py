@@ -8,6 +8,7 @@ once in the economy directory. The search test proves the question finds its own
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 from datetime import date, timedelta
@@ -23,6 +24,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
     "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
     "B91": {"MFD-01": "What is a mutual fund, and how is it different from buying stocks directly?", "MFD-02": "What is the difference between direct and regular plans?", "MFD-04": "What is NAV, and does a low NAV make a fund cheap?", "MFD-05": "What is the difference between growth and IDCW options?", "MFD-13": "What is the difference between point-to-point and rolling returns?", "MFD-15": "What does the riskometer mean?", "MFD-22": "SIP or lump sum: which works better when markets are high?"},
@@ -128,7 +130,7 @@ NEXT_RELEASE = {
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
@@ -150,7 +152,10 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # industry FAQ, D08) share "SIP", a rare word, and take the next places
                 "SIP or lump sum: which works better when markets are high?": 2,
                 # B93's own FAQ answer and rules section first and second; D37 and B86's SME IPO section, both on IPOs, come next
-                "How do I apply for an IPO through UPI, and how is allotment decided?": 3}
+                "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
+                # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
+                # takes the next three places
+                "What do delta, gamma, theta and vega tell me about an option?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
@@ -161,7 +166,8 @@ MONTH = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), rang
 
 def _faq(doc):
     s = next(s for s in doc["sections"] if s["key"] == "faq")
-    return [re.sub(r"<[^>]+>", "", q) for q in re.findall(r"<summary>(.*?)</summary>", s["body_html"])]
+    # as a reader sees each heading: "F&amp;O" in the HTML is "F&O" (B94's REG-01)
+    return [html.unescape(re.sub(r"<[^>]+>", "", q)) for q in re.findall(r"<summary>(.*?)</summary>", s["body_html"])]
 
 
 def test_the_concept_docs_are_listed_published_and_never_clash_with_the_pack():
@@ -219,7 +225,8 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 top = await search.search(conn, q.replace("TCS", "tcs") if doc_id == "B47" else q, "free", limit=6)
                 # its own answer among the first three, and the doc holding most of the six places (measured 22 Dec 2026: first for three of
                 # the four; second for the Retail Direct question, after a Diversified Retail piece that shares "retail")
-                assert any(p["doc_id"] == doc_id and p["heading"] == q for p in top[:3]), (q, [p["piece"] for p in top])
+                # the heading as a reader sees it: the index keeps "F&amp;O" as the page writes it (B94's REG-01; reported for a search fix)
+                assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == q for p in top[:3]), (q, [p["piece"] for p in top])
                 assert sum(p["doc_id"] == doc_id for p in top) >= FEWER_PLACES.get(q, 4), (q, [p["piece"] for p in top])
 
 
