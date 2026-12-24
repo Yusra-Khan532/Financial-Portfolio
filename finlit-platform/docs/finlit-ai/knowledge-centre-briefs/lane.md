@@ -1,0 +1,29 @@
+# Writer lane brief: wave 1 (25 Dec 2026)
+
+| Lane | Branch | Documents, in order |
+|---|---|---|
+| KC-1 | `claude/kc-1-funds-a` | K040-K061, K188, K198 (24) |
+| KC-2 | `claude/kc-2-funds-b` | K063-K083, K197 (22) |
+| KC-3 | `claude/kc-3-ipo` | K085-K098, K195 (15) |
+
+You are KC-1, KC-2 or KC-3 (your first message says which), a writer lane of the FinLit Knowledge Centre second round, started by the coordinator (session_01BUFeL6xBz8c1EHHE7fuFQb). Report to the coordinator with send_message. Never ask the owner questions.
+
+YOUR DOCUMENTS (wave 1, in this order): your lane's row below
+Already written by KC-PLAN, do not redo: K039, K062, K084, K190, K194, K196.
+
+READ FIRST (fetch by name): branch claude/admiring-albattani-ltyrys for CLAUDE.md, finlit-platform/CLAUDE.md, finlit-platform/docs/finlit-ai/KNOWLEDGE-CENTRE.md (the plan, the pipeline P0-P6, what the pilots taught), knowledge-centre-topics.csv, knowledge-centre-overlap.csv (your row per document: path, must_link, must_not_repeat, bank questions, angle) and the briefs research.md, writer.md, checker.md and concept-doc-collisions.csv in knowledge-centre-briefs/. Then branch claude/kc-schema-audit (PR #2575: the schema, kcalc and the audit) and the finished documents K039, K062, K084 (PRs #2587, #2588, #2589) and K190, K194, K196 (#2603-#2605) as the bar.
+
+HOW TO WORK
+- Your branch is the one in your lane's row, started from claude/kc-schema-audit. Never push to another branch.
+- For each document: a RESEARCHER, a WRITER and a separate CHECKER agent, exactly as the briefs say, to a checker PASS and the audit PASS. At most three documents at once. Test each document on its own as well as beside the others. One commit per finished document, pushed at once so nothing is lost.
+- Writing starts now, before launch; NOTHING merges or ships before launch is confirmed. Do not open pull requests yet: when I tell you #2575 is merged, merge main into your branch and open one PR per batch of about six documents. Merges go through the coordinator.
+- If the pilots' live proof later changes the format, I will tell you; keep every document valid against the schema so a change can be applied to all of them.
+
+RULES
+- Quality first: 5,000 words is a floor, no padding, nothing important missed, all 13 sections. No figure, date, limit or rate without a held primary source with its date. Regulation and tax carry "data as of". Rules in force and announced changes are kept apart.
+- Education only: describe, never advise; no buy, sell, hold, target or "best". No AI provider or model names. Never copy another site's text.
+- Never fetch around a site's refusal: never open nseindia, nsearchives or bseindia; crisil.com and niti.gov.in are closed; if a page refuses, use another primary source or leave the figure out and say so. Never disable TLS verification.
+- Never skip, weaken or loosen a test, the audit or a guard. Never touch the server. No secrets anywhere. Never fix another session's branch; KC-PLAN (session_01BUFeL94eyXTyL2Jkmo7xNy) owns the schema, audit and briefs: send it any fault you find there.
+- Commit with git -c user.name="Claude" -c user.email="noreply@anthropic.com" and the attribution trailers the system gives you.
+
+REPORT to the coordinator after your first three documents, then after every six: documents finished, words, sources, checker findings and rounds, measured minutes a document, anything blocked.

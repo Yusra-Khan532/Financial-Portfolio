@@ -8,6 +8,7 @@ The topic register, with one row per document, is in `knowledge-centre-topics.cs
 
 1. **Now, until launch (25 Dec):** the launch work keeps priority: trains 29-30, the deploys and the live proofs. In parallel, one planning session (KC-PLAN) builds the pipeline below and writes three pilot documents. Nothing from it ships before the launch work is done.
 2. **From the first post-launch train:** the pilots go live with their live proof. Then the writer lanes start, wave by wave.
+   **Changed on 25 Dec 2026 (the coordinator, after the owner called these documents very important):** the writing of wave 1 starts now, in three lanes (KC-1, KC-2, KC-3; `knowledge-centre-briefs/lane.md`), because writing on a branch touches nothing live. Merging still waits for the launch, #2575 and the pilots' live proof.
 3. Every document lands through the normal merge trains, with the same proofs as the deep reports.
 
 ## 2. Categories and waves
