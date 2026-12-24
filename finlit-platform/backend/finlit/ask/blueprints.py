@@ -209,8 +209,8 @@ def blueprint(kind: Optional[str], level: str = "standard") -> str:
     return "\n".join(lines)
 
 
-# W2 (docs/finlit-ai/ANSWER-PIPELINE.md S3, the ten habits, 25 Dec 2026): the close every sectioned answer shares, in the house parts that
-# ask/answershape.py reads ("What it means", "Context", "What to watch"), numbered on from the last section, then one next question. A
+# W2 (docs/finlit-ai/ANSWER-PIPELINE.md S3, the ten habits, 25 Dec 2026): the close every sectioned answer shares, in the house parts the
+# graders read ("What it means", "Context", "What to watch"), numbered on from the last section, then one next question. A
 # comparison keeps its table and at most two sections (task #601), so it gets the other side and the next question only.
 _CLOSE = ("- Then, numbered on from the last section: \"What it means\" (what these figures say together, and the method behind them in two "
           "to four sentences from FinLit Learn or the Glossary, named: how this kind of business earns, how to read the measure), \"Context\" "
