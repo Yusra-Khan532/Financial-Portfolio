@@ -1202,7 +1202,9 @@ _BREADTH = re.compile(r"\b(?:market\s+)?breadth\b|\bstocks?\b.{0,40}\b(?:above|b
 _BREADTH_NOT = re.compile(r"\b(?:why|will|would|should|buy|sell|target|forecast|predict\w*|next|expect\w*|nifty|sensex)\b", re.I)
 _CROSSED = re.compile(r"\b(?:which|crossed|cross|crossing|names?|list)\b", re.I)
 # MKT-13 (B3, 23 Dec 2026): "What was today's advance-decline ratio?" is a breadth question without the word stocks
-_ADVANCE_DECLINE = re.compile(r"\badvance\s*[-/]?\s*decline\b|\badvances?\s+(?:and|vs\.?|versus|to)\s+declines?\b|\ba\s*/\s*d\s+ratio\b", re.I)
+# Whitespace runs are bounded (at most 3), so a long run of tabs or spaces is read in linear time (CodeQL, 24 Dec 2026).
+_ADVANCE_DECLINE = re.compile(r"\badvance\s{0,3}[-/]?\s{0,3}decline\b|\badvances?\s{1,3}(?:and|vs\.?|versus|to)\s{1,3}declines?\b"
+                              r"|\ba\s{0,3}/\s{0,3}d\s{1,3}ratio\b", re.I)
 
 
 def breadth_ask(question: str) -> Optional[Dict[str, bool]]:

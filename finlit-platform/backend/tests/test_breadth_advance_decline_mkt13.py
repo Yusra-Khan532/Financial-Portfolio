@@ -55,3 +55,20 @@ async def test_live_card_answers_mkt_13_from_the_breadth_route():
     gw = _Gw(BREADTH)
     c = await cards.live_card(gw, MKT_13)
     assert gw.paths == ["/api/sectors/breadth"] and c["kind"] == "breadth" and "advance-decline ratio of 1.56" in c["text"].splitlines()[0]
+
+
+# CodeQL (train 26, 24 Dec 2026): "Polynomial regular expression used on uncontrolled data" on _ADVANCE_DECLINE. Its whitespace runs are bounded
+# now, so a long run of tabs or spaces is read in linear time, and the same questions still match (every test above is unchanged).
+@pytest.mark.parametrize("q", ["advance" + "\t" * 10_000, "advance " + "\t" * 10_000 + "-", "advances" + "\t" * 10_000, "a" + "\t" * 10_000 + "/",
+                               "a /" + " " * 10_000 + "d", ("advance" + "\t" * 20) * 500])
+def test_a_long_run_of_whitespace_is_read_fast_and_is_not_a_question(q):
+    import time
+    t = time.perf_counter()
+    assert cards.breadth_ask(q) is None
+    assert cards._ADVANCE_DECLINE.search(q) is None
+    assert time.perf_counter() - t < 0.1
+
+
+@pytest.mark.parametrize("q", ["advance  -  decline ratio", "advance\t/\tdecline", "advances   and   declines", "A / D  ratio"])
+def test_a_few_spaces_still_match(q):
+    assert cards._ADVANCE_DECLINE.search(q), q
