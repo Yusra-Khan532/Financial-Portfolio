@@ -1,0 +1,125 @@
+"""P3 (24 Dec 2026): the answer cards in the qualitative shape (ask/shapedcards.py), with ASK_EXPLAIN on, the one switch B7's composer uses
+too. Off, every card is exactly as before. On, a Glossary definition, the market breadth card (MKT-13 and the 200-day count) and a group's
+revenue growth (M6-10) lead with their answer, say what it means, give context with sources and bring two or three follow-ups that FinLit
+answers; a card whose parts do not explain stays as it was; kept cards of one shape are never served in the other."""
+from __future__ import annotations
+
+import pytest
+
+from finlit.ask import answershape as A, cards, groupresults as GR, shapedcards as S
+from test_ask_technicals_card import BREADTH
+import test_group_results_m610 as T
+
+
+@pytest.fixture
+def on(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+
+@pytest.fixture
+def off(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+
+
+def _explains(card, q=""):
+    assert card is not None
+    assert A.problems(card["text"], card.get("followups"), q) == [], card["text"]
+    assert card["parts"]["meaning"] and 2 <= len(card["followups"]) <= 3
+
+
+def test_off_every_card_is_as_before(off):
+    for c in (cards.glossary_card("What is P/E?"), cards.breadth_card_of(BREADTH, False, True), cards.breadth_card_of(BREADTH, False),
+              GR.card(T.ROWS, T.IT, "IT companies", T.QUARTER)):
+        assert "followups" not in c and "parts" not in c and "1. What it means" not in c["text"]
+    assert cards.version() == cards.VERSION
+
+
+def test_on_a_definition_explains(on):
+    c = cards.glossary_card("What is P/E?")
+    _explains(c, "What is P/E?")
+    assert c["text"].startswith("Price-to-earnings ratio (P/E): Share price divided by earnings per share")
+    assert c["followups"] == ["What is EPS?", "How is P/E worked out?"] and c["kind"] == "define" and c["term"]
+
+
+@pytest.mark.parametrize("q", ["How is P/E worked out?", "How is ROE calculated?", "How is the current ratio computed?"])
+def test_the_formula_follow_up_is_a_definition_card(q, off):
+    assert cards.define_term(q) is not None, q
+
+
+def test_on_the_advance_decline_card_explains(on):
+    c = cards.breadth_card_of(BREADTH, False, True)
+    _explains(c, "What was today's advance-decline ratio?")
+    assert c["text"].split("\n")[0].startswith("On 21 Dec 2026, 700 stocks rose and 450 fell: an advance-decline ratio of 1.56")
+    assert "More stocks rose than fell" in c["parts"]["meaning"][0]
+    assert all(cards.breadth_ask(q) for q in c["followups"])                      # every follow-up is a breadth question FinLit answers
+
+
+def test_on_the_200_day_card_explains(on):
+    c = cards.breadth_card_of(BREADTH, False)
+    _explains(c, "How many stocks are above their 200-day average?")
+    assert c["parts"]["meaning"][0].startswith("More than half of the stocks counted") and "higher than the session before" in c["parts"]["meaning"][0]
+    assert all(cards.breadth_ask(q) for q in c["followups"])
+
+
+def test_on_which_stocks_crossed_keeps_its_lines(on):
+    c = cards.breadth_card_of(BREADTH, True)
+    assert "followups" not in c and "FinLit's breadth counts do not name the stocks" in c["text"]
+
+
+def test_more_fell_and_an_even_day_are_worded_by_direction(on):
+    for rose, fell, word in ((300, 800, "More stocks fell than rose"), (500, 500, "As many stocks rose as fell")):
+        b = dict(BREADTH, days=BREADTH["days"][:-1] + [dict(BREADTH["days"][-1], rose=rose, fell=fell)])
+        c = cards.breadth_card_of(b, False, True)
+        assert word in c["parts"]["meaning"][0], word
+
+
+def test_on_a_groups_growth_explains(on):
+    c = GR.card(T.ROWS, T.IT, "IT companies", T.QUARTER)
+    _explains(c, T.M6_10)
+    assert c["text"].startswith("Coforge Ltd grew revenue fastest among the IT companies that have declared Q2 FY27 (Jul to Sep 2026): +31.2%")
+    assert c["parts"]["meaning"] == ["6 of the 8 grew, 2 of them by 10% or more, while 2 sold less than a year earlier."]
+    assert any(x.startswith("Shrank: Wipro Ltd -1.3%, Mphasis Ltd -0.4%.") for x in c["parts"]["context"])
+
+
+def test_none_shrank_and_none_grew(on):
+    up = [dict(r, revenueYoY=abs(r["revenueYoY"])) for r in T.ROWS]
+    assert "and none sold less than a year earlier" in GR.card(up, T.IT, "IT companies", T.QUARTER)["parts"]["meaning"][0]
+    down = [dict(r, revenueYoY=-abs(r["revenueYoY"]) - 0.1) for r in T.ROWS]
+    c = GR.card(down, T.IT, "IT companies", T.QUARTER)
+    assert c["text"].startswith("None of the 8 IT companies that have declared Q2 FY27 (Jul to Sep 2026) grew revenue on a year earlier")
+
+
+def test_parts_that_do_not_explain_leave_the_card_as_it_was(on):
+    card = {"kind": "x", "text": "as before"}
+    assert S.shaped(card, A.Parts(lead="A bare line with no source."), "") is card
+    assert S.shaped(card, None, "") is card and S.shaped(None, A.Parts(lead="x"), "") is None
+    assert S.shaped(card, A.Parts(lead="L [s t u]", meaning=["a", "b", "c"]), "") is card          # a writer's slip: render refuses it
+
+
+def test_every_glossary_definition_is_shaped_or_left_as_it_was_and_no_follow_up_asks_for_advice(on):
+    idx = cards.glossary_index()
+    entries = list({id(v): v for v in idx.values()}.values())
+    shaped = 0
+    for t in entries:
+        c = cards.define_card(t)
+        if "followups" in c:
+            shaped += 1
+            assert A.problems(c["text"], c["followups"], "") == [], t.get("term")
+            assert A.followup_problems("", c["followups"]) == [], (t.get("term"), c["followups"])
+        else:
+            assert "1. What it means" not in c["text"]
+    assert shaped >= 0.8 * len(entries), (shaped, len(entries))
+
+
+def test_kept_cards_of_one_shape_are_never_served_in_the_other(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    plain = cards.version()
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert cards.version() == plain + "s"
+
+
+def test_the_card_routes_send_the_follow_ups():
+    import pathlib
+    root = pathlib.Path(cards.__file__).resolve().parent
+    assert '"followups": list(card["followups"])' in (root / "opencards.py").read_text(encoding="utf-8")
+    assert (root / "api.py").read_text(encoding="utf-8").count('"followups": list(cd["followups"])') == 2

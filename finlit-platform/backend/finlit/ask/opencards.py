@@ -188,5 +188,7 @@ async def open_card(request: Request, body: CardIn):
     await served(store, "computed", False, card=1, open_card=1, card_ms=int((time.monotonic() - started) * 1000))
     subj = card.get("subject") or {}
     out = {"kind": card["kind"], "text": card["text"], "pages": card.get("pages") or [], "subject": subj, "label": cards.LABEL,
-           "disclaimer": service.disclaimer_for("company" if card["kind"] in ("figures", "compare") else subj.get("kind"))}
+           "disclaimer": service.disclaimer_for("company" if card["kind"] in ("figures", "compare") else subj.get("kind")),
+           # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
+           **({"followups": list(card["followups"])} if card.get("followups") else {}), **({"parts": card["parts"]} if card.get("parts") else {})}
     return JSONResponse({"card": out, **status}, headers=NO_STORE)

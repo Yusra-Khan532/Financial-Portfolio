@@ -1,0 +1,223 @@
+"""The answer cards in the qualitative shape (ask/answershape.py; the owner, 24 Dec 2026: answers that explain, not bare values). Each function
+builds a card kind's Parts from the facts that card already holds (never a new figure, never a new reading), and `shaped` writes them into
+the card: the text rendered by answershape.render, the follow-ups as card["followups"] (the panel's chips) and the parts as card["parts"].
+Used only with ASK_EXPLAIN on (answershape.enabled), the switch B7's composer uses too, so every answer path moves to the shape together.
+A card whose parts do not explain (answershape.problems) is left as it was: the shape never makes an answer worse. Pure: tested
+(tests/test_shaped_cards.py)."""
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Optional
+
+from . import answershape as A
+
+
+def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "") -> Optional[Dict[str, Any]]:
+    """The card with its text in the shape, its follow-ups and its parts; the card unchanged when the parts are missing or do not explain."""
+    if card is None or parts is None:
+        return card
+    try:
+        text = A.render(parts)
+    except ValueError:
+        return card
+    if A.problems(text, parts.followups, question):
+        return card
+    return dict(card, text=text, followups=list(parts.followups), parts=parts.as_dict())
+
+
+# ------------------------------------------------------------------------------------------------ define: one Glossary entry
+# Words too general to stand as a follow-up of their own ("share", "price", "account"): an entry named only by one is never suggested
+_GENERIC = {"share", "shares", "price", "prices", "account", "accounts", "profit", "profits", "equity", "debt", "company", "stock", "stocks", "bank",
+            "banks", "interest", "tax", "taxes", "loan", "loans", "deposit", "deposits", "market", "markets", "revenue", "earnings", "cash", "asset",
+            "assets", "fund", "funds", "income", "cost", "costs", "rate", "rates", "return", "returns", "value", "growth", "capital", "money", "ledger"}
+
+
+_STOP = {"the", "a", "an", "of", "to", "in", "on", "and", "or", "for", "by", "as", "is", "it", "its", "at", "with", "from", "that", "this", "be",
+         "are", "was", "can", "how", "much", "more", "less", "than", "each", "per", "one", "all", "not", "into", "over", "after", "before"} | _GENERIC
+
+
+def _content(text: str) -> set:
+    return {w for w in re.findall(r"[a-z][a-z'-]{2,}", (text or "").lower()) if w not in _STOP}
+
+
+def _clean(e: Dict[str, Any]) -> bool:
+    """An entry whose name reads as one thing to ask about ("EPS"), not a pair or a list ("Net interest income and NIM", "Score bands (...)")."""
+    term = str(e.get("term") or "")
+    return bool(term) and " and " not in term and "," not in term and " vs" not in term.lower()
+
+
+_NAMES: Dict[int, tuple] = {}
+
+
+def _names(idx: Dict[str, Dict[str, Any]]) -> tuple:
+    """(every entry once, [(name, entry)]) for the names that may stand as a follow-up, read once per Glossary index."""
+    key = id(idx)
+    if key not in _NAMES:
+        every = list({id(v): v for v in idx.values()}.values())
+        names: List[tuple] = []
+        for e in every:
+            if not _clean(e):
+                continue
+            for k, name in enumerate([e.get("term", ""), *(e.get("aliases") or [])]):
+                raw = re.sub(r"\s*\([^)]*\)\s*", " ", str(name)).strip()
+                n = raw.lower()
+                if len(n) < 3 or n in _GENERIC or " and " in n:
+                    continue
+                if " " not in n and not (raw.isupper() and len(raw) <= 8) and (k > 0 or len(n) < 6):
+                    continue      # one plain word counts only as the entry's own name of 6+ letters ("collateral"); an abbreviation always ("EPS")
+                names.append((n, e))
+        words = {id(e): _content(" ".join(str(e.get(x) or "") for x in ("term", "meaning"))) for e in every}
+        _NAMES.clear()
+        _NAMES[key] = (every, names, words)
+    return _NAMES[key]
+
+
+def _mentioned(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], most: int = 2, fill: bool = True) -> List[Dict[str, Any]]:
+    """Other Glossary entries this entry's own words name (its meaning, why and how): its own topic's first, then in the order they come; then
+    entries of its topic. A name that is one general word ("share") never counts."""
+    own = str(t.get("id") or "")
+    topic = t.get("topic")
+    words = " ".join(str(t.get(k) or "") for k in ("meaning", "why", "how")).lower()
+    every, names, their = _names(idx)
+    hits: List[tuple] = []
+    seen = {own}
+    for n, e in names:                    # (name, entry), each entry's names in its own order: its first name found counts
+        eid = str(e.get("id") or "")
+        if eid in seen or n not in words:
+            continue
+        m = re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", words)
+        if m:
+            hits.append((0 if e.get("topic") == topic else 1, m.start(), -len(n), e))
+            seen.add(eid)
+    out = [h[3] for h in sorted(hits, key=lambda h: h[:3])][:most]
+    if fill and len(out) < most:          # entries of its topic that share the most words with its own (at least one), never a stranger
+        mine = _content(words + " " + str(t.get("term") or ""))
+        same = []
+        for e in every:
+            if e.get("topic") != topic or str(e.get("id") or "") in seen or not _clean(e):
+                continue
+            k = len(mine & their[id(e)])
+            if k:
+                same.append((-k, str(e.get("term") or ""), e))
+        out += [e for _, _, e in sorted(same, key=lambda h: h[:2])][:most - len(out)]
+    return out
+
+
+def _named(term: str) -> str:
+    """A term as a question names it: its short form when it has one ("P/E"), else the term with a lower-case first letter unless it is an
+    abbreviation ("collateral", "EBITDA", "CASA ratio")."""
+    m = re.search(r"\(([^)]{1,24})\)\s*$", term or "")
+    if m:
+        return m.group(1)
+    t = (term or "").strip()
+    if len(t) > 1 and t[0].isupper() and t[1].islower():
+        return t[0].lower() + t[1:]
+    return t
+
+
+def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str) -> Optional[A.Parts]:
+    """A Glossary entry as Parts: the lead is its meaning; "What it means" is why it matters; Context is how it is read, its formula and what
+    FinLit does with it (the worked example fills a place left empty); the follow-ups ask for the entries its own words name."""
+    term = str(t.get("term") or "").strip()
+    meaning = " ".join(str(t.get("meaning") or "").split())
+    if not term or not meaning:
+        return None
+    src = f"[{source}: {term}]"
+    context: List[str] = []
+    if t.get("how"):
+        context.append(f"How it is read: {' '.join(str(t['how']).split())} {src}")
+    if t.get("formula"):
+        context.append(f"Formula: {' '.join(str(t['formula']).split())} {src}")
+    if t.get("finlit"):
+        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {src}")
+    ex = t.get("example")
+    if ex and len(context) < 3:
+        steps = [" ".join(str(x).split()) for x in ex] if isinstance(ex, list) else [" ".join(str(ex).split())]
+        context.append("Example: " + " ".join(steps) + f" {src}")
+    why = " ".join(str(t.get("why") or "").split())
+    named = [e for e in _mentioned(t, idx, most=2, fill=False)]
+    fu = [f"What is {_named(str(e.get('term') or ''))}?" for e in named]
+    if t.get("formula"):
+        fu.append(f"How is {_named(term)} worked out?")
+    if len(fu) < 2:
+        fu += [f"What is {_named(str(e.get('term') or ''))}?" for e in _mentioned(t, idx, most=2 - len(fu) + len(named), fill=True)[len(named):]]
+    missing: Dict[str, str] = {}
+    if not why:
+        missing["meaning"] = "No note on why it matters is held for this term."
+    if not context:
+        missing["context"] = "No worked reading is held for this term."
+    return A.Parts(lead=f"{term}: {meaning} {src}", meaning=[why] if why else [], context=context[:3], followups=fu[:3], missing=missing)
+
+
+# ------------------------------------------------------------------------------------------------ breadth: the market's day (MKT-13 and the rest)
+BREADTH_SRC = "[FinLit market breadth, Sector Pulse's stocks]"
+
+
+def breadth_parts(lines: List[str], t: Dict[str, Any], p: Optional[Dict[str, Any]], ad: bool) -> Optional[A.Parts]:
+    """The breadth card's lines as Parts (never for "which stocks crossed", whose lines say what is not held). `t` and `p` are the latest
+    session's counts and the one before; `lines` are breadth_lines' own, so every figure is the card's. The meaning says what the counts
+    describe, worded by their direction only."""
+    if not lines:
+        return None
+    a200, n200 = t.get("a200"), t.get("n200")
+    rose, fell = t.get("rose"), t.get("fell")
+    fu_ad = "What was today's advance-decline ratio?"
+    fu_200, fu_50 = "How many stocks are above their 200-day average?", "How many stocks are above their 50-day average?"
+    if ad and isinstance(rose, int) and isinstance(fell, int):
+        lead, rest = lines[0], lines[1:]
+        if rose > fell:
+            meaning = "More stocks rose than fell, so the day's gains were spread across many stocks rather than held by a few."
+        elif rose < fell:
+            meaning = "More stocks fell than rose, so the day's declines were spread across many stocks rather than held by a few."
+        else:
+            meaning = "As many stocks rose as fell, so the day was evenly split."
+        follow = [fu_200, fu_50]
+    else:
+        lead, rest = lines[0], lines[1:]
+        if not (isinstance(a200, int) and n200):
+            return None
+        half = "More than half" if a200 * 2 > n200 else ("Fewer than half" if a200 * 2 < n200 else "Exactly half")
+        meaning = f"{half} of the stocks counted closed above their 200-day average, the long-run price trend FinLit counts for each stock."
+        if p and isinstance(p.get("a200"), int) and p.get("n200"):
+            now, then = a200 / n200, p["a200"] / p["n200"]
+            meaning += (" That share was higher than the session before." if now > then else
+                        " That share was lower than the session before." if now < then else " That share was the same as the session before.")
+        follow = [fu_ad, fu_50]
+    context = []
+    for x in rest:
+        x = x[2:] if x.startswith("- ") else x
+        context.append(x if "[" in x else f"{x.rstrip('.')}. {BREADTH_SRC}")
+    return A.Parts(lead=lead, meaning=[meaning], context=context[:3],
+                   missing={} if context else {"context": "No other count is held for this session."}, followups=follow)
+
+
+# ------------------------------------------------------------------------------------------------ a group's revenue growth (M6-10)
+def group_parts(got: List[Dict[str, Any]], shrank: List[Dict[str, Any]], members: set, label: str, span: str, source: str,
+                most: int) -> Optional[A.Parts]:
+    """groupresults.card's rows as Parts: the fastest grower leads; the meaning says how spread the growth was (how many grew, how many
+    shrank, from the rows); Context names the next fastest, the companies that shrank and how many have declared."""
+    if len(got) < 2:
+        return None
+    def nm(r: Dict[str, Any]) -> str:
+        return str(r.get("name") or r["symbol"])
+    def pct(r: Dict[str, Any]) -> str:
+        return f"{float(r['revenueYoY']):+.1f}%".replace("+-", "-")
+    top = got[0]
+    grew = [r for r in got if float(r["revenueYoY"]) >= 0]
+    lead = (f"{nm(top)} grew revenue fastest among the {label} that have declared {span}: {pct(top)} on a year earlier, to "
+            f"₹{float(top['revenue']):,.0f} Cr. {source}") if float(top["revenueYoY"]) >= 0 else \
+           (f"None of the {len(got)} {label} that have declared {span} grew revenue on a year earlier; {nm(top)} came closest at {pct(top)}. {source}")
+    fast10 = sum(1 for r in grew if float(r["revenueYoY"]) >= 10)
+    meaning = (f"{len(grew)} of the {len(got)} grew" + (f", {fast10} of them by 10% or more" if fast10 else "") +
+               (f", while {len(shrank)} sold less than a year earlier." if shrank else ", and none sold less than a year earlier."))
+    context = []
+    nxt = [r for r in grew[1:most]]
+    if nxt:
+        context.append("Next fastest: " + ", ".join(f"{nm(r)} {pct(r)}" for r in nxt) + f". {source}")
+    if shrank:
+        context.append("Shrank: " + ", ".join(f"{nm(r)} {pct(r)}" for r in shrank) + f". {source}")
+    context.append(f"{len(got)} of the {len(members)} {label} FinLit classifies have declared this quarter so far. [FinLit results page]")
+    follow = [f"How did {label}' operating margins change in {span.split(' (')[0]}?" if label.endswith("s") else
+              f"How did {label}'s operating margins change in {span.split(' (')[0]}?",
+              f"What was {nm(top)}'s revenue growth over the last four quarters?"]
+    return A.Parts(lead=lead, meaning=[meaning], context=context[:3], followups=follow)

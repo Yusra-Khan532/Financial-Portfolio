@@ -21,6 +21,12 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
 HEADS = (("meaning", "What it means"), ("context", "Context"), ("watch", "What to watch"))
+
+
+def enabled() -> bool:
+    """The one switch for the shape on every answer path (B7's composer and the answer cards): ASK_EXPLAIN=on. Off, every answer is as today."""
+    import os
+    return os.environ.get("ASK_EXPLAIN", "").strip().lower() in ("on", "1", "true", "yes")
 MOST = {"meaning": 2, "context": 3, "watch": 2}
 FOLLOWUPS_MIN, FOLLOWUPS_MAX = 2, 3
 
