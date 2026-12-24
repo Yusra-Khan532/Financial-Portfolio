@@ -1,0 +1,420 @@
+{
+ "source": "/api/jobs/status, 22 Dec 2026 03:49 UTC (version 04d6cb3)",
+ "single_run_p95_x_1_4": {
+  "ai-never-dead-end": 230,
+  "alt-data": 140,
+  "ask-cards": 135,
+  "connection-map": 125,
+  "unlisted": 150
+ },
+ "raised_to_the_gates_measured_figure": {
+  "ai-canary": {
+   "before": 60,
+   "now": 170,
+   "p95": 152,
+   "runs": 11
+  },
+  "ai-cost-rollup": {
+   "before": 100,
+   "now": 170,
+   "p95": 154,
+   "runs": 2
+  },
+  "alerts-daily": {
+   "before": 80,
+   "now": 170,
+   "p95": 146,
+   "runs": 5
+  },
+  "alerts-flag": {
+   "before": 40,
+   "now": 60,
+   "p95": 46,
+   "runs": 4
+  },
+  "alerts-live": {
+   "before": 80,
+   "now": 160,
+   "p95": 145,
+   "runs": 20
+  },
+  "ath": {
+   "before": 120,
+   "now": 200,
+   "p95": 180,
+   "runs": 20
+  },
+  "basket-changes": {
+   "before": 300,
+   "now": 400,
+   "p95": 357,
+   "runs": 6
+  },
+  "breadth": {
+   "before": 400,
+   "now": 490,
+   "p95": 442,
+   "runs": 5
+  },
+  "calendars": {
+   "before": 60,
+   "now": 160,
+   "p95": 145,
+   "runs": 20
+  },
+  "canary": {
+   "before": 100,
+   "now": 220,
+   "p95": 192,
+   "runs": 18
+  },
+  "candles": {
+   "before": 150,
+   "now": 180,
+   "p95": 158,
+   "runs": 10
+  },
+  "commodity-history": {
+   "before": 80,
+   "now": 180,
+   "p95": 157,
+   "runs": 12
+  },
+  "company-brief": {
+   "before": 300,
+   "now": 430,
+   "p95": 387,
+   "runs": 9
+  },
+  "concalls": {
+   "before": 150,
+   "now": 180,
+   "p95": 161,
+   "runs": 20
+  },
+  "coverage": {
+   "before": 100,
+   "now": 160,
+   "p95": 138,
+   "runs": 11
+  },
+  "deals": {
+   "before": 60,
+   "now": 90,
+   "p95": 81,
+   "runs": 20
+  },
+  "dhan-check": {
+   "before": 60,
+   "now": 100,
+   "p95": 86,
+   "runs": 2
+  },
+  "doc-articles": {
+   "before": 150,
+   "now": 190,
+   "p95": 165,
+   "runs": 20
+  },
+  "doc-search-test": {
+   "before": 250,
+   "now": 730,
+   "p95": 657,
+   "runs": 3
+  },
+  "eod-candles": {
+   "before": 150,
+   "now": 180,
+   "p95": 162,
+   "runs": 13
+  },
+  "exposure-extract": {
+   "before": 150,
+   "now": 170,
+   "p95": 153,
+   "runs": 20
+  },
+  "facts": {
+   "before": 180,
+   "now": 200,
+   "p95": 181,
+   "runs": 12
+  },
+  "feed-sort": {
+   "before": 120,
+   "now": 170,
+   "p95": 153,
+   "runs": 20
+  },
+  "filing-feed-check": {
+   "before": 150,
+   "now": 170,
+   "p95": 154,
+   "runs": 8
+  },
+  "filing-text": {
+   "before": 150,
+   "now": 280,
+   "p95": 254,
+   "runs": 20
+  },
+  "finedge-export": {
+   "before": 150,
+   "now": 170,
+   "p95": 151,
+   "runs": 17
+  },
+  "forecast-calibrate": {
+   "before": 250,
+   "now": 440,
+   "p95": 391,
+   "runs": 9
+  },
+  "fpi-sectors": {
+   "before": 80,
+   "now": 180,
+   "p95": 155,
+   "runs": 10
+  },
+  "global-cues": {
+   "before": 60,
+   "now": 180,
+   "p95": 155,
+   "runs": 18
+  },
+  "history-probe": {
+   "before": 100,
+   "now": 180,
+   "p95": 156,
+   "runs": 2
+  },
+  "indices": {
+   "before": 100,
+   "now": 170,
+   "p95": 146,
+   "runs": 11
+  },
+  "insider-trades": {
+   "before": 200,
+   "now": 290,
+   "p95": 258,
+   "runs": 1
+  },
+  "integrity": {
+   "before": 100,
+   "now": 190,
+   "p95": 172,
+   "runs": 11
+  },
+  "ipo-gmp": {
+   "before": 60,
+   "now": 170,
+   "p95": 151,
+   "runs": 20
+  },
+  "lab-candles": {
+   "before": 90,
+   "now": 180,
+   "p95": 156,
+   "runs": 17
+  },
+  "lab-oi-flow": {
+   "before": 80,
+   "now": 100,
+   "p95": 87,
+   "runs": 20
+  },
+  "lab-scanner": {
+   "before": 260,
+   "now": 380,
+   "p95": 340,
+   "runs": 17
+  },
+  "listing": {
+   "before": 100,
+   "now": 150,
+   "p95": 129,
+   "runs": 20
+  },
+  "logos": {
+   "before": 100,
+   "now": 170,
+   "p95": 151,
+   "runs": 11
+  },
+  "macro": {
+   "before": 100,
+   "now": 180,
+   "p95": 163,
+   "runs": 12
+  },
+  "macro-outlook": {
+   "before": 100,
+   "now": 180,
+   "p95": 156,
+   "runs": 20
+  },
+  "market-mood": {
+   "before": 350,
+   "now": 520,
+   "p95": 465,
+   "runs": 20
+  },
+  "mf": {
+   "before": 180,
+   "now": 230,
+   "p95": 206,
+   "runs": 20
+  },
+  "news-sentiment": {
+   "before": 350,
+   "now": 550,
+   "p95": 497,
+   "runs": 20
+  },
+  "offload-dispatch": {
+   "before": 150,
+   "now": 170,
+   "p95": 152,
+   "runs": 20
+  },
+  "ownership-insights": {
+   "before": 120,
+   "now": 150,
+   "p95": 128,
+   "runs": 20
+  },
+  "portfolios": {
+   "before": 200,
+   "now": 310,
+   "p95": 278,
+   "runs": 13
+  },
+  "price-sections": {
+   "before": 200,
+   "now": 250,
+   "p95": 220,
+   "runs": 13
+  },
+  "prune": {
+   "before": 150,
+   "now": 210,
+   "p95": 182,
+   "runs": 13
+  },
+  "quotes": {
+   "before": 100,
+   "now": 210,
+   "p95": 182,
+   "runs": 20
+  },
+  "results": {
+   "before": 60,
+   "now": 190,
+   "p95": 170,
+   "runs": 20
+  },
+  "results-light": {
+   "before": 60,
+   "now": 120,
+   "p95": 104,
+   "runs": 20
+  },
+  "scores-export": {
+   "before": 250,
+   "now": 440,
+   "p95": 396,
+   "runs": 9
+  },
+  "scores-live": {
+   "before": 200,
+   "now": 420,
+   "p95": 377,
+   "runs": 20
+  },
+  "screens": {
+   "before": 80,
+   "now": 180,
+   "p95": 160,
+   "runs": 8
+  },
+  "stress": {
+   "before": 300,
+   "now": 420,
+   "p95": 381,
+   "runs": 11
+  },
+  "world-brief": {
+   "before": 170,
+   "now": 220,
+   "p95": 191,
+   "runs": 20
+  },
+  "world-calendar": {
+   "before": 120,
+   "now": 180,
+   "p95": 157,
+   "runs": 20
+  },
+  "world-classify": {
+   "before": 180,
+   "now": 210,
+   "p95": 186,
+   "runs": 20
+  },
+  "world-gdelt": {
+   "before": 120,
+   "now": 200,
+   "p95": 174,
+   "runs": 20
+  },
+  "world-gold": {
+   "before": 120,
+   "now": 190,
+   "p95": 170,
+   "runs": 9
+  },
+  "world-markets": {
+   "before": 60,
+   "now": 100,
+   "p95": 87,
+   "runs": 20
+  },
+  "world-news": {
+   "before": 120,
+   "now": 160,
+   "p95": 139,
+   "runs": 20
+  },
+  "world-screen": {
+   "before": 70,
+   "now": 170,
+   "p95": 154,
+   "runs": 20
+  },
+  "world-sources": {
+   "before": 80,
+   "now": 150,
+   "p95": 131,
+   "runs": 20
+  },
+  "world-tag": {
+   "before": 120,
+   "now": 170,
+   "p95": 152,
+   "runs": 20
+  }
+ },
+ "kept_below_the_container": {
+  "discovery": {
+   "declared": 250,
+   "gate": 800,
+   "p95": 720
+  },
+  "presets": {
+   "declared": 350,
+   "gate": 800,
+   "p95": 763
+  }
+ }
+}
