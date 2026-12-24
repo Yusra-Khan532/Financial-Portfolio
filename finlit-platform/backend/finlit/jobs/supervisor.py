@@ -227,6 +227,7 @@ class Plan:
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
+    has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
 
 # The owner's written exception (21 Nov 2026): "Saturday night till Sunday morning the sector job is given priority; other jobs can be stopped at that
@@ -755,14 +756,20 @@ class Supervisor:
     def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
         """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
         (MEMBER_LIVE_JOBS), a job owning a market-hours dataset (market_live: listing), a live-price job past its interval (market_stale_min), or
-        a job past a market-facing promise (_market_facing). lab-rsi's 15-minute heatmap and the other run-alone jobs are not: they wait for an
-        overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
+        a job past a market-facing promise (_market_facing: candles, price-sections, lab-*), and results only while its work probe says a
+        declared result is waiting. A late job that is not market-facing (ingest, ingest-day, concalls, world-*) and lab-rsi's 15-minute heatmap
+        are not: they wait for an overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
         job = self.jobs.get(name) if name else None
         if job is None:
             return False
         if name in MEMBER_LIVE_JOBS or market_live(job) or self.market_stale_min(job, plan.states.get(name), now) is not None:
             return True
-        return name in plan.late_due and self._market_facing(job)
+        if not (name in plan.late_due and self._market_facing(job)):
+            return False      # a late job that is not market-facing (ingest, ingest-day, concalls, world-*) never takes an overdue job's slice
+        # 24 Dec 2026 (09:20:03Z, the coordinator): a late market-facing job with a work probe (results) is members' live work only while it has
+        # work waiting (a declared result not yet read); nothing waiting, the overdue export keeps its slice. An unanswerable probe counts as
+        # waiting. A late market-facing job without one (candles, price-sections, lab-*: what members see) stays members' live work
+        return not (job.work_probe and plan.has_work.get(name) is False)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
@@ -863,6 +870,9 @@ class Supervisor:
         # does not keep its turn over them: they are looked at first, and the claim goes back to the queue
         plan.late_due = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.sla.kind != "none" and n in states
                          and not yields_to_move(j) and sla_status(j, states[n], now).breached]
+        for n in plan.late_due:       # 24 Dec 2026: a late job's own work probe (results), read only while it is late (Job.work_probe)
+            if self.jobs[n].work_probe:
+                plan.has_work[n] = await self._probe(self.jobs[n].work_probe, now)
         if claim and claim not in plan.late_due and claim not in starved and plan.late_due:
             claim = None
         # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)

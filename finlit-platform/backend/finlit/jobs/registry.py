@@ -340,6 +340,10 @@ class Job:
     # capture: finedge_capture.behind_line, CAPTURE_LANE_FLOOR_H). While it says so the job may run beside a job already in its class's lane (one
     # extra place, the audit lane), if the memory gate lets it; nothing running is stopped, paused or shortened (Supervisor._blocker, docs/JOBS.md).
     behind_probe: Optional[str] = None
+    # 24 Dec 2026 (the coordinator, from 09:20:03Z: finedge-export paused "for results" the 11th time in 24 hours): a probe answering whether the
+    # job has work waiting right now (results: a declared result not yet read). A late job with one counts as members' live work in market hours
+    # (Supervisor._member_live) only while it answers True; an unanswerable probe changes nothing
+    work_probe: Optional[str] = None
 
     def priority_at(self, now: datetime) -> int:
         """The priority the supervisor orders by at `now`: the raised one until its end, then `priority`. Pure: tested."""
@@ -548,7 +552,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- results and calendars: light, never paused by the admin switch, never starved
         Job("results", ("refresh-results",), priority=1, max_runtime_min=20, weight_mb=190, honours_pause=False, stall_min=15, resumable=True,
             interval_min=25, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 1.5), visitor_gate="env:RESULTS_NEED_VISITOR",
-            owns=("results",), what="rebuild companies that have just declared quarterly results"),
+            owns=("results",), work_probe="results-waiting", what="rebuild companies that have just declared quarterly results"),
         Job("results-light", ("refresh-results-light",), priority=2, max_runtime_min=30, weight_mb=120, honours_pause=False, stall_min=15, resumable=True,
             interval_min=55, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 2.0), visitor_gate="env:RESULTS_NEED_VISITOR",
             owns=("results",), what="quarter figures of smaller companies that declared (one provider call each)"),
