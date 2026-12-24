@@ -42,7 +42,12 @@ async def test_with_no_model_the_six_are_answered_from_their_faq_never_not_held(
     r = _row(qid)
     got = await ladder.no_model(GW(r["piece"]), r["question"], intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data", got["text"][:300]
-    words = ladder.piece_text(r["piece"], r["question"]).split()
+    shown = ladder.piece_text(r["piece"], r["question"])
+    from finlit.ask import explain
+    lead = f"**{r['piece']['heading']}** "
+    if explain.on() and lead not in got["text"]:      # #2619: a bold question repeating the member's is dropped where the reply reads on topic without it; the answer's own words are still required
+        shown = shown.replace(lead, "", 1)
+    words = shown.split()
     assert " ".join(words[:12]) in got["text"]
 
 
