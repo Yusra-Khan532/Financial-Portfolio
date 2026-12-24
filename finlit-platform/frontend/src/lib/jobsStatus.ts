@@ -27,6 +27,8 @@ export type JobsStatus = {
   /** 21 Dec 2026: of the top 1,000 and 2,500 companies in the store's order, how many have their report and financials stored (measured after each
    * ingest and prune run), judged against COVERAGE_MIN_TOP1000_PCT / COVERAGE_MIN_TOP2500_PCT; ok null = not measured yet. */
   storedCoverage?: StoredCoverage;
+  /** Due jobs waiting for their turn (memory, the lane, a run-alone job); over24h: those that have not run for more than a day (task #928). */
+  starved?: { count: number; oldestWaitH: number | null; over24h?: { job: string; waitedH: number }[] };
 };
 export type StoredCoverage = {
   at: string | null; ok: boolean | null; reason: string | null; old?: boolean; ageHours?: number | null; note?: string;
@@ -52,7 +54,11 @@ export function bannerLines(s?: JobsStatus | null): BannerLine[] {
   const cov = s.storedCoverage;
   if (cov?.ok === false) out.push({ level: "bad", text: `Stored company reports are below the minimum: ${cov.tops.filter((t) => t.ok === false).map((t) => `top ${t.top.toLocaleString("en-IN")} has ${t.stored.toLocaleString("en-IN")} of ${t.companies.toLocaleString("en-IN")} (${t.pct}%, minimum ${t.minPct}%)`).join("; ")}.${cov.missing && cov.missing.largest.length ? ` Largest missing: ${cov.missing.largest.slice(0, 5).map((m) => m.symbol).join(", ")}.` : ""}` });
   if (s.data.system && s.data.system.diskOk === false) out.push({ level: "bad", text: `Server disk is ${s.data.system.diskPercent}% full.` });
-  for (const j of s.degraded || []) out.push({ level: "warn", text: `${j.name} finished degraded (the last good figures stay in use): ${j.reason || "an optional step did not work"}` });
+  // task #928: a job that has not run for more than a day is a problem, not a note (every job runs every day); it is listed once, here
+  const starved = s.starved?.over24h || [];
+  for (const j of starved) out.push({ level: "bad", text: `${j.job} has not run for ${j.waitedH.toFixed(1)} h: it is waiting for its turn (memory or another job).` });
+  const starvedNames = new Set(starved.map((j) => j.job));
+  for (const j of (s.degraded || []).filter((x) => !(starvedNames.has(x.name) && (x.reason || "").startsWith("starved")))) out.push({ level: "warn", text: `${j.name} finished degraded (the last good figures stay in use): ${j.reason || "an optional step did not work"}` });
   for (const n of s.nearLimit || []) out.push({ level: "warn", text: n.timedOut ? `${n.name} reached its ${n.limitMin}-minute time limit recently: it needs its work split or its limit raised before it starts failing.` : `${n.name} is using ${n.usePct}% of its ${n.limitMin}-minute time limit: it needs attention before it starts failing.` });
   for (const d of s.disabledByConfig) out.push({ level: "warn", text: `${d.name} is switched off by configuration: ${d.reason}.` });
   if (cov?.old) out.push({ level: "warn", text: `The stored-reports count is ${cov.ageHours} h old: the nightly refresh or the prune has not measured it since.` });

@@ -248,6 +248,25 @@ class FallbackQuotes:
         return {params["symbol"]: row}
 
 
+async def test_a_closing_price_keeps_a_change_that_fits_it(ingested):  # noqa: F811
+    """24 Dec 2026: after the close Dhan sends the day's close as its previous close, so no change. The stored report kept the change of the earlier
+    price beside the closing price; now the change is worked out against the same day's previous close, or left out for another day's."""
+    from finlit import jsonx, worker
+    async with ingested.pool.acquire() as conn:
+        await conn.execute("DELETE FROM dhan_instruments")
+        await conn.execute("INSERT INTO dhan_instruments (exch, security_id, symbol, series) VALUES ('NSE', '2885', 'RELIANCE', 'EQ')")
+    closing = {"last_price": 1230.0, "net_change": 0, "ohlc": {"open": 1235.0, "high": 1236.0, "low": 1223.0, "close": 1230.0},
+               "last_trade_time": "24/12/2026 15:29:58"}
+    for held_at, want in (("2026-12-24T14:03:13+05:30", (-5.0, -0.4, 1235.0)), ("2026-12-23T15:29:58+05:30", (None, None, None))):
+        body = jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])
+        body["quote"].update(price=1224.6, change=-10.4, changePct=-0.84, previousClose=1235.0, asOf=held_at)
+        await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": body})
+        assert await worker.refresh_quotes(FallbackQuotes(refuse=True), ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): closing})) == 1
+        q = jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])["quote"]
+        assert (q["price"], q["asOf"]) == (1230.0, "2026-12-24T15:29:58+05:30")
+        assert (q.get("change"), q.get("changePct"), q.get("previousClose")) == want, held_at
+
+
 async def test_after_finedge_ends_a_dhan_miss_never_writes_an_older_or_timeless_price(ingested):  # noqa: F811
     """For #899: on a Dhan miss or outlier the job asks the fallback. A fallback answer older than the price held (a frozen copy), or with no trade
     time, or a refusal, leaves the held price and its own time as they were; a newer fallback answer is written."""

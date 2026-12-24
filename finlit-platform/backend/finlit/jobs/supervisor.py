@@ -32,6 +32,7 @@ SHUTDOWN_WAIT_S = 20.0
 PROBE_EVERY_S = 300.0
 FRESHNESS_EVERY_S = 600.0
 FORCE_MAX_ATTEMPTS = 2
+STARVED_ALERT_H = 24.0   # task #928: a due job waiting this long for its turn raises an admin alert (every job runs every day)
 # A job that needs more memory than this container has had free with no job running (in the last IDLE_WINDOW_S) can never fit beside another job:
 # it runs ALONE. The jobs started before it finish, nothing new starts beside it, and once nothing else runs it starts, even below its weight, after
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
@@ -1378,10 +1379,30 @@ class Supervisor:
             for d in self.last_fresh_report.get("datasets", []):
                 if d["status"] != "stale":
                     continue
+                # task #928 (the owner, 24 Dec 2026: "make it alert on admin and everywhere"): a stale dataset alerts the moment it is seen, not only
+                # after its job was forced twice (that could take hours). The text says what has been done about it; when the forced runs did not
+                # help, the alert is updated to say so.
                 owners = [states.get(o) for o in d.get("jobs", []) if o in states]
                 if owners and all(o.forced_attempts >= FORCE_MAX_ATTEMPTS for o in owners if o) and not any(o.running for o in owners if o):
-                    problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
-                                     f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}) even after the job was run again twice. {d.get('detail') or ''}"))
+                    done = "even after the job was run again twice."
+                elif owners:
+                    done = "its job has been asked to run again now."
+                else:
+                    done = "no job is set to refresh it automatically."
+                problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
+                                 f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}): {done} {d.get('detail') or ''}"))
+        # task #928: a due job that has waited more than STARVED_ALERT_H for its turn (memory, the lane, a run-alone job) alerts too, also one with no
+        # time promise (the FinEdge export waited 65 hours in Dec 2026 with no alert at all); a job already reported overdue is not repeated
+        overdue_keys = {k for k, _, _ in problems if k.startswith("overdue:")}
+        for name in plan.starved:
+            job, st, v = self.jobs.get(name), plan.states.get(name), plan.verdicts.get(name)
+            if job is None or st is None or v is None or f"overdue:{name}" in overdue_keys:
+                continue
+            waits = [w for w in (self.starved_h(job, st, now), self.no_promise_overdue(job, st, now)) if w is not None and w != float("inf")]
+            if waits and max(waits) >= STARVED_ALERT_H:
+                problems.append((f"starved:{name}", f"FinLit job has not run for a day: {name}",
+                                 f"{name} ({job.what}) has waited {max(waits):.1f} hours for its turn and has not run since. State: {v.state}: {v.reason}. "
+                                 f"Last result: {st.last_status}. Open /api/jobs/status for the full picture."))
         if self.extra_alerts:
             try:
                 problems += await self.extra_alerts(now)
@@ -1390,6 +1411,12 @@ class Supervisor:
         for key, subject, body in problems:
             if await self.notifier.alert(key, subject, body, now):
                 sent.append(key)
+        digest = getattr(self.notifier, "daily_digest", None)
+        if digest is not None and problems:     # task #928: one mail a day per admin while anything is open (alerts.Notifier.daily_digest)
+            try:
+                await digest(now)
+            except Exception:
+                log.exception("the daily digest failed")
         open_keys = getattr(self.notifier, "open_keys", None)
         if open_keys is not None:       # a problem that is no longer there closes its alert, with a short 'resolved' notice
             live = {k for k, _, _ in problems}
