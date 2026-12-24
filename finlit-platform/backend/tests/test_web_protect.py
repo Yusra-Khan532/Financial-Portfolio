@@ -141,10 +141,13 @@ def test_the_website_sample_shows_its_protection_and_how_often_it_was_not_enough
     cg.mkdir()
     (proc / "status").write_text("VmRSS:\t  307200 kB\nVmSwap:\t  102400 kB\n")
     (cg / "memory.low").write_text(f"{350 * MB}\n")
+    (cg / "memory.max").write_text("629145600\n")                     # 600m: the ceiling the deploy applied
+    (cg / "memory.swap.max").write_text("max\n")                      # no swap limit: left out
     (cg / "memory.events").write_text("low 17\nhigh 0\nmax 2\noom 0\noom_kill 0\n")
     out = W.process(str(proc), str(cg), now=W.STARTED + 60)
     assert (out["webCgLowMb"], out["webLowEvents"]) == (350, 17)
+    assert out["webCgMaxMb"] == 600 and "webCgSwapMaxMb" not in out
     (cg / "memory.low").write_text("0\n")
     assert W.process(str(proc), str(cg))["webCgLowMb"] == 0
     bare = W.process(str(tmp_path / "none"), str(tmp_path / "none"))
-    assert "webCgLowMb" not in bare and "webLowEvents" not in bare
+    assert not {"webCgLowMb", "webLowEvents", "webCgMaxMb", "webCgSwapMaxMb"} & set(bare)
