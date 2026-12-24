@@ -508,9 +508,11 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
     if not q:
         return False
     for line in lines:
-        for got in re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or ""):
-            if norm(got) == q:
-                return True
+        # up to the cite's " · <date>" (a question may hold brackets: B7's review, 23 Dec 2026); else up to the first "·" or ")"
+        got = re.findall(r"› Questions people ask › (.+?) · \d{1,2} [A-Z][a-z]{2} \d{4}", line or "") or \
+            re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or "")
+        if any(norm(g) == q for g in got):
+            return True
     return False
 
 
