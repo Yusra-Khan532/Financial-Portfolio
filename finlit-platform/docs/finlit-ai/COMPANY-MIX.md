@@ -39,8 +39,29 @@ So one filing gives three quarters of a company's mix and, when printed, the ful
 ## The job
 
 `company-mix` (light, priority 65, every 60 minutes while a filing waits; probe `company-mix`). It reads the kept results filings newest first,
-300 a run, within 10 minutes, and records every read. It uses the database only: no network, no model. A new reader version reads everything
+300 a run, within 10 minutes, and records every read. In the time left it reads the kept annual reports for their geography note (below), a
+seventh as many (42 at 300), largest company first. It uses the database only: no network, no model. A new reader version reads everything
 again.
+
+## Geography from the annual report (23 Dec 2026, `backend/finlit/kpireg/geo_annual.py`, reader `geography-annual-1`)
+
+Ind AS 108 (paragraph 33) makes every company give, once a year in its financial statements, its revenue from external customers by geography,
+whatever it manages its business by. The note is headed "Information about geographical areas" or "Geographic information". So a company whose
+quarterly segments are by business (TCS, HCLTech, L&T) still gives two full years of its geography mix in each annual report.
+
+- **Pages:** only the pages that mention geography (`geo_annual.PAGES`) leave the database. The rest of a 300-page report stays there.
+- **The note:** found by its heading. Its two year columns are read from the lines under it, else it is not read (counted).
+- **Revenue only:** the rows under the heading or a "Revenue" line, up to the block's "Total". The same note's non-current assets by
+  geography are never read as revenue.
+- **Rows:** each is a place (India, North America, Europe, Rest of the world, Outside India ...) with exactly two figures. A block whose
+  names are mostly not places is not a geography.
+- **Checks:** the regions must add up to the printed total in each year. At least two regions; no negative revenue. Consolidated is kept
+  over standalone for the same year.
+- **Storage:** rows go in `company_segment_values` with `kind_doc` "Annual report" and the read in `company_segment_reads`, the same tables.
+- **The company's table:** `mix.geography` takes its full years from the annual report, with `source: "annual report"`, and each quarter's
+  cell carries the reason `annual_only`. A company whose quarterly results print geography (Wipro's markets) keeps those names, and its
+  annual report's regions are not mixed in.
+- **Reader counts:** `/api/company-mix/reader` gives the annual reports' counts under `annualReports`.
 
 ## The routes (public, the same for everyone, cached 10 minutes)
 
@@ -51,7 +72,8 @@ again.
   - `no_document`: no results filing is kept for the quarter;
   - `not_read`: the filing is kept but not read yet;
   - `not_printed`: the filing prints no segment table FinLit could read (a one-segment company prints none);
-  - `segment_not_printed`: that quarter's table does not name the segment (added, renamed or merged).
+  - `segment_not_printed`: that quarter's table does not name the segment (added, renamed or merged);
+  - `annual_only`: the company's geography comes from its annual report, a full year at a time.
 - A kind with no table at all carries its reason under `missing`. For example, a company that reports its segments by business has
   `missing.geography` saying so, and that its revenue by geography is in its annual report.
 - `GET /api/company-mix/reader` gives counts only: files read by outcome, rows by kind, companies, the newest period, and the most common
@@ -59,9 +81,16 @@ again.
 
 ## Limits, said plainly
 
-- A company managed by business prints its geography only in its annual report (Ind AS 108 entity-wide disclosure), once a year. Reading that
-  is the next step (annual report reader); until then `missing.geography` says where it is.
+- A company managed by business prints its geography only in its annual report (Ind AS 108 entity-wide disclosure), once a year. That is
+  read now (above), but only for the annual reports FinLit keeps. Until one is read, `missing.geography` says where it is.
 - Investor presentations print finer splits (an IT company's North America share each quarter). Those come from the KPI registry's IT rows
   (`geo_north_america`, `geo_europe`, `geo_india`) when FinLit keeps the presentation.
 
 Describes, never advises; the disclaimer travels with every answer.
+
+## Reading order (23 Dec 2026)
+
+The job reads the latest results season first (filings of the last 120 days, `mix.SEASON_DAYS`), largest company first by market value
+(`listing_quotes`), then every older filing newest first. Before this it read newest first only. On 23 Dec its first two live runs (600
+filings) reached thousands of smaller companies' November filings, while the October filings of TCS, Infosys, HCLTech, Wipro, L&T and
+Reliance still answered "kept but not read". Nothing is skipped; only the order changes.

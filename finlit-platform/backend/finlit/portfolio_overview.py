@@ -23,10 +23,10 @@ from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
-from . import livequote
+from . import livequote, provider_end
 from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
-from .auth.routes import SYMBOL, Ctx, fail, ip_of, secure_ctx
+from .auth.routes import SYMBOL, Ctx, fail, secure_ctx
 from .prism_screen import PARTS
 from .technical_wording import rating_word
 
@@ -60,7 +60,7 @@ _SNAP_SQL = (
     "'profile', jsonb_build_object('name', j #> '{profile,name}', 'sector', j #> '{profile,sector}', 'industry', j #> '{profile,industry}', "
     "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}'), "
     "'isBank', j #> '{dataQuality,isBank}', 'chosen', j #> '{dataQuality,basis,chosen}', 'statement', j #> '{meta,statement}', "
-    "'generatedAt', j #> '{meta,generatedAt}') "
+    "'generatedAt', j #> '{meta,generatedAt}', 'providerAsOf', j #> '{meta,providerAsOf}') "
     "WHEN 'ratios' THEN jsonb_build_object('latest', " + _obj(list(RATIO_KEYS), "latest") + ", 'blanks', j #> '{blanks}') "
     "WHEN 'financials' THEN jsonb_build_object('yearly', jsonb_build_object('periods', j #> '{yearly,pl,periods}', 'ends', j #> '{yearly,pl,periodEnds}', "
     "'rows', " + _obj(list(PL_ROWS), "yearly,pl,rows") + ", 'equity', j #> '{yearly,bs,rows,total_equity}'), "
@@ -175,9 +175,12 @@ def prism_block(row: Optional[Dict[str, Any]]) -> Dict[str, Any]:
             "at": row["generated_at"].date().isoformat() if row.get("generated_at") else None, "reason": reason}
 
 
-def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], gold: bool, latest: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], gold: bool, latest: Optional[Dict[str, Any]] = None,
+            today=None) -> Dict[str, Any]:
     """One stored company as the page's row. `prism` is read only for Gold; a plan without FinLit Prism gets no score (task #283 PR C).
-    `latest` (task #338): the company's latest quote, laid over the report's when newer, so the portfolio shows the price every other page shows."""
+    `latest` (task #338): the company's latest quote, laid over the report's when newer, so the portfolio shows the price every other page shows.
+    Task #923: after FinEdge's feed ended (finedge_end.py), a company whose results are due and missing carries the results mark (`provider`,
+    provider_end.results_mark, SEBI Reg 33), as the stock page's financials do."""
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
     prof, quote = s.get("profile") or {}, s.get("quote") or {}
     quote = livequote.overlay(quote, latest) or quote
@@ -200,6 +203,14 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     }
     if gold:
         out["prism"] = prism_block(prism)
+
+    def last_end(table: Dict[str, Any]):
+        ends = [e for e in (table.get("ends") or []) if e]
+        return provider_end._iso_day(ends[-1]) if ends else None
+    mark = provider_end.results_mark(last_end(f.get("quarterly") or {}), last_end(yearly), today or provider_end.today_ist(),
+                                     provider_end.served_day(s))
+    if mark:
+        out["provider"] = mark
     return out
 
 
@@ -227,8 +238,8 @@ async def _queue(request: Request, missing: List[str]) -> Dict[str, str]:
         try:
             if not await store.redis.set(f"pending:{sym}:consolidated", 1, nx=True, ex=300):
                 continue                      # already being prepared: this ask must not use up the allowance
-            allowed, _ = await request.app.state.limiter.hit("queue", ip_of(request), settings.queue_limit_per_hour, 3600, fail_open=False)
-            if not allowed or await store.queue_length() >= settings.queue_max_pending:
+            # task #916: only the total cap (visitors' companies only); no per-visitor hourly limit
+            if await store.visitor_queue_length() >= settings.queue_max_pending:
                 await store.redis.delete(f"pending:{sym}:consolidated")
                 why[sym] = "Preparation is busy right now; it will be retried the next time this page refreshes."
                 continue

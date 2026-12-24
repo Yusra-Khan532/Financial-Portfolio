@@ -36,9 +36,12 @@ def _by(vals):
 
 def test_the_lender_kpis_share_the_bank_vocabulary_and_apply_to_lenders_only():
     f = R.FINANCE
-    assert set(f.kpi_ids) == {"gnpa", "nnpa", "car", "pcr", "lcr", "debt_equity"}
+    # the results filing's six, and the Ind AS staging of the presentation (the run 6 gap S10, kpireg/nbfc_deck.py)
+    assert set(f.kpi_ids) == {"gnpa", "nnpa", "car", "pcr", "lcr", "debt_equity", "stage1_pct", "stage2_pct", "ecl_pct"}
     assert {"gnpa", "nnpa", "car", "pcr"} <= {m.key for m in K.MEASURES["banks"]}             # the same keys as a bank's
-    assert set(f.kpi_ids) <= {k for k, _, _, _ in NR.LABELS}
+    assert {k.id for k in f.kpis if R.RESULTS in k.filed} <= {k for k, _, _, _ in NR.LABELS}
+    assert {k.id for k in f.kpis if R.RESULTS not in k.filed} <= {k for k, _, _, _ in __import__("finlit.kpireg.nbfc_deck",
+                                                                                               fromlist=["LABELS"]).LABELS}
     assert all(k.applies == R.LENDERS and k.read and k.not_filed for k in f.kpis)
     assert R.find("housing-finance-company")[0] is f and R.for_classification("Finance", "Holding Company") is f
     words = " ".join(f"{k.name} {k.definition} {k.read} {k.not_filed}" for k in f.kpis) + f.note
@@ -67,7 +70,7 @@ def test_net_stage_3_above_gross_drops_both():
 def test_a_holding_company_sees_not_applicable():
     t = S.table(R.FINANCE, [{"symbol": "ZZHOLD", "name": "ZZ Holdings", "basic_industry": "Holding Company"}], [], [], {}, date(2026, 12, 20))
     cells = [c for lst in t["companies"][0]["kpis"].values() for c in lst]
-    assert len(cells) == 30 and all(c["reason"] == "not_applicable" for c in cells)
+    assert len(cells) == 45 and all(c["reason"] == "not_applicable" for c in cells)          # 9 lender KPIs × 5 quarters
     assert "holding company" in cells[0]["why"].lower()
     assert S.value_text(4.12, "x") == "4.12x"
 
@@ -76,7 +79,24 @@ def test_a_kpi_on_each_companys_own_base_is_never_compared_across_companies():
     # NIM, PCR and credit cost: each lender prints them on its own base (with or without write-offs, average assets or earning assets), so
     # they are read against the company's own past (the coordinator, 21 Dec; data-even's #1954 put lender margins on one basis)
     off = {(i.key, k.id) for i in R.INDUSTRIES for k in i.kpis if not k.comparable}
-    assert off == {("banks", "nim"), ("banks", "pcr"), ("banks", "credit_cost"), ("nbfc", "pcr")}
+    assert off == {("banks", "nim"), ("banks", "pcr"), ("banks", "credit_cost"), ("nbfc", "pcr"), ("nbfc", "ecl_pct"),
+                   ("insurance", "vnb"), ("insurance", "vnb_margin"),
+                   # IT, pharma and cement (A14, #887): the KPIs the registry's own words say each company prints on its own basis
+                   ("it", "cc_growth"), ("it", "deal_wins"), ("it", "attrition"), ("it", "utilisation"), ("it", "geo_north_america"),
+                   ("it", "geo_europe"), ("pharma", "us_revenue"), ("pharma", "india_revenue"), ("pharma", "rnd_pct"), ("pharma", "anda_filed"),
+                   ("cement", "volume"), ("cement", "ebitda_per_tonne"), ("cement", "realisation"),
+                   # the M6 gaps (the coordinator, 23 Dec): cost per tonne and the BFSI share, each company on its own basis
+                   ("cement", "cost_per_tonne"), ("it", "vertical_bfsi"),
+                   # Autos and the ten group-5 industries (A13, #887): the KPIs each company defines for itself (test_kpi_registry_887_own_basis_ten)
+                   ("autos", "asp"), ("autos", "ev_share"), ("telecom", "arpu"), ("telecom", "churn"), ("steel", "steel_ebitda_t"),
+                   ("nonferrous", "nf_ebitda_t"), ("fmcg", "volume_growth"), ("fmcg", "gross_margin"), ("fmcg", "ad_spend_pct"),
+                   ("chemicals", "capacity_utilisation"), ("capgoods", "book_to_bill"), ("hotels", "occupancy"), ("hotels", "arr"),
+                   ("hotels", "revpar"), ("retail", "ssg"),
+                   # six more industries (A13, 23 Dec): each company computes these its own way
+                   ("oil", "oil_realisation"), ("petroleum", "grm"), ("hospitals", "arpob"), ("hospitals", "occupancy_beds"),
+                   ("construction", "book_to_bill"), ("restaurants", "ssg"),
+                   # five more (A13, 23 Dec): a paint maker's volume growth, a payment platform's GMV and users, each on its own definition
+                   ("durables", "volume_growth"), ("fintech", "gmv"), ("fintech", "mtu")}
     pub = {k["id"]: k["comparableAcrossCompanies"] for k in R.public(R.BANKS)["kpis"]}
     assert pub["nim"] is False and pub["gnpa"] is True
     assert not any("margin" in k.id for k in R.FINANCE.kpis)            # no lender margin KPI here: #1954's basis does not mix in

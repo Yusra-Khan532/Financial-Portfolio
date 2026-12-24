@@ -1,0 +1,558 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-equipment-services",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/oil/oil-equipment-services",
+ "title": "Oil Equipment & Services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed oilfield service and equipment companies earn from the state producers' contracts, what their Jul–Sep 2026 results, order books, the producers' spending, GST, debt and valuations show, from FinLit data, PPAC, the GST Council, filings and ICRA.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--oil--oil-equipment-services.json",
+ "type": "full",
+ "questions": [
+  "How did Deep Industries and Asian Energy Services do in Jul–Sep 2026?",
+  "How much do ONGC and Oil India spend on capital projects?",
+  "What GST applies to oilfield services?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed oilfield equipment and services companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Deep Industries reported record Jul–Sep 2026 revenue of ₹295 Cr (+33.7%) and Asian Energy Services' revenue rose 161.4% to ₹266.7 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> holds <span class=\"lv\" data-lv=\"c:DEEPINDS:share_of_value_pct:1\">63.1</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> <span class=\"lv\" data-lv=\"c:ASIANENE:share_of_value_pct:1\">23.2</span>%.</span></li><li><b>Results.</b> <span>Asian Energy Services' revenue rose 161.4% to ₹266.7 Cr in Jul–Sep 2026 after its merger with Oilmax Energy, with net profit attributable to shareholders of ₹16.5 Cr against a loss; Deep Industries reported record revenue of ₹295 Cr (+33.7%) and its own reported profit of ₹76.5 Cr (+13.5%).</span></li><li><b>Order books.</b> <span>Deep Industries put its order book at about ₹3,089 Cr, including a ₹1,402 Cr ONGC contract, and Asian Energy Services at about ₹1,633 Cr, 59% of it oil and gas, each on its own definition (results, Oct–Nov 2026).</span></li><li><b>Customers' spending.</b> <span>ONGC spent ₹34,939 Cr on capital projects in FY26 and Oil India ₹11,623 Cr; ONGC's FY27 plan is ₹30,000 Cr, of which ₹18,120 Cr was spent in Apr–Oct 2026 (PPAC).</span></li><li><b>Production.</b> <span>India produced 28.0 million tonnes of crude oil in FY26 against 28.7 in FY25, and 15.9 million tonnes in Apr–Oct 2026 against 16.5 a year earlier (PPAC).</span></li><li><b>Tax.</b> <span>The GST Council raised GST on support services to oil and gas exploration and drilling from 12% to 18%, with effect from 22 Sep 2025.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">6</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−2.8</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 241
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies provide gas compression, rigs, seismic surveys, oilfield pipes and offshore services to oil and gas producers, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">95.9</span>% of that value (prices of 21 Dec 2026).",
+   "body_html": "<p>Oil equipment and services companies work for the producers of oil and gas: they compress gas at the well, run drilling and workover rigs, shoot seismic surveys, operate fields and supply pipes and equipment, FinLit's Quick view of 11 Dec 2026 explains. Work comes on multi-year contracts from state producers such as ONGC and Oil India, so the order book matters more than one quarter's results. Rigs and compressors are paid by the day, and idle equipment earns nothing.</p><p><b>Who does what.</b> <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> provides gas compression (raising gas pressure at the well so it flows into pipelines), drilling and workover rigs and production services, mainly for ONGC and other producers, the Quick view states. <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> runs seismic surveys and oilfield and mining operations, and merged with Oilmax Energy in 2026; its site lists integrated oil and gas field development, seismic, operations and maintenance, production facility EPC, enhanced oil recovery and mining services. <a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a> makes pipes for oil wells. <a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a> began as a diving company inspecting and repairing offshore platforms and now runs vessels for offshore oil fields, its site states. <a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a> makes LPG, propane and butane regulators, hose assemblies and brass fittings. <a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a> offers oil and gas engineering services from Bharuch and <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a> engineering, procurement and construction services, their sites state. <a class=\"kd-lk2\" href=\"/stocks/545020\">Vectras Enprocon</a> is also placed here by NSE; FinLit's sources do not describe its business.</p><p><b>The value chain.</b> The government awards blocks and producers such as ONGC and Oil India decide what to spend; service companies win contracts to survey, drill, compress, operate or supply; equipment makers sell rigs, pipes and tools to producers and to the service companies. Parveen Industries, an unlisted maker of oilfield equipment, names ONGC, Oil India and global oilfield services companies among its customers (ICRA, 28 Apr 2026). In October 2026, about 78.7% of India's crude came from nomination fields, the blocks given to ONGC and Oil India without bidding, PPAC records, which is why the two state producers dominate the customer lists.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">8</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Vectras Enprocon has no market value in FinLit's data and is not in that sum. Ranked by value, <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> 63.1% and <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> 23.2% lead, and the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">95.9</span>% (prices of 21 Dec 2026). <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">7</span> are worth ₹100 Cr or more.</p><p><b>Where it sits.</b> Oil Equipment &amp; Services is one of NSE's basic industries inside Oil. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil?view=full\">Oil deep report</a> covers the whole industry and is not repeated here; its customers are covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production\">Oil Exploration &amp; Production report</a>. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">8</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the service and equipment part of that industry, a small one beside the producers they work for.</p><p><b>Listed and unlisted.</b> Some oilfield equipment makers are private. Parveen Industries, which has made oilfield equipment since 1974 at plants in Delhi, Haryana and Maharashtra, reported operating income of ₹605.7 Cr in FY25, ICRA's rationale of 28 Apr 2026 states. FinLit holds no official count of oilfield service companies, listed and unlisted, so no share of the market is worked out; sums, shares of value and medians cover the listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">8</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,152</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies with a value</td></tr><tr><td>Deep Industries' revenue</td><td>₹295 Cr (+33.7%)</td><td>Jul–Sep 2026</td><td>A record (company results)</td></tr><tr><td>Asian Energy Services' revenue</td><td>₹266.7 Cr (+161.4%)</td><td>Jul–Sep 2026</td><td>After the Oilmax merger</td></tr><tr><td>ONGC's capital spending</td><td>₹34,939 Cr</td><td>FY26</td><td>The main customer's budget (PPAC)</td></tr><tr><td>Crude oil production in India</td><td>28.0 million tonnes</td><td>FY26</td><td>28.7 in FY25 (PPAC)</td></tr><tr><td>Indian crude basket</td><td>$119.91 a barrel</td><td>Oct 2026</td><td>$65.08 a year earlier (PPAC)</td></tr><tr><td>Capital goods output (IIP)</td><td>+22.5%</td><td>Oct 2026</td><td>Equipment demand (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 544
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ONGC spent ₹34,939 Cr on capital projects in FY26 and Oil India ₹11,623 Cr; India's crude production was 28.0 million tonnes in FY26 and the Indian basket averaged $119.91 a barrel in October 2026 (PPAC).",
+   "body_html": "<p>Demand for oilfield services comes from the producers' spending: how many wells they drill, how much gas they compress and how many fields they develop. In India the two state producers dominate, so their capital budgets are the closest official measure of demand. PPAC's snapshot of India's oil and gas data for October 2026, read on 22 Dec 2026, gives both their spending and the production it supports.</p><p><b>The customers' budgets.</b> ONGC's capital spending was ₹34,551 Cr in FY24, ₹61,110 Cr in FY25 and ₹34,939 Cr in FY26; its FY27 plan is ₹30,000 Cr, and it spent ₹18,120 Cr in Apr–Oct 2026. Oil India's was ₹5,390 Cr, ₹7,624 Cr and ₹11,623 Cr, with an FY27 plan of ₹8,653 Cr and ₹6,718 Cr spent in Apr–Oct 2026. These include investment in joint ventures and subsidiaries, PPAC notes, so not all of it reaches service companies.</p><p><b>Production.</b> India produced 28.7 million tonnes of crude oil and condensate in FY25 and 28.0 in FY26, and 15.9 million tonnes in Apr–Oct 2026 against 16.5 a year earlier. Gross natural gas production was 36,113 million standard cubic metres in FY25, 34,776 in FY26 and 19,542 in Apr–Oct 2026 against 20,539. Import dependency for crude was 88.6% in FY26 on a consumption basis. Falling output from older fields is the setting in which producers hire workover rigs and compression, though PPAC's figures do not split spending by service.</p><p><b>Prices.</b> The Indian basket of crude averaged $119.91 a barrel in October 2026 against $65.08 a year earlier (PPAC). Higher prices raise producers' earnings; Parveen Industries' rationale notes that demand for oilfield equipment is linked to exploration and production capital spending, which follows prevailing and expected crude prices.</p><p><b>Order books.</b> Deep Industries put its order book at about ₹3,089 Cr in its Jul–Sep 2026 results, including a ₹1,402 Cr ONGC contract, and Asian Energy Services at about ₹1,633 Cr, 59% of it oil and gas, the rest mining. Each company defines its order book its own way, so the two are given side by side, not ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand figures in FinLit's sources</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>ONGC capital spending</td><td>₹34,939 Cr</td><td>FY26</td><td>PPAC</td></tr><tr><td>ONGC capital spending plan</td><td>₹30,000 Cr (₹18,120 Cr spent Apr–Oct)</td><td>FY27</td><td>PPAC</td></tr><tr><td>Oil India capital spending</td><td>₹11,623 Cr</td><td>FY26</td><td>PPAC</td></tr><tr><td>Crude oil production</td><td>28.0 million tonnes</td><td>FY26</td><td>PPAC</td></tr><tr><td>Crude oil production, Apr–Oct</td><td>15.9 million tonnes (16.5 a year earlier)</td><td>Apr–Oct 2026</td><td>PPAC</td></tr><tr><td>Gross natural gas production</td><td>34,776 MMSCM</td><td>FY26</td><td>PPAC</td></tr><tr><td>Crude import dependency</td><td>88.6%</td><td>FY26</td><td>PPAC</td></tr><tr><td>Deep Industries' order book</td><td>about ₹3,089 Cr</td><td>Sep 2026</td><td>The company, own definition</td></tr><tr><td>Asian Energy Services' order book</td><td>about ₹1,633 Cr (59% oil and gas)</td><td>Sep 2026</td><td>The company, own definition</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 339
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Asian Energy Services turned ₹266.7 Cr of Jul–Sep 2026 revenue into ₹31.3 Cr of operating profit, an 11.8% margin, and ₹16.5 Cr of net profit; a year earlier ₹102.0 Cr of revenue gave ₹8.1 Cr and a loss of ₹3.8 Cr.",
+   "body_html": "<p>Service companies earn day rates or fixed fees on multi-year contracts, the Quick view explains: rigs and compressors are paid by the day, idle equipment earns nothing, and a few large producers dominate the customer list. Revenue therefore follows the contracts won and the days the equipment works. An equipment maker earns on what it sells; Parveen Industries largely works on fixed-price contracts without price escalation, which makes its margins sensitive to steel prices, ICRA notes.</p><p><b>A worked example: Asian Energy Services, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹266.7 Cr, against ₹102.0 Cr a year earlier, up 161.4%, and ₹271.2 Cr in Apr–Jun 2026, down 1.7%. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹31.3 Cr against ₹8.1 Cr, a margin of 11.8% against 8.0%. Other income was ₹1.8 Cr; total income was ₹268.5 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹16.5 Cr, against a loss of ₹3.8 Cr. The year-on-year jump follows its merger with Oilmax Energy in 2026, the Quick view notes, so the two quarters do not cover the same business.</p><p><b>The largest company.</b> Deep Industries reported revenue of ₹295 Cr in Jul–Sep 2026, a record, up 33.7%, and profit of ₹76.5 Cr, up 13.5%, as carried in FinLit's Quick view; its results were not stored in FinLit's data when this report was built, so its margin lines are not shown. On FinLit's trailing figures its operating margin is 36.5%, the highest of the companies worth ₹100 Cr or more.</p><p><b>Unit economics.</b> FinLit does not hold rig days, day rates, compressors on hire or utilisation from the companies' filings, so revenue or profit per rig or per compressor is not worked out here. RBM Infracon, which offers EPC services, earned an operating margin of 14.9% in FY26 on revenue of ₹492 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Asian Energy Services, from revenue to net profit (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">102.0</td><td class=\"kd-r\">271.2</td><td class=\"kd-r\">266.7</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">8.1</td><td class=\"kd-r\">21.1</td><td class=\"kd-r\">31.3</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">8.0%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">11.8%</td></tr><tr><td>Other income</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">3.3</td><td class=\"kd-r\">1.8</td></tr><tr><td>Total income</td><td class=\"kd-r\">103.2</td><td class=\"kd-r\">274.5</td><td class=\"kd-r\">268.5</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">−3.8</td><td class=\"kd-r\">12.0</td><td class=\"kd-r\">16.5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 310
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 2 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹266.8 Cr, up 161.6% on a year earlier, and net profit of ₹16.4 Cr against a loss of ₹4.3 Cr; Asian Energy Services made almost all of it.",
+   "body_html": "<p>Two of the 8 companies in FinLit's data of 21 Dec 2026 have all five quarters to Jul–Sep 2026 in FinLit's stored results: Asian Energy Services and Duke Offshore. Together they reported revenue of ₹266.8 Cr in Jul–Sep 2026, against ₹102.0 Cr a year earlier (+161.6%) and ₹271.3 Cr in Apr–Jun 2026 (−1.7%). Net profit attributable to shareholders was ₹16.4 Cr, against a loss of ₹4.3 Cr a year earlier and a profit of ₹11.7 Cr in Apr–Jun (+40.2%). The combined operating margin was 11.7% against 7.6%. Asian Energy Services made almost all of it.</p><p><b>Who grew and who fell.</b> With a loss a year earlier at both, neither company's profit growth can be stated as a percentage; Asian Energy Services moved into profit and Duke Offshore stayed in a small loss, ₹0.1 Cr, on revenue of ₹0.1 Cr. That leaves 0 that grew and 0 that fell on FinLit's count, and 1 in a loss.</p><p><b>The companies outside the sums.</b> Deep Industries, Oil Country Tubular, DHP India and Teja Engineering Industries had no statements stored in FinLit's data when the fact file was built, so they are in no sum here. The Quick view of 11 Dec 2026 records Deep Industries' Jul–Sep 2026 revenue of ₹295 Cr (+33.7%) and profit of ₹76.5 Cr (+13.5%), and Oil Country Tubular's revenue of ₹25 Cr (+150.4%) with a loss of ₹12 Cr; these are not added to the sums. RBM Infracon's latest quarter in FinLit's data is Jan–Mar 2025, with revenue of ₹153.6 Cr and net profit of ₹12.9 Cr, and Vectras Enprocon has yearly figures only.</p><p><b>Seasonality.</b> Combined revenue was ₹102.0 Cr, ₹236.8 Cr, ₹338.2 Cr, ₹271.3 Cr and ₹266.8 Cr over the five quarters, with Jan–Mar 2026 the strongest. The merger changed Asian Energy Services' size within the period, so these quarters show the merger more than a season.</p><p><b>What the companies said.</b> Deep Industries called its revenue a record and put its order book at about ₹3,089 Cr, including a ₹1,402 Cr ONGC contract (results, Nov 2026); Asian Energy Services said it is on track with its FY27 guidance, with an order book of about ₹1,633 Cr (results, 30 Oct 2026), as carried in FinLit's Quick view. FinLit reports them and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the 2 companies with five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\">266.7</td><td class=\"kd-r\"><span class=\"kd-up\">+161.4%</span></td><td class=\"kd-r\">16.5</td><td class=\"kd-r\">11.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a></td><td class=\"kd-r\">0.1</td><td class=\"kd-r\"><span class=\"kd-up\">+66.7%</span></td><td class=\"kd-r\">−0.1</td><td class=\"kd-r\">−200.0%</td></tr><tr><td><b>Total, the 2 companies</b></td><td class=\"kd-r\"><b>266.8</b></td><td class=\"kd-r\"><span class=\"kd-up\">+161.6%</span></td><td class=\"kd-r\"><b>16.4</b></td><td class=\"kd-r\">11.7%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Combined results of the 2 companies by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">102.0</td><td class=\"kd-r\">−4.3</td><td class=\"kd-r\">7.6%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">236.8</td><td class=\"kd-r\">18.3</td><td class=\"kd-r\">11.6%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">338.2</td><td class=\"kd-r\">31.3</td><td class=\"kd-r\">14.0%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">271.3</td><td class=\"kd-r\">11.7</td><td class=\"kd-r\">7.7%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">266.8</td><td class=\"kd-r\">16.4</td><td class=\"kd-r\">11.7%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 375
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Deep Industries has an operating margin of 36.5% and debt of 0.11 times its equity on FinLit's trailing figures; Asian Energy Services an ROE of 12.6%; the unlisted Parveen Industries reported FY25 operating income of ₹605.7 Cr.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; only Asian Energy Services has one here, because the others had no results stored, older quarters or a loss over the four quarters. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The two largest.</b> <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> has an operating margin of 36.5%, an ROE of 10.0%, an ROCE of 8.2% and debt of 0.11 times its equity, with five-year sales growth of 35.7% a year. <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> has an ROE of 12.6%, an ROCE of 16.7%, an operating margin of 10.8% and debt of 0.25 times; its last four quarters' net profit was ₹77.9 Cr.</p><p><b>The others.</b> <a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a> has an ROE of 33.0% and an ROCE of 44.4%, with debt equal to its equity (1.00), the highest here. <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a> has an ROE of 25.8%. <a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a> has a trailing operating margin of −79.8%, and <a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a> 24.3% with almost no debt. <a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a> has a negative ROE, −4.0%.</p><p><b>Share of revenue.</b> Only Asian Energy Services has long enough stored results to follow: its revenue rose from ₹260 Cr in FY22 to ₹791 Cr in FY26, with a dip to ₹110 Cr in FY23. Deep Industries' results are not stored, so FinLit's figures cannot show which of the two gained share.</p><p><b>Unlisted players.</b> Parveen Industries, an unlisted maker of oilfield equipment, reported operating income of ₹605.7 Cr in FY25, up 15.7%, at a 12.8% operating margin, and ICRA expects about ₹585 Cr in FY26 (rationale of 28 Apr 2026). It has no share price, so it has no market value, P/E or return, and it is in no sum or median of this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All listed companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DEEPINDS:market_cap:0g\">3,884</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DEEPINDS:pb:2\">1.85</span>×</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">36.5%</td><td class=\"kd-r\">0.11</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DEEPINDS:return_1y:1s\">+40.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASIANENE:market_cap:0g\">1,426</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASIANENE:pe_ttm:1\">18.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASIANENE:pb:2\">2.30</span>×</td><td class=\"kd-r\">12.6%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">0.25</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASIANENE:return_1y:1s\">+0.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OILCOUNTUB:market_cap:0g\">299</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OILCOUNTUB:pb:2\">1.59</span>×</td><td class=\"kd-r\">−29.4%</td><td class=\"kd-r\">−22.0%</td><td class=\"kd-r\">−79.8%</td><td class=\"kd-r\">0.10</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OILCOUNTUB:return_1y:1s\">−5.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531306:market_cap:0g\">148</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531306:pb:2\">0.58</span>×</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">24.3%</td><td class=\"kd-r\">0.03</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531306:return_1y:1s\">−10.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RBMINFRA:market_cap:0g\">146</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RBMINFRA:pb:2\">0.81</span>×</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">37.6%</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">0.21</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RBMINFRA:return_1y:1s\">−68.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TEJA:market_cap:0g\">132</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TEJA:pb:2\">6.99</span>×</td><td class=\"kd-r\">33.0%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">1.00</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531471:market_cap:0g\">117</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531471:pb:2\">30.68</span>×</td><td class=\"kd-r\">−4.0%</td><td class=\"kd-r\">−3.1%</td><td class=\"kd-r\">−8.0%</td><td class=\"kd-r\">0.08</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531471:return_1y:1s\">+608.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/545020\">Vectras Enprocon</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><p>Duke Offshore's debt to equity in the table, 0.08, is the provider's figure, from the latest balance sheet it holds, against 0.00 on FinLit's own March 2026 balance sheet (borrowings ₹0.0 Cr on equity ₹4.2 Cr), and equals its FY22 ratio.</p><p>Rbm Infracon's debt to equity in the table, 0.21, is the provider's figure, from the latest balance sheet it holds, against 0.76 on FinLit's own March 2026 balance sheet (borrowings ₹142.2 Cr on equity ₹187.6 Cr).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>A large unlisted oilfield equipment maker (reported figures, ₹ Cr)</caption><thead><tr><th>Company</th><th>What it makes</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142681\">Parveen Industries</a></td><td>Oilfield equipment</td><td class=\"kd-r\">605.7 (FY25)</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">37.2</td><td>ICRA, 28 Apr 2026</td></tr></tbody></table></div><p>RBM Infracon's debt to equity in the table above, 0.21, is the provider's figure and disagrees with the 0.76 of its own FY26 balance sheet; Duke Offshore's 0.08 disagrees with its own FY26 statements, which give 0.0. Balance sheet and quality gives both.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 427
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Asian Energy Services' operating margin ran between 7.8% and 14.1% over five quarters and from −17.1% in FY23 to 12.1% in FY26; the unlisted Parveen Industries' fell from 19.8% in FY24 to 12.8% in FY25.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Asian Energy Services' ran at 8.0% in Jul–Sep 2025, 11.9% in Oct–Dec 2025, 14.1% in Jan–Mar 2026, 7.8% in Apr–Jun 2026 and 11.8% in Jul–Sep 2026; its net profit went from a loss of ₹3.8 Cr to ₹17.4 Cr, ₹32.0 Cr, ₹12.0 Cr and ₹16.5 Cr. The margin moves with the contracts executed in each quarter.</p><p><b>Five years.</b> Asian Energy Services' margin was 25.5% in FY22, −17.1% in FY23, 13.7% in FY24, 14.2% in FY25 and 12.1% in FY26. Its revenue fell from ₹260 Cr in FY22 to ₹110 Cr in FY23 and rose to ₹791 Cr in FY26, a 32.0% yearly rate over four years; its net profit went from ₹39 Cr to a loss of ₹44 Cr, then ₹25 Cr, ₹42 Cr and ₹51 Cr. RBM Infracon's margin was 13.3% in FY25 and 14.9% in FY26 as its revenue rose from ₹130 Cr in FY24 to ₹492 Cr. Vectras Enprocon's revenue rose from ₹11 Cr in FY23 to ₹120 Cr in FY26 and its net profit to ₹15 Cr.</p><p><b>Cycles.</b> Asian Energy Services' FY23, with revenue down to ₹110 Cr and a loss of ₹44 Cr, is the one downturn in FinLit's data for this group; FinLit's data does not say why, and this report does not guess. ICRA's rationale on Parveen Industries describes the cycle in general: demand for oilfield equipment follows the capital spending of exploration and production companies, which is closely linked to crude prices, and Parveen's operating income has fallen in the past.</p><p><b>Input costs and pricing power.</b> For an equipment maker, steel is the main raw material: Parveen Industries buys it through imports and domestic sourcing and works largely on fixed-price contracts without escalation clauses, so its margins are exposed to steel prices, ICRA notes; its operating margin fell from 19.8% in FY24 to 12.8% in FY25. Service companies paid day rates carry fuel, staff and maintenance costs; FinLit's results data does not split them, and FinLit holds no official cost series for this report.</p><p><b>Entry barriers.</b> Work comes on multi-year contracts awarded by a few state producers, and rigs and compressors need capital before they earn; about 78.7% of India's crude came from ONGC's and Oil India's nomination fields in October 2026 (PPAC), so a new service company must win their tenders. FinLit's sources give no minimum capital or licence figure.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\">8.0%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">14.1%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">11.8%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Asian Energy Services by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">102.0</td><td class=\"kd-r\">8.1</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">−3.8</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">235.4</td><td class=\"kd-r\">28.0</td><td class=\"kd-r\">4.1</td><td class=\"kd-r\">17.4</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">338.2</td><td class=\"kd-r\">47.8</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">32.0</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">271.2</td><td class=\"kd-r\">21.1</td><td class=\"kd-r\">3.3</td><td class=\"kd-r\">12.0</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">266.7</td><td class=\"kd-r\">31.3</td><td class=\"kd-r\">1.8</td><td class=\"kd-r\">16.5</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: Asian Energy Services and RBM Infracon (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Asian Energy Services, FY22</td><td class=\"kd-r\">260</td><td class=\"kd-r\">66</td><td class=\"kd-r\">25.5%</td><td class=\"kd-r\">39</td></tr><tr><td>Asian Energy Services, FY23</td><td class=\"kd-r\">110</td><td class=\"kd-r\">−19</td><td class=\"kd-r\">−17.1%</td><td class=\"kd-r\">−44</td></tr><tr><td>Asian Energy Services, FY24</td><td class=\"kd-r\">305</td><td class=\"kd-r\">42</td><td class=\"kd-r\">13.7%</td><td class=\"kd-r\">25</td></tr><tr><td>Asian Energy Services, FY25</td><td class=\"kd-r\">465</td><td class=\"kd-r\">66</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">42</td></tr><tr><td>Asian Energy Services, FY26</td><td class=\"kd-r\">791</td><td class=\"kd-r\">95</td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\">51</td></tr><tr><td>RBM Infracon, FY24</td><td class=\"kd-r\">130</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">11</td></tr><tr><td>RBM Infracon, FY25</td><td class=\"kd-r\">322</td><td class=\"kd-r\">43</td><td class=\"kd-r\">13.3%</td><td class=\"kd-r\">29</td></tr><tr><td>RBM Infracon, FY26</td><td class=\"kd-r\">492</td><td class=\"kd-r\">74</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">45</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 406
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">7</span> companies worth ₹100 Cr or more is 0.1; Teja Engineering's is 1.00 and Deep Industries' 0.11, while the unlisted Parveen Industries' net working capital was 57% of its FY25 operating income.",
+   "body_html": "<p>Debt is low. <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> has debt of 0.11 times its equity, <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> 0.25, <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a> 0.21 (the provider's figure, which disagrees with the 0.76 of its own FY26 balance sheet), <a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a> 0.10, <a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a> 0.08 (its own FY26 statements give 0.0, so the stored figure disagrees with them) and <a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a> 0.03; <a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a> is the exception at 1.00. The median debt to equity of the companies worth ₹100 Cr or more is 0.1, their median ROE 10.0% and median ROCE 8.4%.</p><p><b>Working capital.</b> The listed companies' working capital, cash conversion and capex, from FinLit's stored financials, follow under the headings below. The unlisted equipment maker shows how heavy it can be: Parveen Industries' net working capital was 57% of its operating income in FY2025 (61% a year earlier), with long receivables and high inventory, and it used 82% of its working capital limits on average in the 16 months to March 2026, ICRA states. Its gearing was 0.2 times and its interest coverage 15.6 times in FY2025.</p><p><b>Capital spending.</b> Rigs and compressors are bought before they earn. Parveen Industries expects about ₹25 Cr of capital spending in FY2027, largely from internal accruals (ICRA).</p><h3>Working capital of the listed companies</h3><p>Receivable days here are the year-end receivables expressed in days of the year's revenue, and inventory days the year-end inventories in days of the same revenue, because FinLit's stored financials hold no cost of goods sold; both are worked out by FinLit from its stored financials, consolidated, for fiscal years ending 31 March. An oilfield service company is paid after the work is done. Asian Energy Services' receivable days were 160 in FY26 and at least 156 in each of FY22 to FY26, reaching 354 in FY23, the year its revenue was ₹110 Cr; its receivables rose from ₹224.4 Cr at 31 Mar 2025 to ₹347.7 Cr at 31 Mar 2026. It holds almost no stock, with inventory days of 0 in every year. RBM Infracon's receivable days were 83 in FY26, from 76, and its inventory days 57, from 78.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Receivable days and inventory days, FY22 to FY26 (worked out from FinLit's stored financials, consolidated, on revenue)</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td>Receivable days</td><td class=\"kd-r\">156</td><td class=\"kd-r\">354</td><td class=\"kd-r\">163</td><td class=\"kd-r\">176</td><td class=\"kd-r\">160</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td>Inventory days</td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td><td class=\"kd-r\">0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td>Receivable days</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">76</td><td class=\"kd-r\">83</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td>Inventory days</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">78</td><td class=\"kd-r\">57</td></tr></tbody></table></div><p>Payable days and the cash conversion cycle (receivable days plus inventory days less payable days) are not given: FinLit's stored balance sheet holds no trade payables line. Duke Offshore's revenue was under ₹1 Cr in FY25 and its working-capital ratios are not quoted; Vectras Enprocon's stored balance sheet gives only totals. Deep Industries', Oil Country Tubular's, DHP India's and Teja Engineering Industries' statements are not stored, so the largest company by value is missing here too.</p><h3>Cash conversion</h3><p>Cash conversion here is cash from operations as a share of net profit for the same fiscal year, worked out only for a year with a profit. Asian Energy Services' operating cash was ₹53.0 Cr in FY26, 103.6% of its profit of ₹51 Cr, after outflows of −₹49.9 Cr in FY24 and −₹10.7 Cr in FY25 against profits of ₹25 Cr and ₹42 Cr. RBM Infracon had outflows in both years stored, −₹3.4 Cr in FY25 and −₹25.6 Cr in FY26, against profits of ₹29 Cr and ₹45 Cr, so its FY26 ratio was −56.5%. Vectras Enprocon's operating cash was negative in each of FY23 to FY26, −₹5.1 Cr in FY26 against a profit of ₹15 Cr. Duke Offshore had no profit in four of the five years; in FY24, the one with a profit, its operating cash was 72.6% of it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Cash from operations, FY22 to FY26 (₹ Cr, with its share of net profit; FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\">48.1 (123.9%)</td><td class=\"kd-r\">−2.6 (no profit)</td><td class=\"kd-r\">−49.9 (−195.9%)</td><td class=\"kd-r\">−10.7 (−25.4%)</td><td class=\"kd-r\">53.0 (103.6%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">−3.4 (−11.5%)</td><td class=\"kd-r\">−25.6 (−56.5%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a></td><td class=\"kd-r\">−2.3 (no profit)</td><td class=\"kd-r\">0.1 (no profit)</td><td class=\"kd-r\">0.9 (72.6%)</td><td class=\"kd-r\">−0.4 (no profit)</td><td class=\"kd-r\">−0.2 (no profit)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/545020\">Vectras Enprocon</a></td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">−2.2 (−1,222.2%)</td><td class=\"kd-r\">−1.1 (−18.9%)</td><td class=\"kd-r\">−4.4 (−43.3%)</td><td class=\"kd-r\">−5.1 (−33.1%)</td></tr></tbody></table></div><h3>Capital spending of the listed companies</h3><p>Capex here is the purchase of fixed assets in the cash flow statement, with its share of revenue; free cash flow is operating cash less capex. Asian Energy Services spent ₹60.6 Cr in FY26, 7.7% of revenue and more than its operating cash of ₹53.0 Cr, so its free cash flow was −₹7.7 Cr; its capital work in progress rose from ₹2.6 Cr to ₹46.1 Cr at 31 Mar 2026. It had spent ₹42.4 Cr in FY22, 16.3% of revenue, and ₹1.3 Cr and ₹0.2 Cr in FY23 and FY24. RBM Infracon spent ₹94.8 Cr in FY26, 19.3% of revenue, as its fixed assets rose from ₹10.7 Cr to ₹113.1 Cr; with an operating outflow beside it, its free cash flow was −₹120.4 Cr. Vectras Enprocon has no capex line stored.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Capex, operating cash flow and free cash flow, FY22 to FY26 (₹ Cr; capex with its share of revenue; FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th>Line</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td>Capex</td><td class=\"kd-r\">42.4 (16.3%)</td><td class=\"kd-r\">1.3 (1.2%)</td><td class=\"kd-r\">0.2 (0.1%)</td><td class=\"kd-r\">19.0 (4.1%)</td><td class=\"kd-r\">60.6 (7.7%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td>Operating cash flow</td><td class=\"kd-r\">48.1</td><td class=\"kd-r\">−2.6</td><td class=\"kd-r\">−49.9</td><td class=\"kd-r\">−10.7</td><td class=\"kd-r\">53.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td>Free cash flow</td><td class=\"kd-r\">5.7</td><td class=\"kd-r\">−3.9</td><td class=\"kd-r\">−50.2</td><td class=\"kd-r\">−29.8</td><td class=\"kd-r\">−7.7</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td>Capex</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">21.3 (6.6%)</td><td class=\"kd-r\">94.8 (19.3%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td>Operating cash flow</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">−3.4</td><td class=\"kd-r\">−25.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td>Free cash flow</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">−24.7</td><td class=\"kd-r\">−120.4</td></tr></tbody></table></div><h3>Borrowings and net debt</h3><p>Net debt here is borrowings less cash at each 31 March, as FinLit's stored balance sheets give them; investments are shown beside it and not netted. Asian Energy Services' borrowings rose from ₹23.7 Cr to ₹158.1 Cr in FY26 and its cash from ₹19.9 Cr to ₹108.8 Cr, so its net debt against cash went from ₹3.8 Cr to ₹49.3 Cr, while its investments of ₹24.6 Cr a year earlier were nil. RBM Infracon's borrowings went from ₹11.4 Cr to ₹142.2 Cr in FY26, net debt against cash of ₹135.6 Cr. Its stored debt to equity of 0.21 is the provider's figure and disagrees with its own FY26 balance sheet, which gives 0.76. Duke Offshore's stored ratio of 0.08 also disagrees with its own FY26 statements, which give 0.0. Vectras Enprocon's stored balance sheet gives only totals, so no net debt is worked out for it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Borrowings, cash and net debt at 31 Mar 2026 (₹ Cr, FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Cash</th><th class=\"kd-r\">Investments</th><th class=\"kd-r\">Net debt against cash</th><th class=\"kd-r\">Net debt against cash, 31 Mar 2025</th><th class=\"kd-r\">Equity</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\">158.1</td><td class=\"kd-r\">108.8</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">49.3</td><td class=\"kd-r\">3.8</td><td class=\"kd-r\">494.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td class=\"kd-r\">142.2</td><td class=\"kd-r\">6.6</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">135.6</td><td class=\"kd-r\">5.7</td><td class=\"kd-r\">187.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">4.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/545020\">Vectras Enprocon</a></td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">not worked out</td><td class=\"kd-r\">not worked out</td><td class=\"kd-r\">37.8</td></tr></tbody></table></div><p><b>The industry's KPIs.</b> Oilfield companies are judged by their order books (about ₹3,089 Cr at Deep Industries in Sep 2026), equipment use, margins, customer mix and spending on new equipment, FinLit's Quick view lists; the oil family's own measures, throughput, production and volumes, belong to the producers. FinLit's KPI registry does not read them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each. The order books are each company's own definition, given side by side and never ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, companies worth ₹100 Cr or more</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a></td><td class=\"kd-r\">0.11</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DEEPINDS:dividend_yield:2\">0.41</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a></td><td class=\"kd-r\">0.25</td><td class=\"kd-r\">12.6%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ASIANENE:dividend_yield:2\">0.43</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a></td><td class=\"kd-r\">0.10</td><td class=\"kd-r\">−29.4%</td><td class=\"kd-r\">−22.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:OILCOUNTUB:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a></td><td class=\"kd-r\">0.03</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531306:dividend_yield:2\">0.81</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a></td><td class=\"kd-r\">0.21</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">37.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RBMINFRA:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a></td><td class=\"kd-r\">1.00</td><td class=\"kd-r\">33.0%</td><td class=\"kd-r\">44.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TEJA:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a></td><td class=\"kd-r\">0.08</td><td class=\"kd-r\">−4.0%</td><td class=\"kd-r\">−3.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531471:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Order inflow</td><td>Capital goods and oil family</td><td>Not read yet: FinLit's KPI registry does not cover Oil Equipment & Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Order book</td><td>Quick view, 11 Dec 2026</td><td>Deep Industries: about ₹3,089 Cr; Asian Energy Services: about ₹1,633 Cr (Sep 2026), each on its own definition</td></tr><tr><td>Equipment use (rigs, compressors on hire)</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Oil Equipment & Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Margins</td><td>Quick view, 11 Dec 2026</td><td>Operating margins are in Profitability and margins (FinLit results data)</td></tr><tr><td>Customer mix</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Oil Equipment & Services yet (the registry's task, UPGRADE-PLAN layer L1a); Deep Industries' order book includes a ₹1,402 Cr ONGC contract</td></tr><tr><td>Capex (new equipment)</td><td>Quick view, 11 Dec 2026</td><td>From FinLit's stored financials, consolidated, not the registry: Asian Energy Services ₹60.6 Cr and RBM Infracon ₹94.8 Cr in FY26 (Capital spending above); the registry does not cover Oil Equipment & Services yet (UPGRADE-PLAN layer L1a)</td></tr><tr><td>Throughput, production, volumes</td><td>Oil and gas family</td><td>Not read yet: FinLit's KPI registry does not cover Oil Equipment & Services yet (the registry's task, UPGRADE-PLAN layer L1a); these are producers' measures, given for India in Demand (PPAC)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 940
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Producers' spending, contract wins, equipment use and mergers drive this sub-industry, FinLit's Quick view lists; ONGC's FY27 capital spending plan is ₹30,000 Cr against ₹61,110 Cr spent in FY25.",
+   "body_html": "<h3>The state producers' spending</h3><p>ONGC and Oil India are the main customers. ONGC's capital spending went from ₹34,551 Cr in FY24 to ₹61,110 Cr in FY25 and ₹34,939 Cr in FY26, and its FY27 plan is ₹30,000 Cr; Oil India's rose from ₹5,390 Cr to ₹11,623 Cr over the same years, with an FY27 plan of ₹8,653 Cr (PPAC). In Apr–Oct 2026 ONGC spent ₹18,120 Cr and Oil India ₹6,718 Cr. Crude output fell to 15.9 million tonnes in Apr–Oct 2026 from 16.5, and the producers' spending on older fields is what service companies bid for; PPAC's figures do not split it by service.</p><h3>Contract wins and order books</h3><p>Work comes in multi-year contracts, so order books show revenue to come. Deep Industries put its order book at about ₹3,089 Cr in its Jul–Sep 2026 results, including a ₹1,402 Cr contract from ONGC, and Asian Energy Services at about ₹1,633 Cr, of which 59% was oil and gas and the rest mining. Each company defines its order book its own way. Parveen Industries, the unlisted equipment maker, has no long-term contracts but receives repeat orders from ONGC, Oil India and global service companies, ICRA notes.</p><h3>Equipment use and crude prices</h3><p>Rigs and compressors earn only while they work, so days on hire drive revenue, the Quick view notes. Crude prices set the producers' appetite: the Indian basket averaged $119.91 a barrel in October 2026 against $65.08 a year earlier, PPAC records. Parveen Industries is exposed to the rupee as well, because exports are a high share of its revenue, partly hedged by imported raw materials, ICRA notes; its operating margin was 12.8% in FY25.</p><h3>Mergers and new services</h3><p>Asian Energy Services merged with Oilmax Energy in 2026, and its Jul–Sep 2026 revenue rose 161.4% to ₹266.7 Cr. Its services now range from seismic surveys and field operations to enhanced oil recovery and mining, its site lists. Gas compression, Deep Industries' main business, raises gas pressure at the well so that it flows into pipelines; Duke Offshore runs vessels and diving services for offshore fields. The longer threat ICRA names is the world's push to decarbonise, which it says could weigh on exploration spending over the long term, while dependence on crude stays significant in the near to medium term. Vectras Enprocon's revenue rose from ₹11 Cr in FY23 to ₹120 Cr in FY26, though FinLit's sources do not describe its business.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 401
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The GST Council raised GST on support services to oil and gas exploration and drilling from 12% to 18% with effect from 22 Sep 2025; ONGC's and Oil India's nomination fields gave about 78.7% of India's crude in October 2026.",
+   "body_html": "<p>Exploration licensing and the state producers' spending plans drive demand for oilfield services, FinLit's Quick view of 11 Dec 2026 notes, with the Ministry of Petroleum and Natural Gas setting exploration and production policy, the Directorate General of Hydrocarbons (DGH) managing blocks and production data, PPAC publishing the crude basket and the Ministry of Mines covering mineral exploration, which matters to Asian Energy Services' mining work.</p><p><b>GST on oilfield services.</b> The GST Council's 56th meeting on 3 Sep 2025 raised the GST on support services to exploration, mining or drilling of petroleum crude or natural gas from 12% to 18%, with input tax credit, with effect from 22 Sep 2025, its press release states. The rate applies to what service companies charge producers; with input tax credit available, how much of it a company bears depends on its contracts, which FinLit's sources do not show.</p><p><b>Who gets the work.</b> In October 2026 about 78.7% of India's crude came from nomination fields, 11.8% from pre-NELP fields and 9.3% from NELP fields, PPAC records: the nomination fields belong to ONGC and Oil India, the later rounds to the companies that bid for blocks. The share explains why the two state producers' tenders decide most of the listed companies' work.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>GST on support services to oil and gas exploration and drilling raised from 12% to 18%</td><td>From 22 Sep 2025 (decided 3 Sep 2025)</td><td>Service companies and producers</td></tr><tr><td>Nomination fields' share of crude output, 78.7% (PPAC)</td><td>Oct 2026</td><td>ONGC, Oil India and their contractors</td></tr><tr><td>Exploration and production policy (Ministry of Petroleum and Natural Gas)</td><td>No date in FinLit's sources</td><td>Producers and contractors</td></tr><tr><td>Blocks and production data (DGH)</td><td>No date in FinLit's sources</td><td>Producers and contractors</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>All</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 207
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> company worth ₹100 Cr or more has four quarters of profit in FinLit's data, Asian Energy Services, at <span class=\"lv\" data-lv=\"c:ASIANENE:pe_ttm:1\">18.3</span>× its last four quarters' profit of ₹77.9 Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> has four quarters of results and a profit over them, Asian Energy Services, so the group's median P/E is its own <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">18.3</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Deep Industries, Oil Country Tubular, DHP India and Teja Engineering are left out because their results were not stored; RBM Infracon because its stored quarters are older. The median P/B of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">7</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>×.</p><p><b>Each company against its book.</b> <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> trades at <span class=\"lv\" data-lv=\"c:DEEPINDS:pb:2\">1.85</span>× its book value, <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> at <span class=\"lv\" data-lv=\"c:ASIANENE:pb:2\">2.30</span>×, <a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Oil Country Tubular</a> at <span class=\"lv\" data-lv=\"c:OILCOUNTUB:pb:2\">1.59</span>×, <a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a> at <span class=\"lv\" data-lv=\"c:531306:pb:2\">0.58</span>×, <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a> at <span class=\"lv\" data-lv=\"c:RBMINFRA:pb:2\">0.81</span>× and <a class=\"kd-lk2\" href=\"/stocks/TEJA\">Teja Engineering Industries</a> at <span class=\"lv\" data-lv=\"c:TEJA:pb:2\">6.99</span>×. <a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a> trades at <span class=\"lv\" data-lv=\"c:531471:pb:2\">30.68</span>× book, on a small book value. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">6</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−2.8</span>%. <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a> moved <span class=\"lv\" data-lv=\"c:DEEPINDS:return_1y:1s\">+40.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a> <span class=\"lv\" data-lv=\"c:ASIANENE:return_1y:1s\">+0.3</span>%, <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">RBM Infracon</a> <span class=\"lv\" data-lv=\"c:RBMINFRA:return_1y:1s\">−68.9</span>% and <a class=\"kd-lk2\" href=\"/stocks/531471\">Duke Offshore</a> <span class=\"lv\" data-lv=\"c:531471:return_1y:1s\">+608.1</span>%. Over three months Asian Energy Services moved <span class=\"lv\" data-lv=\"c:ASIANENE:ret_3m:1s\">−39.4</span>%.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Deep Industries</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:DEEPINDS:dividend_yield:2\">0.41</span>%, <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Asian Energy Services</a>'s <span class=\"lv\" data-lv=\"c:ASIANENE:dividend_yield:2\">0.43</span>% and <a class=\"kd-lk2\" href=\"/stocks/531306\">DHP India</a>'s <span class=\"lv\" data-lv=\"c:531306:dividend_yield:2\">0.81</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>Ownership and flows.</b> In the exchange filings FinLit holds, promoters held 56.10% of Asian Energy Services at 30 Sep 2026 (56.14% a quarter earlier), foreign institutions 1.29% (from 1.40%) and domestic institutions 0.87% (from 0.27%), with no promoter shares pledged. Promoters held 70.61% of Duke Offshore, unchanged. Weighted by market value over these 2 companies, promoters held 57.20%. FinLit's data held no Jun 2026 filing for the other six.</p><p><b>Insider and SAST filings.</b> FinLit's reader found no insider or SAST disclosure for these companies in the 90 days to 23 Dec 2026 (24 Sep to 23 Dec 2026), which is an absence of a read, not proof that no one traded. Its reader has run only since 3 Dec 2026, so most of the window falls before it started, and it reads three forms filed with the exchanges: insider trades by promoters, directors and key managerial persons on SEBI's Form C, a holding crossing 5% under Regulation 29(1) of the takeover regulations, and a change of 2% or more in a holding of 5% or more under Regulation 29(2).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 437
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Lower producer spending, idle equipment and dependence on one customer would show first, FinLit's Quick view lists; ONGC's FY27 capital spending plan of ₹30,000 Cr is below the ₹61,110 Cr it spent in FY25.",
+   "body_html": "<h3>Producers' spending</h3><p>Orders follow the state producers' budgets. ONGC spent ₹61,110 Cr in FY25, ₹34,939 Cr in FY26 and plans ₹30,000 Cr in FY27 (PPAC). A smaller budget would show first in order inflow. Deep Industries, whose order book includes a ₹1,402 Cr ONGC contract, and Asian Energy Services, with 59% of its order book in oil and gas, are the most exposed.</p><h3>Idle equipment</h3><p>Rigs and compressors are paid by the day, and idle equipment earns nothing, the Quick view notes. A gap between contracts shows at once in revenue: Asian Energy Services' quarterly revenue moved between ₹102.0 Cr and ₹338.2 Cr over five quarters. Deep Industries, with the most equipment on hire, is the most exposed, though its utilisation is not in FinLit's data.</p><h3>One main customer</h3><p>A few large producers dominate the customer list. ONGC's and Oil India's nomination fields gave about 78.7% of India's crude in October 2026 (PPAC), and Deep Industries' largest disclosed contract is from ONGC. Losing or delaying one contract can move a company's revenue sharply; the companies do not give customer shares in FinLit's sources.</p><h3>Execution, steel and working capital</h3><p>Fixed-price work exposes margins to costs: Parveen Industries' margin fell from 19.8% in FY24 to 12.8% in FY25, and steel is its main input. Long receivables tie up cash: its net working capital was 57% of operating income in FY2025. Oil Country Tubular, with a trailing operating margin of −79.8% and a Jul–Sep 2026 loss of ₹12 Cr in the Quick view, shows the risk at a listed pipe maker.</p><h3>Tax and concentration</h3><p>GST on support services to exploration rose from 12% to 18% from 22 Sep 2025. Deep Industries holds <span class=\"lv\" data-lv=\"c:DEEPINDS:share_of_value_pct:1\">63.1</span>% of the group's value (prices of 21 Dec 2026) but its results were not stored, so the sums in this report rest on Asian Energy Services. Teja Engineering, with debt equal to its equity, carries the most leverage among the companies worth ₹100 Cr or more.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 327
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, ONGC's and Oil India's capital spending against their FY27 plans of ₹30,000 Cr and ₹8,653 Cr, and the Union Budget on 1 Feb 2027.",
+   "body_html": "<p>The numbers that will show where oilfield services are heading are the producers' spending, the companies' order books and the results that are missing now. The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Deep Industries' record ₹295 Cr quarter and Asian Energy Services' post-merger revenue of ₹266.7 Cr hold; once FinLit's refill stores Deep Industries', Oil Country Tubular's, DHP India's and Teja Engineering's results, the sums will cover most of the group. PPAC's monthly snapshot updates the PSU producers' capital spending, which stood at ₹18,120 Cr for ONGC in Apr–Oct 2026. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> ONGC's spending against its FY27 plan of ₹30,000 Cr will show whether the budget that fell from ₹61,110 Cr in FY25 steadies; the order books, about ₹3,089 Cr at Deep Industries and about ₹1,633 Cr at Asian Energy Services on their own definitions, show how much work is already won; and crude production, 15.9 million tonnes in Apr–Oct 2026, shows field activity.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Order execution and margins</td><td>By 14 Feb 2027</td></tr><tr><td>ONGC and Oil India capital spending</td><td>Against FY27 plans of ₹30,000 Cr and ₹8,653 Cr</td><td>Monthly (PPAC)</td></tr><tr><td>Crude oil and gas production</td><td>Field activity</td><td>Monthly (PPAC)</td></tr><tr><td>Union Budget</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Order book updates</td><td>Revenue to come, each on its own definition</td><td>With each quarter's results</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 176
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Deep Industries, the gas compression and rig company, holds <span class=\"lv\" data-lv=\"c:DEEPINDS:share_of_value_pct:1\">63.1</span>% of the listed value; Asian Energy Services reported Jul–Sep 2026 revenue of ₹266.7 Cr after its Oilmax merger.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the unlisted equipment maker with figures on a source this report may use. The two largest are followed by a longer look at what FinLit's sources hold for them.</p><h3>Deep Industries</h3><p>Deep Industries provides gas compression, drilling and workover rigs and production services, mainly for ONGC and other producers, FinLit's Quick view states. Its results were not stored in FinLit's data when this report was built, so it has no stored quarter or P/E here. The Quick view records record Jul–Sep 2026 revenue of ₹295 Cr (+33.7%) and profit of ₹76.5 Cr (+13.5%), and an order book of about ₹3,089 Cr including a ₹1,402 Cr ONGC contract. On FinLit's trailing figures its operating margin is 36.5%. It is worth ₹<span class=\"lv\" data-lv=\"c:DEEPINDS:market_cap:0g\">3,884</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:DEEPINDS:pb:2\">1.85</span>×, an ROE of 10.0%, debt to equity of 0.11. The share moved <span class=\"lv\" data-lv=\"c:DEEPINDS:return_1y:1s\">+40.9</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/DEEPINDS\">Open the Deep Industries report</a></p><h3>Deep Industries in more detail</h3><p>Its five-year sales growth is 35.7% a year and profit growth 22.7% on FinLit's trailing figures, and its ROCE 8.2%. Its dividend yield is <span class=\"lv\" data-lv=\"c:DEEPINDS:dividend_yield:2\">0.41</span>%. Over three months the share moved <span class=\"lv\" data-lv=\"c:DEEPINDS:ret_3m:1s\">−16.3</span>% and over six months <span class=\"lv\" data-lv=\"c:DEEPINDS:ret_6m:1s\">+26.3</span>%; it is <span class=\"lv\" data-lv=\"c:DEEPINDS:pct_from_high:1\">26.6</span>% below its high of the past year. FinLit's data held no Jun 2026 shareholding filing for it.</p><h3>Asian Energy Services</h3><p>Asian Energy Services runs seismic surveys and oilfield and mining operations, and merged with Oilmax Energy in 2026. In Jul–Sep 2026 its revenue was ₹266.7 Cr (+161.4%), its operating margin 11.8% and its net profit ₹16.5 Cr against a loss of ₹3.8 Cr. FY26 revenue was ₹791 Cr and net profit ₹51 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:ASIANENE:market_cap:0g\">1,426</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:ASIANENE:pb:2\">2.30</span>×, an ROE of 12.6%, debt to equity of 0.25. The share moved <span class=\"lv\" data-lv=\"c:ASIANENE:return_1y:1s\">+0.3</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:ASIANENE:pe_ttm:1\">18.3</span>×. <a class=\"kd-lk2\" href=\"/stocks/ASIANENE\">Open the Asian Energy Services report</a></p><h3>Asian Energy Services in more detail</h3><p><b>Work and plans.</b> Its site lists integrated oil and gas field development, seismic, operations and maintenance, production facility EPC, enhanced oil recovery, mining services, material handling and mine development. Its order book was about ₹1,633 Cr, 59% oil and gas, and it said it is on track with its FY27 guidance (results, 30 Oct 2026).</p><p><b>Owners and the share.</b> Promoters held 56.10% at 30 Sep 2026 and domestic institutions 0.87%. Over six months the share moved <span class=\"lv\" data-lv=\"c:ASIANENE:ret_6m:1s\">−20.2</span>%; it is <span class=\"lv\" data-lv=\"c:ASIANENE:pct_from_high:1\">48.2</span>% below its high of the past year.</p><h3>Oil Country Tubular</h3><p>Oil Country Tubular makes pipes for oil wells, the Quick view states. Its results were not stored in FinLit's data when this report was built, so it has no stored quarter or P/E here. The Quick view records Jul–Sep 2026 revenue of ₹25 Cr (+150.4%) and a loss of ₹12 Cr. On FinLit's trailing figures its operating margin is −79.8% and its ROE −29.4%. It is worth ₹<span class=\"lv\" data-lv=\"c:OILCOUNTUB:market_cap:0\">299</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:OILCOUNTUB:pb:2\">1.59</span>×, an ROE of −29.4%, debt to equity of 0.10. The share moved <span class=\"lv\" data-lv=\"c:OILCOUNTUB:return_1y:1s\">−5.9</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/OILCOUNTUB\">Open the Oil Country Tubular report</a></p><h3>DHP India</h3><p>DHP India makes LPG, propane and butane regulators, hose assemblies and brass fittings, its site lists. Its results were not stored in FinLit's data when this report was built, so it has no stored quarter or P/E here. On FinLit's trailing figures its operating margin is 24.3% and its ROCE 8.4%. It is worth ₹<span class=\"lv\" data-lv=\"c:531306:market_cap:0\">148</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:531306:pb:2\">0.58</span>×, an ROE of 6.0%, debt to equity of 0.03. The share moved <span class=\"lv\" data-lv=\"c:531306:return_1y:1s\">−10.2</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/531306\">Open the DHP India report</a></p><h3>RBM Infracon</h3><p>RBM Infracon offers engineering, procurement and construction services, its site states. Its latest quarter in FinLit's data is Jan–Mar 2025, with revenue of ₹153.6 Cr and net profit of ₹12.9 Cr; its yearly revenue rose from ₹130 Cr in FY24 to ₹492 Cr in FY26 and its net profit to ₹45 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:RBMINFRA:market_cap:0\">146</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:RBMINFRA:pb:2\">0.81</span>×, an ROE of 25.8%, debt to equity of 0.21. The share moved <span class=\"lv\" data-lv=\"c:RBMINFRA:return_1y:1s\">−68.9</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/RBMINFRA\">Open the RBM Infracon report</a></p><h3>Teja Engineering Industries</h3><p>Teja Engineering Industries offers oil and gas engineering services from Bharuch, Gujarat, its site states. Its results were not stored in FinLit's data when this report was built, so it has no stored quarter or P/E here. On FinLit's trailing figures its ROE is 33.0%, its ROCE 44.4% and its operating margin 12.8%, with debt equal to its equity. It is worth ₹<span class=\"lv\" data-lv=\"c:TEJA:market_cap:0\">132</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:TEJA:pb:2\">6.99</span>×, an ROE of 33.0%, debt to equity of 1.00. <a class=\"kd-lk2\" href=\"/stocks/TEJA\">Open the Teja Engineering Industries report</a></p><h3>Duke Offshore</h3><p>Duke Offshore began as a diving company inspecting and repairing offshore platforms for oil companies and now runs vessels for offshore oil fields, crew transport and harbour survey, its site states. Its revenue was ₹0.1 Cr in Jul–Sep 2026, with a loss of ₹0.1 Cr; its yearly revenue was ₹2 Cr in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:531471:market_cap:0\">117</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:531471:pb:2\">30.68</span>×, an ROE of −4.0%, debt to equity of 0.08. The share moved <span class=\"lv\" data-lv=\"c:531471:return_1y:1s\">+608.1</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/531471\">Open the Duke Offshore report</a></p><h3>Vectras Enprocon</h3><p>Vectras Enprocon is placed here by NSE; FinLit's sources do not describe its business. FinLit holds yearly figures only: revenue rose from ₹11 Cr in FY23 to ₹54 Cr, ₹81 Cr and ₹120 Cr in FY26, and net profit to ₹15 Cr. It has no market value in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/545020\">Open the Vectras Enprocon report</a></p><h3>Parveen Industries (unlisted)</h3><p>Parveen Industries, incorporated in 1960, has made oilfield equipment since 1974 at plants in Delhi, Haryana and Maharashtra, for ONGC, Oil India, Reliance and global oilfield services companies. Its consolidated operating income was ₹605.7 Cr in FY25, up 15.7%, at a 12.8% operating margin against 19.8%, with profit of ₹37.2 Cr against ₹68.5 Cr; ICRA expects about ₹585 Cr in FY26. Its net working capital was 57% of operating income and its gearing 0.2 times. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142681\">ICRA rationale, 28 Apr 2026</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1053
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Deep Industries' Jul–Sep 2026 revenue rose 33.7% to a record ₹295 Cr.",
+   "body_html": "<details><summary>How did Deep Industries do in Jul–Sep 2026?</summary><p>Revenue rose 33.7% to a record ₹295 Cr and profit 13.5% to ₹76.5 Cr, as carried in FinLit's Quick view; its order book was about ₹3,089 Cr, including a ₹1,402 Cr ONGC contract.</p></details><details><summary>How did Asian Energy Services do?</summary><p>Revenue rose 161.4% to ₹266.7 Cr in Jul–Sep 2026, helped by its merger with Oilmax Energy, and net profit was ₹16.5 Cr against a loss of ₹3.8 Cr; its order book was about ₹1,633 Cr, 59% oil and gas.</p></details><details><summary>How much do ONGC and Oil India spend?</summary><p>ONGC spent ₹34,939 Cr on capital projects in FY26 and plans ₹30,000 Cr in FY27; Oil India spent ₹11,623 Cr and plans ₹8,653 Cr (PPAC).</p></details><details><summary>What is gas compression?</summary><p>Raising gas pressure at the well so that it flows into pipelines, the Quick view explains; it is Deep Industries' main business, and its trailing operating margin is 36.5%.</p></details><details><summary>Why are some companies missing from the totals?</summary><p>The results of Deep Industries, Oil Country Tubular, DHP India and Teja Engineering, 4 of the 7 companies worth ₹100 Cr or more, were not stored in FinLit's data when this report was built; they will be added after FinLit's refill.</p></details><details><summary>What tax applies to oilfield services?</summary><p>GST on support services to exploration, mining or drilling of crude oil and natural gas rose from 12% to 18%, with input tax credit, from 22 Sep 2025, the GST Council's press release states.</p></details><details><summary>Do higher crude prices help these companies?</summary><p>They raise producers' earnings: the Indian basket averaged $119.91 a barrel in October 2026 against $65.08 a year earlier (PPAC). Equipment demand follows producers' capital spending, which is linked to crude prices, ICRA notes; FinLit makes no forecast.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>Only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> company worth ₹100 Cr or more has four quarters of profit in FinLit's data, Asian Energy Services, at <span class=\"lv\" data-lv=\"c:ASIANENE:pe_ttm:1\">18.3</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the median P/B of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.9</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 332
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms used in this report, each in plain words; an order book is work won but not yet billed.",
+   "body_html": "<dl><dt>Gas compression</dt><dd>Raising gas pressure at the well so that it flows into pipelines.</dd><dt>Workover rig</dt><dd>A rig that repairs or restimulates an existing well rather than drilling a new one.</dd><dt>Seismic survey</dt><dd>Mapping rock layers with sound waves to find where oil and gas may lie.</dd><dt>Order book</dt><dd>The value of work a company has won but not yet billed, as each company defines it.</dd><dt>Day rate</dt><dd>The fee per day for a rig or compressor on hire.</dd><dt>Nomination fields</dt><dd>Oil and gas fields given to ONGC and Oil India without bidding; NELP and later rounds were bid for.</dd><dt>Indian crude basket</dt><dd>The average price of the crude oils Indian refiners buy, published by PPAC.</dd><dt>Net working capital intensity</dt><dd>Receivables and inventory less payables, as a share of operating income.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 173
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">8</span> listed companies, results to Jul–Sep 2026; the results of 4 companies worth ₹100 Cr or more were not stored.",
+   "body_html": "<p><b>Gaps in the data, first.</b> Four companies' statements were not stored in FinLit's data when the fact file was built on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, a gap FinLit is refilling, and all four are worth ₹100 Cr or more: Deep Industries, Oil Country Tubular, DHP India and Teja Engineering Industries. Their results are not stored, which is not the same as having no results; they are kept out of every results sum and P/E median and will be folded back in after the refill. Deep Industries is the largest company by value, so the sums here rest on Asian Energy Services. RBM Infracon's stored quarters end in Jan–Mar 2025, Vectras Enprocon has yearly figures and no market value, and only one company has a P/E. FinLit has only a Quick view, not a Full report, for this sub-industry, so this report is written at the length its data supports.</p><p><b>What the figures cover.</b> This report covers the 8 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Oil Equipment &amp; Services, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 7 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 1 with four quarters of results and a profit over them; one-year return: the 6 with a price record). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures. No company sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Deep Industries' profit of ₹76.5 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. For no company here does it differ by more than 2% from the P/E on its stock page.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 2 companies with those quarters, Asian Energy Services and Duke Offshore. Yearly figures are those years FinLit holds. A quarter label names the quarter's last month. The companies' statements, order books and the dates ahead are from FinLit's analyst-written Quick view of 11 Dec 2026, which cites the companies' filings and the official sources named; the companies' descriptions are from their own sites, read on 22 Dec 2026 at 04:11 IST.</p><p><b>Balance sheets and cash flows.</b> Working capital, cash conversion, capex and net debt are from FinLit's stored financials, consolidated, in ₹ crore for fiscal years ending 31 March, refreshed on 23 Dec 2026; the tables run from FY22 to FY26. Receivable and inventory days are year-end balances expressed in days of the year's revenue (FinLit's stored financials hold no cost of goods sold); cash conversion is cash from operations over the year's net profit, not worked out for a year without a profit; capex is the purchase of fixed assets; free cash flow is operating cash less capex; net debt is borrowings less cash, with investments shown beside it and not netted. A capex stored as zero or near zero beside a larger investing outflow is shown as not stated, never as zero. Four of the eight companies have these statements; Deep Industries', Oil Country Tubular's, DHP India's and Teja Engineering Industries' are not stored. The stored balance sheet has no trade payables line, so no payable days or cash conversion cycle is worked out.</p><p><b>Insider and SAST filings.</b> The insider paragraph under Valuation is FinLit's reader of the exchanges' insider (SEBI Form C) and SAST (Regulation 29) filings for the 90 days to 23 Dec 2026, read on 23 Dec 2026; the reader has run since 3 Dec 2026, so a window with no filing read is an absence of a read, not proof that no one traded.</p><p><b>Official and unlisted figures.</b> India's crude and gas production, import dependency, the Indian basket, the nomination fields' share and ONGC's and Oil India's capital spending are from PPAC's Snapshot of India's Oil &amp; Gas data for October 2026 (published Nov 2026), downloaded once on 22 Dec 2026 at 04:10 IST, before PPAC's site was closed to this report's sessions; nothing was fetched from it after. The GST change is from the GST Council's press release on its 56th meeting (3 Sep 2025), read on gstcouncil.gov.in on 22 Dec 2026 at 04:28 IST. Parveen Industries' figures are from ICRA's published rating rationale of 28 Apr 2026, a SEBI-registered rating agency's, read at 04:32 IST. DGH's own pages were not read. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return; other rating agencies are closed to this report.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC</a>: Snapshot of India's Oil &amp; Gas data, October 2026 (published Nov 2026), pages 5, 9 and 41</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf\">GST Council</a>: recommendations of the 56th meeting (3 Sep 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/142681\">ICRA</a>: rating rationale, Parveen Industries Private Limited (28 Apr 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Deep Industries and Asian Energy Services results for Jul–Sep 2026 (30 Oct 2026 and Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.asianenergy.com/\">Asian Energy Services</a>, <a class=\"kd-lk2\" href=\"https://www.dukeoffshore.com/\">Duke Offshore</a>, <a class=\"kd-lk2\" href=\"https://www.dhpindia.com/\">DHP India</a>, <a class=\"kd-lk2\" href=\"https://www.tejaengineering.com/\">Teja Engineering</a> and <a class=\"kd-lk2\" href=\"https://www.rbminfracon.com/\">RBM Infracon</a>: company sites (page read 22 Dec 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Quick view, 11 Dec 2026</li><li>FinLit's stored financials (consolidated balance sheets and cash flow statements, ₹ crore, fiscal years to FY26), as stored on 23 Dec 2026</li><li>FinLit's reader of the insider (SEBI Form C) and SAST (Regulation 29) filings made to the exchanges: the 90 days from 24 Sep to 23 Dec 2026, read on 23 Dec 2026 (the reader has run since 3 Dec 2026)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 8 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count or share of organised against unorganised oilfield service companies</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the sub-industry's revenue between compression, drilling, seismic, field operations and equipment; Asian Energy Services' order book is 59% oil and gas, the only split given</li><li><b>Market size and growth:</b> FinLit holds no official market size for oilfield services in India; the state producers' capital spending (PPAC) is given as the nearest official measure, and DGH's pages were not read for this report</li><li><b>Exports and imports:</b> FinLit holds no official export or import series for oilfield equipment and services; Parveen Industries' exports are a high share of its revenue (ICRA) but no figure is given</li><li><b>Capacity and its use:</b> FinLit's sources give no count of rigs, compressors or plants for the listed companies, and its KPI registry does not cover Oil Equipment &amp; Services yet</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split fuel, staff or logistics costs, and no official cost series for oilfield services is in FinLit's sources</li><li><b>Unit economics:</b> FinLit does not yet hold rig days, day rates or equipment on hire from the companies' filings; its KPI registry does not cover Oil Equipment &amp; Services yet</li><li><b>Deals, mergers, demergers and IPOs:</b> Asian Energy Services' merger with Oilmax Energy in 2026 is named as the Quick view states it, but FinLit's sources give no dated filing with its terms, and FinLit does not yet hold the exchanges' corporate-action filings</li><li><b>Government schemes:</b> FinLit's sources name no central scheme for oilfield service companies, and FinLit holds no DGH or ministry scheme page for this report</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, fuel, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Oil Equipment &amp; Services yet, so no per-company table of order books, equipment use and margins for five quarters can be shown; the fact file's kpis hold no rows for this industry</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1539
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Oil equipment and services companies work for the producers"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The government awards blocks"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "lead, and the largest five hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the service and equipment part of that industry"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "reported operating income of ₹605.7 Cr in FY25"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "ONGC's capital spending was ₹34,551 Cr in FY24"
+  },
+  "world": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The Indian basket of crude averaged $119.91 a barrel in October 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹266.7 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹266.8 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "That leaves 0 that grew and 0 that fell"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Combined revenue was ₹102.0 Cr, ₹236.8 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Deep Industries called its revenue a record"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an operating margin of 36.5%, an ROE of 10.0%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its revenue rose from ₹260 Cr in FY22 to ₹791 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Asian Energy Services' ran at"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Asian Energy Services' margin was 25.5% in FY22"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "with revenue down to ₹110 Cr and a loss of ₹44 Cr"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its operating margin fell from 19.8% in FY24 to 12.8% in FY25"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "works largely on fixed-price contracts without escalation clauses"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "so a new service company must"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "has debt of 0.11 times its equity"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Asian Energy Services' operating cash was ₹53.0 Cr in FY26, 103.6% of its profit of ₹51 Cr"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "RBM Infracon spent ₹94.8 Cr in FY26, 19.3% of revenue"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Oilfield companies are judged by their order books (about ₹3,089 Cr"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "is exposed to the rupee as well"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Its services now range from"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "from 12% to 18%, with input tax credit, with effect from 22 Sep 2025"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "raised the GST on support services to exploration"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so the group's median P/E is its own"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "price record rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 56.10% of Asian Energy Services at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 1.29% (from 1.40%)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "ONGC spent ₹61,110 Cr in FY25"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "its yearly revenue rose from ₹130 Cr in FY24 to ₹492 Cr"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue rose from ₹11 Cr in FY23 to ₹54 Cr"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 8 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count or share of organised against unorganised oilfield service companies"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the sub-industry's revenue between compression, drilling, seismic, field operations and equipment; Asian Energy Services' order book is 59% oil and gas, the only split given"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit holds no official market size for oilfield services in India; the state producers' capital spending (PPAC) is given as the nearest official measure, and DGH's pages were not read for this report"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official export or import series for oilfield equipment and services; Parveen Industries' exports are a high share of its revenue (ICRA) but no figure is given"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no count of rigs, compressors or plants for the listed companies, and its KPI registry does not cover Oil Equipment & Services yet"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split fuel, staff or logistics costs, and no official cost series for oilfield services is in FinLit's sources"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold rig days, day rates or equipment on hire from the companies' filings; its KPI registry does not cover Oil Equipment & Services yet"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "Asian Energy Services' merger with Oilmax Energy in 2026 is named as the Quick view states it, but FinLit's sources give no dated filing with its terms, and FinLit does not yet hold the exchanges' corporate-action filings"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FinLit's reader found no insider or SAST disclosure for these companies in the 90 days to 23 Dec 2026"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources name no central scheme for oilfield service companies, and FinLit holds no DGH or ministry scheme page for this report"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, fuel, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Oil Equipment & Services yet, so no per-company table of order books, equipment use and margins for five quarters can be shown; the fact file's kpis hold no rows for this industry"
+  }
+ },
+ "standard": 2
+}

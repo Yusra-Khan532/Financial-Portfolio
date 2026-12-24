@@ -104,6 +104,7 @@ check_env() {
     die "a value in $ENV_FILE contains a dollar sign (\$), which Docker would read as a variable. Remove it or generate a new value."
   fi
   case "$(envval ADMIN_REQUIRE_MFA)" in 1|true|yes|on) ;; *) info "NOTE: ADMIN_REQUIRE_MFA is not 1: administrators can sign in without the authenticator app." ;; esac
+  case "$(envval ADMIN_STAY_SIGNED_IN)" in 0|false|no|off) ;; *) info "NOTE: administrators stay signed in until they sign out (task #914, testing period; ADMIN_STAY_SIGNED_IN=0 brings back 12 hours / 1 hour idle)." ;; esac
 }
 
 git_sync() {
@@ -284,6 +285,39 @@ ram_mb() {   # RAM the server has free now (MemAvailable), in MB (empty when it 
 }
 handoff_ram_mb() { local v; v="$(envval HANDOFF_RAM_MB 2>/dev/null)"; v="${HANDOFF_RAM_MB:-$v}"; case "$v" in ''|*[!0-9]*) echo 400 ;; *) echo "$v" ;; esac; }
 
+# 24 Dec 2026 (#720): most deploys met too little RAM by a few MB and restarted app in place at once. The deploy log of 23 and 24 Dec: 358, 344, 377, 340
+# and 389 MB, under the 400 needed; the last two cost visitors 5 minutes and 2 minutes without an answer. MemAvailable on this server swings between about
+# 300 and 550 MB from minute to minute, so a deploy now asks again every HANDOFF_POLL_S seconds, for at most HANDOFF_WAIT_S (default 900; 0 = never
+# waits, as before), while the running app keeps serving. It goes on when HANDOFF_STEADY readings in a row have the room (one reading can be a lucky
+# peak). No room in that time: the in-place restart, as before. Only cmd_deploy waits: a rollback or a restart by hand is never held back.
+room_short() {   # 0 when the server has too little room for app-b now; ROOM_WHY says what is short, with the figures
+  local free need ram ram_need
+  free="$(free_mb)"; need="$(handoff_need_mb)"; ram="$(ram_mb)"; ram_need="$(handoff_ram_mb)"
+  if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
+    ROOM_WHY="only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB)"; return 0
+  fi
+  if [ -n "$ram" ] && [ "$ram" -lt "$ram_need" ]; then
+    ROOM_WHY="only ${ram} MB of RAM is free, under the ${ram_need} MB a second website container needs to run outside swap (HANDOFF_RAM_MB)"; return 0
+  fi
+  return 1
+}
+handoff_wait_s() { local v; v="$(envval HANDOFF_WAIT_S 2>/dev/null)"; v="${HANDOFF_WAIT_S:-$v}"; case "$v" in ''|*[!0-9]*) echo 900 ;; *) echo "$v" ;; esac; }
+wait_room() {    # 0 once there is room for app-b; 1 when there was none in HANDOFF_WAIT_S seconds, or app stopped answering (then nothing is worth waiting for)
+  local max poll waited=0 good=0 n=0 dead=0; max="$(handoff_wait_s)"; poll="${HANDOFF_POLL_S:-5}"
+  [ "$max" -gt 0 ] || return 1
+  info "${ROOM_WHY}: waiting for room, at most $((max / 60)) minutes; app keeps serving every visitor"
+  while [ "$waited" -lt "$max" ]; do
+    sleep "$poll"; waited=$((waited + poll))
+    if room_short; then good=0; else good=$((good + 1)); fi
+    if [ "$good" -ge "${HANDOFF_STEADY:-3}" ]; then info "there is room for a second website container after ${waited} s"; return 0; fi
+    n=$((n + 1)); [ $((n % 6)) -eq 0 ] || continue            # app is asked at every sixth reading only: each question starts a small process inside it
+    if ping_in app; then dead=0; else dead=$((dead + 1)); fi   # one missed answer is a slow moment, three in a row are a dead website
+    [ "$dead" -lt 3 ] || { info "app stopped answering while the deploy waited for room"; return 1; }
+  done
+  room_short || true; info "no steady room for a second website container in $((max / 60)) minutes"
+  return 1
+}
+
 retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) and goes; only called once `app` answers
   [ -n "$(svc_cid app-b)" ] || return 0
   drain app-b
@@ -293,7 +327,7 @@ retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) 
 }
 
 handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the current settings, and visitors never met a closed door on the way
-  local want free need ram ram_need
+  local want free need ROOM_WHY=""
   want="$(image_id "$IMAGE:current")"
   if ! svc_up app || { [ -n "$(svc_cid app-b)" ] && ! ping_in app; }; then
     # nothing to keep serving from `app` (a new server; it was stopped; or a handover failed at step 2 and app-b is the one serving): (re)start it.
@@ -313,13 +347,9 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     return 0
   fi
   info "app runs build ${have_img:7:12} with settings ${have_hash:0:12}; wanted: build ${want:7:12} with settings ${wanted_hash:0:12}${1:+ ($1)}"
-  free="$(free_mb)"; need="$(handoff_need_mb)"; ram="$(ram_mb)"; ram_need="$(handoff_ram_mb)"
-  if { [ -n "$free" ] && [ "$free" -lt "$need" ]; } || { [ -n "$ram" ] && [ "$ram" -lt "$ram_need" ]; }; then
-    if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
-      info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
-    else
-      info "WARNING: only ${ram} MB of RAM is free, under the ${ram_need} MB a second website container needs to run outside swap (HANDOFF_RAM_MB):"
-    fi
+  # room for app-b? With too little, a deploy (HANDOFF_WAIT_ROOM=1) waits for it first; an app-b left by a cut-off handover holds that room itself
+  if room_short && ! { [ "${HANDOFF_WAIT_ROOM:-0}" = 1 ] && [ -z "$(svc_cid app-b)" ] && wait_room; }; then
+    info "WARNING: ${ROOM_WHY}:"
     info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
     dc up -d --no-deps --no-build --force-recreate app || return 1
     wait_app app || return 1
@@ -329,6 +359,7 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     if [ -n "$(svc_cid app-b)" ]; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
     return 0
   fi
+  free="$(free_mb)"; need="$(handoff_need_mb)"
   say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
   if svc_up app-b && [ "$(svc_image app-b)" = "$want" ] && ping_in app-b; then
     info "app-b already runs this build (a handover that was cut off): using it"
@@ -418,23 +449,25 @@ disk_guard() {  # before a deploy: from 75% clean what is safe to clean and say 
 # Building on this 2 GB server took up to 2 GB for the website bundle alone, next to the live site and the jobs: every deploy pushed the server into
 # swap and slowed the site for many minutes (17 Nov 2026). Waits while GitHub is still building this commit; when the image does not come (the build
 # failed, GitHub cannot be reached, FINLIT_PULL_IMAGE=0 in the env file), the server builds it itself exactly as before.
-PREBUILT_REPO_DEFAULT="ghcr.io/yusra-khan532/finlit-app"
+PREBUILT_REPO_DEFAULT="ghcr.io/yusra-khan532/finlit-server ghcr.io/yusra-khan532/finlit-app"   # asked in this order; both hold the same image (22 Dec 2026)
 pull_prebuilt() {
-  local full="$1" repo want wait_s waited=0
+  local full="$1" repo repos want wait_s waited=0
   want="${FINLIT_PULL_IMAGE:-$(envval FINLIT_PULL_IMAGE)}"
   [ "$want" != "0" ] || return 1
-  repo="${FINLIT_IMAGE_REPO:-$(envval FINLIT_IMAGE_REPO)}"; repo="${repo:-$PREBUILT_REPO_DEFAULT}"
+  repos="${FINLIT_IMAGE_REPO:-$(envval FINLIT_IMAGE_REPO)}"; repos="${repos:-$PREBUILT_REPO_DEFAULT}"
   wait_s="${PREBUILT_WAIT_SECONDS:-1200}"
   [ -n "$full" ] || return 1
-  info "looking for the prebuilt image $repo:$full (waiting up to $((wait_s / 60)) minutes while GitHub builds it)"
+  info "looking for the prebuilt image of $full in $repos (waiting up to $((wait_s / 60)) minutes while GitHub builds it)"
   while :; do
-    if docker pull -q "$repo:$full" >/dev/null 2>&1; then
+    for repo in $repos; do
+      docker pull -q "$repo:$full" >/dev/null 2>&1 || continue
       [ "$(docker image inspect -f '{{index .Config.Labels "finlit.commit"}}' "$repo:$full" 2>/dev/null)" = "$(git -C "$SRC" rev-parse --short=7 HEAD)" ] || {
         info "the prebuilt image is not labelled with this commit; building here instead"; docker rmi "$repo:$full" >/dev/null 2>&1 || true; return 1; }
       docker tag "$repo:$full" "$IMAGE:current" || { info "the prebuilt image could not be tagged; building here instead"; return 1; }
       docker rmi "$repo:$full" >/dev/null 2>&1 || true     # only the extra name goes: finlit-app:current keeps the image
+      info "the prebuilt image came from $repo"
       return 0
-    fi
+    done
     [ "$waited" -lt "$wait_s" ] || { info "no prebuilt image for this commit after $((wait_s / 60)) minutes; building here instead"; return 1; }
     sleep 30; waited=$((waited + 30))
   done
@@ -496,6 +529,7 @@ cmd_deploy() {
       dc up -d --force-recreate --no-deps caddy && echo "$caddy_sha" > "$STATE/caddyfile.sha"
     fi
   fi
+  local HANDOFF_WAIT_ROOM=1   # with too little RAM a deploy waits for room (wait_room); a rollback or a restart by hand does not
   if ! handoff_app; then
     echo >&2
     echo "The new version did not become healthy. To go back to the previous build:  bash $0 rollback" >&2

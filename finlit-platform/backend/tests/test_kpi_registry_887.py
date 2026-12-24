@@ -50,7 +50,7 @@ def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
     assert R.find("Private Sector Bank")[1:] == ("basic_industry", "Private Sector Bank")
     assert R.find("public-sector-bank")[1:] == ("basic_industry", "Public Sector Bank")
     assert R.find("other-bank")[1:] == ("basic_industry", "Other Bank")
-    assert R.find("realty") is None
+    assert R.find("textiles-apparels") is None
     assert R.for_classification("Banks", "Private Sector Bank") is R.BANKS and R.for_classification("Media", "x") is None
 
 
@@ -294,7 +294,11 @@ async def test_the_job_reads_the_banks_results_filings_by_rules_and_never_calls_
     async with store.pool.acquire() as c:
         n = await c.fetchval("SELECT count(*) FROM kpi_rule_values WHERE symbol = 'ZZABANK'")
         st = dict(await c.fetch("SELECT link, status FROM kpi_rule_reads WHERE symbol LIKE 'ZZ%'"))
-    assert n == 15 and st == {"https://x/zza-q2.pdf": "ok", "https://x/zzb-q2.pdf": "none"}
+    # the 15 ratios of the results filing, and the CASA ratio of the presentation (the bank deck reader, 23 Dec; #873 M6-05)
+    assert n == 16 and st == {"https://x/zza-q2.pdf": "ok", "https://x/zzb-q2.pdf": "none", "https://x/zza-deck.pdf": "ok"}
+    async with store.pool.acquire() as c:
+        casa = await c.fetchrow("SELECT value, reader, period, page FROM kpi_rule_values WHERE symbol = 'ZZABANK' AND kpi = 'casa'")
+    assert dict(casa) == {"value": 34.1, "reader": "bank-deck-2", "period": "Q2 FY27", "page": 1}
     assert await S.has_work(store) is False                                                   # nothing read twice
     again = await S.run(store)
     assert again["read"] == 0
@@ -320,14 +324,16 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         g = b["company"]["kpis"]["gnpa"]
         assert g[0]["quarter"] == "Q2 FY27" and g[0]["value"] == 1.24 and g[0]["document"]["link"] == "https://x/zza-q2.pdf"
         assert g[0]["id"].startswith("rules:") and g[0]["updatedAt"] and g[0]["checked"] is True
-        assert b["company"]["kpis"]["casa"][0]["reason"] == "not_read"                         # the deck is kept, the model has not read it
+        casa = b["company"]["kpis"]["casa"][0]                                                  # the deck, read by the bank deck reader
+        assert casa["value"] == 34.1 and casa["document"]["link"] == "https://x/zza-deck.pdf" and casa["id"].startswith("rules:")
+        assert b["company"]["kpis"]["nim"][0]["reason"] == "not_printed"                      # read, and it prints no margin
         zb = (await out.get("/api/kpi-registry/company/ZZBBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zb["value"] is None and zb["reason"] == "not_printed"
         zc = (await out.get("/api/kpi-registry/company/ZZCBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zc["value"] is None and zc["reason"] == "no_document"
         rd = (await out.get("/api/kpi-registry/readers")).json()["readers"]             # what the rule readers read and dropped, counts only
-        assert rd["bank-results-2"]["files"] == {"ok": 1, "none": 1} and rd["bank-results-2"]["values"]["rows"] == 15
-        assert rd["insurance-results-2"]["values"]["rows"] == 0
-        assert (await out.get("/api/kpi-registry/industry/realty")).status_code == 404
+        assert rd[BR.READER]["files"] == {"ok": 1, "none": 1} and rd[BR.READER]["values"]["rows"] == 15
+        assert rd[__import__("finlit.kpireg.insurance_results", fromlist=["READER"]).READER]["values"]["rows"] == 0
+        assert (await out.get("/api/kpi-registry/industry/textiles-apparels")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
-        assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
+        assert (await out.get("/api/kpi-registry/company/ZZNOTCLASSIFIED")).json()["industry"] is None           # no NSE industry kept

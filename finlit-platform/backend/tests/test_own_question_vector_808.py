@@ -13,7 +13,7 @@ pg = pytest.mark.integration
 
 
 async def _setup(store, monkeypatch):  # noqa: F811
-    await _clean(store)
+    await _clean(store, keep_learn_vectors=True)   # the Learn pieces' vectors are kept: see _clean
     enc = FakeEncoder()
     monkeypatch.setattr(OV, "encoder", lambda: enc)
     await _keep(store, "https://test808/lt", "LT", "Call transcript", date(2026, 10, 20),

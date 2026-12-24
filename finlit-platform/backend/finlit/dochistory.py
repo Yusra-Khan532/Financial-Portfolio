@@ -34,6 +34,7 @@ import os
 import re
 import time
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlsplit
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from fastapi import Request    # at module level: with "from __future__ import annotations" the route's annotation is looked up here (task #560 fix)
@@ -65,6 +66,29 @@ MAX_PAGES = 120                         # ask/pages.MAX_PAGES_READ: FinLit AI re
 KINDS = ("Results filing", "Investor presentation", "Call transcript", "Annual report", "Investor day")
 RAW_PATHS = ("/corp-announcements", "/investor-call-transcripts")
 
+# Task #887 (A14, the coordinator's approval of 21 Dec 2026): the companies of the KPI registry's industries (kpireg/registry: banks, IT, pharma,
+# cement, autos, insurance, finance) outside the 500 largest, at the lowest priority. Only their results filings and investor presentations, only
+# the newest 2 quarters, newest quarter first, and only from what is left of a run's budget once every pending filing of the 500 largest is
+# taken (the run's request budget, `limit * 3 + 40`, is the same); the same polite fetcher; the first refusal on one of these stops them for the
+# run. They let the registry's rule readers fill the per-company KPI tables of smaller companies. DOC_HISTORY_REGISTRY=0 leaves them out.
+REGISTRY_KINDS = ("Results filing", "Investor presentation")
+REGISTRY_QUARTERS = 2
+REGISTRY_DAYS = 200                     # the stored feed read for them: the newest 2 quarters and the weeks their filings take
+META_REGISTRY_CURSOR = "doc-history:registry-cursor"   # flows_meta: how far their index has read the stored feed
+
+
+# Task #887, point 9 (A14; the coordinator's approval of 22 Dec 2026, "behind a switch shipped OFF"): the newest annual report of every listed
+# company outside the 500 largest (about 1,150 more, AR_MAX at most), so FinLit AI and the registry's annual-report readers have it. Only that one
+# document per company; only from what is left of a run once the 500 largest and the registry companies have had theirs; the same polite
+# fetcher, and the first refusal stops them for the run. Off until the switch `doc_history_ar_all` (feature_flags, migration 337, Console >
+# Feature switches) is turned on, which waits for the live size stats (/api/jobs/doc-history `sizes`), a measured memory peak and the disk below
+# AR_DISK_STOP: at or above it they are not read (said so in the status), whatever the switch says.
+AR_FLAG = "doc_history_ar_all"
+AR_MAX = 1200
+AR_DISK_STOP = 75.0
+AR_DAYS = 200                           # the stored feed read for them: an annual report is filed within months of the year's end
+META_AR_CURSOR = "doc-history:ar-cursor"   # flows_meta: how far their index has read the stored feed
+
 
 def env_int(name: str, default: int) -> int:
     try:
@@ -77,6 +101,11 @@ def env_int(name: str, default: int) -> int:
 INVESTOR_DAY = re.compile(r"investor(?:s)?[' ]*\s*day|analyst(?:s)?[' ]*\s*day|capital markets? day|strategy day|analysts?\s*(?:and|&)\s*investors?\s*(?:meet|day)"
                           r"|investors?\s*(?:and|&)\s*analysts?\s*(?:meet|day)|analysts?\s+meet\b|investor\s+meet\b|investor conference|\bagm presentation", re.I)
 ANNUAL_AVOID = re.compile(r"intimation|notice of (?:agm|annual general)|book closure|record date|newspaper|dispatch|web ?link|cut-?off", re.I)
+# Task #887 (A14): a notice is avoided, but a filing of the notice TOGETHER WITH the annual report holds the report ("Notice of AGM and Annual
+# Report 2025-26", "Notice along with the Annual Report"); dispatch, newspaper, web-link, intimation, record-date and cut-off filings never do.
+ANNUAL_NEVER = re.compile(r"intimation|book closure|record date|newspaper|dispatch|web ?link|cut-?off", re.I)
+ANNUAL_WITH = re.compile(r"(?:along|together)\s+with\s+(?:the\s+)?(?:\d+\w*\s+)?annual report|annual report\s+(?:along|together)\s+with|"
+                         r"notice\s+of\s+(?:the\s+)?(?:\d+\w*\s+)?(?:agm|annual general meeting)\s+(?:and|&)\s+(?:the\s+)?annual report", re.I)
 
 
 def kind_of(category: Optional[str], title: str, link: str, feed_kind: Optional[str] = None) -> Optional[str]:
@@ -97,7 +126,9 @@ def kind_of(category: Optional[str], title: str, link: str, feed_kind: Optional[
         return "Results filing" if ok else None
     dt = P.doc_type(category, title or "")
     if dt == "Annual report":
-        return None if ANNUAL_AVOID.search(text) else "Annual report"
+        if ANNUAL_NEVER.search(text) or (ANNUAL_AVOID.search(text) and not ANNUAL_WITH.search(text)):
+            return None
+        return "Annual report"
     if dt == "Call transcript":
         return "Call transcript" if T.is_transcript(text, link) else None
     if dt == "Investor presentation":
@@ -228,10 +259,228 @@ ON CONFLICT (link) DO NOTHING
 """
 
 
+BSE_ROWS_SQL = """
+SELECT f.kind, c.symbol AS nse, f.title, f.category, f.link, f.item_date FROM feed_items f JOIN companies c ON c.bse_code = f.symbol
+WHERE f.id > $1 AND f.id <= $2 AND f.symbol ~ '^[0-9]{5,6}$' AND f.kind IN ('document', 'result') AND c.symbol = ANY($3::text[])
+  AND f.link LIKE 'https://%' AND f.item_date >= current_date - $4::int
+ORDER BY f.id LIMIT 50000
+"""
+
+
+async def bse_rows(conn: Any, after: int, upto: int, symbols: List[str], days: int) -> List[Any]:
+    """The stored feed's filings kept under a BSE scrip code, for the NSE symbols asked (companies.bse_code). Database only. Tested."""
+    return await conn.fetch(BSE_ROWS_SQL, after, upto, symbols, days)
+
+
 async def universe(conn: Any, n: int) -> List[str]:
     """The n largest companies by market cap (the earnings-call job's own list)."""
     from .earnings.service import universe as top
     return await top(conn, n)
+
+
+async def registry_extras(conn: Any, uni: List[str]) -> List[str]:
+    """The companies of the KPI registry's industries outside `uni` (the n largest), largest first (no market value: last). Empty when
+    DOC_HISTORY_REGISTRY=0."""
+    if env_int("DOC_HISTORY_REGISTRY", 1) == 0:
+        return []
+    from .kpireg import registry as KR
+    names = sorted({nse for ind in KR.INDUSTRIES for level, nse in ind.levels if level == "industry"})
+    rows = await conn.fetch("SELECT c.symbol FROM company_classification c LEFT JOIN listing_quotes q ON q.symbol = c.symbol "
+                            "WHERE c.industry = ANY($1::text[]) AND NOT (c.symbol = ANY($2::text[])) "
+                            "ORDER BY q.market_cap DESC NULLS LAST, c.symbol", names, uni)
+    return [r["symbol"] for r in rows]
+
+
+def registry_periods(today: date) -> List[Tuple[int, int]]:
+    """The newest REGISTRY_QUARTERS quarters (fy, q), newest first."""
+    return wanted(today)[0][:REGISTRY_QUARTERS]
+
+
+def registry_wanted(row: Dict[str, Any], today: date) -> bool:
+    """A history row a registry company outside the 500 largest keeps: a results filing or presentation of the newest 2 quarters. Pure."""
+    return row["kind"] in REGISTRY_KINDS and (row["fy"], row["quarter"]) in registry_periods(today)
+
+
+async def registry_index(store: Any, extras: List[str], today: date) -> Dict[str, Any]:
+    """Their history rows from the stored feed (database only), with its own cursor, so their filings already in the feed are found too."""
+    rep: Dict[str, Any] = {"feed": 0, "added": 0}
+    if not extras:
+        return rep
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_REGISTRY_CURSOR)
+        last = int(cur.get("feedId") or 0)
+        top_id = int(await conn.fetchval("SELECT coalesce(max(id), 0) FROM feed_items") or 0)
+        rows = await conn.fetch("SELECT id, kind, symbol, title, category, link, item_date FROM feed_items WHERE id > $1 AND id <= $4 "
+                                "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
+                                "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last, extras, REGISTRY_DAYS, top_id, FEED_BATCH)
+        found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today,
+                                                    feed_kind=r["kind"])) and registry_wanted(c, today)]
+        found += [c for r in await bse_rows(conn, last, top_id, extras, REGISTRY_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))
+                  and registry_wanted(c, today)]
+        rep["feed"] = len(found)
+        rep["added"] = await save_rows(conn, found)
+        cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
+        await _set_meta(conn, META_REGISTRY_CURSOR, cur)
+    return rep
+
+
+def ar_year(today: date) -> int:
+    """The fiscal year of the newest annual report a company has filed (the year ending the last 31 March: FY26 on 22 Dec 2026). Pure."""
+    return max(wanted(today)[1])
+
+
+def ar_wanted(row: Dict[str, Any], today: date) -> bool:
+    """A history row a company outside the 500 largest keeps under point 9: its newest annual report only. Pure."""
+    return row["kind"] == "Annual report" and row["fy"] == ar_year(today)
+
+
+async def ar_on(conn: Any) -> bool:
+    try:
+        return bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", AR_FLAG))
+    except Exception:          # noqa: BLE001 - no table (a fresh test database): off
+        return False
+
+
+def ar_disk() -> Optional[str]:
+    """The reason the annual reports outside the 500 largest are not read now (the disk at or above AR_DISK_STOP), else None."""
+    from .jobs.resources import disk_percent
+    pct = disk_percent("/")
+    return f"the disk is {pct:.0f}% full (these annual reports wait below {AR_DISK_STOP:.0f}%)" if pct is not None and pct >= AR_DISK_STOP else None
+
+
+async def ar_extras(conn: Any, uni: List[str]) -> List[str]:
+    """Every listed company outside `uni`, largest first (no market value: last), at most AR_MAX (DOC_HISTORY_AR_MAX). Database only."""
+    rows = await conn.fetch("SELECT c.symbol FROM company_classification c LEFT JOIN listing_quotes q ON q.symbol = c.symbol "
+                            "WHERE NOT (c.symbol = ANY($1::text[])) ORDER BY q.market_cap DESC NULLS LAST, c.symbol LIMIT $2",
+                            uni, env_int("DOC_HISTORY_AR_MAX", AR_MAX))
+    return [r["symbol"] for r in rows]
+
+
+async def ar_index(store: Any, ar: List[str], today: date) -> Dict[str, Any]:
+    """Their newest annual reports from the stored feed (database only; BSE-code rows mapped), with its own cursor."""
+    rep: Dict[str, Any] = {"feed": 0, "added": 0}
+    if not ar:
+        return rep
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_AR_CURSOR)
+        last = int(cur.get("feedId") or 0)
+        top_id = int(await conn.fetchval("SELECT coalesce(max(id), 0) FROM feed_items") or 0)
+        rows = await conn.fetch("SELECT id, kind, symbol, title, category, link, item_date FROM feed_items WHERE id > $1 AND id <= $4 "
+                                "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
+                                "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last, ar, AR_DAYS, top_id, FEED_BATCH)
+        found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today,
+                                                    feed_kind=r["kind"])) and ar_wanted(c, today)]
+        found += [c for r in await bse_rows(conn, last, top_id, ar, AR_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))
+                  and ar_wanted(c, today)]
+        rep["feed"] = len(found)
+        rep["added"] = await save_rows(conn, found)
+        cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
+        await _set_meta(conn, META_AR_CURSOR, cur)
+    return rep
+
+
+# Task #887 (A14, the coordinator's approval of 21 Dec 2026): the stored feed reaches back only to about September, so the annual reports the large
+# companies filed in July and August were never in it (43 kept for the 500 largest on 21 Dec). NSE's public annual-reports listing (the address
+# company_brief/discovery.py uses) names each company's report. Its shape is unverified, so every run first asks it for the largest company only
+# and records the answer's STRUCTURE (type, keys, row count; no address, no value) in /api/jobs/doc-history; reading it for the 500 largest
+# (NSE_AR_PER_RUN a run, largest first, each company again after NSE_AR_EVERY_DAYS) waits for the `doc_history_nse_ar` switch (feature_flags,
+# Console > Feature switches; off). The paced fetcher, NSE's own hosts only, and the first refusal stops it for the run.
+NSE_AR_FLAG = "doc_history_nse_ar"
+NSE_AR_PER_RUN = 25
+NSE_AR_EVERY_DAYS = 30
+META_NSE_AR = "doc-history:nse-ar"      # flows_meta: the last probe's structure, and when each company's listing was last read
+_NSE_HOST = re.compile(r"^(?:[a-z0-9-]+\.)*nseindia\.(?:com|in)$")
+
+
+def structure(payload: Any) -> Dict[str, Any]:
+    """The answer's shape only: its type, top keys, row count and first row's keys. No address, no value. Pure: tested."""
+    rows = payload.get("data") if isinstance(payload, dict) else payload
+    first = rows[0] if isinstance(rows, list) and rows else None
+    return {"type": type(payload).__name__, "topKeys": sorted(map(str, payload))[:20] if isinstance(payload, dict) else None,
+            "rows": len(rows) if isinstance(rows, list) else None, "firstRowKeys": sorted(map(str, first))[:30] if isinstance(first, dict) else None}
+
+
+async def nse_ar_listing(fetcher: Any, symbol: str) -> Any:
+    """NSE's annual-reports listing for one company, through the run's own paced fetcher (its budget, robots.txt and pauses). A fetcher that
+    has its own method (company_brief's) is used as it is."""
+    own = getattr(fetcher, "nse_annual_reports", None)
+    if callable(own):
+        return await own(symbol)
+    from urllib.parse import quote
+    from .company_brief.discovery import NSE_AR
+    from .earnings import transcripts as T
+    hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-annual-reports"}
+    if not getattr(fetcher, "_nse_cookie", True):
+        await fetcher._get(T.NSE_HOME, T.NSE_BROWSER_UA, hdr)          # the session cookie, as nse_announcements sets it
+        fetcher._nse_cookie = True
+    r = await fetcher._get(NSE_AR.format(symbol=quote(symbol, safe="")), T.NSE_BROWSER_UA, hdr)
+    if r.status_code != 200:
+        raise T.FetchFailed(f"HTTP {r.status_code}")
+    try:
+        return r.json()
+    except ValueError:
+        raise T.FetchFailed("the listing was not JSON") from None
+
+
+async def nse_ar_on(conn: Any) -> bool:
+    try:
+        return bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", NSE_AR_FLAG))
+    except Exception:          # noqa: BLE001 - no table (a fresh test database): off
+        return False
+
+
+async def nse_annual(store: Any, fetcher: Any, uni: List[str], today: date, rep: Dict[str, Any]) -> None:
+    """The probe (always: the largest company, structure only), then, with the switch on, the listing of up to NSE_AR_PER_RUN companies,
+    largest first, each one's newest annual report kept as a history row. The first refusal stops it for the run (recorded)."""
+    from .company_brief.discovery import latest, parse_nse
+    from .earnings.transcripts import Blocked, BudgetSpent, FetchFailed
+    if not uni:
+        return
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_NSE_AR)
+        on = await nse_ar_on(conn)
+    asked: Dict[str, str] = dict(cur.get("asked") or {})
+    out: Dict[str, Any] = {"switch": "on" if on else "off", "asked": 0, "found": 0, "added": 0}
+    first: Any = None
+    try:
+        first = await nse_ar_listing(fetcher, uni[0])
+        cur["probe"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": uni[0], **structure(first)}
+    except (Blocked, FetchFailed) as e:
+        cur["probe"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "symbol": uni[0], "refused": str(e)[:160]}
+        out["stopped"] = cur["probe"]["refused"]
+    except BudgetSpent:
+        out["stopped"] = "the run's request budget is spent"
+    if on and "stopped" not in out:
+        due = [s for s in uni if not asked.get(s) or (today - date.fromisoformat(asked[s])).days >= NSE_AR_EVERY_DAYS][:NSE_AR_PER_RUN]
+        rows: List[Dict[str, Any]] = []
+        for sym in due:
+            try:
+                payload = first if sym == uni[0] and first is not None else await nse_ar_listing(fetcher, sym)
+            except (Blocked, FetchFailed) as e:
+                out["stopped"] = str(e)[:160]
+                break
+            except BudgetSpent:
+                out["stopped"] = "the run's request budget is spent"
+                break
+            out["asked"] += 1
+            asked[sym] = today.isoformat()
+            best = latest([(y, u) for y, u in parse_nse(payload) if _NSE_HOST.match(urlsplit(u).hostname or "")])
+            if best:
+                out["found"] += 1
+                y, url = best
+                c = candidate(sym, "Annual Report", f"Annual Report {y - 1}-{y % 100:02d}", url, min(today, date(y, 9, 30)), "nse-annual-reports",
+                              today, feed_kind="document")
+                if c:
+                    rows.append(c)
+        async with store.pool.acquire() as conn:
+            out["added"] = await save_rows(conn, rows)
+    cur["asked"] = asked
+    async with store.pool.acquire() as conn:
+        await _set_meta(conn, META_NSE_AR, cur)
+    out["probe"] = cur.get("probe")
+    rep["nseAnnualReports"] = out
 
 
 async def save_rows(conn: Any, rows: List[Dict[str, Any]]) -> int:
@@ -268,6 +517,10 @@ async def index(store: Any, symbols: List[str], today: date, deadline: float) ->
                                 "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
                                 "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last_feed, symbols, HISTORY_DAYS, top_id, FEED_BATCH)
         found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))]
+        # task #887 (A14): the feed keeps a filing the exchange gave under its BSE scrip code ("540696") with that code as its symbol; it is the
+        # same company's filing, mapped to its NSE symbol through companies.bse_code (database only)
+        found += [c for r in await bse_rows(conn, last_feed, top_id, symbols, HISTORY_DAYS)
+                  if (c := candidate(r["nse"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))]
         rep["feed"] = len(found)
         rep["added"] += await save_rows(conn, found)
         cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id      # every filing up to the newest is read (other companies' too)
@@ -417,6 +670,44 @@ ORDER BY (h.filed >= current_date - $3::int) DESC, u.rank, h.fy DESC, h.quarter 
 LIMIT $4
 """
 
+# the registry companies outside the 500 largest (REGISTRY_KINDS, the newest 2 quarters): newest quarter first, then the largest company
+REGISTRY_TODO_SQL = """
+SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
+JOIN unnest($1::text[]) WITH ORDINALITY AS u(symbol, rank) ON u.symbol = h.symbol
+WHERE (h.state = 'pending' OR (h.state = 'failed' AND h.attempts < $2 AND h.tried_at < now() - make_interval(days => 3 * h.attempts)))
+  AND h.kind = ANY($3::text[]) AND (h.fy * 10 + h.quarter) = ANY($4::int[])
+ORDER BY h.fy DESC, h.quarter DESC, u.rank, h.filed DESC
+LIMIT $5
+"""
+
+
+# point 9: the newest annual report of the companies outside the 500 largest, the largest first
+AR_TODO_SQL = """
+SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
+JOIN unnest($1::text[]) WITH ORDINALITY AS u(symbol, rank) ON u.symbol = h.symbol
+WHERE (h.state = 'pending' OR (h.state = 'failed' AND h.attempts < $2 AND h.tried_at < now() - make_interval(days => 3 * h.attempts)))
+  AND h.kind = 'Annual report' AND h.fy = $3
+ORDER BY u.rank, h.filed DESC
+LIMIT $4
+"""
+
+
+async def todo_rows(conn: Any, uni: List[str], extras: List[str], limit: int, today: date, ar: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    """The run's filings to read, in order: every pending filing of the 500 largest first (TODO_SQL, up to `limit`); the registry companies
+    outside them only in what is left of `limit` (REGISTRY_TODO_SQL), each marked `registry`; then, only with point 9's switch on (`ar`), the
+    newest annual reports of the companies outside the 500 largest in what is left after both (AR_TODO_SQL), each marked `ar`. Tested (the
+    order is the coordinator's condition)."""
+    todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
+    left = limit - len(todo)
+    if left > 0 and extras:
+        periods = [fy * 10 + q for fy, q in registry_periods(today)]
+        todo += [dict(r, registry=True) for r in await conn.fetch(REGISTRY_TODO_SQL, extras, MAX_ATTEMPTS, list(REGISTRY_KINDS), periods, left)]
+    left = limit - len(todo)
+    if left > 0 and ar:
+        seen = {r["link"] for r in todo}
+        todo += [dict(r, ar=True) for r in await conn.fetch(AR_TODO_SQL, ar, MAX_ATTEMPTS, ar_year(today), left) if r["link"] not in seen]
+    return todo
+
 
 async def _mark(store: Any, link: str, state: str, reason: Optional[str] = None, pages: Optional[int] = None, chars: Optional[int] = None,
                 tried: bool = True) -> None:
@@ -517,11 +808,26 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     if symbols:
         want = {s.upper() for s in symbols}
         uni = [s for s in uni if s in want] or sorted(want)
+    extras: List[str] = []
+    ar: List[str] = []
+    ar_rep: Dict[str, Any] = {"switch": "off"}
     if not symbols:                             # a company no longer among the largest: its unread filings are left, with the reason
         async with store.pool.acquire() as conn:
-            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[]))",
-                               uni, f"no longer among the {n} largest companies")
-    rep: Dict[str, Any] = {"companies": len(uni), "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "refused": 0, "stoppedBecause": None}
+            extras = await registry_extras(conn, uni)
+            if await ar_on(conn):               # point 9: their newest annual report is wanted, so it is never marked skipped below
+                ar = await ar_extras(conn, uni)
+                ar_rep = {"switch": "on", "companies": len(ar)}
+            fy_ar = ar_year(today)
+            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[])) "
+                               "AND NOT (symbol = ANY($3::text[]) AND kind = 'Annual report' AND fy = $4)",
+                               uni + extras, f"no longer among the {n} largest companies", ar, fy_ar)
+            periods = [fy * 10 + q for fy, q in registry_periods(today)]
+            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $4 WHERE state IN ('pending', 'failed') AND symbol = ANY($1::text[]) "
+                               "AND NOT (kind = ANY($2::text[]) AND (fy * 10 + quarter) = ANY($3::int[])) "
+                               "AND NOT (symbol = ANY($5::text[]) AND kind = 'Annual report' AND fy = $6)", extras, list(REGISTRY_KINDS), periods,
+                               f"a company of the KPI registry outside the {n} largest: only its results filings and presentations of the newest "
+                               f"{REGISTRY_QUARTERS} quarters are kept", ar, fy_ar)
+    rep: Dict[str, Any] = {"companies": len(uni), "registryCompanies": len(extras), "registryRead": 0, "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "refused": 0, "stoppedBecause": None}
     given_up: Dict[str, str] = {}               # archive hosts left for this run, with the reason
     refusals: Dict[str, int] = {}               # files refused in a row, per host
     try:
@@ -529,6 +835,23 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     except Exception as e:                      # the index never stops the read of what is already found
         log.exception("doc-history: index failed")
         rep["index"] = {"error": type(e).__name__}
+    try:
+        rep["registryIndex"] = await registry_index(store, extras, today)
+    except Exception as e:                      # never stops the read of the 500 largest
+        log.exception("doc-history: registry index failed")
+        rep["registryIndex"] = {"error": type(e).__name__}
+    if ar:
+        why = ar_disk()
+        if why:                                 # point 9 waits below AR_DISK_STOP, whatever the switch says
+            ar_rep["waiting"] = why
+            ar = []
+        else:
+            try:
+                ar_rep["index"] = await ar_index(store, ar, today)
+            except Exception as e:              # never stops the read of the others
+                log.exception("doc-history: annual-report index (point 9) failed")
+                ar_rep["index"] = {"error": type(e).__name__}
+    rep["annualOutside"] = ar_rep
     stop = disk_full()
     mb = await store_mb(store)
     cap = env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)
@@ -544,10 +867,25 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
             if stop:
                 rep["yielded"] = True
         if stop is None:
+            try:
+                await nse_annual(store, f, uni, today, rep)
+            except Exception as e:                  # noqa: BLE001 - the listing never stops the read of what is already found
+                log.warning("doc-history: NSE annual-report listing: %s", type(e).__name__)
+                rep["nseAnnualReports"] = {"error": type(e).__name__}
             async with store.pool.acquire() as conn:
-                todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
+                todo = await todo_rows(conn, uni, extras, limit, today, ar)
             rep["todo"] = len(todo)
+            rep["registryTodo"] = sum(1 for r in todo if r.get("registry"))
+            if ar_rep["switch"] == "on":
+                ar_rep.update(todo=sum(1 for r in todo if r.get("ar")), read=0)
+            registry_stop: Optional[str] = None
+            ar_stop: Optional[str] = None
             for row in todo:
+                if row.get("registry") and registry_stop:
+                    continue                    # the first refusal on a registry company stopped them for this run
+                if row.get("ar") and ar_stop:
+                    continue                    # point 9: the same, for the annual reports outside the 500 largest
+
                 if time.monotonic() >= deadline:
                     stop = f"reached its {max_minutes:g}-minute run; the next run continues"
                     break
@@ -564,6 +902,14 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     state = await read_one(store, f, row)
                     refusals.pop(host, None)
                 except Blocked as e:
+                    if row.get("registry"):     # the lowest priority: the first refusal stops them for this run (a refused file is asked again in 3 days)
+                        registry_stop = str(e)[:160]
+                        rep["registryStopped"] = registry_stop
+                        continue
+                    if row.get("ar"):           # point 9, lower still: the same
+                        ar_stop = str(e)[:160]
+                        ar_rep["stopped"] = ar_stop
+                        continue
                     # Live 7 Dec 2026: NSE's archive refused robots.txt once and the whole run ended after one file. As filing_text does: robots.txt
                     # refused leaves that host for this run (the file is not blamed); a refused file is kept as failed and the host is asked for the
                     # next file, left only after HOST_REFUSALS refusals in a row. The other hosts (BSE's archive) are still read.
@@ -589,6 +935,9 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     await _mark(store, row["link"], "failed", f"could not be read ({type(e).__name__})")
                     state = "failed"
                 rep["read"] += 1
+                rep["registryRead"] += 1 if row.get("registry") else 0
+                if row.get("ar"):
+                    ar_rep["read"] += 1
                 rep[{"kept": "kept", "letter": "letters", "scan": "scans"}.get(state, "failed")] += 1
                 if rep["read"] % 10 == 0:                # a line now and then: the supervisor sees the run is alive (stall_min)
                     print(json.dumps({"progress": {k: rep[k] for k in ("read", "kept", "letters", "scans", "failed")}}), flush=True)
@@ -641,6 +990,31 @@ STATUS_TTL_S = 60.0
 _status_cache: Dict[str, Any] = {}
 
 
+SIZES_SQL = """
+SELECT kind, count(*) AS files, round(avg(pages)) AS avg_pages, percentile_disc(0.9) WITHIN GROUP (ORDER BY pages) AS p90_pages,
+       round(avg(chars)) AS avg_chars, percentile_disc(0.9) WITHIN GROUP (ORDER BY chars) AS p90_chars
+FROM doc_history WHERE state IN ('kept', 'letter') AND pages IS NOT NULL AND chars IS NOT NULL GROUP BY kind
+"""
+STORED_SQL = """
+SELECT count(*) AS files, round(avg(pg_column_size(d.pages))) AS avg_bytes, max(pg_column_size(d.pages)) AS max_bytes
+FROM (SELECT link FROM doc_history WHERE kind = 'Annual report' AND state = 'kept' ORDER BY kept_at DESC NULLS LAST LIMIT 200) h
+JOIN document_pages d ON d.link = h.link
+"""
+
+
+async def sizes(conn: Any) -> Dict[str, Any]:
+    """Task #887 (A14; the coordinator's measure-first rule for keeping more annual reports): per kind, the files kept and their average and
+    90th-percentile pages and characters (doc_history records both per file), and the kept annual reports' stored size in the database
+    (average and largest pg_column_size of their text, over the newest 200: what one more report costs on disk). Read-only; one aggregate each."""
+    kinds = {r["kind"]: {"files": r["files"], "avgPages": int(r["avg_pages"] or 0), "p90Pages": r["p90_pages"], "avgChars": int(r["avg_chars"] or 0),
+                         "p90Chars": r["p90_chars"]} for r in await conn.fetch(SIZES_SQL)}
+    st = await conn.fetchrow(STORED_SQL)
+    stored = {"files": st["files"], "avgKb": round(float(st["avg_bytes"]) / 1024, 1) if st["avg_bytes"] else None,
+              "maxKb": round(float(st["max_bytes"]) / 1024, 1) if st["max_bytes"] else None} if st else None
+    return {"byKind": kinds, "annualReportStored": stored,
+            "note": "pages and characters of the text doc-history keeps (at most the first 120 pages), not the PDF; stored size after the database's compression"}
+
+
 async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
     """Counts only, for GET /api/jobs/doc-history: how far the history is, per state, kind and quarter; the last run; what is left and the time left at
     the last run's pace; why older quarters are missing when they are."""
@@ -691,13 +1065,29 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
                                    "announcement list, asked a few companies a night" + (f" (last answer: refused, {nse.get('refused')})" if nse.get("refused") else "")
                                    + ". The history fills to 8 quarters as new filings are kept: nothing is removed before it is 8 quarters old.")},
         "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
-                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft")} if last else None,
+                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft", "registryCompanies", "registryRead", "annualOutside",
+                                             "nseAnnualReports")} if last else None,
         "lastIndex": (last or {}).get("index"),
         "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; each run reads for at least "
                   f"{slice_min():g} minutes, then steps aside for any job waiting for it; at once for a deploy, or for a waiting job that is late, within "
                   f"{URGENT_WITHIN_MIN:g} minutes of its promise or in its deadline hours", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
                   "storeCapMb": env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)},
     }
+    try:                                        # task #887 (A14): how big a kept filing is, by kind, as doc-history keeps it (its text, not the PDF)
+        async with store.pool.acquire() as conn:
+            out["sizes"] = await sizes(conn)
+    except Exception:                           # noqa: BLE001 - the counts above stand
+        pass
+    try:                                        # task #887: NSE's annual-report listing, its probe (structure only) and its switch
+        async with store.pool.acquire() as conn:
+            ar = await _meta(conn, META_NSE_AR)
+            sw = await nse_ar_on(conn)
+        out["nseAnnualReports"] = {"switch": "on" if sw else "off", "probe": ar.get("probe"), "companiesAsked": len(ar.get("asked") or {}),
+                                   "rule": (f"every run asks NSE's annual-report listing for the largest company and records only its structure; with the "
+                                            f"`{NSE_AR_FLAG}` switch on, up to {NSE_AR_PER_RUN} companies a run, largest first, each again after "
+                                            f"{NSE_AR_EVERY_DAYS} days; NSE's own hosts only; the first refusal stops it for the run")}
+    except Exception:                           # noqa: BLE001 - the counts above stand
+        pass
     _status_cache["v"] = (time.monotonic(), out)
     return out
 

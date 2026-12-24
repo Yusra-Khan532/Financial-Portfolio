@@ -22,6 +22,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
 from .. import jsonx
+from . import geo_annual as GA
 from . import registry as R
 from . import segments as SG
 from .service import SYMBOL, due_by, quarter_label, quarters, reports_on, src_of
@@ -60,10 +61,11 @@ def empty_reason(name: str, end: date, today: date, docs: Sequence[Dict[str, Any
 
 
 def _cell(v: Dict[str, Any], name: str) -> Dict[str, Any]:
-    src = src_of({"period_end": v["period_end"], "filed": v["filed"], "link": v["link"], "kind": R.RESULTS, "page": v["page"]}, name)
+    kind_doc = v.get("kind_doc") or R.RESULTS                       # a results filing, or (geography, #889) the annual report
+    src = src_of({"period_end": v["period_end"], "filed": v["filed"], "link": v["link"], "kind": kind_doc, "page": v["page"]}, name)
     return {"period": v["period"], "share": v["share"], "shareText": f"{v['share']:.1f}%", "revenue": v["revenue"], "unit": v["unit"],
             "revenueCr": v["revenue_cr"], "basis": v["basis"], "totalBasis": v["total_basis"], "checked": True,
-            "document": {"kind": R.RESULTS, "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"]},
+            "document": {"kind": kind_doc, "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"]},
             "quote": v["quote"], "src": src}
 
 
@@ -79,6 +81,11 @@ def mix_table(name: str, values: Sequence[Dict[str, Any]], docs: Sequence[Dict[s
     out: Dict[str, Any] = {}
     for kind in KINDS:
         rows = [v for v in values if v["kind"] == kind]
+        # a company whose quarterly results print its geography keeps those names; the annual report's regions are for the companies whose
+        # results print their segments by business (#889, geo_annual.py), a full year at a time
+        if any((v.get("kind_doc") or R.RESULTS) != GA.KIND_DOC for v in rows):
+            rows = [v for v in rows if (v.get("kind_doc") or R.RESULTS) != GA.KIND_DOC]
+        annual_only = bool(rows) and all(v.get("kind_doc") == GA.KIND_DOC for v in rows)
         quarter_rows = {}
         for v in rows:
             if v["annual"] or v["period_end"] not in qs:
@@ -110,6 +117,10 @@ def mix_table(name: str, values: Sequence[Dict[str, Any]], docs: Sequence[Dict[s
                 v = quarter_rows.get((low, end))
                 if v:
                     cells.append(_cell(v, name))
+                elif annual_only:
+                    cells.append({"period": quarter_label(end), "share": None, "reason": "annual_only",
+                                  "why": f"{name}'s quarterly results print its segments by business; its revenue by geography is from its annual "
+                                         f"report, a full year at a time."})
                 elif end in seen_q:
                     cells.append({"period": quarter_label(end), "share": None, "reason": "segment_not_printed",
                                   "why": f"The {quarter_label(end)} segment table does not name {names[low]}: segments can be added, renamed or merged."})
@@ -120,7 +131,7 @@ def mix_table(name: str, values: Sequence[Dict[str, Any]], docs: Sequence[Dict[s
                         "why": f"The FY{y.year % 100:02d} segment table does not name {names[low]}."}) for y in years]
             segs.append({"segment": names[low], "quarters": cells, "years": ycells})
         out[kind] = {"title": TITLE[kind], "quarters": [quarter_label(e) for e in qs], "years": [f"FY{y.year % 100:02d}" for y in years],
-                     "segments": segs, "basis": BASIS}
+                     "segments": segs, "basis": BASIS, **({"source": "annual report"} if annual_only else {})}
     status = {}
     for kind in KINDS:
         if kind in out:
@@ -141,7 +152,7 @@ async def company_mix(conn: Any, symbol: str, today: Optional[date] = None) -> D
     since = today - timedelta(days=3 * 366)
     name = await conn.fetchval("SELECT coalesce(name, symbol) FROM companies WHERE symbol = $1", symbol) or symbol
     values = [dict(r) for r in await conn.fetch(
-        "SELECT kind, segment, period, period_end, annual, revenue, unit, revenue_cr, share, basis, total_basis, link, filed, page, quote "
+        "SELECT kind, segment, period, period_end, annual, revenue, unit, revenue_cr, share, basis, total_basis, link, kind_doc, filed, page, quote "
         "FROM company_segment_values WHERE symbol = $1 AND period_end >= $2", symbol, since)]
     docs = [dict(r) for r in await conn.fetch(
         "SELECT link, kind, title, filed FROM document_pages WHERE symbol = $1 AND kind = $2 AND filed > $3", symbol, R.RESULTS, since)]
@@ -149,26 +160,45 @@ async def company_mix(conn: Any, symbol: str, today: Optional[date] = None) -> D
     read = {r["link"]: "rules" for r in await conn.fetch(
         "SELECT link FROM company_segment_reads WHERE link = ANY($1::text[]) AND status <> 'failed' AND reader = $2", links, SG.READER)}
     body = mix_table(name, values, docs, read, today)
-    return {"symbol": symbol, "name": name, **body, "source": "The company's own quarterly results filings (SEBI Reg 33 segment information), "
-            "read by rules, no model.", "disclaimer": DISCLAIMER}
+    return {"symbol": symbol, "name": name, **body, "source": "The company's own quarterly results filings (SEBI Reg 33 segment information) "
+            "and, for its revenue by geography when those print its segments by business, its annual report (Ind AS 108's geographical "
+            "information), read by rules, no model.", "disclaimer": DISCLAIMER}
 
 
-PENDING = ("FROM document_pages d LEFT JOIN company_segment_reads r ON r.link = d.link "
+PENDING = ("FROM document_pages d LEFT JOIN company_segment_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM $2)")
+# The reading order (the coordinator, 23 Dec 2026, #889): the latest results season first (filed in the last SEASON_DAYS), largest company
+# first by market value (listing_quotes), so the companies members ask about are read in the first runs, not after thousands of smaller
+# companies' newer filings; then every older filing, newest first, as before. Nothing is skipped: only the order changes.
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, d.filed DESC NULLS LAST, d.link")
+
+
+# the annual reports (#889, geo_annual.py): read for their geography note only, largest company first, the newest report of each first
+ANNUAL_ORDER = "ORDER BY q.market_cap DESC NULLS LAST, d.filed DESC NULLS LAST, d.link"
+
+
+def annual_limit(limit: int) -> int:
+    """Annual reports a run reads: a seventh of the results filings' limit (42 at the job's 300), at least 10. Pure."""
+    return max(10, limit // 7)
 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, SG.READER))   # nosec B608 - a constant fragment
+        if await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, SG.READER):   # nosec B608 - a constant fragment
+            return True
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", GA.KIND_DOC, GA.READER))   # nosec B608 - a constant fragment
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 300) -> Dict[str, Any]:
-    """Read the kept results filings not read yet by this reader version, newest first: their segment revenue kept with page and line, every read
+    """Read the kept results filings not read yet by this reader version, the latest season's largest companies first (ORDER): their segment
+    revenue kept with page and line, every read
     recorded with what was not read and why. Database only; no network; no model."""
     started = time.monotonic()
     res: Dict[str, Any] = {"status": "ok", "reader": SG.READER, "read": 0, "withSegments": 0, "rows": 0, "byKind": {}, "dropped": {}}
     async with store.pool.acquire() as conn:
-        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $3",   # nosec B608 - constant
+        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} {ORDER} LIMIT $3",   # nosec B608 - constant
                                 R.RESULTS, SG.READER, limit)
     res["pending"] = len(todo)
     for t in todo:
@@ -205,6 +235,57 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 300) -> Dict[s
         for k, n in checks.items():
             if isinstance(n, int):
                 res["dropped"][k] = res["dropped"].get(k, 0) + n
+    if res["status"] == "ok":
+        res["annual"] = await run_annual(store, max(0.5, max_minutes - (time.monotonic() - started) / 60), annual_limit(limit))
+    else:
+        res["annual"] = {"status": "not run (time)", "read": 0, "rows": 0}
+    res["seconds"] = round(time.monotonic() - started, 1)
+    return res
+
+
+async def run_annual(store: Any, max_minutes: float, limit: int) -> Dict[str, Any]:
+    """Read the kept annual reports not read yet by geo_annual's version, largest company first: only the pages that look like the geography
+    note leave the database (geo_annual.PAGES); each region kept with its page and line; every read recorded with what was not read and why."""
+    started = time.monotonic()
+    res: Dict[str, Any] = {"status": "ok", "reader": GA.READER, "read": 0, "withRegions": 0, "rows": 0, "dropped": {}}
+    async with store.pool.acquire() as conn:
+        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} {ANNUAL_ORDER} LIMIT $3",   # nosec B608 - constant
+                                GA.KIND_DOC, GA.READER, limit)
+    res["pending"] = len(todo)
+    for t in todo:
+        if time.monotonic() - started > max_minutes * 60:
+            res["status"] = "partial (time)"
+            break
+        async with store.pool.acquire() as conn:
+            n = await conn.fetchval("SELECT jsonb_array_length(pages) FROM document_pages WHERE link = $1", t["link"]) or 0
+            pages = [""] * n
+            for r in await conn.fetch("SELECT p.ord::int AS ord, p.value FROM document_pages d, jsonb_array_elements_text(d.pages) "
+                                      "WITH ORDINALITY AS p(value, ord) WHERE d.link = $1 AND p.value ~* $2", t["link"], GA.PAGES):
+                pages[r["ord"] - 1] = r["value"]
+            try:
+                rows, checks = GA.read(pages, t["filed"])
+                status = "ok" if rows else "none"
+            except Exception as exc:   # noqa: BLE001 - one bad file never stops the run; recorded
+                rows, checks, status = [], {"error": f"{type(exc).__name__}"}, "failed"
+            async with conn.transaction():
+                await conn.execute("DELETE FROM company_segment_values WHERE link = $1", t["link"])
+                for v in rows:
+                    await conn.execute(
+                        "INSERT INTO company_segment_values (symbol, kind, segment, period, period_end, annual, revenue, unit, revenue_cr, share, basis, "
+                        "total_basis, link, kind_doc, filed, page, quote, reader) "
+                        "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)",
+                        t["symbol"], v["kind"], v["segment"], v["period"], v["period_end"], v["annual"], v["revenue"], v["unit"], v["revenue_cr"],
+                        v["share"], v["basis"], v["total_basis"], t["link"], GA.KIND_DOC, t["filed"], v["page"], v["quote"], GA.READER)
+                await conn.execute(
+                    "INSERT INTO company_segment_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
+                    "ON CONFLICT (link) DO UPDATE SET reader = $3, status = $4, checks = $5::jsonb, made_at = now()",
+                    t["link"], t["symbol"], GA.READER, status, json.dumps(checks))
+        res["read"] += 1
+        res["withRegions"] += 1 if rows else 0
+        res["rows"] += len(rows)
+        for k, c in checks.items():
+            if isinstance(c, int):
+                res["dropped"][k] = res["dropped"].get(k, 0) + c
     res["seconds"] = round(time.monotonic() - started, 1)
     return res
 
@@ -222,15 +303,20 @@ def _resp(body: Any, status: int = 200) -> Response:
 async def mix_reader(request: Request) -> Response:
     """What the segment reader has read: filings by outcome, rows kept by kind, companies, the newest period, and the most common reasons a block
     was not read. Counts only; the same for everyone."""
-    async with request.app.state.store.pool.acquire() as conn:
-        reads = await conn.fetch("SELECT status, count(*) AS n, max(made_at) AS at FROM company_segment_reads WHERE reader = $1 GROUP BY status", SG.READER)
+    async def counts(conn: Any, reader: str) -> Dict[str, Any]:
+        reads = await conn.fetch("SELECT status, count(*) AS n, max(made_at) AS at FROM company_segment_reads WHERE reader = $1 GROUP BY status", reader)
         vals = await conn.fetch("SELECT kind, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM company_segment_values "
-                                "WHERE reader = $1 GROUP BY kind", SG.READER)
+                                "WHERE reader = $1 GROUP BY kind", reader)
         drops = await conn.fetch("SELECT key, sum(value::text::int) AS n FROM company_segment_reads, jsonb_each(checks) "
-                                 "WHERE reader = $1 AND jsonb_typeof(value) = 'number' GROUP BY key ORDER BY n DESC LIMIT 20", SG.READER)
-    return _resp({"reader": SG.READER, "files": {r["status"]: r["n"] for r in reads}, "lastRead": max((r["at"] for r in reads), default=None),
-                  "rows": {r["kind"]: {"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals},
-                  "dropped": {r["key"]: int(r["n"]) for r in drops}})
+                                 "WHERE reader = $1 AND jsonb_typeof(value) = 'number' GROUP BY key ORDER BY n DESC LIMIT 20", reader)
+        return {"reader": reader, "files": {r["status"]: r["n"] for r in reads}, "lastRead": max((r["at"] for r in reads), default=None),
+                "rows": {r["kind"]: {"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals},
+                "dropped": {r["key"]: int(r["n"]) for r in drops}}
+
+    async with request.app.state.store.pool.acquire() as conn:
+        results = await counts(conn, SG.READER)
+        annual = await counts(conn, GA.READER)                          # the annual reports' geography notes (#889, geo_annual.py)
+    return _resp({**results, "annualReports": annual})
 
 
 @router.get("/{symbol}")

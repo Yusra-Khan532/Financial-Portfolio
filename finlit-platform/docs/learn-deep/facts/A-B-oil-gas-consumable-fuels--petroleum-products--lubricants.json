@@ -1,0 +1,4932 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--lubricants",
+ "industry": "Petroleum Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:05:53+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Lubricants",
+  "column": "basic_industry",
+  "value": "Lubricants",
+  "industry": "Petroleum Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Lubricants",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "544163",
+    "name": "Greenhitech Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "CASTROLIND",
+    "name": "Castrol India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.0,
+      "to": 51.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 8.18,
+      "to": 10.42,
+      "change": 2.24
+     },
+     "dii": {
+      "from": 14.41,
+      "to": 13.32,
+      "change": -1.09
+     },
+     "public": {
+      "from": 26.41,
+      "to": 25.26,
+      "change": -1.15
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GANDHAR",
+    "name": "Gandhar Oil Refinery (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.6,
+      "to": 66.65,
+      "change": 0.05
+     },
+     "fii": {
+      "from": 1.28,
+      "to": 5.47,
+      "change": 4.19
+     },
+     "dii": {
+      "from": 1.02,
+      "to": 1.07,
+      "change": 0.05
+     },
+     "public": {
+      "from": 31.1,
+      "to": 26.81,
+      "change": -4.29
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GULFOILLUB",
+    "name": "Gulf Oil Lubricants India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.85,
+      "to": 66.8,
+      "change": -0.05
+     },
+     "fii": {
+      "from": 7.78,
+      "to": 8.63,
+      "change": 0.85
+     },
+     "dii": {
+      "from": 8.71,
+      "to": 7.91,
+      "change": -0.8
+     },
+     "public": {
+      "from": 16.33,
+      "to": 16.33,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GULFPETRO",
+    "name": "GP Petroleums Ltd",
+    "holders": {
+     "promoter": {
+      "from": 37.05,
+      "to": 37.05,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.37,
+      "to": 0.9,
+      "change": 0.53
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 61.22,
+      "to": 60.68,
+      "change": -0.54
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PANAMAPET",
+    "name": "Panama Petrochem Ltd",
+    "holders": {
+     "promoter": {
+      "from": 63.16,
+      "to": 63.16,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 11.72,
+      "to": 11.13,
+      "change": -0.59
+     },
+     "dii": {
+      "from": 0.67,
+      "to": 0.01,
+      "change": -0.66
+     },
+     "public": {
+      "from": 24.45,
+      "to": 25.71,
+      "change": 1.26
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SOTL",
+    "name": "Savita Oil Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 68.93,
+      "to": 68.93,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.02,
+      "to": 1.14,
+      "change": 0.12
+     },
+     "dii": {
+      "from": 13.18,
+      "to": 12.8,
+      "change": -0.38
+     },
+     "public": {
+      "from": 16.87,
+      "to": 17.13,
+      "change": 0.26
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "VEEDOL",
+    "name": "Veedol Corporation Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.58,
+      "to": 64.58,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.02,
+      "to": 1.01,
+      "change": -0.01
+     },
+     "dii": {
+      "from": 1.16,
+      "to": 1.16,
+      "change": 0.0
+     },
+     "public": {
+      "from": 30.77,
+      "to": 30.78,
+      "change": 0.01
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 7,
+    "rose": 1,
+    "fell": 1,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 7,
+    "rose": 5,
+    "fell": 2,
+    "held": 0,
+    "medianChange": 0.53,
+    "noData": 1
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 7,
+    "rose": 1,
+    "fell": 4,
+    "held": 2,
+    "medianChange": -0.38,
+    "noData": 1
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 7,
+    "rose": 3,
+    "fell": 3,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 1
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 7,
+    "rose": 0,
+    "fell": 0,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 1,
+    "withPledge": 0,
+    "ofWithFigures": 7,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 57.96,
+    "to": 57.96,
+    "change": -0.0,
+    "companies": 7
+   },
+   "fii": {
+    "from": 6.66,
+    "to": 8.22,
+    "change": 1.57,
+    "companies": 7
+   },
+   "dii": {
+    "from": 10.51,
+    "to": 9.73,
+    "change": -0.78,
+    "companies": 7
+   },
+   "public": {
+    "from": 24.65,
+    "to": 23.87,
+    "change": -0.78,
+    "companies": 7
+   }
+  }
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--petroleum-products--lubricants",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "vcpl",
+    "name": "Valvoline Cummins Private Limited",
+    "cin": null,
+    "basic_industry": "Lubricants",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "A 50:50 joint venture of Valvoline International Inc. (an Aramco company) and Cummins India Limited (listed, in another industry); not inside any company of this sub-industry",
+    "what": "Distributes and markets Valvoline automotive lubricants, transmission fluid, gear oil, hydraulic lubricants, greases and cooling system products in India, made at its own plant at Ambernath, Maharashtra.",
+    "aliases": [
+     "Valvoline Cummins",
+     "VCPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "vcpl",
+    "measure": "revenue",
+    "label": "Operating income, FY2025 (₹2,354.4 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2354.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "Operating income 2,256.6 2,354.4 2,088.9"
+   },
+   {
+    "company": "vcpl",
+    "measure": "revenue_prev",
+    "label": "Operating income, FY2024 (₹2,256.6 crore)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2256.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "Operating income 2,256.6 2,354.4 2,088.9"
+   },
+   {
+    "company": "vcpl",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY2025 (₹200.8 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 200.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "PAT 185.0 200.8 132.1"
+   },
+   {
+    "company": "vcpl",
+    "measure": "revenue_9m",
+    "label": "Operating income, Apr-Dec 2025 (₹2,088.9 crore, provisional)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 2088.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "Operating income 2,256.6 2,354.4 2,088.9"
+   },
+   {
+    "company": "vcpl",
+    "measure": "net_profit_9m",
+    "label": "Profit after tax, Apr-Dec 2025 (₹132.1 crore, provisional)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 132.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "PAT 185.0 200.8 132.1"
+   },
+   {
+    "company": "vcpl",
+    "measure": "operating_margin",
+    "label": "Operating profit (OPBDIT) over operating income, FY2025 (12.0%)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12.0,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "OPBDIT/OI 11.6% 12.0% 9.0%"
+   },
+   {
+    "company": "vcpl",
+    "measure": "operating_margin_9m",
+    "label": "Operating profit (OPBDIT) over operating income, Apr-Dec 2025 (9.0%)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 9.0,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 3,
+    "quote": "OPBDIT/OI 11.6% 12.0% 9.0%"
+   },
+   {
+    "company": "vcpl",
+    "measure": "operating_profit",
+    "label": "Operating profit (OPBITDA), FY2025 (₹281.5 crore)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 281.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 2,
+    "quote": "During FY2025 OPBITDA stood at Rs. 281.5 crore with an OPBITDA/Ltr of Rs. 14.94."
+   },
+   {
+    "company": "vcpl",
+    "measure": "operating_profit_per_litre",
+    "label": "Operating profit (OPBITDA) per litre sold, FY2025 (₹14.94)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14.94,
+    "unit": "rupees a litre",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 2,
+    "quote": "During FY2025 OPBITDA stood at Rs. 281.5 crore with an OPBITDA/Ltr of Rs. 14.94."
+   },
+   {
+    "company": "vcpl",
+    "measure": "distributors",
+    "label": "Distributors (around 450)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-28",
+    "value": 450,
+    "unit": "distributors",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 2,
+    "quote": "with around 450 distributors and 55,000-60,000 retailers across the country"
+   },
+   {
+    "company": "vcpl",
+    "measure": "retailers",
+    "label": "Retailers (55,000-60,000)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-28",
+    "value": 55000,
+    "unit": "retailers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 2,
+    "quote": "with around 450 distributors and 55,000-60,000 retailers across the country"
+   },
+   {
+    "company": "vcpl",
+    "measure": "base_oil_imported_share",
+    "label": "Share of base oil needs met by imports (55-60%)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-28",
+    "value": 55,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142682",
+    "page": 2,
+    "quote": "VCL's major raw material is base oil (a derivative of crude oil) and 55-60% of the requirement is met through imports from recognised vendors."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "lubes_consumption",
+    "label": "All-India lubricant consumption, FY26 (5.0 million tonnes)",
+    "period": "FY26",
+    "value": 5.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_consumption_fy25",
+    "label": "All-India lubricant consumption, FY25 (4.6 million tonnes)",
+    "period": "FY25",
+    "value": 4.6,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_production",
+    "label": "All-India lubricant production, FY26 (1.5 million tonnes)",
+    "period": "FY26",
+    "value": 1.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_production_fy25",
+    "label": "All-India lubricant production, FY25 (1.3 million tonnes)",
+    "period": "FY25",
+    "value": 1.3,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_consumption_apr_oct",
+    "label": "All-India lubricant consumption, Apr-Oct 2026 (2.5 million tonnes, provisional)",
+    "period": "Apr-Oct 2026",
+    "value": 2.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_consumption_apr_oct_prev",
+    "label": "All-India lubricant consumption, Apr-Oct 2025 (2.8 million tonnes)",
+    "period": "Apr-Oct 2025",
+    "value": 2.8,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_production_apr_oct",
+    "label": "All-India lubricant production, Apr-Oct 2026 (1.0 million tonnes, provisional)",
+    "period": "Apr-Oct 2026",
+    "value": 1.0,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_production_apr_oct_prev",
+    "label": "All-India lubricant production, Apr-Oct 2025 (0.8 million tonnes)",
+    "period": "Apr-Oct 2025",
+    "value": 0.8,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 21,
+    "quote": "LUBES 1.3 4.6 1.5 5.0 0.1 0.4 0.1 0.4 0.8 2.8 1.0 2.5"
+   },
+   {
+    "measure": "lubes_greases_consumption_oct",
+    "label": "All-India lubes and greases consumption, October 2026 (410 thousand tonnes, -1.1%)",
+    "period": "Oct 2026",
+    "value": 410,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Lubes+Greases 415 410 2.0 -1.1 2797 2504 -10.5 1.9"
+   },
+   {
+    "measure": "lubes_greases_consumption_oct_prev",
+    "label": "All-India lubes and greases consumption, October 2025 (415 thousand tonnes)",
+    "period": "Oct 2025",
+    "value": 415,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Lubes+Greases 415 410 2.0 -1.1 2797 2504 -10.5 1.9"
+   },
+   {
+    "measure": "lubes_greases_consumption_apr_oct",
+    "label": "All-India lubes and greases consumption, Apr-Oct 2026 (2,504 thousand tonnes, -10.5%, provisional)",
+    "period": "Apr-Oct 2026",
+    "value": 2504,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Lubes+Greases 415 410 2.0 -1.1 2797 2504 -10.5 1.9"
+   },
+   {
+    "measure": "lubes_greases_consumption_apr_oct_prev",
+    "label": "All-India lubes and greases consumption, Apr-Oct 2025 (2,797 thousand tonnes)",
+    "period": "Apr-Oct 2025",
+    "value": 2797,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Lubes+Greases 415 410 2.0 -1.1 2797 2504 -10.5 1.9"
+   },
+   {
+    "measure": "hsd_consumption_oct",
+    "label": "All-India diesel (HSD) consumption, October 2026 (8,534 thousand tonnes, +12.0%)",
+    "period": "Oct 2026",
+    "value": 8534,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "HSD 7620 8534 41.6 12.0 53298 56472 6.0 42.1"
+   },
+   {
+    "measure": "product_consumption_apr_oct",
+    "label": "All-India petroleum products consumption, Apr-Oct 2026 (1,34,179 thousand tonnes, -3.2%)",
+    "period": "Apr-Oct 2026",
+    "value": 134179,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total 19952 20494 100 2.7 138657 134179 -3.2 100"
+   },
+   {
+    "measure": "brent_price",
+    "label": "Average Brent crude price, October 2026 (USD 124.77 a barrel; USD 64.75 in October 2025)",
+    "period": "Oct 2026",
+    "value": 124.77,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 5,
+    "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+   },
+   {
+    "measure": "indian_basket",
+    "label": "Indian Basket crude price, October 2026 (USD 119.91 a barrel; FY26 USD 70.99)",
+    "period": "Oct 2026",
+    "value": 119.91,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude oil (Indian Basket) 78.56 70.99 119.91"
+   },
+   {
+    "measure": "indian_basket_fy26",
+    "label": "Indian Basket crude price, FY26 (USD 70.99 a barrel)",
+    "period": "FY26",
+    "value": 70.99,
+    "unit": "US dollars a barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude oil (Indian Basket) 78.56 70.99 119.91"
+   },
+   {
+    "measure": "exchange_rate",
+    "label": "Rupees per US dollar, October 2026 (95.51)",
+    "period": "Oct 2026",
+    "value": 95.51,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "exchange_rate_fy26",
+    "label": "Rupees per US dollar, FY26 (88.31)",
+    "period": "FY26",
+    "value": 88.31,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "exchange_rate_fy25",
+    "label": "Rupees per US dollar, FY25 (84.57)",
+    "period": "FY25",
+    "value": 84.57,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "diesel_excise",
+    "label": "Central excise duty on diesel (Rs 7.80 a litre, effective 26 Mar 2026)",
+    "period": "from 26 Mar 2026",
+    "value": 7.8,
+    "unit": "rupees a litre",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Diesel 2.50% Rs 7.80/Ltr **** ** | **** Effective 26.03.2026"
+   },
+   {
+    "measure": "diesel_customs",
+    "label": "Basic customs duty on diesel (2.50%)",
+    "period": "1 Nov 2026",
+    "value": 2.5,
+    "unit": "percent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Diesel 2.50% Rs 7.80/Ltr **** **"
+   },
+   {
+    "measure": "crude_customs",
+    "label": "Basic customs duty on crude oil (Rs 1 a tonne plus Rs 50 a tonne National Calamity Contingent Duty)",
+    "period": "1 Nov 2026",
+    "value": 1,
+    "unit": "rupees a tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 38,
+    "quote": "Crude Oil Rs.1/MT+ Rs.50/-MT as NCCD"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 10,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 35900,
+  "total_value_text": "35,900",
+  "top5_share_pct": 92.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 6.9,
+  "median_pb": 1.8,
+  "median_roe": 25.8,
+  "median_roce": 34.2,
+  "median_operating_margin": 12.1,
+  "median_sales_cagr": 12.7,
+  "median_profit_cagr": 7.9,
+  "median_return_1y": 58.1,
+  "median_dividend_yield": 1.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 8.2,
+  "with_pe_ttm": 6,
+  "rose_1y": 6,
+  "fell_1y": 2,
+  "with_return_1y": 8,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [
+   {
+    "symbol": "SOTL",
+    "pe_stored": 6.66,
+    "pe_ttm": 6.29,
+    "differs_pct": 5.9
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    5747.8,
+    6010.8,
+    6347.7,
+    8754.2,
+    9070.9
+   ],
+   "net_profit": [
+    483.9,
+    480.8,
+    548.6,
+    1338.1,
+    971.0
+   ],
+   "revenue_text": [
+    "5,748",
+    "6,011",
+    "6,348",
+    "8,754",
+    "9,071"
+   ],
+   "net_profit_text": [
+    "484",
+    "481",
+    "549",
+    "1,338",
+    "971"
+   ],
+   "revenue_yoy_pct": 57.8,
+   "revenue_qoq_pct": 3.6,
+   "net_profit_yoy_pct": 100.7,
+   "net_profit_qoq_pct": -27.4,
+   "op_margin_pct": [
+    11.8,
+    11.8,
+    11.8,
+    20.5,
+    15.0
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CASTROLIND",
+   "isin": "INE172A01027",
+   "name": "Castrol India Ltd",
+   "market_cap": 18893.24,
+   "pe": 18.72,
+   "pb": 9.91,
+   "roe": 52.96,
+   "roce": 69.89,
+   "dividend_yield": 6.02,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 13.81,
+   "profit_cagr": 10.26,
+   "operating_margin": 21.11,
+   "return_1y": 4.37,
+   "ret_3m": -2.94,
+   "ret_6m": 3.67,
+   "pct_from_high": 6.05,
+   "sector": "Lubricants",
+   "market_cap_text": "18,893",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 1010.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.69,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 52.6
+  },
+  {
+   "symbol": "GULFOILLUB",
+   "isin": "INE635Q01029",
+   "name": "Gulf Oil Lubricants India Ltd",
+   "market_cap": 5414.44,
+   "pe": 13.37,
+   "pb": 3.3,
+   "roe": 24.7,
+   "roce": 33.4,
+   "dividend_yield": 4.67,
+   "debt_to_equity": 0.47,
+   "sales_cagr": 16.64,
+   "profit_cagr": 13.29,
+   "operating_margin": 12.71,
+   "return_1y": -9.28,
+   "ret_3m": 1.49,
+   "ret_6m": 5.29,
+   "pct_from_high": 11.17,
+   "sector": "Lubricants",
+   "market_cap_text": "5,414",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 404.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.38,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.1
+  },
+  {
+   "symbol": "SOTL",
+   "isin": "INE035D01020",
+   "name": "Savita Oil Technologies Ltd",
+   "market_cap": 3681.02,
+   "pe": 6.66,
+   "pb": 1.71,
+   "roe": 25.66,
+   "roce": 34.93,
+   "dividend_yield": 0.93,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.39,
+   "profit_cagr": -8.59,
+   "operating_margin": 14.51,
+   "return_1y": 54.27,
+   "ret_3m": -20.49,
+   "ret_6m": 4.76,
+   "pct_from_high": 37.77,
+   "sector": "Lubricants",
+   "market_cap_text": "3,681",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 585.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.29,
+   "pe_stored_vs_ttm_pct": 5.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 10.3
+  },
+  {
+   "symbol": "PANAMAPET",
+   "isin": "INE305C01029",
+   "name": "Panama Petrochem Ltd",
+   "market_cap": 2676.84,
+   "pe": 4.02,
+   "pb": 1.33,
+   "roe": 33.13,
+   "roce": 40.5,
+   "dividend_yield": 0.68,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 16.19,
+   "profit_cagr": 9.44,
+   "operating_margin": 16.53,
+   "return_1y": 61.89,
+   "ret_3m": -5.65,
+   "ret_6m": 8.67,
+   "pct_from_high": 26.25,
+   "sector": "Lubricants",
+   "market_cap_text": "2,677",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 669.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.0,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.5
+  },
+  {
+   "symbol": "GANDHAR",
+   "isin": "INE717W01049",
+   "name": "Gandhar Oil Refinery (India) Ltd",
+   "market_cap": 2376.8,
+   "pe": 5.47,
+   "pb": 1.42,
+   "roe": 25.91,
+   "roce": 33.31,
+   "dividend_yield": 1.14,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 1.54,
+   "profit_cagr": -1.85,
+   "operating_margin": 11.52,
+   "return_1y": 68.26,
+   "ret_3m": -11.14,
+   "ret_6m": 40.97,
+   "pct_from_high": 24.04,
+   "sector": "Lubricants",
+   "market_cap_text": "2,377",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 440.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.4,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.6
+  },
+  {
+   "symbol": "VEEDOL",
+   "isin": "INE484C01030",
+   "name": "Veedol Corporation Ltd",
+   "market_cap": 2287.07,
+   "pe": 10.17,
+   "pb": 2.06,
+   "roe": 20.21,
+   "roce": 21.49,
+   "dividend_yield": 2.74,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 11.5,
+   "profit_cagr": 6.28,
+   "operating_margin": 10.5,
+   "return_1y": -19.53,
+   "ret_3m": -3.59,
+   "ret_6m": -11.24,
+   "pct_from_high": 23.66,
+   "sector": "Lubricants",
+   "market_cap_text": "2,287",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": 228.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.03,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.4
+  },
+  {
+   "symbol": "GULFPETRO",
+   "isin": "INE586G01017",
+   "name": "GP Petroleums Ltd",
+   "market_cap": 316.96,
+   "pe": 7.17,
+   "pb": 0.82,
+   "roe": 11.49,
+   "roce": 15.97,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 4.93,
+   "profit_cagr": 0.57,
+   "operating_margin": 8.7,
+   "return_1y": 74.72,
+   "ret_3m": 0.5,
+   "ret_6m": 53.58,
+   "pct_from_high": 15.3,
+   "sector": "Lubricants",
+   "market_cap_text": "317",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "ARABIAN",
+   "isin": "INE08NJ01024",
+   "name": "Arabian Petroleum Ltd",
+   "market_cap": 169.54,
+   "pe": 6.29,
+   "pb": 1.94,
+   "roe": 30.78,
+   "roce": 45.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.58,
+   "sales_cagr": 25.41,
+   "profit_cagr": 28.36,
+   "operating_margin": 5.3,
+   "return_1y": 98.77,
+   "ret_3m": 69.71,
+   "ret_6m": 122.04,
+   "pct_from_high": 1.49,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "170",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "544163",
+   "isin": "INE0S0701019",
+   "name": "Greenhitech Ventures Ltd",
+   "market_cap": 42.29,
+   "pe": 43.38,
+   "pb": 0.42,
+   "roe": 0.74,
+   "roce": 1.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 91.84,
+   "profit_cagr": -50.33,
+   "operating_margin": 8.31,
+   "return_1y": -70.46,
+   "ret_3m": -9.77,
+   "ret_6m": -31.46,
+   "pct_from_high": 71.93,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "42",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "SOCL",
+   "isin": "INE0CTB01014",
+   "name": "Sundrex Oil Company Ltd",
+   "market_cap": 41.65,
+   "pe": 6.7,
+   "pb": 0.9,
+   "roe": 11.94,
+   "roce": 19.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 50.02,
+   "profit_cagr": 46.42,
+   "operating_margin": 9.71,
+   "return_1y": null,
+   "ret_3m": 9.12,
+   "ret_6m": 14.97,
+   "pct_from_high": 54.8,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "42",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Petroleum Products",
+   "nse_industry": "Petroleum Products",
+   "basic_industry": "Lubricants",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CASTROLIND",
+   "name": "Castrol India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1362.8,
+    1439.9,
+    1545.2,
+    1871.5,
+    1734.7
+   ],
+   "operating_profit": [
+    322.8,
+    367.8,
+    329.3,
+    494.2,
+    262.0
+   ],
+   "net_profit": [
+    227.8,
+    244.7,
+    242.2,
+    347.7,
+    176.4
+   ],
+   "other_income": [
+    12.3,
+    13.6,
+    23.3,
+    14.0,
+    13.4
+   ],
+   "total_income": [
+    1375.0,
+    1453.5,
+    1568.6,
+    1885.5,
+    1748.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.3,
+   "revenue_qoq_pct": -7.3,
+   "net_profit_yoy_pct": -22.6,
+   "op_margin_pct": [
+    23.7,
+    25.5,
+    21.3,
+    26.4,
+    15.1
+   ],
+   "revenue_text": [
+    "1,363",
+    "1,440",
+    "1,545",
+    "1,871",
+    "1,735"
+   ],
+   "net_profit_text": [
+    "228",
+    "245",
+    "242",
+    "348",
+    "176"
+   ],
+   "other_income_text": [
+    "12",
+    "14",
+    "23",
+    "14",
+    "13"
+   ],
+   "total_income_text": [
+    "1,375",
+    "1,454",
+    "1,569",
+    "1,885",
+    "1,748"
+   ],
+   "total_income_yoy_pct": 27.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4192,
+    4774,
+    5075,
+    5365,
+    5722
+   ],
+   "net_profit_yearly": [
+    758,
+    815,
+    864,
+    927,
+    950
+   ],
+   "operating_profit_yearly": [
+    1066,
+    1111,
+    1198,
+    1278,
+    1348
+   ],
+   "op_margin_yearly_pct": [
+    25.4,
+    23.3,
+    23.6,
+    23.8,
+    23.6
+   ],
+   "revenue_cagr_4y_pct": 8.1,
+   "ttm_net_profit": 1010.92,
+   "pe_ttm": 18.69,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2021-12-31",
+      "2022-12-31",
+      "2023-12-31",
+      "2024-12-31",
+      "2025-12-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       494.6,
+       494.6,
+       494.6,
+       494.6,
+       494.6
+      ],
+      "reserves": [
+       1151.0,
+       1391.5,
+       1627.1,
+       1783.8,
+       1405.7
+      ],
+      "total_equity": [
+       1645.6,
+       1886.0,
+       2121.7,
+       2278.4,
+       1900.3
+      ],
+      "other_liabilities": [
+       1058.4,
+       1183.0,
+       1298.2,
+       1356.9,
+       1494.5
+      ],
+      "total_liabilities": [
+       1058.4,
+       1183.0,
+       1298.2,
+       1356.9,
+       1494.5
+      ],
+      "total_assets": [
+       2704.0,
+       3069.0,
+       3419.9,
+       3635.3,
+       3394.8
+      ],
+      "fixed_assets": [
+       195.8,
+       257.0,
+       256.7,
+       317.1,
+       332.7
+      ],
+      "cwip": [
+       50.0,
+       60.8,
+       108.4,
+       60.3,
+       72.1
+      ],
+      "investments": [
+       0.0,
+       325.0,
+       487.5,
+       487.5,
+       442.8
+      ],
+      "inventories": [
+       491.7,
+       534.4,
+       532.9,
+       524.2,
+       546.3
+      ],
+      "receivables": [
+       311.7,
+       350.4,
+       422.8,
+       437.7,
+       473.2
+      ],
+      "cash": [
+       184.2,
+       554.5,
+       493.2,
+       452.9,
+       426.6
+      ],
+      "current_assets": [
+       2243.9,
+       2233.8,
+       2323.8,
+       2562.8,
+       2344.7
+      ],
+      "current_liabilities": [
+       1034.2,
+       1119.1,
+       1215.4,
+       1270.2,
+       1408.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2021-12-31",
+      "2022-12-31",
+      "2023-12-31",
+      "2024-12-31",
+      "2025-12-31"
+     ],
+     "rows": {
+      "operating": [
+       630.3,
+       915.9,
+       853.0,
+       1044.1,
+       1090.1
+      ],
+      "investing": [
+       -83.1,
+       61.7,
+       -251.3,
+       -266.9,
+       198.6
+      ],
+      "financing": [
+       -557.6,
+       -607.5,
+       -663.8,
+       -819.1,
+       -1315.1
+      ],
+      "net_cash_flow": [
+       -10.4,
+       370.1,
+       -62.1,
+       -41.9,
+       -26.4
+      ],
+      "capex": [
+       -83.2,
+       -109.7,
+       -95.5,
+       -92.7,
+       -97.3
+      ],
+      "free_cash_flow": [
+       547.1,
+       806.2,
+       757.5,
+       951.4,
+       992.8
+      ],
+      "dividends_paid": [
+       -542.5,
+       -593.5,
+       -642.9,
+       -791.3,
+       -1285.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      83.1,
+      112.4,
+      98.7,
+      112.6,
+      114.8
+     ],
+     "finance_costs": [
+      2.4,
+      4.0,
+      7.5,
+      9.4,
+      9.3
+     ],
+     "effective_tax_rate_pct": [
+      26.3,
+      25.4,
+      26.8,
+      26.3,
+      25.9
+     ],
+     "capex_to_revenue_pct": [
+      2.0,
+      2.3,
+      1.9,
+      1.7,
+      1.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      27,
+      27,
+      30,
+      30,
+      30
+     ],
+     "inventory_days": [
+      43,
+      41,
+      38,
+      36,
+      35
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2021-12-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2022-12-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2023-12-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2024-12-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2025-12-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "GULFOILLUB",
+   "name": "Gulf Oil Lubricants India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    966.8,
+    1017.5,
+    1055.3,
+    1327.2,
+    1408.7
+   ],
+   "operating_profit": [
+    117.4,
+    132.6,
+    136.5,
+    165.8,
+    163.5
+   ],
+   "net_profit": [
+    85.6,
+    76.4,
+    89.8,
+    123.2,
+    115.4
+   ],
+   "other_income": [
+    25.5,
+    24.4,
+    25.2,
+    26.9,
+    27.3
+   ],
+   "total_income": [
+    992.3,
+    1041.9,
+    1080.5,
+    1354.1,
+    1435.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.7,
+   "revenue_qoq_pct": 6.1,
+   "net_profit_yoy_pct": 34.9,
+   "op_margin_pct": [
+    12.1,
+    13.0,
+    12.9,
+    12.5,
+    11.6
+   ],
+   "revenue_text": [
+    "967",
+    "1,018",
+    "1,055",
+    "1,327",
+    "1,409"
+   ],
+   "net_profit_text": [
+    "86",
+    "76",
+    "90",
+    "123",
+    "115"
+   ],
+   "other_income_text": [
+    "26",
+    "24",
+    "25",
+    "27",
+    "27"
+   ],
+   "total_income_text": [
+    "992",
+    "1,042",
+    "1,080",
+    "1,354",
+    "1,436"
+   ],
+   "total_income_yoy_pct": 44.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2192,
+    2999,
+    3301,
+    3631,
+    4056
+   ],
+   "net_profit_yearly": [
+    211,
+    232,
+    308,
+    360,
+    348
+   ],
+   "operating_profit_yearly": [
+    285,
+    343,
+    421,
+    472,
+    514
+   ],
+   "op_margin_yearly_pct": [
+    13.0,
+    11.4,
+    12.8,
+    13.0,
+    12.7
+   ],
+   "revenue_cagr_4y_pct": 16.6,
+   "ttm_net_profit": 404.78,
+   "pe_ttm": 13.38,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.1,
+       9.8,
+       9.8,
+       9.9,
+       9.9
+      ],
+      "reserves": [
+       1032.6,
+       1168.6,
+       1284.8,
+       1451.9,
+       1526.4
+      ],
+      "total_equity": [
+       1042.7,
+       1178.4,
+       1294.6,
+       1461.7,
+       1536.3
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       71.9,
+       69.5,
+       47.3
+      ],
+      "borrowings": [
+       357.0,
+       331.6,
+       333.1,
+       421.6,
+       514.3
+      ],
+      "other_liabilities": [
+       392.7,
+       561.5,
+       709.0,
+       805.0,
+       917.0
+      ],
+      "total_liabilities": [
+       749.7,
+       893.1,
+       1042.1,
+       1226.5,
+       1431.3
+      ],
+      "total_assets": [
+       1792.4,
+       2071.6,
+       2408.6,
+       2757.7,
+       3015.0
+      ],
+      "fixed_assets": [
+       270.0,
+       274.7,
+       254.4,
+       284.2,
+       315.1
+      ],
+      "cwip": [
+       3.1,
+       3.1,
+       9.2,
+       1.9,
+       7.5
+      ],
+      "investments": [
+       21.4,
+       73.8,
+       76.4,
+       74.3,
+       36.5
+      ],
+      "inventories": [
+       476.3,
+       471.7,
+       494.4,
+       507.5,
+       594.7
+      ],
+      "receivables": [
+       295.9,
+       410.0,
+       501.8,
+       494.3,
+       534.8
+      ],
+      "cash": [
+       548.7,
+       650.4,
+       703.2,
+       1026.1,
+       1135.9
+      ],
+      "current_assets": [
+       1447.2,
+       1669.0,
+       1908.8,
+       2232.3,
+       2472.8
+      ],
+      "current_liabilities": [
+       711.2,
+       845.2,
+       982.3,
+       1161.9,
+       1334.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -23.7,
+       273.3,
+       341.4,
+       395.2,
+       349.6
+      ],
+      "investing": [
+       -17.3,
+       30.4,
+       -50.6,
+       77.3,
+       11.4
+      ],
+      "financing": [
+       98.2,
+       -202.1,
+       -238.0,
+       -149.8,
+       -251.3
+      ],
+      "net_cash_flow": [
+       57.1,
+       101.6,
+       52.9,
+       322.8,
+       109.8
+      ],
+      "capex": [
+       -24.6,
+       -23.2,
+       -27.7,
+       -53.4,
+       -51.2
+      ],
+      "free_cash_flow": [
+       -48.3,
+       250.1,
+       313.7,
+       341.9,
+       298.5
+      ],
+      "dividends_paid": [
+       -45.0,
+       -24.8,
+       -201.4,
+       -196.1,
+       -241.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -11.2,
+      117.6,
+      110.9,
+      109.8,
+      100.6
+     ],
+     "finance_costs": [
+      9.6,
+      37.6,
+      25.9,
+      36.0,
+      56.4
+     ],
+     "effective_tax_rate_pct": [
+      25.8,
+      25.7,
+      25.3,
+      25.5,
+      25.6
+     ],
+     "capex_to_revenue_pct": [
+      1.1,
+      0.8,
+      0.8,
+      1.5,
+      1.3
+     ],
+     "net_debt_cash_only": [
+      -191.7,
+      -318.8,
+      -370.1,
+      -604.5,
+      -621.6
+     ],
+     "receivable_days": [
+      49,
+      50,
+      55,
+      50,
+      48
+     ],
+     "inventory_days": [
+      79,
+      57,
+      55,
+      51,
+      54
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SOTL",
+   "name": "Savita Oil Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1075.9,
+    1073.6,
+    1224.0,
+    1479.8,
+    1709.4
+   ],
+   "operating_profit": [
+    51.4,
+    40.4,
+    65.0,
+    363.8,
+    291.7
+   ],
+   "net_profit": [
+    40.6,
+    38.0,
+    47.3,
+    288.1,
+    211.9
+   ],
+   "other_income": [
+    14.5,
+    19.5,
+    15.4,
+    32.9,
+    4.7
+   ],
+   "total_income": [
+    1090.4,
+    1093.2,
+    1239.4,
+    1512.7,
+    1714.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 58.9,
+   "revenue_qoq_pct": 15.5,
+   "net_profit_yoy_pct": 422.0,
+   "op_margin_pct": [
+    4.8,
+    3.8,
+    5.3,
+    24.6,
+    17.1
+   ],
+   "revenue_text": [
+    "1,076",
+    "1,074",
+    "1,224",
+    "1,480",
+    "1,709"
+   ],
+   "net_profit_text": [
+    "41",
+    "38",
+    "47",
+    "288",
+    "212"
+   ],
+   "other_income_text": [
+    "14",
+    "20",
+    "15",
+    "33",
+    "5"
+   ],
+   "total_income_text": [
+    "1,090",
+    "1,093",
+    "1,239",
+    "1,513",
+    "1,714"
+   ],
+   "total_income_yoy_pct": 57.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2938,
+    3630,
+    3741,
+    3814,
+    4363
+   ],
+   "net_profit_yearly": [
+    260,
+    226,
+    201,
+    113,
+    182
+   ],
+   "operating_profit_yearly": [
+    358,
+    335,
+    253,
+    162,
+    245
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    9.2,
+    6.8,
+    4.2,
+    5.6
+   ],
+   "revenue_cagr_4y_pct": 10.4,
+   "ttm_net_profit": 585.21,
+   "pe_ttm": 6.29,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.8,
+       13.8,
+       13.8,
+       13.7,
+       13.7
+      ],
+      "reserves": [
+       1244.0,
+       1435.2,
+       1607.9,
+       1647.7,
+       1801.2
+      ],
+      "total_equity": [
+       1257.9,
+       1449.0,
+       1621.7,
+       1661.4,
+       1814.9
+      ],
+      "other_liabilities": [
+       731.3,
+       814.6,
+       855.2,
+       697.7,
+       897.6
+      ],
+      "total_liabilities": [
+       731.3,
+       814.6,
+       855.2,
+       697.7,
+       897.6
+      ],
+      "total_assets": [
+       1989.2,
+       2263.7,
+       2476.9,
+       2359.2,
+       2712.5
+      ],
+      "fixed_assets": [
+       174.6,
+       170.5,
+       240.8,
+       256.0,
+       257.8
+      ],
+      "cwip": [
+       4.8,
+       20.1,
+       20.0,
+       19.3,
+       24.4
+      ],
+      "investments": [
+       468.4,
+       325.7,
+       278.9,
+       335.9,
+       373.5
+      ],
+      "inventories": [
+       590.8,
+       828.7,
+       849.9,
+       796.8,
+       884.3
+      ],
+      "receivables": [
+       590.2,
+       749.9,
+       783.8,
+       777.8,
+       914.4
+      ],
+      "cash": [
+       60.1,
+       51.0,
+       172.8,
+       69.7,
+       130.7
+      ],
+      "current_assets": [
+       1711.1,
+       1954.7,
+       2054.7,
+       1895.7,
+       2211.3
+      ],
+      "current_liabilities": [
+       720.2,
+       804.9,
+       840.2,
+       676.9,
+       872.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       368.7,
+       -64.7,
+       167.1,
+       61.4,
+       137.0
+      ],
+      "investing": [
+       -299.4,
+       123.8,
+       17.8,
+       -61.0,
+       -30.6
+      ],
+      "financing": [
+       -75.0,
+       -68.2,
+       -63.1,
+       -102.7,
+       -47.2
+      ],
+      "net_cash_flow": [
+       -4.5,
+       -9.1,
+       172.7,
+       -103.2,
+       61.0
+      ],
+      "capex": [
+       -15.2,
+       -31.8,
+       -93.1,
+       -38.2,
+       -30.3
+      ],
+      "free_cash_flow": [
+       353.5,
+       -96.5,
+       74.0,
+       23.2,
+       106.7
+      ],
+      "dividends_paid": [
+       -21.4,
+       -34.5,
+       -27.7,
+       -27.4,
+       -27.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      141.5,
+      -28.7,
+      83.2,
+      54.2,
+      75.3
+     ],
+     "finance_costs": [
+      19.3,
+      35.4,
+      37.8,
+      27.9,
+      19.5
+     ],
+     "effective_tax_rate_pct": [
+      25.2,
+      25.5,
+      23.9,
+      27.3,
+      25.6
+     ],
+     "capex_to_revenue_pct": [
+      0.5,
+      0.9,
+      2.5,
+      1.0,
+      0.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      73,
+      75,
+      76,
+      74,
+      77
+     ],
+     "inventory_days": [
+      73,
+      83,
+      83,
+      76,
+      74
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "PANAMAPET",
+   "name": "Panama Petrochem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    773.2,
+    775.0,
+    822.8,
+    1735.2,
+    1722.3
+   ],
+   "operating_profit": [
+    68.7,
+    60.6,
+    91.4,
+    387.9,
+    295.7
+   ],
+   "net_profit": [
+    53.0,
+    45.8,
+    71.1,
+    308.9,
+    243.3
+   ],
+   "other_income": [
+    3.0,
+    2.8,
+    3.0,
+    3.9,
+    7.5
+   ],
+   "total_income": [
+    776.2,
+    777.9,
+    825.7,
+    1739.0,
+    1729.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 122.7,
+   "revenue_qoq_pct": -0.7,
+   "net_profit_yoy_pct": 359.2,
+   "op_margin_pct": [
+    8.9,
+    7.8,
+    11.1,
+    22.4,
+    17.2
+   ],
+   "revenue_text": [
+    "773",
+    "775",
+    "823",
+    "1,735",
+    "1,722"
+   ],
+   "net_profit_text": [
+    "53",
+    "46",
+    "71",
+    "309",
+    "243"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "3",
+    "4",
+    "8"
+   ],
+   "total_income_text": [
+    "776",
+    "778",
+    "826",
+    "1,739",
+    "1,730"
+   ],
+   "total_income_yoy_pct": 122.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2132,
+    2249,
+    2357,
+    2793,
+    3064
+   ],
+   "net_profit_yearly": [
+    230,
+    233,
+    195,
+    187,
+    212
+   ],
+   "operating_profit_yearly": [
+    296,
+    309,
+    254,
+    247,
+    276
+   ],
+   "op_margin_yearly_pct": [
+    13.9,
+    13.7,
+    10.8,
+    8.8,
+    9.0
+   ],
+   "revenue_cagr_4y_pct": 9.5,
+   "ttm_net_profit": 669.14,
+   "pe_ttm": 4.0,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       12.1,
+       12.1,
+       12.1,
+       12.1,
+       12.1
+      ],
+      "reserves": [
+       756.1,
+       940.0,
+       1090.6,
+       1242.9,
+       1456.6
+      ],
+      "total_equity": [
+       768.2,
+       952.1,
+       1102.7,
+       1255.0,
+       1468.7
+      ],
+      "borrowings": [
+       29.8,
+       0.0,
+       25.5,
+       2.5,
+       77.9
+      ],
+      "other_liabilities": [
+       455.2,
+       282.7,
+       281.2,
+       266.4,
+       372.1
+      ],
+      "total_liabilities": [
+       485.0,
+       282.7,
+       306.7,
+       268.9,
+       450.1
+      ],
+      "total_assets": [
+       1253.2,
+       1234.8,
+       1409.4,
+       1524.0,
+       1918.7
+      ],
+      "fixed_assets": [
+       190.4,
+       208.4,
+       241.8,
+       232.7,
+       235.8
+      ],
+      "cwip": [
+       5.0,
+       13.0,
+       1.2,
+       19.2,
+       47.8
+      ],
+      "investments": [
+       4.9,
+       4.5,
+       2.0,
+       18.9,
+       49.2
+      ],
+      "inventories": [
+       490.5,
+       324.1,
+       491.5,
+       409.2,
+       668.6
+      ],
+      "receivables": [
+       317.5,
+       348.9,
+       405.8,
+       503.5,
+       573.9
+      ],
+      "cash": [
+       61.9,
+       96.5,
+       94.6,
+       167.1,
+       71.4
+      ],
+      "current_assets": [
+       1011.6,
+       967.5,
+       1116.6,
+       1169.1,
+       1492.6
+      ],
+      "current_liabilities": [
+       475.8,
+       271.7,
+       293.1,
+       225.7,
+       404.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       170.0,
+       209.5,
+       -27.9,
+       162.1,
+       -69.4
+      ],
+      "investing": [
+       -111.0,
+       -78.7,
+       66.8,
+       -11.9,
+       -72.1
+      ],
+      "financing": [
+       -67.5,
+       -96.0,
+       -40.4,
+       -77.9,
+       45.0
+      ],
+      "net_cash_flow": [
+       -8.5,
+       34.6,
+       -1.9,
+       72.5,
+       -95.7
+      ],
+      "capex": [
+       -36.5,
+       -35.3,
+       -49.3,
+       -27.2,
+       -54.3
+      ],
+      "free_cash_flow": [
+       133.5,
+       174.2,
+       -77.3,
+       134.9,
+       -123.7
+      ],
+      "dividends_paid": [
+       -24.1,
+       -54.2,
+       -48.2,
+       -36.1,
+       -18.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      73.8,
+      89.9,
+      -14.3,
+      86.7,
+      -32.7
+     ],
+     "finance_costs": [
+      7.1,
+      11.6,
+      18.0,
+      18.2,
+      12.0
+     ],
+     "effective_tax_rate_pct": [
+      19.5,
+      20.9,
+      18.9,
+      18.1,
+      19.1
+     ],
+     "capex_to_revenue_pct": [
+      1.7,
+      1.6,
+      2.1,
+      1.0,
+      1.8
+     ],
+     "net_debt_cash_only": [
+      -32.1,
+      -96.5,
+      -69.1,
+      -164.6,
+      6.5
+     ],
+     "receivable_days": [
+      54,
+      57,
+      63,
+      66,
+      68
+     ],
+     "inventory_days": [
+      84,
+      53,
+      76,
+      53,
+      80
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "GANDHAR",
+   "name": "Gandhar Oil Refinery (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1059.9,
+    1167.1,
+    1093.4,
+    1731.9,
+    1846.6
+   ],
+   "operating_profit": [
+    65.8,
+    59.1,
+    63.5,
+    281.3,
+    287.7
+   ],
+   "net_profit": [
+    36.0,
+    32.4,
+    40.7,
+    192.3,
+    174.9
+   ],
+   "other_income": [
+    3.0,
+    3.6,
+    4.2,
+    3.0,
+    3.0
+   ],
+   "total_income": [
+    1062.9,
+    1170.6,
+    1097.6,
+    1735.0,
+    1849.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 74.2,
+   "revenue_qoq_pct": 6.6,
+   "net_profit_yoy_pct": 385.2,
+   "op_margin_pct": [
+    6.2,
+    5.1,
+    5.8,
+    16.2,
+    15.6
+   ],
+   "revenue_text": [
+    "1,060",
+    "1,167",
+    "1,093",
+    "1,732",
+    "1,847"
+   ],
+   "net_profit_text": [
+    "36",
+    "32",
+    "41",
+    "192",
+    "175"
+   ],
+   "other_income_text": [
+    "3",
+    "4",
+    "4",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "1,063",
+    "1,171",
+    "1,098",
+    "1,735",
+    "1,850"
+   ],
+   "total_income_yoy_pct": 74.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4113,
+    3897,
+    4241
+   ],
+   "net_profit_yearly": [
+    141,
+    80,
+    135
+   ],
+   "operating_profit_yearly": [
+    279,
+    176,
+    234
+   ],
+   "op_margin_yearly_pct": [
+    6.8,
+    4.5,
+    5.5
+   ],
+   "ttm_net_profit": 440.26,
+   "pe_ttm": 5.4,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       19.6,
+       19.6,
+       19.6
+      ],
+      "reserves": [
+       null,
+       1152.6,
+       1216.5,
+       1332.8
+      ],
+      "total_equity": [
+       778.3,
+       1172.2,
+       1236.1,
+       1352.4
+      ],
+      "minority_interest": [
+       null,
+       51.4,
+       52.8,
+       47.2
+      ],
+      "borrowings": [
+       null,
+       203.1,
+       181.6,
+       168.5
+      ],
+      "other_liabilities": [
+       null,
+       513.2,
+       488.6,
+       657.1
+      ],
+      "total_liabilities": [
+       853.5,
+       716.4,
+       670.2,
+       825.6
+      ],
+      "total_assets": [
+       1631.8,
+       1940.0,
+       1959.1,
+       2225.2
+      ],
+      "fixed_assets": [
+       null,
+       297.9,
+       337.7,
+       373.8
+      ],
+      "cwip": [
+       null,
+       8.6,
+       7.7,
+       28.9
+      ],
+      "investments": [
+       null,
+       0.2,
+       0.3,
+       3.2
+      ],
+      "inventories": [
+       null,
+       447.8,
+       462.7,
+       644.3
+      ],
+      "receivables": [
+       null,
+       623.3,
+       670.4,
+       720.9
+      ],
+      "cash": [
+       null,
+       71.4,
+       50.6,
+       28.2
+      ],
+      "current_assets": [
+       null,
+       1552.1,
+       1489.5,
+       1673.0
+      ],
+      "current_liabilities": [
+       null,
+       616.1,
+       511.9,
+       640.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -69.3,
+       14.7,
+       127.8
+      ],
+      "investing": [
+       -65.9,
+       -48.1,
+       -62.1
+      ],
+      "financing": [
+       159.8,
+       12.6,
+       -88.0
+      ],
+      "net_cash_flow": [
+       24.6,
+       -20.8,
+       -22.4
+      ],
+      "capex": [
+       null,
+       -59.2,
+       -79.8
+      ],
+      "free_cash_flow": [
+       null,
+       -44.5,
+       48.0
+      ],
+      "dividends_paid": [
+       -4.0,
+       -4.9,
+       -12.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -49.3,
+      18.4,
+      94.4
+     ],
+     "finance_costs": [
+      58.2,
+      48.4,
+      37.6
+     ],
+     "effective_tax_rate_pct": [
+      21.4,
+      26.9,
+      24.0
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      1.5,
+      1.9
+     ],
+     "net_debt_cash_only": [
+      131.7,
+      131.0,
+      140.3
+     ],
+     "receivable_days": [
+      55,
+      63,
+      62
+     ],
+     "inventory_days": [
+      40,
+      43,
+      55
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 65.9: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 65.9: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "VEEDOL",
+   "name": "Veedol Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    509.2,
+    537.7,
+    607.0,
+    608.6,
+    649.2
+   ],
+   "operating_profit": [
+    53.1,
+    51.6,
+    62.5,
+    98.1,
+    60.1
+   ],
+   "net_profit": [
+    40.9,
+    43.5,
+    57.5,
+    77.9,
+    49.1
+   ],
+   "other_income": [
+    3.8,
+    5.2,
+    3.9,
+    3.9,
+    3.3
+   ],
+   "total_income": [
+    513.1,
+    542.9,
+    610.9,
+    612.5,
+    652.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.5,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 19.9,
+   "op_margin_pct": [
+    10.4,
+    9.6,
+    10.3,
+    16.1,
+    9.3
+   ],
+   "revenue_text": [
+    "509",
+    "538",
+    "607",
+    "609",
+    "649"
+   ],
+   "net_profit_text": [
+    "41",
+    "44",
+    "57",
+    "78",
+    "49"
+   ],
+   "other_income_text": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "513",
+    "543",
+    "611",
+    "612",
+    "653"
+   ],
+   "total_income_yoy_pct": 27.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1536,
+    1854,
+    1931,
+    1970,
+    2169
+   ],
+   "net_profit_yearly": [
+    123,
+    114,
+    143,
+    169,
+    192
+   ],
+   "operating_profit_yearly": [
+    147,
+    142,
+    169,
+    194,
+    227
+   ],
+   "op_margin_yearly_pct": [
+    9.6,
+    7.7,
+    8.7,
+    9.9,
+    10.5
+   ],
+   "revenue_cagr_4y_pct": 9.0,
+   "ttm_net_profit": 228.01,
+   "pe_ttm": 10.03,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       3.4,
+       3.4,
+       3.4,
+       3.4,
+       3.4
+      ],
+      "reserves": [
+       716.4,
+       760.2,
+       824.1,
+       910.6,
+       1032.2
+      ],
+      "total_equity": [
+       719.8,
+       763.6,
+       827.5,
+       914.0,
+       1035.6
+      ],
+      "borrowings": [
+       13.4,
+       4.4,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       302.8,
+       330.1,
+       328.7,
+       338.7,
+       370.4
+      ],
+      "total_liabilities": [
+       316.2,
+       334.5,
+       328.7,
+       338.7,
+       370.4
+      ],
+      "total_assets": [
+       1036.0,
+       1098.1,
+       1156.2,
+       1252.8,
+       1406.0
+      ],
+      "fixed_assets": [
+       147.7,
+       148.7,
+       171.1,
+       206.8,
+       220.6
+      ],
+      "cwip": [
+       3.4,
+       1.5,
+       10.2,
+       7.2,
+       7.3
+      ],
+      "investments": [
+       70.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       289.9,
+       303.7,
+       279.0,
+       333.2,
+       324.6
+      ],
+      "receivables": [
+       212.2,
+       239.3,
+       232.3,
+       290.6,
+       345.3
+      ],
+      "cash": [
+       31.6,
+       59.8,
+       38.9,
+       43.1,
+       168.1
+      ],
+      "current_assets": [
+       688.1,
+       742.1,
+       769.1,
+       811.4,
+       944.7
+      ],
+      "current_liabilities": [
+       262.8,
+       281.1,
+       272.9,
+       262.4,
+       313.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       93.4,
+       103.5,
+       155.5,
+       29.7,
+       193.8
+      ],
+      "investing": [
+       37.3,
+       5.7,
+       -91.8,
+       72.1,
+       47.2
+      ],
+      "financing": [
+       -142.2,
+       -81.5,
+       -85.2,
+       -98.9,
+       -122.0
+      ],
+      "net_cash_flow": [
+       -11.5,
+       28.3,
+       -21.0,
+       4.2,
+       125.0
+      ],
+      "capex": [
+       -8.6,
+       -15.4,
+       -47.2,
+       -42.2,
+       -34.6
+      ],
+      "free_cash_flow": [
+       84.8,
+       88.0,
+       108.3,
+       -12.5,
+       159.2
+      ],
+      "dividends_paid": [
+       -139.4,
+       -73.2,
+       -81.9,
+       -90.6,
+       -101.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      76.0,
+      90.4,
+      108.8,
+      17.6,
+      101.1
+     ],
+     "finance_costs": [
+      1.6,
+      1.5,
+      1.8,
+      3.5,
+      2.4
+     ],
+     "effective_tax_rate_pct": [
+      24.8,
+      23.3,
+      25.4,
+      18.9,
+      22.5
+     ],
+     "capex_to_revenue_pct": [
+      0.6,
+      0.8,
+      2.4,
+      2.1,
+      1.6
+     ],
+     "net_debt_cash_only": [
+      -18.2,
+      -55.4,
+      -38.9,
+      -43.1,
+      -168.1
+     ],
+     "receivable_days": [
+      50,
+      47,
+      44,
+      54,
+      58
+     ],
+     "inventory_days": [
+      69,
+      60,
+      53,
+      62,
+      55
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "GULFPETRO",
+   "name": "GP Petroleums Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    162.7,
+    230.3,
+    340.8
+   ],
+   "operating_profit": [
+    12.5,
+    28.4,
+    21.0
+   ],
+   "net_profit": [
+    9.3,
+    20.6,
+    14.7
+   ],
+   "other_income": [
+    2.2,
+    1.4,
+    1.3
+   ],
+   "total_income": [
+    164.8,
+    231.7,
+    342.1
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    612,
+    643
+   ],
+   "net_profit_yearly": [
+    26,
+    26
+   ],
+   "operating_profit_yearly": [
+    null,
+    39
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    6.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       25.5
+      ],
+      "reserves": [
+       null,
+       329.5
+      ],
+      "total_equity": [
+       329.0,
+       355.0
+      ],
+      "borrowings": [
+       null,
+       19.9
+      ],
+      "other_liabilities": [
+       null,
+       55.0
+      ],
+      "total_liabilities": [
+       77.0,
+       75.0
+      ],
+      "total_assets": [
+       406.0,
+       430.0
+      ],
+      "fixed_assets": [
+       null,
+       59.7
+      ],
+      "cwip": [
+       null,
+       0.1
+      ],
+      "inventories": [
+       null,
+       89.5
+      ],
+      "receivables": [
+       null,
+       144.7
+      ],
+      "cash": [
+       null,
+       2.5
+      ],
+      "current_assets": [
+       null,
+       316.4
+      ],
+      "current_liabilities": [
+       null,
+       67.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -8.4,
+       43.7
+      ],
+      "investing": [
+       -6.4,
+       -32.9
+      ],
+      "financing": [
+       13.7,
+       -8.5
+      ],
+      "net_cash_flow": [
+       null,
+       2.4
+      ],
+      "capex": [
+       null,
+       -36.3
+      ],
+      "free_cash_flow": [
+       null,
+       7.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -31.9,
+      165.1
+     ],
+     "finance_costs": [
+      null,
+      1.8
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      5.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      17.4
+     ],
+     "receivable_days": [
+      null,
+      82
+     ],
+     "inventory_days": [
+      null,
+      51
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ARABIAN",
+   "name": "Arabian Petroleum Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    263,
+    285,
+    413
+   ],
+   "net_profit_yearly": [
+    7,
+    9,
+    11
+   ],
+   "operating_profit_yearly": [
+    null,
+    16,
+    18
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.7,
+    4.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       10.9,
+       10.9
+      ],
+      "reserves": [
+       null,
+       47.3,
+       58.4
+      ],
+      "total_equity": [
+       49.1,
+       58.2,
+       69.3
+      ],
+      "minority_interest": [
+       null,
+       0.0,
+       -0.0
+      ],
+      "borrowings": [
+       null,
+       28.1,
+       47.7
+      ],
+      "other_liabilities": [
+       null,
+       20.3,
+       55.0
+      ],
+      "total_liabilities": [
+       50.0,
+       48.4,
+       102.7
+      ],
+      "total_assets": [
+       99.1,
+       106.5,
+       172.0
+      ],
+      "fixed_assets": [
+       null,
+       11.8,
+       12.3
+      ],
+      "investments": [
+       null,
+       0.7,
+       1.4
+      ],
+      "inventories": [
+       null,
+       33.8,
+       70.3
+      ],
+      "receivables": [
+       null,
+       46.4,
+       73.8
+      ],
+      "cash": [
+       null,
+       5.2,
+       3.0
+      ],
+      "current_assets": [
+       null,
+       93.0,
+       153.6
+      ],
+      "current_liabilities": [
+       null,
+       46.7,
+       101.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -9.1,
+       12.5,
+       -15.3
+      ],
+      "investing": [
+       -1.4,
+       -1.4,
+       -3.0
+      ],
+      "financing": [
+       13.9,
+       -10.0,
+       16.2
+      ],
+      "net_cash_flow": [
+       null,
+       1.1,
+       -2.2
+      ],
+      "capex": [
+       null,
+       -0.8,
+       -2.4
+      ],
+      "free_cash_flow": [
+       null,
+       11.6,
+       -17.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -133.6,
+      137.7,
+      -136.4
+     ],
+     "finance_costs": [
+      null,
+      3.0,
+      3.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.3,
+      25.9
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.3,
+      0.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      22.9,
+      44.7
+     ],
+     "receivable_days": [
+      null,
+      59,
+      65
+     ],
+     "inventory_days": [
+      null,
+      43,
+      62
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544163",
+   "name": "Greenhitech Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20,
+    38
+   ],
+   "net_profit_yearly": [
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    8.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       13.0
+      ],
+      "reserves": [
+       null,
+       89.1
+      ],
+      "total_equity": [
+       11.8,
+       102.0
+      ],
+      "minority_interest": [
+       null,
+       0.2
+      ],
+      "borrowings": [
+       null,
+       9.7
+      ],
+      "other_liabilities": [
+       null,
+       11.4
+      ],
+      "total_liabilities": [
+       12.7,
+       21.1
+      ],
+      "total_assets": [
+       24.5,
+       123.4
+      ],
+      "fixed_assets": [
+       null,
+       6.5
+      ],
+      "investments": [
+       null,
+       1.7
+      ],
+      "inventories": [
+       null,
+       3.3
+      ],
+      "receivables": [
+       null,
+       31.1
+      ],
+      "cash": [
+       null,
+       3.1
+      ],
+      "current_assets": [
+       null,
+       50.6
+      ],
+      "current_liabilities": [
+       null,
+       21.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -5.4,
+       -16.7
+      ],
+      "investing": [
+       -0.4,
+       -74.7
+      ],
+      "financing": [
+       5.7,
+       94.5
+      ],
+      "net_cash_flow": [
+       null,
+       3.0
+      ],
+      "capex": [
+       null,
+       -1.2
+      ],
+      "free_cash_flow": [
+       null,
+       -17.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -357.6,
+      -2226.7
+     ],
+     "finance_costs": [
+      null,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      26.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      3.2
+     ],
+     "net_debt_cash_only": [
+      null,
+      6.6
+     ],
+     "receivable_days": [
+      null,
+      302
+     ],
+     "inventory_days": [
+      null,
+      32
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SOCL",
+   "name": "Sundrex Oil Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025"
+   ],
+   "revenue": [
+    19.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.9
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    49,
+    69,
+    111
+   ],
+   "net_profit_yearly": [
+    3,
+    5,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    8
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    7.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.4
+      ],
+      "reserves": [
+       32.8
+      ],
+      "total_equity": [
+       46.1
+      ],
+      "borrowings": [
+       17.6
+      ],
+      "other_liabilities": [
+       6.2
+      ],
+      "total_liabilities": [
+       23.8
+      ],
+      "total_assets": [
+       69.9
+      ],
+      "fixed_assets": [
+       4.0
+      ],
+      "cwip": [
+       0.6
+      ],
+      "investments": [
+       4.3
+      ],
+      "inventories": [
+       10.6
+      ],
+      "receivables": [
+       24.3
+      ],
+      "cash": [
+       15.1
+      ],
+      "current_assets": [
+       60.8
+      ],
+      "current_liabilities": [
+       21.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       2.0,
+       -13.2
+      ],
+      "investing": [
+       -3.3,
+       -5.8,
+       -0.6
+      ],
+      "financing": [
+       3.0,
+       4.7,
+       23.9
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       10.2
+      ],
+      "capex": [
+       null,
+       null,
+       -0.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -13.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      3.9,
+      36.8,
+      -239.6
+     ],
+     "finance_costs": [
+      null,
+      null,
+      2.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      24.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      0.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      2.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      80
+     ],
+     "inventory_days": [
+      null,
+      null,
+      35
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "10 listed companies; FinLit covers 1, worth ₹0.19 lakh Cr. Castrol India's revenue rose 27% in Jul–Sep 2026, but profit fell 23% as raw material costs and the rupee hurt margins. The median stock trades at 18.8× earnings and is up 5% in a year.",
+     "text": "Companies 10 1 with full data Total market value ₹19,068 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −22.6% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 18.8× Companies with a profit Median 1-year move +4.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 22.6% on revenue up 27.3%: base oil and additive costs rose and the rupee weakened.",
+     "text": "24 Oct Castrol India : revenue ₹1,735 Cr (+27.3%); profit ₹176 Cr (−22.6%). 24 Oct Jan–Sep profit was still 8.6% higher than a year earlier. Nov Diesel use rose 11.7% to 8.51 million tonnes in October 2026. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that blend and sell engine oils and industrial lubricants for vehicles and machines.",
+     "text": "Castrol India, majority owned by BP, sells engine oils for cars, bikes, trucks and tractors through workshops and shops, and industrial oils to factories. It blends base oil i with additives. Its financial year runs January–December. FinLit lists 10 companies here; only Castrol has full data. Gulf Oil Lubricants has no sub-industry in FinLit. Who does what Company What it does Castrol India Engine and industrial oils (BP group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Castrol India is the only company here with FinLit data, so the table below sets out its quarter, with Gulf Oil, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Engine and industrial oils Castrol India ₹0.19 lakh Cr +27.3% ₹176 Cr −22.6% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Castrol India, Jul–Sep 2026, and Gulf Oil Measure or company Jul–Sep 2026 Change Notes Reported Revenue from operations ₹1,735 Cr +27.3% ₹1,363 Cr a year earlier 24 Oct Profit ₹176 Cr −22.6% ₹228 Cr a year earlier 24 Oct Profit, Jan–Sep — +8.6% Year so far 24 Oct Profit, Apr–Jun ₹348 Cr +43% The quarter before Aug Gulf Oil Lubricants Revenue +45.7% (FinLit) ₹115 Cr, +34.9% (FinLit) Lubricants and batteries; no sub-industry in FinLit FinLit Sources: Castrol India results, 24 Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Diesel use rose 11.7% in October 2026, a sign of busy trucks and machines.",
+     "text": "Measure Latest Period What it tells you Diesel consumption 8.51 million t (+11.7%) Oct 2026 Truck and machine use Petrol consumption +3.1% Oct 2026 Car and bike use Petroleum products consumption about 20 million t (+2.6%) Oct 2026 Fuel demand Castrol revenue ₹1,735 Cr (+27.3%) Jul–Sep 2026 Volumes and prices Castrol profit ₹176 Cr (−22.6%) Jul–Sep 2026 Cost squeeze Sources: PPAC , October 2026; Castrol India."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Lubricant makers earn a brand premium over base oil i and additive costs; they raise prices after costs rise, so margins dip in between. Operating margin was 15.1% against 23.7%.",
+     "text": "Base oil i . The main cost; follows crude and the rupee. Brand. Mechanics and shops recommend trusted names. Price rises. Come after cost rises, with a lag. Mix. Premium car and bike oils earn more."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a lubricant company",
+     "lead": "Read volumes, gross margin and price increases first; base oil costs swing margins.",
+     "text": "Check What it tells you Volumes Demand Gross margin Cost pass-through Price increases Pricing power Premium share Mix Dividends Cash returns Median P/E here is 18.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 5.2% below its high and moved +2.3% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −5.2% Latest price Median 3-month move +2.3% Weekly closes Value-weighted 3 months +2.3% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will price rises restore margins? Castrol's profit fell 22.6% in Jul–Sep 2026 as costs rose faster than prices.",
+     "text": "Supporting Pressuring Revenue +27.3% Raw material inflation Diesel use +11.7% Weaker rupee Jan–Sep profit +8.6% Electric vehicles need less oil What would answer it: margins and price increases in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 27.3% and net profit fell 22.6%. Profit grew at 0 of 1; the median company's sales grew 27.3%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +27.3% ₹1,735 Cr combined Operating profit −18.8% Margin 15.1% (was 23.7%) Net profit −22.6% ₹176 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Castrol India ₹1,735 Cr +27.3% −18.8% 15.1% ₹176 Cr −22.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Castrol India is the largest at ₹19,068 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Castrol India Engine and industrial oils (BP group) 19,068 18.8× 53.0% +27.3% +4.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 10.4% (+0.14 pts in a year) and domestic institutions 13.3% (−1.63 pts); promoters hold 51.0%.",
+     "text": "Foreign institutions 10.4% +0.14 pts in a year Domestic institutions 13.3% −1.63 pts in a year Promoters 51.0% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Castrol India 51.00% 0.00 pts 10.42% +0.14 pts 13.32% −1.63 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Fuel supply, emission norms and trade rules shape lubricant demand and costs.",
+     "text": "Rule What it does Source Fuel supply Oil imports and supply. Ministry of Petroleum Data Monthly fuel consumption. PPAC Standards Lubricant standards. BIS Trade Base oil imports. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Base oil costs, the rupee and electric vehicles would show first.",
+     "text": "Risk The number that would show it early Base oil prices Margins Rupee Import costs Electric vehicles Long-term demand Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 10 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Castrol India do in Jul–Sep 2026? Revenue +27.3% to ₹1,735 Cr; profit −22.6% to ₹176 Cr. Why did profit fall? Raw material costs rose and the rupee weakened faster than prices could be raised. Why is Castrol's quarter called Q3? Its financial year runs January–December."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : consumption, October 2026 Ministry of Petroleum Castrol India, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +27.3%, profit −22.6%. Source: FinLit. Castrol. Revenue +27.3%, profit −22.6%. Source: Castrol India. Diesel. +11.7% in October. Source: PPAC. Year so far. Jan–Sep profit +8.6%. Source: Castrol India. Valuation. Median P/E 18.8×; median one-year return +4.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +27.3%, operating profit −18.8%, net profit −22.6% on a year earlier, across 1 companies; operating margin 15.1% against 23.7%.",
+     "text": "Revenue ₹1,735 Cr +27.3% YoY Operating profit ₹262 Cr −18.8% YoY Operating margin 15.1% was 23.7% Net profit ₹176 Cr −22.6% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −7.3% and operating profit −47.0%. FinLit quarterly results data. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 18.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Castrol India 19,068 18.8× 9.95× 12.5× 53.0% 69.9% 0.00 23.6% 13.8% +4.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹5,722 Cr of annual revenue. Castrol India sells the most (100%).",
+     "text": "Castrol competes with Gulf Oil, Shell, Valvoline, and the lubricant brands of Indian Oil (Servo), HPCL and BPCL. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Castrol India 5,722 100.0% 950 16.6% 69.9% 13.8% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 23%: vehicle use, base oil costs, the rupee and pricing drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Vehicles Kilometres driven Diesel +11.7% Base oil i Crude-linked Higher Rupee Import costs Weaker Pricing Price rises Lag costs"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Castrol gave no numeric guidance; its Jan–Sep profit was up 8.6%.",
+     "text": "Company What management said When Castrol India Jan–Sep profit +8.6%; Jul–Sep hurt by raw material costs and currency. Results, 24 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 18.8×, median P/B 9.95×, median EV/EBITDA 12.5×. Lowest P/B: Castrol India (9.95×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Castrol India 18.8× 9.95× 12.5× 5.97% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 10.4% (+0.14 pts in a year) and domestic institutions 13.3% (−1.63 pts); promoters hold 51.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Castrol India 51.00% 0.00 pts 10.42% +0.14 pts 13.32% −1.63 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Castrol India holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Castrol India 19,068 100.0% ₹5,722 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +2.3%; over a year +4.6%, against +4.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Castrol India +0.5% +2.3% +4.6% −5.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Castrol India ₹19,068 Cr Engine and industrial oils (BP group) Jul–Sep 2026: revenue ₹1,735 Cr ( +27.3% ), operating profit ₹262 Cr ( −18.8% ), net profit ₹176 Cr ( −22.6% ). P/E 18.8×, ROE 53.0%, debt/equity 0.00, 1 year +4.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Base oil costs, the rupee and electric vehicles would show first.",
+     "text": "Risk Most exposed Why Base oil prices Companies here Margins Rupee Companies here Import costs Electric vehicles Companies here Long-term demand Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand is steady; margins depend on costs and pricing.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Automotive oils Vehicle use Electric vehicles Volumes Industrial oils Factories Competition Margins Costs Base oil Rupee Gross margin Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Castrol's Oct–Dec and full-year results in February 2027; PPAC's November data in mid-December.",
+     "text": "Mid-Dec 2026 November fuel consumption · PPAC Fuel demand. Feb 2027 Castrol Oct–Dec and full-year results · Castrol India Final dividend. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Castrol India do in Jul–Sep 2026? Revenue +27.3% to ₹1,735 Cr; profit −22.6% to ₹176 Cr. Why did profit fall? Raw material costs rose and the rupee weakened faster than prices could be raised. Why is Castrol's quarter called Q3? Its financial year runs January–December."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Base oil The refined oil that makes up most of a lubricant; additives are blended in. Its price follows crude oil and the rupee."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 10 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : consumption, October 2026 Ministry of Petroleum Castrol India, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   },
+   "brent_d": {
+    "label": "Brent crude, daily",
+    "unit": "US$/bbl",
+    "source": "U.S. EIA",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+    "latest": {
+     "date": "2026-12-15",
+     "value": 83.33
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 61.35
+    },
+    "change_pct": 35.8,
+    "why": "input: crude oil is the refiners' raw material"
+   }
+  },
+  "inputs": [
+   "brent_d"
+  ],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "refreshed": {
+  "statements": "2026-12-23T12:37:04+00:00",
+  "macro": "2026-12-23T08:04:29+00:00",
+  "schemes": "2026-12-23T08:04:29+00:00",
+  "ownership": "2026-12-23T08:22:57+00:00"
+ }
+}

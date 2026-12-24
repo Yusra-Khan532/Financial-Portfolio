@@ -26,7 +26,7 @@ vi.mock("../../lib/mfScoreUp", async (orig) => ({ ...(await orig<typeof import("
   useScoreHistory: () => ({ data: S.hist ?? undefined, isLoading: false }) }));
 vi.mock("../../lib/mfSimilar", async (orig) => ({ ...(await orig<typeof import("../../lib/mfSimilar")>()),
   useSimilar: () => ({ data: { same: [], diff: [], basis: null, truncated: false }, loading: false, failed: false, retry: () => {} }) }));
-vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p>, AumAlert: () => null }));
+vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p>, AumAlert: () => null, useAumWatch: () => ({ isPending: false }) }));
 vi.mock("../ScoreAlertButton", () => ({ ScoreAlertButton: () => <button type="button">Follow this score</button> }));
 vi.mock("../../lib/fundWishlist", () => ({ WISH_MAX: 50, useFundWishlist: () => ({ has: () => false, toggle: () => "sign-in" }) }));
 vi.mock("../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../lib/auth")>()),
@@ -152,8 +152,9 @@ describe("task #751 A3: the questions block sits at the foot of the page", () =>
     set({ score: GOLD, hist: HIST });
     const { container } = draw();
     const blk = container.querySelector(".msr-faqblk") as HTMLElement;
-    const sum = blk.querySelector("summary") as HTMLElement;
+    const sum = blk.querySelector("button.pfq-tog") as HTMLElement;   // task #671: the line is a button beside its link, not a <summary>
     fireEvent.click(sum);
+    expect(sum.getAttribute("aria-expanded")).toBe("true");
     expect(blk.textContent!.length).toBeGreaterThan(40);
     expect(blk.textContent).not.toMatch(ADVICE);
   });
