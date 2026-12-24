@@ -253,6 +253,22 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
     assert errors_with(d, "rules")
 
 
+
+def test_a_source_or_link_on_a_closed_site_fails():
+    """NSE, BSE, CRISIL and NITI Aayog refuse automated clients (finlit-platform/CLAUDE.md): no document rests on them (24 Dec 2026)."""
+    for url in ("https://nsearchives.nseindia.com/content/circulars/FA1.pdf", "https://www.nseindia.com/static/x", "https://www.bseindia.com/a",
+                "https://www.crisil.com/b", "https://niti.gov.in/c"):
+        d = good()
+        d["sources"][0]["url"] = url
+        assert errors_with(d, "closed_site"), url
+    d = good()
+    for url in ("https://www.sebi.gov.in/legal/circulars/x.html", "https://egazette.gov.in/a?ref=nseindia.com/x",
+                "https://www.sebi.gov.in/nseindia.com-order.html"):  # matched by host only: a page that names an exchange is not failed
+        d = good()
+        d["sources"][0]["url"] = url
+        assert not errors_with(d, "closed_site"), url
+
+
 def test_an_empty_announced_list_is_stated_on_the_page():
     d = good()
     d["announced_changes"] = []
