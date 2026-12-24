@@ -85,7 +85,35 @@ export const isCite = (bracketed: string): boolean => CITE_LIKE.test(bracketed);
 export type BoldMode = "lead" | "point" | "plain" | "all";   // "all": the answer's own bold and every figure (the FinLit Prism summary, as before)
 type Bold = { mode: BoldMode; figs: number; start: boolean };
 
+/** The qualitative shape (B7's no-key answers and the Glossary meaning lines, 24 Dec 2026; D7 READABLE of the owner's M9/M10 run): FinLit's own
+ *  round-bracket source, "(FinLit Learn: <doc> › <section> › <question> · 24 Dec 2026, finlitventures.com/learn/…)" or "(FinLit Glossary: <term>,
+ *  finlitventures.com/glossary#…)", about 190 characters drawn as body text. It is drawn as the muted source chip "FinLit Learn · <doc> · <date>"
+ *  (or "FinLit Glossary · <term>") that opens the page; the text itself is unchanged, so the graders and the sources read it as before. */
+const ROUND = /\s*\((FinLit (?:Learn|Glossary)): ((?:[^()\n]|\([^()\n]{0,40}\)){1,260}?), ((?:www\.)?finlitventures\.com\/[^\s()]{0,300})\)/g;
+export function roundCite(kind: string, middle: string, address: string): { label: string; href: string } {
+  const href = "/" + address.replace(/^(?:www\.)?finlitventures\.com\//, "");
+  if (kind === "FinLit Glossary") return { label: `FinLit Glossary · ${middle.trim()}`, href };
+  const dot = middle.lastIndexOf(" · "), date = dot >= 0 ? middle.slice(dot + 3).trim() : "";
+  const doc = (dot >= 0 ? middle.slice(0, dot) : middle).split(/\s+(?:›|>)\s+/)[0].trim();
+  return { label: ["FinLit Learn", doc, date].filter(Boolean).join(" · "), href };
+}
+
 function inline(text: string, key: string, mode: BoldMode = "plain"): ReactNode[] {
+  if (text.includes("(FinLit ")) {
+    const parts: ReactNode[] = [];
+    let last = 0, r = 0;
+    for (const m of text.matchAll(ROUND)) {
+      const at = m.index ?? 0, c = roundCite(m[1], m[2], m[3]);
+      parts.push(...inlinePlain(text.slice(last, at), `${key}r${r}`, mode));
+      parts.push(<a key={`${key}rc${r}`} className="aif-a-cite aif-a-link" href={c.href} title={c.label}>{c.label}</a>);
+      last = at + m[0].length; r++;
+    }
+    if (r) { parts.push(...inlinePlain(text.slice(last), `${key}r${r}`, mode)); return parts; }
+  }
+  return inlinePlain(text, key, mode);
+}
+
+function inlinePlain(text: string, key: string, mode: BoldMode = "plain"): ReactNode[] {
   const out: ReactNode[] = [], st: Bold = { mode, figs: 0, start: true };
   let last = 0, n = 0;
   for (const m of text.matchAll(LINK)) {
