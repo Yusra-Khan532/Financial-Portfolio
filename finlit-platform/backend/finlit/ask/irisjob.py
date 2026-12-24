@@ -346,6 +346,10 @@ async def public(pool) -> Dict[str, Any]:
         return out
     for a in answers + (prior or []):
         a["checks"] = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
+    from .service import glossary_term_of
+    if any(glossary_term_of(a["checks"]) for a in answers + (prior or [])):
+        from . import companies
+        await companies.ensure(pool)        # a regrade judges a Glossary definition with the company list loaded (B3's read of #2540)
     b = irischeck.breakdown(answers, engine=r["engine"], prior=prior, prior_run=prior_id)
     out["run"] = {"id": r["id"], "by": "job" if r["started_by"] == STARTED_BY else "Console", "style": r["style"], "engine": r["engine"],
                   "model": r["model"], "startedAt": r["started_at"], "finishedAt": r["finished_at"], "asked": r["done"], "of": r["questions"],

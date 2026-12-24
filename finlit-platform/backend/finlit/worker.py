@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import itertools
 import json
 import logging
 import os
@@ -500,6 +501,77 @@ QUOTES_SLICE = 240           # companies priced, then followed up (live scores, 
 # 20 s plus back-off, with the account's call pacing shared with the Prism price-history lane) and a company that never answers inside a slice.
 QUOTES_DHAN_S = 90             # the Dhan batch phase; slower than this, the run goes on with FinEdge as for a Dhan error
 QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower one is left for a later run (the cursor comes back to it)
+# 24 Dec 2026 (the coordinator, member-visible: prices stood at 10:31 IST for hours with the market open while the price jobs said "ok"): a quote
+# run that reached at least QUOTES_SILENT_MIN companies with a stored summary and a price, in market hours, and changed none of them stored nothing
+# newer (the provider answering with the prices held, or every fallback older than the price held): it is recorded as a failure, never a silent ok.
+QUOTES_SILENT_MIN = 200
+QUOTES_LAST: Dict[str, Any] = {}       # the last run's counts (reached, priced, updated, total), read by the command to give its verdict
+
+
+def _now_utc() -> "datetime":
+    from datetime import datetime as _dt, timezone as _tz
+    return _dt.now(_tz.utc)
+
+
+QUOTES_VERDICT_FROM = (9, 45)   # no verdict in the first 30 minutes after the 09:15 open (the provider's first ticks come in over that time)
+
+
+def _trade_day(as_of: Any) -> Optional[str]:
+    """The Indian trading day (ISO date) of a quote's trade time; a time with no offset is Indian time; None when it cannot be read. Pure."""
+    if not as_of:
+        return None
+    try:
+        from datetime import datetime as _dt
+        from .jobs.schedule import IST
+        t = _dt.fromisoformat(str(as_of).replace("Z", "+00:00"))
+        t = t.replace(tzinfo=IST) if t.tzinfo is None else t.astimezone(IST)
+        return t.date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def quotes_verdict(stats: Dict[str, Any], now: "datetime") -> Optional[str]:
+    """The failure line of a quote run that stored nothing newer while the exchange was trading, or None. Pure: tested.
+    It fires only when all hold: a weekday in market hours from QUOTES_VERDICT_FROM (30 minutes after the open); QUOTES_SILENT_MIN or more companies
+    priced and none changed; and most of those quotes carry a trade time from TODAY (the exchange traded today). On an exchange holiday, a
+    market-wide halt or before the first ticks the quotes carry an older trade time, so it never fires there (no holiday is guessed: the
+    quotes' own trade times say whether the exchange traded). Such a run gets a plain note instead (quotes_note)."""
+    from datetime import time as _time
+    from .jobs.schedule import ist, market_open
+    priced, updated = int(stats.get("priced") or 0), int(stats.get("updated") or 0)
+    if priced < QUOTES_SILENT_MIN or updated or not market_open(now):
+        return None
+    i = ist(now)
+    if i.time() < _time(*QUOTES_VERDICT_FROM):
+        return None
+    today = int((stats.get("tradeDays") or {}).get(i.date().isoformat(), 0))
+    if today * 2 < priced:
+        return None
+    return (f"failed: stored nothing newer: {priced} companies had a stored price and a quote traded today ({today}) in market hours, and none of "
+            f"the {int(stats.get('reached') or 0)} reached changed (a write skipped, or the price compared from the wrong field)")
+
+
+def quotes_note(stats: Dict[str, Any], now: "datetime") -> Optional[str]:
+    """A plain line (not a failure) when a market-hours run changed nothing and its quotes carry no trade time from today: an exchange holiday,
+    a halt, or a provider answering with an older session's prices. Pure: tested."""
+    from .jobs.schedule import ist, market_open
+    priced, updated = int(stats.get("priced") or 0), int(stats.get("updated") or 0)
+    if priced < QUOTES_SILENT_MIN or updated or not market_open(now) or quotes_verdict(stats, now):
+        return None
+    days = stats.get("tradeDays") or {}
+    newest = max(days) if days else "none"
+    return (f"note: {priced} companies priced in market hours, none changed, newest trade day in the quotes {newest} "
+            f"(today {ist(now).date().isoformat()}): an exchange holiday, a halt, or the provider's prices are from an older session")
+
+
+def listing_verdict(res: Any) -> Optional[str]:
+    """The failure line of a listing refresh that stored nothing (the provider's market-wide list refused as too short), or None. Pure: tested."""
+    if isinstance(res, dict) and res.get("refused"):
+        return (f"failed: listing refused: the provider sent {res.get('quotes')} quotes for {res.get('listed')} listed companies; "
+                "nothing stored, the last good rows are kept")
+    return None
+
+
 QUOTES_PROGRESS_S = 60         # a progress line this often in a scheduled run, so the supervisor's hang check (it reads the log) sees it working
 
 
@@ -562,6 +634,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             start_at = 0
         items = items[start_at:] + items[:start_at]
     updated = 0
+    priced_n = 0                 # companies with a stored summary and a usable price this run (QUOTES_LAST, quotes_verdict)
+    trade_days: Dict[str, int] = {}    # the trading day of each such quote's trade time (quotes_verdict: did the exchange trade today?)
     touched: List[Tuple[str, str]] = []
     live_scores: List[dict] = []
     batch: Dict[str, dict] = {}
@@ -630,6 +704,11 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 return
         if not live.get("price"):
             return
+        nonlocal priced_n
+        priced_n += 1
+        d = _trade_day(live.get("asOf"))
+        if d:
+            trade_days[d] = trade_days.get(d, 0) + 1
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
@@ -719,6 +798,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             pass
         if reached < len(items):
             log.info("quotes: reached %d of %d companies in this run; the next run starts with the rest", reached, len(items))
+    QUOTES_LAST.clear()
+    QUOTES_LAST.update(reached=reached, priced=priced_n, updated=updated, total=len(items), tradeDays=dict(trade_days))
     say(f"done in {time.monotonic() - started:.0f} s: {updated} updated, {reached} of {len(items)} companies reached"
         + (f", {slow} too slow (a later run)" if slow else "") + "; phases " + ", ".join(f"{k} {v:.1f} s" for k, v in phase.items()))
     return updated
@@ -965,6 +1046,18 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     STEPPED_ASIDE.update(seconds=0.0, times=0)
+    gap_rows = await _learn_gap(store, statement, limit, pending)
+    gap = [s for s, _ in gap_rows]
+    if gap:
+        # the cited companies pending_symbols put first stay first ("before everything else"); the gap set's share comes right after them
+        lead = len(list(itertools.takewhile(set(first).__contains__, pending)))
+        pending = pending[:lead] + gap[:LEARN_GAP_PER_RUN] + pending[lead:] + gap[LEARN_GAP_PER_RUN:]
+        log.info("ingest-all: Learn gap set: %d companies with no stored report (%d named by a deep report, %d of Full-report groups, %d of A3-extra "
+                 "groups); the first %d go first this run", len(gap), sum(1 for _, k in gap_rows if k == "named"),
+                 sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
+                 min(len(gap), LEARN_GAP_PER_RUN))
+    gap_set = set(gap)
+    gap_out: Dict[str, List[str]] = {"ok": [], "notHeld": [], "failed": []}
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -989,6 +1082,8 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
+            if r.get("symbol") in gap_set:
+                gap_out[learn_gap_outcome(r)].append(r["symbol"])
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls, %d throttled, pace %.1f s, stood aside for visitors %.0f s in %d waits)",
                  tried, len(pending), done, client.calls, getattr(client, "throttled", 0), getattr(client, "pace", 0.0) or 0.0,
@@ -998,6 +1093,13 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     fin_after = await _count(store, "financials_missing", statement, limit)
     out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
            "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
+    if gap:
+        out["learnGap"] = {"queued": len(gap), **{k: len(v) for k, v in gap_out.items()}, "notHeldSymbols": gap_out["notHeld"]}
+        if gap_out["notHeld"]:
+            # for the gap notes (the coordinator, 22 Dec 2026): "not held: the provider has no figures for this BSE-only company"
+            log.warning("ingest-all: Learn gap set, not held (the provider has no figures for these BSE-only companies): %s", ", ".join(gap_out["notHeld"]))
+        if gap_out["failed"]:
+            log.warning("ingest-all: Learn gap set, not loaded this run (asked again after %d h): %s", Store.LEARN_GAP_RETRY_H, ", ".join(gap_out["failed"]))
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -1005,6 +1107,38 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
         log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
     return out
+
+
+# 22 Dec 2026 (the coordinator): the Learn gap set (Store.learn_gap_symbols, at most LEARN_GAP_LIMIT) gets the first LEARN_GAP_PER_RUN places of each
+# night's run, ahead of the top set (24 Dec 2026, the coordinator: right after the cited companies, which go before everything else). Strictly after the top set it would never start: the top set alone is more than a night's budget (ranks 1-500
+# were a median 46 h old on 21 Dec), so the run never reaches its end. The rest of the gap set follows the top set; the run's length and budget are
+# unchanged, the share only decides which companies the same budget loads first. 300 companies at 100 a night: three nights.
+LEARN_GAP_PER_RUN = int(os.environ.get("LEARN_GAP_PER_RUN") or 100)
+
+
+def learn_gap_outcome(r: dict) -> str:
+    """Which list a gap company's result goes to: "ok" (loaded, warnings included), "notHeld" (a numeric BSE-only code the provider refused or
+    has no figures for: the gap notes say "not held: the provider has no figures for this BSE-only company") or "failed" (anything else: asked
+    again after Store.LEARN_GAP_RETRY_H). Pure."""
+    if r.get("status") in ("ok", "warnings"):
+        return "ok"
+    if str(r.get("symbol") or "").isdigit() and r.get("status") in ("rejected", "failed"):
+        return "notHeld"
+    return "failed"
+
+
+async def _learn_gap(store, statement: str, limit: Optional[int], pending: List[str]) -> List[Tuple[str, str]]:
+    """The Learn gap set not already pending, as [(symbol, kind)] in load order; [] when the store cannot give it or there is no top-set limit.
+    Never raises."""
+    get = getattr(store, "learn_gap_symbols", None)
+    if get is None or limit is None:
+        return []
+    try:
+        have = set(pending)
+        return [(s, k) for s, k in await get(statement, limit) if s not in have]
+    except Exception:   # noqa: BLE001 - the gap set never stops the night's load
+        log.warning("ingest-all: Learn gap set not read", exc_info=True)
+        return []
 
 
 async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
@@ -1108,39 +1242,10 @@ async def score_all(client: FinEdgeClient, store: Store, limit: int = 1500, days
 
 
 async def results_candidates(store: Store, today: Optional[date] = None, max_age_days: int = 4, with_dates: bool = False) -> List:
-    """Companies that have declared quarterly results (a filing, or a board-meeting date that has passed) within the last `max_age_days`
-    and whose stored report is still on an older quarter: biggest first. Only companies the site keeps in full (the top INGEST_LIMIT
-    set, or any with a stored report) are returned. With `with_dates`, (symbol, declaration date) pairs."""
+    """Companies that have declared quarterly results within the last `max_age_days` and whose stored report is still on an older quarter (the
+    results job's own work). The rule lives in results.candidates (24 Dec 2026), so the supervisor's work probe reads exactly the same rule."""
     from . import results
-    today = today or results.today_ist()
-    decls = await results.get_declarations(store, force=True)
-    recent: Dict[str, date] = {}
-    for qk, by_sym in decls.items():
-        for sym, d in by_sym.items():
-            if d.date <= today and (today - d.date).days <= max_age_days:
-                recent[sym] = max(d.date, recent.get(sym, d.date))
-    if not recent:
-        return []
-    async with store.pool.acquire() as conn:
-        rows = await conn.fetch(
-            f"WITH ranked AS ({store.RANKED}) "  # nosec B608 - fixed SQL
-            "SELECT x.symbol, r.rn, (SELECT s.metrics->>'q_period_end' FROM scores s WHERE s.symbol = x.symbol AND s.model = 'v1' ORDER BY (s.statement = 'consolidated') DESC, s.updated_at DESC LIMIT 1) AS qpe, "
-            "EXISTS (SELECT 1 FROM snapshots n WHERE n.symbol = x.symbol) AS held "
-            "FROM unnest($1::text[]) AS x(symbol) LEFT JOIN ranked r ON r.symbol = x.symbol", sorted(recent))
-    out = []
-    for r in rows:
-        d = recent[r["symbol"]]
-        e = results.quarter_end_before(d)
-        try:
-            have = results.ymd_to_date(float(r["qpe"])) if r["qpe"] else None
-        except ValueError:
-            have = None
-        if have is not None and have >= e - timedelta(days=10):
-            continue                                  # the stored report already holds this quarter
-        rn = int(r["rn"]) if r["rn"] is not None else 10 ** 9
-        if r["held"] or rn <= (int(os.getenv("INGEST_LIMIT") or 0) or 100000):
-            out.append((rn, r["symbol"]))
-    return [(sym, recent[sym]) if with_dates else sym for _, sym in sorted(out)]
+    return await results.candidates(store, today=today, max_age_days=max_age_days, with_dates=with_dates, refresh=True)
 
 
 RESULTS_BATCH = 3            # companies rebuilt at a time (the time budget, the stop request and the progress note are looked at between batches)
@@ -1472,11 +1577,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--final", action="store_true", help="with --all-tiers or --tier: the last export (final: true); a tier with anything pending is refused")
     p_fx.add_argument("--dry-run", action="store_true", help="print each tier's pending counts and what the export would be; writes nothing")
     p_aa = sub.add_parser("finedge-ask-again", help="put chosen FinEdge requests back to pending, asked once and first by the capture job at its normal pace (no call here)")
-    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all"])
+    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all", "symbols"])
     g_aa = p_aa.add_mutually_exclusive_group(required=True)
     g_aa.add_argument("--dry-run", action="store_true", help="counts only; nothing is changed")
     g_aa.add_argument("--apply", action="store_true", help="put them back to pending")
     p_aa.add_argument("--again", action="store_true", help="also those this command already put back once")
+    p_aa.add_argument("--symbols", default="", help="with the set 'symbols': comma-separated NSE symbols or BSE codes (at most 50)")
+    p_aa.add_argument("--endpoint", default="", help="with the set 'symbols': the requests' endpoint, a LIKE pattern such as 'shareholdings:%%'")
     sub.add_parser("finedge-key-check", help="ONE call to FinEdge: is the key still accepted? Prints the HTTP status, never the key")
     p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
     p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
@@ -1582,6 +1689,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    sub.add_parser("index-history", help="#899 CMD-10: each index's long price history from the capture's stored answers into index_levels (finlit/index_history.py); database only")
     p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
                           "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
     p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
@@ -1873,6 +1981,18 @@ def resident(args: argparse.Namespace) -> Optional[str]:
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cmd == "finedge-ask-again":   # 24 Dec 2026 (for #899): the named set needs its choice, and the choice only goes with it
+        named, chose = "symbols" in args.sets, bool(args.symbols.strip() or args.endpoint.strip())
+        if named and not (args.symbols.strip() and args.endpoint.strip()):
+            parser.error("finedge-ask-again symbols needs --symbols and --endpoint")
+        if chose and not named:
+            parser.error("--symbols and --endpoint go only with the set 'symbols'")
+        if named:
+            from .finedge_ask_again import named_rows
+            try:
+                named_rows(args.symbols.split(","), args.endpoint, date.today())
+            except ValueError as exc:
+                parser.error(f"finedge-ask-again symbols: {exc}")
     label = resident(args)
     if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
         from . import memtrim
@@ -3155,6 +3275,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
+        if args.cmd == "index-history":
+            from .index_history import load_from_capture
+            from .mf import record_run
+            try:
+                res = await load_from_capture(store)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
         if args.cmd == "results-reader":
             from .mf import record_run
             from .resultsread import store as rstore
@@ -3302,8 +3433,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print("report pdfs: nothing queued")
             return 1 if any(d.get("error") for d in res["done"]) else 0
         if args.cmd == "finedge-ask-again":
-            from .finedge_ask_again import SETS, ask_again, lines as ask_lines
-            res = await ask_again(store, SETS if "all" in args.sets else args.sets, apply=args.apply, again=args.again)
+            from .finedge_ask_again import NAMED, SETS, ask_again, lines as ask_lines
+            names = [x for x in args.symbols.split(",") if x.strip()]
+            res = await ask_again(store, (*(SETS if "all" in args.sets else [s for s in args.sets if s != NAMED]), *([NAMED] if NAMED in args.sets else [])),
+                                  apply=args.apply, again=args.again, symbols=names, endpoint=args.endpoint)
             for text in ask_lines(res, args.apply):
                 print(text)
             return 0
@@ -3442,7 +3575,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .dhan import DhanClient     # imported here: without it Python treats DhanClient as a local of main() and this command crashed with UnboundLocalError
                 from .screener.listing import refresh_listing
                 async with DhanClient(settings, store.redis) as dc:
-                    print(await refresh_listing(client, store, force=args.force, dhan_client=dc))
+                    res = await refresh_listing(client, store, force=args.force, dhan_client=dc)
+                print(res)
+                bad = listing_verdict(res)      # 24 Dec 2026: a refused list stored nothing: a failure the jobs page shows, not a silent ok
+                if bad:
+                    print(bad)
+                    return 1
             elif args.cmd == "fill-mf-returns":
                 from . import mf_fill
                 from .mf import record_run as mf_record
@@ -3559,6 +3697,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .dhan import DhanClient
                 async with DhanClient(settings, store.redis) as dc:
                     print(await refresh_quotes(client, store, dhan_client=dc, budget_s=args.max_minutes * 60), "quotes updated")
+                bad = quotes_verdict(QUOTES_LAST, _now_utc())     # 24 Dec 2026: nothing newer in market hours is a failure the jobs page shows
+                note = quotes_note(QUOTES_LAST, _now_utc())
+                if note:
+                    print(note)
+                if bad:
+                    print(bad)
+                    return 1
             elif args.cmd == "audit-integrity":
                 from . import integrity
                 from .sysctl import loads_enabled

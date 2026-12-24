@@ -293,7 +293,25 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
                 and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
+        rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+# OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
+# the Emergency Services sector (112 and 108 ambulances): the open search ranked it first on "emergency" and the word gate kept it ("funded"
+# carries "fund"). The hand-read answers held the same pattern for TRD-21 (risk per trade: a minerals-trading report), BNK-16 (deposit
+# insurance: the Banks report), PFT-10 (term cover: Life Insurance) and PRT-10 (a portfolio's XIRR: Insurance). A question about the member's
+# own money (my, I, should I) that names no company, industry, sector or listed share is not answered by an industry report's pieces.
+_MY = re.compile(r"\b(?:my|mine|i|i'm|i've|me|myself)\b", re.I)
+_INDUSTRY_WORDS = re.compile(r"\b(?:compan(?:y|ies|y's)|industr\w*|sectors?|listed|stocks?|shares?|firms?|makers?|insurers|lenders|banks|"
+                             r"producers|manufacturers|players|peers)\b", re.I)
+
+
+def my_money(question: str) -> bool:
+    """A question about the member's own money (my, I, should I ...) that names no company, industry, sector or listed share. Pure: tested."""
+    q = question or ""
+    return bool(_MY.search(q)) and not _INDUSTRY_WORDS.search(q)
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
@@ -420,13 +438,21 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
             # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
             # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
             # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            # OWN-AI (the coordinator, 24 Dec 2026, AI-CONTENT's finding, h2h M6-28): a Learn FAQ written for this very question (written_for:
+            # its heading is the question, word for word), found by the open search, leads the sections whatever picked them: "Which companies
+            # in the paints industry gained or lost market share ...?" read the paints report's "Scale and peers" lead while B89's answer,
+            # returned first, never reached the reply. Only the written-for pieces join the sections then; the rest stay out, as before.
             first = []
-            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+            by_word = got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"])
+            if got:
                 for n2, a2, t2 in reads:
                     e2 = _env(t2)
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
-                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        plain = plain_pieces(d2["learn"])
+                        mine = [x for x in plain if written_for(x, question)]      # none when no question is given
+                        if mine or by_word:
+                            first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
                             used.append((n2, a2))
                         break
@@ -515,8 +541,9 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
     if not q:
         return False
     for line in lines:
-        # up to the cite's " · <date>" (a question may hold brackets: B7's review, 23 Dec 2026); else up to the first "·" or ")"
-        got = re.findall(r"› Questions people ask › (.+?) · \d{1,2} [A-Z][a-z]{2} \d{4}", line or "") or \
+        # up to the cite's " · <date>" (a question may hold brackets: B7's review, 23 Dec 2026); else up to the first "·" or ")". The question
+        # is bounded at 200 characters (OWN-AI's review of #2522): a line with no date after the marker is not scanned to its end at every "·"
+        got = re.findall(r"› Questions people ask › (.{1,200}?) · \d{1,2} [A-Z][a-z]{2} \d{4}", line or "") or \
             re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or "")
         if any(norm(g) == q for g in got):
             return True
@@ -3502,8 +3529,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
-            gap = unheld(question, lines)
-            kept = None if faq_answers(question, lines) else not_kept(question)
+            written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
+            gap = None if written else unheld(question, lines)
+            kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]

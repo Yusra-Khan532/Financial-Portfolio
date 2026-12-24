@@ -127,7 +127,9 @@ class Report:
 
 # ------------------------------------------------------------------------------------------------------------------------------ small parts
 def esc(t: Any) -> str:
-    return html.escape(str(t), quote=False)
+    """Text as HTML, escaped once: a name that arrives already escaped ("Mangalore Refinery &amp; Petrochemicals") is read back first, so
+    the page never shows "&amp;" (AI-CONTENT, 24 Dec 2026: the refineries report showed "&amp;amp;")."""
+    return html.escape(html.unescape(str(t)), quote=False)
 
 
 def link(sym: str, name: str) -> str:
@@ -885,6 +887,20 @@ def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted:
     return out
 
 
+_ONE = re.compile(r'(?<![\d,.₹])(<span class="lv" data-lv="([^"]+)">1</span>|1)(\s+)(listed\s+|other\s+)?companies(\'|’)?(?![\w-])')
+
+
+def _agree(h: str) -> str:
+    """A count of one takes the singular: "the 1 companies with five quarters" read on report 235, where one company had five quarters of
+    results (#862, 24 Dec 2026). A live count of one is written fixed, so the night's fill can never print "2 company"; the group's own count
+    keeps its live mark (task #834's rule), since a one-company group that gains a listing is a new classification and its report is planned
+    again."""
+    def one(m: "re.Match[str]") -> str:
+        num = m.group(1) if (m.group(2) or "").startswith("a:companies:") else "1"
+        return f"{num}{m.group(3)}{m.group(4) or ''}company" + ("’s" if m.group(5) else "")
+    return _ONE.sub(one, h or "")
+
+
 def tree_path(doc_id: Optional[str]) -> Optional[str]:
     """The Learn address (tree slug) of a doc, or None for a doc outside the tree. Every deep report's "path" is this address: the page, live
     checks and links open the report there (#862; a hand-built report went to main with "path": null, coordinator 24 Dec 2026)."""
@@ -1055,14 +1071,17 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
 
     sections = []
     for s in rep.sections:
-        lead_html = one(s.lead, split=False)          # the one-line answer stays one paragraph
+        lead_html = _agree(one(s.lead, split=False))          # the one-line answer stays one paragraph
         if lead_html.startswith("<p>") and lead_html.endswith("</p>"):
             lead_html = lead_html[3:-4]
-        body = "".join(b.html if b.slot is None else one(b.slot) for b in s.blocks)
+        body = _agree("".join(b.html if b.slot is None else one(b.slot) for b in s.blocks))
         sections.append({"no": s.no, "key": s.key, "title": s.title, "short": s.short, "access": s.access, "layer": "quarterly",
                          "lead": lead_html, "body_html": body, "blocks": [], "lenses": list(LENSES[s.key]),
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     asp = _slot_aspects(rep, sections, written, held)
+    for a_ in asp.values():
+        if a_.get("evidence"):
+            a_["evidence"] = _agree(a_["evidence"])
     path = tree_path(rep.doc_id) or rep.path          # a doc in the tree always carries its tree address, whatever the skeleton was given
     if not path:
         raise ValueError(f"deep report {rep.doc_id!r} has no path: it is not in the Learn tree and the skeleton was given none")

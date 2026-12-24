@@ -168,3 +168,24 @@ async def test_card_for_answers_m6_25_from_the_ipo_records(cards_on):
 async def test_the_records_not_answering_gives_no_card_never_an_error(cards_on):
     gw = _Gw({"/api/stocks/search-index": {"rows": []}})
     assert await cards.card_for(_Store(), gw, M6_25, ["gold"]) is None
+
+
+def test_an_unclassified_issue_is_placed_by_its_records_basic_industry_through_nses_tree():
+    """24 Dec 2026 (the coordinator, from AI-CONTENT's harness on M6-25): the IPO records name each issue's sector with NSE's basic industry
+    ("Industrial Products", "Heavy Electrical Equipment", "Aerospace & Defense"), and a share listed this year is often not in FinLit's
+    classification yet. Its record's name is placed in NSE's tree (finlit/taxonomy.py) and matched at every level, so "capital goods" finds it;
+    a classified share still goes by its classification, and one placed in no basic industry yet falls back to its record."""
+    items = [_it(11, "ZZ Presses Ltd", "ZZPRESS", "2026-10-01", sector="Industrial Products"),            # not classified yet
+             _it(12, "ZZ Turbines Ltd", None, "2026-07-01", sector="Heavy Electrical Equipment"),          # no NSE symbol on the record
+             _it(13, "ZZ Defence Ltd", "ZZDEF", "2026-06-01", sector="Aerospace & Defense"),
+             _it(14, "ZZ Cables Ltd", "ZZCAB", "2026-05-01", sector="Cables - Electricals"),               # an industry named Industrial Products' basic
+             _it(15, "ZZ Builders Ltd", "ZZBUILD", "2026-04-01", sector="Civil Construction"),             # Construction, not Capital Goods
+             _it(16, "ZZ Half Placed Ltd", "ZZHALF", "2026-03-01", sector="Industrial Products"),          # classified only one level up
+             _it(17, "ZZ Bank Two Ltd", "ZZBANK", "2026-02-01", sector="Industrial Products")]             # NSE says a bank: the record never wins
+    classes = {**CLASSES, "ZZHALF": ("Industrials", None, None, None)}
+    got = [it["name"] for it in IC.picked(items, "Capital Goods", 2026, classes, TODAY)]
+    assert got == ["ZZ Presses Ltd", "ZZ Turbines Ltd", "ZZ Defence Ltd", "ZZ Cables Ltd", "ZZ Half Placed Ltd"]
+    assert [it["name"] for it in IC.picked(items, "Electrical Equipment", 2026, classes, TODAY)] == ["ZZ Turbines Ltd"]
+    assert [it["name"] for it in IC.picked(items, "Construction", 2026, classes, TODAY)] == ["ZZ Builders Ltd"]
+    assert [it["name"] for it in IC.picked(items, "Industrials", 2026, classes, TODAY)] == [
+        "ZZ Presses Ltd", "ZZ Turbines Ltd", "ZZ Defence Ltd", "ZZ Cables Ltd", "ZZ Builders Ltd", "ZZ Half Placed Ltd"]

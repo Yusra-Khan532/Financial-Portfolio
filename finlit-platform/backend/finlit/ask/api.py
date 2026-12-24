@@ -492,8 +492,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
                                    "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                    # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
+                                                 **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back

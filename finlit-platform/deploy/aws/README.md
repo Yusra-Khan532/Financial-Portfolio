@@ -21,6 +21,7 @@ Future changes are made there. To update the server run `deploy.sh`: it pulls `m
 | `docker-compose.aws.yml` | `app`, `jobs`, `db`, `redis`, `caddy`, `backup`, `gatus`; `app-b` only during a deploy |
 | `Caddyfile` | https, compression, cache and security headers, proxy to the app |
 | `backup.sh` | nightly dump with 7-day rotation, and the restore procedure (runs inside the `backup` container) |
+| `web-protect.sh` | `status` (read-only), `apply MB`, `undo`: keeps the website's memory in RAM under server-wide pressure (`memory.low`, runtime only; section "Memory settings") |
 | `backup-offsite.sh` | the dumps copied to another server and checked there; this server then keeps only the newest 2 (`BACKUP_REMOTE`; section below) |
 
 ## Quick start (on a fresh Ubuntu 24.04 server, as `ubuntu`)
@@ -34,7 +35,7 @@ bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh
 Overrides (environment variables for `deploy.sh`): `REPO_URL`, `REPO_BRANCH` (default `main`), `REPO_SUBDIR` (default `finlit-platform`), `FINLIT_HOME` (default `/opt/finlit`), `GIT_TOKEN` (private repository only: read-only deploy token, never printed or stored).
 
 ## Design
-- **Memory (2 GB RAM + 2 GB swap):** Postgres `shared_buffers` 256 MB (container limit 640 MB), Redis `maxmemory` 256 MB with `allkeys-lru` and no persistence (limit 320 MB), app limit 1200 MB, Caddy and backup 128 MB each. Limits are ceilings; swappiness is 10.
+- **Memory (2 GB RAM + 2 GB swap):** Postgres `shared_buffers` 256 MB (container limit 640 MB), Redis `maxmemory` 256 MB with `allkeys-lru` and no persistence (limit 320 MB), the website (`app`) 600 MB plus as much swap (500 MB until 24 Dec 2026), the jobs 800 MB, Caddy and backup 128 MB each. Limits are ceilings; swappiness is 10.
 - **Ports:** only Caddy publishes 80 and 443. `app` (8000), `db` and `redis` are reachable only inside the compose network. The firewall allows 22, 80, 443. (Docker bypasses ufw for published ports, which is why nothing else is published.)
 - **TLS:** `DOMAIN` empty = plain http on the server's address. `DOMAIN=example.com` = automatic https (Let's Encrypt, renewed by Caddy; certificates are kept in the `caddy_data` volume).
 - **Real visitor address:** Caddy overwrites `X-Forwarded-For` with the address it saw; the app has `CLIENT_IP_HEADER=x-forwarded-for` and reads the chain from the right, skipping private (Docker network) addresses, so no `TRUSTED_PROXIES` is needed.
@@ -59,7 +60,7 @@ Overrides (environment variables for `deploy.sh`): `REPO_URL`, `REPO_BRANCH` (de
 
   It asks again every 30 s for up to 20 minutes, logging why with the numbers. After that the deploy is deferred to a later check: not failed, and no deploy slot taken. A waiting jobs move is asked before the first wait, and no job is stopped. In the samples the host was calm in 33% of minutes (at least 19% in the worst hour); it would have refused every minute from 01:20 to 01:29 UTC. `auto-deploy.sh force` skips the wait. Settings, in `auto-deploy.conf` or the environment: `HANDOVER_GATE` (on/off), `HANDOVER_SWAPIN_MAX`, `HANDOVER_SWAPIN_WINDOW_S`, `HANDOVER_PSI_FULL_MAX`, `HANDOVER_AVAIL_MIN_MB`, `HANDOVER_RECHECK_S`, `HANDOVER_WAIT_MIN`. Tests: `test-auto-deploy.sh` section 20, and `backend/tests/test_handover_gate_jobs.py`, which pins the job list to the registry.
 - **Same-version restarts:** Docker restarts `app` only when its main process ends (the health check only reports; no autoheal). The site backend inside it is the first out-of-memory victim (`oom_score_adj` 1000, restarted by start.sh in 3 s), and the health check is a few bytes over bash instead of a 23 MB Python process.
-- **Two app containers from one image:** `app` (website, research API, site backend; 500 MB) and `jobs` (job supervisor, on-demand report lane, commodity loop; 800 MB). A website deploy replaces `app` only (handed over through `app-b`); `jobs` moves only when the job code changed and no long job runs (`deploy.sh jobs`, `deploy.sh status` shows which job code it runs).
+- **Two app containers from one image:** `app` (website, research API, site backend; 600 MB) and `jobs` (job supervisor, on-demand report lane, commodity loop; 800 MB). A website deploy replaces `app` only (handed over through `app-b`); `jobs` moves only when the job code changed and no long job runs (`deploy.sh jobs`, `deploy.sh status` shows which job code it runs).
 
 ## Manual compose (normally use deploy.sh)
 ```bash
@@ -68,6 +69,16 @@ ENV_FILE=/opt/finlit/.env.aws docker compose -p finlit -f deploy/aws/docker-comp
 ```
 
 ## Memory settings (21 Dec 2026, memory headroom on the 2 GB server)
+
+**The website's ceiling, 600 MB (24 Dec 2026, task #912).** `APP_MEM_LIMIT` now defaults to `600m` for `app` and `app-b` (it was `500m`); Docker gives the
+container as much swap as its limit, so the ceiling is 600 MB of RAM plus 600 MB of swap. Why: on 23 Dec the container's own limit killed the website
+(06:35 UTC, `oom-kill`, constraint MEMCG) at 876 to 884 MB in all, with its 500 MB of swap full for the 30 minutes before; the host samples show no answer
+from about 06:35 to 06:37 (the last sample of the old process 06:35:02, the new one up 1 minute at 06:37:20). On 24 Dec, with the heavy libraries a member's
+portfolio page loads (04:13 UTC), it reached 845 MB at 04:28 while the server pushed 102 MB of its pages into its swap in one minute: 35 MB from the 23 Dec
+kill point. The server's own pressure fills the website's swap allowance, so that allowance is what runs out; 600m adds 100 MB of RAM room and 100 MB of
+swap room. It applies at the next website deploy (the normal handover; app-b then needs 600 + 300 MB of memory and swap free, `deploy.sh` reads the same
+default). It is a ceiling, not a reservation: the website takes no more RAM than it uses, and under the server's pressure its RAM part stays where the
+kernel puts it (330 to 460 MB on 24 Dec). Undo: `APP_MEM_LIMIT=500m` in `.env.aws`, or revert the change; either applies at the next website deploy.
 
 Postgres's and Redis's memory settings are read from `/opt/finlit/.env.aws`, and when a line is missing compose uses the value the server ran with before:
 
@@ -110,6 +121,18 @@ The jobs container's three long-running processes (the supervisor and the `drain
 MemAvailable less 250 MB (23 Dec 04:21 UTC: 301 MB gave the logged "51 MB free") and that idle baseline is part of it. They log
 `memtrim <command>: freed N MB` (`docker compose logs jobs | grep memtrim`). Job processes don't trim: they end after each run. The same
 `MALLOC_TRIM_EVERY_S` turns it off, picked up at the jobs' next move (`deploy.sh jobs`).
+
+**The website's memory kept in RAM (24 Dec 2026, `web-protect.sh`, task #912; a trial, runtime only).** In one hour on 24 Dec the website's RSS fell
+from 330-440 MB to 154, 201 and 225 MB while company-brief (387 MB) or technicals (84 MB) ran, with memory pressure "full" 5.6 to 9.7: far below its own
+500 MB limit, so the server-wide reclaim took its pages. `web-protect.sh apply MB` sets `MemoryLow` on the website container's scope and on
+`system.slice` above it (a container's protection only counts up to its parent's, and `system.slice` has none by default) with
+`systemctl set-property --runtime`, so the kernel reclaims from the others first. It is soft (it never causes an out-of-memory kill), it refuses while a
+long job runs, and it reads both values back. The cost goes to the others, which swap more: a running job gets slower (the jobs keep their 800 MB
+limit), and db and redis may too, so a trial measures their swap (`status`) and the page timings, not only the website. Steps, in the quiet gap:
+`web-protect.sh status` (read-only: cgroup v2, Docker's systemd driver, `memory_recursiveprot`, each container's memory, swap and protection), then
+`web-protect.sh apply 350`, then watch `webCgLowMb` and `webLowEvents` in `/api/jobs/status` beside the website's RSS through the next busy hour.
+Undo, at once and without a restart: `web-protect.sh undo`. A reboot also undoes it, and a website deploy drops the container's own value
+(run `apply` again). Kept beyond a trial only after it is measured, as `mem_reservation` in `docker-compose.aws.yml` (that recreates `app`).
 
 
 ## Background jobs: first-deploy steps for the job supervisor (see `docs/JOBS.md`)

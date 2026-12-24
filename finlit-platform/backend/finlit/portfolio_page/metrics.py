@@ -66,6 +66,15 @@ def weekly_returns(weekly_close: pd.DataFrame, nifty_close: pd.Series, weeks: in
     return r, rn, short
 
 
+def moving(r: pd.DataFrame):
+    """The shares whose price moved in the window, and the ones whose price did not (24 Dec 2026). A share with the same close every week has no
+    variance, so its correlation with everything is undefined (pandas gives NaN), and that NaN crashed the page (the eigenvalues and the clustering).
+    Such a share is left out of the co-movement figures, as a share with too short a history is; it still counts in the sector spread."""
+    sd = r.std()
+    flat = sorted(sd[~(sd > 0)].index)
+    return r.drop(columns=flat), flat
+
+
 def effective_stocks(corr: np.ndarray) -> float:
     """Participation ratio of the correlation matrix: (sum of eigenvalues)^2 / sum of squared eigenvalues.
     n unrelated shares -> n; n shares that move as one -> 1."""
@@ -98,6 +107,7 @@ def effective_sectors_by_value(sectors: List[str], w: np.ndarray) -> float:
 def spread_by_value(r: pd.DataFrame, sector: Dict[str, str], w: Dict[str, float]) -> dict:
     """The diversification score with each share counted by its value (w: symbol -> value share, every listed share). Co-movement over the shares with a year
     of prices (their amounts taken among themselves), sector spread over every share; the same score, parts and bands as diversification_score."""
+    r, _flat = moving(r)
     cs = list(r.columns)
     wc = np.array([w[s] for s in cs], dtype=float)
     eff = effective_stocks_by_value(r.corr().values, wc) if len(cs) >= 3 and wc.sum() > 0 else float(len(cs))
@@ -222,6 +232,8 @@ def rules(f: dict) -> List[dict]:
     # --- Data quality ---------------------------------------------------------------------------------------
     for s in f["short_history"]:
         say("D1", "data", 95, f"{s} has less than a year of weekly prices, so it is left out of the co-movement figures.")
+    for s in f.get("flat", []):
+        say("D5", "data", 94, f"{s} had the same price every week of the year, so it is left out of the co-movement figures.")
     for s in f["unclassified"]:
         say("D2", "data", 90, f"{s} has no NSE sector yet, so it counts as a sector of its own.")
     for s in f.get("no_mcap", []):
@@ -341,6 +353,7 @@ def summary_readings(readings: List[dict], mode: str, k: int = 5, per_rule: int 
 def build_page(weekly_close: pd.DataFrame, nifty_close: pd.Series, meta: Dict[str, dict]) -> dict:
     syms = list(meta)
     r, rn, short = weekly_returns(weekly_close[syms], nifty_close)
+    r, flat = moving(r)
     sector = {s: (meta[s].get("sector") or f"{s} (not classified)") for s in syms}
     unclassified = [s for s in syms if not meta[s].get("sector")]
     n = len(syms)
@@ -377,7 +390,7 @@ def build_page(weekly_close: pd.DataFrame, nifty_close: pd.Series, meta: Dict[st
             size_weight[k][meta[s]["size"]] = round(size_weight[k].get(meta[s]["size"], 0) + w_all[k][s], 2)
     size_count = pd.Series([meta[s]["size"] for s in syms]).value_counts().to_dict()
     score = diversification_score(eff, effsec)
-    figures = {"n": n, "n_corr": len(cs), "short_history": short, "unclassified": unclassified, "no_mcap": no_mcap, "sector": sector,
+    figures = {"n": n, "n_corr": len(cs), "short_history": short, "flat": flat, "unclassified": unclassified, "no_mcap": no_mcap, "sector": sector,
                "sector_count": len(set(sector.values())), "effective_stocks": eff, "segments": seg, "within": within,
                "groups": groups, "near_duplicates": twins, "avg_with_rest": avg_rest, "share_risk": share_risk,
                "share_weight": {k: {s: round(v, 2) for s, v in w_all[k].items()} for k in w_all}, "sector_risk": sector_risk,
@@ -390,4 +403,4 @@ def build_page(weekly_close: pd.DataFrame, nifty_close: pd.Series, meta: Dict[st
             "sector_weight": sector_weight, "size_weight": size_weight, "size_count": size_count,
             "share_weight": figures["share_weight"], "share_risk": share_risk, "sector_risk": sector_risk, "market": market,
             "readings": readings, "summary": {m: summary_readings(readings, m) for m in ("eq", "mc")},
-            "together_open_by_default": layout == "short", "short_history": short}
+            "together_open_by_default": layout == "short", "short_history": short, **({"flat": flat} if flat else {})}   # only when one exists: every other page is unchanged
