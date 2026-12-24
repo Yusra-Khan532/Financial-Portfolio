@@ -2260,7 +2260,8 @@
    "rule": "Promoters are required to contribute at least 20% of post-issue capital; certain investors may cover a shortfall up to 10%; not needed where there is no identifiable promoter.",
    "instrument": "SEBI ICDR Regulations 2018, Reg 14(1)",
    "effective": "2018-11-10",
-   "source": "s2"
+   "source": "s2",
+   "effective_basis": "count"
   },
   {
    "id": "r10",
@@ -2281,7 +2282,8 @@
    "rule": "Shares sold in an offer for sale must have been held for at least 1 year before the draft document is filed; shares received under a court- or tribunal-approved scheme for a business and invested capital more than a year old are exempt.",
    "instrument": "SEBI ICDR Regulations 2018, Reg 8 and proviso (b)",
    "effective": "2018-11-10",
-   "source": "s2"
+   "source": "s2",
+   "effective_basis": "count"
   },
   {
    "id": "r13",
@@ -2463,7 +2465,8 @@
    "rule": "General corporate purposes alone may not exceed 25% of the issue.",
    "instrument": "SEBI ICDR Regulations 2018, Reg 7(2)",
    "effective": "2018-11-10",
-   "source": "s2"
+   "source": "s2",
+   "effective_basis": "count"
   },
   {
    "id": "r40",
