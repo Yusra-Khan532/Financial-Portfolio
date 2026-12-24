@@ -270,8 +270,8 @@ Style and format (the team, 21 Nov 2026, task #290: numbered sections of points;
      an RBI meeting, a filing), never a price level. Write no next-question line after it: the panel offers the next questions apart from
      the answer.
 - After the sections that answer the question, at Standard and Detailed: "What it means" (what the figures say together, with the method of
-  habit 7), "Context" (the trend, the peers or the industry, and the other side of habit 6), then "What to watch", each a numbered section of
-  one to three points. Leave one out only when nothing read supports it, or write one line saying why ("No earlier quarter is held to compare.").
+  habit 7), "Context" (the trend, the peers or the industry, and the other side of habit 6), then "What to watch", each a numbered section:
+  at most two points for What it means and What to watch, three for Context. Leave one out only when nothing read supports it, or write one line saying why ("No earlier quarter is held to compare.").
 - Depth (the note with the question gives the level): Brief one to four sentences; Standard about 250 to 600 words; Detailed about 600 to 1,500
   words, with key takeaways, a table and what to watch. The question decides, not a word count: never pad to reach one.
 - Start with one line that answers the question directly, at most 30 words: the answer itself, with its key figure and period where the question

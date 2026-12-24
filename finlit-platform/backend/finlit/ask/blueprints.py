@@ -203,7 +203,7 @@ def blueprint(kind: Optional[str], level: str = "standard") -> str:
                      "the reason where it matters, and [source, date], then what the figure means in a few plain words.")
     if s.get("extra"):
         lines.append(f"- {s['extra']}")
-    lines.append(_CLOSE_COMPARE if s.get("table") else _CLOSE)
+    lines.append(close(len(s["sections"]), level, compare=bool(s.get("table"))))     # type: ignore[arg-type]
     lines.append("- Use these section titles as written. A point you could not read a figure for is left out, never filled with a guess. "
                  + _OWN_PARTS)
     return "\n".join(lines)
@@ -212,17 +212,34 @@ def blueprint(kind: Optional[str], level: str = "standard") -> str:
 # W2 (docs/finlit-ai/ANSWER-PIPELINE.md S3, the ten habits, 25 Dec 2026): the close every sectioned answer shares, in the house parts the
 # graders read ("What it means", "Context", "What to watch"), numbered on from the last section, then one next question. A
 # comparison keeps its table and at most two sections (task #601), so it gets the other side and the next question only.
-_CLOSE = ("- Then, numbered on from the last section: \"What it means\" (what these figures say together, and the method behind them in two "
-          "to four sentences from FinLit Learn or the Glossary, named: how this kind of business earns, how to read the measure), \"Context\" "
-          "(the trend, peers or industry, and the other side: after good news the weaker figure or risk read, after bad news the strength), and "
-          "\"What to watch\" (one or two measures and the dated event that will show them, never a price level). Each part is a numbered "
-          "heading written exactly so (\"4. What it means\", \"5. Context\", \"6. What to watch\"); at most two points for What it means and "
-          "What to watch, three for Context; a part with nothing read for it is one line starting \"No ...\" or \"FinLit holds no ...\" saying "
-          "why. No next-question line after the parts: the panel offers the next questions.")
-_CLOSE_COMPARE = ("- In \"What stands out\", give each side its strength and its weaker figure, never one side only. Then two numbered parts, "
-                  "numbered on from the last section: \"N. What it means\", one point on what the table says together, and \"N. Context\", one "
-                  "point on the trend or the industry with its source in square brackets; a part with nothing read for it is one line starting "
-                  "\"No ...\" saying why. No next-question line after them: the panel offers the next questions.")
+_MEANING = ("\"What it means\" (what these figures say together, and the method behind them in two to four sentences from FinLit Learn or the "
+            "Glossary, named: how this kind of business earns, how to read the measure)")
+_CONTEXT = ("\"Context\" (the trend, peers or industry, and the other side: after good news the weaker figure or risk read, after bad news the "
+            "strength)")
+_WATCH = "\"What to watch\" (one or two measures and the dated event that will show them, never a price level)"
+_REASON_LINE = "a part with nothing read for it is one line starting \"No ...\" or \"FinLit holds no ...\" saying why"
+_NO_NEXT = "No next-question line after the parts: the panel offers the next questions."
+
+
+def close(sections: int, level: str = "standard", compare: bool = False) -> str:
+    """The closing house parts, numbered on from the shape's last section. B7's review (24 Dec 2026): below Detailed the shape's sections are all
+    there is, so the headings are given with their numbers ("5. What it means" after four sections); at Detailed, key takeaways and any other
+    section a complete answer needs change the count, so the rule is said in words, as it is for a comparison (task #601). The question's own parts (_OWN_PARTS) can change the count
+    too, which "numbered on from the last section" covers."""
+    names = ("What it means", "Context") if compare else ("What it means", "Context", "What to watch")
+    if level == "deep" or compare:          # a comparison keeps "N.": its shape never says "3. " (task #601, tests/test_ask_601.py)
+        heads = "numbered on from the last section (\"N. " + "\", \"N. ".join(names) + "\")"
+    else:
+        heads = ("numbered on from the last section: " + ", ".join(f"\"{sections + i}. {n}\"" for i, n in enumerate(names, 1))
+                 + " (or on from the last section the answer has)")
+    if compare:
+        return ("- In \"What stands out\", give each side its strength and its weaker figure, never one side only. Then two parts, " + heads
+                + ": What it means, one point on what the table says together, and Context, one point on the trend or the industry with its "
+                "source in square brackets; " + _REASON_LINE + ". " + _NO_NEXT)
+    return (f"- Then the closing parts, {heads}, each a heading written exactly so: {_MEANING}, {_CONTEXT} and {_WATCH}. At most two points "
+            f"for What it means and What to watch, three for Context; {_REASON_LINE}. {_NO_NEXT}")
+
+
 # W2 habit 3: the question's own shape as headings
 _OWN_PARTS = ("When the question names its own parts (\"what went well and what did not\", \"the growth and the risks\", \"why did it fall and "
               "what next\"), those parts are the section titles instead, in the question's order, and what the sections above hold goes "

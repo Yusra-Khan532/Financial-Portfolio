@@ -69,7 +69,13 @@ def test_every_sectioned_blueprint_ends_with_meaning_context_watch_as_the_grader
             assert '"What it means"' in b and '"Context"' in b and '"What to watch"' in b, (k, lv)
             # B7's review (24 Dec 2026): the headings exactly as answershape reads them, its part sizes (MOST) and reason lines (REASON),
             # and no next-question text line (parse() would file it as a What-to-watch point; the next questions go to the panel's chips)
-            assert '"4. What it means", "5. Context", "6. What to watch"' in b and "at most two points for What it means and What to watch, three for Context" in b, (k, lv)
+            n = len(blueprints.SHAPES[k]["sections"])
+            heads = f'"{n + 1}. What it means", "{n + 2}. Context", "{n + 3}. What to watch"'
+            if lv == "deep":            # key takeaways and the other sections a complete answer needs change the count: said in words
+                assert '("N. What it means", "N. Context", "N. What to watch")' in b and f'"{n + 1}. ' not in b, (k, lv)
+            else:                       # B7's review: the numbers follow the shape's own sections (5, 6, 7 after four; 4, 5, 6 after three)
+                assert heads in b, (k, lv, heads)
+            assert "At most two points for What it means and What to watch, three for Context" in b, (k, lv)
             assert 'one line starting "No ..." or "FinLit holds no ..."' in b and "To go deeper" not in b, (k, lv)
             assert "the other side" in b and "FinLit Learn or the Glossary" in b, (k, lv)
             assert "then what the figure means in a few plain words" in b and "consolidated or standalone" in b, (k, lv)
