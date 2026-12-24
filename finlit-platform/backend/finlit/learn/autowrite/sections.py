@@ -209,7 +209,7 @@ def _key(f, reg, c, w) -> Tuple[str, Dict[str, str]]:
         items.append(("Profit", f"Their net profit {measures.BASIS_NET_PROFIT} {c('q.net_profit_yoy', 'rose')} {c('q.net_profit_yoy')} "
                                 f"to {c('q.net_profit')}."))
     if reg.has("g.q_grew"):
-        items.append(("Spread", f"Net profit grew at {c('g.q_grew')} companies and fell at {c('g.q_fell')} in {c('q.label') if reg.has('q.label') else 'the latest quarter'}."))
+        items.append(("Spread", f"Net profit grew at {c('g.q_grew')} companies with results for {c('q.label') if reg.has('q.label') else 'the latest quarter'} and fell at {c('g.q_fell')}, each on a year earlier."))
     if reg.has("g.median_pe"):
         items.append(("Valuation", f"The median P/E is {c('g.median_pe')} across the {c('g.with_pe')} companies worth ₹100 Cr or more with a profit "
                                    f"over the last four quarters."))
@@ -385,7 +385,7 @@ def _profit(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     blocks = [Block(slot=Slot("profit.read", "Operating margin over the five quarters for the leaders: who widened and who narrowed, and why as the "
                               "companies reported it; how margins held when input costs moved (history only); the main input and other costs "
                               "that move margins, with their official price series where the pack gives them.", (250, 400), ("r.", "q.", "p.", "c."),
-                              fallback="The combined operating margin of the {{q.companies}} companies was {{q.op_margin}} in {{q.label}}, against "
+                              fallback="The combined operating margin of the {{q.companies}} companies with five quarters of results was {{q.op_margin}} in {{q.label}}, against "
                                        "{{q.op_margin_yago}} a year earlier." if reg.has("q.op_margin") else "",
                               aspects=("pricing_power", "inputs", "energy_labour", "margins_5y")))]
     ev: Dict[str, str] = {}
@@ -652,8 +652,9 @@ def _watch(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
 def _cos(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     L = leaders(f)
     top = L[:SNAPSHOTS]
-    blocks = [Block(html=f"<p>The {len(top)} largest companies by market value, each with its latest quarter and its ratios. Figures are FinLit "
-                         f"data: market values and ratios of {esc(reg.day)}, results as each company reported them.</p>")]
+    # dated in its own sentence: when the snapshots cover the whole group, their number is the group's count (task #834's bare-count rule)
+    blocks = [Block(html=f"<p>The {len(top)} largest companies by market value in FinLit's data of {esc(reg.day)}, each with its latest quarter "
+                         f"and its ratios: market values and ratios of that day, results as each company reported them.</p>")]
     for x in top:
         s = x["symbol"]
         nm = short_name(x["name"])
