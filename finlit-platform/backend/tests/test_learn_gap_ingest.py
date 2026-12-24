@@ -43,7 +43,7 @@ async def _company(conn, sym, mcap, cls, stored=False):
 
 
 async def _clean(conn):
-    for t in ("ingest_runs", "snapshots", "scores", "company_classification", "companies"):
+    for t in ("ingest_runs", "snapshots", "scores", "company_classification", "companies", "finedge_plan"):
         await conn.execute(f"DELETE FROM {t} WHERE symbol LIKE 'ZZLG%' OR symbol LIKE '99999%'")  # nosec B608 - test table names
 
 
@@ -53,7 +53,10 @@ def _report_group():
 
 
 def test_a_company_is_judged_by_its_own_doc():
-    assert len(gapset.extra_docs()) == 55 and len(nightfacts.full_report_docs()) == 227
+    # 24 Dec 2026: 278 Full reports (227 on 22 Dec); 51 of the 55 A3-extra docs have one now (A3-auto), and they stay "extra" by their own doc's
+    # queue (build_map: an A3-extra doc is "extra" first), so the packaged map is unchanged
+    assert len(gapset.extra_docs()) == 55 and len(nightfacts.full_report_docs()) == 278
+    assert sum(1 for d in nightfacts.full_report_docs() if d["doc_id"] in {e["doc_id"] for e in gapset.extra_docs()}) == 51
     names = {d["name"] for d in gapset.extra_docs()}
     assert {"Jute & Jute Products", "Road Transport", "Multi Utilities", "Leisure Products", "Cycles"} <= names   # the coordinator's examples
     assert gapset.kind_of(_cls_in(_report_group())) == gapset.REPORT
@@ -121,6 +124,10 @@ async def test_prune_keeps_a_loaded_company_of_either_kind(store):  # noqa: F811
         await _company(conn, "ZZLG_REP", 150.0, _cls_in(_report_group()), stored=True)
         await _company(conn, "ZZLG_JUTE1", 120.0, _cls_in(_jute_group()), stored=True)
         await _company(conn, "ZZLG_OUT", 100.0, {"macro_sector": "ZZ", "sector": "ZZ", "industry": "ZZ", "basic_industry": "ZZ"}, stored=True)
+        # each one's statements are held by the FinEdge capture (#2206), so the copy rule keeps none of them and the doc reason alone decides
+        for sym in ("ZZLG_REP", "ZZLG_JUTE1", "ZZLG_OUT"):
+            await conn.execute("INSERT INTO finedge_plan (req_key, tier, endpoint, path, symbol, basis, state) VALUES ($1, 2, $2, '/x', $3, "
+                               "'consolidated', 'ok')", f"zzlg|{sym}|pl", store.PRUNE_COPY_ENDPOINT, sym)
     try:
         async with store.pool.acquire() as conn:
             assert await store.prune_guard(conn, ["ZZLG_REP", "ZZLG_JUTE1", "ZZLG_OUT"]) == {"ZZLG_REP": "report", "ZZLG_JUTE1": "report"}
@@ -133,7 +140,7 @@ class _Store:
     def __init__(self, pending, gap):
         self.pending, self.gap = pending, gap
 
-    async def pending_symbols(self, statement, hours, limit):
+    async def pending_symbols(self, statement, hours, limit, keep=None, first=None):
         return list(self.pending)
 
     async def learn_gap_symbols(self, statement, limit):

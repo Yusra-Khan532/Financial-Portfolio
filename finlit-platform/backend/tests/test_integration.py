@@ -376,6 +376,10 @@ async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(s
     async def no_cited(_store):
         return []
     monkeypatch.setattr(worker, "_cited", no_cited)
+
+    async def no_gap(*_a):   # the Learn gap set (its named companies go first at any rank) is tests/test_learn_gap_ingest.py's
+        return []
+    monkeypatch.setattr(worker, "_learn_gap", no_gap)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")
