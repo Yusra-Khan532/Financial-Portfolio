@@ -2035,8 +2035,9 @@
    "id": "r2",
    "rule": "Master Circular for Mutual Funds consolidates operational rules (offer documents, NAV, cut-off, valuation, expenses, investor rights, SIF, MF Lite).",
    "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026 dated March 20, 2026 (replaces Master Circular of June 27, 2024)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r3",
@@ -2140,85 +2141,97 @@
    "id": "r17",
    "rule": "Uniform cut-off timings for NAV applicability (1:30 pm liquid purchases; 3:00 pm others; redemption cut-off 3:00 pm, 7:00 pm online for overnight funds).",
    "instrument": "Master Circular para 9.4 (redemption cut-off per circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of Apr 22, 2025)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r18",
    "rule": "Redemption proceeds within 3 working days (5 for overseas-heavy schemes).",
    "instrument": "Master Circular para 15.3 (circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of Nov 25, 2022)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r19",
    "rule": "Segregated portfolio on credit events.",
    "instrument": "Master Circular para 5.5 (circulars of Dec 28, 2018 and Nov 07, 2019)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r20",
    "rule": "Liquid funds 20% liquid assets; other debt schemes 10%; liquid fund 7-day graded exit load.",
    "instrument": "Master Circular paras 5.6-5.7 (circulars of Sep 20, 2019 and Nov 06, 2020)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r21",
    "rule": "Restriction on redemption only in systemic events, max 10 working days in 90 days, first Rs 2 lakh exempt.",
    "instrument": "Master Circular para 5.3 (circular of May 31, 2016)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r22",
    "rule": "Riskometer (six levels) evaluated monthly; product labelling.",
    "instrument": "Master Circular para 6.16-6.17 (circular SEBI/HO/IMD/PoD1/CIR/P/2024/150 of Nov 05, 2024)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r23",
    "rule": "Minimum 20 investors and 25% single-investor cap per scheme.",
    "instrument": "Master Circular para 7.19",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r24",
    "rule": "AMC skin in the game: 0.03% to 0.13% of AUM by risk level.",
    "instrument": "Master Circular para 7.13 (circular SEBI/HO/IMD/IMD-IDOF5/P/CIR/2021/624 of Sep 2, 2021)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r25",
    "rule": "Front-running institutional mechanism.",
    "instrument": "Master Circular para 7.17 (circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/107 of Aug 05, 2024); Reg 22(8)(b)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r26",
    "rule": "Prudential investment limits (10% per company equity, rating-based single-issuer debt limits, 10% of paid-up capital).",
    "instrument": "Master Circular para 13.1; Sixth Schedule",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r27",
    "rule": "No entry load; full trail commission; direct plan expenses not above regular plan.",
    "instrument": "Master Circular paras 11.3.5, 11.5, 11.7",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r28",
    "rule": "Investor complaints disclosure and SCORES link; Investor Charter; UHPC.",
    "instrument": "Master Circular paras 6.14, 7.10 (UHPC per circular of Jul 07, 2023)",
-   "effective": "2026-04-01",
-   "source": "s2"
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r29",
