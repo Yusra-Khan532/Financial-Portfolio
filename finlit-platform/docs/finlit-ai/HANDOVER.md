@@ -22,6 +22,36 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 24 Dec 2026, 18:50 UTC (00:20 IST 25 Dec): launch items proven live; answer quality next (read first)
+- **Live:** web 8605bf2 (since 18:05:52Z), jobs 0086b44 (since 15:31:48Z). Every launch item is proven live. #2607 (one date per
+  sentence and table, A14) passed A14's proof (5 baseline places to 0, 20 sampled reports clean) and A3-odd's 25-report re-check (0 mixed
+  units from 23; sections 25/25, advice words 0, links 256/256, disclaimer 25/25). Train 32 (#2600, the holiday pace for the capture on
+  25 Dec) is live on the jobs.
+- **Freeze** on risky merges since 24 Dec 12:30Z. The post-launch train lands on 25 Dec after launch is confirmed: first the answer upgrade
+  (below), then KC #2575 #2587 #2588 #2603-#2605 #2568, B7/B3 #2578 #2579 #2584 #2586, AI-CONTENT #2585 #2590-#2592 #2595, #2596 #2597
+  #2602 #2606, C2's swap-out settle branch (claude/899-swapout-settle, plus "a website restart frees room" as a second trigger), persisting
+  `_due_since`, results-reader throughput, deploy.sh wording (line 152's migrations line; "without a gap" printed by an in-place restart).
+  Then the KC-1 to KC-6 writing lanes open. #2608 (A13 segments v2) is HELD: its diagnosis used 5 NSE archive PDFs fetched before the
+  no-NSE note arrived (copies deleted, derived text removed); confirm against `document_pages` with the owner's read-only command
+  (coordinator scratchpad a13_docpages_cmd.txt) after launch.
+- **Answer quality (the owner, 24 Dec, after testing FinLit AI live: "too dissatisfied by its response").** Browser parts M9/M10 in
+  `BROWSER-MULTIBAGG.md` score FinLit AI against Iris on ten points (direct, explains, context, correct, sourced, current, readable,
+  visual, conversational, safe). B3's code grader (`explainsgrade.py`, stacked on #2586) measured the 623 bank at **32.1 of 50**
+  (D2 2.1, D3 2.3, D5 2.5, D9 2.6, D10 5.0). **Target: every point at least 4.0 and a total of at least 42, flag on; D4 and D10 never fall.**
+  Order: #2579 -> #2578 (ASK_EXPLAIN; B7 also forwards follow-ups on data answers) -> #2586 -> #2584 (chips) -> OWN-AI's PR (have-replies,
+  53% of the bank, open with the nearest held fact; Context from the doc's drivers; advice questions get the facts a member needs plus a
+  one-line not-advice note, with the output advice guard unchanged) -> B7's D2/D7/D8 PR (Glossary meaning, short cites, tables, a closing
+  line). The switch: ASK_EXPLAIN is read when the app container is recreated; the owner must never open or print `.env.aws`, so B7 proposes a
+  single-line command or a non-secret settings file in #2578's switch section.
+- **Trials and checks:** the web-protect trial (memory.low 300) moved to 25 Dec 16:00Z (MEM; tonight was the control evening: web RSS pushed
+  to about 120 MB twice an hour, worst probe 6.48 s). C2 checks the capture's holiday pace at 25 Dec 05:00Z. The capture: about 67k
+  pending, 12.4 working hours, well inside 22 Jan. results-reader has not yet run on 0086b44 (memory gate; the starved rule follows);
+  RESULTS-READER's measurement goes to the owner after its first run (scratchpad rr_measure_cmd.txt).
+- **Sessions:** A3-odd is `session_01BUFeL74ENgvGU1jjAqaCnb`; `session_01BUFeL6VXcwdASrENP73dqD` is A3-odd-2 (an earlier note mixed them).
+  OWN-AI is `session_01BUFeL5UFwKfqSMzxsecdfb`.
+- **Lessons:** a PR opened as a draft and marked ready in the same second has its ready runs cancelled by the concurrency group: rerun them.
+  The owner restarting the website by hand looks like a health escalation to C2; check for a restart before blaming a job.
+
 ## 23 Dec 2026, 00:30 UTC (06:00 IST): changes since 18:55 (read first)
 
 - **Merged:** train 14 (14 PRs incl. #2155 #2160 capture first, #2109 #2250), train 15 (#2242 security-scan skip, #2276 lender margins, #2288, #2214), train 16 (#2275 restore tool, #2087, #2269, #2290), train 17 at 00:20Z (#2296 #2298 #2181 #2246 #2194 #2295 #2258 #2149 #2300 #2273 #2268). Live f4ba68d holds the restore tool.
