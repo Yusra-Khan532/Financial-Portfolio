@@ -187,17 +187,199 @@ def less(amount: float, minus: float) -> float:
     return amount - minus
 
 
+# --- withdrawals (SWP) and lots (KC-2's request, 24 Dec 2026) ------------------------------------------------------------------------------
+def swp_path(withdrawal: float, navs: Sequence[float], units: float = 0.0, amount: float = 0.0, nav: float = 0.0,
+             exit_load: float = 0.0) -> Dict[str, float]:
+    """A fixed withdrawal at each NAV of a list, paid by redeeming units: the holding starts as `units`, or as amount ÷ nav. Each withdrawal
+    redeems withdrawal ÷ (NAV × (1 − exit_load)) units, so the investor receives `withdrawal` after the load. When the units left cannot pay
+    a full withdrawal, all of them are redeemed and that period is `exhausted_at` (1 = the first NAV; 0 = never exhausted). value_left is the
+    units left at the last NAV used; withdrawn is the total received."""
+    u = units if units else amount / nav
+    withdrawn, exhausted, last = 0.0, 0, None
+    for k, n in enumerate(navs, start=1):
+        last = n
+        net_per_unit = n * (1 - exit_load)
+        need = withdrawal / net_per_unit
+        if need >= u - 1e-12:
+            withdrawn += u * net_per_unit
+            u, exhausted = 0.0, k
+            break
+        u -= need
+        withdrawn += withdrawal
+    return {"units_left": u, "value_left": u * (last or 0.0), "withdrawn": withdrawn, "exhausted_at": float(exhausted)}
+
+
+def fifo_gain(lots: Sequence[Sequence[float]], sell_units: float, sell_nav: float) -> Dict[str, float]:
+    """The gain on selling `sell_units` at `sell_nav` from lots [[units, cost per unit], ...] taken first in, first out (the oldest lot is
+    redeemed first): the proceeds, the cost of the units sold, the gain (proceeds − cost) and the units left. Raises ValueError when the lots
+    hold fewer units than are sold."""
+    left, cost = float(sell_units), 0.0
+    held = sum(float(u) for u, _ in lots)
+    if sell_units > held + 1e-9:
+        raise ValueError("the lots hold fewer units than are sold")
+    for u, c in lots:
+        take = min(float(u), left)
+        cost += take * float(c)
+        left -= take
+        if left <= 1e-12:
+            break
+    proceeds = sell_units * sell_nav
+    return {"proceeds": proceeds, "cost": cost, "gain": proceeds - cost, "units_left": held - sell_units}
+
+
+def swp_level(corpus: float, annual_rate: float, months: int, withdrawal: float, compounding: str = "monthly") -> Dict[str, float]:
+    """A corpus earning a steady return, period_rate(annual_rate, compounding) a month (default annual ÷ 12), with `withdrawal` taken at the
+    end of each month after that month's growth, for up to `months` months: the balance left and the months a full withdrawal was paid
+    (months_lasted < months when the corpus runs out; the balance is then what was left, less than one withdrawal)."""
+    i = period_rate(annual_rate, compounding)
+    bal, lasted = float(corpus), 0
+    for _ in range(months):
+        grown = bal * (1 + i)
+        if grown < withdrawal:
+            bal = grown
+            break
+        bal = grown - withdrawal
+        lasted += 1
+    return {"balance": bal, "months_lasted": float(lasted)}
+
+
+# --- return and risk statistics over a series ---------------------------------------------------------------------------------------------
+# A series is a list of period returns as decimals (0.012 = 1.2% in the period) unless a function says `levels` (index or NAV values).
+# `periods` is the periods in a year (12 for monthly returns, 52 weekly, 252 trading days).
+def mean(values: Sequence[float]) -> float:
+    return sum(values) / len(values)
+
+
+def stdev(values: Sequence[float], sample: bool = True) -> float:
+    """The standard deviation: the sample form (n − 1) by default, the population form (n) with sample=False."""
+    m = mean(values)
+    return math.sqrt(sum((v - m) ** 2 for v in values) / (len(values) - (1 if sample else 0)))
+
+
+def annualised(sd: float, periods: float) -> float:
+    """A per-period standard deviation scaled to a year: sd × √periods."""
+    return sd * math.sqrt(periods)
+
+
+def period_returns(levels: Sequence[float]) -> List[float]:
+    """The return of each period from a list of levels: levels[i] ÷ levels[i − 1] − 1 (a calc picks one with key "0", "1", ...)."""
+    return [levels[i] / levels[i - 1] - 1 for i in range(1, len(levels))]
+
+
+def max_drawdown(levels: Sequence[float]) -> Dict[str, float]:
+    """The largest fall from a peak to a later trough, as trough ÷ peak − 1 (negative), with the indices of that peak and trough and the first
+    later index where the level is back at the peak (recovery_i = −1 when it never is)."""
+    peak_i, best = 0, (0.0, 0, 0)
+    for i, v in enumerate(levels):
+        if v > levels[peak_i]:
+            peak_i = i
+        dd = v / levels[peak_i] - 1
+        if dd < best[0]:
+            best = (dd, peak_i, i)
+    dd, p, t = best
+    rec = next((j for j in range(t + 1, len(levels)) if levels[j] >= levels[p]), -1) if dd < 0 else -1
+    return {"drawdown": dd, "peak_i": float(p), "trough_i": float(t), "recovery_i": float(rec)}
+
+
+def beta_alpha_r2(fund: Sequence[float], bench: Sequence[float], rf: float = 0.0) -> Dict[str, float]:
+    """The regression of the fund's period returns on the benchmark's, both less a per-period risk-free return rf: beta (covariance ÷ the
+    benchmark's variance), alpha (the fund's mean excess return less beta × the benchmark's, per period, not annualised) and R² (the
+    correlation squared)."""
+    f = [x - rf for x in fund]
+    b = [x - rf for x in bench]
+    mf, mb = mean(f), mean(b)
+    cov = sum((x - mf) * (y - mb) for x, y in zip(f, b))
+    vb = sum((y - mb) ** 2 for y in b)
+    vf = sum((x - mf) ** 2 for x in f)
+    beta = cov / vb
+    return {"beta": beta, "alpha": mf - beta * mb, "r2": cov * cov / (vb * vf)}
+
+
+def tracking(fund: Sequence[float], bench: Sequence[float], periods: float) -> Dict[str, float]:
+    """Tracking error: the sample standard deviation of the period differences (fund − benchmark), annualised; tracking difference: their mean
+    × periods (the yearly gap, arithmetic)."""
+    d = [x - y for x, y in zip(fund, bench)]
+    return {"te": annualised(stdev(d), periods), "td": mean(d) * periods}
+
+
+def information_ratio(fund: Sequence[float], bench: Sequence[float], periods: float) -> float:
+    """The yearly mean difference (fund − benchmark) ÷ the tracking error."""
+    t = tracking(fund, bench, periods)
+    return t["td"] / t["te"]
+
+
+def sharpe(returns: Sequence[float], rf: float, periods: float) -> float:
+    """(mean period return − rf ÷ periods) ÷ the sample standard deviation, × √periods; rf is a yearly rate."""
+    return (mean(returns) - rf / periods) / stdev(returns) * math.sqrt(periods)
+
+
+def sortino(returns: Sequence[float], mar: float, periods: float) -> float:
+    """(mean period return − mar ÷ periods) ÷ the downside deviation, × √periods. The downside deviation is √(Σ min(0, r − mar ÷ periods)² ÷ n)
+    over all n periods; mar is a yearly rate (0 for losses only)."""
+    m = mar / periods
+    dd = math.sqrt(sum(min(0.0, r - m) ** 2 for r in returns) / len(returns))
+    return (mean(returns) - m) / dd * math.sqrt(periods)
+
+
+def capture(fund: Sequence[float], bench: Sequence[float]) -> Dict[str, float]:
+    """Up and down capture, arithmetic: the fund's mean return in the periods the benchmark rose ÷ the benchmark's mean in them (up), and the
+    same for the periods it fell (down)."""
+    up = [(x, y) for x, y in zip(fund, bench) if y > 0]
+    dn = [(x, y) for x, y in zip(fund, bench) if y < 0]
+    return {"up": mean([x for x, _ in up]) / mean([y for _, y in up]) if up else 0.0,
+            "down": mean([x for x, _ in dn]) / mean([y for _, y in dn]) if dn else 0.0}
+
+
+def rolling_cagr(levels: Sequence[float], window: int, per_year: float) -> Dict[str, float]:
+    """The CAGR over every window of `window` periods in a list of levels (per_year periods a year, so each spans window ÷ per_year years):
+    the least, the most, the mean, the median, the share of windows below zero, and their number n."""
+    yrs = window / per_year
+    xs = sorted(cagr(levels[i], levels[i + window], yrs) for i in range(len(levels) - window))
+    n = len(xs)
+    med = xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+    return {"min": xs[0], "max": xs[-1], "mean": mean(xs), "median": med, "share_negative": sum(1 for x in xs if x < 0) / n, "n": float(n)}
+
+
+# --- portfolio make-up ------------------------------------------------------------------------------------------------------------------
+# Weights are decimals (0.08 = 8%); `overlap` takes {holding: weight} maps, the others a list or a map.
+def _w(weights) -> List[float]:
+    return [float(v) for v in (weights.values() if isinstance(weights, dict) else weights)]
+
+
+def overlap(w1: Dict[str, float], w2: Dict[str, float]) -> float:
+    """The portfolio overlap of two funds: the sum, over holdings both hold, of the smaller of the two weights."""
+    return sum(min(float(w1[k]), float(w2[k])) for k in w1 if k in w2)
+
+
+def hhi(weights) -> float:
+    """The Herfindahl-Hirschman index of concentration: the sum of the squared weights (1 = one holding; 1 ÷ n for n equal holdings)."""
+    return sum(v * v for v in _w(weights))
+
+
+def top_n(weights, n: int) -> float:
+    """The combined weight of the n largest holdings."""
+    return sum(sorted(_w(weights), reverse=True)[:n])
+
+
+def turnover(purchases: float, sales: float, avg_assets: float) -> float:
+    """Portfolio turnover: the lesser of purchases and sales over the period ÷ the average net assets."""
+    return min(purchases, sales) / avg_assets
+
 FUNCS: Dict[str, Callable[..., object]] = {f.__name__: f for f in (
     lumpsum_fv, monthly_rate, sip_fv, step_up_sip_fv, invested, cagr, absolute_return, xirr, sip_xirr, units_bought, rupee_cost_average,
     expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe, period_rate, ratio,
-    after_charge, charge_at, less)}
+    after_charge, charge_at, less, swp_path, fifo_gain, swp_level, mean, stdev, annualised, period_returns, max_drawdown, beta_alpha_r2,
+    tracking, information_ratio, sharpe, sortino, capture, rolling_cagr, overlap, hhi, top_n, turnover)}
 
 
 def run(fn: str, args: Dict[str, object], key: str = "") -> float:
-    """fn(**args), and `key` of its result when it returns a dict. Raises KeyError for a function not in FUNCS (only these run)."""
+    """fn(**args), and `key` of its result when it returns a dict (or item int(key) of a list). Raises KeyError for a function not in FUNCS
+    (only these run)."""
     out = FUNCS[fn](**args)
     if isinstance(out, dict):
         out = out[key]
+    elif isinstance(out, (list, tuple)):
+        out = out[int(key)]
     return float(out)
 
 
