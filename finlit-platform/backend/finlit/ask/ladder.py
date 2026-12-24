@@ -396,7 +396,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2794,6 +2794,84 @@ async def sector_move_read(gw: Any, span: str) -> List[str]:
     return sector_move_lines(span, feed, board)
 
 
+# OWN-AI (train 25, 23 Dec 2026): "When is the next RBI MPC, FOMC and ECB meeting?" (CBK-03) and "What did the Fed decide at its last meeting,
+# and how did members vote?" (CBK-02) were "not held" with no model, though the Global Desk's economic calendar (/api/world/calendar, behind
+# the desk switch) carries a policy tile: for the RBI, the Fed, the ECB and the Bank of Japan, the next meeting's date and time in IST and the
+# last decision's figure with the one before it. Dates and figures as the calendar holds them; a vote split, the statement's wording, the
+# projections and any forecast of the next decision are not in the tile and are said as not held. The repo rate on its own stays with the
+# India economy card.
+POLICY_BANKS: Tuple[Tuple[str, str, str], ...] = (
+    (r"\brbi\b|\breserve bank\b|\bmpc\b|\bmonetary policy committee\b", "in-rbi-policy", "RBI Monetary Policy Committee"),
+    (r"\bfed\b|\bfomc\b|\bfederal reserve\b", "us-fomc", "US Federal Reserve (FOMC)"),
+    (r"\becb\b|\beuropean central bank\b", "ea-ecb", "European Central Bank"),
+    (r"\bboj\b|\bbank of japan\b", "jp-boj", "Bank of Japan"),
+)
+_POLICY_NEXT = re.compile(r"\bnext (?:\w+ )?(?:\w+ )?meetings?\b|\bwhen is the next\b|\bupcoming (?:policy )?meetings?\b|\bmeeting dates?\b", re.I)
+_POLICY_LAST = re.compile(r"\blast (?:\w+ )?meeting\b|\bdecide[ds]?\b|\blatest (?:policy )?decision\b|\blast decision\b|\blatest meeting\b", re.I)
+_POLICY_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bexpect\w*\b|\bprice[ds]?\b|\bodds\b|\bforecast\w*\b|\bpredict\w*\b|"
+                         r"\bdot plot\b|\bminutes\b|\bwording\b|\bproject(?:ed|ion|ions)?\b|\bhow does\b|\baffect\w*\b|\bimpact\w*\b|\bwhy\b", re.I)
+
+
+def policy_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"codes", "next", "last", "votes"} for the next meeting dates or the last decision of the RBI, the Fed, the ECB or the Bank of Japan;
+    None for a forecast, priced odds, the dot plot, minutes, wording, projections, effects or a reason. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _POLICY_NOT.search(q):
+        return None
+    codes = [c for rx, c, _ in POLICY_BANKS if re.search(rx, q, re.I)]
+    nxt, last = bool(_POLICY_NEXT.search(q)), bool(_POLICY_LAST.search(q))
+    if not codes or not (nxt or last):
+        return None
+    return {"codes": codes, "next": nxt, "last": last, "votes": bool(re.search(r"\bvot(?:e|ed|es|ing)\b|\bdissent\w*\b", q, re.I))}
+
+
+def policy_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """Each central bank asked: its next meeting (IST) and, when asked, its last decision against the one before, from the calendar's policy
+    tile. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world/calendar)"]
+    items = (((data or {}).get("tiles") or {}).get("policy") or {}).get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return ["- FinLit could not read its economic calendar right now, so no meeting dates are given; nothing is guessed. Ask again in a few minutes."]
+    by = {str(x.get("code")): x for x in items if isinstance(x, dict)}
+    out = ["- From the Global Desk's economic calendar, policy meetings (finlitventures.com/world/calendar), times in IST; they describe the "
+           "schedule and past decisions, not what comes next:"]
+    for code in ask["codes"]:
+        name = next(n for _, c, n in POLICY_BANKS if c == code)
+        x = by.get(code)
+        if not x:
+            out.append(f"- {name}: FinLit's economic calendar holds no meeting for it; nothing is guessed.")
+            continue
+        bits = []
+        if ask.get("next") or not ask.get("last"):
+            n = x.get("next") or {}
+            bits.append(f"next meeting {n['ist']}" + (f" ({n['note']})" if n.get("note") else "") if n.get("ist") else
+                        f"next meeting not held ({str(x.get('nextWhy') or 'no future date read yet').rstrip('.')})")
+        if ask.get("last"):
+            la = x.get("last") or {}
+            if la.get("value") not in (None, ""):
+                bits.append(f"last decision {la.get('ist')}: rate {la['value']}" + (f", against {la['prior']} before" if la.get("prior") not in (None, "") else "")
+                            + (f" ({la['source']})" if la.get("source") else ""))
+            else:
+                bits.append(f"last decision not held ({str(x.get('lastWhy') or 'no decision figure read yet').rstrip('.')})")
+        out.append(f"- {name}: " + "; ".join(bits) + (f" [source: {x['source']}]" if x.get("source") else "") + ".")
+    if ask.get("votes"):
+        out.append("- How members voted: FinLit's calendar holds the decision's figure, not the vote split; nothing is guessed. The central bank's own "
+                   "statement gives it.")
+    return out
+
+
+async def policy_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The calendar (one day: the policy tile does not depend on the span), then policy_lines; the desk closed is said in its words."""
+    day = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date().isoformat()
+    try:
+        data = await gw.json("/api/world/calendar", {"from": day, "to": day}, subject="The Global Desk's economic calendar")
+        return policy_lines(ask, data if isinstance(data, dict) else None)
+    except Exception as e:
+        return policy_lines(ask, None, str(e))
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2872,6 +2950,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    policy = policy_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def policy_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_policy_meetings", "data": {"lines": await policy_read(gw, policy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if policy:
+        jobs.insert(0, ("get_policy_meetings", {"codes": policy["codes"]}, policy_job()))
     secty = sector_move_ask(question) if hasattr(gw, "json") and not named else None
 
     async def sector_move_job() -> Dict[str, Any]:
