@@ -261,6 +261,12 @@ def test_i_a_context_line_repeating_only_the_leads_figures_is_left_out(on):
     assert explain.repeats_lead(CAD[2], CAD[1]) is False          # one of the lead's figures, read in plain words: a meaning, not a repeat
     assert got["parts"]["meaning"] and "financed without strain" in got["parts"]["meaning"][0]
     assert explain.repeats_lead("- What a deficit means. (FinLit Learn: Current account › What it is · 24 Dec 2026, x#what)", CAD[1]) is False
+    lead = "- Soaps fell to 5%; cement fell to 18%; colas rose to 40%. (FinLit Learn: GST rates › Rates on everyday items · 20 Dec 2026, x#rates)"
+    explainer = "- GST has two main rates, 5% and 18%, and 40% on a few goods. (FinLit Learn: GST rates › What GST is · 20 Dec 2026, x#what)"
+    assert explain.repeats_lead(explainer, lead) is False          # only a glance piece can repeat
+    since = ("- GST has two main rates, 5% and 18%, with 40% on sin and luxury goods, since 22 Sep 2025. (FinLit Learn: GST rates › At a "
+             "glance · 20 Dec 2026, x#glance)")
+    assert explain.repeats_lead(since, lead) is False              # M6-27: the glance gives a year the lead does not: it adds
 
 
 GLANCE = ("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. 10-year "

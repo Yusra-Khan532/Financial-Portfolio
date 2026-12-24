@@ -273,17 +273,19 @@ def tidy(line: str) -> str:
 
 
 def repeats_lead(line: str, answer: str) -> bool:
-    """A Learn piece whose every figure the lead already gives ("At a glance: $19.2 bn, 2.0% of GDP" under a lead saying the same): it adds
-    nothing as context. Only a piece with two or more figures counts: a reading that names one of the lead's figures ("a deficit near 2% of
+    """An "At a glance" piece (cite anchor #glance) whose every figure the lead already gives ("$19.2 bn, 2.0% of GDP" under a lead saying
+    the same, for no year the lead lacks): it adds nothing as context. Only a glance piece, with two or more figures: an explainer naming one
+    of the same figures reads it and stays, and a glance piece giving a year the lead does not ("since 22 Sep 2025") adds when it holds. Only a piece with two or more figures counts: a reading that names one of the lead's figures ("a deficit near 2% of
 GDP has usually been ...") explains it rather than repeating it. Pure: tested."""
-    if line is answer or not _DOC.search(line or ""):
+    cite = _CITE_HEAD.search(line or "")
+    if line is answer or not cite or "#glance" not in cite.group(0):
         return False
-    cite = _CITE_HEAD.search(line)
     body = line[2:cite.start()] if cite else line[2:]
     a_cite = _CITE_HEAD.search(answer or "")
     a_body = (answer or "")[:a_cite.start()] if a_cite else (answer or "")
     mine = {_key(f) for f in figures_in(body)}
-    return len(mine) >= 2 and mine <= {_key(f) for f in figures_in(a_body)}
+    years = set(re.findall(r"\b(?:19|20)\d{2}\b|\bFY\d{2}\b", body)) - set(re.findall(r"\b(?:19|20)\d{2}\b|\bFY\d{2}\b", a_body))
+    return len(mine) >= 2 and mine <= {_key(f) for f in figures_in(a_body)} and not years
 
 
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
