@@ -105,3 +105,104 @@ async def test_switch_on_with_no_term_the_have_reply_is_as_before(monkeypatch):
     got = await ladder.no_model(GW({}, []), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["text"].startswith(ladder.HAVE_INTRO)
 
+
+# ------------------------------------------------------------------------------------------------ Context and Watch from the answer's doc
+import asyncio  # noqa: E402
+import time  # noqa: E402
+
+from test_ladder_sections_own import _doc  # noqa: E402
+
+CEMENT = "/learn/sectors/construction-materials/cement-cement-products"
+CEMENT_DOC = _doc("Cement & Cement Products", CEMENT,
+                  ("key", "Key highlights", "41 listed cement companies are worth ₹4,21,000 Cr.", False),
+                  ("drivers", "What moves the industry", "Housing and road building drive demand; coal and pet coke prices drive costs.", False),
+                  ("watch", "What to watch next", "The core sector data on 31 Dec 2026 and the results season from mid-January.", True))
+SHOWN = ["From FinLit Learn:", "- Cement, key highlights: 41 listed cement companies are worth ₹4,21,000 Cr. (FinLit Learn: Cement & Cement "
+         f"Products › Key highlights · 18 Dec 2026, finlitventures.com{CEMENT}?view=full#key)"]
+
+
+def test_the_doc_behind_the_answer_is_its_first_learn_lines_doc():
+    assert nearest.doc_of(SHOWN) == CEMENT
+    assert nearest.doc_of(["- Nifty 50: 25,526.00 on 23 Dec (finlitventures.com/indices)."]) is None
+    assert nearest.doc_of([]) is None
+
+
+def test_the_drivers_and_watch_leads_come_under_their_headers_cited_and_a_locked_one_says_so():
+    got = [x for x in nearest.doc_blocks(CEMENT_DOC, "How is the cement industry doing?", SHOWN) if x]
+    assert got[0] == nearest.MOVES_HEAD and "Housing and road building drive demand" in got[1] and "What moves the industry" in got[1]
+    assert got[2] == nearest.WATCH_HEAD and "core sector data on 31 Dec 2026" in got[3] and got[3].endswith(f"{CEMENT}#watch)")
+    assert ladder.LOCKED_NOTE.strip() in got[3]
+    assert len(got) == 4
+
+
+def test_a_doc_without_the_sections_or_a_lead_already_shown_adds_nothing():
+    bare = _doc("Cement & Cement Products", CEMENT, ("key", "Key highlights", "41 listed cement companies are worth ₹4,21,000 Cr.", False))
+    assert nearest.doc_blocks(bare, "How is the cement industry doing?", SHOWN) == []
+    assert nearest.doc_blocks({"found": False}, "q", SHOWN) == []
+
+
+class _Slow:
+    async def json(self, path, params=None, **k):
+        await asyncio.sleep(5)
+        return CEMENT_DOC
+
+
+class _Fails:
+    async def json(self, path, params=None, **k):
+        raise RuntimeError("down")
+
+
+class _Reads:
+    def __init__(self):
+        self.calls = []
+
+    async def json(self, path, params=None, **k):
+        self.calls.append((path, dict(params or {})))
+        return CEMENT_DOC
+
+
+async def test_the_read_fails_closed_and_never_sends_the_question():
+    t0 = time.monotonic()
+    assert await nearest.read_blocks(_Slow(), SHOWN, "q", time.monotonic() + 0.3) == []
+    assert time.monotonic() - t0 < 1.0                                         # never past `until`
+    assert await nearest.read_blocks(_Fails(), SHOWN, "q", time.monotonic() + 5) == []
+    assert await nearest.read_blocks(_Reads(), SHOWN, "q", time.monotonic() - 1) == []     # no time left: no read
+    gw = _Reads()
+    got = await nearest.read_blocks(gw, SHOWN, "How is the cement industry doing?", time.monotonic() + 5)
+    assert got and gw.calls == [("/api/learn/ai", {"id": CEMENT, "q": ""})]
+
+
+
+class _LearnGW:
+    """The cement doc found by the open Learn search, then its read for the blocks."""
+    def __init__(self):
+        self.calls = []
+
+    async def json(self, path, params=None, **k):
+        self.calls.append(path)
+        if path == "/api/learn/pieces":
+            return {"pieces": [{"doc": "Cement & Cement Products", "heading": "Key highlights", "section": "Key highlights", "as_of": "2026-12-18",
+                                "text": "41 listed cement companies are worth ₹4,21,000 Cr; cement demand grew 6% in the quarter.",
+                                "cite": "FinLit Learn: Cement & Cement Products › Key highlights · 18 Dec 2026", "link": f"{CEMENT}?view=full#key"}]}
+        if path == "/api/learn/ai":
+            return CEMENT_DOC
+        return {}
+
+
+async def test_switch_on_the_shaped_answer_gets_the_docs_context_and_watch(monkeypatch):
+    monkeypatch.setenv(explain.ENV, "on")
+    gw = _LearnGW()
+    got = await ladder.no_model(gw, "How is cement demand doing?", intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "data", got["text"][:400]
+    parts = got.get("parts") or {}
+    assert any("Housing and road building drive demand" in x for x in parts.get("context", [])), parts     # B7's #2612: the drivers are Context
+    assert not any("Housing and road building" in x for x in parts.get("meaning", []))
+    assert any("core sector data on 31 Dec 2026" in x for x in parts.get("watch", [])), parts
+    assert gw.calls.count("/api/learn/ai") == 2                                 # the section read, then the one read for the blocks
+
+
+async def test_switch_off_no_doc_is_read_and_the_answer_is_as_before(monkeypatch):
+    monkeypatch.delenv(explain.ENV, raising=False)
+    gw = _LearnGW()
+    got = await ladder.no_model(gw, "How is cement demand doing?", intro=ladder.DATA_INTRO_NO_MODEL)
+    assert gw.calls.count("/api/learn/ai") == 1 and "Housing and road building" not in got["text"]      # only the section read, as today
