@@ -231,12 +231,20 @@ def _tables(title: str, head: str, rows: List[str]) -> str:
     return "".join(parts)
 
 
+def _rule_date(r: Dict[str, Any]) -> str:
+    """A rule's date cell. effective_basis "start" (the default) is the day the rule took effect; "consolidated" is the date of the
+    consolidated text or master circular that carries a rule whose own start date was not read (K190, 24 Dec 2026), shown as such so the
+    column never presents it as a start date."""
+    d = r.get("effective") or ""
+    return f"{d}: in force under the consolidated text of this date (start date not verified)" if r.get("effective_basis") == "consolidated" else d
+
+
 def _rules_html(doc: Dict[str, Any]) -> str:
     out = ""
     rules = doc.get("rules") or []
     if rules:
         rows = [f"<tr><td>{_html.escape(r.get('rule') or '')}</td><td>{_html.escape(r.get('instrument') or '')}</td>"
-                f"<td>{_html.escape(r.get('effective') or '')}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
+                f"<td>{_html.escape(_rule_date(r))}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
                 for r in rules]
         out += _tables("Rules in force", "<th>Rule</th><th>Instrument</th><th>In force from</th><th>Source</th>", rows)
     ch = doc.get("announced_changes") or []
@@ -571,6 +579,8 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     for r in rules:
         if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
+        if r.get("effective_basis", "start") not in ("start", "consolidated"):
+            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect) or 'consolidated' (the date of the text carrying it)")
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:

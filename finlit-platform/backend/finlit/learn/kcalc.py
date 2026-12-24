@@ -176,10 +176,21 @@ def after_charge(amount: float, charge: float) -> float:
     return amount * (1 - charge)
 
 
+def charge_at(amount: float, rate: float) -> float:
+    """A rate applied to an amount (0.125 = 12.5%): a tax on a gain, TDS on a dividend, a transaction tax on a turnover. A document uses
+    this, not market_cap(), for a tax or a levy, so the example reads as what it is."""
+    return amount * rate
+
+
+def less(amount: float, minus: float) -> float:
+    """`amount` less `minus`: a gain after a loss set off against it, a price less its cost. Used instead of nav(units=1) for a difference."""
+    return amount - minus
+
+
 FUNCS: Dict[str, Callable[..., object]] = {f.__name__: f for f in (
     lumpsum_fv, monthly_rate, sip_fv, step_up_sip_fv, invested, cagr, absolute_return, xirr, sip_xirr, units_bought, rupee_cost_average,
     expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe, period_rate, ratio,
-    after_charge)}
+    after_charge, charge_at, less)}
 
 
 def run(fn: str, args: Dict[str, object], key: str = "") -> float:
