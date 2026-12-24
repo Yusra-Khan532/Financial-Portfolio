@@ -261,3 +261,61 @@ def apply(fixed: Dict[str, object], text: str, done: Optional[Dict[str, object]]
         out["score"] = max(0.0, float(out["score"]) - EXPLAINS_POINTS)
         out["notes"] = list(out.get("notes") or []) + ["does not explain: " + "; ".join(str(x) for x in rep["missing"][:3])]
     return out
+
+
+# ------------------------------------------------------------------ the shared figure check (B7, 24 Dec 2026; OWN-AI's rules)
+# One function for the composer (any miss: today's lines are kept) and the graders' "explains" check (a miss fails it). A sentence the
+# composer or a card writes may carry only figures a held fact carries, with the same sign, only dates a held fact gives, and no cause unless
+# a held fact gives one. A comparison worked from two held figures comes from derived(), and figures_held accepts it only when named.
+CAUSE = re.compile(r"\b(?:because|due to|driven by|owing to|thanks to|as a result|on the back of|led by)\b", re.I)
+
+
+def _fall_before(text: str, fig: str) -> bool:
+    i = (text or "").find(fig)
+    return i > 0 and bool(re.search(r"\b(?:fell|down|lost|lower|declined|dropped|shrank|minus)\s*(?:by\s*)?$", text[max(0, i - 14):i], re.I))
+
+
+def _figs(text: str) -> List[tuple]:
+    """Each figure as ((value, unit), negative, as written), read by the figure check every answer already has (ask/figcheck.figures_in)."""
+    from .figcheck import figures_in
+    out = []
+    for f in figures_in(text or ""):
+        shown = str(f.get("text") or "").strip()
+        out.append(((round(float(f.get("value") or 0.0), 6), str(f.get("unit") or "")), bool(f.get("negative")) or _fall_before(text, shown), shown))
+    return out
+
+
+def figures_held(text: str, facts: Sequence[str], derived: Sequence[str] = ()) -> List[str]:
+    """The figures and dates in `text` that no held fact carries (a figure with the other sign counts as not held), as written; empty: every
+    one is held. `derived`: phrases derived() wrote from held figures ("about 20 times"), whose figures are not looked up. Pure: tested."""
+    body = text or ""
+    for phrase in derived:
+        body = body.replace(phrase, " ")
+    pool = {(k, neg) for line in facts for k, neg, _ in _figs(line)}
+    bad = [shown for k, neg, shown in _figs(body) if (k, neg) not in pool]
+    held = " ".join(facts).lower()
+    bad += [m.group(0) for m in DATE.finditer(body) if m.group(0).lower() not in held]
+    return bad
+
+
+def derived(a: float, b: float, kind: str = "ratio") -> Optional[str]:
+    """A comparison of two held figures in plain words, checked here: "about twice", "about half", "about N times" (3 or more; to the
+    nearest whole number under 10, to the nearest 5 from 10);
+    None when there is nothing worth saying (b zero, or the two within a third of each other). Pure: tested."""
+    if kind != "ratio" or not b or a <= 0 or b <= 0:
+        return None
+    r = float(a) / float(b)
+    if 0.4 <= r <= 0.6:
+        return "about half"
+    if 1.75 <= r < 2.5:
+        return "about twice"
+    if r >= 2.5:
+        n = int(round(r)) if r < 10 else int(round(r / 5.0)) * 5       # a rough comparison stays rough: "about 20 times", never "about 21"
+        return f"about {n} times"
+    return None
+
+
+def causes_not_held(text: str, facts: Sequence[str]) -> List[str]:
+    """The cause words in `text` that no held fact uses (OWN-AI: "yields rose as ..." invents a reason unless a held line gives it). Pure."""
+    held = " ".join(facts)
+    return [m.group(0).lower() for m in CAUSE.finditer(text or "") if not re.search(r"\b" + re.escape(m.group(0)) + r"\b", held, re.I)]
