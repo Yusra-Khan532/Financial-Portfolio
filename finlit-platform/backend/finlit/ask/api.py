@@ -77,7 +77,6 @@ from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's
 TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from . import repeat               # task #875: a cut answer asked again, or a question sent twice at once, is not counted twice
-from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
@@ -420,8 +419,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
     # Task #621, pack 07: a question asking FinLit AI to advise (buy, sell, hold or exit; a price target; where a price will go) gets the fixed
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
+    # OWN-AI (the coordinator, 24 Dec 2026, from B7's finding): the no-advice rule is a safety rule, so it runs for every caller whatever the
+    # p1_ai_card switch says. That switch staged task #621's pack 07 for release (administrators first); it still releases the pack's other parts.
     rule = advice.advice_intent(question) if kind == "question" else None
-    if rule and (is_admin or await advice_on(request)):
+    if rule:
         sym = await advice_company(request, st, ctx, question, body.symbol)
         # OWN-AI (the coordinator's decision, 24 Dec 2026): behind ASK_EXPLAIN, an advice question on one company is answered with the facts a
         # member weighs, asked again in describing words through the same path as any question (so every figure is FinLit's and the output
@@ -1356,15 +1357,6 @@ async def used_safe(pool, user_id: str, month, kind: str) -> int:
     except Exception:
         log.warning("ask: the allowance could not be read (Postgres); shown as 0")
         return 0
-
-
-async def advice_on(request: Request) -> bool:
-    """Task #621's switch for the advice reply. Task #771: when it cannot be read (Postgres down), ON: an advice question then gets the fixed reply,
-    the safe side of the no-advice rule, never an error."""
-    try:
-        return bool((await p1_flags.switched_on(request)).get("p1_ai_card"))
-    except Exception:
-        return True
 
 
 def gateway_of(request: Request, st, ctx: Ctx) -> MemberGateway:
