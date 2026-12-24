@@ -1,0 +1,2000 @@
+{
+ "schema": 1,
+ "doc_id": "K084",
+ "path": "/learn/knowledge/ipo-and-capital-raising/ipo-introduction",
+ "title": "IPO: Complete Introduction",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "What listing is, how the primary market differs from the secondary market, the IPO life cycle from DRHP to T+3, and who does what.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "India listed 366 companies through IPOs in 2025-26, raising ₹1,88,616 crore, and SEBI's annual report ranks India first in the world by number of IPOs and third by money raised.",
+   "body_html": "<p>An initial public offering (IPO) is the first time a company offers its shares to the general public and then lists them on a stock exchange. Before the IPO, the shares are held by a small group: founders, promoters, employees and private investors. After it, anyone with a demat account can own and trade them. In India the process is governed by the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, known as the ICDR, whose consolidated text was last amended on 21 March 2026.</p><p>The money in an IPO goes to one of two places. In a fresh issue the company creates new shares and keeps the money. In an offer for sale (OFS), existing shareholders sell part of what they hold and the money goes to them, not to the company. SEBI's own study of IPOs from April 2011 to December 2025 found that ₹5 lakh crore of ₹7.9 lakh crore raised, or 63 per cent, went to selling shareholders. That single split is the first thing an offer document tells a reader about who benefits from the issue.</p><p>This primer covers what listing is, how the primary market (where shares are first issued) differs from the secondary market (where they then trade), the life cycle from the draft offer document to the first trade at T+3, and who does what along the way. Each deep step has its own document in this category, linked where it comes up. Live issue data (what opens this week, price bands, lot sizes, subscription) is on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which lists open, upcoming, closed and listed issues for the Main Board and the SME platforms.</p><p>Five real issues anchor the explanation: LIC in 2022 (a government offer for sale), Paytm in 2021 (a company with no identifiable promoter, sold mostly to institutions), Hyundai Motor India in 2024 (a foreign parent selling part of its Indian unit), Reliance Power in 2008 (the older rule set) and Trafiksol in 2024 (an SME issue whose listing was stopped and whose money was ordered refunded).</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "An IPO is a company's first public offer of shares, made through an offer document filed with SEBI; the ICDR's Main Board route asks for net tangible assets of ₹3 crore, average operating profit of ₹15 crore and net worth of ₹1 crore.",
+   "body_html": "<p>Listing means that a stock exchange admits a company's shares to trading, so that buyers and sellers can deal in them through brokers at prices the market sets each day. Because the SCRR requires a minimum public offer, an IPO is the usual door to listing in India: it puts a set slice of the company in public hands, and the shares then begin trading on T+3. The distinction between the primary market and the secondary market is the core idea. The primary market is where securities are created and sold for the first time: the IPO, a follow-on offer, a rights issue, a qualified institutions placement. Money moves between investors and the issuer or the selling shareholders. The secondary market is the stock exchange's order book, where investors trade existing shares with each other; the company receives nothing from those trades. An IPO is the hinge between the two. The investor applies in the primary market, receives shares in the demat account, and from listing day can trade them in the secondary market. How exchanges themselves are organised and how they earn is set out on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets\">capital markets sector page</a>, and their fee lines and reported figures on the <a href=\"/learn/sectors/financial-services/capital-markets/exchange-and-data-platform\">exchange and data platform page</a>.</p><p>The ICDR sets who may make an IPO on the Main Board. Under Regulation 6(1) an issuer qualifies if, in each of the three preceding full years, it had net tangible assets of at least ₹3 crore (not more than 50 per cent of them held in monetary assets, a limit that does not apply to an issue made entirely by offer for sale), an average operating profit of at least ₹15 crore with a profit in each of those years, and a net worth of at least ₹1 crore. A company that fails these tests is not shut out. Regulation 6(2) lets it make an IPO only through book building and only if at least 75 per cent of the net offer goes to qualified institutional buyers (QIBs: mutual funds, insurers, banks, large pension funds and similar regulated institutions); if it cannot allot that much to QIBs, it refunds all the money.</p><p>Smaller companies use a separate chapter of the ICDR, Chapter IX, to list on the SME platforms of BSE and NSE. An issuer with post-issue paid-up capital up to ₹10 crore may make an SME IPO, and one above ₹10 crore and up to ₹25 crore may also choose it, provided its operating profit (EBITDA) was ₹1 crore for at least two of the previous three financial years. The two routes differ in size, investor base and rules; the <a href=\"/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos\">Main Board and SME comparison</a> and the <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPO document</a> take them in depth.</p><p>Why a company chooses to list, and what it gives up in return, is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">why companies go public</a>. This document stays with what an IPO is and how it runs.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Under SEBI's T+3 timetable, mandatory for issues opening on or after 1 December 2023, shares are credited by 6 pm on T+2 and trade on T+3, where T is the day the issue closes.",
+   "body_html": "<p>An IPO runs in a fixed order, and each step has a named party and a deadline. The full end-to-end detail is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process end to end</a>; the outline below shows how the pieces fit.</p><h3>Step 1: appoint the lead managers and prepare the draft</h3><p>The issuer appoints one or more SEBI-registered merchant bankers as book running lead managers (Regulation 23(1)). At least one must not be an associate of the issuer, and an associate lead manager can only handle marketing (Regulation 23(3)). The lead managers file the draft offer document on the issuer's behalf (Regulation 25(1)) and run the book. What merchant bankers do as a business, and how they earn from it, is described on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/other-capital-market-related-services\">capital-market services page</a>; their underwriting role is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>. Before filing, shares held by promoters, the promoter group, selling shareholders, directors, key managerial personnel, senior management and QIBs must be in dematerialised form, a requirement widened from 8 October 2025.</p><h3>Step 2: file the draft red herring prospectus (DRHP)</h3><p>Through the lead managers, the issuer files the draft offer document with SEBI and the stock exchanges, with fees and, since the 21 March 2026 amendment, a draft abridged prospectus (Regulation 25). Within two working days it publishes an announcement in an English national daily, a Hindi national daily and a regional language paper, and the draft stays open for public comment for at least 21 days on the websites of the issuer, SEBI, the exchanges and the lead managers (Regulation 26). SEBI then issues its observations. The issue must open within twelve months of those observations (Regulation 44(1)). How to read a draft is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a>.</p><h3>Step 3: file the red herring prospectus (RHP) and fix the price band</h3><p>After SEBI's observations are addressed, the issuer files the red herring prospectus with the Registrar of Companies; the issue can open at least three working days later. The RHP has everything except the final price and size. The price band, a floor and a cap, is announced at least two working days before opening, with financial ratios worked out at both ends of the band (Regulation 29(4) and 29(5)). The cap can be at most 120 per cent of the floor and, since 14 January 2022, at least one hundred and five per cent of it. Reading the RHP is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>, and how the band and the cut-off option work is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">the price band and cut-off price</a>.</p><h3>Step 4: anchor book, then the public bid period</h3><p>Anchor investors, QIBs bidding at least ₹10 crore each on the Main Board, bid one day before the issue opens, and their allocation is finished and published on the exchange websites the same day. The public issue then stays open for at least three and at most ten working days (Regulation 46). Every bid other than an anchor bid is made through ASBA (application supported by blocked amount): the money stays in the applicant's bank account and is only blocked, not debited, until allotment (Regulation 35). Individuals can block funds through a UPI mandate for bids up to ₹5 lakh; a sponsor bank passes the mandate between the exchanges and NPCI. Before blocking, the bank checks that the PAN on the bid matches the PAN linked to the account. Anchors are covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>, and price discovery through the book in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p><h3>Step 5: close, allot, credit, list</h3><p>On the closing day (T), QIB and non-institutional bids are accepted until 4 pm and retail bids until 5 pm. The basis of allotment is approved by the designated stock exchange before 9 pm on T+1. On T+2 funds move to the issuer and selling shareholders, unsuccessful amounts are unblocked, shares are credited to demat accounts before 6 pm, and the listing application goes in before 7:30 pm. Trading starts on T+3. Working days here are exchange trading days, excluding Sundays and bank holidays. If allotment, refund or unblocking runs late, the issuer pays interest at 15 per cent a year (Regulation 50(3)). Allotment rules, including the minimum-lot draw for retail applicants, are explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>; how shares reach a demat account and how a trade settles afterwards is in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">demat accounts, depositories and settlement</a>.</p><h3>Who does what</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Party</th><th>Role in the IPO</th><th>Rule</th></tr></thead><tbody><tr><td>Issuer and promoters</td><td>Decide the issue, sign the offer document, bring in the minimum promoter contribution</td><td>ICDR Reg 14, 16</td></tr><tr><td>Book running lead managers</td><td>File the draft offer document, market the issue (the only role of an associate lead manager), run the book</td><td>ICDR Reg 23</td></tr><tr><td>SEBI</td><td>Takes comments on the draft and issues observations</td><td>ICDR Reg 25, 26</td></tr><tr><td>Stock exchanges</td><td>Bidding platform, approval of the basis of allotment, listing and the start of trading</td><td>Master Circular, Chapter 11</td></tr><tr><td>Self-certified syndicate banks and sponsor bank</td><td>Block and unblock ASBA and UPI amounts</td><td>ICDR Reg 35; Master Circular, Chapter 10</td></tr><tr><td>Registrar to the issue</td><td>Cross-checks the PAN in the demat account against the bank PAN; mismatched bids are invalid</td><td>Master Circular, Chapter 11</td></tr><tr><td>Depositories</td><td>Credit allotted shares to demat accounts; mark lock-ins</td><td>ICDR Reg 17(2)</td></tr><tr><td>Monitoring agency</td><td>A credit rating agency that tracks how fresh-issue money is used, for fresh issues above ₹100 crore</td><td>ICDR Reg 41(1)</td></tr></tbody></table></div><p>The roles of depositories, clearing houses and registrars as businesses are described on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">depositories and intermediaries page</a>.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "India's 366 IPOs of 2025-26 split into 19 offers for sale only (₹50,849 crore), 214 fresh issues only (₹21,866 crore) and 133 mixed issues (₹1,15,901 crore), across 109 Main Board and 257 SME listings.",
+   "body_html": "<p>IPOs are classified on four separate axes. A single issue sits somewhere on each: who gets the money, how the price is set, which board it lists on, and which eligibility route it uses.</p><h3>By where the money goes: fresh issue, offer for sale, or both</h3><p>A fresh issue creates new shares; the company receives the money and existing holders are diluted. An offer for sale moves existing shares from current holders to new ones; the company receives nothing. Many issues mix the two. Under Regulation 8, only fully paid-up shares held for at least one year before the draft is filed may be offered for sale. In SEBI's 2025-26 data, the 133 mixed issues raised ₹57,735 crore through the sale part and ₹58,166 crore as fresh capital. The trade-offs for the company and the reader are in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p><h3>By how the price is set: book building or fixed price</h3><p>In a book-built issue, bids are collected within a price band and the final price is set from the demand recorded in the book. In a fixed-price issue the price is stated in advance. Allocation rules differ: a book-built issue under Regulation 6(1) reserves at least 35 per cent of the net offer for retail individual investors, while a fixed-price issue reserves at least 50 per cent for them (Regulation 32(4)). A Regulation 6(2) issue can only be book built. See <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">fixed-price IPOs</a> for the fixed-price route.</p><h3>By board: Main Board or SME platform</h3><p>Main Board issues follow the ICDR's general chapters; SME issues follow Chapter IX and list on the SME platforms of BSE and NSE. The minimum application differs sharply. On the Main Board, the minimum application value falls in a ₹10,000 to ₹15,000 range (Regulation 47(2)). On the SME platform, an application is at least two lots and above ₹2 lakh (Regulation 267(2)), so an SME bid is at least ₹2 lakh. In 2025-26 the SME platforms had a record 257 listings raising ₹11,587 crore, an average of ₹45.1 crore an issue, against 109 Main Board IPOs with a median size of ₹760 crore.</p><h3>By eligibility route: Regulation 6(1) or 6(2)</h3><p>A profitable company that meets the asset, profit and net-worth tests uses Regulation 6(1): at least 35 per cent retail, at least 15 per cent non-institutional and not more than 50 per cent to QIBs. A company that does not, often a loss-making technology firm, uses Regulation 6(2): at least 75 per cent to QIBs, not more than 15 per cent to non-institutional investors and not more than 10 per cent to retail. The investor categories behind these shares, and how their demand is counted, are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>.</p><h3>Related issues that are not IPOs</h3><p>Once listed, a company raises money through a follow-on public offer, a rights issue to existing holders, a qualified institutions placement or a preferential allotment; a large holder can sell through the exchange's offer for sale window. Each has its own document: <a href=\"/learn/knowledge/ipo-and-capital-raising/fpo-follow-on-public-offer\">FPO</a>, <a href=\"/learn/knowledge/ipo-and-capital-raising/rights-issues\">rights issues</a>, <a href=\"/learn/knowledge/ipo-and-capital-raising/qualified-institutions-placement-qip\">QIP</a>, <a href=\"/learn/knowledge/ipo-and-capital-raising/preferential-allotment-and-private-placement\">preferential allotment</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/offer-for-sale-through-exchange-mechanism\">offer for sale through the exchange</a>, compared side by side in <a href=\"/learn/knowledge/ipo-and-capital-raising/fpo-rights-qip-preferential-compared\">the comparison</a>. In 2025-26, rights issues alone raised ₹46,168 crore across 139 issues.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "LIC's band of ₹902 to ₹949 had a cap 5.21% above the floor, and its shares opened at ₹867.20 on listing day, 8.62% below the issue price.",
+   "body_html": "<p>A handful of measures describe any IPO. Each is a simple ratio; the worked examples use figures from the LIC, Paytm and Hyundai offer documents and SEBI's annual report, and were computed in code.</p><h3>Price band width</h3><p>Width = cap ÷ floor − 1. The ICDR keeps the cap between one hundred and five per cent and 120 per cent of the floor, so the width lies between 5% and 20%. LIC's band of ₹902 to ₹949 gives 5.21%; Hyundai Motor India's band of ₹1,865 to ₹1,960 gives 5.09%. Both sit near the lower edge of what the rule allows.</p><h3>Lots and application value</h3><p>Bids are made in lots, a fixed number of shares. Lots that an amount covers = amount ÷ (price × lot size), rounded down. LIC bids were in multiples of 15 shares. One lot at the ₹949 cap cost ₹14,235, inside today's ₹10,000 to ₹15,000 Main Board band for the minimum application. A retail individual investor is one who bids for not more than ₹2 lakh. At ₹949, ₹2 lakh covers 14 lots, or 210 shares worth ₹1,99,290 at the cap price. (LIC's retail applicants actually paid ₹45 less per share as a discount; the example uses the cap to show the method.)</p><h3>Listing-day change</h3><p>Listing-day change = opening price ÷ issue price − 1. LIC opened at ₹867.20 against ₹949, a change of -8.62%. Paytm opened on NSE at ₹1,955 against ₹2,150, a change of -9.07%. This is a description of a past price, not a return anyone earned: an allottee's result depends on when, and whether, the shares were later sold. Longer post-listing behaviour is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance\">IPO listing and post-listing performance</a>.</p><h3>Offer-for-sale share</h3><p>OFS share = sale portion ÷ total issue. Paytm's up to ₹100,000 million sale portion against a ₹183,000 million issue gives 54.64%. For the whole of 2025-26, the 19 sale-only issues (₹50,849 crore) plus the sale part of mixed issues (₹57,735 crore) make ₹1,08,584 crore against ₹1,88,616 crore raised, an OFS share of 57.57%. LIC and Hyundai were 100 per cent offers for sale. The higher this share, the less of the money stays in the business.</p><h3>Offer as a share of the company, and growth in listings</h3><p>The public offer as a share of post-issue capital shows how much of the company changes hands. LIC's offer was 3.5% of its post-offer paid-up equity; Hyundai's was 17.50%. The number of newly listed companies rose from 320 in 2024-25 to 366 in 2025-26, an increase of 14.38%. Subscription, how many times the shares on offer were bid for, is read on the <a href=\"/learn/tools/ipo\">IPO tool</a> for live issues and explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>; valuation ratios at the band are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's IPO rules sit in the ICDR Regulations as amended to 21 March 2026, the ICDR Master Circular of 9 February 2026, and Rule 19(2)(b) of the SCRR, whose six-tier minimum public offer took effect on 13 March 2026.",
+   "body_html": "<p>Three instruments carry most of the law. The ICDR Regulations, 2018 set eligibility, disclosure, pricing, allocation, lock-in and timelines; SEBI's legal page lists the consolidated text as last amended on 21 March 2026. The ICDR Master Circular (HO/49/14/14(2)2026-CFD-POD2/I/4518/2026, last updated 9 February 2026) holds the operating detail: ASBA and UPI in Chapter 10, the T+3 timetable in Chapter 11 and Annexure XXIII. The Securities Contracts (Regulation) Rules, 1957 fix how much of the company must be offered to the public.</p><h3>Allocation and investor categories</h3><p>For a book-built Regulation 6(1) issue, Regulation 32(1) gives at least 35 per cent of the net offer to retail individual investors, at least 15 per cent to non-institutional investors (NIIs) and not more than 50 per cent to QIBs, of which 5 per cent goes to mutual funds. FinLit found no rule or board decision that cuts the retail share for large issues; the text as amended to 21 March 2026 still says not less than 35 per cent. Since 1 April 2022 (1 July 2022 for issues of ₹10,000 crore or more), one third of the NII portion is kept for applicants above ₹2 lakh and up to ₹10 lakh and two thirds for those above ₹10 lakh (Regulation 32(3A)); each NII is allotted at least the minimum application size, subject to availability. Retail applicants, retail shareholders and reserved employees may be offered a price up to 10 per cent lower than other categories (Regulation 30(1)); an employee reservation is capped at 5 per cent of post-issue capital.</p><h3>Anchor investors</h3><p>Up to 60 per cent of the QIB portion may go to anchors (Regulation 32(3)). Rules substituted with effect from 1 December 2025 set the numbers: for an anchor allocation up to ₹250 crore, between two and 15 anchors, each allotted at least ₹5 crore; beyond that, up to 15 more for every further ₹250 crore. 40 per cent of the anchor portion is now reserved, 33.33 per cent for domestic mutual funds and 6.67 per cent for life insurers and pension funds, replacing the earlier one-third for mutual funds. Half of an anchor's shares are locked in for 90 days and half for 30 days. If the final price is above the anchor price the anchor pays the difference; if below, nothing is refunded.</p><h3>Promoter contribution and lock-in</h3><p>Regulation 14 requires promoters to keep at least 20 per cent of post-issue capital, unless the issuer has no identifiable promoter. That minimum is locked in for 18 months from allotment, or three years if most of the fresh money goes to capital expenditure; holdings above it are locked in for six months, or one year in the capex case. All pre-issue capital held by others is locked in for six months (Regulation 17(1)). From 21 March 2026, where a lock-in cannot be created, for example on pledged shares, depositories record the shares as non-transferable for the period (Regulation 17(2)); SEBI's circular of 8 April 2026 put that mechanism into operation, with the depositories' framework asking issuers to amend their articles, inform lenders and disclose it in the offer document. Lock-in mechanics and what happens when they end are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes\">IPO lock-in and shareholding changes</a>.</p><h3>Use of money, minimum subscription, timelines</h3><p>Money for general corporate purposes is capped at 25 per cent of the amount raised, and together with unidentified acquisition targets at 35 per cent (Regulation 7(2) and 7(3)). If the fresh issue exceeds ₹100 crore, a SEBI-registered credit rating agency monitors the use of proceeds (Regulation 41(1)). An issue other than an offer for sale fails unless it receives at least 90 per cent of the offer, with money refunded within four days (Regulation 45), and no allotment is made if there are fewer than 1,000 prospective allottees. SEBI's circular SEBI/HO/CFD/TPD1/CIR/P/2023/140 of 9 August 2023 cut the listing timeline from T+6 to T+3: voluntary for issues opening on or after 1 September 2023 and mandatory from 1 December 2023. A May 2024 amendment removed the old deposit of 1% of the issue size with the designated exchange.</p><h3>Minimum public offer: the six tiers</h3><p>Regulation 31 of the ICDR points to Rule 19(2)(b) of the SCRR. As substituted from 13 March 2026, a company with post-issue capital at the offer price up to ₹1,600 crore offers at least 25 per cent to the public. Above that, the minimum shrinks as a share but grows in rupees: the percentage equal to ₹400 crore up to ₹4,000 crore; 10 per cent up to ₹50,000 crore; the percentage equal to ₹1,000 crore and at least 8 per cent up to ₹1 lakh crore; the percentage equal to ₹6,250 crore and at least two and three-quarters per cent up to ₹5 lakh crore; and above ₹5 lakh crore, the percentage equal to ₹15,000 crore and at least 1 per cent, with an absolute floor of two and one-half per cent. Before this change there were four tiers, the top one asking for ₹5,000 crore and at least 5 per cent above ₹1 lakh crore. Large companies must then reach 25 per cent public shareholding over three, five or ten years depending on their tier, and Rule 19A requires every listed company to keep at least 25 per cent and restore it within twelve months if it slips.</p><h3>Changes announced, not yet in force</h3><p>Six announcements sit in the table below. On 22 December 2026 the SEBI board approved a rewrite of the SME IPO framework (PR No. 85/2026). The choice between the SME platform and the Main Board would be set by post-issue market value rather than paid-up capital. The profit test would rise, from ₹1 crore of operating profit in two of the last three years to an average of ₹3 crore over three years, with a route for issuers that miss it if at least 75 per cent of the net offer goes to QIBs. The minimum application would fall below today's floor of above ₹2 lakh, each retail applicant would be allotted at least one lot subject to availability, and the minimum number of allottees would rise from 200 to 500. Mandatory underwriting and market making would go and a 90% minimum subscription would apply. The cut-off values and the new application size are set out on FinLit's <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions page</a>, which tracks each board meeting. The framework takes effect only once notified in the Gazette, followed by a 90-day transition in which issuers may choose either framework. It followed the consultation paper of 14 October 2026, which carried 51 proposals and drew comments from 36 entities.</p><p>The same meeting approved a separate change, which followed its own consultation paper of 13 October 2026: a monitoring agency would be compulsory for every issue except an offer for sale, whatever its size. Today one is required only when money raised through an IPO, preferential issue or QIP exceeds ₹100 crore, or ₹50 crore in an SME IPO. The agency would report straight to the exchanges within 45 days of each quarter's end (half-yearly for SME-listed companies) and within 60 days after the last quarter of the year, and the exchanges would fine a company ₹50,000 for each instance of non-cooperation. On 4 November 2026 SEBI set up a working group to review the Innovators Growth Platform, the ICDR's listing route for innovation-led companies, including its eligibility, listing and migration rules. On 16 November 2026 it formed a sub-group of its Primary Market Advisory Committee to review the ICDR chapters on eligibility, lock-in, allocation and allotment, disclosures, pricing and due diligence; neither group has reported yet. On 23 November 2026 SEBI issued an advisory on the grey market premium, covered under risks. None of these changes the rules above until it is notified.</p><p>Tax on gains from shares bought in an IPO is not a listing rule; how such gains are taxed is covered in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>. The full rulebook is mapped in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework\">the IPO regulatory framework</a>.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "SEBI's annual report places India first worldwide by number of IPOs and third by funds raised in 2025-26, with offers for sale often above half of issue size against 6-29 per cent in the US.",
+   "body_html": "<p>Every major market makes a company disclose before it sells shares to the public, but the mechanics differ. In the United States, the SEC describes going public as typically meaning an IPO. Under the Securities Act a company files a registration statement with the SEC before offering, and the registered securities may not be sold until SEC staff declares that statement effective. After that it reports under the Exchange Act.</p><p>The US registration statement has two parts. Part I is the prospectus given to investors: the business, financial condition and results, risk factors, management, and audited financial statements. Part II holds additional information and exhibits that are filed but not delivered to investors. Any company may use Form S-1; non-financial disclosure follows Regulation S-K and financial statements follow Regulation S-X. India's structure looks alike in outline: a draft reviewed by the regulator, then a final prospectus. Indian features that the two SEC pages read for this document do not describe include a public comment period of at least 21 days on the draft, fixed investor categories with a reserved share for retail investors, and a regulator-set timetable that lists shares on the third working day after close.</p><p>The biggest contrast SEBI itself draws is in who receives the money. In its study of IPOs to December 2025, the offer-for-sale share of India's IPOs often exceeded 50 per cent of issue size, against 0 to 4 per cent in China and Hong Kong and 6 to 29 per cent in the US, based on Bloomberg data cited by SEBI. Indian Main Board IPOs had an OFS share above 60 per cent from 2016, peaking at 87 per cent in 2020, while SME issues stayed mostly fresh issues with OFS between 0 and 27 per cent. The share of 'OFS-dominant' issues (above 70 per cent) fell from over half in 2017-2021 to about one-fourth recently.</p><p>Scale has also shifted. SEBI's chairman's message for 2025-26 places India first in the world by number of IPOs and third by funds raised. One further comparison is a listing venue inside India: on an exchange in an International Financial Services Centre, the 25 per cent minimum public offer for smaller companies reads as 10 per cent, whatever the post-issue capital. FinLit has not researched IPO processes outside India and the US for this document, so it does not compare other regulators.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five issues show the range: LIC's ₹205,572.31 million government sale in 2022, Paytm's ₹183,000 million Regulation 6(2) issue in 2021, Hyundai's ₹278,556.83 million sale in 2024, Reliance Power in 2008 and Trafiksol's refunded SME issue.",
+   "body_html": "<h3>LIC, May 2022: a government offer for sale</h3><p>What happened. The President of India, acting through the Ministry of Finance, offered 22,13,74,920 shares of Life Insurance Corporation of India in a book-built offer for sale under Regulation 6(1), aggregating ₹205,572.31 million as stated in the prospectus of 12 May 2022. The price band was ₹902 to ₹949 and the offer price was set at the cap, ₹949, which is 94.9 times the face value of ₹10. Retail investors and eligible employees received a discount of ₹45 a share and eligible policyholders a discount of ₹60, with 2,21,37,492 shares (0.35%) reserved for policyholders. Anchors bid on 2 May 2022, the public bid period ran from 4 May to 9 May 2022, BSE was the designated exchange, KFin Technologies was the registrar and ten book running lead managers handled the issue.</p><p>Why it matters. Because it was entirely an offer for sale, LIC itself received none of the money; it all went to the government as selling shareholder. The issue also shows category reservations and differential pricing working together in one book. The offer was 3.5% of post-offer paid-up equity; the prospectus records that SEBI, by a letter of 25 April 2022 to the Department of Investment and Public Asset Management, granted a one-time exemption to offer that share.</p><p>What happened after. LIC listed on 17 May 2022 and opened on BSE at ₹867.20, 8.62% below the ₹949 issue price. A later offer document's table of past issues records the closing price at 27.2% below the issue price on the 30th calendar day, 28.1% below on the 90th and 33.8% below on the 180th. FinLit has not verified LIC's subscription figures from a primary source and does not state them.</p><h3>Paytm (One 97 Communications), November 2021: the Regulation 6(2) route</h3><p>What happened. One 97 Communications, which had no identifiable promoter, filed a red herring prospectus on 26 October 2021 for an issue of up to ₹183,000 million: a fresh issue of ₹83,000 million and an offer for sale of up to ₹100,000 million, including ₹47,044.3 million from Antfin, ₹16,890.3 million from SVF Panther and ₹4,026.5 million from the founder. Because it was made under Regulation 6(2), at least 75 per cent went to QIBs, not more than 15 per cent to NIIs and not more than 10 per cent to retail. Anchors bid on 3 November 2021 and the public bid period ran from 8 November to 10 November 2021.</p><p>Why it matters. Paytm shows the route open to companies that do not meet the profitability tests: institutions take most of the issue, and the retail share is capped rather than guaranteed. It also shows a mixed issue in which the sale part, 54.64% of the total, was larger than the fresh money.</p><p>What happened after. The issue price was ₹2,150. The shares listed on 18 November 2021 and opened on NSE at ₹1,955, 9.07% below it. LIC's prospectus, in its table of issues handled by one of its lead managers, records the closing price 38.56% below the issue price on the 30th calendar day and 60.40% below on the 90th. FinLit has not verified the price band or subscription figures from a primary source.</p><h3>Hyundai Motor India, October 2024: a foreign parent sells down</h3><p>What happened. Hyundai Motor Company, the promoter, offered 14,21,94,700 shares of its Indian subsidiary in a pure offer for sale under Regulation 6(1), aggregating ₹278,556.83 million as stated in the prospectus of 17 October 2024. There was no fresh issue. The band was ₹1,865 to ₹1,960 and the offer price was fixed at the cap, ₹1,960, with an employee discount of ₹186. The offer was 17.50% of post-offer paid-up capital, and the net offer 17.40%. Anchors bid on 14 October 2024 and the issue was open from 15 October to 17 October 2024.</p><p>Why it matters. The offer was larger in rupees than LIC's or Paytm's, and all of it was for the selling parent, none for the Indian company. FinLit has not seen an official ranking of Indian IPOs by size and does not rank it. It is also an example of the minimum public offer at work: a large company can list with well under 25 per cent in public hands and then has years to reach that level.</p><p>What happened after. FinLit has not confirmed Hyundai Motor India's listing price from a primary source read for this document, so it is not stated; the <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations tool</a> is where FinLit collects a listed company's filings, including later disclosures.</p><h3>Reliance Power, January 2008: the older rulebook</h3><p>What happened. Reliance Power offered 26,00,00,000 shares at ₹450, which was 45 times the face value, with a ₹20 discount for retail applicants. The issue aggregated ₹115,632 million net of the retail discount and included a promoters' contribution of 3,20,00,000 shares; it was 11.5% of post-issue capital. The bid period ran from 15 January to 18 January 2008. The allocation was at least 60 per cent to QIBs, at least 10 per cent to non-institutional investors and at least 30 per cent to retail, and retail and non-institutional bidders could pay ₹115 a share on application, with the rest later.</p><p>Why it matters. The issue came under the rules that preceded the ICDR, and the contrast is instructive. Today a Regulation 6(1) issue gives retail at least 35 per cent and every bid is made through ASBA. The ICDR still lets a fresh issue collect part of the price on application, at least 25 per cent, with the rest called within twelve months unless a monitoring agency is appointed (Regulations 47(4) and 48); an offer for sale is paid in full on application. FinLit has not verified Reliance Power's listing price or subscription multiple from a primary source and does not state them.</p><h3>Trafiksol ITS Technologies, 2024: an SME listing stopped</h3><p>What happened. Trafiksol filed its draft offer document with BSE on 31 May 2024 for an SME IPO of 64.10 lakh fresh shares at ₹66 to ₹70. The issue was open from 10 September to 12 September 2024, was oversubscribed 345.65 times, and priced at ₹70, raising ₹44.87 crore. Its sole book running lead manager was Ekadrisht Capital Private Limited. A complaint reached SEBI and BSE a day before the scheduled listing date: one stated object, a ₹17.70 crore software purchase, was from a vendor with questionable financials. On 17 September 2024, the day set for listing, BSE in consultation with SEBI put the listing on hold.</p><p>Why it matters. SEBI's interim order of 11 October 2024 directed an investigation and told BSE to keep the proceeds in an interest-bearing account. The investigation report of 11 November 2024 found an intent to divert funds through misleading objects, misstated financials and concealment. On 3 December 2024 SEBI ordered the company to refund the money to allottees within a week, under BSE's oversight and with interest, and to cancel the allotted shares. A high subscription figure said nothing about the quality of the disclosure.</p><p>What happened after. SEBI's final order of 28 August 2026 restrained the company and two individuals from the securities market for one year and imposed penalties: ₹30 lakh in total on the company, ₹50 lakh on Jitendra Narayan Das and ₹25 lakh on Poonam Das. The lead manager's role was handled in separate proceedings. SEBI's consultation paper of 14 October 2026 and the board decision of 22 December 2026 on the SME framework followed. Red flags of this kind are the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Public equity fundraising through IPOs, FPOs and rights issues reached ₹2.3 lakh crore in 2025-26, up 11.7 per cent, and 78 issues above ₹500 crore each made up 85.8 per cent of the money raised.",
+   "body_html": "<p>For a company, an IPO turns private ownership into a traded price and, where there is a fresh issue, brings money into the business; the reasons companies give for listing are in <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">why companies go public</a>. For selling shareholders, such as founders, private equity funds or a government, the IPO is an exit or part-exit at a price set by the book.</p><p>For investors, the IPO is one of the few times a company's full history is laid out in one document, with SEBI's observations addressed and the lead managers' due diligence behind it. The rules protect small applicants in specific ways: a reserved share of at least 35 per cent in Regulation 6(1) book-built issues, a minimum-lot allotment to each retail allottee subject to availability (Regulation 49(4)), money blocked rather than paid until allotment, and interest at 15 per cent a year if refunds or unblocking run late. They do not protect against price. LIC and Paytm both opened below their issue prices, and Paytm was 60.40% below on the 90th day.</p><p>For the market as a whole, IPOs add to the list of companies that investors can own through an exchange. SEBI's data show how concentrated the money is: in 2025-26, 78 issues larger than ₹500 crore raised ₹2,01,619 crore, 85.8 per cent of everything raised through public and rights issues. Main Board IPOs raised ₹1.8 lakh crore, up 8.9 per cent, while total equity public issues (IPOs and FPOs) slipped 0.9 per cent to ₹1.9 lakh crore. Since the SME platforms began, 1,496 entities have listed on them and 365 have moved up to the Main Board, raising ₹40,222 crore through SME IPOs, as of 31 July 2026.</p><p>The offer-for-sale share matters for impact. When most of an issue is a sale, the company's balance sheet does not grow; new public investors replace old private ones. SEBI's study found ₹2.9 lakh crore (37 per cent) of IPO money from April 2011 to December 2025 was fresh capital. Each investor category's share of the book, and how the money is shared among them, is laid out in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">the subscription document</a>.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "SEBI's 23 November 2026 advisory calls grey market premium figures unofficial, unverified and unregulated, with no settlement guarantee, and an issue such as Trafiksol's, 345.65 times subscribed, can still be stopped and refunded.",
+   "body_html": "<p>An IPO's information is thorough but one-sided in timing: the company and its sellers choose when to list, and they know the business better than any applicant. The main risks follow from that.</p><ul><li>Price risk at listing. The issue price is set by the book, not by trading. LIC opened 8.62% below its issue price and Paytm 9.07% below; neither figure says what later happened to an individual allottee.</li><li>Limited track record. A Regulation 6(2) issuer has, by definition, not met the profit tests of Regulation 6(1). That is why at least 75 per cent of such an issue must go to QIBs and retail is capped at 10 per cent.</li><li>Offer-for-sale weight. When most of an issue is a sale, the money leaves the company. Paytm's sale portion was 54.64% of its issue; LIC's and Hyundai's were the whole issue.</li><li>Lock-in expiry. Pre-issue holders other than promoters are locked in for six months, half of anchor shares for 30 days and half for 90 days. When these periods end, more shares can come to the market; <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes\">the lock-in document</a> covers the dates.</li><li>Disclosure and use of money. The objects of the issue can be misstated, as SEBI found in the Trafiksol case. Monitoring by a credit rating agency is compulsory today only where the money raised exceeds ₹100 crore (₹50 crore in an SME IPO); the 22 December 2026 board decision would extend it to every issue except an offer for sale once notified.</li><li>Allotment is not assured. When an issue is oversubscribed, retail allotment is at least one lot subject to availability, so many applicants receive nothing; their blocked money is released by T+2.</li><li>SME-specific risk. SME issues are small (an average of ₹45.1 crore in 2025-26), and have a minimum application above ₹2 lakh, so fewer small investors can bid in them.</li></ul><p>The grey market. Before listing, prices are sometimes quoted for an IPO's shares in informal deals, called the grey market premium (GMP). In its advisory of 23 November 2026, SEBI said these figures are unofficial, unverified and unregulated, traded outside the exchange framework with no settlement guarantee or investor protection, and asked intermediaries to stop publishing them. No SEBI or exchange grievance process, including SMART ODR, covers a GMP dispute. Advertisements during the issue also may not suggest that an issue is fully subscribed or oversubscribed (Regulation 43(4)). The mechanics and history of GMP are in <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a>.</p><p>Limits of this document. It describes the rules and five past issues; it gives no view on any issue, open or upcoming. Financial statement checks are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "SEBI's next annual report (the 2025-26 edition, published in August 2026, counted 366 IPOs), its board meetings, and the Gazette notification of the 22 December 2026 SME decisions, which would start a 90-day transition, are the dated items to watch.",
+   "body_html": "<ul><li>Gazette notification of the SME IPO framework approved on 22 December 2026, and the start of its transition period. FinLit tracks board outcomes on the <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions page</a>.</li><li>The ICDR and LODR amendments making a monitoring agency compulsory for every issue except an offer for sale, including preferential issues and QIPs, and the date they take effect.</li><li>The report of the working group on the Innovators Growth Platform set up by SEBI's press release of 4 November 2026, and any change it leads to in that listing route.</li><li>The report of the Primary Market Advisory Committee sub-group set up on 16 November 2026, and any consultation paper on eligibility, lock-in, allocation, pricing or disclosure that follows from it.</li><li>SEBI's regulations page for any amendment to the ICDR after 21 March 2026, and the ICDR Master Circular for an update after 9 February 2026.</li><li>SEBI's annual report (the 2025-26 edition came out in August 2026) for the year's count of IPOs, the money raised, the Main Board and SME split and the OFS share; the 2025-26 edition reported 109 Main Board and 257 SME IPOs.</li><li>Each open issue's RHP, price band announcement, anchor allocation published on the exchange websites, and basis of allotment. FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a> shows open, upcoming, closed and listed issues with their bands, lots and live subscription.</li><li>Lock-in end dates for recently listed companies (30 days and 90 days for anchors, six months for other pre-issue holders, 18 months for the promoters' minimum contribution).</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "An IPO is a company's first sale of shares to the public; Main Board shares now trade on T+3, and retail applicants in Regulation 6(1) book-built issues share at least 35 per cent of the net offer.",
+   "body_html": "<details class=\"kd-dd\"><summary>Which IPOs are open this week, and what are their price bands and lot sizes?</summary><div><p>FinLit keeps this live on its <a href=\"/learn/tools/ipo\">IPO tool</a>, which lists open, upcoming, closed and listed issues for the Main Board and SME platforms with each issue's band and lot. This document does not list issues, because they change every week. The rules behind those numbers are fixed: the price band is announced at least two working days before opening, the cap is at most 120 per cent of the floor, and a Main Board lot is sized so that the minimum application is between ₹10,000 and ₹15,000.</p></div></details><details class=\"kd-dd\"><summary>How have this year's IPOs done after listing?</summary><div><p>This document does not track current-year listings; the IPO tool shows listed issues, and <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance\">IPO listing and post-listing performance</a> explains how to read them. Two dated examples show the range: LIC opened 8.62% below its issue price in May 2022 and Paytm 9.07% below in November 2021. Offer documents of later issues disclose each lead manager's past issues with prices on the 30th, 90th and 180th calendar days, a primary source for this question.</p></div></details><details class=\"kd-dd\"><summary>What is an SME IPO, and how is it different from a Main Board IPO?</summary><div><p>An SME IPO is made under Chapter IX of the ICDR by a smaller company (post-issue paid-up capital up to ₹25 crore, with EBITDA of ₹1 crore in two of the last three years) and lists on the SME platform of BSE or NSE. A Main Board (mainboard) issue meets the Regulation 6(1) or 6(2) tests and lists on the main market. The minimum application is the sharpest difference: above ₹2 lakh and at least two lots for SME issues, against ₹10,000 to ₹15,000 on the Main Board. SEBI approved a new SME framework on 22 December 2026 that is not yet in force. The full comparison is in <a href=\"/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos\">Main Board versus SME IPOs</a>.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a stock exchange, a broker and a depository?</summary><div><p>In an IPO each has a separate job. The stock exchange runs the bidding platform, approves the basis of allotment and then lists and trades the shares. The broker is one of the intermediaries that accept IPO bids (with syndicate members, registrars and depository participants), and the one through whom the investor later trades. The depository keeps the investor's shares in electronic form in a demat account and receives the credit of allotted shares by T+2. A fuller account of how depositories, participants and settlement work is in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">demat accounts, depositories and settlement</a>.</p></div></details><details class=\"kd-dd\"><summary>What is the typical time from first funding to IPO or acquisition?</summary><div><p>FinLit has not verified a typical figure from a primary source, so it does not give one. The rules do set some minimums: Regulation 6(1) looks at three preceding full years of assets, profit and net worth; shares offered for sale must have been held for at least one year before the draft is filed; and from filing the draft to opening, the issue must open within twelve months of SEBI's observations. Why and when companies list is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">why companies go public</a>.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between the primary and the secondary market?</summary><div><p>The primary market is where shares are issued and sold for the first time, so the money goes to the company or to selling shareholders. The secondary market is the exchange, where investors trade existing shares with each other and the company receives nothing. The IPO is the bridge: bid in the primary market, trade from T+3 in the secondary market.</p></div></details><details class=\"kd-dd\"><summary>Does the company receive the money raised in an IPO?</summary><div><p>Only the fresh-issue part. An offer for sale pays the selling shareholders. LIC and Hyundai Motor India were pure offers for sale, so the companies received nothing; in Paytm's issue ₹83,000 million was fresh money. See <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p></div></details><details class=\"kd-dd\"><summary>What happens to the money while the issue is open?</summary><div><p>It stays in the applicant's bank account, blocked under ASBA. On T+2 the amount for allotted shares moves to the issuer or sellers and the rest is unblocked. If that runs late the issuer pays interest at 15 per cent a year.</p></div></details><details class=\"kd-dd\"><summary>Who are anchor investors?</summary><div><p>QIBs that bid at least ₹10 crore in a Main Board book-built issue, one day before it opens. They can take up to 60 per cent of the QIB portion; half their shares are locked in for 30 days and half for 90 days. See <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors</a>.</p></div></details><details class=\"kd-dd\"><summary>Is the grey market premium an official price?</summary><div><p>No. SEBI's advisory of 23 November 2026 describes GMP figures as unofficial, unverified and unregulated, traded outside the exchanges with no settlement guarantee, and asks intermediaries not to publish them.</p></div></details><h3>Glossary</h3><ul><li><b>ASBA</b>: application supported by blocked amount; the bid money is blocked in the applicant's bank account until allotment.</li><li><b>Anchor investor</b>: a QIB bidding at least ₹10 crore one day before a Main Board book-built issue opens.</li><li><b>Book building</b>: setting the issue price from bids collected within a price band.</li><li><b>DRHP</b>: draft red herring prospectus, the first offer document filed with SEBI and the exchanges for comment.</li><li><b>Fresh issue</b>: new shares created by the company; the money goes to the company.</li><li><b>NII</b>: non-institutional investor, any applicant who is neither a retail individual investor nor a QIB.</li><li><b>Offer for sale (OFS)</b>: existing shareholders sell their shares in the issue; the money goes to them.</li><li><b>QIB</b>: qualified institutional buyer, such as a mutual fund, insurer, bank or large pension fund.</li><li><b>Retail individual investor</b>: an individual bidding for not more than ₹2 lakh.</li><li><b>RHP</b>: red herring prospectus, filed with the Registrar of Companies, complete except for the final price and size.</li><li><b>T+3</b>: listing on the third working day after the issue closes.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on twenty-two primary sources, all read on 24 December 2026: SEBI's regulations, master circular, circulars, orders, board releases and annual report, four offer documents and two SEC pages.",
+   "body_html": "<p>FinLit built this document from primary sources only: the ICDR text as amended to 21 March 2026, the ICDR Master Circular of 9 February 2026, the T+3 circular, SEBI's consolidated copy of the SCRR (its SEBI page dated 13 March 2026), SEBI's 2025-26 annual report, SEBI press releases (including PR No. 85/2026 on the 22 December 2026 board meeting, read in its English PDF), SEBI's 8 April 2026 circular on pledged-share lock-in, the 2018 Gazette notification of the ICDR, the Trafiksol orders, the offer documents of LIC, Paytm, Hyundai Motor India and Reliance Power, and two SEC pages. All were read on 24 December 2026. Every worked example (band width, lots, listing-day change, OFS share, growth in listings) was computed in code from the offer-document and annual-report figures. SEBI's 2025-26 annual report is dated as SEBI's Annual Reports listing prints it. Not covered, because no primary source answered when read: NSE's own primary-market statistics, subscription multiples for LIC, Paytm, Hyundai and Reliance Power, the listing prices of Hyundai and Reliance Power, and IPO processes outside India and the US. Live issue data is left to the IPO tool.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, consolidated text amended up to March 21, 2026",
+   "section": "Regs 2, 6, 7, 8, 14, 16, 17, 23, 25, 26, 29, 31, 32, 35, 41, 44-50, 229, 267; Schedule XIII para (10)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for SEBI (ICDR) Regulations, 2018 (HO/49/14/14(2)2026-CFD-POD2/I/4518/2026), last updated February 09, 2026",
+   "section": "Chapter 10 (UPI), Chapter 11 (T+3), Annexure XXIII",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140: Reduction of timeline for listing of shares in Public Issue from existing T+6 days to T+3 days",
+   "section": "para on applicability",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2023/reduction-of-timeline-for-listing-of-shares-in-public-issue-from-existing-t-6-days-to-t-3-days_75122.html",
+   "published": "2023-08-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI (hosting Ministry of Finance rules)",
+   "document": "Securities Contracts (Regulation) Rules, 1957 [Last amended on March 13, 2026], SEBI legal page and its consolidated PDF (attachdocs/mar-2026/1774870117708.pdf)",
+   "section": "Rule 19(2)(b) pages 15-17 (footnote 33, substituted w.e.f. 13-03-2026); Rule 19A (footnote 42, inserted w.e.f. 04.06.2010); page date printed: Mar 13, 2026",
+   "url": "https://www.sebi.gov.in/legal/rules/mar-2026/securities-contracts-regulation-rules-1957-last-amended-on-march-13-2026-_100665.html",
+   "published": "2026-03-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "SEBI Annual Report 2025-26",
+   "section": "Chairman's message; Chapter 3 Primary Markets (3.1.2, Table 3.1, Table 3.2, Chart 3.2b, Chart 3.3, Box 3.2); policy measures C, D, G. Publication date as printed on SEBI's Annual Reports listing for Annual Report 2025-26 (https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=4&ssid=80&smid=101)",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026: Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "Items A and B, read in the English PDF linked from the page (attachdocs/dec-2026/1798102768606.pdf); page date printed: Dec 22, 2026",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "PR No. 75/2026: Advisory Regarding Unregulated Pre-listing Premium often called as Grey Market Premium (GMP) for Upcoming IPOs",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/advisory-regarding-unregulated-pre-listing-premium-often-called-as-grey-market-premium-gmp-for-upcoming-initial-public-offers-ipos-_105942.html",
+   "published": "2026-11-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "PR No. 73/2026: SEBI Constitutes a Sub-Group of PMAC to Review Specified Provisions of the SEBI (ICDR) Regulations, 2018",
+   "section": "Terms of reference",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/sebi-constitutes-a-sub-group-of-pmac-to-review-specified-provisions-of-the-sebi-icdr-regulations-2018_105790.html",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Recommendations pursuant to Review of provisions of SEBI (ICDR) Regulations, 2018 related to IPO by SMEs",
+   "section": "Sections 1-3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "Life Insurance Corporation of India (offer document filed with SEBI)",
+   "document": "Prospectus dated May 12, 2022",
+   "section": "Cover page; Definitions (Price Band, Floor/Cap Price); Offer structure; price information of past issues (Citigroup table, pages 545-546)",
+   "url": "https://www.sebi.gov.in/filings/public-issues/may-2022/life-insurance-corporation-of-india-prospectus_58904.html",
+   "published": "2022-05-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "One 97 Communications Limited (offer document filed with SEBI)",
+   "document": "Red Herring Prospectus dated October 26, 2021",
+   "section": "Cover page",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2021/one-97-communications-limited_53567.html",
+   "published": "2021-10-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "Hyundai Motor India Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated October 17, 2024",
+   "section": "Cover page; Definitions; Basis for Offer Price; Price information of past issues handled by J.P. Morgan (page ~390-391)",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2024/hyundai-motor-india-limited-prospectus_87741.html",
+   "published": "2024-10-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "Reliance Power Limited (offer document filed with SEBI)",
+   "document": "Prospectus dated January 19, 2008",
+   "section": "Cover page",
+   "url": "https://www.sebi.gov.in/filings/public-issues/jan-2008/reliance-power-limited_6083.html",
+   "published": "2008-01-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "Order WTM/AB/CFD/CFD-SEC-1/31023/2024-25 in the matter of IPO of Trafiksol ITS Technologies Ltd",
+   "section": "paras 2-7, 48",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733225149153.pdf",
+   "published": "2024-12-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "Final Order WTM/AS/CFID/CFID-SEC1/32687/2026-27 in the matter of IPO of Trafiksol ITS Technologies Ltd",
+   "section": "paras 2-3, 144",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/ORDER_1787913855.pdf",
+   "published": "2026-08-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "US SEC",
+   "document": "Going Public (resources for small businesses)",
+   "section": "page text",
+   "url": "https://www.sec.gov/resources-small-businesses/going-public",
+   "published": "2024-06-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "US SEC",
+   "document": "What is a registration statement? (resources for small businesses)",
+   "section": "page text",
+   "url": "https://www.sec.gov/resources-small-businesses/going-public/what-registration-statement",
+   "published": "2024-06-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "SEBI",
+   "document": "SEBI legal listing: Regulations",
+   "section": "entry 'ICDR Regulations 2018 [Last amended on March 21, 2026]'",
+   "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=3&smid=0",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "Circular HO/49/(17)2026-CFD-POD2/I/8965/2026: Ease of doing business - mechanism for lock-in of pledged shares under SEBI (ICDR) Regulations, 2018",
+   "section": "paras 1-4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1775650797133.pdf",
+   "published": "2026-04-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "SEBI (Gazette of India Extraordinary, Part III, Section 4)",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, notification No. SEBI/LAD-NRO/GN/2018/31",
+   "section": "masthead; Reg 1(2) commencement",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537157692085.pdf",
+   "published": "2018-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/DIL2/CIR/P/2022/45: Revision of UPI limits in Public Issue of Equity Shares and convertibles",
+   "section": "paras 2, 4, 5 (in force for public issues opening on or after May 01, 2022); page date printed: Apr 05, 2022",
+   "url": "https://www.sebi.gov.in/legal/circulars/apr-2022/revision-of-upi-limits-in-public-issue-of-equity-shares-and-convertibles_57589.html",
+   "published": "2022-04-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "SEBI",
+   "document": "Press release: SEBI Constitutes Working Group to Review the Innovators Growth Platform Framework (PDF numbered PR No. 69/2026; the web page labels it PR No. 76/2026)",
+   "section": "Terms of reference 1-8",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/sebi-constitutes-working-group-to-review-the-innovators-growth-platform-framework_105610.html",
+   "published": "2026-11-04",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Reg 6(1)(a): an issuer is eligible for an IPO only if it has net tangible assets of at least three crore rupees, on a restated and consolidated basis, in each of the preceding three full years, of which not more than fifty per cent are held in monetary assets (limit not applicable if the IPO is entirely an offer for sale).",
+   "value": 3,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 6(1)(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f2",
+   "text": "Reg 6(1)(b): average operating profit of at least fifteen crore rupees during the preceding three years, with operating profit in each of these three years.",
+   "value": 15,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 6(1)(b)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f3",
+   "text": "Reg 6(1)(c): net worth of at least one crore rupees in each of the preceding three full years.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 6(1)(c)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f4",
+   "text": "Reg 6(1)(d): if the issuer changed its name within the last one year, at least fifty per cent of revenue for the preceding one full year must come from the activity indicated by the new name.",
+   "value": 50,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 6(1)(d)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f5",
+   "text": "Reg 6(2): an issuer not satisfying Reg 6(1) may make an IPO only through book building and must undertake to allot at least seventy five per cent of the net offer to qualified institutional buyers and refund the full subscription money if it fails to do so.",
+   "value": 75,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 6(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f6",
+   "text": "Reg 6(3) (SR shares): an issuer with superior-voting (SR) equity shares held by promoters/founders may list only ordinary shares on the Main Board; SR shares must carry voting rights between 2:1 and 10:1 versus ordinary shares, and the SR shareholder's net worth must not exceed one thousand crore rupees.",
+   "value": 1000,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 6(3)(ii),(vi)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f7",
+   "text": "Reg 7(1)(c), substituted w.e.f. 08.10.2025: specified securities held by promoters, promoter group, selling shareholders, directors, KMPs, senior management, QIBs, employees, SR shareholders and entities regulated by financial sector regulators must be in dematerialised form before filing the draft offer document.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 7(1)(c) and footnote 33",
+   "as_of": "2025-10-08"
+  },
+  {
+   "id": "f8",
+   "text": "Reg 7(1)(e): firm arrangements of finance through verifiable means towards seventy five per cent of the stated means of finance for a specific project, excluding the amount raised through the issue or existing identifiable internal accruals.",
+   "value": 75,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 7(1)(e)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f9",
+   "text": "Reg 7(2): the amount for general corporate purposes shall not exceed twenty five per cent of the amount raised by the issuer.",
+   "value": 25,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 7(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f10",
+   "text": "Reg 7(3): general corporate purposes plus objects with unidentified acquisition/investment targets together shall not exceed thirty five per cent of the amount raised; unidentified targets alone not more than twenty five per cent.",
+   "value": 35,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 7(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f11",
+   "text": "Reg 8: only fully paid-up equity shares held by the sellers for at least one year before filing the draft offer document may be offered for sale to the public.",
+   "value": 1,
+   "unit": "year",
+   "source": "s1",
+   "locator": "Reg 8",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f12",
+   "text": "Reg 14(1): the promoters shall hold at least twenty per cent of the post-issue capital; shortfall may be met by AIFs, FVCIs, scheduled commercial banks, PFIs, insurers, any non-individual public shareholder holding at least five per cent, or promoter-group entities, up to a maximum of ten per cent of post-issue capital, without being identified as promoters.",
+   "value": 20,
+   "unit": "% of post-issue capital",
+   "source": "s1",
+   "locator": "Reg 14(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f13",
+   "text": "Reg 14(1) second proviso: the minimum promoters' contribution does not apply where the issuer has no identifiable promoter.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 14(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f14",
+   "text": "Reg 16(1)(a): minimum promoters' contribution is locked in for eighteen months from the date of allotment in the IPO; three years if the majority of fresh issue proceeds is for capital expenditure.",
+   "value": 18,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 16(1)(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f15",
+   "text": "Reg 16(1)(b): promoters' holding in excess of the minimum contribution is locked in for six months from allotment; one year if the majority of fresh issue proceeds is for capital expenditure.",
+   "value": 6,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 16(1)(b)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f16",
+   "text": "Reg 17(1): the entire pre-issue capital held by persons other than promoters is locked in for six months from the date of allotment in the IPO (exceptions include ESOP shares and shares held by VCF / Category I or II AIF / FVCI for at least six months).",
+   "value": 6,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 17(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f17",
+   "text": "Reg 17(2), inserted w.e.f. 21.03.2026: where lock-in of specified securities cannot be created, depositories shall, on instructions from the issuer, record them as 'non-transferable' for the lock-in period.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 17(2), footnote 73",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f18",
+   "text": "Reg 23(1): the issuer shall appoint one or more SEBI-registered merchant bankers as lead manager(s); Reg 23(3): at least one lead manager shall not be an associate of the issuer, and an associate lead manager's role is limited to marketing.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 23(1),(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f19",
+   "text": "Reg 25(1): before an IPO the issuer files the draft offer document with SEBI through the lead manager(s), along with fees; Reg 25(2)(d) requires a draft abridged prospectus with it.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 25(1),(2)(d)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f20",
+   "text": "Reg 26(1): the draft offer document is made public for comments for at least twenty one days from the public announcement, hosted with the draft abridged prospectus on the websites of the issuer, SEBI, stock exchanges and lead managers.",
+   "value": 21,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 26(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f21",
+   "text": "Reg 26(2): within two working days of filing the draft offer document the issuer makes a public announcement in one English national daily, one Hindi national daily and one regional language newspaper.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 26(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f22",
+   "text": "Reg 44(1): a public issue may be opened within twelve months from the date of SEBI's observations; Reg 44(2): at least three working days after filing the RHP with the Registrar of Companies.",
+   "value": 12,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 44",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f23",
+   "text": "Reg 29(2): the cap of the price band shall be less than or equal to one hundred and twenty per cent of the floor price, and (proviso inserted 14.1.2022) at least one hundred and five per cent of the floor price.",
+   "value": 120,
+   "unit": "% of floor price",
+   "source": "s1",
+   "locator": "Reg 29(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f24",
+   "text": "Reg 29(3): floor price or final price shall not be less than the face value.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 29(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f25",
+   "text": "Reg 29(4): the floor price or price band is announced at least two working days before issue opening in the pre-issue and price band advertisement; Reg 29(5) requires financial ratios at both ends of the band.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 29(4)-(5)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f26",
+   "text": "Reg 30(1)(a): retail individual investors, retail shareholders or reserved employees may be offered a price lower by not more than ten per cent of the price for other categories; anchor price cannot be lower than other applicants' price.",
+   "value": 10,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 30(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f27",
+   "text": "Reg 31: the minimum offer to the public is subject to Rule 19(2)(b) of the Securities Contracts (Regulation) Rules, 1957.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 31",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f28",
+   "text": "Reg 32(1) (issues under Reg 6(1), book built): not less than thirty five per cent to retail individual investors; not less than fifteen per cent to non-institutional investors; not more than fifty per cent to QIBs, five per cent of which is allocated to mutual funds.",
+   "value": 35,
+   "unit": "% of net offer (retail)",
+   "source": "s1",
+   "locator": "Reg 32(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f29",
+   "text": "Reg 32(2) (issues under Reg 6(2)): not more than ten per cent to retail individual investors; not more than fifteen per cent to NIIs; not less than seventy five per cent to QIBs, five per cent of which to mutual funds.",
+   "value": 10,
+   "unit": "% of net offer (retail)",
+   "source": "s1",
+   "locator": "Reg 32(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f30",
+   "text": "Reg 32(3): up to sixty per cent of the QIB portion may be allocated to anchor investors.",
+   "value": 60,
+   "unit": "% of QIB portion",
+   "source": "s1",
+   "locator": "Reg 32(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f31",
+   "text": "Reg 32(3A) (w.e.f. 1.4.2022; 1.7.2022 for issues of ₹10,000 crore or more): one third of the NII portion is reserved for applicants above two lakh and up to ten lakh rupees; two thirds for applicants above ten lakh rupees; unsubscribed part may move between the two.",
+   "value": 10,
+   "unit": "₹ lakh (threshold between sub-categories)",
+   "source": "s1",
+   "locator": "Reg 32(3A)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f32",
+   "text": "Reg 32(4) (fixed price issues): minimum fifty per cent to retail individual investors, remainder to other individuals and other investors.",
+   "value": 50,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 32(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f33",
+   "text": "Reg 33(2)(a): employee reservation not more than five per cent of post-issue capital; value of allotment to any employee not more than two lakh rupees (up to five lakh rupees for eligible employees under Reg 49(3) proviso).",
+   "value": 5,
+   "unit": "% of post-issue capital",
+   "source": "s1",
+   "locator": "Reg 33(2)(a), Reg 49(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f34",
+   "text": "Reg 2(1)(vv): a retail individual investor applies or bids for a value of not more than two lakh rupees; Reg 2(1)(jj): a non-institutional investor is any investor other than a retail individual investor and a QIB.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "s1",
+   "locator": "Reg 2(1)(vv),(jj)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f35",
+   "text": "Reg 2(1)(ss): QIBs include SEBI-registered mutual funds, VCFs, AIFs, FVCIs; FPIs other than individuals, corporate bodies and family offices; PFIs; scheduled commercial banks; insurers; provident and pension funds with corpus of at least twenty five crore rupees; systemically important NBFCs, among others.",
+   "value": 25,
+   "unit": "₹ crore (PF/pension corpus)",
+   "source": "s1",
+   "locator": "Reg 2(1)(ss)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f36",
+   "text": "Reg 35: the issuer shall accept bids using only the ASBA facility; Reg 2(1)(d): ASBA is an application with an authorisation to a self-certified syndicate bank to block the application money in a bank account.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 35, Reg 2(1)(d)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f37",
+   "text": "Reg 41(1): if the issue size excluding offer for sale exceeds one hundred crore rupees, use of proceeds must be monitored by a SEBI-registered credit rating agency.",
+   "value": 100,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 41(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f38",
+   "text": "Reg 45: minimum subscription of at least ninety per cent of the offer through the offer document (except an offer for sale); if not received, monies refunded not later than four days from issue closure.",
+   "value": 90,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 45",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f39",
+   "text": "Reg 46(1): an IPO stays open for at least three working days and not more than ten working days; a price band revision extends bidding by at least three working days.",
+   "value": 3,
+   "unit": "working days (minimum)",
+   "source": "s1",
+   "locator": "Reg 46",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f40",
+   "text": "Reg 47(2): minimum application size must fall within a minimum application value of ten thousand rupees to fifteen thousand rupees (Main Board).",
+   "value": 10000,
+   "unit": "₹ (lower end)",
+   "source": "s1",
+   "locator": "Reg 47(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f41",
+   "text": "Reg 49(1): no allotment if the number of prospective allottees is less than one thousand.",
+   "value": 1000,
+   "unit": "allottees",
+   "source": "s1",
+   "locator": "Reg 49(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f42",
+   "text": "Reg 49(4): each retail individual investor is allotted not less than the minimum bid lot, subject to availability, with the rest allotted proportionately; Reg 49(4A): each NII not less than the minimum application size, subject to availability.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 49(4),(4A)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f43",
+   "text": "Reg 50(3): if allotment/refund/unblocking is not made within the SEBI-specified period, the issuer pays interest at fifteen per cent per annum.",
+   "value": 15,
+   "unit": "% per annum",
+   "source": "s1",
+   "locator": "Reg 50(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f44",
+   "text": "Reg 43(4): during the issue period no advertisement may give an impression that the issue is fully subscribed or oversubscribed.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 43(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f45",
+   "text": "Schedule XIII para (10)(a) and Reg 2(1)(c): an anchor investor is a QIB applying for at least ten crore rupees in a Main Board book-built issue (two crore rupees on the SME exchange).",
+   "value": 10,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Sch XIII (10)(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f46",
+   "text": "Schedule XIII (10)(c)(I) substituted w.e.f. 01.12.2025: for anchor allocation up to two hundred fifty crore rupees, minimum 2 and maximum 15 anchor investors with minimum allotment of five crore rupees each; above ₹250 crore, minimum 5 and maximum 15 for the first ₹250 crore plus an additional 15 for every further ₹250 crore or part.",
+   "value": 15,
+   "unit": "investors per ₹250 crore",
+   "source": "s1",
+   "locator": "Sch XIII (10)(c)(I), footnote 793",
+   "as_of": "2025-12-01"
+  },
+  {
+   "id": "f47",
+   "text": "Schedule XIII (10)(d) substituted w.e.f. 01.12.2025: forty per cent of the anchor portion is reserved: 33.33 per cent for domestic mutual funds and 6.67 per cent for life insurance companies and pension funds (unused part of the latter may go to mutual funds). Earlier rule: one-third for domestic mutual funds.",
+   "value": 40,
+   "unit": "% of anchor portion",
+   "source": "s1",
+   "locator": "Sch XIII (10)(d), footnote 794",
+   "as_of": "2025-12-01"
+  },
+  {
+   "id": "f48",
+   "text": "Schedule XIII (10)(e),(g): anchor bidding opens one day before the issue opening date and allocation is completed the same day; (10)(i) anchor allocation details are disseminated on exchange websites before the issue opens.",
+   "value": 1,
+   "unit": "day before opening",
+   "source": "s1",
+   "locator": "Sch XIII (10)(e),(g),(i)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f49",
+   "text": "Schedule XIII (10)(h): if the final price exceeds the anchor allocation price the anchor pays the difference; if lower, the excess is not refunded.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Sch XIII (10)(h)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f50",
+   "text": "Schedule XIII (10)(j): lock-in of 90 days on fifty per cent of shares allotted to anchors and 30 days on the remaining fifty per cent (earlier 30 days on all; changed for issues opening on or after 1.4.2022).",
+   "value": 90,
+   "unit": "days (half of anchor shares)",
+   "source": "s1",
+   "locator": "Sch XIII (10)(j), footnote 795",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f51",
+   "text": "Schedule XIII (10)(k): lead managers and their associates (with listed exceptions such as associate-sponsored MFs, insurers, AIFs, FPIs, pension funds) and persons related to the promoter/promoter group cannot apply as anchors.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Sch XIII (10)(k)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f52",
+   "text": "Reg 229(1)-(2): an issuer with post-issue paid-up capital up to ten crore rupees may make an SME IPO; issuers above ten and up to twenty five crore rupees may also use Chapter IX.",
+   "value": 25,
+   "unit": "₹ crore (upper bound)",
+   "source": "s1",
+   "locator": "Reg 229(1),(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f53",
+   "text": "Reg 229(6): SME IPO only if the issuer had operating profit (EBITDA) of ₹1 crore from operations for at least two of the three previous financial years.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 229(6)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f54",
+   "text": "Reg 267(2) (SME): minimum application size is two lots per application and shall be above ₹2 lakh.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "s1",
+   "locator": "Reg 267(2) and proviso",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f55",
+   "text": "UPI with ASBA: SEBI introduced UPI as a payment mechanism with ASBA for retail individual investors applying through intermediaries (syndicate members, brokers, RTAs, DPs).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 10 para 1",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f56",
+   "text": "A sponsor bank is a SEBI-registered Banker to the Issue appointed by the issuer as conduit between the stock exchanges and NPCI to push UPI mandate requests of retail investors.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 10 para 2.3",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f57",
+   "text": "An individual NII may also apply with any intermediary using a UPI ID for blocking funds up to the limit for which blocking through UPI is permitted (presently ₹5 lakh).",
+   "value": 5,
+   "unit": "₹ lakh",
+   "source": "s2",
+   "locator": "Chapter 10 para 3.1 table, Channel IV",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f58",
+   "text": "The time taken for listing after issue closure was reduced to 3 working days (T+3) from 6 working days (T+6), T being the issue closing date; compensation for delayed unblocking is computed from T+3.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "Chapter 11 paras 1, 8",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f59",
+   "text": "Working days for public issue timelines are all trading days of stock exchanges excluding Sundays and bank holidays.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 11 para 10",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f60",
+   "text": "SCSBs must check that the PAN in the application matches the PAN linked to the bank account before blocking funds; the RTA cross-checks demat PAN with bank PAN and mismatches are invalid.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 11 paras 5-6",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f61",
+   "text": "T+3 timetable: online ASBA through 3-in-1 accounts accepted up to 5 pm on T day; issue closes 4 pm for QIB and NII and 5 pm for retail on T day; UPI mandate acceptance up to 5 pm on T day.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Annexure XXIII",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f62",
+   "text": "T+3 timetable: basis of allotment approved by the stock exchange before 9 pm on T+1; fund transfer and unblocking completed by 2 pm / 4 pm on T+2; credit of shares completed before 6 pm on T+2; listing application before 7:30 pm on T+2; trading starts T+3.",
+   "value": 3,
+   "unit": "T+ days to listing",
+   "source": "s2",
+   "locator": "Annexure XXIII",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f63",
+   "text": "The requirement to deposit 1% of the issue size with the designated stock exchange under Reg 38(1) was dispensed with (ICDR amendment notified May 17, 2024).",
+   "value": 1,
+   "unit": "% of issue size",
+   "source": "s2",
+   "locator": "Chapter 12 paras 1-2",
+   "as_of": "2024-05-17"
+  },
+  {
+   "id": "f64",
+   "text": "T+3 listing was voluntary for public issues opening on or after September 1, 2023 and mandatory for public issues opening on or after December 1, 2023.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Applicability para",
+   "as_of": "2023-08-09"
+  },
+  {
+   "id": "f65",
+   "text": "SCRR Rule 19(2)(b)(i) as substituted w.e.f. 13-03-2026: minimum offer and allotment to the public of at least twenty-five per cent if post-issue capital at offer price is up to ₹1,600 crore.",
+   "value": 25,
+   "unit": "%",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(i)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f66",
+   "text": "Rule 19(2)(b)(ii): post-issue capital above ₹1,600 crore up to ₹4,000 crore: at least the percentage equivalent to ₹400 crore.",
+   "value": 400,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(ii)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f67",
+   "text": "Rule 19(2)(b)(iii): post-issue capital above ₹4,000 crore up to ₹50,000 crore: at least ten per cent; companies under (ii) and (iii) must reach twenty-five per cent public shareholding within three years of listing.",
+   "value": 10,
+   "unit": "%",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(iii)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f68",
+   "text": "Rule 19(2)(b)(iv): post-issue capital above ₹50,000 crore up to ₹1 lakh crore: at least the percentage equivalent to ₹1,000 crore and at least eight per cent; reach twenty-five per cent within five years.",
+   "value": 1000,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(iv)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f69",
+   "text": "Rule 19(2)(b)(v): post-issue capital above ₹1 lakh crore up to ₹5 lakh crore: at least the percentage equivalent to ₹6,250 crore and at least two and three-quarters per cent.",
+   "value": 6250,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(v)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f70",
+   "text": "Rule 19(2)(b)(vi)-(vii): post-issue capital above ₹5 lakh crore: at least the percentage equivalent to ₹15,000 crore and at least one per cent, but notwithstanding (vi) at least two and one-half per cent must be offered to the public.",
+   "value": 15000,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "Rule 19(2)(b)(vi),(vii)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f71",
+   "text": "For companies under (v) and (vi): if public shareholding at listing is below fifteen per cent, reach fifteen per cent within five years and twenty-five per cent within ten years; if fifteen per cent or above, reach twenty-five per cent within five years. These timelines also apply to companies listed on or before the commencement of the 2026 amendment.",
+   "value": 10,
+   "unit": "years (to 25%)",
+   "source": "s4",
+   "locator": "Rule 19(2)(b) provisos",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f72",
+   "text": "Before 13-03-2026, Rule 19(2)(b) had four tiers: 25% up to ₹1,600 crore; ₹400 crore equivalent for ₹1,600-4,000 crore; 10% for ₹4,000 crore-₹1 lakh crore; ₹5,000 crore equivalent and at least 5% above ₹1 lakh crore (to reach 10% in two years and 25% in five years).",
+   "value": 5000,
+   "unit": "₹ crore",
+   "source": "s4",
+   "locator": "Rule 19(2)(b), footnote 33",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f73",
+   "text": "For listing on a recognised stock exchange in an International Financial Services Centre, the 25% in sub-clause (i) reads as 10%, irrespective of post-issue capital.",
+   "value": 10,
+   "unit": "%",
+   "source": "s4",
+   "locator": "Rule 19(2)(b) Explanation",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f74",
+   "text": "Rule 19A(1): every listed company shall maintain public shareholding of at least twenty five per cent; Rule 19A(2): if it falls below, the company must restore it within a maximum of twelve months.",
+   "value": 25,
+   "unit": "%",
+   "source": "s4",
+   "locator": "Rule 19A(1),(2)",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f75",
+   "text": "India ranked first globally in the number of IPOs and third in funds raised in 2025-26 (SEBI Chairman's message).",
+   "value": 1,
+   "unit": "rank (number of IPOs)",
+   "source": "s5",
+   "locator": "Chairman's message",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f76",
+   "text": "Public equity fundraising through IPOs, FPOs and rights issues reached ₹2.3 lakh crore in 2025-26, up 11.7 per cent.",
+   "value": 2.3,
+   "unit": "₹ lakh crore",
+   "source": "s5",
+   "locator": "Chapter 1 overview",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f77",
+   "text": "In 2025-26, fundraising through equity public issues (IPOs and FPOs) declined 0.9 per cent to ₹1.9 lakh crore; newly listed companies rose to 366 from 320 in 2024-25.",
+   "value": 366,
+   "unit": "IPOs",
+   "source": "s5",
+   "locator": "3.1.2 A",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f78",
+   "text": "Main board IPOs totalled 109 in 2025-26, median issue size ₹760 crore (₹740 crore in 2024-25), raising ₹1.8 lakh crore, up 8.9 per cent.",
+   "value": 109,
+   "unit": "main board IPOs",
+   "source": "s5",
+   "locator": "3.1.2 A",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f79",
+   "text": "SME listings reached a peak of 257 in 2025-26 (241 in 2024-25), raising ₹11,587 crore, up 18.1 per cent; average SME issue size ₹45.1 crore (₹40.7 crore).",
+   "value": 257,
+   "unit": "SME IPOs",
+   "source": "s5",
+   "locator": "3.1.2 A, Chart 3.3",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f80",
+   "text": "Table 3.1: IPOs in 2025-26: 366 issues, ₹1,88,616 crore (2024-25: 320 issues, ₹1,72,328 crore), including BSE and NSE SME platforms.",
+   "value": 188616,
+   "unit": "₹ crore",
+   "source": "s5",
+   "locator": "Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f81",
+   "text": "Table 3.1 2025-26: only-OFS IPOs 19 (₹50,849 crore); only-fresh-issue IPOs 214 (₹21,866 crore); mixed 133 (₹1,15,901 crore, of which OFS ₹57,735 crore and fresh ₹58,166 crore).",
+   "value": 50849,
+   "unit": "₹ crore (only OFS)",
+   "source": "s5",
+   "locator": "Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f82",
+   "text": "Chart 3.2b number of IPOs (main board + SME): 2021-22: 120; 2022-23: 164; 2023-24: 272; 2024-25: 320; 2025-26: 366 (values read from chart labels).",
+   "value": null,
+   "unit": "IPOs",
+   "source": "s5",
+   "locator": "Chart 3.2b",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f83",
+   "text": "Box 3.2: 543 mainboard and 1,391 SME IPOs listed April 2011-December 2025 raised ₹7.9 lakh crore, of which ₹2.9 lakh crore (37 per cent) was fresh capital and ₹5 lakh crore (63 per cent) went to selling shareholders via OFS.",
+   "value": 63,
+   "unit": "% OFS share",
+   "source": "s5",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f84",
+   "text": "Box 3.2: OFS share of mainboard IPOs was above 60 per cent from 2016, peaking at 87 per cent in 2020; the ₹1,000+ crore segment generally had 60-90 per cent OFS; 'OFS-dominant' (>70%) IPOs fell from over half (2017-2021) to about one-fourth recently.",
+   "value": 87,
+   "unit": "% (peak OFS share, 2020)",
+   "source": "s5",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f85",
+   "text": "Box 3.2: SME IPOs remained predominantly fresh issue with OFS generally 0 to 27 per cent; India's OFS share often exceeded 50 per cent of total IPO size, versus 0-4 per cent in China and Hong Kong and 6-29 per cent in the US (Bloomberg data cited by SEBI).",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "Box 3.2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f86",
+   "text": "78 issues exceeding ₹500 crore each raised ₹2,01,619 crore in 2025-26, 85.8 per cent of total resources raised through public and rights issues.",
+   "value": 85.8,
+   "unit": "%",
+   "source": "s5",
+   "locator": "3.1.2 ii, Table 3.2",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f87",
+   "text": "Rights issues in 2025-26: 139 issues raising ₹46,168 crore (2024-25: 142 issues, ₹19,712 crore).",
+   "value": 46168,
+   "unit": "₹ crore",
+   "source": "s5",
+   "locator": "Table 3.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f88",
+   "text": "SEBI 2025-26 measures: abridged prospectus filed at DRHP stage; mandatory dematerialisation extended to promoter group, selling shareholders, KMPs, senior management, QIBs, directors before DRHP; MPO/MPS revamped into a six-tier post-issue capital-based structure.",
+   "value": 6,
+   "unit": "tiers",
+   "source": "s5",
+   "locator": "Chapter 3 policy measures; item D",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f89",
+   "text": "SME platform since inception (data as on July 31, 2026, NSE and BSE): 1,496 entities listed including those migrated; 365 migrated to Main Board; ₹40,222 crore raised through SME IPOs; market capitalisation ₹4,70,984 crore.",
+   "value": 1496,
+   "unit": "entities",
+   "source": "s10",
+   "locator": "Section 3 table",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f90",
+   "text": "SEBI cautioned that grey market premium figures are unofficial, unverified and unregulated, executed outside the exchange framework with no settlement guarantee or investor protection, and advised intermediaries to refrain from publishing GMP; no SEBI/exchange grievance redressal or SMART ODR is available for GMP disputes.",
+   "value": null,
+   "unit": null,
+   "source": "s7",
+   "locator": "whole",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f91",
+   "text": "SEC: going public typically refers to a company's initial public offering; the Securities Act requires a registration statement filed with the SEC before offering, and registered securities cannot be sold until SEC staff declares the registration statement effective; the company then becomes subject to Exchange Act reporting.",
+   "value": null,
+   "unit": null,
+   "source": "s18",
+   "locator": "page text",
+   "as_of": "2024-09-03"
+  },
+  {
+   "id": "f92",
+   "text": "SEC: a registration statement has two parts: Part I, the prospectus delivered to investors (business, financial condition, results, risk factors, management, audited financial statements), and Part II, additional information and exhibits filed but not delivered; any company may use Form S-1; non-financial disclosures follow Regulation S-K and financial statements Regulation S-X.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "page text",
+   "as_of": "2024-11-12"
+  },
+  {
+   "id": "f93",
+   "text": "LIC IPO was an offer for sale of 221,374,920 equity shares by the President of India acting through the Ministry of Finance, aggregating ₹205,572.31 million (subject to basis of allotment), made under Regulation 6(1).",
+   "value": 205572.31,
+   "unit": "₹ million",
+   "source": "s11",
+   "locator": "Cover page",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f94",
+   "text": "LIC offer price ₹949 per share (94.9 times face value of ₹10); discount ₹45 to retail and eligible employees, ₹60 to eligible policyholders; bids in multiples of 15 shares.",
+   "value": 949,
+   "unit": "₹ per share",
+   "source": "s11",
+   "locator": "Cover page",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f95",
+   "text": "LIC price band ₹902 (floor) to ₹949 (cap).",
+   "value": 902,
+   "unit": "₹ (floor)",
+   "source": "s11",
+   "locator": "Definitions: Price Band",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f96",
+   "text": "LIC offer and net offer constituted 3.5% and 3.13% of post-offer paid-up equity; policyholder reservation 22,137,492 shares (₹19,680.23 million, 0.35%).",
+   "value": 3.5,
+   "unit": "% of post-offer capital",
+   "source": "s11",
+   "locator": "Cover page; Offer structure",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f97",
+   "text": "LIC anchor bidding May 2, 2022; bid/offer opened May 4, 2022 and closed May 9, 2022; BSE was the designated stock exchange; registrar KFin Technologies; ten BRLMs.",
+   "value": null,
+   "unit": null,
+   "source": "s11",
+   "locator": "Cover page",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f98",
+   "text": "LIC listed on May 17, 2022 with opening price ₹867.20 on the designated exchange (BSE), issue price ₹949; closing price was 27.2% below issue price on the 30th calendar day, 28.1% below on the 90th and 33.8% below on the 180th.",
+   "value": 867.2,
+   "unit": "₹ opening price",
+   "source": "s13",
+   "locator": "Price information of past issues handled by J.P. Morgan, row 9",
+   "as_of": "2024-10-17"
+  },
+  {
+   "id": "f99",
+   "text": "One 97 Communications (Paytm) IPO of up to ₹183,000 million: fresh issue ₹83,000 million and offer for sale up to ₹100,000 million (incl. Antfin ₹47,044.3 million, SVF Panther ₹16,890.3 million, founder ₹4,026.5 million).",
+   "value": 183000,
+   "unit": "₹ million",
+   "source": "s12",
+   "locator": "RHP cover page",
+   "as_of": "2021-10-26"
+  },
+  {
+   "id": "f100",
+   "text": "Paytm had no identifiable promoter and the offer was made under Regulation 6(2): not less than 75% to QIBs, not more than 15% to NIIs and not more than 10% to retail.",
+   "value": 75,
+   "unit": "% QIB",
+   "source": "s12",
+   "locator": "RHP cover page",
+   "as_of": "2021-10-26"
+  },
+  {
+   "id": "f101",
+   "text": "Paytm bid/offer period November 8-10, 2021; anchor bidding November 3, 2021.",
+   "value": null,
+   "unit": null,
+   "source": "s12",
+   "locator": "RHP cover page",
+   "as_of": "2021-10-26"
+  },
+  {
+   "id": "f102",
+   "text": "Paytm issue price ₹2,150, listed November 18, 2021 with NSE opening price ₹1,955; closing price 38.56% below issue price on the 30th calendar day and 60.40% below on the 90th (source cited in table: www.nseindia.com).",
+   "value": 1955,
+   "unit": "₹ opening price",
+   "source": "s11",
+   "locator": "Price information of past issues handled by Citigroup, row 2, page 545-546",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f103",
+   "text": "Hyundai Motor India IPO: offer for sale by promoter Hyundai Motor Company of 142,194,700 shares aggregating ₹278,556.83 million (subject to basis of allotment), made under Regulation 6(1); no fresh issue.",
+   "value": 278556.83,
+   "unit": "₹ million",
+   "source": "s13",
+   "locator": "Cover page",
+   "as_of": "2024-10-17"
+  },
+  {
+   "id": "f104",
+   "text": "Hyundai offer price ₹1,960 (cap of price band ₹1,865-₹1,960); employee discount ₹186; offer and net offer 17.50% and 17.40% of post-offer paid-up capital.",
+   "value": 1960,
+   "unit": "₹ per share",
+   "source": "s13",
+   "locator": "Definitions; Basis for Offer Price; cover",
+   "as_of": "2024-10-17"
+  },
+  {
+   "id": "f105",
+   "text": "Hyundai anchor bidding October 14, 2024; bid/offer opened October 15 and closed October 17, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Cover page",
+   "as_of": "2024-10-17"
+  },
+  {
+   "id": "f106",
+   "text": "Reliance Power public issue of 260,000,000 equity shares at ₹450 (45 times face value), aggregating ₹115,632 million net of retail discount; net issue 228,000,000 shares (₹101,232 million) plus promoters' contribution of 32,000,000 shares; issue 11.5% of post-issue capital.",
+   "value": 115632,
+   "unit": "₹ million",
+   "source": "s14",
+   "locator": "Prospectus cover",
+   "as_of": "2008-01-19"
+  },
+  {
+   "id": "f107",
+   "text": "Reliance Power offered a ₹20 retail discount; allocation at least 60% QIB, at least 10% non-institutional, at least 30% retail; bid/issue period January 15-18, 2008; part payment option of ₹115 on application for retail and NII.",
+   "value": 450,
+   "unit": "₹ per share",
+   "source": "s14",
+   "locator": "Prospectus cover",
+   "as_of": "2008-01-19"
+  },
+  {
+   "id": "f108",
+   "text": "Trafiksol ITS Technologies filed its DRHP with BSE on May 31, 2024 for an SME IPO of 64.10 lakh fresh shares at ₹66-₹70; issue open September 10-12, 2024; oversubscribed 345.65 times; priced at ₹70, raising ₹44.87 crore.",
+   "value": 44.87,
+   "unit": "₹ crore",
+   "source": "s16",
+   "locator": "paras 2-4",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f109",
+   "text": "Trafiksol listing scheduled for September 17, 2024 was deferred by BSE in consultation with SEBI after a complaint that the objects included software purchase of ₹17.70 crore from a vendor with questionable financials.",
+   "value": 17.7,
+   "unit": "₹ crore",
+   "source": "s16",
+   "locator": "paras 4-5",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f110",
+   "text": "SEBI ad interim ex parte order of October 11, 2024 directed investigation and that BSE keep issue proceeds in an interest-bearing account; investigation report of November 11, 2024 found intent to divert funds via misleading objects, misstated financials and concealment.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "paras 6-7",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f111",
+   "text": "SEBI order of December 3, 2024 directed Trafiksol to refund IPO money to allottees within one week under BSE oversight, with interest, and to cancel the allotted shares.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "para 48",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f112",
+   "text": "SEBI final order of August 28, 2026 restrained Trafiksol and two individuals from the securities market for 1 year and imposed penalties (company ₹30 lakh total; Jitendra Narayan Das ₹50 lakh total; Poonam Das ₹25 lakh total).",
+   "value": 1,
+   "unit": "year (restraint)",
+   "source": "s17",
+   "locator": "paras 144.1-144.3",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f113",
+   "text": "SME IPO cases: Trafiksol's sole book running lead manager was Ekadrisht Capital Private Limited; its role was dealt with in separate proceedings.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "paras 3, 8",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f114",
+   "text": "SEBI's ICDR consolidated text is listed as 'Last amended on March 21, 2026' on SEBI's legal page as read on 2026-12-24.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "listing entry",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f115",
+   "text": "LIC prospectus: SEBI, by a letter dated April 25, 2022 to the Department of Investment and Public Asset Management, granted a one-time exemption to offer equity shares aggregating to 3.5% of LIC's paid-up equity share capital.",
+   "value": 3.5,
+   "unit": "%",
+   "source": "s11",
+   "locator": "Exemption from complying with any provisions of securities laws, if any, granted by SEBI, para d (printed page 19)",
+   "as_of": "2022-05-12"
+  },
+  {
+   "id": "f116",
+   "text": "PR 85/2026 A.1.2.3.1: the minimum application value for SME IPOs was reduced from ₹2 lakh to ₹1 lakh, comprising four lots of ₹25,000 each.",
+   "value": 1,
+   "unit": "₹ lakh (proposed SME minimum application)",
+   "source": "s6",
+   "locator": "Item A para 1.2.3.1",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f117",
+   "text": "PR 85/2026 A.1.2.3.2-1.2.3.3: at least one minimum lot to each retail individual investor subject to availability; minimum number of allottees in an SME IPO increased from 200 to 500.",
+   "value": 500,
+   "unit": "allottees (proposed)",
+   "source": "s6",
+   "locator": "Item A paras 1.2.3.2-1.2.3.3",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f118",
+   "text": "ICDR Reg 268(1): no allotment in an SME IPO if the number of allottees is less than two hundred (200; substituted for 'fifty' w.e.f. 08.03.2025).",
+   "value": 200,
+   "unit": "allottees",
+   "source": "s1",
+   "locator": "Reg 268(1), footnote 493",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f119",
+   "text": "PR 85/2026 A.1.2.2: SME profitability test revised from operating profit of at least ₹1 crore in two of three years to an average operating profit of at least ₹3 crore over the preceding three years; alternative route with mandatory book building and at least 75% of net offer to QIBs.",
+   "value": 3,
+   "unit": "₹ crore (proposed average operating profit)",
+   "source": "s6",
+   "locator": "Item A paras 1.2.2.1-1.2.2.2",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f120",
+   "text": "PR 85/2026 A.5: the revised SME framework will be notified in the Official Gazette, with a transition period of 90 days from notification during which issuers may opt for either framework; thereafter it applies to fresh filings.",
+   "value": 90,
+   "unit": "days (transition)",
+   "source": "s6",
+   "locator": "Item A para 5",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f121",
+   "text": "PR 85/2026 A.4: the SME consultation paper of October 14, 2026 contained 51 proposals and comments were received from 36 entities.",
+   "value": 51,
+   "unit": "proposals",
+   "source": "s6",
+   "locator": "Item A para 4",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f122",
+   "text": "PR 85/2026 B.2-B.5: a monitoring agency is currently required only when funds raised through an IPO, preferential issue or QIP exceed ₹100 crore (SME IPO: ₹50 crore); approved: mandatory for all issuances except OFS, report direct to exchanges within 45 days of each quarter end (half yearly for SME listed entities) and within 60 days of the last quarter, ₹50,000 fine per instance of non-cooperation; consultation paper issued October 13, 2026.",
+   "value": 50,
+   "unit": "₹ crore (current SME IPO threshold)",
+   "source": "s6",
+   "locator": "Item B paras 2, 3.1-3.4, 5",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f123",
+   "text": "PR 85/2026 A.1.2.4-1.2.7: SME trading lot one share; mandatory 100% underwriting and market making removed; 90% minimum subscription; ₹10 crore GCP ceiling removed with the 15% limit retained; separate SME OFS framework with a one-year holding requirement; lock-ins rationalised (promoter minimum three years from allotment, excess one year, non-promoter pre-issue six months, promoter group one year); migration on approval of the issuer's board.",
+   "value": 15,
+   "unit": "% (GCP limit retained)",
+   "source": "s6",
+   "locator": "Item A paras 1.2.4-1.2.7",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f124",
+   "text": "ICDR Reg 47(4): the minimum sum payable on application is at least twenty five per cent (25%) of the issue price, and the full price in an offer for sale; Reg 48: outstanding call money must be called within twelve months of allotment unless a monitoring agency is appointed.",
+   "value": 25,
+   "unit": "% of issue price",
+   "source": "s1",
+   "locator": "Reg 47(4), Reg 48",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f125",
+   "text": "SEBI circular of April 8, 2026 operationalises Reg 17(2): depositories' framework requires issuers to amend their Articles of Association, intimate lenders/pledgees and disclose in offer documents; exchanges, depositories, merchant bankers and issuers to ensure compliance.",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "paras 1-4",
+   "as_of": "2026-04-08"
+  },
+  {
+   "id": "f126",
+   "text": "SEBI constituted a Working Group (press release of November 4, 2026) to review the Innovators Growth Platform framework under the ICDR, including eligibility, IGP investors, listing and capital raising, post-listing rules and migration to the Main Board.",
+   "value": null,
+   "unit": null,
+   "source": "s23",
+   "locator": "Terms of reference",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "f127",
+   "text": "Trafiksol: the complaint was received one day before the date of listing; on September 17, 2024, the scheduled listing date, the listing was put on hold by BSE in consultation with SEBI.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "opening para; para 12 list of dates",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f129",
+   "text": "SEBI circular of April 05, 2022: all individual investors applying in public issues where the application amount is up to ₹5 lakh shall use UPI; the circular comes into force for public issues opening on or after May 01, 2022 (NPCI had raised the UPI per-transaction limit for IPO ASBA from ₹2 lakh to ₹5 lakh).",
+   "value": 5,
+   "unit": "₹ lakh",
+   "source": "s24",
+   "locator": "paras 2, 4, 5",
+   "as_of": "2022-04-05"
+  },
+  {
+   "id": "f128",
+   "text": "The ICDR Regulations, 2018 were published in the Gazette of India on September 11, 2018 (No. SEBI/LAD-NRO/GN/2018/31) and come into force on the sixtieth day from publication (10 November 2018).",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "masthead; Reg 1(2)",
+   "as_of": "2018-09-11"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "listing_gain",
+   "args": {
+    "issue_price": 949,
+    "listing_price": 867.2
+   },
+   "result": -0.08619599578503678,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-8.62"
+  },
+  {
+   "id": "c2",
+   "fn": "listing_gain",
+   "args": {
+    "issue_price": 2150,
+    "listing_price": 1955
+   },
+   "result": -0.09069767441860466,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "-9.07"
+  },
+  {
+   "id": "c3",
+   "fn": "absolute_return",
+   "args": {
+    "start": 902,
+    "end": 949
+   },
+   "result": 0.05210643015521055,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.21"
+  },
+  {
+   "id": "c4",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1865,
+    "end": 1960
+   },
+   "result": 0.05093833780160861,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.09"
+  },
+  {
+   "id": "c5",
+   "fn": "lots_for",
+   "args": {
+    "amount": 200000,
+    "price": 949,
+    "lot": 15
+   },
+   "result": 14.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "14"
+  },
+  {
+   "id": "c6",
+   "fn": "market_cap",
+   "args": {
+    "shares": 15,
+    "price": 949
+   },
+   "result": 14235.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "14,235"
+  },
+  {
+   "id": "c7",
+   "fn": "market_cap",
+   "args": {
+    "shares": 210,
+    "price": 949
+   },
+   "result": 199290.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,99,290"
+  },
+  {
+   "id": "c8",
+   "fn": "absolute_return",
+   "args": {
+    "start": 320,
+    "end": 366
+   },
+   "result": 0.14375000000000004,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.38"
+  },
+  {
+   "id": "c9",
+   "fn": "ratio",
+   "args": {
+    "part": 100000,
+    "whole": 183000
+   },
+   "result": 0.546448087431694,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "54.64"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 108584,
+    "whole": 188616
+   },
+   "result": 0.5756881706748102,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "57.57"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Main Board IPO eligibility: net tangible assets ≥₹3 crore, average operating profit ≥₹15 crore, net worth ≥₹1 crore (three-year tests); otherwise only via book building with ≥75% of net offer to QIBs.",
+   "instrument": "SEBI ICDR Regulations 2018, Reg 6(1), 6(2)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "Minimum promoters' contribution 20% of post-issue capital (not applicable where there is no identifiable promoter).",
+   "instrument": "ICDR Reg 14(1)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r2b",
+   "rule": "Promoters' minimum contribution locked in 18 months (3 years if most fresh proceeds fund capex); excess promoter holding 6 months (1 year if capex).",
+   "instrument": "ICDR Reg 16(1), as amended by the ICDR (Third Amendment) Regulations, 2021",
+   "effective": "2021-08-13",
+   "source": "s1"
+  },
+  {
+   "id": "r3",
+   "rule": "Pre-issue capital held by persons other than promoters locked in for 6 months from allotment.",
+   "instrument": "ICDR Reg 17(1), as amended by the ICDR (Third Amendment) Regulations, 2021",
+   "effective": "2021-08-13",
+   "source": "s1"
+  },
+  {
+   "id": "r3b",
+   "rule": "Specified securities on which lock-in cannot be created (e.g. pledged shares) recorded as non-transferable by depositories for the lock-in period; operated through SEBI's circular of 8 Apr 2026.",
+   "instrument": "ICDR Reg 17(2), inserted by the ICDR (Amendment) Regulations, 2026; circular HO/49/(17)2026-CFD-POD2/I/8965/2026",
+   "effective": "2026-03-21",
+   "source": "s1"
+  },
+  {
+   "id": "r4",
+   "rule": "Cap of the price band ≤120% of the floor price.",
+   "instrument": "ICDR Reg 29(2)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r4b",
+   "rule": "Cap of the price band ≥105% of the floor price.",
+   "instrument": "ICDR Reg 29(2) proviso, inserted by the ICDR (Amendment) Regulations, 2022",
+   "effective": "2022-01-14",
+   "source": "s1"
+  },
+  {
+   "id": "r4c",
+   "rule": "Floor price or price band announced ≥2 working days before opening in the pre-issue and price band advertisement.",
+   "instrument": "ICDR Reg 29(4), substituted by the ICDR (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r5",
+   "rule": "Allocation: Reg 6(1) issues ≥35% retail, ≥15% NII, ≤50% QIB (5% of QIB to MFs); Reg 6(2) issues ≤10% retail, ≤15% NII, ≥75% QIB; up to 60% of QIB portion to anchors.",
+   "instrument": "ICDR Reg 32(1)-(3)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "NII split: 1/3 for ₹2-10 lakh applicants, 2/3 for above ₹10 lakh; each NII allotted at least the minimum application size subject to availability (from 1 Jul 2022 for issues of ₹10,000 crore or more).",
+   "instrument": "ICDR Reg 32(3A), 49(4A)",
+   "effective": "2022-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r7",
+   "rule": "Anchor investor: a QIB applying for at least ₹10 crore in a Main Board book-built issue (₹2 crore on the SME exchange).",
+   "instrument": "ICDR Schedule XIII para (10)(a)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r7b",
+   "rule": "Anchor numbers and reservation: 2-15 anchors up to ₹250 crore allocation (min ₹5 crore each), +15 per extra ₹250 crore; 40% of anchor portion reserved (33.33% MFs, 6.67% life insurers and pension funds).",
+   "instrument": "ICDR Schedule XIII para (10)(c)(I), (10)(d)",
+   "effective": "2025-12-01",
+   "source": "s1"
+  },
+  {
+   "id": "r7c",
+   "rule": "Anchor lock-in: 90 days on 50% of shares allotted and 30 days on the rest (issues opening on or after 1 Apr 2022).",
+   "instrument": "ICDR Schedule XIII para (10)(j)",
+   "effective": "2022-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r8",
+   "rule": "Main Board minimum application value ₹10,000-15,000; retail individual investor = bids up to ₹2 lakh.",
+   "instrument": "ICDR Reg 47(2), Reg 2(1)(vv)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r8b",
+   "rule": "SME minimum application two lots per application and above ₹2 lakh.",
+   "instrument": "ICDR Reg 267(2) and proviso, as amended by the ICDR (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r8c",
+   "rule": "SME IPO: no allotment if allottees are fewer than 200.",
+   "instrument": "ICDR Reg 268(1), as amended by the ICDR (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r9",
+   "rule": "Issue open 3-10 working days; minimum 1,000 allottees; minimum subscription 90% (except OFS); 15% p.a. interest for late allotment, refund or unblocking.",
+   "instrument": "ICDR Reg 45(1), 46(1), 49(1), 50(3)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r9b",
+   "rule": "Refund within four days of closure if minimum subscription is not received (earlier fifteen days).",
+   "instrument": "ICDR Reg 45(2), as amended by the ICDR (Amendment) Regulations, 2022",
+   "effective": "2022-01-14",
+   "source": "s1"
+  },
+  {
+   "id": "r10",
+   "rule": "All bids other than anchor bids accepted only through ASBA.",
+   "instrument": "ICDR Reg 35",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r10b",
+   "rule": "Individual investors applying for up to ₹5 lakh use UPI to block funds, for public issues opening on or after 1 May 2022 (now in the ICDR Master Circular, Chapter 10).",
+   "instrument": "SEBI circular SEBI/HO/CFD/DIL2/CIR/P/2022/45 dated 5 Apr 2022, para 5",
+   "effective": "2022-05-01",
+   "source": "s24"
+  },
+  {
+   "id": "r11",
+   "rule": "Listing within T+3 working days of issue close; mandatory for issues opening on or after 1 Dec 2023.",
+   "instrument": "SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140 dated 9 Aug 2023; now Master Circular Chapter 11 and Annexure XXIII",
+   "effective": "2023-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r12",
+   "rule": "Draft offer document filed with SEBI and exchanges through lead managers; public comments for at least 21 days; issue to open within 12 months of SEBI's observations.",
+   "instrument": "ICDR Reg 25(1), 26(1), 44(1)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r12b",
+   "rule": "Draft abridged prospectus filed with the draft offer document and hosted with it for comments.",
+   "instrument": "ICDR Reg 25(2)(d), 26(1), inserted by the ICDR (Amendment) Regulations, 2026",
+   "effective": "2026-03-21",
+   "source": "s1"
+  },
+  {
+   "id": "r13",
+   "rule": "Use of proceeds monitored by a SEBI-registered credit rating agency when the issue excluding OFS exceeds ₹100 crore (the threshold dates from 2018; the credit rating agency requirement from this date; a change was approved on 22 Dec 2026).",
+   "instrument": "ICDR Reg 41(1), as amended by the ICDR (Amendment) Regulations, 2022",
+   "effective": "2022-01-14",
+   "source": "s1"
+  },
+  {
+   "id": "r14",
+   "rule": "Minimum public offer by post-issue market capitalisation (six tiers: ≤₹1,600 cr 25%; ₹1,600-4,000 cr ₹400 cr; ₹4,000-50,000 cr 10%; ₹50,000 cr-₹1 lakh cr ₹1,000 cr & 8%; ₹1-5 lakh cr ₹6,250 cr & 2.75%; >₹5 lakh cr ₹15,000 cr & 1%, min 2.5%), with timelines to reach 25%.",
+   "instrument": "Securities Contracts (Regulation) Rules 1957, Rule 19(2)(b), as substituted by the SCR (Amendment) Rules, 2026",
+   "effective": "2026-03-13",
+   "source": "s4"
+  },
+  {
+   "id": "r15",
+   "rule": "Listed companies must maintain at least 25% public shareholding; restore within 12 months if it falls below.",
+   "instrument": "SCRR Rule 19A, inserted by the SCR (Amendment) Rules, 2010",
+   "effective": "2010-06-04",
+   "source": "s4"
+  },
+  {
+   "id": "r16",
+   "rule": "SME IPO eligibility: post-issue paid-up capital up to ₹25 crore; EBITDA ≥₹1 crore in 2 of 3 years.",
+   "instrument": "ICDR Reg 229(1), (2), (6), as amended by the ICDR (Amendment) Regulations, 2025",
+   "effective": "2025-03-08",
+   "source": "s1"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "SME IPO framework overhaul (PR No. 85/2026): the SME or Main Board route set by post-issue market value instead of paid-up capital; profit test raised to an average operating profit of ₹3 crore over three years, or a QIB route (≥75% of net offer to QIBs); a smaller minimum application than today's floor of above ₹2 lakh; at least one lot to each retail applicant subject to availability; minimum allottees raised from 200 to 500; trading lot of one share; mandatory 100% underwriting and market making removed; 90% minimum subscription; lock-ins rationalised; ₹10 crore cap on general corporate purposes removed (15% limit kept); separate SME OFS framework; migration to the Main Board on board approval; a 90-day transition after Gazette notification in which either framework may be chosen (cut-off values: FinLit's SEBI board meeting decisions page).",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s6"
+  },
+  {
+   "id": "a2",
+   "change": "Monitoring agency mandatory for all issuances irrespective of size, excluding offer for sale (today: IPO, preferential issue or QIP above ₹100 crore; SME IPO above ₹50 crore); agency reports directly to exchanges within 45 days of each quarter end (half-yearly for SME-listed entities) and within 60 days of the last quarter; ₹50,000 fine per instance of non-cooperation. Followed a consultation paper of 13 Oct 2026.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s6"
+  },
+  {
+   "id": "a3",
+   "change": "Consultation paper on the SME IPO framework (51 proposals; comments from 36 entities, as the board release of 22 Dec 2026 records), leading to a1.",
+   "stage": "consultation paper (outcome approved by the board on 2026-12-22, see a1)",
+   "announced": "2026-10-14",
+   "expected": "not announced",
+   "source": "s10"
+  },
+  {
+   "id": "a4",
+   "change": "Sub-Group of the Primary Market Advisory Committee (chaired by NSE MD & CEO) to review ICDR Chapters II, IIA, IV, V and VI: eligibility, lock-in, application/allocation/allotment, disclosures, pricing and price discovery, due diligence.",
+   "stage": "review committee constituted",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "s8"
+  },
+  {
+   "id": "a5",
+   "change": "Advisory that publication of grey market premium (GMP) figures be discontinued; intermediaries told to refrain from publishing GMP.",
+   "stage": "advisory (press release; applies from issue)",
+   "announced": "2026-11-23",
+   "expected": "2026-11-23",
+   "source": "s7"
+  },
+  {
+   "id": "a6",
+   "change": "Working Group to review the Innovators Growth Platform framework under the ICDR: eligibility and listing, IGP investors, public issue, OFS, pricing, allocation and minimum subscription, post-listing rules and migration to the Main Board.",
+   "stage": "review working group constituted",
+   "announced": "2026-11-04",
+   "expected": "not announced",
+   "source": "s23"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Which IPOs are open this week, and what are their price bands and lot sizes?",
+   "bank_ids": [
+    "DEA-01"
+   ]
+  },
+  {
+   "q": "How have this year's IPOs done after listing?",
+   "bank_ids": [
+    "DEA-07"
+   ]
+  },
+  {
+   "q": "What is an SME IPO, and how is it different from a Main Board IPO?",
+   "bank_ids": [
+    "DEA-09"
+   ]
+  },
+  {
+   "q": "What is the typical time from first funding to an IPO?",
+   "bank_ids": [
+    "VCS-17"
+   ]
+  },
+  {
+   "q": "What is the difference between a stock exchange, a broker and a depository?",
+   "bank_ids": [
+    "EDU-07"
+   ]
+  },
+  {
+   "q": "What is an IPO, and how does the primary market differ from the secondary market?",
+   "bank_ids": []
+  },
+  {
+   "q": "What are the steps of an IPO in India, from DRHP to listing at T+3?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who receives the money in an IPO: the company or the selling shareholders?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/sectors/financial-services/capital-markets",
+   "/learn/sectors/financial-services/capital-markets/exchange-and-data-platform",
+   "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries",
+   "/learn/sectors/financial-services/capital-markets/other-capital-market-related-services",
+   "/learn/tools/annual-reports-presentations"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Listing means that a stock exchange admits a company's shares to trading"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 5: close, allot, credit, list"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "IPOs are classified on four separate axes"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Listing-day change = opening price ÷ issue price − 1"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI/HO/CFD/TPD1/CIR/P/2023/140"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Changes announced, not yet in force"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "how such gains are taxed is covered in taxing your investments"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Form S-1"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Trafiksol ITS Technologies, 2024: an SME listing stopped"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The offer-for-sale share matters for impact"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "The grey market"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Gazette notification of the SME IPO framework"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "IPO tool shows open, upcoming, closed and listed issues"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 22,
+  "calcs_recomputed": 10,
+  "findings": 23,
+  "fixed": 23,
+  "notes": 9,
+  "notes_open": []
+ },
+ "refresh": {
+  "rule": "Re-read the ICDR consolidated text, the ICDR Master Circular and SEBI's board meeting releases each quarter, and the SEBI annual report when published; update the announced changes when the 22 Dec 2026 decisions are notified.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations (consolidated text)",
+   "SEBI ICDR Master Circular",
+   "SEBI board meeting press releases",
+   "Official Gazette notification of the SME IPO framework",
+   "SEBI Annual Report",
+   "SCRR Rule 19(2)(b)"
+  ]
+ },
+ "glossary": {
+  "IPO": "Initial public offering: a company's first offer of shares to the public, followed by listing on a stock exchange.",
+  "Primary market": "Where securities are issued and sold for the first time; money goes to the issuer or selling shareholders.",
+  "Secondary market": "The stock exchange, where existing shares trade between investors.",
+  "ASBA": "Application supported by blocked amount: the bid money is blocked in the applicant's bank account until allotment.",
+  "Anchor investor": "A QIB bidding at least ₹10 crore one day before a Main Board book-built issue opens.",
+  "Book building": "Setting the issue price from bids collected within a price band.",
+  "DRHP": "Draft red herring prospectus, the first offer document filed with SEBI and the exchanges for public comment.",
+  "RHP": "Red herring prospectus, filed with the Registrar of Companies, complete except for the final price and size.",
+  "Fresh issue": "New shares created by the company; the money goes to the company.",
+  "Offer for sale": "Existing shareholders sell shares in the issue; the money goes to them.",
+  "QIB": "Qualified institutional buyer, such as a mutual fund, insurer, bank or large pension fund.",
+  "NII": "Non-institutional investor: an applicant who is neither a retail individual investor nor a QIB.",
+  "Retail individual investor": "An individual bidding for not more than ₹2 lakh.",
+  "T+3": "Listing on the third working day after the issue closes."
+ }
+}
