@@ -235,12 +235,20 @@ def _tables(title: str, head: str, rows: List[str]) -> str:
     return "".join(parts)
 
 
+RULE_BASIS = {  # effective_basis: how a rule's date was arrived at, shown in its date cell so the column never misstates it
+    "start": "",                                                                     # the day the rule took effect, as printed
+    "consolidated": ": in force under the consolidated text of this date (start date not verified)",  # K190, 24 Dec 2026
+    "issue": ": the date of the circular (no separate start date printed)",           # KC-1, 24 Dec 2026
+    "count": ": counted by FinLit from the period the instrument sets (no date printed)",  # KC-1, 24 Dec 2026
+}
+
+
 def _rule_date(r: Dict[str, Any]) -> str:
-    """A rule's date cell. effective_basis "start" (the default) is the day the rule took effect; "consolidated" is the date of the
-    consolidated text or master circular that carries a rule whose own start date was not read (K190, 24 Dec 2026), shown as such so the
-    column never presents it as a start date."""
+    """A rule's date cell: the date, and after it how it was arrived at (RULE_BASIS). "start" (the default) is the day the rule took effect;
+    "consolidated" the date of the consolidated text or master circular carrying a rule whose own start was not read; "issue" the date of a
+    circular that prints no separate start date ("with immediate effect", or nothing); "count" FinLit's count of a period the instrument sets ("from the 30th day")."""
     d = r.get("effective") or ""
-    return f"{d}: in force under the consolidated text of this date (start date not verified)" if r.get("effective_basis") == "consolidated" else d
+    return d + RULE_BASIS.get(r.get("effective_basis") or "start", "")
 
 
 def _rules_html(doc: Dict[str, Any]) -> str:
@@ -493,6 +501,19 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
                 err.append(f"{i.rule}: {i.where}: {i.what}")
             else:
                 warn.append(f"{i.where}: {i.what} [{i.rule}]")
+    # the publish check also reads what the page builds from the data (the rules, changes and calcs tables), so run its call-word rule on
+    # the built sections too: "Promoters must hold at least 20%" in a rules table passed here and failed the publish (KC-3, 24 Dec 2026)
+    try:
+        built = to_pack(doc).get("sections") or []
+    except Exception:  # pragma: no cover - a document too broken to build fails on its other errors
+        built = []
+    seen = set(err)
+    for s in built:
+        for i in checks.run_section(did, s):
+            e = f"advice: {i.where}: {i.what}"
+            if i.rule == "call_words" and e not in seen:
+                err.append(e)
+                seen.add(e)
     if total < MIN_WORDS:
         err.append(f"depth: {total} words of prose (floor {MIN_WORDS})")
     cases = next((s for s in secs if s.get("key") == "cases"), {})
@@ -587,8 +608,9 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     for r in rules:
         if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
-        if r.get("effective_basis", "start") not in ("start", "consolidated"):
-            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect) or 'consolidated' (the date of the text carrying it)")
+        if r.get("effective_basis", "start") not in RULE_BASIS:
+            err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
+                       f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:
