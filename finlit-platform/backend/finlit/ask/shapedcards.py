@@ -275,6 +275,7 @@ def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes:
     if not figures or not quarter:
         return None
     pts = [x[2:] if x.startswith("- ") else x for x in figures]
+    ended = next((m.group(0) for x in pts if x.startswith("Quarter: ") for m in [re.search(r"\(ended [^)]+\)", x)] if m), "")
     pts = [x for x in pts if not x.startswith("Quarter: ")]
     rev, npf = yoy.get("revenue"), yoy.get("net_profit")
     missing: Dict[str, str] = {}
@@ -288,7 +289,7 @@ def results_parts(name: str, sym: str, quarter: str, figures: List[str], quotes:
     else:
         missing["meaning"] = "No change on a year earlier is worked out here, as one of the two quarters shows a loss or is not held."
     context = [x[2:] if x.startswith("- ") else x for x in quotes][:3]
-    return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
+    return A.Parts(lead=f"{name} ({sym}): its latest quarterly results, {quarter}{' ' + ended if ended else ''}. {RESULTS_SRC}", lead_points=pts, meaning=meaning,
                    context=context, missing=missing | ({} if context else {"context": "No checked words of this quarter's results filing are held yet."}),
                    followups=[f"How does {name}'s revenue growth compare with its peers?", f"What is {name}'s P/E?"])
 

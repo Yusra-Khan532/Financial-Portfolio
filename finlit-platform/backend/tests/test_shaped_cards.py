@@ -155,7 +155,7 @@ async def test_on_a_companys_latest_results_explain(on):
     companies._cache.update(at=0.0, names=[], symbols=set())
     assert A.problems(c["text"], c["followups"], "") == [] and len(c["followups"]) == 2
     lines = c["text"].split("\n")
-    assert lines[0] == "Tata Motors Ltd (TMCV): its latest quarterly results, Sep 2026. [FinLit company report, quarterly results]"
+    assert lines[0] == "Tata Motors Ltd (TMCV): its latest quarterly results, Sep 2026 (ended 30 Sep 2026). [FinLit company report, quarterly results]"
     assert lines[1].startswith("- Revenue: ₹1.08 L Cr; ₹1.00 L Cr a year earlier (Sep 2025), up 8.0%")
     # a loss a year earlier: no change worked out, so "What it means" says why instead of guessing
     assert c["parts"]["missing"]["meaning"].startswith("No change on a year earlier is worked out here")
@@ -165,6 +165,17 @@ async def test_on_a_companys_latest_results_explain(on):
     p = S.results_parts("Tata Motors Ltd", "TMCV", "Sep 2026", RC.figure_lines(up, False), [], RC.year_on_year(up))
     assert p.meaning == ["Revenue was up 8.0% and net profit up 40.0% on the same quarter a year earlier: both sales and profit were higher than a year earlier."]
     assert p.missing == {"context": "No checked words of this quarter's results filing are held yet."}
+
+
+def test_results_lead_keeps_the_quarters_end_date():
+    # M9 Q08 (24 Dec 2026): the plain card's "Quarter: Jun 2026 (ended 30 Jun 2026)" line was dropped by the shape, and its end date with it,
+    # so a member asking what happened "in the last month" lost the one full date; the lead now carries it
+    figs = ["- Quarter: Jun 2026 (ended 30 Jun 2026) [FinLit company report, quarterly results · consolidated]", "- Revenue: ₹1 Cr [s t u]"]
+    p = S.results_parts("X Ltd", "X", "Jun 2026", figs, [], {"revenue": 1.0, "net_profit": 1.0})
+    assert p.lead.startswith("X Ltd (X): its latest quarterly results, Jun 2026 (ended 30 Jun 2026). [FinLit")
+    assert p.lead_points == ["Revenue: ₹1 Cr [s t u]"]
+    assert A.problems(A.render(p), p.followups, "") == []
+    assert S.results_parts("X Ltd", "X", "Jun 2026", figs[1:], [], {}).lead.startswith("X Ltd (X): its latest quarterly results, Jun 2026. [")
 
 
 def test_results_meaning_follows_the_directions():
