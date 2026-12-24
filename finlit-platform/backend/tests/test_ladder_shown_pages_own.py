@@ -41,3 +41,11 @@ async def test_the_answered_reply_offers_no_page_it_never_showed(monkeypatch):
     got = await ladder.no_model(GW([piece]), "Why have Indian IT stocks moved?", intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data", got["text"][:300]
     assert not any("footwear" in x["to"] for x in got["pages"]), got["pages"]
+
+
+def test_a_page_whose_address_only_begins_like_a_cited_one_is_not_shown():
+    links = [{"to": "/learn/sectors/information-technology/it", "label": "IT"}, {"to": f"{IT}#key", "label": "IT - Software"},
+             {"to": "/learn/sectors/information-technology/it-software/consulting", "label": "a deeper page"}]
+    assert [x["to"] for x in ladder.shown_pages(links, SHOWN)] == [f"{IT}#key"]
+    for end in ("", " ", ")", "/", "/)", "#watch", "?view=full", '"', "]"):
+        assert ladder.shown_pages([{"to": IT, "label": "x"}], [f"see finlitventures.com{IT}{end}"]), repr(end)

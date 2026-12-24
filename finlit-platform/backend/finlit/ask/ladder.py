@@ -280,7 +280,9 @@ def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[D
     shown = " ".join(str(x) for x in lines or [])
     def base(to: str) -> str:
         return re.split(r"[?#]", to or "", maxsplit=1)[0].rstrip("/")
-    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or f"finlitventures.com{base(x['to'])}" in shown]
+    def cited(to: str) -> bool:             # the whole address: what follows it ends it (a page whose address only begins the same is not cited)
+        return bool(re.search(re.escape(f"finlitventures.com{base(to)}") + r"""(?:$|[\s"')\]?#,;]|/(?:$|[\s"')\]?#,;]))""", shown))
+    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
 
 
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
