@@ -15,6 +15,7 @@ No system can promise zero failures (see "What cannot be guaranteed" at the end)
 | The admin switch "Heavy data loads" was OFF for a long time, every job skipped silently | The switch is a **time-boxed pause** (30 min default, 2 h, 12 h; longer needs a confirmation). It ends by itself; an old "off" with no expiry is read as "paused until 30 minutes after it was first seen". Results, calendars, quotes, alerts and report builds ignore it. The status shows who/until when. |
 | Skips were only visible in a Redis note | Every non-start has a recorded reason: `job_runs` row (status `skipped`), `job_state.state_reason`, `GET /api/jobs/status`, admin banner. |
 | Technical scores were 19 days old with nobody noticing | **Data-freshness invariants** (section 5) look at the newest DATA DATE, not at job success; a stale dataset forces its job to run now and alerts the founder in-app. |
+| Data went stale and jobs waited days in Dec 2026 while the alerts stayed quiet (task #928, the owner, 24 Dec 2026: "make it alert on admin and everywhere") | A stale dataset **alerts the moment it is seen** (it used to wait until its job had been forced twice); a due job that has **not run for 24 h** (`STARVED_ALERT_H`) alerts, also one with no time promise; one **digest mail a day** per admin while anything is open; and a red **"Data needs attention" strip for administrators on every page** of the site and every Console tab (`components/AdminDataAlert.tsx`), linking to Data health. Members never see it. |
 | Three heavy jobs at once on 2 GB | Bulk jobs run strictly **one at a time** (`BULK_CONCURRENCY`, default 1), niced, `oom_score_adj +500`, after a memory/CPU gate. |
 | Exact-minute slots lost the whole slot when a round was late | Nothing is a slot any more: each minute the supervisor asks "is it **due**?" (SLA breached, window open and not yet done, interval passed). A late supervisor finds the job still due. |
 | A failed / OOM-killed / hung job waited for the next calendar slot | Retry after **30 min, then 60, then 120** (reset by a success); a hung job is killed by the watchdog and retried the same way; after 5 failures in a row the job is "held", the founder is alerted, and it is **still retried every 2 hours**. |
@@ -44,7 +45,7 @@ start.sh (deploy/start.sh) -> nohup deploy/scheduler.sh
 | `pause.py` | The time-boxed pause (`mf_meta` key `switch:loads`), legacy migration, expiry. |
 | `freshness.py` | Data-freshness invariants per dataset (section 5). |
 | `canary.py` | Daily value self-check against fresh provider calls (section 6). |
-| `alerts.py` | In-app notification to every admin (no email), once per 6 h per problem; the web-process heartbeat watcher. |
+| `alerts.py` | In-app notification to every admin, once per 6 h per problem; since task #928 (24 Dec 2026) also one digest mail a day per admin from 08:00 IST while any problem is open (`Notifier.daily_digest`); the web-process heartbeat watcher. |
 | `status.py` | `GET /api/jobs/status`. |
 | `probes.py`, `signals.py`, `cli.py` | cheap "is there work?" questions, Redis facts/lock/heartbeat, the `supervise` command. |
 

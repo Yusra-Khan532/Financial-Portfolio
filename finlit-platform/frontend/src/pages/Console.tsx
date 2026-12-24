@@ -1,4 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
+import { AdminDataAlert } from "../components/AdminDataAlert";
 import { AI_OUTSIDE_WARNING, AiModes, confirmOutsideOn } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
@@ -123,7 +124,8 @@ export function Console() {
   return (
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
-      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
+      {tab !== "data" && <AdminDataAlert onOpen={() => setTab("data")} />}   {/* task #928: on every Console tab; Data health shows the full banner */}
+      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18, marginTop: 12 }}>
         {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
