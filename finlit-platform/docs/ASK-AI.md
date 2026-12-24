@@ -783,7 +783,8 @@ multipl model working ... also its cost monitoring table" and "that should also 
   one engine by a hash of their id; the older "both" reads as a split); **route** (the engine by `routing.classify`'s kind of question, with a
   default; suggested: news, economy and rules to Perplexity, the rest to Claude). The **fallback order** names who stands in, in turn, when an
   engine fails before any word reached the member. A **daily budget** (US dollars, India time) per engine: at its cap the engine is skipped until
-  midnight; when every engine is at its cap the first in the order still answers. Never an engine without its key. Saved by administrators only,
+  midnight; when every engine with a key is at its cap, members' answers come from FinLit's own data without a model until midnight (a hard
+  cap since W1, 25 Dec 2026: `engine.capped`, reason "budget"; docs/finlit-ai/ANSWER-PIPELINE.md section 7). Never an engine without its key. Saved by administrators only,
   checked first (shares add up to 100%, known models and kinds, keys set), audited.
 - **The cost table** (`ask_cost_log`, Console > FinLit AI > Cost). One row per answer written fresh for a member: engine, model, the engine that
   failed first, the kind of question, tokens, web searches, the cost (Perplexity's own price; Claude's and ChatGPT's from the price lists),
