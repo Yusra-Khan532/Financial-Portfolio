@@ -125,3 +125,53 @@ async def test_the_job_and_the_probe_read_one_rule(monkeypatch):
     monkeypatch.setattr(results, "candidates", cands)
     assert await worker.results_candidates(object(), with_dates=True) == [("TCS", None)]
     assert got == {"refresh": True, "with_dates": True}  # the job itself still reads the declarations fresh, as before
+
+
+# ---- 09:52:48Z (15:22 IST): finedge-export paused 67 s in "for ingest, which is late and waits for memory" (the 12th pause in 24 hours) ----
+async def test_the_live_case_a_late_ingest_waiting_for_memory_does_not_stop_the_overdue_export():
+    """The probe of 09:52:48Z with the real registry's ingest (bulk, a 26-hour promise on daily prices): late and waiting for memory, it is not
+    members' live work, so the export (past NO_PROMISE_DUE_H) keeps its slice. #2573 already covers this; pinned here."""
+    real = {j.name: j for j in build_jobs({})}
+    at = ist(2026, 12, 24, 15, 22)
+    sup, clock = make([real["ingest"], export()], now=at, free=35)
+    t = at.timestamp()
+    sup._idle_free = [(t - 3600 + 60 * i, 281) for i in range(30)]
+    await sup.state.save(JobState(job="ingest", first_seen_at=at - timedelta(days=30), last_success_at=at - timedelta(hours=30),
+                                  last_attempt_at=at - timedelta(hours=30)))
+    await sup.state.save(JobState(job="finedge-export", first_seen_at=at - timedelta(days=30), last_success_at=at - timedelta(hours=72)))
+    j = sup.jobs["finedge-export"]
+    sup.running["finedge-export"] = Running(job=j, run_id=1, handle=sup.runner.start(j), started=at - timedelta(seconds=67), attempt=1)
+    plan = await sup.plan()
+    plan.blocked["ingest"] = "waiting for memory: 35 MB free, needs about 400 MB"      # as live: late and waiting for memory
+    if "ingest" not in plan.late_due:
+        plan.late_due.append("ingest")
+    assert not sup._member_live("ingest", plan, at)
+    assert sup._alone_yields(plan, at) == []
+
+
+async def test_past_its_bound_the_export_gives_way_only_to_members_live_work_every_job_probed():
+    """The coordinator's rule (24 Dec 2026): past NO_PROMISE_DUE_H the export keeps its slice against everything except members' live work:
+    quotes, scores-live, listing, the live-price jobs, and results only with a result waiting. Every registry job with a promise is probed late
+    at 15:22 IST: none of ingest, ingest-day, concalls, lab-*, world-* (or any other) counts unless it is one of those."""
+    real = {j.name: j for j in build_jobs({})}
+    at = ist(2026, 12, 24, 15, 22)
+    sup, clock = make(list(real.values()), now=at, free=35)
+    plan = await sup.plan()
+    allowed = {"quotes", "scores-live", "listing"}
+    for name, job in real.items():
+        plan.late_due = [name]
+        plan.has_work = {"results": False}
+        live = sup._member_live(name, plan, at)
+        stale = sup.market_stale_min(job, plan.states.get(name), at) is not None
+        assert live == (name in allowed or stale or bool(set(job.owns or ()) & {"quotes", "ticker"})), name
+    plan.late_due, plan.has_work = ["results"], {"results": True}
+    assert sup._member_live("results", plan, at)        # results with a declared result waiting
+    for name in ("ingest", "ingest-day", "concalls", "lab-scanner", "lab-rsi", "candles", "results-light"):
+        if name in real:
+            plan.late_due, plan.has_work = [name], {}
+            assert not sup._member_live(name, plan, at), name
+    worlds = [n for n in real if n.startswith("world-")]
+    assert worlds
+    for n in worlds:
+        plan.late_due, plan.has_work = [n], {}
+        assert not sup._member_live(n, plan, at), n

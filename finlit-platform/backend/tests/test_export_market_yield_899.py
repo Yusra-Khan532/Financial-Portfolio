@@ -57,7 +57,10 @@ async def test_in_market_hours_an_export_inside_its_48_hours_still_steps_aside_a
 
 
 @pytest.mark.asyncio
-async def test_in_market_hours_a_starved_export_steps_aside_for_a_late_job_with_a_market_promise():
+async def test_in_market_hours_a_starved_export_keeps_its_slice_even_against_a_late_job_with_a_market_promise():
+    """Changed 24 Dec 2026 (the coordinator, after 09:20:03Z and 09:52:48Z, 12 pauses in 24 hours): past its bound the export gives way only to
+    members' live work (quotes, scores-live, listing, live-price jobs, results with a result waiting). A late candles run (a market-facing
+    session promise) waits for the export's slice and runs right after it; before this change it stopped the export."""
     candles = light("candles", 9, weight_mb=320, interval_min=60, sla=Sla("session", 12), owns=("daily_candles",))
     sup = await _running_export_then(candles)
     st = (await sup.state.load_all())["candles"]
@@ -65,4 +68,4 @@ async def test_in_market_hours_a_starved_export_steps_aside_for_a_late_job_with_
     await sup.state.save(st)
     sup.clock.advance(seconds=301)
     await sup.step()
-    assert sup.running["finedge-export"].kill_cause == "paused"
+    assert sup.running["finedge-export"].kill_cause is None
