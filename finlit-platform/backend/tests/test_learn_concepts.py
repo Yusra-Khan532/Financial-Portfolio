@@ -136,7 +136,13 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
                 "What happens to global markets if the yen carry trade unwinds?": 3,
                 # B42's own FAQ answer first and second; B81 (fiscal deficits and ratings) shares "fiscal", a rare word, and takes two places
-                "How does fiscal policy affect inflation and interest rates?": 3}
+                "How does fiscal policy affect inflation and interest rates?": 3,
+                # B90's own FAQ answer and At a glance first and second; B76's "How long a steady return takes" (doubling at 10%) is on the same
+                # subject and comes third; B90 has four sections, so it cannot fill four of six places
+                "Use the rule of 72: how long does money take to double at 9%?": 2,
+                # B90's own FAQ answer first; B69 and B63 (the money needed for retirement, spending at 50) are worked on the same future-value
+                # arithmetic and take the next places after B90's EMI answer
+                "How much do I need to save each month to have ₹2 crore in 20 years?": 2}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
