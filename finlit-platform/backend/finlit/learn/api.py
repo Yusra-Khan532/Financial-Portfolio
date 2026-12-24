@@ -355,6 +355,13 @@ def related(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         for x in tree.phase1():
             if x["family"] == "D" and x.get("group") == d.get("group"):
                 add(x, f"Tool guides · {d.get('group')}" if d.get("group") else "Tool guides")
+    elif d["family"] == "K":                      # the overlap map's pages (the document's must_link), then its category's other documents
+        from . import knowledge
+        for p in ((knowledge.load(d["doc_id"]) or {}).get("links") or {}).get("must_link") or []:
+            add(tree.by_slug().get(p), "Linked in this document")
+        for x in tree.phase1():
+            if x["family"] == "K" and x.get("group") == d.get("group"):
+                add(x, f"Knowledge Centre · {d.get('group')}")
     else:
         for e in ["B01"] + [x["doc_id"] for x in tree.phase1() if x["family"] == "B" and content.GROUP_OF.get(x["doc_id"]) == content.GROUP_OF.get(d["doc_id"])]:
             add(tree.by_id().get(e), "Economy")
@@ -369,6 +376,10 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         out.append({"name": "Tool guides", "to": "/learn#indices"})
         if d.get("group"):
             out.append({"name": d["group"], "to": "/learn#indices"})
+    elif d["family"] == "K":
+        out.append({"name": "Knowledge Centre", "to": "/learn#knowledge"})
+        if d.get("group"):
+            out.append({"name": d["group"], "to": "/learn#knowledge"})
     elif d["family"] == "B":
         if d["doc_id"] != "B01":
             out.append({"name": "Indian economy", "to": tree.by_id()["B01"]["slug"]})
@@ -522,7 +533,10 @@ async def _hub_public(store) -> Dict[str, Any]:
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
             # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)],
+            # the Knowledge Centre (family K): written documents only, by category in the list's order (KNOWLEDGE-CENTRE.md section 8a)
+            "knowledge": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs
+                          if x["family"] == "K" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
@@ -588,6 +602,7 @@ async def hub(request: Request):
         "pulse_date": (b or {}).get("date"),
         "indices": pub["indices"],
         "tools": pub["tools"],
+        "knowledge": pub.get("knowledge") or [],
         # task #751 D1: F&O Academy is no longer listed under Learn (its pages stay at /learn/fno-academy)
         "also": [{"name": "Glossary", "to": "/glossary"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
@@ -607,7 +622,7 @@ def _syn() -> Dict[str, List[str]]:
     return out
 
 
-GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
+GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
