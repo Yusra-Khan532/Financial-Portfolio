@@ -1446,6 +1446,13 @@ the listed questions, and written answers stay on the paid plans of 27 Nov eithe
 - The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
   open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
 
+## The owner's recheck set asked by the server after each deploy (task #867, job ai-recheck)
+
+The Answer check's set "recheck" (the owner's recheck questions that need no member's own data, `ask/recheck867.py`) is asked by the job
+`ai-recheck` (`finlit/ask/recheckjob.py`, docs/JOBS.md) after each deploy (the code version changed since its last run) or once a week, in the
+quiet hours only, on FinLit's own path (no outside key), at most five questions a minute, each answer graded by code. The run shows in Console >
+Answer check (started by "ai-recheck job") and on the scorecard's Owner recheck row. The owner keeps only the member-data checks (f, g, f2, e, 7).
+
 ## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
 
 When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left

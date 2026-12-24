@@ -829,6 +829,25 @@ def insider_of(base: str, level: str, name: str, days: int = 90) -> Dict[str, An
     return {"status": "ok" if got.get("trades") else "no insider or SAST trade read for these companies in the period", "source": base + path, **got}
 
 
+def guidance_of(base: str, level: str, name: Optional[str]) -> Dict[str, Any]:
+    """Task #888 (UPGRADE-PLAN.md L1), step e: the group's guidance in its calls against what followed (/api/industry-facts/guidance, from the
+    promise tracker's claims): counts by verdict and measure, each claim with its call date, page and quote. When FinLit cannot give it, the
+    reason is recorded so the writer says so."""
+    if not name:
+        return {"status": "no group name in the fact file"}
+    col = {"macro": "macro_sector", "macro_sector": "macro_sector", "sector": "sector", "industry": "industry", "basic": "basic_industry",
+           "basic_industry": "basic_industry"}.get(level, "industry")
+    path = f"/api/industry-facts/guidance?level={col}&name={urllib.parse.quote(name)}"
+    try:
+        got = get(base, path, tries=1)
+    except urllib.error.HTTPError as exc:
+        return {"status": f"not available: {path.split('?')[0]} answered {exc.code}"}
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}"}
+    return {"status": "ok" if got.get("claims") else "no guidance with a figure in these companies' checked call articles yet", "source": base + path,
+            **got}
+
+
 def unlisted_of(doc_id: str) -> Dict[str, Any]:
     """Task #792 (plan A12a): the industry's unlisted players from their checked, source-cited file (docs/learn-deep/unlisted/<doc_id>.json),
     each figure with its period, link, page and exact quote; never a price figure. Without a file, the reason, so the report says it."""
@@ -1072,10 +1091,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                                    for sym, why in sorted(not_stored.items())],
             "insider": insider_of(base, g["level"], g["value"]),
             "esg": esg_of(base, g["level"], g["value"]),
+            "guidance": guidance_of(base, g["level"], g["value"]),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes", "fpi_flows", "insider", "esg")
+REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes", "fpi_flows", "insider", "esg", "guidance")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -1100,6 +1120,8 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
             facts["insider"] = insider_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
         elif key == "esg":                 # task #888: the group's BRSR figures
             facts["esg"] = esg_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
+        elif key == "guidance":            # task #888 e: the group's guidance in its calls against what followed
+            facts["guidance"] = guidance_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
         elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
             tops = facts.get("results_top") or []
             fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
