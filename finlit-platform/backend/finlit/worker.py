@@ -32,7 +32,7 @@ from .config import Settings, get_settings
 from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
 from .normalize.common import bad_dates
-from .store import REFUSED_HOLD_S, Store, code_version, refused_key
+from .store import BY_HAND_COMMAND_TIMEOUT_S, REFUSED_HOLD_S, Store, code_version, refused_key
 
 log = logging.getLogger("finlit.worker")
 
@@ -1680,6 +1680,7 @@ def build_parser() -> argparse.ArgumentParser:
     rom.add_argument("manifest")
     rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
+    sub.add_parser("filing-intake", help="for #899 (finlit/filingfeed.py intake): the platform's announcement list of the day into the feed in market hours, metadata and exchange link only")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
     p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
@@ -1981,6 +1982,10 @@ def resident(args: argparse.Namespace) -> Optional[str]:
     return None
 
 
+# Commands an operator runs by hand whose statements read the whole FinEdge capture: 300 s a statement, not the website's 10 s (24 Dec 2026, for #899)
+BY_HAND_LONG = ("finedge-ask-again", "export-finedge-capture")
+
+
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -2086,7 +2091,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     looping = args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False)
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
-    store = await Store.connect(settings, migrate=not looping)
+    by_hand = BY_HAND_COMMAND_TIMEOUT_S if args.cmd in BY_HAND_LONG else None
+    store = await Store.connect(settings, migrate=not looping, by_hand_timeout=by_hand)
     from .ai import ledger as _ledger   # task #780 (plan F0): the outside calls this job makes are written to the job's own database
     _ledger.use_pool(store.pool)
     from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
@@ -3192,6 +3198,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 ev = json.load(f)
             async with store.pool.acquire() as conn:
                 print(json.dumps(await own_model.register(conn, manifest, ev)))
+            return 0
+        if args.cmd == "filing-intake":
+            from . import filingfeed
+            from .mf import record_run
+            try:
+                res = await filingfeed.intake(store, settings)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "days"} | {"days": {d: v.get("status") for d, v in res["days"].items()}})
+            print(json.dumps(res, default=str)[:3000])
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed
