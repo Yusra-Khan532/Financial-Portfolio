@@ -36,6 +36,9 @@ IST = ZoneInfo("Asia/Kolkata")
 CODE = re.compile(r"^[A-Z0-9]{2,24}$")
 KEEP = 7 * 24 * 3600            # how long a saved answer may still be served while a refresh runs
 HISTORY_YEARS = 5
+# 24 Dec 2026 (for #899, CMD-10): the history route may reach further back than the live five years, from the stored days FinEdge gave the
+# capture (finlit/index_history.py, index_levels)
+MAX_YEARS = 30
 
 
 def pack_saved(value: Any, t: Optional[float] = None) -> bytes:
@@ -722,8 +725,9 @@ async def indices(request: Request) -> Response:
 
 
 @router.get("/{code}/history")
-async def history(request: Request, code: str, years: int = Query(5, ge=1, le=HISTORY_YEARS)) -> Response:
-    """Daily closing level of one index in points for up to five years. Public, like the index prices; one saved copy per index serves every viewer."""
+async def history(request: Request, code: str, years: int = Query(5, ge=1, le=MAX_YEARS)) -> Response:
+    """Daily closing level of one index in points: five years by default, up to MAX_YEARS where FinLit holds older days (the stored copy of what
+    FinEdge gave the capture, index_levels). Public, like the index prices; one saved copy per index serves every viewer."""
     code = code.strip().upper()
     if not CODE.match(code):
         raise fail(400, "bad_request", "Unknown index.")
@@ -736,8 +740,15 @@ async def history(request: Request, code: str, years: int = Query(5, ge=1, le=HI
         extra = await _cached(request.app, f"idx:dh:{code}", 3600 if market_open() else 6 * 3600, lambda: _fetch_dhan_levels(request.app, code), wait=False)
         if extra:
             full, _ = fill_levels(full, extra)
+    older: List[Dict[str, Any]] = []
+    if years > HISTORY_YEARS:
+        from .index_history import stored_levels
+        older = await stored_levels(request.app.state.store, code, full[0]["d"] if full else "9999-12-31")
+        full = older + full
     out = cut_years(full, years)
-    out["filled"] = sum(1 for r in out["rows"] if r["d"] not in own)   # days taken from Dhan (D-02); 0 when FinEdge's history is whole
+    kept = {r["d"] for r in older}
+    out["filled"] = sum(1 for r in out["rows"] if r["d"] not in own and r["d"] not in kept)   # days taken from Dhan (D-02); 0 when FinEdge's history is whole
+    out["stored"] = sum(1 for r in out["rows"] if r["d"] in kept)       # days from the stored copy, older than the live five years (#899)
     if not out["rows"]:
         raise fail(404, "not_found", "There is no price history for this index.")
     feed = await _cached(request.app, "idx:feed", 900, lambda: _fetch_feed(request.app)) or {"items": []}

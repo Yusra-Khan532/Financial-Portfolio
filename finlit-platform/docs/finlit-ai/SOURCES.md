@@ -70,6 +70,12 @@ Every figure the fact builder emits can carry a `src`:
   reported it") take no mark, and a period that opens the next clause ("…a ₹339 Cr charge, and in Apr–Jun 2026 it booked…") is not the
   figure's. Measured on the 268 reports: 16,873 to 18,064 figures that can take a mark (1,198 from snapshots, in 219 reports), 1,400 to 1,564
   sections; 8 lost, of which 4 were wrong (a five- or four-year growth rate read as FY26 twice, a period from the next clause twice).
+  Each figure beside its own period (24 Dec 2026, after #2469): a sentence that names several periods ("revenue stepped up from ₹1,023 Cr
+  in Oct–Dec 2025 to ₹1,456 Cr in Jan–Mar 2026") gives each figure written right before "in" or "for" and its period that period's filing
+  mark, under the same company, statement-word, group, possessive and approximation rules; "from", "against" and "than" do not make it
+  another period's, since its period is beside it. A figure away from its period (a comparison's "19.8% more than in Apr–Jun 2026") never
+  takes one. Measured on the 268 reports: 18,319 to 22,815 figures that can take a mark (4,532 new, in 260 reports), 1,571 to 1,902 sections;
+  none lost (36 marks moved to an earlier figure of the same company and period in their section).
 
 ## The label
 `sources.label(src)`: "HDFC Bank, results for Jul–Sep 2026, 18 Oct 2026, page 5". It names the document and never says what to do.
