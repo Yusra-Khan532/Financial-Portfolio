@@ -1,0 +1,3050 @@
+{
+ "schema": 1,
+ "doc_id": "K086",
+ "path": "/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale",
+ "title": "Fresh Issue vs Offer for Sale",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "How to read the split in an offer document: who receives the money, whose share count rises, who is selling, and what the company is left with.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Of the ₹1,88,616 crore raised in India's 366 IPOs of 2025-26, ₹1,08,584 crore (57.6%) went to selling shareholders through offers for sale, and ₹80,032 crore came into the companies as fresh issue.",
+   "body_html": "<p>The headline size of an IPO says how much investors pay. It does not say who is paid. Behind one number sit two separate transactions. In a fresh issue the company creates shares that did not exist before and takes the money. In an offer for sale, existing holders pass on shares they already own and take the money themselves. Many offers combine the two at a single price, so an applicant cannot tell from the allotted share which kind it was. The offer document can.</p><p>Three questions open it up. Who receives the money? Whose share count rises? Who is leaving, and how much of the holding goes? In a fresh issue the answers are the company, the company's own total, and nobody. In an offer for sale they are the sellers, nobody's, and the named sellers to the extent printed.</p><p>Three offers of late 2026 show the range. Jio Platforms made only new shares and raised ₹30,187.6 crore. Reliance Industries, its promoter, sold nothing and still went from 66.43% to 64.48% of the paid-up capital, because the total grew. Mahanadi Coalfields made no new share: Coal India sold 10% of it for ₹8,981.12 crore, and the prospectus states that the company receives no proceeds. Zetwerk did both, with ₹2,830.00 crore for the company and ₹2,182.33 crore for its sellers.</p><p>The split also decides which rules apply. The duty to reach 90% subscription, the monitoring of how money is spent and the caps on loosely described purposes all attach to the money a company raises, not to what sellers receive. Sellers have tests of their own, chiefly a one-year holding period on the Main Board and, in some offers, a ceiling on how much they can offer.</p><p>What follows shows where each figure sits in an offer document, works one real offer through from share count to cash, sets out the Indian rules in force and the changes SEBI's board announced on 22 December 2026, and ends with cases in which the stated use of the money went wrong. What an IPO is, and its steps up to listing, are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A fresh issue adds new shares and pays the company; an offer for sale moves existing shares and pays their holders: Jio Platforms added 27 crore shares in October 2026, while Mahanadi Coalfields stayed at 661.84 crore in November.",
+   "body_html": "<h3>The two transactions</h3><p>A <b>fresh issue</b> is an allotment of newly created shares by the company. The contract is between the applicant and the company. Two totals on the company's own books move: its number of shares and its cash. The holders from before keep every share they had, but each share is now a smaller part of a larger whole. That shrinkage is <b>dilution</b>.</p><p>An <b>offer for sale</b>, or OFS, is a transfer of shares that already exist. The contract is between the applicant and the holder, and the company is the subject of the sale rather than a party to the money. Its share count and its cash stay as they were. SEBI's issue rules, the Issue of Capital and Disclosure Requirements (ICDR) Regulations, 2018, define a <b>selling shareholder</b> as any shareholder who offers specified securities for sale in a public issue. A founder, a parent company, a fund and a government can each be one.</p><p>The offer document uses fixed words for the two parts. “The Issue” is the usual heading when only new shares are made, as in the Jio Platforms and Oravel Stays prospectuses. “The Offer” is used when holders are selling, as in those of Mahanadi Coalfields, Carlsberg India and Zetwerk.</p><h3>Three pairs of words that are often confused</h3><ul><li><b>Gross and net proceeds.</b> Gross proceeds are the money the fresh issue brings in. Net proceeds are what is left after the company's share of the expenses. The stated uses of the money are drawn up against the net figure.</li><li><b>Paid-up and fully diluted.</b> A paid-up count takes only shares that exist and are fully paid. A fully diluted count adds shares that would arise if options and convertible securities were turned into equity. A percentage on one base cannot be compared with a percentage on the other.</li><li><b>Offer size and dilution.</b> Offer size as a share of the company counts every share offered. Dilution counts only the new ones. Carlsberg India offered 15% of itself in December 2026 with no dilution at all.</li></ul><h3>Why the distinction exists</h3><p>A company and its owners are different persons with different needs. The company may need capital for a plant, a loan or a purchase. The owners may need cash, or a market price for what they keep. An IPO can serve either or both. The motives are in <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">why companies go public</a>.</p><p>The same dilution idea applies when a young private company takes money from an investor. There the vocabulary is of value before and after the money, which is worked through in <a href=\"/learn/economy/valuing-a-pre-revenue-startup\">valuing a pre-revenue startup</a>. In an IPO the counts are printed, so the reader can start from shares and leave value out of it.</p><h3>One name, two mechanisms</h3><p>The words “offer for sale” also name something else: a sale by a large holder of a company that is already listed, made through the stock exchange's own window. It has no prospectus, can be announced by 5 pm on the previous trading day, and is open only to companies already trading. This document is about the offer for sale inside an IPO, and says so wherever it touches the other. The window has its own page, <a href=\"/learn/knowledge/ipo-and-capital-raising/offer-for-sale-through-exchange-mechanism\">offer for sale through the exchange mechanism</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Seven parts of an offer document answer who is paid, whose count rises and who is leaving: in Zetwerk's of October 2026, 18.75 crore new shares paid the company and 14.45 crore existing shares paid its holders, at ₹151 (₹137 for employees).",
+   "body_html": "<p>An offer document runs to hundreds of pages, but the split can be read from seven places, in the order below. Zetwerk Manufacturing Businesses serves as the running example, because its prospectus of 19 October 2026 contains both parts.</p><h3>Step 1: the cover page</h3><p>The front cover states the size of the fresh issue, the size of the offer for sale and the total. Since 14 January 2022 it also has to carry a table of the selling shareholders, with the offer-for-sale details and their average cost of acquiring the shares. Where there are many sellers the cover may not show them all: Zetwerk's lists the ten largest, and the full list of costs is in the capital structure section. Zetwerk's cover shows ₹2,830.00 crore of new shares and ₹2,182.33 crore of existing ones, ₹5,012.33 crore in all. The fresh part is 56.46% of the money. This first look answers the question of who receives the money.</p><h3>Step 2: the table called “The Offer” or “The Issue”</h3><p>This short table gives share counts instead of rupees and ends with the lines that matter most: equity shares outstanding before the offer, and after it. If the two are equal, no share was created. If the second is larger, the difference has to match the fresh issue. Zetwerk had 1,50,67,72,659 shares before and 1,69,42,54,778 after. The difference is 18,74,82,119, which is its 18.75 crore new shares. The 14.45 crore shares sold by holders appear in the offer but add nothing to the total.</p><p>Prospectuses print the later count as subject to the final basis of allotment, so it can move slightly when shares are allotted.</p><h3>Step 3: the capital structure section</h3><p>Here the reader finds who owns the company, before and after. The section lists the promoters' holdings, their build-up over the years, the shares locked in and the large public holders. Zetwerk's two founders together went from 15.86% to 12.49%. Two forces acted at once: they sold 2.85 crore shares, and the new shares made every remaining holding smaller. The table's column heading says the figures are fully diluted.</p><p>The section also shows the change in the <b>securities premium</b>, the account in which a company records the part of an issue price above the face value of the share. Only a fresh issue moves it. Zetwerk's went from ₹7,642.45 crore to ₹10,453.70 crore, a rise of ₹2,811.25 crore. Add share capital of ₹18.75 crore for the new shares and the total is the ₹2,830.00 crore raised. In an offer for sale the account does not move, because the premium was paid to someone else.</p><h3>Step 4: the objects section</h3><p>“Objects of the Offer” is the company's statement of what the fresh money is for. It begins with gross proceeds, takes off the company's expenses and arrives at net proceeds. Zetwerk's ₹2,830.00 crore less ₹136.16 crore left ₹2,693.84 crore. Of that, ₹1,300 crore was for its own borrowings, ₹860 crore for its subsidiaries' borrowings, and ₹533.84 crore for acquisitions not yet identified and general corporate purposes.</p><p>In a pure offer for sale the same section is almost empty. Mahanadi Coalfields' prospectus states there that the company will not receive any proceeds. There is no money to plan for.</p><h3>Step 5: the sellers, one by one</h3><p>The cover, the notes to “The Offer” and the capital structure between them name each seller, the number of shares offered and the average cost. Zetwerk's sellers had very different starting points. The founders' cost was below ₹0.01 a share and two funds' was ₹3.94. At the other end, six of the sellers had paid more than the ₹151 offer price on average: three at ₹157.87, two at ₹178.58, one of them a promoter-group company, and one at ₹182.10. So one price produced very large gains for some sellers and a shortfall for others. A holder's cost says nothing about what a share is worth today. It does show that “the sellers” are seldom one group with one motive.</p><p>Next to the amount offered, the amount kept matters. A holder who offers a small slice and keeps the rest remains exposed to the company. A holder who offers everything does not. The percentages before and after, read together, separate a trim from a departure.</p><h3>Step 6: the expense table</h3><p>Fees to lead managers, registrars, lawyers and others are set out item by item, with a statement of who bears them. In a mixed offer they are usually divided. Zetwerk's came to ₹241.13 crore, 4.81% of the offer, split in proportion to the shares issued and sold, so the company's part was 56.47%. The company pays first and the sellers reimburse it; the prospectus cites section 28(3) of the Companies Act, 2013 for this. In a pure sale the seller normally pays: Mahanadi Coalfields' ₹106.05 crore was borne by Coal India, apart from some items paid by the lead managers.</p><h3>Step 7: the terms, for what happens if demand falls short</h3><p>The terms section says which part is filled first. Zetwerk's order was: first, 90% of the fresh issue; then the offered shares, starting with the promoters and promoter group, followed by named funds and then the other sellers; and last, the remaining 10% of the fresh issue. The company's need comes ahead of the sellers' wish, up to the level at which the issue can legally close.</p><h3>Where the reader finds each answer</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>Section of the offer document</th><th>What Zetwerk printed</th></tr></thead><tbody><tr><td>Who receives the money?</td><td>Cover page; Objects</td><td>₹2,830.00 crore to the company, ₹2,182.33 crore to sellers, before expenses</td></tr><tr><td>Whose share count rises?</td><td>The Offer</td><td>Only the company’s total: 150.68 crore to 169.43 crore shares</td></tr><tr><td>Who is selling, and at what cost?</td><td>Cover page; notes to The Offer; Capital Structure</td><td>Two founders, funds and others; cost from below ₹0.01 to ₹182.10 a share</td></tr><tr><td>What do the owners keep?</td><td>Capital Structure</td><td>Founders 12.49% after, from 15.86% (fully diluted)</td></tr><tr><td>What will the money do?</td><td>Objects</td><td>₹1,300 crore and ₹860 crore for debt; ₹533.84 crore unspecified</td></tr><tr><td>Who bears the cost?</td><td>Objects, expense table</td><td>Shared; the company’s part 56.47%</td></tr><tr><td>What if bids fall short?</td><td>Terms of the Offer</td><td>90% of the fresh issue first, then the sellers’ shares</td></tr></tbody></table></div><p>The draft, the red herring prospectus and the final prospectus are successive versions of one document, and the split can change between them. How to read each version is the subject of <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>. FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a> lists open and upcoming issues, which is where a reader starts when looking for a current one.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "In 2025-26, 214 of India's 366 IPOs were fresh issues only, 19 were offers for sale only and 133 had both parts; the 19 pure sales alone brought in ₹50,849 crore.",
+   "body_html": "<h3>By what the offer contains</h3><p><b>Only fresh issue.</b> Every rupee, less expenses, goes to the company. This is the most common form by number and the smallest by size: 58.47% of the IPOs of 2025-26, but 11.59% of the money, or about ₹102 crore each. The low average shows that most of these companies were small. Jio Platforms and Oravel Stays show that very large companies use the form as well. Oravel Stays raised ₹3,350 crore in December 2026 through 257.70 crore new shares, 14.59% of its enlarged total.</p><p><b>Only offer for sale.</b> The company gets a listing and no money. Pure sales were 5.19% of the year's IPOs and 26.96% of the money, about ₹2,676 crore each. The form suits a company that has no need for capital and an owner who has a large holding: a foreign parent, a state-owned parent or a group of institutions. Carlsberg India is one example. Its parent, South Asian Breweries, sold 8.64 crore shares for ₹3,672.80 crore and went from 100% to 85%. The shares sold were 15.00% of an unchanged total. The IPO of the National Stock Exchange was another, and its details are on the <a href=\"/learn/sectors/financial-services/capital-markets\">capital markets sector page</a>.</p><p><b>Both parts.</b> The mixed form raised the most, ₹1,15,901 crore from 133 issues, about ₹871 crore each. The balance inside it varies widely. Manipal Payment and Identity Solutions, in September 2026, took ₹320 crore for the company while its promoter sold shares for ₹485 crore, so 60.25% of the money went to the seller. Zetwerk's leaned the other way.</p><h3>By who is selling</h3><ul><li><b>A parent company or promoter.</b> The seller controls the company before and usually after. Coal India kept 90% of Mahanadi Coalfields. The transaction changes the public's share, not who is in charge.</li><li><b>Founders.</b> Each of Zetwerk's two founders sold shares for ₹214.88 crore. A founder's sale matters in two ways: the size of what is kept, and whether enough remains for the promoters' minimum contribution.</li><li><b>Funds and other financial investors.</b> They hold other people's money and have to return it, so a listing is a natural point to sell. Their names appear in the seller table with a cost that reflects the year they came in.</li></ul><h3>By what the fresh money is for</h3><p>Repaying debt, building assets, working capital, acquisitions and general corporate purposes are the usual headings. The first four can be checked later against results. The issue rules cap the last, and acquisitions whose target is not yet named, as the India section explains.</p><h3>By route: the 75% institutional route</h3><p>A company that fails the profit and asset tests of Regulation 6(1) can still list, but only by book building and with at least 75% of the net offer allotted to qualified institutional buyers. Zetwerk and Oravel Stays both came this way. For the split, the route has one consequence: it brings in ceilings on how much large and small holders can offer. The process itself is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p><h3>Transactions that look alike</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Transaction</th><th>New shares?</th><th>Who is paid</th><th>Document</th></tr></thead><tbody><tr><td>Fresh issue in an IPO</td><td>Yes</td><td>The company</td><td>Prospectus</td></tr><tr><td>Offer for sale in an IPO</td><td>No</td><td>The selling shareholders</td><td>Prospectus</td></tr><tr><td>Offer for sale through the exchange window</td><td>No</td><td>The seller, a large holder of a listed company</td><td>Exchange notice, no prospectus</td></tr><tr><td>Secondary sale before the IPO</td><td>No</td><td>The seller, privately</td><td>Counted with the offer for sale in some limits</td></tr><tr><td>Follow-on public offer</td><td>Depends on the parts</td><td>The company, the sellers or both</td><td>Prospectus</td></tr></tbody></table></div><p>A further offer to the public by a listed company is a <a href=\"/learn/knowledge/ipo-and-capital-raising/fpo-follow-on-public-offer\">follow-on public offer</a>, and can again hold both parts.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Zetwerk's offer of ₹5,012.33 crore put ₹2,693.84 crore into the company, 53.74% of the headline; its new shares were 11.07% of the enlarged paid-up capital, although the shares offered were 19.60% of it.",
+   "body_html": "<p>All the measures below come from counts and amounts printed in an offer document. Share counts here are <b>paid-up</b> unless the text says fully diluted. The results were computed in code from the printed inputs.</p><h3>1. Fresh share and sale share of an offer</h3><p>Fresh share = fresh issue ÷ total offer. Sale share = offer for sale ÷ total offer. For Zetwerk the fresh share is ₹2,830.00 crore ÷ ₹5,012.33 crore = 56.46% by value. By number of shares, the new ones are 56.5% of those offered. The two differ a little when some buyers pay a discounted price or figures are rounded, so it helps to stay with one of them.</p><h3>2. Dilution</h3><p>Dilution = new shares ÷ (shares before + new shares). The denominator is the count <i>after</i> the issue. Dividing by the count before gives a larger number that answers another question: by how much the total grew.</p><p>Zetwerk: 18,74,82,119 ÷ (1,50,67,72,659 + 18,74,82,119) = 11.07%. A holder who neither sold nor bought now owns that much less of the company, in relative terms. The sellers' 14.45 crore shares do not enter the formula.</p><h3>3. A stake before and after, split into its two causes</h3><p>Stake after = (shares held − shares sold) ÷ shares after the issue. When a holder sells into an offer that also contains new shares, the fall has two causes, and they can be separated.</p><p>Take an imaginary holder, assumed for this example, with 12 crore Zetwerk shares, who sells 2 crore of them in the offer. The company's counts are the real paid-up ones.</p><ul><li>Before: 12 crore ÷ 150.68 crore = 7.96%.</li><li>After the new shares, with nothing sold: 12 crore ÷ 169.43 crore = 7.08%. Dilution took 0.88 of a percentage point.</li><li>After selling 2 crore as well: 10 crore ÷ 169.43 crore = 5.90%. The sale took a further 1.18 percentage points.</li><li>Total fall: 2.06 percentage points.</li></ul><p>The two parts have opposite effects on the holder's pocket. For the 2 crore shares sold, the holder receives ₹302 crore at ₹151 a share, before expenses and tax. For the dilution, the holder receives nothing directly, but the company in which 10 crore shares are still held has more cash than before.</p><h3>4. The promoter's stake in the real cases</h3><p><b>Fresh issue only: Jio Platforms, paid-up base.</b> Reliance Industries held 593.78 crore shares throughout. Before: 593.78 ÷ 893.90 = 66.43%. After: 593.78 ÷ 920.90 = 64.48%. The new shares, 27 crore, are 2.93% of the enlarged total. The paid-up base is used for Jio Platforms everywhere in this document. A figure on a fully diluted base is slightly different, so percentages quoted elsewhere for the same company may not match these.</p><p><b>Offer for sale only: Mahanadi Coalfields.</b> Coal India held all 661.84 crore shares and sold 66.18 crore. After: 661.84 − 66.18 = 595.66 crore, which is 90.00% of an unchanged total. The whole fall comes from the sale.</p><p><b>Both: Zetwerk, fully diluted base, as printed.</b> The founders' 15.86% became 12.49%. The prospectus gives this pair on a fully diluted count, so it cannot be combined with the 11.07% above, which is on paid-up shares.</p><h3>5. Company cash inflow</h3><p>Cash to the company = fresh issue − the company's share of expenses. Cash to sellers = offer for sale − the sellers' share, before their tax.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Zetwerk, ₹ crore</th><th>Company</th><th>Sellers</th><th>Total</th></tr></thead><tbody><tr><td>Raised</td><td>2,830.00</td><td>2,182.33</td><td>5,012.33</td></tr><tr><td>Expenses</td><td>136.16</td><td>104.97</td><td>241.13</td></tr><tr><td>Received after expenses</td><td>2,693.84</td><td>2,077.36</td><td>4,771.20</td></tr></tbody></table></div><p>So ₹2,693.84 crore, or 53.74% of the headline, reached the business. For Jio Platforms the same sum is ₹30,187.6 crore − ₹469.7 crore = ₹29,717.9 crore, or 98.44%. For Mahanadi Coalfields and Carlsberg India it is nil.</p><h3>6. What if the mix had been different?</h3><p>Suppose that Zetwerk had offered the same 33.20 crore shares, all of them new. Dilution would have been 33.20 ÷ (150.68 + 33.20) = 18.06%, not 11.07%. Had they all been existing shares, it would have been nil. The public would have bought the same number of shares in each case. Only the mix decides how much of the company the old holders give up, and how much money the company gains in return.</p><h3>7. How specific the plan is</h3><p>Two ratios test the objects section. The first is each use as a share of net proceeds: Zetwerk's two debt items add up to ₹2,160 crore, or 80.18%. The second is unspecified money as a share of the amount the company raises, which is the base the rule uses: ₹533.84 crore ÷ ₹2,830.00 crore = 18.86%. For Jio Platforms, general corporate purposes of ₹2,217.9 crore were 7.35% of the issue. The higher this second ratio, the more the plan rests on the board's later choice.</p><h3>8. Shares and earnings per share</h3><p>New shares enlarge the number by which profit is divided. An offer for sale leaves that number alone. The profit of a past year spread over the enlarged count gives a lower figure per share, until the new money earns something. The <a href=\"/learn/tools/p-e-eps-peg-calculator\">P/E, EPS and PEG calculator</a> lets a reader change the share count and see the effect on the ratio.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "The ICDR Regulations treat the two parts differently: 90% minimum subscription and monitoring above ₹100 crore apply to money the company raises, while a Main Board seller must have held its shares for at least one year before the draft is filed.",
+   "body_html": "<p>The main instrument is SEBI's ICDR Regulations, 2018. They were published on 11 September 2018 and took effect on the sixtieth day after that, 10 November 2018. FinLit read the consolidated text as last amended on 21 March 2026. Rules never amended since the start are dated from 10 November 2018 in the table below; the others carry the date of their own amendment.</p><h3>Who may sell, and how much</h3><p>Regulation 8, a Main Board rule, allows only fully paid-up shares to be offered for sale, and only if the seller has held them for at least one year before the draft offer document is filed. If the shares came from fully paid-up convertible securities, the time for which the security was held counts too, but the conversion has to be finished before the red herring prospectus is filed. There are exemptions. Government infrastructure companies are outside the rule, and so are bonus shares issued from free reserves or share premium on securities held for a year. Shares received under a scheme approved by a court or tribunal are exempt too, and since 9 September 2025 this also covers shares from converted securities received under such a scheme. In the Mahanadi Coalfields prospectus, Coal India confirms the one-year holding.</p><p>Regulation 5 adds a test of standing. An IPO cannot be made if the company, its promoters, promoter group, directors or selling shareholders are barred from the market by SEBI. One barred seller is enough to stop the offer.</p><p>Regulation 8A, in force since 14 January 2022, limits sellers in an IPO on the 75% institutional route. A holder of more than 20% before the issue, counted with persons acting in concert and on a fully diluted basis, can offer at most 50% of its own holding. A holder of less than 20% can offer shares up to 10% of the company's pre-issue shareholding. So a holder with less than 10% of the company is not held back by this limit at all, while a large holder has to keep half. Since 8 March 2025 both are measured on the holding at the date of the draft, and private sales made before the issue are added to the offer for sale. A seller cannot get round the ceiling by selling privately first. On this route a holder of more than 20% also loses a lock-in relaxation that certain holders otherwise have.</p><p>Zetwerk used this route, and it shows why grouping matters. Its two founders held 15.86% before the offer, but promoters and promoter group together held 20.66%, fully diluted. FinLit has not found which grouping was applied, or the holding on the date of the draft, so it does not say which ceiling governed. On the prospectus figures, the two founders and the promoter-group seller together offered 5.14 crore of the group's 31.76 crore shares, or 16.19%, against a first ceiling of 50%. The same shares were 3.41% of the paid-up total before the offer, against a second ceiling of 10% that is itself measured fully diluted.</p><h3>What the promoters must keep</h3><p>Promoters need a holding of at least 20% of the capital after the issue, unless the company has no identifiable promoter. Both parts of an offer press on this: new shares shrink the percentage, and a promoter's sale shrinks it further. If the promoters fall short, certain others can make up the gap within a 10% ceiling. Since 18 May 2024 they include a non-individual public shareholder with 5% or more after the issue, and promoter-group entities. Zetwerk used this kind of help. Its founders did not hold enough, and other named shareholders put in 12.96 crore shares. That was 7.51% of the capital after the offer on a fully diluted basis, as printed, or 7.65% on the paid-up count.</p><p>The minimum contribution is locked in for 18 months from allotment. The period becomes three years if most of the proceeds, leaving out the offer for sale, are for capital expenditure, and since 8 March 2025 that term includes repaying loans that were taken for capital expenditure. In the Jio Platforms prospectus, 184.39 crore of Reliance Industries' shares are locked for three years and the rest for one year. All lock-in periods are gathered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes\">IPO lock-in and shareholding changes</a>.</p><h3>Rules for money the company raises</h3><p>General corporate purposes cannot exceed 25% of the amount the company itself raises. Since 14 January 2022, general corporate purposes and acquisitions without an identified target cannot exceed 35% together, and such acquisitions alone cannot exceed 25%. If a target has been identified and is disclosed in the offer documents, the limits do not apply to it. Zetwerk's combined 18.86% was within the 35%.</p><p>Until the money is used, it can be kept only as deposits in scheduled commercial banks. A <b>monitoring agency</b>, which has been a SEBI-registered credit rating agency since 14 January 2022, is needed when the issue, leaving out the offer for sale, is above ₹100 crore. It reports every quarter until all of the proceeds are used, including the general corporate part. Banks, public financial institutions and insurers are exempt. Because an offer for sale is left out of the calculation, a pure sale has no such agency whatever its size, as the Mahanadi Coalfields prospectus records.</p><p>Minimum subscription follows the same line. The company has to receive at least 90% of the offer, except in an offer for sale. If it does not, the money goes back within four days of the closing date. A company that raises too little may be unable to carry out its plan, while a holder who sells fewer shares simply keeps the rest. A pure sale still has to meet the minimum public allotment under the securities contracts rules, which the Mahanadi Coalfields prospectus mentions; FinLit has not read those rules for this document.</p><p>One relief runs the other way. The profit and asset tests for the ordinary route say that at most 50% of net tangible assets may be monetary, such as cash. That limit falls away when the IPO is entirely an offer for sale, since no fresh cash is being added.</p><h3>Changing the split after the draft</h3><p>A company can alter its plan after filing, but only so far. Since 31 December 2018 each part has had its own limit: a fresh draft is needed if the fresh issue changes by more than 20%, or the offer for sale by more than 50%, and in a mixed offer each part is tested separately. An amendment of 18 May 2024 settled how the change is measured. For the fresh issue it is the rupee size. For the offer for sale it is the number of shares or the rupee size, whichever the draft disclosed.</p><h3>After listing: changing the use of the money</h3><p>Zetwerk's prospectus says that a change in the use of net proceeds needs a special resolution of shareholders, and cites sections 13(8) and 27 of the Companies Act, 2013. FinLit could not read the text of the Act on the day of writing, so the point is given as that document states it.</p><p>The ICDR Regulations add a protection for those who vote against. Under Regulation 59, the promoters or the shareholders in control have to give dissenting shareholders an exit offer when the objects are changed, or when the terms of a contract related to them are varied. Schedule XX sets two conditions, and both have to be met. At least 10% of the shareholders who voted must have dissented. And the amount to be used for the objects for which the offer document was issued must be less than 75% of the amount raised, counting in that amount what was earmarked for general corporate purposes. There is no exit offer where a company has neither an identifiable promoter nor a shareholder in control. The rule has applied since 10 November 2018 on the Main Board, and Regulation 281A has given SME shareholders the same right since 8 March 2025.</p><h3>SME IPOs: a tighter version</h3><p>Since 8 March 2025, an SME IPO has had limits that a Main Board IPO does not. The offer for sale cannot exceed 20% of the total issue. Each seller can offer at most 50% of its own holding before the issue, fully diluted. General corporate purposes cannot exceed 15% of the amount the company raises or ₹10 crore, whichever is less. The money cannot repay loans from promoters, the promoter group or related parties, since that would be another way of paying insiders. A monitoring agency is needed above ₹50 crore, leaving out the offer for sale; the level was ₹100 crore earlier. In one respect the SME rules are looser. They prescribe no minimum holding period for shares offered for sale, a gap that SEBI's consultation paper of October 2026 itself points out: shares acquired shortly before the IPO can be offered. The wider SME framework is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p><h3>The seller's tax</h3><p>A seller in an offer for sale transfers shares, so any gain on them is the seller's to be taxed. What follows is limited to what the Income-tax Act, 2025, in force from 1 April 2026, says in the text FinLit read, as published on 21 August 2025.</p><p>Unlisted shares are long-term after more than 24 months, and shares listed on a recognised Indian exchange after more than 12 months. Section 198 taxes long-term gains above ₹1,25,000 on equity shares at 12.5% where securities transaction tax was paid both on buying and on transfer. Section 197 taxes other long-term gains at 12.5%, with no such threshold in the section.</p><p>There is a special rule on cost for this very situation. It covers long-term equity shares of the kind referred to in section 198, the section that depends on securities transaction tax. For such shares, if they were not listed on 31 January 2018, were acquired before 1 February 2018 and are sold in an IPO's offer for sale, the original cost can be raised by the cost inflation index up to 2017-18. It was added by the Finance (No. 2) Act, 2024 with effect from 1 April 2018, and is carried into section 90 of the 2025 Act. The cost for tax is the higher of two amounts: the actual cost, and the lower of the indexed value and the sale value.</p><p>An example with assumed figures shows the effect, for a share that meets the section 198 condition. Suppose that the share cost ₹20, its indexed value is ₹30 and it is sold at ₹151. The lower of ₹30 and ₹151 is ₹30; the higher of ₹20 and ₹30 is ₹30. The gain is ₹121, not ₹131. If the same share were sold at ₹25, the lower of ₹30 and ₹25 is ₹25, the cost becomes ₹25 and there is neither a gain nor a loss. The rule can remove a gain, but it cannot create a loss by itself.</p><p>Several points stay open. FinLit has not verified the rate of securities transaction tax on a sale in an IPO's offer for sale; Carlsberg India's prospectus shows only that the lead managers handle its payment for the seller. FinLit has not opened the notification under section 198(5), which relaxes the condition that the tax was paid on buying, so it does not say which section covers a given seller. It has not taken the rate on short-term gains from the Act, and gives none. The Finance Act, 2026 does not amend the provisions described here; its change to securities transaction tax covers only options and futures. General rules for investors are in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p><h3>What SEBI has announced, and what it would change</h3><p>SEBI's board took several decisions on 22 December 2026. None has a start date, so today's rules stand as described above. For the SME framework the release adds a 90-day transition after notification, in which issuers may choose the old or the new rules; it states none for the monitoring change. The decisions touch the split in five ways.</p><ul><li><b>Monitoring for all fresh money.</b> A monitoring agency would be needed for every issue whatever its size, leaving out the offer for sale. The ₹100 crore and ₹50 crore levels would go. The offer for sale would remain outside.</li><li><b>Faster reporting.</b> The agency would report directly to the exchanges within 45 days of a quarter, 60 days for the last quarter, and half-yearly for SME companies. A company that does not cooperate would face a fine of ₹50,000 for each instance.</li><li><b>A separate offer-for-sale framework for SME IPOs</b>, with a one-year holding requirement, which SME sellers do not face today, and flexibility for institutional sellers. The release does not give the detail. SEBI's consultation paper of 14 October 2026 had proposed to keep the limits of 20% of the issue and 50% of the holding, but not to apply them to institutional sellers outside the institutional route.</li><li><b>Which companies are SME issuers.</b> The listing route would be set by a company's market value after the issue instead of its paid-up capital, which decides who comes under the SME limits on sales; the levels are on <a href=\"/learn/economy/sebi-board-meeting-decisions\">the page on SEBI board meeting decisions</a>.</li><li><b>SME fresh money.</b> The ₹10 crore ceiling on general corporate purposes would go while the 15% limit stays. A 90% minimum subscription would come in, and compulsory full underwriting would end.</li></ul><p>Separately, on 16 November 2026 SEBI set up a sub-group to review the chapters on eligibility, lock-in, allotment, disclosure and pricing. It has made no proposal yet. The stage of each decision is followed on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a>.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "SEBI's comparison, on Bloomberg data, puts the offer for sale at 6% to 29% of IPO money in the US, 7% to 49% in South Korea and 0% to 4% in China and Hong Kong, while India's has often been above 50%.",
+   "body_html": "<h3>India sells more existing shares than its peers</h3><p>The comparison comes from a study in SEBI's annual report for 2025-26, covering April 2011 to December 2025. In those years 543 Main Board and 1,391 SME IPOs raised ₹7.9 lakh crore in India. Of this, ₹2.9 lakh crore (37%) was fresh money for companies and ₹5 lakh crore (63%) went to selling shareholders. In the US the sale part stayed below a third of the total in the range SEBI gives, and in China and Hong Kong it was close to nothing. South Korea's range reached nearly half.</p><p>The figures describe a difference without explaining it, and FinLit has not found a primary source that measures the causes. The ranges run over many years, so they hide the direction of change within each market, and the split by itself does not rank markets.</p><h3>What a US offer document must say about the company's money</h3><p>The US Securities and Exchange Commission's Regulation S-K sets the content of a prospectus item by item. Item 504 covers the use of proceeds. A company has to state each main purpose for its net proceeds, with the approximate amount for each. If it has no specific plan, it must say so and give the main reasons for the offering.</p><p>Two instructions go further. If the securities may not all be sold, the company gives the order of priority of its uses. If the money will repay debt, it states the interest rate and maturity of that debt. India takes another path: it caps unspecified money as a share of the amount raised, and makes an outside agency report on spending above a set size.</p><h3>What it must say about the sellers</h3><p>Item 507 covers selling holders. Each one has to be named, along with any position, office or other material relationship with the company in the past three years. The document shows the amount held before the offering, the amount offered and the amount left afterwards, with the percentage if that is 1% or more.</p><p>India's cover-page table overlaps with this and differs in one respect. It gives the sellers' average cost of acquisition, which Item 507 as read here does not list.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India (ICDR)</th><th>United States (Regulation S-K)</th></tr></thead><tbody><tr><td>Use of fresh money</td><td>Objects of the issue; general corporate purposes at most 25%</td><td>Item 504: each main purpose and approximate amount</td></tr><tr><td>No specific plan</td><td>Within the 25% and 35% caps</td><td>Must say so and give the reasons for the offering</td></tr><tr><td>Outside monitor</td><td>Above ₹100 crore of fresh money (₹50 crore for SMEs)</td><td>Not part of Item 504</td></tr><tr><td>Seller disclosure</td><td>Sellers’ offers and average cost, in a table on the cover (which may show only the largest)</td><td>Item 507: name, relationship, holding before, offered and after</td></tr></tbody></table></div><p>The US text used here is the edition of the Code of Federal Regulations of 1 April 2025. FinLit has not compared the rules of other countries for this document.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five offers, from ₹44.87 crore to ₹30,187.6 crore, show the split at work: only new shares at Jio Platforms, only existing ones at Mahanadi Coalfields, both at Zetwerk, and two SME issues where SEBI questioned the use of the money.",
+   "body_html": "<h3>Jio Platforms, October 2026: a promoter diluted without selling</h3><p><b>What happened.</b> The prospectus of 24 October 2026 shows 27 crore new shares at ₹1,119, or ₹1,065 for employees, for a total of ₹30,187.6 crore. The offer-for-sale line reads “not applicable”. The share count went from 893.90 crore to 920.90 crore.</p><p><b>How the money ran.</b> Expenses of ₹469.7 crore, 1.56% of the issue, were the company's own cost, because there was no seller to share them. Of the ₹29,717.9 crore left, ₹27,500 crore was set aside to prepay the borrowings of a subsidiary, Reliance Jio Infocomm, and ₹2,217.9 crore for general corporate purposes, all within fiscal 2027. The balance sheet shows the other side of the entry. The securities premium account rises by ₹29,917.6 crore, and the remaining ₹270 crore of the issue is share capital.</p><p><b>What changed.</b> Reliance Industries, holding the same 593.78 crore shares, went from 66.43% to 64.48% on the paid-up count. As a pure fresh issue, the offer was fully subject to the 90% rule: below that level all application money would have been refunded, with interest at 15% a year on late refunds. The case shows that a falling promoter percentage is not in itself a sign that the promoter sold. Only the share count tells the two apart.</p><h3>Mahanadi Coalfields, November 2026: a sale the company watches</h3><p><b>What happened.</b> Coal India sold 66.18 crore shares for ₹8,981.12 crore, after the employee discount, under a prospectus dated 23 November 2026. The company had 661.84 crore shares before and after.</p><p><b>How the money ran.</b> All of it went to Coal India, whose average cost was ₹0.26 a share after adjusting for a share split. The seller also bore the expenses of ₹106.05 crore, 1.18% of the offer, apart from some items paid by the lead managers. A risk factor in the prospectus tells applicants that the company will receive no proceeds.</p><p><b>What changed.</b> Coal India went from 100% to 90%. The sale itself added nothing to the company's cash and took nothing off its debt. No monitoring agency was needed and the 90% minimum did not apply.</p><h3>Zetwerk, October 2026: two offers in one envelope</h3><p><b>What happened.</b> The company raised ₹5,012.33 crore, with 18.75 crore new shares and 14.45 crore existing ones, at ₹151 a share (₹137 for employees). The employee discount of ₹14 on 7,00,000 shares comes to ₹0.98 crore, which is why the new shares multiplied by ₹151 give slightly more than the ₹2,830.00 crore printed. It used the 75% institutional route, because it did not meet the profit test in Regulation 6(1)(b).</p><p><b>How the money ran.</b> The company's ₹2,693.84 crore after expenses went mostly to debt. The sellers' ₹2,182.33 crore, less their share of the expenses, went to two founders, several funds and others. The two founders received ₹214.88 crore each, before expenses and tax.</p><p><b>What changed.</b> The founders' joint stake fell to 12.49% on a fully diluted basis, below the 20% that promoters have to contribute, so other shareholders locked in shares alongside them.</p><h3>Synoptics Technologies, 2023 IPO: when issue expenses exceed the plan</h3><p><b>What happened.</b> Synoptics raised ₹54.04 crore in an SME IPO in 2023: ₹35.08 crore of fresh issue and ₹18.96 crore of offer for sale by two promoters. The offer document put expenses at ₹80 lakh, of which ₹50 lakh fell on the fresh issue and ₹30 lakh on the sellers. After the company's part, ₹34.58 crore was to go to borrowings, working capital, acquisitions and general corporate purposes.</p><p><b>What SEBI's order says.</b> On 12 July 2023, one day before listing, ₹19 crore left the escrow account, described as issue expenses. That is 23.75 times the disclosed ₹80 lakh and 54.16% of the fresh issue. SEBI issued interim directions, and confirmed them by an order of 3 October 2025. The order calls its findings prima facie, describes its observations as “tentative in nature, pending detailed investigation”, and is in force “until further orders”. The parties named in it deny the allegations.</p><p><b>Where it stands.</b> The restraint on the company and its promoters continued under that order, and so did the bar on the lead manager taking up new merchant banking assignments. The investigation was open on its date, and FinLit found no later final order on Synoptics. A separate SEBI order of 23 October 2025 barred the lead manager from new issue-management mandates for 2 years. It rests on an inspection of the lead manager's own business, not on the movement of Synoptics' money. SEBI's findings on Synoptics are therefore not final. For a reader of offer documents, the case points to two printed lines that can be compared: the expense table, and the net proceeds that depend on it. It also predates the present SME limits. The sale part was 35.09% of the issue, while an SME offer for sale has been capped at 20% since 8 March 2025.</p><h3>Trafiksol ITS Technologies, 2024: a stated use that did not stand up</h3><p><b>The use-of-proceeds point.</b> Trafiksol's ₹44.87 crore SME IPO of September 2024 was entirely fresh issue, so every rupee was meant for the company's plan. Of this, ₹17.70 crore, or 39.45%, was for software from a vendor that had reported nil revenue in its last filed year. SEBI's final order of 28 August 2026 calls the vendor's quotation fabricated.</p><p><b>What it adds here.</b> A pure fresh issue answers the question of who is paid, but not whether the plan is real. The company's own objects section named the largest use, and the vendor behind it could be examined. The refund, the cancelled shares and the penalties are told in full in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p><h3>The offers side by side</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Offer</th><th>Fresh, ₹ crore</th><th>Sale, ₹ crore</th><th>Shares before → after, crore</th><th>New shares as % of total after</th></tr></thead><tbody><tr><td>Jio Platforms</td><td>30,187.6</td><td>Nil</td><td>893.90 → 920.90</td><td>2.93%</td></tr><tr><td>Oravel Stays</td><td>3,350</td><td>Nil</td><td>1,508.23 → 1,765.93</td><td>14.59%</td></tr><tr><td>Zetwerk</td><td>2,830.00</td><td>2,182.33</td><td>150.68 → 169.43</td><td>11.07%</td></tr><tr><td>Manipal Payment and Identity Solutions</td><td>320</td><td>485</td><td>22.24 → 23.18</td><td>4.07%</td></tr><tr><td>Mahanadi Coalfields</td><td>Nil</td><td>8,981.12</td><td>661.84 → 661.84</td><td>Nil</td></tr><tr><td>Carlsberg India</td><td>Nil</td><td>3,672.80</td><td>57.61 → 57.61</td><td>Nil</td></tr></tbody></table></div><p>All counts are paid-up and come from the prospectuses. The last column is the dilution that holders bore without selling anything.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Fresh money raised through Indian IPOs grew from ₹2,997 crore in 2019-20 to ₹80,032 crore in 2025-26, 26.7 times, while the offer-for-sale share of the total fell from 86.0% to 57.6%.",
+   "body_html": "<h3>Seven years of the split</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>IPOs</th><th>Raised, ₹ crore</th><th>Fresh issue, ₹ crore</th><th>Offer for sale, ₹ crore</th><th>Sale share</th></tr></thead><tbody><tr><td>2019-20</td><td>60</td><td>21,345</td><td>2,997</td><td>18,348</td><td>86.0%</td></tr><tr><td>2020-21</td><td>55</td><td>31,030</td><td>9,510</td><td>21,519</td><td>69.4%</td></tr><tr><td>2021-22</td><td>120</td><td>1,12,552</td><td>41,501</td><td>71,052</td><td>63.1%</td></tr><tr><td>2022-23</td><td>164</td><td>54,772</td><td>16,463</td><td>38,310</td><td>69.9%</td></tr><tr><td>2023-24</td><td>272</td><td>67,955</td><td>31,207</td><td>36,749</td><td>54.1%</td></tr><tr><td>2024-25</td><td>320</td><td>1,72,328</td><td>66,704</td><td>1,05,624</td><td>61.3%</td></tr><tr><td>2025-26</td><td>366</td><td>1,88,616</td><td>80,032</td><td>1,08,584</td><td>57.6%</td></tr></tbody></table></div><p>The table adds the sale part of mixed issues to the pure sales, from SEBI's annual reports, for the Main Board and SME platforms together. Two things happened at once. Money for sellers rose, to 5.9 times its level of 2019-20. Money for companies rose faster, from a very low start. The share moved unevenly, up in some years and down in others, so no single year stands for a trend.</p><p>The change came mainly from within the mixed issues. In 2019-20, 87.90% of their money was offer for sale. In 2025-26 it was 49.81%, almost an even split. SEBI's own study finds the same for the Main Board: issues with more than 70% offer for sale fell from over half of the total in 2017 to 2021 to about one-fourth in recent years. SME issues have stayed mostly fresh, with a sale share generally between 0% and 27%.</p><h3>For existing holders</h3><p>A holder who does not sell is affected by the fresh part alone. The percentage falls, and the company behind each share has more resources. Whether the exchange is a good one depends on the price of the new shares and on what the money earns, and neither is known on the day. An offer for sale by somebody else leaves a holder's percentage exactly as it was.</p><h3>For new investors</h3><p>An applicant pays the same price and gets the same share either way. What differs is the company acquired. In a fresh issue, part of the price paid is inside the company, about to be spent. In an offer for sale, the price paid has gone to the previous owner and the business is as it was. The information needed differs in the same way. The first calls for a view of the plan. The second calls for a view of the business as it stands, and of what the seller has kept.</p><h3>For the market</h3><p>Offers for sale turn closely held companies into publicly held ones and return money to earlier investors, who may invest it again. Fresh issues finance companies directly.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A split answers who is paid, not whether the price is fair: Zetwerk's sellers had costs from below ₹0.01 to ₹182.10 a share against one offer price of ₹151, and the percentage alone reveals neither motive nor quality.",
+   "body_html": "<h3>Misreadings of the split</h3><ul><li><b>“A large offer for sale is a bad sign.”</b> It says that holders are taking money out. It does not say why. A fund near the end of its life, a parent that wants a listed price for its unit and a founder with doubts all appear in the same column. Mahanadi Coalfields and Carlsberg India were pure sales in which the parent kept 90% and 85%.</li><li><b>“A fresh issue is money for growth.”</b> It can be, but the objects may be old debts. 80.18% of Zetwerk's net proceeds was for borrowings. Repayment lowers interest costs and builds nothing new.</li><li><b>“The promoter's percentage fell, so the promoter sold.”</b> Reliance Industries is the counter-example. The share count settles it.</li><li><b>“A low cost of acquisition shows the price is too high.”</b> A founder's cost of almost nothing reflects shares taken at the start, when there was no business to price.</li></ul><h3>Risks that sit in the fresh part</h3><ul><li><b>Vague purposes.</b> On the Main Board, up to 35% of the company's money can be for general corporate purposes and unidentified acquisitions together. In Synoptics' plan of 2023, general corporate purposes alone were 19.10% of the fresh issue. An SME issue has been held to 15%, or ₹10 crore if that is less, only since 8 March 2025.</li><li><b>Money that leaves the plan.</b> The Synoptics order, still tentative, and the final Trafiksol order both turn on fresh-issue money and its stated use. Both were SME issues of a size below the present ₹50 crore monitoring level, counting only the fresh part. Issues of that size are the ones that SEBI's December 2026 decision would bring under monitoring, once it is in force.</li><li><b>Execution.</b> A plan can be honest and still fail. A monitoring agency reports where the money went, not whether the spending paid off.</li></ul><h3>Risks that sit in the sale part</h3><ul><li><b>Knowledge.</b> A seller who has sat on the board knows the business better than an applicant does. The prospectus narrows the gap without closing it.</li><li><b>More shares later.</b> What a holder did not sell in the IPO can come to the market once its lock-in ends. The amount kept is thus both a comfort and a future supply.</li><li><b>No minimum demand.</b> Since the 90% rule does not cover an offer for sale, a pure sale can go ahead on lower demand than a fresh issue could, as long as the public allotment rule is met.</li></ul><h3>Limits of the numbers</h3><p>Counts after the offer are provisional until allotment is final. Percentages come on two bases, paid-up and fully diluted, sometimes within one document. The annual totals used here combine the Main Board and SME platforms, and a few very large sales can move a year's figure: the 19 pure sales of 2025-26 made up 26.96% of the money. SEBI's long study is by calendar year for some measures, so its peak of 87% for the Main Board in 2020 is not the same measure as the 86.0% in the table for the financial year 2019-20.</p><p>The offers discussed here are examples, not a sample from which averages can be drawn. Other warning signs in an offer document are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The next dated markers are the notification of SEBI's 22 December 2026 decisions, which had no start date when announced, and SEBI's next annual report; the 2025-26 edition was published on 6 August 2026.",
+   "body_html": "<ul><li><b>The split in each new version of an offer document.</b> The figures in the draft can change by up to 20% for the fresh issue and 50% for the offer for sale without a new draft. The prospectus dated after the issue closes carries the final ones. Current issues are listed on the <a href=\"/learn/tools/ipo\">IPO tool</a>.</li><li><b>Monitoring agency reports.</b> For companies with an agency, these come every quarter until all the proceeds are used. They are the outside record of how the money is being spent.</li><li><b>Annual reports after listing.</b> A company's own account of how it used the issue money can be compared with the objects section. FinLit's <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations tool</a> collects these filings.</li><li><b>Votes to change the objects.</b> A notice asking shareholders to approve a different use of the money, by special resolution, is a direct signal that the original plan has moved. The voting result then matters too, since dissent of at least 10% of those who voted is one of the two conditions for an exit offer.</li><li><b>Notification of the December 2026 decisions.</b> The points to look for are the start date, the wording on institutional sellers in SME offers, and the treatment of offers already filed. For the SME framework the release promises separate provisions for issues at different stages; for the monitoring change it says nothing on this. The <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board decisions page</a> records each stage.</li><li><b>The sub-group on the issue rules.</b> Set up on 16 November 2026, it covers eligibility, lock-in, allotment, disclosure and pricing. A consultation paper would be the next step to look for.</li><li><b>The public-issue table in SEBI's annual report.</b> It gives the year's count and amount for pure sales, pure fresh issues and mixed ones, and the split inside the mixed ones, which is all that is needed to extend the seven-year table above.</li><li><b>Any final order on Synoptics.</b> The findings described here are tentative until SEBI completes its investigation.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A fresh issue pays the company and an offer for sale pays the holders; the offer document prints both amounts on its cover, as Zetwerk's did with ₹2,830.00 crore and ₹2,182.33 crore.",
+   "body_html": "<details class=\"kd-dd\"><summary>How can a reader find how much of an IPO is new shares and how much is a sale by holders?</summary><div><p>The cover page of the offer document prints both amounts, and the table called “The Offer” or “The Issue” prints both share counts. As a check, the shares outstanding before are subtracted from the shares outstanding after: the difference is the fresh issue. Zetwerk's cover showed ₹2,830.00 crore of new shares and ₹2,182.33 crore of existing ones. For an issue that is open now, the <a href=\"/learn/tools/ipo\">IPO tool</a> is the starting point; this document does not track live issues.</p></div></details><details class=\"kd-dd\"><summary>Does the company get any of the money from an offer for sale?</summary><div><p>No. The sellers receive it, after their share of the expenses and before their own tax. Mahanadi Coalfields' prospectus states that the company will not receive any proceeds from the ₹8,981.12 crore sale. The company gains a listing and public shareholders, but no cash.</p></div></details><details class=\"kd-dd\"><summary>Why does a promoter's stake fall when the promoter has not sold a share?</summary><div><p>Because the total grew. A percentage is a holding divided by all shares, and a fresh issue raises the second number. Reliance Industries kept 593.78 crore Jio Platforms shares and went from 66.43% to 64.48% on paid-up capital, as the total rose from 893.90 crore to 920.90 crore.</p></div></details><details class=\"kd-dd\"><summary>Is an offer for sale a sign that insiders are leaving?</summary><div><p>Not by itself. The amount kept matters as much as the amount sold. Coal India kept 90% of Mahanadi Coalfields and South Asian Breweries kept 85% of Carlsberg India. A holder whose percentage after the offer is nil has left; one that keeps most of its shares has not. The offer document gives both figures but seldom the reason.</p></div></details><details class=\"kd-dd\"><summary>Who can sell shares in an IPO, and is there a limit?</summary><div><p>On the Main Board, any shareholder with fully paid-up shares held for at least one year before the draft is filed, with a few exemptions. On the 75% institutional route, a holder of more than 20% can offer at most half of its holding, and a holder of less than 20% can offer shares up to 10% of the company. In an SME IPO, sales are capped at 20% of the issue and 50% of each seller's holding, but there is no minimum holding period at present; SEBI's board decided on 22 December 2026 to bring one in.</p></div></details><details class=\"kd-dd\"><summary>Why is there a 90% minimum for a fresh issue and none for an offer for sale?</summary><div><p>The fresh money is for a plan that may not work with much less of it, so below 90% the applicants are refunded within four days of closing. A holder who sells fewer shares than planned keeps the remainder, and the company is unaffected. In a mixed offer the terms section gives the order of filling; Zetwerk's put 90% of the fresh issue first.</p></div></details><details class=\"kd-dd\"><summary>Who pays the expenses of an IPO that has both parts?</summary><div><p>They are shared. Zetwerk's ₹241.13 crore was divided in proportion to the shares issued and sold, which put 56.47% on the company. The company pays first and the sellers repay their part. In a pure offer for sale the seller normally bears the bill, and in a pure fresh issue the company does.</p></div></details><details class=\"kd-dd\"><summary>Can a company change what it does with IPO money after listing?</summary><div><p>Zetwerk's prospectus says that this needs a special resolution of shareholders, and cites sections 13(8) and 27 of the Companies Act, 2013. FinLit has not read those sections directly. Under the ICDR Regulations, the promoters or controlling shareholders must also give an exit offer to those who voted against, if at least 10% of the shareholders who voted dissented and the amount to be used for the original objects is less than 75% of the amount raised. Money that is waiting to be used can be kept only as deposits in scheduled commercial banks.</p></div></details><details class=\"kd-dd\"><summary>Is an offer for sale in an IPO the same as an OFS on the stock exchange?</summary><div><p>No. The exchange window is for companies already listed, needs a notice rather than a prospectus, and runs over two days: non-retail investors bid on day T and retail investors on T+1. At least 10% is reserved for retail investors and 25% for mutual funds and insurers, and the seller pays every expense. In both, the company receives nothing.</p></div></details><details class=\"kd-dd\"><summary>How is a seller in an IPO taxed?</summary><div><p>The Income-tax Act, 2025 taxes long-term gains at 12.5%, under section 198 or section 197 depending on whether securities transaction tax was paid. Unlisted shares are long-term after more than 24 months. For unlisted shares bought before 1 February 2018 that fall under section 198, cost can be raised by the cost inflation index up to 2017-18. FinLit has not verified the short-term rate, or the transaction tax rate on such a sale.</p></div></details><h3>Glossary</h3><ul><li><b>Average cost of acquisition</b>: what a selling shareholder paid for each share on average, printed in the offer document, on the cover for at least the largest sellers.</li><li><b>Dilution</b>: the fall in an existing holder’s percentage when new shares are created: new shares divided by the total after the issue.</li><li><b>Fresh issue</b>: new shares created and allotted by the company, which receives the money.</li><li><b>Fully diluted</b>: a share count that includes shares that would arise from options and convertible securities.</li><li><b>General corporate purposes</b>: money raised without a specific stated use, capped at 25% of what the company raises on the Main Board.</li><li><b>Monitoring agency</b>: a SEBI-registered credit rating agency that reports how fresh-issue money is spent.</li><li><b>Net proceeds</b>: the fresh issue less the company’s share of the issue expenses.</li><li><b>Objects of the issue</b>: the section of an offer document that states what the company will do with the net proceeds.</li><li><b>Offer for sale in an IPO</b>: existing holders sell their shares in the public issue and receive the money.</li><li><b>Paid-up capital</b>: shares that exist and are fully paid; the base used for dilution in this document.</li><li><b>Securities premium</b>: the account holding the part of an issue price above the share’s face value; only a fresh issue adds to it.</li><li><b>Selling shareholder</b>: any shareholder who offers securities for sale in a public issue.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The document rests on SEBI's regulations, releases, orders and annual reports, six prospectuses, three Indian tax statutes and two US rules, all read on 24 December 2026.",
+   "body_html": "<p>Only primary sources were used. The rules come from the consolidated ICDR text as amended to 21 March 2026, with start dates taken from its amendment notes and from the regulations as first notified in 2018. The yearly split comes from Table 3.1 of SEBI's annual reports; the 2021-22 row is taken from the 2022-23 report and the 2023-24 row from the 2024-25 report. In four of the seven years, 2020-21 to 2023-24, the two parts in the table differ from the printed total by ₹1 crore through rounding. FinLit added the sale part of mixed issues to the pure sales to get each year's share.</p><p>Company figures are what each prospectus states, not FinLit's findings. Worked examples were computed in code from those figures. The holder with 12 crore shares and the share that cost ₹20 are assumptions made for the examples. Percentages are on paid-up shares except where the text says fully diluted.</p><p>Not covered, because the text could not be read: the Companies Act, 2013 (sections 13, 27 and 28 are cited only as a prospectus cites them), the securities contracts rules on the minimum public offer, the securities transaction tax rate on a sale in an IPO, the notification under section 198(5) of the Income-tax Act, 2025, and the rate on short-term gains. SEBI's listings were checked for later changes only as far as their first pages, because its site search did not answer.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, consolidated text",
+   "section": "Last amended 21 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "icdr18",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as first notified",
+   "section": "Regulations 1, 6 to 8, 14, 41, 45",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537157692085.pdf",
+   "published": "2018-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "board",
+   "publisher": "SEBI",
+   "document": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026 (PR No. 85/2026)",
+   "section": "SME framework; monitoring agency",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cpsme",
+   "publisher": "SEBI",
+   "document": "Consultation paper on review of the SME public issue provisions",
+   "section": "Paras 5.2 and 5.3; proposed Regs 230A and 265A; comparison table",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "pmac",
+   "publisher": "SEBI",
+   "document": "SEBI constitutes a sub-group of PMAC to review specified provisions of the ICDR Regulations (PR No. 73/2026)",
+   "section": "Whole release",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/sebi-constitutes-a-sub-group-of-pmac-to-review-specified-provisions-of-the-sebi-icdr-regulations-2018_105790.html",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "invit",
+   "publisher": "SEBI",
+   "document": "Circular: Cooling off period for offer for sale by Private listed InvITs",
+   "section": "Paras 1 to 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793619502649.pdf",
+   "published": "2026-11-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ofs",
+   "publisher": "SEBI",
+   "document": "Master Circular for Stock Exchanges and Clearing Corporations, Chapter 1: Trading",
+   "section": "Para 19 (offer for sale of shares through the stock exchange mechanism)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2024/RE_Chapter%201%20-%20Trading%20-%20NEW_p.pdf",
+   "published": "2024-12-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar26",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26",
+   "section": "Table 3.1 and Box 3.2",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar25",
+   "publisher": "SEBI",
+   "document": "Annual Report 2024-25",
+   "section": "Table 3.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2025/1754995497778.pdf",
+   "published": "2025-08-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar23",
+   "publisher": "SEBI",
+   "document": "Annual Report 2022-23",
+   "section": "Table 3.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2023/1691397596636.pdf",
+   "published": "2023-08-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ar21",
+   "publisher": "SEBI",
+   "document": "Annual Report 2020-21",
+   "section": "Table 3.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1628155029459.pdf",
+   "published": "2021-08-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "jio",
+   "publisher": "Jio Platforms Limited (filed with SEBI)",
+   "document": "Prospectus dated 24 October 2026",
+   "section": "The Issue; Capital Structure; Objects of the Issue; Statement of Special Tax Benefits",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793005577827.pdf",
+   "published": "2026-10-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "mcl",
+   "publisher": "Mahanadi Coalfields Limited (filed with SEBI)",
+   "document": "Prospectus dated 23 November 2026",
+   "section": "The Offer; Capital Structure; Objects of the Offer; Terms of the Offer",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795583808041.pdf",
+   "published": "2026-11-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "zet",
+   "publisher": "Zetwerk Manufacturing Businesses Limited (filed with SEBI)",
+   "document": "Prospectus dated 19 October 2026",
+   "section": "The Offer; Capital Structure; Objects of the Offer; Terms of the Offer",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793350194758.pdf",
+   "published": "2026-10-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "car",
+   "publisher": "Carlsberg India Limited (filed with SEBI)",
+   "document": "Prospectus dated 21 December 2026",
+   "section": "The Offer; Capital Structure; Risk Factors; Objects of the Offer",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919988560.pdf",
+   "published": "2026-12-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ora",
+   "publisher": "Oravel Stays Limited (filed with SEBI)",
+   "document": "Prospectus dated 15 December 2026",
+   "section": "The Issue",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797483707980.pdf",
+   "published": "2026-12-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "man",
+   "publisher": "Manipal Payment and Identity Solutions Limited (filed with SEBI)",
+   "document": "Prospectus dated 11 September 2026",
+   "section": "The Offer",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789991047553.pdf",
+   "published": "2026-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "syn",
+   "publisher": "SEBI",
+   "document": "Confirmatory Order in the matter of Synoptics Technologies Limited (WTM/KV/CFD/CFD-SEC-3/31700/2025-26)",
+   "section": "Paras on the issue, the escrow transfer and the findings",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/confirmatory_order_synoptics.pdf",
+   "published": "2025-10-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "tra",
+   "publisher": "SEBI",
+   "document": "Final Order in the matter of Initial Public Offer of Trafiksol ITS Technologies Ltd. (WTM/AS/CFID/CFID-SEC1/32687/2026-27)",
+   "section": "Paras 2 to 10, 95 and 142 to 144",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/ORDER_1787913855.pdf",
+   "published": "2026-08-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Ministry of Law and Justice",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025), Gazette of India",
+   "section": "Sections 1(3), 2(101), 90(7) and (8), 197, 198",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Government of India, Ministry of Law and Justice",
+   "document": "The Finance (No. 2) Act, 2024 (No. 15 of 2024), Gazette of India",
+   "section": "Section 22 (amends section 55 of the Income-tax Act, 1961)",
+   "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+   "published": "2024-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "us504",
+   "publisher": "US Securities and Exchange Commission (Code of Federal Regulations)",
+   "document": "17 CFR 229.504, Regulation S-K Item 504, Use of proceeds",
+   "section": "Item 504 and instructions",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-504.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "us507",
+   "publisher": "US Securities and Exchange Commission (Code of Federal Regulations)",
+   "document": "17 CFR 229.507, Regulation S-K Item 507, Selling security holders",
+   "section": "Item 507",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-507.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "focl",
+   "publisher": "SEBI",
+   "document": "Final Order in the matter of First Overseas Capital Limited (WTM/AS/CFD/CFD-SEC-4/31729/2025-26)",
+   "section": "Paras 1, 2 and 95",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761213903038_2.pdf",
+   "published": "2025-10-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Ministry of Law and Justice",
+   "document": "The Finance Act, 2026 (No. 4 of 2026), Gazette of India",
+   "section": "Part II amendments to the Income-tax Act, 2025; section 159 (securities transaction tax)",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "own",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "metrics section, example 3; India section, tax example",
+   "url": "https://finlitventures.com/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "2019-20: 60 IPOs raised ₹21,345 crore on the Main Board and SME platforms together.",
+   "value": 21345.11,
+   "unit": "₹ crore",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f2",
+   "text": "2019-20: 5 IPOs were only an offer for sale (₹5,645 crore), 43 were only a fresh issue (₹1,248 crore) and 12 had both parts (₹14,452 crore).",
+   "value": "5 / 43 / 12",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f3",
+   "text": "2019-20: inside the IPOs with both parts, ₹12,704 crore was offer for sale and ₹1,749 crore was fresh issue.",
+   "value": "12703.88 / 1748.56",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f4",
+   "text": "2019-20: adding the parts, offer for sale was ₹18,348 crore, or 86.0% of all IPO money, and fresh issue was ₹2,997 crore (worked out from the table).",
+   "value": 86.0,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f5",
+   "text": "2020-21: 55 IPOs raised ₹31,030 crore on the Main Board and SME platforms together.",
+   "value": 31029.71,
+   "unit": "₹ crore",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f6",
+   "text": "2020-21: 6 IPOs were only an offer for sale (₹6,758 crore), 25 were only a fresh issue (₹1,086 crore) and 24 had both parts (₹23,186 crore).",
+   "value": "6 / 25 / 24",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f7",
+   "text": "2020-21: inside the IPOs with both parts, ₹14,762 crore was offer for sale and ₹8,424 crore was fresh issue.",
+   "value": "14761.73 / 8424.04",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f8",
+   "text": "2020-21: adding the parts, offer for sale was ₹21,519 crore, or 69.4% of all IPO money, and fresh issue was ₹9,510 crore (worked out from the table).",
+   "value": 69.4,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar21",
+   "locator": "Table 3.1, PDF p. 66 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f9",
+   "text": "2021-22: 120 IPOs raised ₹1,12,552 crore on the Main Board and SME platforms together.",
+   "value": 112552,
+   "unit": "₹ crore",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66 (2021-22 column)",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f10",
+   "text": "2021-22: 14 IPOs were only an offer for sale (₹21,573 crore), 64 were only a fresh issue (₹6,963 crore) and 42 had both parts (₹84,017 crore).",
+   "value": "14 / 64 / 42",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66 (2021-22 column)",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f11",
+   "text": "2021-22: inside the IPOs with both parts, ₹49,479 crore was offer for sale and ₹34,538 crore was fresh issue.",
+   "value": "49479 / 34538",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66 (2021-22 column)",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f12",
+   "text": "2021-22: adding the parts, offer for sale was ₹71,052 crore, or 63.1% of all IPO money, and fresh issue was ₹41,501 crore (worked out from the table).",
+   "value": 63.1,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66 (2021-22 column) (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f13",
+   "text": "2022-23: 164 IPOs raised ₹54,772 crore on the Main Board and SME platforms together.",
+   "value": 54772,
+   "unit": "₹ crore",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f14",
+   "text": "2022-23: 11 IPOs were only an offer for sale (₹29,046 crore), 114 were only a fresh issue (₹3,700 crore) and 39 had both parts (₹22,027 crore).",
+   "value": "11 / 114 / 39",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f15",
+   "text": "2022-23: inside the IPOs with both parts, ₹9,264 crore was offer for sale and ₹12,763 crore was fresh issue.",
+   "value": "9264 / 12763",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f16",
+   "text": "2022-23: adding the parts, offer for sale was ₹38,310 crore, or 69.9% of all IPO money, and fresh issue was ₹16,463 crore (worked out from the table).",
+   "value": 69.9,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar23",
+   "locator": "Table 3.1, PDF p. 66 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f17",
+   "text": "2023-24: 272 IPOs raised ₹67,955 crore on the Main Board and SME platforms together.",
+   "value": 67955,
+   "unit": "₹ crore",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f18",
+   "text": "2023-24: 13 IPOs were only an offer for sale (₹16,839 crore), 181 were only a fresh issue (₹14,618 crore) and 78 had both parts (₹36,499 crore).",
+   "value": "13 / 181 / 78",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f19",
+   "text": "2023-24: inside the IPOs with both parts, ₹19,910 crore was offer for sale and ₹16,589 crore was fresh issue.",
+   "value": "19910 / 16589",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f20",
+   "text": "2023-24: adding the parts, offer for sale was ₹36,749 crore, or 54.1% of all IPO money, and fresh issue was ₹31,207 crore (worked out from the table).",
+   "value": 54.1,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f21",
+   "text": "2024-25: 320 IPOs raised ₹1,72,328 crore on the Main Board and SME platforms together.",
+   "value": 172328,
+   "unit": "₹ crore",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f22",
+   "text": "2024-25: 15 IPOs were only an offer for sale (₹58,994 crore), 215 were only a fresh issue (₹22,108 crore) and 90 had both parts (₹91,226 crore).",
+   "value": "15 / 215 / 90",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f23",
+   "text": "2024-25: inside the IPOs with both parts, ₹46,630 crore was offer for sale and ₹44,596 crore was fresh issue.",
+   "value": "46630 / 44596",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f24",
+   "text": "2024-25: adding the parts, offer for sale was ₹1,05,624 crore, or 61.3% of all IPO money, and fresh issue was ₹66,704 crore (worked out from the table).",
+   "value": 61.3,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar25",
+   "locator": "Table 3.1, PDF p. 66 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f25",
+   "text": "2025-26: 366 IPOs raised ₹1,88,616 crore on the Main Board and SME platforms together.",
+   "value": 188616,
+   "unit": "₹ crore",
+   "source": "ar26",
+   "locator": "Table 3.1, PDF p. 57",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f26",
+   "text": "2025-26: 19 IPOs were only an offer for sale (₹50,849 crore), 214 were only a fresh issue (₹21,866 crore) and 133 had both parts (₹1,15,901 crore).",
+   "value": "19 / 214 / 133",
+   "unit": "IPOs: only OFS / only fresh / both",
+   "source": "ar26",
+   "locator": "Table 3.1, PDF p. 57",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f27",
+   "text": "2025-26: inside the IPOs with both parts, ₹57,735 crore was offer for sale and ₹58,166 crore was fresh issue.",
+   "value": "57735 / 58166",
+   "unit": "₹ crore: OFS / fresh",
+   "source": "ar26",
+   "locator": "Table 3.1, PDF p. 57",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f28",
+   "text": "2025-26: adding the parts, offer for sale was ₹1,08,584 crore, or 57.6% of all IPO money, and fresh issue was ₹80,032 crore (worked out from the table).",
+   "value": 57.6,
+   "unit": "% of IPO money that was OFS",
+   "source": "ar26",
+   "locator": "Table 3.1, PDF p. 57 (derived: only-OFS plus the OFS part of mixed issues)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f29",
+   "text": "April 2011 to December 2025: 543 Main Board and 1,391 SME IPOs raised ₹7.9 lakh crore; ₹2.9 lakh crore (37%) was fresh money and ₹5 lakh crore (63%) went to selling shareholders.",
+   "value": 63,
+   "unit": "% to selling shareholders",
+   "source": "ar26",
+   "locator": "Box 3.2, PDF p. 57 (printed p. 30)",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f30",
+   "text": "Main Board: the offer-for-sale share rose from below 50% in 2011 to 2015 to above 60% from 2016, and peaked at 87% in 2020.",
+   "value": 87,
+   "unit": "% (2020 peak)",
+   "source": "ar26",
+   "locator": "Box 3.2, PDF p. 57 (printed p. 30)",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f31",
+   "text": "Main Board IPOs with more than 70% offer for sale fell from over half of issues in 2017 to 2021 to about one-fourth in recent years.",
+   "value": "over 1/2 to about 1/4",
+   "unit": "share of Main Board IPOs",
+   "source": "ar26",
+   "locator": "Box 3.2, PDF p. 57 (printed p. 30)",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f32",
+   "text": "SME IPOs stayed mostly fresh issue: offer for sale was generally 0% to 27%.",
+   "value": "0-27",
+   "unit": "%",
+   "source": "ar26",
+   "locator": "Box 3.2, PDF p. 57 (printed p. 30)",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f33",
+   "text": "SEBI's comparison (Bloomberg data): offer for sale was 0% to 4% of IPOs in China and Hong Kong, 6% to 29% in the US and 7% to 49% in South Korea, while India often exceeded 50%.",
+   "value": "0-4 / 6-29 / 7-49",
+   "unit": "% China and Hong Kong / US / South Korea",
+   "source": "ar26",
+   "locator": "Box 3.2, PDF p. 57 (printed p. 30)",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f34",
+   "text": "Jio Platforms made only a fresh issue: 27 crore new shares at ₹1,119 (₹1,065 for employees), raising ₹30,187.6 crore; the offer for sale is marked not applicable.",
+   "value": 30187.6,
+   "unit": "₹ crore",
+   "source": "jio",
+   "locator": "The Issue, PDF p. 72; Objects, PDF p. 119",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f35",
+   "text": "Jio Platforms had 893.90 crore shares before the issue and 920.90 crore after it.",
+   "value": "8,939,030,830 / 9,209,030,830",
+   "unit": "shares before / after",
+   "source": "jio",
+   "locator": "The Issue, PDF p. 72; Capital Structure, PDF p. 102",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f36",
+   "text": "Jio Platforms: the new shares are 2.93% of the shares after the issue (27 crore ÷ 920.90 crore).",
+   "value": 2.93,
+   "unit": "% of post-issue capital",
+   "source": "jio",
+   "locator": "Cover page and PDF p. 72 (recomputed)",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f37",
+   "text": "Reliance Industries sold nothing, kept 593.78 crore Jio Platforms shares, and still went from 66.43% to 64.48% because the total grew.",
+   "value": "66.43 / 64.48",
+   "unit": "% before / after",
+   "source": "jio",
+   "locator": "Capital Structure, PDF p. 107 (paid-up basis, not fully diluted)",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f38",
+   "text": "Jio Platforms: issue expenses were ₹469.7 crore, 1.56% of the issue, paid by the company; net proceeds were ₹29,717.9 crore.",
+   "value": 29717.9,
+   "unit": "₹ crore net",
+   "source": "jio",
+   "locator": "Objects of the Issue, PDF pp. 119 and 125",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f39",
+   "text": "Jio Platforms set aside ₹27,500 crore of net proceeds to prepay borrowings of its subsidiary Reliance Jio Infocomm and ₹2,217.9 crore for general corporate purposes, all in fiscal 2027.",
+   "value": "27,500 / 2,217.9",
+   "unit": "₹ crore: debt / general corporate purposes",
+   "source": "jio",
+   "locator": "Objects of the Issue, PDF pp. 119 to 120",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f40",
+   "text": "Jio Platforms: the securities premium account goes from ₹1,96,515.2 crore to ₹2,26,432.8 crore with the issue.",
+   "value": "1,96,515.2 / 2,26,432.8",
+   "unit": "₹ crore before / after",
+   "source": "jio",
+   "locator": "Capital Structure, PDF p. 102",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f41",
+   "text": "Jio Platforms: 184.39 crore Reliance Industries shares (20.00% of post-issue capital, fully diluted) are locked for three years from allotment, and the rest of the promoter's holding for one year.",
+   "value": "3 years / 1 year",
+   "unit": "lock-in",
+   "source": "jio",
+   "locator": "Capital Structure, PDF pp. 107 to 108",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f42",
+   "text": "Jio Platforms: the issue needed at least 90% subscription, failing which all application money is refunded; late refunds carry 15% a year.",
+   "value": 90,
+   "unit": "% of the issue",
+   "source": "jio",
+   "locator": "Terms of the Issue, PDF p. 532",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "f43",
+   "text": "Mahanadi Coalfields made only an offer for sale: Coal India sold 66.18 crore shares for ₹8,981.12 crore after the employee discount.",
+   "value": 8981.12,
+   "unit": "₹ crore",
+   "source": "mcl",
+   "locator": "The Offer and Objects of the Offer, PDF pp. 87 and 122",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f44",
+   "text": "Mahanadi Coalfields has the same 661.84 crore shares before and after the offer; no new share was made.",
+   "value": 6618363000,
+   "unit": "shares before and after",
+   "source": "mcl",
+   "locator": "The Offer, PDF p. 87; Capital Structure",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f45",
+   "text": "Coal India went from 100% to 90% of Mahanadi Coalfields by selling 10% of the shares.",
+   "value": "100 / 90",
+   "unit": "% before / after",
+   "source": "mcl",
+   "locator": "Capital Structure, PDF p. 114",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f46",
+   "text": "Mahanadi Coalfields' prospectus states that the company will not receive any proceeds from the offer for sale.",
+   "value": 0,
+   "unit": "₹ to the company",
+   "source": "mcl",
+   "locator": "Risk factor 55, PDF p. 77; Objects of the Offer, PDF p. 122",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f47",
+   "text": "Mahanadi Coalfields: offer expenses of ₹106.05 crore (1.18% of the offer) are borne by the selling shareholder, with some items paid by the lead managers.",
+   "value": 106.05,
+   "unit": "₹ crore",
+   "source": "mcl",
+   "locator": "Objects of the Offer, PDF pp. 122 to 123",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f48",
+   "text": "Coal India's average cost of the Mahanadi Coalfields shares was ₹0.26 each, adjusted for the share split.",
+   "value": 0.26,
+   "unit": "₹ per share",
+   "source": "mcl",
+   "locator": "Cover page, details of the offer for sale",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f49",
+   "text": "Mahanadi Coalfields: no monitoring agency was needed, and the 90% minimum subscription does not apply to the offer for sale; the minimum public allotment under the contracts rules still does.",
+   "value": "not applicable",
+   "unit": "90% minimum subscription",
+   "source": "mcl",
+   "locator": "Objects of the Offer, PDF p. 124; Terms of the Offer, PDF p. 571",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f50",
+   "text": "Mahanadi Coalfields: Coal India confirmed it had held the offered shares for at least one year, as Regulation 8 requires.",
+   "value": 1,
+   "unit": "year (minimum)",
+   "source": "mcl",
+   "locator": "The Offer, PDF p. 87",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f51",
+   "text": "Zetwerk raised ₹5,012.33 crore in two parts: ₹2,830.00 crore of new shares for the company and ₹2,182.33 crore of existing shares for the sellers.",
+   "value": "2,830.00 / 2,182.33",
+   "unit": "₹ crore: fresh / OFS",
+   "source": "zet",
+   "locator": "The Offer, PDF p. 82",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f52",
+   "text": "Zetwerk: 18.75 crore new shares and 14.45 crore existing shares at ₹151, with 7,00,000 shares for employees at a discount of ₹14 (₹137); the new shares are 56.5% of the shares offered.",
+   "value": 56.5,
+   "unit": "% of offered shares",
+   "source": "zet",
+   "locator": "Cover page, PDF p. 1; The Offer, PDF p. 82 (share and employee price worked out)",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f53",
+   "text": "Zetwerk had 150.68 crore shares before and 169.43 crore after: only the 18.75 crore new shares were added.",
+   "value": "1,506,772,659 / 1,694,254,778",
+   "unit": "shares before / after",
+   "source": "zet",
+   "locator": "The Offer, PDF p. 82",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f54",
+   "text": "Zetwerk: new shares are 11.07% of the shares after the offer (18.75 crore ÷ 169.43 crore).",
+   "value": 11.07,
+   "unit": "% of post-offer capital",
+   "source": "zet",
+   "locator": "Derived from the counts on PDF p. 82",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f55",
+   "text": "Zetwerk's two founders together went from 15.86% to 12.49% (fully diluted), through both their sale of 2.85 crore shares and the new shares issued.",
+   "value": "15.86 / 12.49",
+   "unit": "% before / after",
+   "source": "zet",
+   "locator": "Capital Structure, PDF pp. 185 to 186",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f56",
+   "text": "Zetwerk's two founders each sold 1.42 crore shares for ₹214.88 crore; their average cost was below ₹0.01 a share.",
+   "value": 214.88,
+   "unit": "₹ crore each",
+   "source": "zet",
+   "locator": "Cover page and Capital Structure",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f57",
+   "text": "Zetwerk's sellers had very different average costs: from below ₹0.01 a share for the founders and ₹3.94 for two funds to ₹182.10 for one individual holder; six sellers' costs were above the ₹151 offer price (three at ₹157.87, two at ₹178.58, one of them a promoter-group company, and one at ₹182.10).",
+   "value": "<0.01 to 182.10",
+   "unit": "₹ average cost per share",
+   "source": "zet",
+   "locator": "Capital Structure note 17, PDF pp. 195 to 196 (the cover lists only the ten largest sellers); notes to The Offer, PDF p. 83",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f58",
+   "text": "Zetwerk came through the 75% institutional route because it did not meet the profit test in Regulation 6(1)(b).",
+   "value": "Regulation 6(2)",
+   "unit": "route",
+   "source": "zet",
+   "locator": "The Offer and Other Regulatory Disclosures",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f59",
+   "text": "Zetwerk: from ₹2,830.00 crore gross, ₹136.16 crore of expenses left ₹2,693.84 crore for the company.",
+   "value": 2693.84,
+   "unit": "₹ crore net",
+   "source": "zet",
+   "locator": "Objects of the Offer, PDF pp. 206 to 207",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f60",
+   "text": "Zetwerk's net proceeds: ₹1,300 crore for its own borrowings, ₹860 crore for subsidiaries' borrowings and ₹533.84 crore for unidentified acquisitions and general corporate purposes.",
+   "value": "1,300 / 860 / 533.84",
+   "unit": "₹ crore",
+   "source": "zet",
+   "locator": "Objects of the Offer, PDF p. 207",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f61",
+   "text": "Zetwerk: total offer expenses were ₹241.13 crore, 4.81% of the offer, shared between the company and the sellers in proportion to the shares issued and sold; the company's share was 56.47%.",
+   "value": 241.13,
+   "unit": "₹ crore",
+   "source": "zet",
+   "locator": "Objects of the Offer, PDF pp. 248 to 249",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f62",
+   "text": "Zetwerk pays the offer expenses first and the sellers reimburse their part; the prospectus cites section 28(3) of the Companies Act, 2013.",
+   "value": "reimbursed",
+   "unit": "sellers' share",
+   "source": "zet",
+   "locator": "Objects of the Offer, PDF p. 248",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f63",
+   "text": "Zetwerk's order if the offer were under-subscribed: first 90% of the fresh issue, then the offered shares (promoters and promoter group, then named funds, then other sellers), and last the balance 10% of the fresh issue.",
+   "value": "90% fresh, OFS, balance fresh",
+   "unit": "allotment order",
+   "source": "zet",
+   "locator": "Terms of the Offer, PDF p. 660",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f64",
+   "text": "Zetwerk's founders did not hold enough for the 20% minimum promoters' contribution, so other named shareholders put in 12.96 crore shares (129,617,209), 7.51% of post-offer capital on a fully diluted basis.",
+   "value": 7.51,
+   "unit": "% of post-offer capital, fully diluted",
+   "source": "zet",
+   "locator": "Capital Structure, PDF pp. 185 to 187",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f65",
+   "text": "Zetwerk: only the fresh issue moves the securities premium account, from ₹7,642.45 crore to ₹10,453.70 crore.",
+   "value": "7,642.45 / 10,453.70",
+   "unit": "₹ crore before / after",
+   "source": "zet",
+   "locator": "Capital Structure, PDF p. 127",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f66",
+   "text": "Zetwerk states that any change in the use of net proceeds needs shareholders' approval by special resolution, citing sections 13(8) and 27 of the Companies Act, 2013.",
+   "value": "special resolution",
+   "unit": "approval",
+   "source": "zet",
+   "locator": "Risk factor 49",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f67",
+   "text": "Carlsberg India made only an offer for sale: 8.64 crore shares for ₹3,672.80 crore, sold by South Asian Breweries, which went from 100% to 85%.",
+   "value": "100 / 85",
+   "unit": "% before / after",
+   "source": "car",
+   "locator": "Capital Structure, PDF p. 116; cover page",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f68",
+   "text": "Carlsberg India has 57.61 crore shares both before and after its offer.",
+   "value": 576125910,
+   "unit": "shares before and after",
+   "source": "car",
+   "locator": "The Offer, PDF p. 88",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f69",
+   "text": "Carlsberg India: offer expenses were ₹191.58 crore, 5.22% of the offer.",
+   "value": 191.58,
+   "unit": "₹ crore",
+   "source": "car",
+   "locator": "Objects of the Offer, PDF pp. 123 to 124",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f70",
+   "text": "Carlsberg India's lead managers handle payment of securities transaction tax on behalf of the selling shareholder after the offer.",
+   "value": "paid on the seller's behalf",
+   "unit": "securities transaction tax",
+   "source": "car",
+   "locator": "General Information, table of lead managers' responsibilities",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f71",
+   "text": "Oravel Stays made only a fresh issue of 257.70 crore shares for ₹3,350 crore, through the 75% institutional route.",
+   "value": 3350,
+   "unit": "₹ crore",
+   "source": "ora",
+   "locator": "Cover page; The Issue, PDF p. 134",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f72",
+   "text": "Oravel Stays went from 1,508.23 crore to 1,765.93 crore shares, so new shares are 14.59% of the total after the issue.",
+   "value": 14.59,
+   "unit": "% of post-issue capital",
+   "source": "ora",
+   "locator": "The Issue, PDF p. 134 (share worked out)",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f73",
+   "text": "Manipal Payment and Identity Solutions raised ₹320 crore of fresh money while its promoter sold ₹485 crore of shares: the larger part went to the seller.",
+   "value": "320 / 485",
+   "unit": "₹ crore: fresh / OFS",
+   "source": "man",
+   "locator": "Cover page; The Offer",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f74",
+   "text": "Manipal Payment and Identity Solutions went from 22.24 crore to 23.18 crore shares; new shares are 4.07% of the total after the offer.",
+   "value": 4.07,
+   "unit": "% of post-offer capital",
+   "source": "man",
+   "locator": "The Offer, PDF p. 68 (share worked out)",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f75",
+   "text": "Synoptics Technologies raised ₹54.04 crore in its 2023 SME IPO: ₹35.08 crore of fresh issue and ₹18.96 crore of offer for sale by two promoters.",
+   "value": "35.08 / 18.96",
+   "unit": "₹ crore: fresh / OFS",
+   "source": "syn",
+   "locator": "PDF p. 3",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f76",
+   "text": "Synoptics disclosed issue expenses of ₹80 lakh: ₹50 lakh from the fresh issue and ₹30 lakh from the sellers.",
+   "value": 0.8,
+   "unit": "₹ crore",
+   "source": "syn",
+   "locator": "PDF p. 3",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f77",
+   "text": "SEBI's order says ₹19 crore left the Synoptics escrow account on 12 July 2023, one day before listing, described as issue expenses.",
+   "value": 19,
+   "unit": "₹ crore",
+   "source": "syn",
+   "locator": "PDF pp. 3 to 4",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f78",
+   "text": "The ₹19 crore was more than 23 times the disclosed expenses and more than 54% of the fresh issue.",
+   "value": 54,
+   "unit": "% of fresh issue",
+   "source": "syn",
+   "locator": "PDF p. 9 (recomputed)",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f79",
+   "text": "Synoptics' stated uses of the net fresh money were ₹5.00 crore for borrowings, ₹17.58 crore for working capital, ₹5.30 crore for acquisitions and ₹6.70 crore for general corporate purposes.",
+   "value": 34.58,
+   "unit": "₹ crore net",
+   "source": "syn",
+   "locator": "PDF p. 3",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f80",
+   "text": "SEBI confirmed its interim directions on 3 October 2025; the order calls its findings prima facie and tentative, the noticees deny them, and the investigation was still open.",
+   "value": "confirmed, not final",
+   "unit": "status",
+   "source": "syn",
+   "locator": "PDF p. 25 (paras 61 to 65)",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f81",
+   "text": "Trafiksol ITS Technologies raised ₹44.87 crore in September 2024, all fresh issue: 64.10 lakh shares at ₹70.",
+   "value": 44.87,
+   "unit": "₹ crore",
+   "source": "tra",
+   "locator": "PDF p. 2, para 3",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f82",
+   "text": "₹17.70 crore of Trafiksol's money, close to 40% of the issue, was meant for software from a vendor that had reported nil revenue in its last filed year.",
+   "value": 17.7,
+   "unit": "₹ crore",
+   "source": "tra",
+   "locator": "PDF pp. 2 to 4, paras 3, 6 and 10.1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f83",
+   "text": "On 3 December 2024 SEBI directed Trafiksol to refund the investors and cancel the shares allotted in the IPO.",
+   "value": "2024-12-03",
+   "unit": "date of refund order",
+   "source": "tra",
+   "locator": "PDF p. 4, para 10",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f84",
+   "text": "On 28 August 2026 SEBI barred Trafiksol and its two promoters from the securities market for one year.",
+   "value": 1,
+   "unit": "year",
+   "source": "tra",
+   "locator": "PDF p. 83, para 144.1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f85",
+   "text": "The Trafiksol order also set penalties of ₹30 lakh on the company, ₹50 lakh on one promoter and ₹25 lakh on the other.",
+   "value": "30 / 50 / 25",
+   "unit": "₹ lakh",
+   "source": "tra",
+   "locator": "PDF p. 84, para 144.3 table (rows added up)",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f86",
+   "text": "The stock-exchange offer for sale is for companies already listed; sellers are promoters who must raise public shareholding, or any promoter or other shareholder of a company with six-month average market cap of ₹1,000 crore or more.",
+   "value": 1000,
+   "unit": "₹ crore market cap",
+   "source": "ofs",
+   "locator": "Para 19.1.2.2, PDF p. 54",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f87",
+   "text": "A stock-exchange offer for sale must be at least ₹25 crore, unless a smaller one completes minimum public shareholding in a single tranche.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "ofs",
+   "locator": "Para 19.1.3, PDF p. 56",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f88",
+   "text": "A stock-exchange offer for sale can be announced by 5 pm on the previous trading day; an IPO's offer for sale needs an offer document.",
+   "value": "5 pm, T-1",
+   "unit": "notice",
+   "source": "ofs",
+   "locator": "Para 19.1.5.2, PDF p. 56",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f89",
+   "text": "In a stock-exchange offer for sale, non-retail investors bid on day T, and retail investors and employees on T+1.",
+   "value": "T / T+1",
+   "unit": "bidding day",
+   "source": "ofs",
+   "locator": "Para 19.1.5.5, PDF p. 59",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f90",
+   "text": "At least 10% of a stock-exchange offer for sale is reserved for retail investors, meaning individuals bidding up to ₹2 lakh in total.",
+   "value": 10,
+   "unit": "% of offer",
+   "source": "ofs",
+   "locator": "Para 19.1.7.2, PDF p. 63",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f91",
+   "text": "At least 25% of a stock-exchange offer for sale is reserved for mutual funds and insurance companies.",
+   "value": 25,
+   "unit": "% of offer",
+   "source": "ofs",
+   "locator": "Para 19.1.7.1, PDF p. 63",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f92",
+   "text": "Every expense of a stock-exchange offer for sale is paid by the seller.",
+   "value": "seller",
+   "unit": "who pays",
+   "source": "ofs",
+   "locator": "Para 19.1.4.2, PDF p. 56",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f93",
+   "text": "Around a stock-exchange offer for sale, the sellers cannot trade the share for 2 weeks (most liquid), 4 weeks (liquid) or 12 weeks (illiquid) on either side.",
+   "value": "2 / 4 / 12",
+   "unit": "weeks",
+   "source": "ofs",
+   "locator": "Para 19.1.2.4.1, PDF p. 55",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f94",
+   "text": "SEBI cut this gap to 8 weeks for illiquid private listed infrastructure trusts from 2 November 2026.",
+   "value": 8,
+   "unit": "weeks",
+   "source": "invit",
+   "locator": "Para 2, revised 19.2(iii), and para 3",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f95",
+   "text": "Section 198 of the Income-tax Act, 2025 taxes long-term gains above ₹1,25,000 on equity shares at 12.5% where securities transaction tax was paid on buying and on transfer.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "s.198(1) and (2), PDF p. 222",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f96",
+   "text": "Section 197 taxes other long-term capital gains at 12.5%, with no ₹1,25,000 threshold in the section.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "s.197(1), PDF p. 221",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f97",
+   "text": "Shares count as long-term after more than 24 months if unlisted and more than 12 months if listed on a recognised exchange in India.",
+   "value": "24 / 12",
+   "unit": "months: unlisted / listed",
+   "source": "ita",
+   "locator": "s.2(101), PDF p. 20",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f98",
+   "text": "The law has a specific cost rule for unlisted equity shares sold in an IPO's offer for sale, where the share is a long-term equity share of the kind referred to in section 198: for shares bought before 1 February 2018, value is taken as cost raised by the cost inflation index up to 2017-18.",
+   "value": "indexed to 2017-18",
+   "unit": "cost rule",
+   "source": "ita",
+   "locator": "s.90(7) and (8)(b)(iv)(B), PDF pp. 135 to 136",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f99",
+   "text": "That cost rule was added by the Finance (No. 2) Act, 2024 and applies from 1 April 2018.",
+   "value": "2018-04-01",
+   "unit": "effective from",
+   "source": "fa24",
+   "locator": "s.22, PDF pp. 23 to 24",
+   "as_of": "2024-08-16"
+  },
+  {
+   "id": "f100",
+   "text": "Under the same rule (section 198 shares only), taxable cost is the higher of actual cost and the lower of (indexed value, sale value), so it cannot create a loss by itself.",
+   "value": "higher of / lower of",
+   "unit": "cost rule",
+   "source": "ita",
+   "locator": "s.90(7), PDF p. 135",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f101",
+   "text": "US rules make a company state each main use of its net proceeds and the approximate amount for each; with no specific plan, it must say so and give the main reasons for the offering.",
+   "value": "Item 504",
+   "unit": "Regulation S-K",
+   "source": "us504",
+   "locator": "Item 504",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f102",
+   "text": "US rules require the order of priority if less than all the securities are sold, and the interest rate and maturity of any debt to be repaid.",
+   "value": "Item 504",
+   "unit": "Regulation S-K",
+   "source": "us504",
+   "locator": "Item 504, instructions 1 and 4",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f103",
+   "text": "US rules require each selling holder to be named, with any position or relationship in the past three years, the amount held before, the amount offered, and the amount (and percentage if 1% or more) left after.",
+   "value": "Item 507",
+   "unit": "Regulation S-K",
+   "source": "us507",
+   "locator": "Item 507",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f107",
+   "text": "Assumption chosen for the example, not a real holder: a shareholder with 12 crore Zetwerk shares before the offer who sells 2 crore of them in it, at ₹151 a share.",
+   "value": 12,
+   "unit": "crore shares (assumed)",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f108",
+   "text": "Assumption chosen for the example, not a real share: actual cost ₹20, indexed value ₹30, sold at ₹151 (a second case: sold at ₹25).",
+   "value": 20,
+   "unit": "₹ a share (assumed)",
+   "source": "own",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f109",
+   "text": "FinLit's calculation from the prospectus: Zetwerk's two debt items, ₹1,300 crore and ₹860 crore, add up to ₹2,160 crore; its new and existing shares offered, 18.75 crore and 14.45 crore, add up to 33.20 crore.",
+   "value": 2160,
+   "unit": "₹ crore",
+   "source": "zet",
+   "locator": "Objects, PDF p. 207; The Offer, PDF p. 82 (added up by FinLit)",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f110",
+   "text": "FinLit's calculation: Manipal Payment and Identity Solutions' fresh issue of ₹320 crore and offer for sale of ₹485 crore add up to ₹805 crore.",
+   "value": 805,
+   "unit": "₹ crore",
+   "source": "man",
+   "locator": "Cover page (added up by FinLit)",
+   "as_of": "2026-09-11"
+  },
+  {
+   "id": "f111",
+   "text": "The order of 3 October 2025 describes its observations as tentative in nature, pending detailed investigation, and is in force until further orders.",
+   "value": null,
+   "unit": null,
+   "source": "syn",
+   "locator": "Paras 65 and 66, PDF pp. 25 to 26",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f112",
+   "text": "SEBI's final order calls the vendor quotation behind Trafiksol's ₹17.70 crore software purchase fabricated.",
+   "value": 17.7,
+   "unit": "₹ crore",
+   "source": "tra",
+   "locator": "Final order, findings on the quotation from Oasis (the vendor)",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f113",
+   "text": "Zetwerk's promoters held 15.86% and promoters and promoter group together 317,624,999 shares (31.76 crore), 20.66%, before the offer, fully diluted.",
+   "value": 20.66,
+   "unit": "% before the offer, fully diluted",
+   "source": "zet",
+   "locator": "Capital Structure, PDF p. 185",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f114",
+   "text": "FinLit's calculation: the two founders (14,230,672 shares each) and the promoter-group seller (22,974,820 shares) together offered 51,436,164 shares, or 5.14 crore.",
+   "value": 51436164,
+   "unit": "shares",
+   "source": "zet",
+   "locator": "Cover page, PDF p. 1 (added up by FinLit)",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f115",
+   "text": "The Finance Act, 2026 does not amend sections 2(101), 90, 197 or 198 of the Income-tax Act, 2025; its amendment to the securities transaction tax table covers the sale of options and futures.",
+   "value": null,
+   "unit": null,
+   "source": "fa26",
+   "locator": "Amendments to the Income-tax Act, 2025, and section 159",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f116",
+   "text": "The interim order of 6 May 2025, confirmed on 3 October 2025, also says that the lead manager shall not take up any new merchant banking assignment till further directions from SEBI.",
+   "value": null,
+   "unit": null,
+   "source": "syn",
+   "locator": "PDF p. 2, direction (b); para 64",
+   "as_of": "2025-10-03"
+  },
+  {
+   "id": "f119",
+   "text": "SEBI's order of 23 October 2025 on First Overseas Capital Limited, the lead manager to the Synoptics issue, follows an inspection of its business and debars it from taking any new issue-management mandate for a period of 2 years.",
+   "value": 2,
+   "unit": "years",
+   "source": "focl",
+   "locator": "Paras 2 and 95(b), PDF pp. 1 and 41",
+   "as_of": "2025-10-23"
+  },
+  {
+   "id": "f117",
+   "text": "The existing SME framework does not prescribe a minimum holding period for shares offered in an SME IPO's offer for sale, so shares acquired shortly before the IPO may be offered.",
+   "value": null,
+   "unit": null,
+   "source": "cpsme",
+   "locator": "Para 5.3.2",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f118",
+   "text": "For the SME framework, a transition period of 90 days from notification will let issuers opt for the existing or the revised framework; separate provisions will govern issues at different stages.",
+   "value": 90,
+   "unit": "days",
+   "source": "board",
+   "locator": "Item A, para 5",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_r1",
+   "text": "A selling shareholder is any shareholder who offers specified securities for sale in a public issue.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 2(1)(bbb)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r2",
+   "text": "A company cannot make an IPO if it, its promoters, promoter group, directors or selling shareholders are barred from the market by SEBI.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 5(1)(a)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r3",
+   "text": "The limit on monetary assets in the eligibility test (50% of net tangible assets) does not apply when the IPO is entirely an offer for sale.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 6(1)(a), second proviso",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r4",
+   "text": "A company that does not meet the Regulation 6(1) tests can make an IPO only by book building with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 6(2)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r5",
+   "text": "Main Board IPO: only fully paid-up equity shares held by the seller for at least one year before the draft offer document is filed can be offered for sale.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r6",
+   "text": "For shares from fully paid-up compulsorily convertible securities, the holding period of both counts; conversion must be finished before the red herring prospectus is filed.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8, first proviso and Explanation",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r7",
+   "text": "The one-year holding rule does not apply to government infrastructure companies, or to bonus shares on securities held for a year and issued from free reserves or share premium.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8, exemptions (a) and (c)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r8",
+   "text": "The exemption for shares received under a court-approved or tribunal-approved scheme now also covers shares from converted securities received under that scheme.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8, exemption (b)",
+   "as_of": "2025-09-09"
+  },
+  {
+   "id": "f_r9",
+   "text": "In a Regulation 6(2) IPO, a holder of more than 20% before the issue (with persons acting in concert, fully diluted) can offer at most 50% of its own holding.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8A(a)",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r10",
+   "text": "In a Regulation 6(2) IPO, a holder of less than 20% can offer at most 10% of the company's pre-issue shareholding (fully diluted).",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8A(b)",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r11",
+   "text": "These two limits are measured on the holding at the date of the draft offer document and count the offer for sale and any secondary sale before the issue together.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 8A, Explanation",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r12",
+   "text": "Main Board IPO: money for general corporate purposes cannot exceed 25% of the amount the company itself raises.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 7(2)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r13",
+   "text": "General corporate purposes and unidentified acquisitions together cannot exceed 35% of the amount the company raises, and unidentified acquisitions alone 25%; the limits do not apply to a target identified and disclosed in the offer documents.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 7(3)",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r14",
+   "text": "Promoters need a holding of at least 20% of the capital after the issue; this does not apply to a company with no identifiable promoter.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 14(1)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r15",
+   "text": "If promoters fall short of the 20%, a non-individual public shareholder with 5% or more after the issue, or a promoter-group entity, can also make up the gap, within the 10% ceiling.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 14(1), proviso as amended",
+   "as_of": "2024-05-18"
+  },
+  {
+   "id": "f_r16",
+   "text": "The minimum promoters' contribution is locked for 18 months from allotment, or three years if most of the proceeds, leaving out the offer for sale, are for capital expenditure; the excess is locked for six months or one year.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 16(1)",
+   "as_of": "2021-08-13"
+  },
+  {
+   "id": "f_r17",
+   "text": "For this lock-in, capital expenditure includes repaying loans that were taken for capital expenditure.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 16(1), Explanation",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r18",
+   "text": "A monitoring agency is needed when the issue size, leaving out the offer for sale, is above ₹100 crore; banks, public financial institutions and insurers are exempt.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 41(1)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r19",
+   "text": "The monitoring agency must be a SEBI-registered credit rating agency and must report each quarter until 100% of the proceeds are used, including general corporate purposes.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 41(1) and (2)",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r20",
+   "text": "The minimum subscription is 90% of the offer, except in an offer for sale.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 45(1)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r21",
+   "text": "If the minimum subscription is not received, money must be refunded within four days of the issue closing.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 45(2)",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r22",
+   "text": "The front cover must show details of the selling shareholders in a table, with their average cost of acquisition and the offer-for-sale details.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Schedule VI, Part A",
+   "as_of": "2022-01-14"
+  },
+  {
+   "id": "f_r23",
+   "text": "Until used, the net proceeds can be kept only as deposits in scheduled commercial banks.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Schedule VI, Part A, Interim use",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r24",
+   "text": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i)",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f_r25",
+   "text": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii)",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f_r34",
+   "text": "These changes are measured in rupee value for the fresh issue, and in the number of shares or rupee value, whichever the draft disclosed, for the offer for sale.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i) and (ii), words inserted in 2024",
+   "as_of": "2024-05-18"
+  },
+  {
+   "id": "f_r36",
+   "text": "If the objects are changed after listing, promoters or shareholders in control must give an exit offer to those who voted against, where at least 10% of the shareholders who voted dissented and the amount to be used for the original objects is less than 75% of the amount raised (including the amount earmarked for general corporate purposes); not where there is no identifiable promoter or shareholder in control.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 59 and Schedule XX",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_r26",
+   "text": "SME IPO: the offer for sale cannot exceed 20% of the total issue size.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 230(1)(f)",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r27",
+   "text": "SME IPO: each seller can offer at most 50% of its own pre-issue holding (fully diluted).",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 230(1)(g)",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r28",
+   "text": "SME IPO: the money cannot be used to repay loans from promoters, promoter group or related parties.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 230(1)(h)",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r35",
+   "text": "SME IPO: general corporate purposes cannot exceed 15% of the amount the company raises or ₹10 crore, whichever is less.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 230(2)",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r37",
+   "text": "The same exit offer applies to companies listed through an SME IPO.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 281A and Schedule XX",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r29",
+   "text": "SME IPO: a monitoring agency is needed when the issue size, leaving out the offer for sale, is above ₹50 crore (earlier ₹100 crore).",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "ICDR Regulations 2018, Reg 262(1)",
+   "as_of": "2025-03-08"
+  },
+  {
+   "id": "f_r30",
+   "text": "Long-term gains above ₹1,25,000 on equity shares that bore securities transaction tax are taxed at 12.5%.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "Income-tax Act, 2025, s.198",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f_r31",
+   "text": "For long-term equity shares of the kind section 198 covers, unlisted, bought before 1 February 2018 and sold in an IPO's offer for sale, the cost for tax can be raised by the cost inflation index up to 2017-18, within the sale value.",
+   "value": null,
+   "unit": null,
+   "source": "fa24",
+   "locator": "Income-tax Act, 1961, s.55(2)(ac), item (AA), inserted by the Finance (No. 2) Act, 2024; carried into the Income-tax Act, 2025, s.90(8)(b)(iv)(B)",
+   "as_of": "2018-04-01"
+  },
+  {
+   "id": "f_r32",
+   "text": "In a stock-exchange offer for sale of illiquid private listed infrastructure trust units, the cooling-off period is 8 weeks either side.",
+   "value": null,
+   "unit": null,
+   "source": "invit",
+   "locator": "SEBI circular HO/17/11/17(7)2026-DDHS-POD2/I/24929/2026",
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "f_r33",
+   "text": "The issue rules took effect on the sixtieth day after publication on 11 September 2018; rules never amended since are dated from then.",
+   "value": null,
+   "unit": null,
+   "source": "icdr18",
+   "locator": "ICDR Regulations 2018, Reg 1(2)",
+   "as_of": "2018-11-10"
+  },
+  {
+   "id": "f_a1",
+   "text": "A monitoring agency for every issue whatever its size, leaving out the offer for sale; today it starts above ₹100 crore (₹50 crore for SME). (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_a2",
+   "text": "The monitoring agency will report directly to the stock exchanges within 45 days of a quarter (60 days for the last quarter; half-yearly for SME companies), with a statement of non-cooperation and a ₹50,000 fine for each instance. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_a3",
+   "text": "A separate offer-for-sale framework for SME IPOs, with a one-year holding requirement (none applies today) and specified flexibility for institutional sellers. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_a4",
+   "text": "SME IPOs: the ₹10 crore ceiling on general corporate purposes goes; the 15% limit stays. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_a5",
+   "text": "SME IPOs: a 90% minimum subscription comes in, and compulsory 100% underwriting goes. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f_a6",
+   "text": "SME offer for sale: keep 20% of the issue and 50% of the seller's holding as limits, but not for institutional sellers outside the institutional route, and count secondary sales after the draft towards the limits. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "cpsme",
+   "locator": "consultation paper",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f_a7",
+   "text": "A sub-group will review eligibility, lock-in, allotment, disclosure and pricing in Chapters II, IIA, IV, V and VI of the issue rules; no change is proposed yet. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "pmac",
+   "locator": "review started, no proposal yet",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "f_a8",
+   "text": "The choice between the SME platform and the Main Board will rest on post-issue market value instead of paid-up capital. The revised SME framework takes effect on notification, with a 90-day transition in which issuers may opt for either framework. (Announced, not in force.)",
+   "value": null,
+   "unit": null,
+   "source": "board",
+   "locator": "SEBI board decision",
+   "as_of": "2026-12-22"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "less",
+   "args": {
+    "amount": 1694254778,
+    "minus": 1506772659
+   },
+   "key": "",
+   "result": 187482119.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "18,74,82,119"
+  },
+  {
+   "id": "c2",
+   "fn": "dilution",
+   "args": {
+    "pre_shares": 1506772659,
+    "new_shares": 187482119
+   },
+   "key": "",
+   "result": 0.110658,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.07%"
+  },
+  {
+   "id": "c3",
+   "fn": "ratio",
+   "args": {
+    "part": 2830.0,
+    "whole": 5012.33
+   },
+   "key": "",
+   "result": 0.564608,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "56.46%"
+  },
+  {
+   "id": "c4",
+   "fn": "less",
+   "args": {
+    "amount": 241.13,
+    "minus": 136.16
+   },
+   "key": "",
+   "result": 104.97,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "104.97"
+  },
+  {
+   "id": "c5",
+   "fn": "less",
+   "args": {
+    "amount": 2182.33,
+    "minus": 104.97
+   },
+   "key": "",
+   "result": 2077.36,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "2,077.36"
+  },
+  {
+   "id": "c6",
+   "fn": "less",
+   "args": {
+    "amount": 2830.0,
+    "minus": 136.16
+   },
+   "key": "",
+   "result": 2693.84,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "2,693.84"
+  },
+  {
+   "id": "c7",
+   "fn": "less",
+   "args": {
+    "amount": 5012.33,
+    "minus": 241.13
+   },
+   "key": "",
+   "result": 4771.2,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,771.20"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 2693.84,
+    "whole": 5012.33
+   },
+   "key": "",
+   "result": 0.537443,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "53.74%"
+  },
+  {
+   "id": "c9",
+   "fn": "less",
+   "args": {
+    "amount": 10453.7,
+    "minus": 7642.45
+   },
+   "key": "",
+   "result": 2811.25,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "2,811.25"
+  },
+  {
+   "id": "c10",
+   "fn": "less",
+   "args": {
+    "amount": 2830.0,
+    "minus": 2811.25
+   },
+   "key": "",
+   "result": 18.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "18.75"
+  },
+  {
+   "id": "c11",
+   "fn": "dilution",
+   "args": {
+    "pre_shares": 150.6772659,
+    "new_shares": 33.2
+   },
+   "key": "",
+   "result": 0.180555,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "18.06%"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 33.2,
+    "whole": 169.4254778
+   },
+   "key": "",
+   "result": 0.195956,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "19.60%"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 2160,
+    "whole": 2693.84
+   },
+   "key": "",
+   "result": 0.801829,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "80.18%"
+  },
+  {
+   "id": "c14",
+   "fn": "ratio",
+   "args": {
+    "part": 533.84,
+    "whole": 2830.0
+   },
+   "key": "",
+   "result": 0.188636,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "18.86%"
+  },
+  {
+   "id": "c15",
+   "fn": "ratio",
+   "args": {
+    "part": 51436164,
+    "whole": 317624999
+   },
+   "key": "",
+   "result": 0.16194,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.19%"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 51436164,
+    "whole": 1506772659
+   },
+   "key": "",
+   "result": 0.034137,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.41%"
+  },
+  {
+   "id": "c17",
+   "fn": "market_cap",
+   "args": {
+    "shares": 0.07,
+    "price": 14
+   },
+   "key": "",
+   "result": 0.98,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.98"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 129617209,
+    "whole": 1694254778
+   },
+   "key": "",
+   "result": 0.076504,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.65%"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 12,
+    "whole": 150.6772659
+   },
+   "key": "",
+   "result": 0.07964,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.96%"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 12,
+    "whole": 169.4254778
+   },
+   "key": "",
+   "result": 0.070828,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.08%"
+  },
+  {
+   "id": "c21",
+   "fn": "ratio",
+   "args": {
+    "part": 10,
+    "whole": 169.4254778
+   },
+   "key": "",
+   "result": 0.059023,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.90%"
+  },
+  {
+   "id": "c22",
+   "fn": "less",
+   "args": {
+    "amount": 7.96404,
+    "minus": 7.08276
+   },
+   "key": "",
+   "result": 0.88128,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.88"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 2,
+    "whole": 169.4254778
+   },
+   "key": "",
+   "result": 0.011805,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.18"
+  },
+  {
+   "id": "c24",
+   "fn": "less",
+   "args": {
+    "amount": 7.96404,
+    "minus": 5.9023
+   },
+   "key": "",
+   "result": 2.06174,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.06"
+  },
+  {
+   "id": "c25",
+   "fn": "market_cap",
+   "args": {
+    "shares": 2,
+    "price": 151
+   },
+   "key": "",
+   "result": 302.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "302"
+  },
+  {
+   "id": "c26",
+   "fn": "dilution",
+   "args": {
+    "pre_shares": 8939030830,
+    "new_shares": 270000000
+   },
+   "key": "",
+   "result": 0.029319,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.93%"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 593.78,
+    "whole": 893.9
+   },
+   "key": "",
+   "result": 0.664258,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "66.43%"
+  },
+  {
+   "id": "c28",
+   "fn": "ratio",
+   "args": {
+    "part": 593.78,
+    "whole": 920.9
+   },
+   "key": "",
+   "result": 0.644782,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "64.48%"
+  },
+  {
+   "id": "c29",
+   "fn": "less",
+   "args": {
+    "amount": 30187.6,
+    "minus": 469.7
+   },
+   "key": "",
+   "result": 29717.9,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "29,717.9"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 29717.9,
+    "whole": 30187.6
+   },
+   "key": "",
+   "result": 0.984441,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "98.44%"
+  },
+  {
+   "id": "c31",
+   "fn": "less",
+   "args": {
+    "amount": 226432.8,
+    "minus": 196515.2
+   },
+   "key": "",
+   "result": 29917.6,
+   "places": 1,
+   "pct": false,
+   "indian": true,
+   "text": "29,917.6"
+  },
+  {
+   "id": "c32",
+   "fn": "less",
+   "args": {
+    "amount": 30187.6,
+    "minus": 29917.6
+   },
+   "key": "",
+   "result": 270.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "270"
+  },
+  {
+   "id": "c33",
+   "fn": "ratio",
+   "args": {
+    "part": 2217.9,
+    "whole": 30187.6
+   },
+   "key": "",
+   "result": 0.073471,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.35%"
+  },
+  {
+   "id": "c34",
+   "fn": "less",
+   "args": {
+    "amount": 661.84,
+    "minus": 66.18
+   },
+   "key": "",
+   "result": 595.66,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "595.66"
+  },
+  {
+   "id": "c35",
+   "fn": "ratio",
+   "args": {
+    "part": 595.66,
+    "whole": 661.84
+   },
+   "key": "",
+   "result": 0.900006,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "90.00%"
+  },
+  {
+   "id": "c36",
+   "fn": "ratio",
+   "args": {
+    "part": 8.64,
+    "whole": 57.61
+   },
+   "key": "",
+   "result": 0.149974,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.00%"
+  },
+  {
+   "id": "c37",
+   "fn": "ratio",
+   "args": {
+    "part": 485,
+    "whole": 805
+   },
+   "key": "",
+   "result": 0.602484,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "60.25%"
+  },
+  {
+   "id": "c38",
+   "fn": "ratio",
+   "args": {
+    "part": 18.96,
+    "whole": 54.04
+   },
+   "key": "",
+   "result": 0.350851,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "35.09%"
+  },
+  {
+   "id": "c39",
+   "fn": "ratio",
+   "args": {
+    "part": 19,
+    "whole": 0.8
+   },
+   "key": "",
+   "result": 23.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "23.75"
+  },
+  {
+   "id": "c40",
+   "fn": "ratio",
+   "args": {
+    "part": 19,
+    "whole": 35.08
+   },
+   "key": "",
+   "result": 0.541619,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "54.16%"
+  },
+  {
+   "id": "c41",
+   "fn": "ratio",
+   "args": {
+    "part": 6.7,
+    "whole": 35.08
+   },
+   "key": "",
+   "result": 0.190992,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "19.10%"
+  },
+  {
+   "id": "c42",
+   "fn": "ratio",
+   "args": {
+    "part": 17.7,
+    "whole": 44.87
+   },
+   "key": "",
+   "result": 0.394473,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "39.45%"
+  },
+  {
+   "id": "c43",
+   "fn": "ratio",
+   "args": {
+    "part": 50849,
+    "whole": 19
+   },
+   "key": "",
+   "result": 2676.2632,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,676"
+  },
+  {
+   "id": "c44",
+   "fn": "ratio",
+   "args": {
+    "part": 21866,
+    "whole": 214
+   },
+   "key": "",
+   "result": 102.1776,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "102"
+  },
+  {
+   "id": "c45",
+   "fn": "ratio",
+   "args": {
+    "part": 115901,
+    "whole": 133
+   },
+   "key": "",
+   "result": 871.4361,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "871"
+  },
+  {
+   "id": "c46",
+   "fn": "ratio",
+   "args": {
+    "part": 19,
+    "whole": 366
+   },
+   "key": "",
+   "result": 0.051913,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.19%"
+  },
+  {
+   "id": "c47",
+   "fn": "ratio",
+   "args": {
+    "part": 50849,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 0.26959,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "26.96%"
+  },
+  {
+   "id": "c48",
+   "fn": "ratio",
+   "args": {
+    "part": 214,
+    "whole": 366
+   },
+   "key": "",
+   "result": 0.584699,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "58.47%"
+  },
+  {
+   "id": "c49",
+   "fn": "ratio",
+   "args": {
+    "part": 21866,
+    "whole": 188616
+   },
+   "key": "",
+   "result": 0.115929,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.59%"
+  },
+  {
+   "id": "c50",
+   "fn": "ratio",
+   "args": {
+    "part": 80032,
+    "whole": 2997
+   },
+   "key": "",
+   "result": 26.70404,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "26.7"
+  },
+  {
+   "id": "c51",
+   "fn": "ratio",
+   "args": {
+    "part": 108584,
+    "whole": 18348
+   },
+   "key": "",
+   "result": 5.91803,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "5.9"
+  },
+  {
+   "id": "c52",
+   "fn": "ratio",
+   "args": {
+    "part": 12704,
+    "whole": 14452
+   },
+   "key": "",
+   "result": 0.879048,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "87.90%"
+  },
+  {
+   "id": "c53",
+   "fn": "ratio",
+   "args": {
+    "part": 57735,
+    "whole": 115901
+   },
+   "key": "",
+   "result": 0.498141,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "49.81%"
+  },
+  {
+   "id": "c54",
+   "fn": "less",
+   "args": {
+    "amount": 151,
+    "minus": 30
+   },
+   "key": "",
+   "result": 121.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "121"
+  },
+  {
+   "id": "c55",
+   "fn": "less",
+   "args": {
+    "amount": 151,
+    "minus": 20
+   },
+   "key": "",
+   "result": 131.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "131"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A selling shareholder is any shareholder who offers specified securities for sale in a public issue.",
+   "instrument": "ICDR Regulations 2018, Reg 2(1)(bbb)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r2",
+   "rule": "A company cannot make an IPO if it, its promoters, promoter group, directors or selling shareholders are barred from the market by SEBI.",
+   "instrument": "ICDR Regulations 2018, Reg 5(1)(a)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r3",
+   "rule": "The limit on monetary assets in the eligibility test (50% of net tangible assets) does not apply when the IPO is entirely an offer for sale.",
+   "instrument": "ICDR Regulations 2018, Reg 6(1)(a), second proviso",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r4",
+   "rule": "A company that does not meet the Regulation 6(1) tests can make an IPO only by book building with at least 75% of the net offer allotted to qualified institutional buyers, or refund all money.",
+   "instrument": "ICDR Regulations 2018, Reg 6(2)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r5",
+   "rule": "Main Board IPO: only fully paid-up equity shares held by the seller for at least one year before the draft offer document is filed can be offered for sale.",
+   "instrument": "ICDR Regulations 2018, Reg 8",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r6",
+   "rule": "For shares from fully paid-up compulsorily convertible securities, the holding period of both counts; conversion must be finished before the red herring prospectus is filed.",
+   "instrument": "ICDR Regulations 2018, Reg 8, first proviso and Explanation",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r7",
+   "rule": "The one-year holding rule does not apply to government infrastructure companies, or to bonus shares on securities held for a year and issued from free reserves or share premium.",
+   "instrument": "ICDR Regulations 2018, Reg 8, exemptions (a) and (c)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r8",
+   "rule": "The exemption for shares received under a court-approved or tribunal-approved scheme now also covers shares from converted securities received under that scheme.",
+   "instrument": "ICDR Regulations 2018, Reg 8, exemption (b)",
+   "effective": "2025-09-09",
+   "source": "icdr"
+  },
+  {
+   "id": "r9",
+   "rule": "In a Regulation 6(2) IPO, a holder of more than 20% before the issue (with persons acting in concert, fully diluted) can offer at most 50% of its own holding.",
+   "instrument": "ICDR Regulations 2018, Reg 8A(a)",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r10",
+   "rule": "In a Regulation 6(2) IPO, a holder of less than 20% can offer at most 10% of the company's pre-issue shareholding (fully diluted).",
+   "instrument": "ICDR Regulations 2018, Reg 8A(b)",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r11",
+   "rule": "These two limits are measured on the holding at the date of the draft offer document and count the offer for sale and any secondary sale before the issue together.",
+   "instrument": "ICDR Regulations 2018, Reg 8A, Explanation",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r12",
+   "rule": "Main Board IPO: money for general corporate purposes cannot exceed 25% of the amount the company itself raises.",
+   "instrument": "ICDR Regulations 2018, Reg 7(2)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r13",
+   "rule": "General corporate purposes and unidentified acquisitions together cannot exceed 35% of the amount the company raises, and unidentified acquisitions alone 25%; the limits do not apply to a target identified and disclosed in the offer documents.",
+   "instrument": "ICDR Regulations 2018, Reg 7(3)",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r14",
+   "rule": "Promoters need a holding of at least 20% of the capital after the issue; this does not apply to a company with no identifiable promoter.",
+   "instrument": "ICDR Regulations 2018, Reg 14(1)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r15",
+   "rule": "If promoters fall short of the 20%, a non-individual public shareholder with 5% or more after the issue, or a promoter-group entity, can also make up the gap, within the 10% ceiling.",
+   "instrument": "ICDR Regulations 2018, Reg 14(1), proviso as amended",
+   "effective": "2024-05-18",
+   "source": "icdr"
+  },
+  {
+   "id": "r16",
+   "rule": "The minimum promoters' contribution is locked for 18 months from allotment, or three years if most of the proceeds, leaving out the offer for sale, are for capital expenditure; the excess is locked for six months or one year.",
+   "instrument": "ICDR Regulations 2018, Reg 16(1)",
+   "effective": "2021-08-13",
+   "source": "icdr"
+  },
+  {
+   "id": "r17",
+   "rule": "For this lock-in, capital expenditure includes repaying loans that were taken for capital expenditure.",
+   "instrument": "ICDR Regulations 2018, Reg 16(1), Explanation",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r18",
+   "rule": "A monitoring agency is needed when the issue size, leaving out the offer for sale, is above ₹100 crore; banks, public financial institutions and insurers are exempt.",
+   "instrument": "ICDR Regulations 2018, Reg 41(1)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r19",
+   "rule": "The monitoring agency must be a SEBI-registered credit rating agency and must report each quarter until 100% of the proceeds are used, including general corporate purposes.",
+   "instrument": "ICDR Regulations 2018, Reg 41(1) and (2)",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r20",
+   "rule": "The minimum subscription is 90% of the offer, except in an offer for sale.",
+   "instrument": "ICDR Regulations 2018, Reg 45(1)",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r21",
+   "rule": "If the minimum subscription is not received, money must be refunded within four days of the issue closing.",
+   "instrument": "ICDR Regulations 2018, Reg 45(2)",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r22",
+   "rule": "The front cover must show details of the selling shareholders in a table, with their average cost of acquisition and the offer-for-sale details.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A",
+   "effective": "2022-01-14",
+   "source": "icdr"
+  },
+  {
+   "id": "r23",
+   "rule": "Until used, the net proceeds can be kept only as deposits in scheduled commercial banks.",
+   "instrument": "ICDR Regulations 2018, Schedule VI, Part A, Interim use",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r24",
+   "rule": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i)",
+   "effective": "2018-12-31",
+   "source": "icdr"
+  },
+  {
+   "id": "r25",
+   "rule": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(ii) and (iii)",
+   "effective": "2018-12-31",
+   "source": "icdr"
+  },
+  {
+   "id": "r34",
+   "rule": "These changes are measured in rupee value for the fresh issue, and in the number of shares or rupee value, whichever the draft disclosed, for the offer for sale.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, (1)(f)(i) and (ii), words inserted in 2024",
+   "effective": "2024-05-18",
+   "source": "icdr"
+  },
+  {
+   "id": "r36",
+   "rule": "If the objects are changed after listing, promoters or shareholders in control must give an exit offer to those who voted against, where at least 10% of the shareholders who voted dissented and the amount to be used for the original objects is less than 75% of the amount raised (including the amount earmarked for general corporate purposes); not where there is no identifiable promoter or shareholder in control.",
+   "instrument": "ICDR Regulations 2018, Reg 59 and Schedule XX",
+   "effective": "2018-11-10",
+   "source": "icdr"
+  },
+  {
+   "id": "r26",
+   "rule": "SME IPO: the offer for sale cannot exceed 20% of the total issue size.",
+   "instrument": "ICDR Regulations 2018, Reg 230(1)(f)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r27",
+   "rule": "SME IPO: each seller can offer at most 50% of its own pre-issue holding (fully diluted).",
+   "instrument": "ICDR Regulations 2018, Reg 230(1)(g)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r28",
+   "rule": "SME IPO: the money cannot be used to repay loans from promoters, promoter group or related parties.",
+   "instrument": "ICDR Regulations 2018, Reg 230(1)(h)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r35",
+   "rule": "SME IPO: general corporate purposes cannot exceed 15% of the amount the company raises or ₹10 crore, whichever is less.",
+   "instrument": "ICDR Regulations 2018, Reg 230(2)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r37",
+   "rule": "The same exit offer applies to companies listed through an SME IPO.",
+   "instrument": "ICDR Regulations 2018, Reg 281A and Schedule XX",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r29",
+   "rule": "SME IPO: a monitoring agency is needed when the issue size, leaving out the offer for sale, is above ₹50 crore (earlier ₹100 crore).",
+   "instrument": "ICDR Regulations 2018, Reg 262(1)",
+   "effective": "2025-03-08",
+   "source": "icdr"
+  },
+  {
+   "id": "r30",
+   "rule": "Long-term gains above ₹1,25,000 on equity shares that bore securities transaction tax are taxed at 12.5%.",
+   "instrument": "Income-tax Act, 2025, s.198",
+   "effective": "2026-04-01",
+   "source": "ita"
+  },
+  {
+   "id": "r31",
+   "rule": "For long-term equity shares of the kind section 198 covers, unlisted, bought before 1 February 2018 and sold in an IPO's offer for sale, the cost for tax can be raised by the cost inflation index up to 2017-18, within the sale value.",
+   "instrument": "Income-tax Act, 1961, s.55(2)(ac), item (AA), inserted by the Finance (No. 2) Act, 2024; carried into the Income-tax Act, 2025, s.90(8)(b)(iv)(B)",
+   "effective": "2018-04-01",
+   "source": "fa24"
+  },
+  {
+   "id": "r32",
+   "rule": "In a stock-exchange offer for sale of illiquid private listed infrastructure trust units, the cooling-off period is 8 weeks either side.",
+   "instrument": "SEBI circular HO/17/11/17(7)2026-DDHS-POD2/I/24929/2026",
+   "effective": "2026-11-02",
+   "source": "invit"
+  },
+  {
+   "id": "r33",
+   "rule": "The issue rules took effect on the sixtieth day after publication on 11 September 2018; rules never amended since are dated from then.",
+   "instrument": "ICDR Regulations 2018, Reg 1(2)",
+   "effective": "2018-11-10",
+   "source": "icdr18"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A monitoring agency for every issue whatever its size, leaving out the offer for sale; today it starts above ₹100 crore (₹50 crore for SME).",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a2",
+   "change": "The monitoring agency will report directly to the stock exchanges within 45 days of a quarter (60 days for the last quarter; half-yearly for SME companies), with a statement of non-cooperation and a ₹50,000 fine for each instance.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a3",
+   "change": "A separate offer-for-sale framework for SME IPOs, with a one-year holding requirement (none applies today) and specified flexibility for institutional sellers.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a4",
+   "change": "SME IPOs: the ₹10 crore ceiling on general corporate purposes goes; the 15% limit stays.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a5",
+   "change": "SME IPOs: a 90% minimum subscription comes in, and compulsory 100% underwriting goes.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  },
+  {
+   "id": "a6",
+   "change": "SME offer for sale: keep 20% of the issue and 50% of the seller's holding as limits, but not for institutional sellers outside the institutional route, and count secondary sales after the draft towards the limits.",
+   "stage": "consultation paper",
+   "announced": "2026-10-14",
+   "expected": "not announced",
+   "source": "cpsme"
+  },
+  {
+   "id": "a7",
+   "change": "A sub-group will review eligibility, lock-in, allotment, disclosure and pricing in Chapters II, IIA, IV, V and VI of the issue rules; no change is proposed yet.",
+   "stage": "review started, no proposal yet",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pmac"
+  },
+  {
+   "id": "a8",
+   "change": "The choice between the SME platform and the Main Board will rest on post-issue market value instead of paid-up capital. The revised SME framework takes effect on notification, with a 90-day transition in which issuers may opt for either framework.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How can a reader find how much of an IPO is new shares and how much is a sale by holders?",
+   "bank_ids": [
+    "DEA-04"
+   ]
+  },
+  {
+   "q": "Does the company get any of the money from an offer for sale?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does a promoter's stake fall when the promoter has not sold a share?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is an offer for sale a sign that insiders are leaving?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who can sell shares in an IPO, and is there a limit?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why is there a 90% minimum for a fresh issue and none for an offer for sale?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who pays the expenses of an IPO that has both parts?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a company change what it does with IPO money after listing?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is an offer for sale in an IPO the same as an OFS on the stock exchange?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is a seller in an IPO taxed?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is IPO dilution calculated, and which share count is used?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/sectors/financial-services/capital-markets",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/tools/annual-reports-presentations",
+   "/learn/tools/p-e-eps-peg-calculator",
+   "/learn/economy/valuing-a-pre-revenue-startup"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "is an allotment of newly created shares by the company"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "the split can be read from seven places"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By what the offer contains"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Dilution = new shares ÷ (shares before + new shares)"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "allows only fully paid-up shares to be offered for sale"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What SEBI has announced, and what it would change"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Section 197 taxes other long-term gains at 12.5%"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Jio Platforms, October 2026: a promoter diluted without selling"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Seven years of the split"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Misreadings of the split"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Monitoring agency reports"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Current issues are listed on the"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "India sells more existing shares than its peers"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 25,
+  "calcs_recomputed": 55,
+  "findings": 14,
+  "fixed": 14,
+  "notes": 13,
+  "notes_open": []
+ },
+ "refresh": {
+  "rule": "Re-read the ICDR consolidated text and SEBI's board releases each quarter, and Table 3.1 of SEBI's annual report when published; move the 22 December 2026 decisions to the rules once notified; check for a final order on Synoptics Technologies.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations (consolidated text)",
+   "SEBI board meeting press releases",
+   "Notification of the December 2026 SME and monitoring agency decisions",
+   "SEBI Annual Report, Table 3.1",
+   "SEBI enforcement orders: Synoptics Technologies",
+   "Income-tax Act, 2025: notification under section 198(5)"
+  ]
+ },
+ "glossary": {
+  "Average cost of acquisition": "What a selling shareholder paid for each share on average, printed in the offer document, on the cover for at least the largest sellers.",
+  "Dilution": "The fall in an existing holder’s percentage when new shares are created: new shares divided by the total after the issue.",
+  "Fresh issue": "New shares created and allotted by the company, which receives the money.",
+  "Fully diluted": "A share count that includes shares that would arise from options and convertible securities.",
+  "General corporate purposes": "Money raised without a specific stated use, capped at 25% of what the company raises on the Main Board.",
+  "Monitoring agency": "A SEBI-registered credit rating agency that reports how fresh-issue money is spent.",
+  "Net proceeds": "The fresh issue less the company’s share of the issue expenses.",
+  "Objects of the issue": "The section of an offer document that states what the company will do with the net proceeds.",
+  "Offer for sale in an IPO": "Existing holders sell their shares in the public issue and receive the money.",
+  "Paid-up capital": "Shares that exist and are fully paid; the base used for dilution in this document.",
+  "Securities premium": "The account holding the part of an issue price above the share’s face value; only a fresh issue adds to it.",
+  "Selling shareholder": "Any shareholder who offers securities for sale in a public issue."
+ }
+}
