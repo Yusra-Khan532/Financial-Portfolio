@@ -242,3 +242,34 @@ def test_h_a_shared_time_or_measure_word_is_not_a_shared_subject(on):
     got = explain.compose(Q_GDPNOW, GDPNOW[:3] + [snapshot])
     assert "Atlanta Electricals" not in "\n".join(got["lines"])
     assert explain.off_subject(snapshot, "Which heavy electrical equipment companies make transformers?", "") is False
+
+
+CAD = ["From FinLit Learn:",
+       "- **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. How was it financed? By FDI and other inflows; "
+       "reserves rose $74.9 bn. (FinLit Learn: Current account › Questions people ask › What is India's current account deficit? · 24 Dec 2026, "
+       "finlitventures.com/learn/economy/current-account#faq)",
+       "- A deficit near 2% of GDP has usually been financed without strain. (FinLit Learn: Current account › How to read it · 24 Dec 2026, "
+       "finlitventures.com/learn/economy/current-account#read)",
+       "- India's current account deficit was $19.2 bn, 2.0% of GDP, in Jul–Sep 2026; reserves rose $74.9 bn on a balance-of-payments basis. "
+       "(FinLit Learn: Current account › At a glance · 24 Dec 2026, finlitventures.com/learn/economy/current-account#glance)"]
+
+
+def test_i_a_context_line_repeating_only_the_leads_figures_is_left_out(on):
+    got = explain.compose("What is India's current account deficit as a share of GDP?", CAD)
+    assert "At a glance" not in "\n".join(got["lines"])
+    assert got["parts"]["context"] == []
+    assert explain.repeats_lead(CAD[2], CAD[1]) is False          # one of the lead's figures, read in plain words: a meaning, not a repeat
+    assert got["parts"]["meaning"] and "financed without strain" in got["parts"]["meaning"][0]
+    assert explain.repeats_lead("- What a deficit means. (FinLit Learn: Current account › What it is · 24 Dec 2026, x#what)", CAD[1]) is False
+
+
+GLANCE = ("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. 10-year "
+          "G-sec 7.34% 4 Dec · FBIL Repo rate 6.00% From 4 Dec 91-day T-bill 6.11% 4 Dec · Call money 5.69% Weighted average (FinLit Learn: "
+          "Interest rates and bond yields › At a glance · 24 Dec 2026, finlitventures.com/learn/economy/interest-rates-and-bond-yields#glance)")
+
+
+def test_j_a_glance_strip_run_together_is_left_off_at_the_sentence():
+    got = explain.strip_glance(GLANCE)
+    assert got.startswith("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. (FinLit Learn:")
+    assert "G-sec" not in got and "·" not in got.split("(FinLit Learn")[0]
+    assert explain.strip_glance(GLANCE.replace("#glance", "#hist")) == GLANCE.replace("#glance", "#hist")     # only a glance piece
