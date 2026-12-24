@@ -1,0 +1,2477 @@
+{
+ "schema": 1,
+ "doc_id": "K039",
+ "path": "/learn/knowledge/mutual-funds/mutual-funds-introduction",
+ "title": "Mutual Funds: Complete Introduction",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What a mutual fund is in Indian law, who does what in its trust structure, how an investor's money moves from application to NAV, and the 2026 rules that govern it.",
+ "as_of": "2026-12-22",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A mutual fund in India is a SEBI-registered trust that pools money into schemes run by an asset management company, under the SEBI (Mutual Funds) Regulations, 2026 in force since 1 April 2026, with equity scheme expenses capped at 2.10% on the first ₹500 crore.",
+   "body_html": "<p>A mutual fund collects money from many investors into a scheme, invests it in securities under a stated policy, and gives each investor units. A unit is the investor's interest in the scheme: one undivided share of everything the scheme owns. Its price, the net asset value (NAV), is worked out every business day by dividing the scheme's net assets by the units outstanding, so every investor in the same plan gains or loses in the same proportion.</p><p>The legal shape is fixed by law and is the core of this document. A sponsor sets up the fund as a trust through a registered deed. A trustee company holds the scheme property for unit holders and supervises. An asset management company (AMC), appointed by the trustee with SEBI's approval, runs the money. A custodian keeps the securities, and a registrar and transfer agent runs the unit register, as FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">intermediaries page</a> explains. No single party both decides the investments and holds the assets.</p><p>The SEBI (Mutual Funds) Regulations, 2026 replaced the 1996 Regulations on 1 April 2026, and a new Master Circular of 20 March 2026 carries the operating detail. Expense ceilings now sit in Regulations 66 and 67 as a Base Expense Ratio: an open-ended equity scheme may charge up to 2.10% of daily net assets on its first ₹500 crore, and index funds and ETFs up to 0.90%, with brokerage and statutory levies counted separately.</p><p>The industry began with the Unit Trust of India in 1963. AMFI's history page records assets crossing ₹10 trillion in May 2014, ₹20 trillion in August 2017 and ₹30 trillion in November 2020, and folios, the count of investor accounts, rising from 11.70 crore in November 2021 to 28.96 crore in AMFI data as on 30 Nov 2026. The monthly series is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>. Three dated episodes show where the structure was tested: the US-64 freeze of 2001, the Franklin Templeton wind-up of 2020 and the front running of Axis Mutual Fund orders, which SEBI's final order of 24 July 2026 punished. Tax is not covered here; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> holds it.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "SEBI's 2026 Regulations define a unit as one undivided share in a scheme's assets, require a mutual fund to be a trust, and call a scheme equity oriented when at least 65% of its net assets are in equity.",
+   "body_html": "<p>In Indian law a mutual fund is a trust. Regulation 9 of the SEBI (Mutual Funds) Regulations, 2026 says the fund is constituted under an instrument of trust: a deed registered under the Registration Act, 1908 and executed by the sponsor in favour of the trustee. The fund then offers one or more schemes. Each scheme is a separate pool with its own objective, its own portfolio and its own NAV, and a scheme may have plans and options that differ only in charges and in how gains are paid out.</p><p>Four defined terms carry the rest of the subject. A <b>sponsor</b> is the person who, alone or with another body corporate, establishes the mutual fund. <b>Trustees</b> means the trustee company that holds the fund's property in trust for the unit holders. A <b>unit</b> is the interest of unit holders in a scheme, one undivided share in its assets. A <b>custodian</b> is an entity registered under the SEBI (Custodian) Regulations, 1996 to keep securities safe. The regulations also define a close-ended scheme as one whose maturity is specified, which is how open-ended and close-ended schemes are told apart.</p><p>How does a fund differ from buying shares directly? A person who buys a share owns that share and carries all of its outcome. A fund investor owns units of a pool, and the AMC chooses the holdings inside limits set by SEBI. Those limits force spread: a scheme may put no more than 10% of its NAV in the equity of one company, except index, sector and thematic funds, and a mutual fund across all its schemes may hold no more than 10% of any company's paid-up capital. The investor also pays a disclosed annual expense ratio, and gets daily pricing, a monthly consolidated statement and a right to redeem at NAV, less any exit load, in an open-ended scheme.</p><p>The rulebook is new; the industry is not. The SEBI (Mutual Funds) Regulations, 1996 governed Indian mutual funds for nearly three decades. SEBI's board approved their replacement on 17 December 2025, and the 2026 Regulations took over on 1 April 2026. </p><p>The industry is much older. According to AMFI's history page, Parliament set up the Unit Trust of India in 1963 and its first scheme, Unit Scheme 1964, followed. SBI Mutual Fund in June 1987 was the first fund outside UTI, then LIC in June 1989 and GIC in December 1990. SEBI was established in April 1992, its first mutual fund regulations came in 1993, and Kothari Pioneer, registered in July 1993, was the first private sector fund; the 1993 Regulations gave way to the 1996 Regulations. AMFI's page still calls the 1996 Regulations current, which is out of date since 1 April 2026. The oldest lesson in today's rules comes from US-64, which offered set repurchase prices rather than NAV and was frozen in 2001; the cases section tells that story.</p><p>Who runs the money is a business question as well as a legal one. How fund houses earn fees, and the size and market share of listed AMCs, are on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management company page</a>. The scheme categories SEBI permits are on the <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>, which keeps the full category rule table.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "An investor rupee reaches a scheme only when the application and the money are both in by the 3:00 pm cut-off; units are allotted within 5 working days, and redemption money must reach the investor within 3 working days.",
+   "body_html": "<h3>Step 1: the parties are put in place</h3><p>The sponsor executes the trust deed and contributes at least 40% of the AMC's net worth; anyone holding 40% or more of an AMC's net worth is treated as a sponsor. The trustee company, with SEBI's prior approval, appoints the AMC and signs an investment management agreement with it. Trustees then appoint a custodian and tell SEBI within fifteen calendar days. Before any scheme opens, the AMC must appoint a registrar and share transfer agent registered with SEBI and a compliance officer. What a registrar does is set out on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">page on depositories, clearing houses and other intermediaries</a>.</p><h3>Step 2: a scheme is filed and launched</h3><p>The offer document has two parts: the Scheme Information Document (SID), specific to one scheme, and the Statement of Additional Information (SAI), common to the fund. SEBI may give observations within 21 working days of filing, and the scheme opens after trustee approval and SEBI's final observations. Every physical application form must come with a Key Information Memorandum. The costs of a new fund offer up to allotment fall on the AMC, the trustees or the sponsor, never on the scheme. The documents themselves are explained in <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a>.</p><h3>Step 3: the investor applies and pays</h3><p>Payment must come from the investor's own bank account under para 17.4 of the Master Circular. A distributor may help with the application; how distributors are paid through trail commission is on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/financial-products-distributor\">financial products distributor page</a>. For every scheme other than liquid and overnight funds, the NAV that applies is the closing NAV of the day on which the money is available to the scheme, whatever the size of the application, and the cut-off for credit of funds is 3:00 pm. NAV is given only when both the application and the money are in before the cut-off, and the money may not come from any credit facility. For schemes other than liquid and overnight funds, only a future NAV is applied, so no one can purchase units at a price already known. Liquid and overnight funds work differently: an application with funds credited by 1:30 p.m. gets the closing NAV of the day before the day of receipt.</p><h3>Step 4: units are allotted and recorded</h3><p>Units must be allotted, in a statement of account or in demat form, within 5 working days of the application or of the close of a new fund offer, and refunds also within 5 working days, failing which the AMC pays interest at 15% a year. Each investor with a transaction gets a consolidated account statement for each calendar month, matched across fund houses by PAN, and the statement shows the distribution commission paid. Account opening, KYC and nomination are covered in <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">Mutual Fund KYC, Nomination and Account Operations</a>.</p><h3>Step 5: the AMC invests, the custodian holds</h3><p>The AMC buys securities for the scheme within the scheme's stated policy and SEBI's prudential limits. Equity and debt investments are only in listed or to-be-listed securities, with narrow exceptions for government securities, money market instruments other than commercial paper and specified unlisted debentures. Trades routed through a broker that is an associate of the sponsor may not exceed, on average, five percent of the fund's total securities transactions in any block of three months. The securities sit with the custodian, and the trustees remain accountable for the scheme's property.</p><h3>Step 6: NAV is struck every day</h3><p>After the market closes the AMC values each holding at fair value, adds current assets, subtracts liabilities and provisions, and divides by units outstanding. Most schemes must declare NAV by 11 PM on the same day; schemes with exchange-traded commodity exposure by 9 AM on T+1, and fund of funds and schemes with at least 80% overseas by 10 AM on T+1. NAV is struck for every calendar day for liquid and overnight funds and for every business day for the rest.</p><h3>Step 7: the investor redeems</h3><p>A redemption request in by 3:00 p.m. on a business day gets that day's NAV; later, or on a holiday, it gets the next business day's NAV. The AMC pays the NAV less any exit load. The load cannot exceed 3% of NAV in an open-ended scheme, and it goes back into the scheme, not to the AMC. Money must reach the investor within 3 working days, or 5 working days where at least 80% of the scheme is overseas, and income distributions within 7 working days, with 15% a year interest on any delay borne by the AMC. Load and settlement rules in more detail are in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Schemes are classified by structure (open-ended or close-ended), by asset (equity oriented means at least 65% in equity), by plan (direct or regular) and by regime, from standard funds to MF Lite passive funds and Specialized Investment Funds with a ₹10 lakh minimum.",
+   "body_html": "<h3>By structure</h3><p>An open-ended scheme issues and redeems units every business day at NAV, so its size changes with flows. A close-ended scheme has a stated maturity; the expense ceiling for a close-ended equity scheme is 1.00% of daily net assets and 0.80% for other close-ended schemes. Trustees may redeem close-ended units early only with unit holder consent.</p><h3>By what the scheme holds</h3><p>SEBI's regulations define an equity oriented scheme as one, other than an index fund or ETF, with at least 65% of net assets in equity and equity related instruments. Debt schemes hold bonds and money market paper; liquid funds must keep at least 20% of net assets in liquid assets such as cash, government securities, treasury bills and repo on government securities, and most other open-ended debt schemes at least 10%. Hybrid schemes mix the two. Index funds and ETFs track an index and carry a lower expense ceiling of 0.90%. A fund of funds invests in other schemes, and its ceiling includes the weighted cost of what it holds: 0.90% when it holds liquid, index or ETF schemes, 2.10% when at least 65% is in equity oriented schemes, and 1.85% otherwise.</p><p>SEBI's own scheme categories, with the rule for each, are on FinLit's <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories page</a>; the knowledge document <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">Mutual Fund Categories in India</a> explains them one by one. Separate documents cover <a href=\"/learn/knowledge/mutual-funds/index-funds\">index funds</a>, <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">ETFs</a>, <a href=\"/learn/knowledge/mutual-funds/fund-of-funds\">fund of funds</a> and <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt funds</a>.</p><h3>By plan and option</h3><p>Each scheme offers a direct plan and a regular plan over the same portfolio. The regular plan carries distribution commission, which the monthly account statement shows, and the direct plan's expenses, head by head, may not exceed the regular plan's. <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> sets out the difference. Each plan then has options, growth and IDCW, which differ in whether gains are paid out; see <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth vs IDCW Options</a>.</p><h3>By regime: MF Lite and Specialized Investment Funds</h3><p>Mutual Fund Lite is a lighter regime under Chapter X of the 2026 Regulations, open only to passive schemes. Its first phase allows funds on domestic equity indices with collective AUM of ₹5,000 crore and above, debt passive funds (target maturity and constant duration) on government security, treasury bill and state loan indices that cross the same ₹5,000 crore threshold, gold and silver ETFs, certain overseas ETFs and single-index fund of funds. An MF Lite AMC needs a net worth of at least ₹35 crore under Route 1, far below the ₹50 crore floor for a full AMC.</p><p>A Specialized Investment Fund (SIF) sits between a mutual fund and a portfolio manager. It may not accept less than ₹10 lakh from any investor other than an accredited investor. A fund may launch one under Route 1 if it has run for at least 3 years with average AUM of ₹10,000 crore or more over the preceding 3 years, and an SIF must use a brand and website separate from the mutual fund. Its strategies include an equity long-short fund with at least 80% in equity and up to 25% unhedged short exposure through derivatives. Since 5 November 2026 an SIF's AMC may itself determine and record whether an investor is accredited, as an optional route beside accreditation agencies. Since 21 July 2026 anyone selling SIFs needs the NISM Series-V-D certification, which also covers ordinary mutual funds; the older derivatives certification requirement stopped applying after 21 September 2026.</p><h3>What a mutual fund is not: PMS and AIF</h3><p>A portfolio manager may not take less than ₹50 lakh from a client, except an accredited investor, and runs each client's money in a separate account, in a manner that the regulations say does not partake of the character of a mutual fund. An alternative investment fund takes at least ₹1 crore from an investor, again except an accredited investor. A mutual fund instead pools all its investors into one scheme. The full comparison of cost, minimums and transparency across these products is in <a href=\"/learn/knowledge/alternative-investments/portfolio-management-services\">Portfolio Management Services and the MF-SIF-PMS-AIF Ladder</a>.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "NAV is net assets divided by units outstanding: a scheme with ₹10,25,50,000 of assets, ₹25,50,000 of liabilities and 80,00,000 units has a NAV of ₹12.50, so ₹50,000 buys 4,000 units.",
+   "body_html": "<h3>NAV</h3><p>Para 9.1.2 of the Master Circular sets the formula: NAV equals the market or fair value of the scheme's investments, plus current assets, less current liabilities and provisions, divided by the number of units outstanding on the valuation date. NAV is rounded to four decimals for index funds and debt oriented schemes and to two decimals for the rest. If a failure to record transactions moves NAV by more than 1%, the difference is paid to investors by the scheme, or to the scheme by the AMC.</p><p>Worked example (illustrative; the scheme is an assumption). A hypothetical scheme holds investments and current assets worth ₹10,25,50,000 and owes ₹25,50,000. It has 80,00,000 units outstanding. Net assets are the first figure less the second, and dividing by the units gives a NAV of ₹12.50. An investment of ₹50,000 at that NAV buys 4,000 units. Every unit holder owns the same share of each holding, whatever day they came in.</p><h3>Sale and repurchase price</h3><p>The sale price is the applicable NAV, since no mutual fund scheme may charge an entry load. The repurchase price is the applicable NAV multiplied by one minus the exit load, if any. With an assumed 1% exit load, a NAV of ₹12.50 gives a repurchase price of ₹12.375 a unit. If the investor in the example above redeems all 4,000 units at an unchanged NAV, the payout is ₹49,500, and the load withheld stays in the scheme for the investors who remain. Load structures by scheme type are in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>Total expense ratio and the Base Expense Ratio</h3><p>Regulation 67 builds the total expense ratio (TER) from four parts: expenses within the Base Expense Ratio limit, permitted brokerage, transaction cost and statutory levies including GST. Nothing else may be charged to the scheme except an exit load. Brokerage may be added on top of the base limit only up to 0.06 per cent of trade value in the cash market and 0.02 per cent in derivatives. TER is disclosed every day, scheme by scheme, on AMC and AMFI websites. The Base Expense Ratio for open-ended schemes falls in slabs as a scheme grows:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Daily net assets slab</th><th>Equity oriented</th><th>Other schemes</th></tr></thead><tbody><tr><td>First ₹500 crore</td><td>2.10%</td><td>1.85%</td></tr><tr><td>Next ₹250 crore</td><td>1.90%</td><td>1.65%</td></tr><tr><td>Next ₹1,250 crore</td><td>1.60%</td><td>1.40%</td></tr><tr><td>Next ₹3,000 crore</td><td>1.50%</td><td>1.25%</td></tr><tr><td>Next ₹5,000 crore</td><td>1.40%</td><td>1.15%</td></tr><tr><td>Next ₹40,000 crore</td><td>less 0.05% for each ₹5,000 crore</td><td>less 0.05% for each ₹5,000 crore</td></tr><tr><td>Balance</td><td>0.95%</td><td>0.70%</td></tr></tbody></table></div><p>The slabs apply in layers, like income tax brackets: a larger scheme pays the top rate only on its first slab. Why a cap matters shows up over time. Worked example (illustrative, FinLit's calculation): ₹1,00,000 earning an assumed 12% a year before costs for 10 years grows to ₹2,86,511 if 0.90% a year is taken off the return, the index fund ceiling, and to ₹2,57,026 if 2.10% is taken off, the first-slab equity ceiling. The gap is ₹29,485, on the same gross return. The 12% rate is an assumption for the example, not a forecast. How NAV, AUM and expense ratios fit together is the subject of <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>.</p><h3>Growth of the industry</h3><p>Growth over any period is read as the compound annual growth rate: the end value divided by the start value, raised to one over the number of years, less one. AMFI's history page gives industry assets of ₹16.50 trillion on 30 November 2016 and the level in AMFI data as on 30 Nov 2026; FinLit's calculation from those two AMFI figures gives a compound growth rate of 18.3% a year over the ten years. The end-of-month level itself, with the monthly assets, SIP and net inflow series, is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>. On the same AMFI page, folios grew from 11.70 crore in November 2021 to 28.96 crore, a compound rate of 19.9% a year over five years. A folio is an investor account with one fund house, so folio counts measure accounts rather than people.</p><h3>Risk and investor-spread measures</h3><p>The riskometer grades every scheme on six levels, from Low to Very High, is re-evaluated monthly and is disclosed within 10 calendar days of month end; <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> explains how it is scored. Each open-ended scheme must keep at least 20 investors, and one that does not is wound up. No single investor may hold more than 25% of the corpus, tested on the quarterly average of daily holdings. Return measures such as CAGR, XIRR and rolling returns are covered in <a href=\"/learn/knowledge/mutual-funds/cagr-vs-xirr-for-funds\">CAGR vs XIRR for Funds</a> and <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling Returns vs Point-to-Point Returns</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "The SEBI (Mutual Funds) Regulations, 2026, notified on 15 January 2026 and in force from 1 April 2026, replaced the 1996 Regulations; with the Master Circular of 20 March 2026 they set a 40% sponsor stake, two-thirds independent trustees and slab-wise expense caps.",
+   "body_html": "<h3>The two instruments</h3><p>Two texts now govern every Indian mutual fund. The first is the SEBI (Mutual Funds) Regulations, 2026, published in the Gazette on 15 January 2026 and in force from 1 April 2026. They were amended on 7 July 2026 and again on 10 October 2026. SEBI's board approved them on 17 December 2025 after a consultation paper dated 28 October 2025 and a reference to the Mutual Fund Advisory Committee in November 2025. The rewrite cut the text from 162 pages to 88 pages and from about 67,000 words to 31,000. The 1996 Regulations stand repealed, except that infrastructure debt fund schemes launched under them run on under the old text until they are wound up.</p><p>The second is the Master Circular for Mutual Funds dated 20 March 2026, which came into force on 1 April 2026, replaced the Master Circular of 27 June 2024 and absorbs every circular issued up to 20 March 2026. Where this document cites a para, such as the cut-off rules in para 9.4 or the redemption timelines in para 15.3, it is a para of this Master Circular.</p><h3>Who may run a fund</h3><p>Regulation 5 gives a sponsor two routes. Under Route 1 the sponsor must have been in financial services for at least five years, made a net profit in each of the last five years with an average of at least ₹10 crore, and kept a positive net worth; the AMC's net worth must stay at ₹50 crore or more at all times. Route 2 opens the door to newer sponsors, including a pooled investment vehicle such as a private equity fund: the AMC needs ₹150 crore of net worth at registration, infused by the sponsor, kept at ₹100 crore or more, and its key personnel need combined experience of at least thirty years. Under both routes the sponsor contributes at least 40% of the AMC's net worth. Regulation 6 bars a sponsor, its associates or any 10% shareholder from holding ten percent or more of, or a board seat at, the AMC or trustee company of any other mutual fund.</p><h3>Checks inside the structure</h3><p>At least two-thirds of the trustee company's board, and its chair, must be independent of the sponsor, the AMC and the trustee company; a trustee may not be an officer of the AMC or a trustee of another fund. Trustees send SEBI a half-yearly report and a certificate that there has been no self-dealing or front running by trustees, AMC directors or key staff. At least half of the AMC's board must be unconnected to the sponsor and trustees, and an AMC may never act as a trustee. A change in control of the AMC needs trustee and SEBI approval, notice to unit holders and an option to leave at NAV with no exit load; the same exit option applies to any change in a scheme's fundamental attributes, fees or expenses. Unit holders with seventy-five per cent support can end the AMC's appointment.</p><p>Regulation 22 lists the AMC's duties: a registrar, a compliance officer, the five percent cap on associate brokers, an institutional mechanism against market abuse with the CEO and Chief Compliance Officer accountable, a Unit Holder Protection Committee, and liability, with the sponsor, to compensate investors hurt by wrong valuation. AMCs must also put a minimum share of AUM into their own schemes, from 0.03% for Low-risk schemes to 0.13% for Very High.</p><h3>Expenses, under Regulations 66 and 67</h3><p>The 2026 Regulations reset expense limits as a Base Expense Ratio that excludes statutory levies. The board's December 2025 decision moved the index fund and ETF cap from 1.00% including levies to 0.90% excluding them, the first-slab equity rate from 2.25% to 2.10%, and the close-ended equity cap from 1.25% to 1.00%. Cash market brokerage, capped earlier at 12 bps including levies, became 6 bps excluding them, and derivatives brokerage went from 5 bps to 2 bps. The extra 5 bps once allowed to schemes with exit loads was removed. Within these limits AMCs set aside 0.02% of daily net assets for investor education.</p><h3>Investor protection rules</h3><p>AMCs must resolve complaints within twenty-one calendar days, disclose complaints monthly by the 7th, link SEBI's SCORES system and follow an Investor Charter. A fund may restrict redemptions only in a systemic crisis such as market-wide illiquidity, for no more than 10 working days in any 90 calendar days, with AMC and trustee board approval, and requests up to ₹2 lakh can never be restricted. A scheme may separate a defaulted or downgraded debt holding into a segregated portfolio, under circulars of 28 December 2018 and 7 November 2019 that the Master Circular now carries. Liquid funds charge an exit load to investors who leave within 7 calendar days, and open-ended debt schemes apply swing pricing on net outflows, so investors who leave bear more of the cost of selling. Borrowing is allowed only for temporary liquidity, up to 20% of net assets for up to six months.</p><p>Intraday borrowing has its own rule. Regulation 42(2) was substituted with effect from 7 July 2026 to allow it; SEBI's circular of 10 July 2026 dates the Gazette amendment 3 July 2026, so the two texts give different dates for the same change. The circular, in force from 1 September 2026, sets the conditions and replaces clause 5.9.1 of the Master Circular and a circular of 25 March 2026. A fund may borrow within the day to make unit holder payouts, pay for scheme investments, meet mark-to-market and foreign exchange settlements, or repay existing borrowings. The amount is limited to money the scheme is sure to receive that day, plus same-day receivables such as maturing bonds, and anything beyond that only for payouts to unit holders. The loan must be repaid by the end of the day, and its cost, and any loss if expected money arrives late, falls on the AMC, not on the scheme.</p><h3>Circulars of the last six months now in force</h3><p>Three recent circulars and one AMFI standard change how funds operate. From 15 December 2026 AMCs disclose executive pay in a new form within one month of each financial year end: the combined pay of the CEO, CIO and COO, of the top ten earners, the number of staff paid one crore two lakh rupees or more, and the ratio of CEO pay to median pay, with fund manager pay given to a unit holder on request. From 5 November 2026 the AMC of a Specialized Investment Fund may decide an investor's accredited status itself. From 21 July 2026 SIF distributors need the NISM Series-V-D certification. A fourth change, announced in SEBI's press release of 17 July 2026, eases claims after a unit holder dies: AMFI has amended its standards so that, where the deceased's recorded address does not match, the AMC may rely on the latest address backed by documents, and where the name or signature does not match, the AMC may follow a framework like the one SEBI set for registrars, under which a name mismatch can be resolved with self-certified documents such as Aadhaar or a passport. <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">Mutual Fund KYC, Nomination and Account Operations</a> covers nomination and transmission in full.</p><h3>Changes announced, not yet in force</h3><p>Ten changes are announced and listed in the table below. The SEBI (Portfolio Managers) Regulations, 2026, notified in the Gazette on 8 October 2026, take effect on 1 April 2027 and keep both the ₹50 lakh per-client minimum and the waiver of it for accredited investors that the 2020 Regulations already carry. The same Regulations notify PRIM in Chapter VI: a portfolio manager route that may invest clients' money only in direct plans of mutual funds, including index funds, ETFs and SIFs, with a minimum of ₹25 lakh a client under Regulation 33. The board approved a fee cap of 1% of AUM and a 25% cap on schemes of affiliated AMCs on 24 September 2026; those are not in the Regulations, which leave fees and associate limits to SEBI, and still await a circular. From 1 April 2027 mutual fund schemes may settle the money side of their cash market trades net at scheme level, while securities still settle gross; this would cut the number of fund transfers a scheme makes each day. From 8 April 2027 fund advertisements fall under the Common Advertisement Code, notified as Chapter IIID of the SEBI (Intermediaries) Regulations: the Second Amendment Regulations notified on 10 October 2026 point Regulation 28 to it, and the Fifth Schedule of the 2026 Regulations, which holds today's standard warning, is omitted. SEBI's circular of 18 December 2026 adds, for the same date, set disclaimers in a minimum font size of 10, reporting of every advertisement to AMFI within three working days of issue, prior AMFI approval for advertisements with celebrities, and AMFI comments within four working days; for AMCs it applies on top of Chapter 14 of the Master Circular. SEBI's board decided on 22 December 2026 that custodians must use a SEBI-registered vault manager for the gold and silver of ETF schemes, and that an AMC association representative such as AMFI's chief executive may sit on the board of a limited purpose clearing corporation; neither has a notified date. A consultation paper of 20 May 2026 proposed allowing payments from third parties such as employers through payroll deduction; comments closed on 10 June 2026 and no final circular was found. A consultation paper of 24 March 2026 proposed gift cards and gift prepaid instruments for buying units, where today e-wallet and cash subscriptions are capped at ₹50,000 per fund each financial year; comments closed on 14 April 2026. One of 5 February 2026 proposed standing instructions for SWP and STP on units held in demat form, which now need a separate instruction for every withdrawal or transfer; comments closed on 26 February 2026. FinLit has not found a final circular for either.</p><h3>Tax</h3><p>This document does not cover tax. How mutual fund units are taxed is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>, and capital gains, dividends and losses across all investments under the 2025 Act are in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">Taxing Your Investments in India</a>.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "In the United States the Investment Company Act of 1940 lets a fund be a company whose board may be at most 60% interested persons; India requires a trust whose trustee board is at least two-thirds independent, and caps borrowing at 20% of net assets.",
+   "body_html": "<h3>The United States: the Investment Company Act of 1940</h3><p>FinLit read the US Government Publishing Office's compilation of the Investment Company Act of 1940, as amended through 9 December 2026; the compilation itself notes that it is not the official version of the statute. The Act calls a fund that issues redeemable securities an open-end company, which is what India calls an open-ended scheme. It does not fix a single diversification limit. Instead it sorts funds into diversified and non-diversified companies: a diversified company keeps at least 75% of its total assets in cash, government securities, other investment companies and other securities, holding no more than 5% of its total assets in any one issuer and no more than 10% of that issuer's voting securities within that 75%. A fund that does not meet the test is simply non-diversified.</p><h3>How India compares, rule by rule</h3><p><b>Legal form and oversight.</b> The US Act regulates investment companies, and its oversight sits with the fund's board: no more than 60% of directors may be interested persons. India requires a trust. Its trustee company, at least two-thirds independent with an independent chair, holds the scheme property and supervises a separate AMC, which may never act as trustee.</p><p><b>Custody.</b> A US fund keeps its securities with a qualified bank, a member of a national securities exchange, or itself under SEC rules. In India the trustees appoint a SEBI-registered custodian, and a custodian controlled by the sponsor may act only if the sponsor has a net worth of at least twenty thousand crore rupees and other conditions are met.</p><p><b>Spread of holdings.</b> India sets the limit for every scheme: no more than 10% of NAV in one company's equity, except index, sector and thematic funds, and no more than 10% of any company's paid-up capital across the fund. The US test applies only to funds that choose to be diversified and leaves a quarter of assets outside it.</p><p><b>Borrowing.</b> A US open-end fund may borrow only from a bank, and only while asset coverage of at least 300% holds, restoring it within three days if it slips. An Indian fund may borrow only for temporary liquidity needs, up to 20% of net assets and for no more than six months, plus intraday borrowing on the conditions of the July 2026 circular.</p><p><b>Redemption.</b> A US fund may not suspend redemption or delay payment beyond seven days after a request, except while the New York Stock Exchange is closed or restricted, in an emergency or by SEC order. An Indian fund must pay within 3 working days, or 5 for overseas-heavy schemes, and may restrict redemptions only in a systemic crisis, for at most 10 working days in any 90 calendar days, never for requests up to ₹2 lakh.</p><h3>What FinLit has not verified</h3><p>The EU UCITS Directive on EUR-Lex, IOSCO's reports and the US SEC's own summary page all refused access when this document was checked on 24 December 2026, and the Investment Company Institute's fact book did too. So this edition gives no European comparison, no international standard and no world fund-asset total. Inside India's own rules, a scheme with at least 80% overseas declares NAV by 10 AM on T+1 and has 5 working days to pay redemptions; how Indian investors reach overseas funds is covered in <a href=\"/learn/knowledge/mutual-funds/international-mutual-funds\">International Mutual Funds</a>.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Four dated episodes tested the structure: US-64's six-month freeze in 2001, RBI's ₹20,000 crore special repo in 2008, the Franklin Templeton wind-up of six schemes in 2020 and SEBI's 2026 front-running order covering 21 noticees.",
+   "body_html": "<h3>US-64 and the split of UTI, July 2001</h3><p><b>What happened.</b> Unit Scheme 1964, US-64, was UTI's first scheme. It first ran into trouble in December 1998, when its reserves were reported negative and its original corpus had been eroded by more than ₹1,000 crore. In July 2001 UTI cut the scheme's dividend for 2000-01 and suspended sales and repurchases of US-64 for six months, from July to December 2001.</p><p><b>Why.</b> US-64 was not priced at NAV. It offered set repurchase prices, so when its assets fell short the gap had to be absorbed by someone other than the market. RBI's Report on Currency and Finance calls the result a crisis of confidence: mutual fund resource mobilisation fell 33.67 per cent in 1998-99 and 27.9 per cent in 2001-02 after the two episodes.</p><p><b>What changed.</b> UTI was split. UTI-I took US-64 and the assured-return schemes, run by a Government-appointed administrator with the Government meeting the obligations. UTI-II took the NAV-based schemes, with no redemption guarantee. AMFI's history page records that the Unit Trust of India Act 1963 was repealed in February 2003 and that UTI Mutual Fund came under SEBI's mutual fund regulations; at the end of January 2003 there were 33 mutual funds with ₹1,21,805 crore of assets, of which UTI held ₹44,541 crore. Every scheme today is NAV-based, which is the lesson in law: a unit is a share of assets, not a promise of a price.</p><h3>Mutual fund liquidity and RBI's special repo, October 2008</h3><p><b>What happened.</b> During the global financial crisis RBI announced on 14 October 2008 a special 14-day repo for a notified amount of ₹20,000 crore so that banks could meet the liquidity needs of mutual funds. Banks could also draw extra liquidity of up to 0.5 per cent of their net demand and time liabilities for this purpose.</p><p><b>Why.</b> The measure answered redemption pressure on mutual funds in the October 2008 market stress. FinLit has not read a primary figure for the outflows themselves, so none is given.</p><p><b>What changed.</b> The 2008 window set a pattern. An RBI Bulletin article of March 2021 records that RBI gave mutual funds a similar facility in 2013 after the taper tantrum and again in April 2020. The structural answer inside the industry came later: liquid funds must now hold at least 20% of net assets in liquid assets, and redemptions may be restricted only in a systemic crisis, as the India section describes.</p><h3>Franklin Templeton's six debt schemes, April 2020</h3><p><b>What happened.</b> After the cut-off on 23 April 2020, the trustees of Franklin Templeton Mutual Fund decided to wind up six yield-oriented fixed income schemes, citing severe market dislocation and illiquidity caused by the Covid-19 pandemic. Redemptions stopped. The schemes held ₹25,648 crore on 23 April 2020 and ₹26,343 crore on 15 January 2021, a rise of 2.7% (FinLit's calculation), and ₹9,122 crore of cash was ready for distribution by then. They had 3,15,600 unit holders, counted by PAN, on 3 December 2020.</p><p><b>Why it reached the Supreme Court.</b> The dispute was over consent. The regulation then in force required unit holder consent to a trustee decision to wind up, and the question was whether that meant a majority of all unit holders or of those who voted. In the e-vote, between 96.78% and 97.97% of participating unit holders in each scheme, by number, voted for winding up. On 12 February 2021 the Supreme Court held that consent means a majority of those who took part in the poll, and appointed SBI Funds Management to carry out the winding up, with securities of more than ₹17,000 crore still to be realised.</p><p><b>What changed.</b> RBI opened a ₹50,000 crore Special Liquidity Facility for Mutual Funds on 27 April 2020: 90-day repo at the fixed repo rate, open till 11 May 2020, for banks to lend to mutual funds or buy their investment-grade paper. RBI said stress was confined to the high-risk debt segment, and only ₹2,430 crore was used. The 2026 Regulations now write the court's reading into Regulation 36: when trustees decide to wind up, unit holders vote by simple majority of those participating, one vote per unit, and results come within forty-five calendar days; if consent fails, the scheme reopens. Credit risk in debt schemes is covered in <a href=\"/learn/knowledge/mutual-funds/credit-risk-funds\">Credit Risk Funds</a>.</p><h3>Front running of Axis Mutual Fund trades, final order of 24 July 2026</h3><p><b>What happened.</b> SEBI found that the then chief dealer of Axis Mutual Fund shared non-public information about the fund's impending orders with an outside trader based in Dubai, who traded ahead of those orders through mule accounts between 1 September 2021 and 31 March 2022. The interim order of 28 February 2023 impounded ₹30,55,89,668.96 as prima facie unlawful gains.</p><p><b>Why.</b> A dealer sees the size and timing of a fund's orders before they reach the market, and that knowledge is worth money to anyone who trades first. The fund's investors pay for it through worse prices. SEBI's alert system flagged the trades, and a whistleblower complaint of 19 January 2022 was part of the evidence.</p><p><b>What changed.</b> The final order debarred 21 noticees from the securities market for 3 to 7 years, sent the impounded money to the Investor Protection and Education Fund as disgorgement with 12% a year interest, and imposed penalties of up to ₹3,00,00,000 on an individual. The rule side moved earlier: a circular of 5 August 2024, now Regulation 22 and para 7.17 of the Master Circular, makes every AMC run an institutional mechanism to detect front running, with alert-based surveillance and review of recorded chats, emails, dealing-room access logs and CCTV, and makes the CEO and Chief Compliance Officer accountable for it.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For investors the 2026 rules mean lower caps, with the first-slab equity rate down from 2.25% to 2.10%, and daily TER and NAV disclosure; for markets, funds are large holders kept to 10% of any company's capital.",
+   "body_html": "<p>For an investor, the trust structure is the main protection. The scheme's property belongs to the unit holders through the trustee and sits with a custodian rather than with the AMC, and on a winding up the proceeds go to unit holders in proportion to their units after the scheme's liabilities and winding-up costs. Investment and advisory fees and distribution commission may not be charged as winding-up costs.</p><p>Costs have moved in the investor's favour by rule. The December 2025 board decision lowered the first-slab equity cap from 2.25% to 2.10%, the index fund and ETF cap to 0.90% excluding levies, and cash market brokerage to 6 bps. The direct plan route gives a lower-cost version of every scheme, and the worked example in the metrics section shows how a gap of a little over one percentage point a year compounds over ten years. The monthly consolidated statement shows the commission paid, so the cost of advice is visible.</p><p>Access has widened: folios reached 28.96 crore in AMFI data as on 30 Nov 2026. It is also pushed by rule. For a new individual investor from the B-30 cities, or a new woman investor from any city, the distributor gets an extra commission paid from the investor education set-aside: 1% of a first lump sum, up to ₹2,000, if the investor stays invested at least one year, or 1% of the first year's SIP instalments, up to ₹2,000. Upfront trail is allowed only for SIPs of new investors up to ₹3,000 a month per scheme. How flows have moved month by month is on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>; SIPs themselves are explained in <a href=\"/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip\">SIP, Lumpsum and Step-up SIP</a>.</p><p>For markets, funds are institutional buyers whose behaviour is fenced. A mutual fund across all its schemes may hold no more than 10% of a company's paid-up capital, and a scheme no more than 10% of NAV in one company's equity. Which funds hold a given stock can be looked up from scheme portfolio disclosures; FinLit's <a href=\"/learn/tools/mf-portfolio\">mutual fund portfolio tool</a> reads an investor's own holdings, and <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Mutual Fund Portfolio Disclosure</a> explains what funds publish. In debt markets, runs on funds have drawn RBI in as a backstop three times, in 2008, 2013 and 2020, which shows the link between fund redemptions and the money market.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Every scheme carries market risk, which is why advertisements must carry SEBI's warning; redemptions can be restricted for up to 10 working days in any 90 calendar days in a systemic crisis, with requests up to ₹2 lakh exempt.",
+   "body_html": "<h3>Market and credit risk</h3><p>A unit is a share of assets whose value moves with the market, so NAV can fall. Until 7 April 2027 the Fifth Schedule of the 2026 Regulations makes every fund advertisement carry the standard warning that mutual fund investments are subject to market risks and that scheme documents be read carefully; from 8 April 2027 that schedule is omitted and the warning is whatever SEBI prescribes under the Common Advertisement Code, which applies to AMCs alongside Chapter 14 of the Master Circular. In debt schemes, a borrower's default or downgrade cuts NAV; the segregated portfolio rule lets a scheme separate the bad paper so new money does not buy into it and existing holders keep their claim on recoveries.</p><h3>Liquidity and redemption risk</h3><p>An open-ended scheme promises redemption at NAV, but its assets may not be saleable at that price in a crisis. Franklin Templeton's six schemes show the extreme case: redemptions stopped and investors waited for the assets to be sold. The rules limit how long a fund may restrict redemptions, 10 working days in any 90 calendar days, and protect requests up to ₹2 lakh, but they do not remove the risk. Swing pricing makes leaving investors bear more of the cost in stressed debt markets.</p><h3>Governance and conduct risk</h3><p>The structure depends on people. The Axis case shows a dealer leaking order information; SEBI's response was a surveillance mechanism with named accountability, not a guarantee that such conduct cannot recur. Valuation is another weak point: valuation must reflect the realisable value of each security, policies are reviewed at least once a financial year, including by an independent auditor, and the AMC and sponsor must compensate investors for unfair treatment from wrong valuation.</p><h3>Cost, concentration and closure</h3><p>Expenses come out of NAV every day, whether returns are positive or not. Diversification limits stop a scheme from staking more than 10% of NAV on one company, but sector and thematic funds are exempt from that limit, so their concentration can be much higher. A scheme can be wound up by its trustees, by a seventy-five per cent vote of unit holders or on SEBI's direction, and one that falls below 20 investors is wound up.</p><h3>Limits of this document</h3><p>This is a description, not a recommendation. It does not rank funds, judge any AMC, or say what any reader ought to own. It has no tax figures, no world fund-industry totals and no UCITS description, for the reasons in the sources section. The IL&FS episode of 2018 is not told here because the only source read for its figures carries no date.</p><p>Before relying on a scheme, its own SID and KIM state its specific risks; the riskometer gives SEBI's six-level grade.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The dates to watch are fixed: the PMS Regulations 2026, PRIM and net settlement start on 1 April 2027, the Common Advertisement Code on 8 April 2027, and riskometers are disclosed within 10 calendar days of each month end.",
+   "body_html": "<p>Monthly: AMFI's industry data on assets, SIP collections and net flows by category, which FinLit carries on its <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows page</a>; each scheme's riskometer, disclosed within 10 calendar days of month end; complaint data, which funds publish by the 7th; and the consolidated account statement, which shows each investor the commission paid.</p><p>Daily: NAV, by 11 PM for most schemes, and TER for every scheme on AMC and AMFI websites. Half-yearly and yearly: unaudited results within one month of each half-year, and the annual report within four months of the financial year's close.</p><p>Rule dates: 1 April 2027 for the SEBI (Portfolio Managers) Regulations, 2026 and for scheme-level net settlement of funds; 8 April 2027 for the Common Advertisement Code and AMFI's advertisement reporting. PRIM also starts on 1 April 2027 under the PMS Regulations; watch for the SEBI circular on its fee cap and affiliate limit. Watch also for the amendments that would carry out the 22 December 2026 board decisions on vault managers and clearing corporation boards, and any final circular on third-party payments, gift prepaid instruments or SWP and STP for demat units. Each AMC's executive pay disclosure falls due within one month of the financial year end, by 30 April. SEBI board meeting releases are where new mutual fund changes first appear.</p><p>FinLit's live pages for this topic: the <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs list</a> for scheme NAVs and returns, the <a href=\"/learn/tools/mutual-fund-score\">mutual fund score tool</a> for a scheme-by-scheme reading of the measures, and the <a href=\"/learn/tools/mf-portfolio\">MF portfolio tool</a> for an investor's own holdings.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A mutual fund unit is one undivided share of a scheme's assets; NAV applies from the 3:00 pm cut-off, redemption money arrives within 3 working days, and the equity expense cap starts at 2.10%.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is a mutual fund, and how is it different from buying stocks directly?</summary><div><p>A mutual fund is a trust that pools many investors' money into a scheme, and each investor holds units, each an undivided share of the scheme's assets. Buying a stock gives ownership of that one company. A fund spreads money across holdings chosen by the AMC within SEBI limits, such as no more than 10% of NAV in one company's equity for most schemes, and charges a capped, disclosed expense ratio.</p></div></details><details class=\"kd-dd\"><summary>Who keeps my money safe in a mutual fund?</summary><div><p>No single party. The trustee company holds the scheme's property in trust for unit holders and at least two-thirds of its board is independent. The custodian keeps the securities. The AMC manages the investments but may not act as trustee. The registrar keeps the unit record. Each is registered with, or approved by, SEBI.</p></div></details><details class=\"kd-dd\"><summary>How big is the Indian mutual fund industry, and how fast is it growing?</summary><div><p>Per AMFI's history page, assets crossed ₹10 trillion in May 2014, ₹20 trillion in August 2017 and ₹30 trillion in November 2020. FinLit's calculation from AMFI's figures gives compound growth of 18.3% a year over the ten years to AMFI data as on 30 Nov 2026, and folios grew 19.9% a year over five years to 28.96 crore. The latest monthly totals are on FinLit's <a href=\"/learn/economy/mutual-fund-and-sip-flows\">flows page</a>, and the listed fund houses' shares on the <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management company page</a>.</p></div></details><details class=\"kd-dd\"><summary>Which mutual fund should I invest in?</summary><div><p>FinLit does not name funds for anyone. It describes what people compare: the scheme's objective and category, its riskometer level, the TER of the direct and regular plans, the exit load, the portfolio, returns measured over rolling periods against the benchmark, and who manages it. <a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">How to Analyse a Mutual Fund</a> sets out that checklist, and the <a href=\"/learn/tools/mutual-fund-score\">mutual fund score tool</a> shows the measures for each scheme.</p></div></details><details class=\"kd-dd\"><summary>Which mutual funds hold the most of a given stock?</summary><div><p>Funds publish their portfolios, and the holdings of a stock can be added up from those disclosures. Two limits frame the answer: a scheme may hold no more than 10% of NAV in one company's equity (index, sector and thematic funds excepted), and a fund across all its schemes no more than 10% of the company's paid-up capital. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Mutual Fund Portfolio Disclosure</a> explains the disclosures.</p></div></details><details class=\"kd-dd\"><summary>Which day's NAV does a purchase get?</summary><div><p>For schemes other than liquid and overnight funds, the closing NAV of the day the money is available to the scheme, with a 3:00 pm cut-off for the funds. For liquid and overnight funds, money in by 1:30 p.m. gets the previous day's closing NAV.</p></div></details><details class=\"kd-dd\"><summary>How fast must redemption money arrive?</summary><div><p>Within 3 working days of the request, or 5 working days for schemes with at least 80% overseas. A delay costs the AMC interest at 15% a year, paid to the investor.</p></div></details><details class=\"kd-dd\"><summary>Can a fund stop redemptions?</summary><div><p>Only in a systemic crisis, for at most 10 working days in any 90 calendar days, with AMC and trustee board approval, and never for requests up to ₹2 lakh. A scheme that is wound up stops redemptions for good and pays out as assets are sold, as the Franklin Templeton schemes did from 2020.</p></div></details><details class=\"kd-dd\"><summary>What is the most a scheme may charge?</summary><div><p>The Base Expense Ratio in Regulation 66: 2.10% of daily net assets on the first ₹500 crore of an open-ended equity scheme, falling in slabs to 0.95% on the balance, and 0.90% for index funds and ETFs. Brokerage, transaction cost and statutory levies come on top, and no entry load is allowed.</p></div></details><details class=\"kd-dd\"><summary>How is a mutual fund different from PMS?</summary><div><p>A portfolio manager needs at least ₹50 lakh from a client, except an accredited investor, and runs a separate account for each; a mutual fund pools everyone into one scheme. The full comparison is in <a href=\"/learn/knowledge/alternative-investments/portfolio-management-services\">Portfolio Management Services and the MF-SIF-PMS-AIF Ladder</a>.</p></div></details><h3>Glossary</h3><ul><li><b>Asset management company (AMC)</b>: The company appointed by the trustees, with SEBI's approval, to manage a mutual fund's schemes.</li><li><b>Base Expense Ratio</b>: The ceiling on a scheme's expenses under Regulation 66 of the 2026 Regulations, before brokerage, transaction cost and statutory levies.</li><li><b>Consolidated account statement (CAS)</b>: A monthly statement of all an investor's mutual fund transactions across fund houses, matched by PAN.</li><li><b>Custodian</b>: A SEBI-registered entity that keeps a scheme's securities safe.</li><li><b>Exit load</b>: A charge on redemption, at most 3% of NAV in an open-ended scheme, credited back to the scheme.</li><li><b>Folio</b>: An investor account number with a fund house; one investor can hold several.</li><li><b>NAV</b>: Net asset value per unit: net assets of a scheme divided by units outstanding.</li><li><b>Registrar and transfer agent (RTA)</b>: The registrar to an issue and share transfer agent, registered under SEBI's 2025 RTA Regulations, that an AMC must appoint before launching any scheme (Regulation 22(2)(v) of the SEBI (Mutual Funds) Regulations, 2026). What it does is on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">intermediaries page</a>.</li><li><b>Sponsor</b>: The person who establishes the mutual fund and contributes at least 40% of the AMC's net worth.</li><li><b>Total expense ratio (TER)</b>: Base expenses plus permitted brokerage, transaction cost and statutory levies, disclosed daily.</li><li><b>Trustee company</b>: The company that holds a mutual fund's property in trust for unit holders and supervises the AMC.</li><li><b>Unit</b>: One undivided share in the assets of a scheme.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Built from 27 primary sources read on 24 December 2026, SEBI's 2026 Regulations, Master Circular, circulars, consultation papers, orders and board releases, RBI releases, a Supreme Court order, AMFI and the US Investment Company Act, plus FinLit's own labelled assumptions for the examples.",
+   "body_html": "<p>Method. Every fact in this document comes from one of 27 primary sources listed below: SEBI's regulations, Master Circular, circulars, consultation papers, board releases and orders, RBI press releases and publications, a Supreme Court order hosted by SEBI, AMFI's history page and the US Government Publishing Office's compilation of the Investment Company Act of 1940. Each was read on 24 December 2026, and each carries the publication date it prints. AMFI's history page prints no release date; it is dated by the data date it prints, AMFI data as on 30 Nov 2026. One further entry, FinLit's own, holds the assumptions used in the worked examples (a 12% gross return, a 1% exit load and a hypothetical scheme); these are FinLit's choices, labelled as assumptions in the text, not facts taken from any page. Worked examples use FinLit's calculation functions and were recomputed. Not covered, and why: tax, which has its own documents; the world fund-industry size, the EU UCITS Directive and IOSCO's work, because the Investment Company Institute, EUR-Lex, IOSCO and SEC pages refused access (US law is taken instead from the U.S. Government Publishing Office compilation of the Investment Company Act of 1940, not an official version of the statute, as it states); and the IL&FS episode of 2018, because the only document read for its figures is undated.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "Securities and Exchange Board of India (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026)",
+   "section": "full text; Note on page 88",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-01-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "full text (748 pages)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "PR No.84/2025, SEBI Board Meeting (December 17, 2025), item 2: Comprehensive review of SEBI (Mutual Funds) Regulations, 1996",
+   "section": "paras 2.1-2.5, pages 3-9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765977060104.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026, Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "items E.6 and G",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "PR No.59/2026, Key decisions taken in the SEBI Board Meeting dated 24th September, 2026",
+   "section": "para 1.2.1.5 (PRIM)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790259036651.pdf",
+   "published": "2026-09-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Consultation paper / draft circular: Enabling third party payments in Mutual Funds in certain scenarios",
+   "section": "sections B, C and comment deadline",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1779276447538.pdf",
+   "published": "2026-05-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/(1)2026-IMD-POD-2/I/25242/2026: Framework for net settlement of funds for transactions undertaken by mutual fund schemes in cash market",
+   "section": "paras 1-7, 14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874209372.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "AMFI",
+   "document": "History of Mutual Funds in India (Investor knowledge centre)",
+   "section": "phases 1-5; data as on 30 Nov 2026, as printed; no release date printed",
+   "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=HistoryOfMutualFundsInIndia",
+   "published": "2026-11-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "RBI",
+   "document": "Report on Currency and Finance, Chapter VI Financial Sector, Mutual Funds",
+   "section": "paras 6.82-6.83, Table 6.25",
+   "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?id=10874",
+   "published": "2003-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "Supreme Court of India (copy hosted by SEBI)",
+   "document": "Order in Civil Appeal Nos. 498-501 of 2021, Franklin Templeton Trustee Services Pvt Ltd v. Amruta Garg and others",
+   "section": "paras 1-5, 25-26, 41-42",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2021/1627041897320.PDF",
+   "published": "2021-02-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "RBI",
+   "document": "Press Release 2019-2020/2276: RBI Announces Rs 50,000 crore Special Liquidity Facility for Mutual Funds (SLF-MF)",
+   "section": "paras 1-5 and Annex",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49728",
+   "published": "2020-04-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "RBI",
+   "document": "Press release: RBI Governor announces Mid-term Review of Annual Policy for 2008-09",
+   "section": "liquidity measures paragraph",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=19324",
+   "published": "2008-10-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "RBI",
+   "document": "RBI Bulletin article on unconventional monetary policy tools (UMPTs), Section IV (measures in the Indian context)",
+   "section": "Section IV",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=20141",
+   "published": "2021-03-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "SEBI",
+   "document": "Final order QJA/BS/ISD/ISD-SEC-7/32504/2026-27 in the matter of front running of the trades of Axis Mutual Fund",
+   "section": "paras 1-4, directions (i)-(v), pages 4-6 and 143-146",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784891603592.pdf",
+   "published": "2026-07-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "SEBI (Alternative Investment Funds) Regulations, 2012 (amended up to October 15, 2026)",
+   "section": "Regulation 10(c)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792668513871.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "SEBI",
+   "document": "SEBI (Portfolio Managers) Regulations, 2020 (amended up to September 3, 2025)",
+   "section": "Regulation 23(1)-(2)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786956716890.pdf",
+   "published": "2025-09-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "SEBI (Gazette of India, Extraordinary No. 604)",
+   "document": "SEBI (Portfolio Managers) Regulations, 2026, F. No. SEBI/LAD-DOP/2026/322",
+   "section": "Regulation 1(2) and Regulation 16(1),(3),(4)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791802492923.pdf",
+   "published": "2026-10-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "metrics section, worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/mutual-funds-introduction",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026: Intraday borrowing facility availed by mutual funds",
+   "section": "paras 1-3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783685402131.pdf",
+   "published": "2026-07-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026: Common Advertisement Code for Specified SEBI Regulated Entities",
+   "section": "paras 2, 4-8, 13, 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026: Rationalisation and harmonisation of disclosures relating to executive remuneration by AMCs",
+   "section": "paras 4 (6.13.1-6.13.3) and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797335074571.pdf",
+   "published": "2026-12-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "SEBI",
+   "document": "Circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026: Review of the framework for Accredited Investors",
+   "section": "paras 1, 3.1-3.5, 10.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874966416.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/17(1)2026-IMD-POD-1/I/16895/2026: Certification Requirements for Distribution of Specialized Investment Funds (SIFs)",
+   "section": "para 3 (21.10.1-21.10.4) and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784633350069.pdf",
+   "published": "2026-07-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on introduction of Gift Card/ Gift PPI (Prepaid Payment Instrument) for Mutual Funds",
+   "section": "paras 1.1-2.2 and public comments para 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774346009723.pdf",
+   "published": "2026-03-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "SEBI",
+   "document": "Consultation paper on extending facility of standing instructions for SWP/STP for Mutual Fund units held in demat form",
+   "section": "paras 1.1, 3.1, 5.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770296620775.pdf",
+   "published": "2026-02-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "U.S. Government Publishing Office (govinfo.gov)",
+   "document": "Investment Company Act of 1940, compilation as amended through P.L. 119-159 (enacted December 9, 2026); the compilation notes it is not the official version of the statute",
+   "section": "Sections 5(a)-(b), 10(a), 17(f)(1), 18(f)(1), 22(e)",
+   "url": "https://www.govinfo.gov/content/pkg/COMPS-1879/pdf/COMPS-1879.pdf",
+   "published": "2026-12-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 41/2026: Streamlining of Mutual Fund Process for Ease of Transmission Claim",
+   "section": "paras 1-3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784294222876.pdf",
+   "published": "2026-07-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s30",
+   "publisher": "AMFI",
+   "document": "Press release: AMFI Further Streamlines Mutual Fund Transmission Process to Ease Claims for Next of Kin",
+   "section": "full release",
+   "url": "https://www.amfiindia.com/uploads/MF_Transmission_Process_f79cbfae68.pdf",
+   "published": "2026-07-16",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The SEBI (Mutual Funds) Regulations, 2026 came into force with effect from April 1, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 1(2)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f2",
+   "text": "The SEBI (Mutual Funds) Regulations, 2026 were published in the Gazette of India on January 15, 2026 vide notification No. SEBI/LAD-NRO/GN/2026/294.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Note, page 88",
+   "as_of": "2026-01-15"
+  },
+  {
+   "id": "f3",
+   "text": "The 2026 Regulations were amended on July 7, 2026 (notification SEBI/LAD-NRO/GN/2026/307) and on October 10, 2026 (Second Amendment, notification SEBI/LAD-NRO/GN/2026/324).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Note, page 88",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f4",
+   "text": "The SEBI (Mutual Funds) Regulations, 1996 stand repealed from the date of coming into force of the 2026 Regulations; infrastructure debt fund schemes launched earlier continue under the 1996 Regulations till wound up.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 85(1), 85(2)(d)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f5",
+   "text": "A mutual fund shall be constituted in the form of a trust; the instrument of trust is a deed registered under the Registration Act, 1908, executed by the sponsor in favour of the trustee.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 9(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f6",
+   "text": "'Sponsor' means any person who, acting individually or in concert with another body corporate, establishes a mutual fund or a mutual fund lite.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 2(1)(xx)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f7",
+   "text": "'Trustees' of the mutual fund means the trustee company that holds the property of the mutual fund in trust for the benefit of the unit holders.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 2(1)(bbb)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f8",
+   "text": "'Unit' means the interest of the unit holders in a scheme representing one undivided share in the assets of a scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 2(1)(ccc)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f9",
+   "text": "'Custodian' means a person granted a certificate of registration to carry on the business of custodian of securities under the SEBI (Custodian) Regulations, 1996.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 2(1)(k)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f10",
+   "text": "'Close-ended scheme' means any scheme of a mutual fund in which the period of maturity of the scheme is specified.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 2(1)(h)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f11",
+   "text": "'Equity oriented schemes' means a scheme (other than an index fund or ETF) that invests a minimum of sixty-five per cent of its net assets in equity and equity related instruments.",
+   "value": 65,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 2(1)(n)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f12",
+   "text": "'Broad based fund' means a fund which has at least twenty investors and no single investor holds more than twenty-five percent of corpus.",
+   "value": 20,
+   "unit": "investors",
+   "source": "s1",
+   "locator": "Reg 2(1)(f)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f13",
+   "text": "'Control' of a company includes holding shares carrying not less than 10% of the voting rights.",
+   "value": 10,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 2(1)(i)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f14",
+   "text": "Sponsor eligibility Route 1: carrying on business in financial services for minimum five years; net profit in each of the immediately preceding five years; average net annual profit of at least rupees ten crore over the five years; positive net worth in each of the preceding five years.",
+   "value": 10,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 5(1) table, Route 1",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f15",
+   "text": "Sponsor eligibility Route 1: net worth of the AMC to be at least fifty crores (Rs. 50 Crores) at all times.",
+   "value": 50,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 5(1)(e), Route 1",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f16",
+   "text": "Sponsor eligibility Route 2: AMC net worth at least rupees one hundred fifty crore at registration, infused by the sponsor; to be maintained at least one hundred crores continuously; at least rupees fifty crore if the AMC has profits for five consecutive years.",
+   "value": 150,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 5(1)(e), Route 2",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f17",
+   "text": "Route 2: key personnel (CEO, COO, CRO, CCO, CIO) to have total combined experience of at least thirty years, each with a minimum of 3 years; initial shareholding of at least Rs. 150 Crores locked-in for five years; a pooled investment vehicle including a private equity fund may sponsor a mutual fund under this route.",
+   "value": 30,
+   "unit": "years",
+   "source": "s1",
+   "locator": "Reg 5(1)(a),(f),(h), Route 2",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f18",
+   "text": "The sponsor shall contribute at least 40% to the net worth of the AMC; any person holding 40% or more of the net worth of an AMC is deemed to be a sponsor.",
+   "value": 40,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 5(3)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f19",
+   "text": "A sponsor, its associates or a 10% shareholder of an AMC or trustee company shall not hold ten percent or more of the shareholding or voting rights in the AMC or trustee company of any other mutual fund, nor have board representation there.",
+   "value": 10,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 6(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f20",
+   "text": "Where a sponsor disassociates, shareholding of any shareholder in the AMC shall be below ten percent and the AMC board shall comprise at least two-third independent directors.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 7(2)(c)-(d)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f21",
+   "text": "The chairperson of the trustee company board shall be an independent director, and at least two-thirds of the trustee company board shall be independent directors who are not associates of the sponsor, AMC or trustee company.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 11(2), 11(5)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f22",
+   "text": "A trustee may not be a director, officer or employee of an AMC, nor a trustee of any other mutual fund.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 11(4)(b)-(c)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f23",
+   "text": "The trustee company, with prior approval from SEBI, appoints the AMC and enters into an investment management agreement with it.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 12(1)(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f24",
+   "text": "Trustees shall obtain unitholder consent when required by SEBI, on the requisition of three-fourths of the unitholders of any scheme, and when the majority of trustees decide to wind up a scheme or prematurely redeem units of a closed-ended scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 12(4)(b)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f25",
+   "text": "Trustees submit to SEBI half-yearly a report on activities of the mutual fund and a certificate that there have been no instances of self-dealing or front running by trustees, directors or key personnel of the AMC.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 12(4)(f)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f26",
+   "text": "Trustees shall be accountable for and be the custodian of the funds and property of the respective schemes and hold them in trust for the benefit of unitholders.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 12(3)(d)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f27",
+   "text": "Trustees shall appoint a custodian and intimate SEBI within fifteen calendar days of such appointment.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "s1",
+   "locator": "Reg 13(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f28",
+   "text": "A custodian in which the sponsor or its associates hold 50% or more of voting rights may act for that sponsor's mutual fund only if, among other conditions, the sponsor has a net worth of at least twenty thousand crore rupees at all points of time and 50% or more of the custodian's directors do not represent the sponsor.",
+   "value": 20000,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 13(5)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f29",
+   "text": "The AMC board must comprise at least fifty per cent directors who are not associates of the sponsor, its subsidiaries or the trustees; AMC directors may not sit on the board of any trustee company of a mutual fund.",
+   "value": 50,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 16(2)(c)-(d)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f30",
+   "text": "A change in control of an AMC requires prior approval of trustees and SEBI, communication to unitholders and an option to exit at prevailing NAV without exit load.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 17(c)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f31",
+   "text": "The appointment of an AMC may be terminated by the trustee company board majority, on request of the AMC, on SEBI's directions, or by a resolution passed by at least seventy-five per cent of the unit holders; any change needs prior SEBI approval.",
+   "value": 75,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 19",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f32",
+   "text": "An AMC shall not act as a trustee of a mutual fund.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 21(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f33",
+   "text": "Before launching any scheme the AMC must, among other things, appoint a registrar to an issue and share transfer agent registered under the SEBI (Registrars to an Issue and Share Transfer Agents) Regulations, 2025 and a compliance officer.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 22(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f34",
+   "text": "Purchase or sale of securities through a broker that is an associate of the sponsor shall not, on average, exceed five percent of aggregate securities transacted by the mutual fund across all schemes, measured for each block of three months.",
+   "value": 5,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 22(5)(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f35",
+   "text": "The AMC shall establish an institutional mechanism for identifying and deterring potential market abuse including front-running; the CEO/MD and Chief Compliance Officer are accountable for it.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 22(8)(b)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f36",
+   "text": "The AMC shall constitute a Unit Holder Protection Committee and comply with the Investor Charter specified by SEBI.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 22(8)(d)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f37",
+   "text": "The AMC and the sponsor shall be liable to compensate affected investors and/or the scheme for any unfair treatment resulting from inappropriate valuation.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 22(9)(b)(ii)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f38",
+   "text": "No change in fundamental attributes, fees or expenses affecting unit holders may be made unless each unit holder is informed in writing and given an option to exit at prevailing NAV without exit load.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 22(9)(c)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f39",
+   "text": "SEBI may issue observations on a scheme offer document within 21 working days of filing; a scheme is launched after trustee approval and SEBI's final observations.",
+   "value": 21,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 24(1)-(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f40",
+   "text": "Every physical application form shall be accompanied by a Key Information Memorandum.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 26",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f41",
+   "text": "An investor may hold units in statement of accounts mode or dematerialised mode; units are to be credited immediately upon allotment.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 33",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f42",
+   "text": "A consolidated account statement is issued for each calendar month to every investor with a transaction, including distribution commission paid; common investors are identified across mutual funds by PAN.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 34",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f43",
+   "text": "A scheme may be wound up on an event which in the trustees' opinion requires it, if seventy-five per cent of unit holders pass a resolution, or if SEBI directs; trustees give notice within one day.",
+   "value": 75,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Reg 36(2)-(3)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f44",
+   "text": "Where trustees decide to wind up, they shall obtain consent by simple majority of unitholders participating in the voting on the basis of one vote per unit and publish results within forty-five calendar days; if consent is not obtained the scheme reopens from the second business day after results.",
+   "value": 45,
+   "unit": "calendar days",
+   "source": "s1",
+   "locator": "Reg 36(4)-(5)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f45",
+   "text": "On winding up, proceeds first discharge scheme liabilities, then (after winding-up expenses) are paid to unitholders in proportion to their interest; investment and advisory fees and distribution commission are not winding-up costs.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 38(1)(d)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f46",
+   "text": "A mutual fund shall not borrow except for temporary liquidity needs (redemptions, interest or IDCW payouts, certain index fund/ETF settlements), not exceeding twenty per cent of net assets and for not more than six months.",
+   "value": 20,
+   "unit": "% of net assets",
+   "source": "s1",
+   "locator": "Reg 42(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f47",
+   "text": "Every AMC computes NAV of each scheme daily by dividing net assets (per SEBI valuation norms) by the number of units outstanding.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 43",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f48",
+   "text": "Exit load charged shall be credited to the scheme and shall not exceed three per cent of NAV for an open-ended scheme.",
+   "value": 3,
+   "unit": "% of NAV",
+   "source": "s1",
+   "locator": "Reg 44(3)-(4)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f49",
+   "text": "If redemption proceeds, IDCW or application money are not transferred within the specified period, the AMC pays interest at fifteen per cent per annum for the delay.",
+   "value": 15,
+   "unit": "% p.a.",
+   "source": "s1",
+   "locator": "Reg 46(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f50",
+   "text": "A Specialized Investment Fund shall not accept less than ten lakh rupees from any investor except an accredited investor, across all its investment strategies.",
+   "value": 10,
+   "unit": "₹ lakh",
+   "source": "s1",
+   "locator": "Reg 49(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f51",
+   "text": "MF Lite AMC net worth: Route 1 at least thirty-five crores at all times; Route 2 seventy-five crores at registration and more than fifty crores continuously (more than twenty-five crore after five consecutive profitable years).",
+   "value": 35,
+   "unit": "₹ crore",
+   "source": "s1",
+   "locator": "Reg 57(1)(e)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f52",
+   "text": "Base expense ratio ceilings, close-ended schemes: equity oriented 1.00%; other than equity oriented 0.80% of daily net assets.",
+   "value": 1.0,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "Reg 66(7)(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f53",
+   "text": "Base expense ratio ceiling for index fund schemes and ETFs: 0.90% of daily net assets.",
+   "value": 0.9,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "Reg 66(7)(b)(i)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f54",
+   "text": "Fund of funds ceilings: investing in liquid/index/ETF schemes 0.90%; FoFs with at least 65% in equity oriented schemes 2.10%; other FoFs 1.85% (each including weighted average of underlying).",
+   "value": 2.1,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "Reg 66(7)(b)(ii)-(iv)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f55",
+   "text": "Open-ended scheme base expense ratio slabs (equity / other): first Rs. 500 crore 2.10%/1.85%; next Rs. 250 crore 1.90%/1.65%; next Rs. 1,250 crore 1.60%/1.40%; next Rs. 3,000 crore 1.50%/1.25%; next Rs. 5,000 crore 1.40%/1.15%; next Rs. 40,000 crore reduction of 0.05% per Rs. 5,000 crore; balance 0.95%/0.70%.",
+   "value": 2.1,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "Reg 66(7)(c)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f56",
+   "text": "Brokerage may be charged over and above the base expense ratio up to 0.06 per cent of trade value for cash market and 0.02 per cent for derivatives.",
+   "value": 0.06,
+   "unit": "% of trade value",
+   "source": "s1",
+   "locator": "Reg 66(9)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f57",
+   "text": "All NFO expenses until allotment are borne by the AMC, trustees or sponsor; expenses beyond base limits are borne by the AMC/trustees/sponsor.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 66(2)-(3)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f58",
+   "text": "Total expense ratio = expenses within base limit + permitted brokerage + transaction cost + statutory levies; no other charges except exit load may be levied.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 67",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f59",
+   "text": "The scheme-wise annual report (or abridged summary) is sent digitally to unitholders within four months of financial year close; unaudited half-yearly results are hosted within one month of each half-year.",
+   "value": 4,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 70(1)(a), 70(2)(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f60",
+   "text": "AMCs shall redress investor grievances not later than twenty-one calendar days from receipt; disputes go to a mechanism including mediation, conciliation and arbitration.",
+   "value": 21,
+   "unit": "calendar days",
+   "source": "s1",
+   "locator": "Reg 71",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f61",
+   "text": "Valuation shall be based on principles of fair valuation, reflecting the realizable value of the securities on a given date; valuation policies are reviewed at least once a financial year, also by an independent auditor.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Seventh Schedule (a),(d)(iii),(f)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f62",
+   "text": "Mutual fund equity and debt investments are only in listed or to be listed securities, except unlisted Government Securities, money market instruments other than CPs, and specified unlisted NCDs; no scheme may invest in a fund of funds scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Sixth Schedule paras 1, 4",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f63",
+   "text": "Standard warning in advertisements: 'Mutual Fund investments are subject to market risks, read all scheme related documents carefully'.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Fifth Schedule (line 3287 of text)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f64",
+   "text": "SEBI Board approved the new SEBI (Mutual Funds) Regulations, 2026 at its meeting on December 17, 2025, replacing the 1996 Regulations that had served for nearly three decades.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 2.1-2.2",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f65",
+   "text": "Index fund/ETF expense cap moved from 1.00% including statutory levies to 0.90% excluding statutory levies; equity scheme first slab (up to Rs.500 crore) from 2.25% to 2.10%; close-ended equity from 1.25% to 1.00%.",
+   "value": 0.9,
+   "unit": "%",
+   "source": "s3",
+   "locator": "para 2.3 B(i), pages 4-7",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f66",
+   "text": "Cash market brokerage cap was 12 bps including levies (8.59 bps net) and was reduced to 6 bps exclusive of levies; derivatives from 5 bps including levies (3.89 bps net) to 2 bps.",
+   "value": 6,
+   "unit": "bps",
+   "source": "s3",
+   "locator": "para 2.3 B(ii)",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f67",
+   "text": "The additional 5 bps permitted to schemes with exit loads as a transitory measure was removed.",
+   "value": 5,
+   "unit": "bps",
+   "source": "s3",
+   "locator": "para 2.3 B(iii)",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f68",
+   "text": "The review cut the regulations from 162 pages to 88 pages (44%) and word count from about 67,000 to 31,000; a consultation paper with draft regulations was issued in October 2025 (dated October 28, 2025) and placed before the Mutual Fund Advisory Committee in November 2025.",
+   "value": 88,
+   "unit": "pages",
+   "source": "s3",
+   "locator": "paras 2.3 note, 2.4, 2.5",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f69",
+   "text": "The Master Circular for Mutual Funds dated March 20, 2026 came into force from April 01, 2026, replacing the Master Circular dated June 27, 2024, and covers circulars issued till March 20, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "covering letter paras 3, 8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f70",
+   "text": "The offer document has two parts: the Scheme Information Document (SID) and the Statement of Additional Information (SAI).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.1.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f71",
+   "text": "NAV = (market or fair value of scheme's investments + current assets - current liabilities and provisions) / number of units outstanding on the valuation date.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.1.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f72",
+   "text": "NAV is rounded to four decimals for index funds and debt oriented schemes and to two decimals for other schemes.",
+   "value": 4,
+   "unit": "decimal places",
+   "source": "s2",
+   "locator": "para 9.1.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f73",
+   "text": "Sale price = applicable NAV; repurchase price = applicable NAV x (1 - exit load, if any).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.2.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f74",
+   "text": "If NAV differs by more than 1% due to non-recording of transactions, the difference is paid to investors by the scheme or to the scheme by the AMC.",
+   "value": 1,
+   "unit": "%",
+   "source": "s2",
+   "locator": "para 9.2.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f75",
+   "text": "NAV is calculated for each calendar day for liquid and overnight funds and for each business day for other schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.3.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f76",
+   "text": "NAV declaration timeline: 11 PM on T day for most schemes; 9 AM on T+1 for schemes with ETCD exposure; 10 AM on T+1 for FoFs and for schemes with at least 80% in overseas investments.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.3.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f77",
+   "text": "Purchase cut-off for liquid and overnight funds: application and funds credited up to 1:30 p.m. get the closing NAV of the day immediately preceding the day of receipt.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.4.3(a) rows 1-3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f78",
+   "text": "For all other schemes, closing NAV of the day on which funds are available for utilisation applies irrespective of size; the cut-off for credit of funds is 3:00 pm.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.4.3(a) row 4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f79",
+   "text": "Redemption cut-off: other schemes up to 3:00 p.m. on a business day get that day's NAV, later or non-business day gets next business day; liquid/overnight up to 3:00 p.m. (7:00 p.m. online for overnight funds) get NAV of day before next business day.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.4.3(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f80",
+   "text": "Only prospective NAV is applied for all schemes other than liquid and overnight funds; NAV is assigned only when both application and funds are available before cut-off, without using any credit facility.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 9.4.2(d)-(f)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f81",
+   "text": "Units must be allotted (statement of accounts or demat) not later than 5 working days from NFO close or application; refunds within 5 working days, failing which 15% p.a. interest.",
+   "value": 5,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "paras 15.1.1-15.1.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f82",
+   "text": "Redemption proceeds must be transferred within 3 working days (5 working days for schemes with at least 80% in permissible overseas investments); IDCW within 7 working days; delays carry 15% p.a. interest borne by AMCs.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "paras 15.3.1-15.3.2, 15.4.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f83",
+   "text": "Restriction on redemption may only be imposed in systemic crises (market-wide illiquidity, market failure, operational issues), for not more than 10 working days in any 90 calendar days, with AMC and trustee board approval; requests up to INR 2 lakh are not restricted.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "s2",
+   "locator": "para 5.3.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f84",
+   "text": "A segregated portfolio may be created on a credit event: downgrade of a debt or money market instrument to below investment grade (or further downgrades), or actual default for unrated instruments.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 5.5.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f85",
+   "text": "Liquid funds shall hold at least 20% of net assets in liquid assets (cash, G-secs, T-bills, repo on G-secs); other open-ended debt schemes (with exceptions) at least 10%.",
+   "value": 20,
+   "unit": "% of net assets",
+   "source": "s2",
+   "locator": "paras 5.6.1, 5.7.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f86",
+   "text": "Liquid funds levy exit load on investors exiting within 7 calendar days.",
+   "value": 7,
+   "unit": "calendar days",
+   "source": "s2",
+   "locator": "para 5.6.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f87",
+   "text": "Swing pricing applies to open-ended debt schemes (except overnight, gilt and 10-year gilt funds) for net outflows: partial swing in normal times and mandatory full swing in market dislocation for high-risk schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 5.8.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f88",
+   "text": "The Riskometer has six levels: Low, Low to Moderate, Moderate, Moderately High, High and Very High; it is evaluated monthly and disclosed within 10 calendar days of month end.",
+   "value": 6,
+   "unit": "levels",
+   "source": "s2",
+   "locator": "para 6.16.1(d),(j)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f89",
+   "text": "Each open-ended scheme/plan must have a minimum of 20 investors (failure leads to winding up) and no single investor above 25% of corpus, the 25% test using the quarterly average of daily holdings.",
+   "value": 25,
+   "unit": "%",
+   "source": "s2",
+   "locator": "para 7.19.1(a)-(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f90",
+   "text": "AMCs invest a minimum percentage of AUM in their own schemes by riskometer level, from 0.03% (Low) to 0.13% (Very High).",
+   "value": 0.13,
+   "unit": "% of AUM",
+   "source": "s2",
+   "locator": "para 7.13.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f91",
+   "text": "Prudential limits: a scheme may invest up to 10% of NAV in equity of any one entity (not for index, sector or thematic funds); single-issuer debt limit 10% of NAV (AAA), 8% (AA), 6% (A and below), extendable by 2% to 12% with board approvals.",
+   "value": 10,
+   "unit": "% of NAV",
+   "source": "s2",
+   "locator": "para 13.1 rows 1-2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f92",
+   "text": "A mutual fund under all its schemes may not hold more than 10% of the paid-up capital of any company.",
+   "value": 10,
+   "unit": "% of paid-up capital",
+   "source": "s2",
+   "locator": "para 13.1 row 5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f93",
+   "text": "TER = Base Expense Ratio + brokerage cost + transaction cost + statutory levies (including GST); TER is disclosed daily scheme-wise on AMC and AMFI websites.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 11.2.2, 11.2.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f94",
+   "text": "Expenses charged in a direct plan (in percentage terms) shall not exceed those of the regular plan under each head.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 11.3.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f95",
+   "text": "There is no entry load for any mutual fund scheme; exit load net of GST is credited to the scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "paras 11.7.1, 11.7.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f96",
+   "text": "Full trail commission model applies; upfronting of trail is allowed only for SIPs of new investors up to Rs. 3,000 per month per scheme, up to 1% yearly in advance for up to three years.",
+   "value": 3000,
+   "unit": "₹ per month",
+   "source": "s2",
+   "locator": "paras 11.5.1-11.5.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f97",
+   "text": "Additional distributor commission for new individual investors (new PAN) from B-30 cities and new women investors from Top-30 and B-30 cities: lump sum 1% of the first application, max Rs 2,000, if the investor stays invested at least one year; SIP 1% of the total invested in the first year, max Rs 2,000; paid from the 2 bps investor-education set-aside.",
+   "value": 2000,
+   "unit": "₹",
+   "source": "s2",
+   "locator": "paras 11.6.1-11.6.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f98",
+   "text": "AMCs set apart for investor education 0.02% of daily net assets (0.01% for ETFs and index funds; nil for FoFs with over 80% in domestic funds) within the base expense limits.",
+   "value": 0.02,
+   "unit": "% of daily net assets",
+   "source": "s2",
+   "locator": "para 11.9.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f99",
+   "text": "Mutual funds disclose investor complaints monthly by the 7th calendar day and must provide a link to SEBI SCORES on their websites; an Investor Charter is prescribed.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 6.14",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f100",
+   "text": "The Unit Holder Protection Committee reviews compliance issues on protection of unitholders' interests and reports to the AMC board.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 7.10",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f101",
+   "text": "The front-running institutional mechanism requires alert-based surveillance, review of recorded communications (chats, emails, dealing-room access logs, CCTV) and entry logs.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 7.17.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f102",
+   "text": "MF Lite is a light-touch regime only for passive schemes (phase 1: funds on domestic equity indices with collective AUM of INR 5,000 Cr. and above; G-Sec/T-bill/SDL target maturity and constant duration debt passive funds on indices with collective AUM above the same INR 5,000 Cr. threshold; gold/silver ETFs; certain overseas ETFs and single-index FoFs).",
+   "value": 5000,
+   "unit": "₹ crore",
+   "source": "s2",
+   "locator": "paras 20.1-20.2.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f103",
+   "text": "SIF eligibility Route 1: mutual fund in operation at least 3 years with average AUM of not less than INR 10,000 crores in the preceding 3 years; Route 2: CIO with at least 10 years and INR 5,000 crores average AUM managed.",
+   "value": 10000,
+   "unit": "₹ crore",
+   "source": "s2",
+   "locator": "para 21.1.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f104",
+   "text": "SIF must carry a distinct brand name and logo separate from the mutual fund and a separate website or webpage; sponsor brand may be used for five years with phrases like 'offered by'.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 21.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f105",
+   "text": "SIF strategies include Equity Long-Short Fund (min 80% equity, max 25% unhedged short exposure via derivatives).",
+   "value": 25,
+   "unit": "%",
+   "source": "s2",
+   "locator": "para 21.3.1(a)(i)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f106",
+   "text": "UTI was set up in 1963 by an Act of Parliament; its first scheme was Unit Scheme 1964 (US '64); in 1978 UTI was delinked from RBI and IDBI took over regulatory and administrative control.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "Phase 1 (1964-1987)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f107",
+   "text": "At the end of 1988 UTI had Rs. 6,700 crores of AUM.",
+   "value": 6700,
+   "unit": "₹ crore",
+   "source": "s8",
+   "locator": "Phase 1",
+   "as_of": "1988-12-31"
+  },
+  {
+   "id": "f108",
+   "text": "SBI Mutual Fund (June 1987) was the first non-UTI mutual fund; LIC (June 1989) and GIC (December 1990) followed; industry AUM was Rs. 47,004 crores at end of 1993.",
+   "value": 47004,
+   "unit": "₹ crore",
+   "source": "s8",
+   "locator": "Phase 2 (1987-1993)",
+   "as_of": "1993-12-31"
+  },
+  {
+   "id": "f109",
+   "text": "SEBI was established in April 1992; the first SEBI Mutual Fund Regulations came in 1993 (all funds except UTI); Kothari Pioneer was the first private sector fund, registered in July 1993; the 1993 Regulations were replaced by the SEBI (MF) Regulations, 1996.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "Phase 3 (1993-2003)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f110",
+   "text": "At end of January 2003 there were 33 mutual funds with total AUM of Rs. 1,21,805 crores, of which UTI held Rs. 44,541 crores.",
+   "value": 121805,
+   "unit": "₹ crore",
+   "source": "s8",
+   "locator": "Phase 3",
+   "as_of": "2003-01-31"
+  },
+  {
+   "id": "f111",
+   "text": "In February 2003 the Unit Trust of India Act 1963 was repealed and UTI split into the Specified Undertaking of UTI (SUUTI) and UTI Mutual Fund, the latter under SEBI MF Regulations.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "Phase 4",
+   "as_of": "2003-02-28"
+  },
+  {
+   "id": "f112",
+   "text": "Industry AUM crossed Rs 10 trillion on 31 May 2014, Rs 20 trillion in August 2017 and Rs 30 trillion in November 2020.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "Phase 5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f113",
+   "text": "Industry AUM rose from Rs 16.50 trillion on 30 November 2016 to Rs 88.89 trillion on 30 November 2026; folios grew from 11.70 crore (30 November 2021) to 28.96 crore (30 November 2026).",
+   "value": 88.89,
+   "unit": "₹ trillion",
+   "source": "s8",
+   "locator": "Phase 5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "US-64 first faced a problem in December 1998 when its reserves were reported negative; the original corpus had been eroded by over Rs.1,000 crore.",
+   "value": 1000,
+   "unit": "₹ crore",
+   "source": "s9",
+   "locator": "para 6.82",
+   "as_of": "2003-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "In July 2001 UTI cut the US-64 dividend rate for 2000-01 and suspended sales and repurchases of US-64 for six months from July 2001 to December 2001, creating a crisis of confidence that culminated in splitting UTI into UTI-I and UTI-II.",
+   "value": 6,
+   "unit": "months",
+   "source": "s9",
+   "locator": "para 6.82",
+   "as_of": "2003-03-31"
+  },
+  {
+   "id": "f116",
+   "text": "Mutual fund resource mobilisation fell 33.67 per cent in 1998-99 over 1997-98 and 27.9 per cent in 2001-02 over 2000-01 after the two US-64 episodes.",
+   "value": 27.9,
+   "unit": "%",
+   "source": "s9",
+   "locator": "para 6.83",
+   "as_of": "2003-03-31"
+  },
+  {
+   "id": "f117",
+   "text": "UTI-I comprised US-64 and assured-return schemes, managed by a Government-appointed administrator with the Government meeting obligations; UTI-II comprised NAV-based schemes without redemption guarantees.",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "Chapter VI text",
+   "as_of": "2003-03-31"
+  },
+  {
+   "id": "f118",
+   "text": "Franklin Templeton trustees decided to wind up six yield-oriented fixed income funds post cut-off time on April 23, 2020, citing severe market dislocation and illiquidity caused by the Covid-19 pandemic.",
+   "value": 6,
+   "unit": "schemes",
+   "source": "s10",
+   "locator": "quoted notice, page 44",
+   "as_of": "2020-04-23"
+  },
+  {
+   "id": "f119",
+   "text": "The six schemes had 3,15,600 unitholders (PAN-consolidated) as on 3rd December, 2020.",
+   "value": 315600,
+   "unit": "unitholders",
+   "source": "s10",
+   "locator": "para 25",
+   "as_of": "2020-12-03"
+  },
+  {
+   "id": "f120",
+   "text": "AUM of the six schemes rose from Rs.25,648 crores on 23rd April, 2020 to Rs.26,343 crores on 15th January, 2021; Rs.9,122 crores of distributable cash was available for disbursement.",
+   "value": 9122,
+   "unit": "₹ crore",
+   "source": "s10",
+   "locator": "para 5",
+   "as_of": "2021-01-15"
+  },
+  {
+   "id": "f121",
+   "text": "In the e-vote, between 96.78% and 97.97% of participating unitholders (by number) of each scheme voted for winding up.",
+   "value": 96.78,
+   "unit": "%",
+   "source": "s10",
+   "locator": "para 26 table",
+   "as_of": "2021-01-09"
+  },
+  {
+   "id": "f122",
+   "text": "The Supreme Court held that consent under Regulation 18(15)(c) means consent by majority of unitholders who participated in the poll, not majority of all unitholders, and appointed SBI Funds Management to carry out the winding up; securities of more than Rs.17,000 crores remained to be realised.",
+   "value": 17000,
+   "unit": "₹ crore",
+   "source": "s10",
+   "locator": "paras 40-42",
+   "as_of": "2021-02-12"
+  },
+  {
+   "id": "f123",
+   "text": "RBI opened a Rs 50,000 crore Special Liquidity Facility for Mutual Funds on April 27, 2020: 90-day repo at the fixed repo rate, available till May 11, 2020, for banks to lend to or buy investment-grade paper from mutual funds.",
+   "value": 50000,
+   "unit": "₹ crore",
+   "source": "s11",
+   "locator": "paras 2-4",
+   "as_of": "2020-04-27"
+  },
+  {
+   "id": "f124",
+   "text": "RBI noted the stress was confined to the high-risk debt MF segment and the larger industry remained liquid.",
+   "value": null,
+   "unit": null,
+   "source": "s11",
+   "locator": "para 1",
+   "as_of": "2020-04-27"
+  },
+  {
+   "id": "f125",
+   "text": "Utilisation of the SLF-MF was a meagre Rs 2,430 crore; RBI had extended a similar facility to MFs in 2008 during the GFC and in 2013 after the taper tantrum.",
+   "value": 2430,
+   "unit": "₹ crore",
+   "source": "s13",
+   "locator": "Section IV",
+   "as_of": "2021-03-19"
+  },
+  {
+   "id": "f126",
+   "text": "A special 14-day repo for a notified amount of Rs.20,000 crore was announced on October 14, 2008 to enable banks to meet the liquidity requirement of mutual funds; banks could avail additional liquidity up to 0.5 per cent of NDTL for this purpose.",
+   "value": 20000,
+   "unit": "₹ crore",
+   "source": "s12",
+   "locator": "liquidity measures paragraph",
+   "as_of": "2008-10-14"
+  },
+  {
+   "id": "f129",
+   "text": "SEBI found that the then Chief Dealer of Axis MF shared non-public information on impending orders with an external co-conspirator based in Dubai, who placed front-running trades in mule accounts, during September 01, 2021 to March 31, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "paras 1-3",
+   "as_of": "2026-07-24"
+  },
+  {
+   "id": "f130",
+   "text": "The Interim Order cum SCN dated February 28, 2023 impounded INR 30,55,89,668.96 as prima facie unlawful gains.",
+   "value": 305589668.96,
+   "unit": "₹",
+   "source": "s15",
+   "locator": "para 3",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f131",
+   "text": "The final order dated July 24, 2026 debarred 21 noticees from the securities market for 3 to 7 years, treated impounded money as disgorgement to the Investor Protection and Education Fund with 12% p.a. interest, and imposed penalties up to INR 3,00,00,000 on an individual noticee.",
+   "value": 21,
+   "unit": "noticees",
+   "source": "s15",
+   "locator": "directions (i), (iv), (v)",
+   "as_of": "2026-07-24"
+  },
+  {
+   "id": "f132",
+   "text": "SEBI's alert system generated front running alerts in Axis MF trades; a whistleblower complaint dated January 19, 2022 was among the evidence.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "paras 1, 4.2",
+   "as_of": "2026-07-24"
+  },
+  {
+   "id": "f134",
+   "text": "An AIF shall not accept from an investor less than one crore rupees (twenty five lakh rupees for employees or directors of the AIF or manager); each scheme must have a corpus of at least twenty crore rupees.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "s17",
+   "locator": "Reg 10(b)-(c)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f135",
+   "text": "A portfolio manager shall not accept from a client funds or securities worth less than fifty lakh rupees; the discretionary portfolio manager manages each client's funds individually in a manner which does not partake character of a Mutual Fund.",
+   "value": 50,
+   "unit": "₹ lakh",
+   "source": "s18",
+   "locator": "Reg 23(1)-(2)",
+   "as_of": "2025-09-03"
+  },
+  {
+   "id": "f136",
+   "text": "The SEBI (Portfolio Managers) Regulations, 2026 come into effect from April 1, 2027 and keep the fifty lakh rupees per client minimum, not applicable to accredited investors.",
+   "value": 50,
+   "unit": "₹ lakh",
+   "source": "s19",
+   "locator": "Reg 1(2), 16(3)-(4)",
+   "as_of": "2026-10-08"
+  },
+  {
+   "id": "f137",
+   "text": "Under PRIM (Portfolio Managers Route for Investing in Mutual Fund units), portfolio managers may invest clients' funds in direct plans of MFs, ETFs, index funds and SIFs with a minimum ticket size of INR 25 lakh, fixed fee capped at 1% of AUM and a 25% cap on schemes of affiliated AMCs.",
+   "value": 25,
+   "unit": "₹ lakh",
+   "source": "s5",
+   "locator": "para 1.2.1.5",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f138",
+   "text": "SEBI Board approved amending Regulation 15 of the SEBI (Custodian) Regulations, 1996 so that custodians use a SEBI registered Vault Manager for physical safekeeping of gold or silver of gold/silver ETF schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "item G",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f139",
+   "text": "SEBI Board approved that SEBI may appoint a representative of an AMC association, such as the Chief Executive of AMFI, on the governing board of a recognised Limited Purpose Clearing Corporation.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "item E.6",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f140",
+   "text": "SEBI permitted net settlement of funds at individual scheme level for outright cash market transactions by mutual fund schemes, with securities still settled gross; provisions come into force on April 1, 2027.",
+   "value": null,
+   "unit": null,
+   "source": "s7",
+   "locator": "paras 3, 7, 14",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f141",
+   "text": "The May 2026 consultation paper proposed permitting third-party payments for MF investments via employer payroll deduction and AMC payment of commissions; current rules require payment from the investor's own bank account (para 17.4 of the Master Circular); comments were due June 10, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "sections B, C, para 2",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "f142",
+   "text": "Regulation 28 (advertisement material) is amended to refer to the Advertisement Code in Chapter IIID of the SEBI (Intermediaries) Regulations, 2008, by the Second Amendment Regulations, 2026 w.e.f. 08.04.2027.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 28, footnote 1",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f143",
+   "text": "Intraday borrowing to address timing mismatch between outflows and inflows of a scheme is permitted subject to SEBI conditions (substituted w.e.f. 07.07.2026).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 42(2), footnote 2",
+   "as_of": "2026-07-07"
+  },
+  {
+   "id": "f144",
+   "text": "Assumption chosen for the example: a gross return of 12% a year, for illustration, not a forecast",
+   "value": 12,
+   "unit": "% a year",
+   "source": "s20",
+   "locator": "metrics, expense example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f145",
+   "text": "Assumption chosen for the example: an exit load of 1%, not any scheme's actual load",
+   "value": 1,
+   "unit": "% of NAV",
+   "source": "s20",
+   "locator": "metrics, NAV example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f146",
+   "text": "Assumption chosen for the example: a hypothetical scheme with assets of ₹10,25,50,000, liabilities of ₹25,50,000 and 80,00,000 units; an investment of ₹50,000; a ₹1,00,000 lump sum over 10 years.",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "metrics",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f147",
+   "text": "Intraday borrowing by mutual funds may be used for unitholder pay-outs (redemptions, IDCW, interest), pay-in for scheme investments, MTM obligations and forex settlements, and repayment of existing borrowings; the amount is limited to guaranteed receivables and same-day non-guaranteed receivables, plus extra borrowing only for unitholder pay-outs under Regulation 42(1); it must be repaid by end of day; its cost and any loss from delayed receivables are borne by the AMC; the circular supersedes Master Circular clause 5.9.1 and the circular of March 25, 2026 and comes into effect from September 1, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "paras 2-3",
+   "as_of": "2026-07-10"
+  },
+  {
+   "id": "f148",
+   "text": "The intraday-borrowing circular cites the Gazette amendment to the 2026 Regulations as dated July 3, 2026; the Regulations' own footnote gives the change as effective 07.07.2026.",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "para 1",
+   "as_of": "2026-07-10"
+  },
+  {
+   "id": "f149",
+   "text": "The Common Advertisement Code is notified as Chapter IIID of the SEBI (Intermediaries) Regulations, 2008 and, with the circular, comes into force from April 08, 2027; AMFI is the supervisory body for mutual funds; advertisements must carry the standard warning prescribed by the Board and set disclaimers, in a minimum font size of 10; ads are reported to the supervisory body within three working days of issue (celebrity ads need prior approval), with comments within four working days; it applies to AMCs in addition to Chapter 14 of the Master Circular.",
+   "value": 10,
+   "unit": "font size",
+   "source": "s22",
+   "locator": "paras 2-8, 13, 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f150",
+   "text": "The Fifth Schedule (standard warning, Regulation 28) of the 2026 Regulations is omitted by the Second Amendment Regulations, 2026 with effect from 08.04.2027.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Fifth Schedule, footnote 4",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f151",
+   "text": "From December 15, 2026, AMCs disclose within one month of each financial year end, under 'Remuneration', the consolidated pay of the CEO, CIO and COO, of the top ten employees, the number of employees paid one crore two lakh rupees or more a year, and the ratio of CEO pay to median pay; fund manager pay for a unitholder's schemes is given on request. It replaces Master Circular para 6.13.",
+   "value": null,
+   "unit": null,
+   "source": "s23",
+   "locator": "paras 4, 6",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f152",
+   "text": "From November 5, 2026, the asset management company of a Specialized Investment Fund may itself determine and record an investor's accredited status (manager-led accreditation), an optional route alongside accreditation agencies.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "paras 3.1, 3.5, 10.1",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f153",
+   "text": "From July 21, 2026, anyone selling or distributing SIF products needs the NISM Series-V-D Specialized Investment Fund Distributors certification, which also covers mutual funds; the earlier NISM Series XIII derivatives requirement stops applying after September 21, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "para 3 (21.10.1-21.10.4)",
+   "as_of": "2026-07-21"
+  },
+  {
+   "id": "f154",
+   "text": "SEBI consultation paper issued March 24, 2026 proposed allowing Gift Cards/Gift PPIs to subscribe to mutual fund units; current rules cap e-wallet and cash subscriptions at INR 50,000 per MF per financial year; comments were due by April 14, 2026.",
+   "value": 50000,
+   "unit": "₹",
+   "source": "s26",
+   "locator": "paras 1.1, 2.2.4, comments para 1",
+   "as_of": "2026-03-24"
+  },
+  {
+   "id": "f155",
+   "text": "SEBI consultation paper issued February 05, 2026 proposed extending standing instructions for SWP/STP to mutual fund units held in demat form, which today need a separate instruction for each withdrawal or transfer; comments were due by February 26, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s27",
+   "locator": "paras 1.1, 3.1, 5.2",
+   "as_of": "2026-02-05"
+  },
+  {
+   "id": "f156",
+   "text": "Segregated portfolio provisions come from SEBI circulars dated December 28, 2018 and November 07, 2019.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 5.5, footnotes 89-90",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f157",
+   "text": "The front-running institutional mechanism comes from SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/107 dated August 05, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 7.17, footnote",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f158",
+   "text": "SEBI (Portfolio Managers) Regulations, 2026, Chapter VI (Regulations 29-34): PRIM is an investment approach investing client funds only in direct plans of mutual funds including index funds, ETFs and SIFs; minimum Rs 25 lakh per client (Reg 33(1)); fees and limits on investment in associates are left to the Board (Reg 34); in effect from April 1, 2027.",
+   "value": 25,
+   "unit": "₹ lakh",
+   "source": "s19",
+   "locator": "Reg 1(2), 2(z), 29-34",
+   "as_of": "2026-10-08"
+  },
+  {
+   "id": "f159",
+   "text": "The PMS minimum investment per client does not apply to an accredited investor (2020 Regulations, Reg 23(2), second proviso).",
+   "value": null,
+   "unit": null,
+   "source": "s18",
+   "locator": "Reg 23(2) second proviso",
+   "as_of": "2025-09-03"
+  },
+  {
+   "id": "f160",
+   "text": "The AIF minimum of one crore rupees per investor does not apply to an accredited investor.",
+   "value": null,
+   "unit": null,
+   "source": "s17",
+   "locator": "Reg 10(c), second proviso",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f161",
+   "text": "Investment Company Act of 1940, Sec. 5(a)(1): an open-end company is a management company offering for sale or having outstanding any redeemable security of which it is the issuer.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "Sec. 5(a)(1)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f162",
+   "text": "Sec. 5(b)(1): a diversified company has at least 75 per centum of the value of its total assets in cash, Government securities, securities of other investment companies and other securities limited, per issuer, to not more than 5 per centum of its total assets and not more than 10 per centum of the issuer's outstanding voting securities; any other management company is non-diversified.",
+   "value": 75,
+   "unit": "%",
+   "source": "s28",
+   "locator": "Sec. 5(b)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f163",
+   "text": "Sec. 10(a): no registered investment company may have a board of directors more than 60 per centum of whose members are interested persons of the company.",
+   "value": 60,
+   "unit": "%",
+   "source": "s28",
+   "locator": "Sec. 10(a)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f164",
+   "text": "Sec. 17(f)(1): every registered management company keeps its securities in the custody of a qualified bank, a member of a national securities exchange, or itself, under SEC rules.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "Sec. 17(f)(1)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f165",
+   "text": "Sec. 18(f)(1): a registered open-end company may borrow only from a bank, and only if asset coverage of at least 300 per centum for all borrowings exists immediately after; if coverage falls below it, borrowings must be reduced within three days.",
+   "value": 300,
+   "unit": "%",
+   "source": "s28",
+   "locator": "Sec. 18(f)(1)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f166",
+   "text": "Sec. 22(e): no registered investment company may suspend redemption or postpone payment for more than seven days after tender, except while the New York Stock Exchange is closed or trading is restricted, during an emergency, or as the SEC permits by order.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "Sec. 22(e)",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f168",
+   "text": "AMFI announced on July 16, 2026 modifications to its Procedure to Claim Units / Proceeds upon death of a Unit holder (address mismatches resolved on the latest documented address; name and signature mismatches under a framework like Annexure-10 of SEBI's RTA Master Circular of Feb 06, 2026); the updated SOP guidelines were communicated to all member AMCs and take effect immediately.",
+   "value": null,
+   "unit": null,
+   "source": "s30",
+   "locator": "full release",
+   "as_of": "2026-07-16"
+  },
+  {
+   "id": "f167",
+   "text": "SEBI advised AMFI to simplify its standards on 'Procedure to Claim Units / Proceeds upon death of a unit holder', and AMFI has amended them: on an address mismatch AMCs may rely on the latest available address supported by documents; on a name or signature mismatch AMCs may follow a framework like the RTA guidelines in SEBI's RTA Master Circular of February 06, 2026 (self-certified documents such as Aadhaar or passport for a name mismatch); AMFI is to train the entities involved.",
+   "value": null,
+   "unit": null,
+   "source": "s29",
+   "locator": "paras 1-3",
+   "as_of": "2026-07-17"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "nav",
+   "args": {
+    "assets": 102550000,
+    "liabilities": 2550000,
+    "units": 8000000
+   },
+   "result": 12.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "12.50"
+  },
+  {
+   "id": "c2",
+   "fn": "units_bought",
+   "args": {
+    "amount": 50000,
+    "nav": 12.5
+   },
+   "result": 4000.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4,000"
+  },
+  {
+   "id": "c3",
+   "fn": "after_charge",
+   "args": {
+    "amount": 12.5,
+    "charge": 0.01
+   },
+   "result": 12.375,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "12.375"
+  },
+  {
+   "id": "c4",
+   "fn": "after_charge",
+   "args": {
+    "amount": 50000,
+    "charge": 0.01
+   },
+   "result": 49500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "49,500"
+  },
+  {
+   "id": "c5",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.12,
+    "years": 10,
+    "ter_a": 0.009,
+    "ter_b": 0.021
+   },
+   "result": 286511.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,86,511",
+   "key": "value_a"
+  },
+  {
+   "id": "c6",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.12,
+    "years": 10,
+    "ter_a": 0.009,
+    "ter_b": 0.021
+   },
+   "result": 257026.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,57,026",
+   "key": "value_b"
+  },
+  {
+   "id": "c7",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.12,
+    "years": 10,
+    "ter_a": 0.009,
+    "ter_b": 0.021
+   },
+   "result": 29485.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "29,485",
+   "key": "gap"
+  },
+  {
+   "id": "c8",
+   "fn": "cagr",
+   "args": {
+    "start": 16.5,
+    "end": 88.89,
+    "years": 10
+   },
+   "result": 0.183,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "18.3"
+  },
+  {
+   "id": "c9",
+   "fn": "cagr",
+   "args": {
+    "start": 11.7,
+    "end": 28.96,
+    "years": 5
+   },
+   "result": 0.199,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.9"
+  },
+  {
+   "id": "c10",
+   "fn": "absolute_return",
+   "args": {
+    "start": 25648,
+    "end": 26343
+   },
+   "result": 0.027,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "2.7"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "SEBI (Mutual Funds) Regulations, 2026 govern registration, trust structure, AMC, trustees, custodian, schemes, NAV, expenses and disclosures; the 1996 Regulations are repealed.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, F. No. SEBI/LAD-NRO/GN/2026/296 (notification SEBI/LAD-NRO/GN/2026/294), as amended July 7 and Oct 10, 2026",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "Master Circular for Mutual Funds consolidates operational rules (offer documents, NAV, cut-off, valuation, expenses, investor rights, SIF, MF Lite).",
+   "instrument": "Master Circular HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026 dated March 20, 2026 (replaces Master Circular of June 27, 2024)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r3",
+   "rule": "Mutual fund to be a trust under a registered deed executed by sponsor in favour of trustee.",
+   "instrument": "Reg 9",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r4",
+   "rule": "Sponsor eligibility (two routes), 40% minimum contribution, AMC net worth Rs 50 crore (Route 1) / Rs 150 crore at registration then Rs 100 crore (Route 2).",
+   "instrument": "Reg 5",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r5",
+   "rule": "Cross-holding cap: no 10% or more stake or board seat in another mutual fund's AMC/trustee.",
+   "instrument": "Reg 6",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "Trustee board two-thirds independent with independent chair; trustees' rights and obligations and half-yearly reporting.",
+   "instrument": "Regs 11-12",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r7",
+   "rule": "Custodian appointment and independence conditions.",
+   "instrument": "Regs 13-14",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r8",
+   "rule": "AMC eligibility, board 50% non-associate, change of control exit option, termination by 75% unitholders.",
+   "instrument": "Regs 16-19",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r9",
+   "rule": "AMC obligations including RTA appointment, associate broker 5% limit, front-running mechanism, UHPC, valuation liability.",
+   "instrument": "Reg 22",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r10",
+   "rule": "Scheme winding up and unitholder consent by simple majority of participating votes (one vote per unit).",
+   "instrument": "Regs 36-38",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r11",
+   "rule": "Borrowing limited to 20% of net assets for up to six months; intraday borrowing for timing mismatches permitted under Reg 42(2), with conditions (purposes, amount limit, same-day repayment, cost on the AMC) set by the circular of July 10, 2026.",
+   "instrument": "Reg 42 (42(2) substituted w.e.f. 2026-07-07); Circular HO/(92)2026-IMD-POD-2/I/16006/2026 dated July 10, 2026",
+   "effective": "2026-09-01",
+   "source": "s1"
+  },
+  {
+   "id": "r12",
+   "rule": "Daily NAV computation; exit load max 3% credited to scheme; 15% p.a. interest on delayed payouts.",
+   "instrument": "Regs 43, 44, 46",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r13",
+   "rule": "Base expense ratio limits, brokerage caps (6 bps cash, 2 bps derivatives) and TER definition.",
+   "instrument": "Regs 66-67",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r14",
+   "rule": "Specialized Investment Fund minimum Rs 10 lakh per investor (except accredited investors).",
+   "instrument": "Reg 49 and Master Circular Chapter 21 (circulars of Feb 27, 2025 and Apr 11, 2025)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r15",
+   "rule": "Mutual Fund Lite light-touch regime for passive schemes.",
+   "instrument": "Chapter X (Regs 56-65) and Master Circular Chapter 20 (circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of Dec 31, 2024)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r16",
+   "rule": "Grievance redressal within 21 calendar days; ODR-style dispute mechanism.",
+   "instrument": "Reg 71",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r17",
+   "rule": "Uniform cut-off timings for NAV applicability (1:30 pm liquid purchases; 3:00 pm others; redemption cut-off 3:00 pm, 7:00 pm online for overnight funds).",
+   "instrument": "Master Circular para 9.4 (redemption cut-off per circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of Apr 22, 2025)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r18",
+   "rule": "Redemption proceeds within 3 working days (5 for overseas-heavy schemes).",
+   "instrument": "Master Circular para 15.3 (circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of Nov 25, 2022)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r19",
+   "rule": "Segregated portfolio on credit events.",
+   "instrument": "Master Circular para 5.5 (circulars of Dec 28, 2018 and Nov 07, 2019)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r20",
+   "rule": "Liquid funds 20% liquid assets; other debt schemes 10%; liquid fund 7-day graded exit load.",
+   "instrument": "Master Circular paras 5.6-5.7 (circulars of Sep 20, 2019 and Nov 06, 2020)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r21",
+   "rule": "Restriction on redemption only in systemic events, max 10 working days in 90 days, first Rs 2 lakh exempt.",
+   "instrument": "Master Circular para 5.3 (circular of May 31, 2016)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r22",
+   "rule": "Riskometer (six levels) evaluated monthly; product labelling.",
+   "instrument": "Master Circular para 6.16-6.17 (circular SEBI/HO/IMD/PoD1/CIR/P/2024/150 of Nov 05, 2024)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r23",
+   "rule": "Minimum 20 investors and 25% single-investor cap per scheme.",
+   "instrument": "Master Circular para 7.19",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r24",
+   "rule": "AMC skin in the game: 0.03% to 0.13% of AUM by risk level.",
+   "instrument": "Master Circular para 7.13 (circular SEBI/HO/IMD/IMD-IDOF5/P/CIR/2021/624 of Sep 2, 2021)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r25",
+   "rule": "Front-running institutional mechanism.",
+   "instrument": "Master Circular para 7.17 (circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/107 of Aug 05, 2024); Reg 22(8)(b)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r26",
+   "rule": "Prudential investment limits (10% per company equity, rating-based single-issuer debt limits, 10% of paid-up capital).",
+   "instrument": "Master Circular para 13.1; Sixth Schedule",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r27",
+   "rule": "No entry load; full trail commission; direct plan expenses not above regular plan.",
+   "instrument": "Master Circular paras 11.3.5, 11.5, 11.7",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r28",
+   "rule": "Investor complaints disclosure and SCORES link; Investor Charter; UHPC.",
+   "instrument": "Master Circular paras 6.14, 7.10 (UHPC per circular of Jul 07, 2023)",
+   "effective": "2026-04-01",
+   "source": "s2"
+  },
+  {
+   "id": "r29",
+   "rule": "PMS minimum Rs 50 lakh per client (2020 Regulations in force until replaced).",
+   "instrument": "SEBI (Portfolio Managers) Regulations, 2020 (text as amended up to Sep 3, 2025), Reg 23(2)",
+   "effective": "2025-09-03",
+   "source": "s18"
+  },
+  {
+   "id": "r30",
+   "rule": "AIF minimum investment Rs 1 crore per investor.",
+   "instrument": "SEBI (AIF) Regulations, 2012, Reg 10(c)",
+   "effective": "2026-10-15",
+   "source": "s17"
+  },
+  {
+   "id": "r34",
+   "rule": "AMFI standards on claiming units or proceeds on a unit holder's death, simplified at SEBI's advice (address and name/signature mismatches); took effect on 16 July 2026 per AMFI, as reported in SEBI PR 41/2026 of 17 July 2026.",
+   "instrument": "AMFI 'Procedure to Claim Units / Proceeds upon death of a Unit holder' (modified; AMFI release of July 16, 2026); SEBI press release PR No. 41/2026 dated July 17, 2026",
+   "effective": "2026-07-16",
+   "source": "s30"
+  },
+  {
+   "id": "r31",
+   "rule": "Executive remuneration disclosure by AMCs within one month of financial year end (replaces Master Circular para 6.13).",
+   "instrument": "Circular HO/24/13/15(6)2026-IMD-POD-1 I/27906/2026 dated December 15, 2026",
+   "effective": "2026-12-15",
+   "source": "s23"
+  },
+  {
+   "id": "r32",
+   "rule": "Manager-led accreditation: SIF AMCs (and AIF managers, portfolio managers) may determine an investor's accredited status.",
+   "instrument": "Circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026 dated November 5, 2026",
+   "effective": "2026-11-05",
+   "source": "s24"
+  },
+  {
+   "id": "r33",
+   "rule": "SIF distributors need the NISM Series-V-D certification (Master Circular para 21.10 modified).",
+   "instrument": "Circular HO/24/13/17(1)2026-IMD-POD-1/I/16895/2026 dated July 21, 2026",
+   "effective": "2026-07-21",
+   "source": "s25"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "SEBI (Portfolio Managers) Regulations, 2026 replace the 2020 Regulations; PMS minimum stays Rs 50 lakh, and the waiver for accredited investors continues.",
+   "stage": "notified, effective later",
+   "announced": "2026-10-08",
+   "expected": "2027-04-01",
+   "source": "s19"
+  },
+  {
+   "id": "a2",
+   "change": "Net settlement of funds for mutual fund schemes' outright cash-market trades (scheme-level).",
+   "stage": "notified, effective later",
+   "announced": "2026-11-05",
+   "expected": "2027-04-01",
+   "source": "s7"
+  },
+  {
+   "id": "a3",
+   "change": "Reg 28 of the MF Regulations points to the Advertisement Code in Chapter IIID of the SEBI (Intermediaries) Regulations, and the Fifth Schedule (standard warning) is omitted, by the MF (Second Amendment) Regulations, 2026 notified on October 10, 2026.",
+   "stage": "notified, effective later",
+   "announced": "2026-10-10",
+   "expected": "2027-04-08",
+   "source": "s1"
+  },
+  {
+   "id": "a4",
+   "change": "Custodian Regulations amendment: custodians must use SEBI-registered Vault Managers for gold/silver of ETF schemes.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s4"
+  },
+  {
+   "id": "a5",
+   "change": "AMFI chief executive (or AMC association representative) may be appointed to governing board of a recognised LPCC.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s4"
+  },
+  {
+   "id": "a6",
+   "change": "PRIM: portfolio managers investing clients' money only in direct plans of MFs, index funds, ETFs and SIFs, minimum Rs 25 lakh (Chapter VI of the PMS Regulations, 2026); the 1% fee cap and 25% affiliate cap approved by the board still await a SEBI circular.",
+   "stage": "notified, effective later",
+   "announced": "2026-10-08",
+   "expected": "2027-04-01",
+   "source": "s19"
+  },
+  {
+   "id": "a7",
+   "change": "Third-party payments in MFs (payroll deduction by employers, commissions paid in units by AMCs, etc.).",
+   "stage": "consultation paper",
+   "announced": "2026-05-20",
+   "expected": "not announced",
+   "source": "s6"
+  },
+  {
+   "id": "a10",
+   "change": "Common Advertisement Code circular: set disclaimers (minimum font size 10), reporting of ads to AMFI within three working days, prior AMFI approval of celebrity ads; for AMCs on top of Master Circular Chapter 14.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "s22"
+  },
+  {
+   "id": "a8",
+   "change": "Gift Card / Gift PPI for subscribing to mutual fund units.",
+   "stage": "consultation paper",
+   "announced": "2026-03-24",
+   "expected": "not announced",
+   "source": "s26"
+  },
+  {
+   "id": "a9",
+   "change": "Standing instructions for SWP/STP on mutual fund units held in demat form.",
+   "stage": "consultation paper",
+   "announced": "2026-02-05",
+   "expected": "not announced",
+   "source": "s27"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a mutual fund, and how is it different from buying stocks directly?",
+   "bank_ids": [
+    "MFD-01"
+   ]
+  },
+  {
+   "q": "How big is the Indian mutual fund industry, and how fast is it growing?",
+   "bank_ids": [
+    "MFD-27"
+   ]
+  },
+  {
+   "q": "Which mutual fund should I invest in, and what do people compare?",
+   "bank_ids": [
+    "MFD-26"
+   ]
+  },
+  {
+   "q": "Which mutual funds hold the most of a given stock, and what limits apply?",
+   "bank_ids": [
+    "COM-33"
+   ]
+  },
+  {
+   "q": "Who are the sponsor, trustee, AMC, custodian and registrar, and what does each do?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does an investor's money travel from application to NAV and back on redemption?",
+   "bank_ids": []
+  },
+  {
+   "q": "What are the expense limits under the SEBI (Mutual Funds) Regulations, 2026?",
+   "bank_ids": []
+  },
+  {
+   "q": "What happened in the US-64, Franklin Templeton and Axis Mutual Fund cases?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is a mutual fund different from a PMS or an AIF?",
+   "bank_ids": [
+    "ALT-13"
+   ]
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/mutual-fund-and-sip-flows",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company",
+   "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries",
+   "/learn/sectors/financial-services/capital-markets/financial-products-distributor",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/mutual-fund-score",
+   "/learn/tools/mf-portfolio"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "In Indian law a mutual fund is a trust."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 1: the parties are put in place"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By structure"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Worked example (illustrative; the scheme is an assumption)."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "in force from 1 April 2026"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Changes announced, not yet in force"
+  },
+  "tax": {
+   "status": "no_data",
+   "reason": "This document does not cover tax; tax is linked to /learn/knowledge/mutual-funds/mutual-fund-taxation-in-india and /learn/knowledge/market-concepts/taxing-your-investments."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Investment Company Act of 1940"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "US-64 and the split of UTI, July 2001"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "the trust structure is the main protection"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Liquidity and redemption risk"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "SEBI board meeting releases"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read the SEBI (Mutual Funds) Regulations 2026 for amendments, the Master Circular, and SEBI board releases each quarter; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI (Mutual Funds) Regulations, 2026 amendments",
+   "SEBI Master Circular for Mutual Funds",
+   "SEBI board meeting releases",
+   "SEBI (Portfolio Managers) Regulations, 2026 commencement on 2027-04-01",
+   "net settlement circular effective 2027-04-01",
+   "AMFI monthly data"
+  ]
+ },
+ "glossary": {
+  "Asset management company (AMC)": "The company appointed by the trustees, with SEBI's approval, to manage a mutual fund's schemes.",
+  "Base Expense Ratio": "The ceiling on a scheme's expenses under Regulation 66 of the 2026 Regulations, before brokerage, transaction cost and statutory levies.",
+  "Consolidated account statement (CAS)": "A monthly statement of all an investor's mutual fund transactions across fund houses, matched by PAN.",
+  "Custodian": "A SEBI-registered entity that keeps a scheme's securities safe.",
+  "Exit load": "A charge on redemption, at most 3% of NAV in an open-ended scheme, credited back to the scheme.",
+  "Folio": "An investor account number with a fund house; one investor can hold several.",
+  "NAV": "Net asset value per unit: net assets of a scheme divided by units outstanding.",
+  "Registrar and transfer agent (RTA)": "The registrar to an issue and share transfer agent, registered under SEBI's 2025 RTA Regulations, that an AMC must appoint before launching any scheme (Regulation 22(2)(v) of the SEBI (Mutual Funds) Regulations, 2026).",
+  "Sponsor": "The person who establishes the mutual fund and contributes at least 40% of the AMC's net worth.",
+  "Total expense ratio (TER)": "Base expenses plus permitted brokerage, transaction cost and statutory levies, disclosed daily.",
+  "Trustee company": "The company that holds a mutual fund's property in trust for unit holders and supervises the AMC.",
+  "Unit": "One undivided share in the assets of a scheme."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 28,
+  "calcs_recomputed": 10,
+  "findings": 22,
+  "fixed": 22,
+  "notes": 17,
+  "notes_open": [
+   "R2: the refusals by EUR-Lex, IOSCO and the SEC were not re-tested by the checker"
+  ]
+ }
+}
