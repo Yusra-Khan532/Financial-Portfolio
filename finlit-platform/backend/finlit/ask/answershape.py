@@ -36,6 +36,8 @@ FOLLOWUPS_MIN, FOLLOWUPS_MAX = 2, 3
 REASON = re.compile(r"^(?:no|none|nothing|not held|finlit (?:holds no|does not hold|doesn't hold|has no))\b", re.I)
 _HEAD = re.compile(r"^(?:#{1,4}\s*)?\**\s*\d{1,2}[.)]\s+(what it means|context|what to watch)\s*\**\s*:?\s*$", re.I)
 _POINT = re.compile(r"^\s*(?:[-•*·▪–])\s+")
+# The answer's close or a table's source line ("Sources: ...", "**Source:** ..."): never a point of a part (the coordinator, 24 Dec 2026)
+_SOURCES = re.compile(r"^\**\s*sources?\s*:\s*\**\s*(.*)$", re.I)
 _SOURCE = re.compile(r"\[[^\]\n]{3,160}\]")
 _FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|pts?\b)|\b\d{1,3}(?:,\d{2,3})+\b)", re.I)
 _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
@@ -100,14 +102,23 @@ def render(p: Parts) -> str:
 
 def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
     """The parts of an answer's text (the inverse of render, and tolerant of the house heading forms "**1. Context**" and "## 2. Context").
-    A part whose one point is a reason line is read as missing, with that reason."""
+    A part whose one point is a reason line is read as missing, with that reason. A "Source(s):" line (the answer's close, or a table's source) is
+    never a point of a part, and a bare "Sources:" heading takes its list of points with it (the coordinator, 24 Dec 2026)."""
     lead, cur = "", None
     lead_points: List[str] = []
     got: Dict[str, List[str]] = {k: [] for k, _ in HEADS}
+    in_sources = False      # under a bare "Sources:" heading: its list of points is the close, never a part's
     for raw in (text or "").replace("\r", "").split("\n"):
         line = raw.strip()
         if not line:
             continue
+        s = _SOURCES.match(line)
+        if s and lead:      # a source line (the close, or under a table) is never filed as a point; the lead itself is never one
+            in_sources = not s.group(1).strip()
+            continue
+        if in_sources and _POINT.match(line):
+            continue
+        in_sources = False
         h = _HEAD.match(line)
         if h:
             cur = {"what it means": "meaning", "context": "context", "what to watch": "watch"}[h.group(1).lower()]
