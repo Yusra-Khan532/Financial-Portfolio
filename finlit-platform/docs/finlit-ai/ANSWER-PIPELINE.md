@@ -117,5 +117,9 @@ a series over time is the point; follow-up chips under "To go deeper:"; the figu
 
 ## 6. Rules that never change
 Describe, never advise. No figure the evidence does not hold. Sources named and dated. No outside site's text, tables or figures copied.
-No AI provider or model named in member-facing text. Members' data never leaves FinLit and never trains a model. Tests are never skipped or
+No AI provider or model named in member-facing text. A member's own data (portfolio, watchlist, name, contact
+details, question memory) is never sent to the outside writer and never trains a model; questions about it are answered on FinLit's own server.
+The question itself, the chat's recent messages and the FinLit data behind the answer do go to the writer, so the Privacy notice and the
+Disclosures must say so, in wording the owner approves, before the switch is turned on (corrected 25 Dec 2026: this section first said that
+no member data leaves FinLit, which did not count the question). Tests are never skipped or
 weakened, and a grader is never loosened.
