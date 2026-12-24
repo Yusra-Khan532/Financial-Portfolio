@@ -50,7 +50,22 @@ def test_both_rules_are_given_each_with_its_date_and_source():
     for r in rows:
         assert not any(o in r["text_html"] for o in ("stopped taking new money and are to merge", "replace them."))
     src = next(s for s in d["sections"] if s["key"] == "src")
-    assert MC in src["body_html"] and "Master Circular of 20 Mar 2026" in src["lead"] and "20 Mar 2026" in d["meta"]
+    assert "20 Mar 2026" in d["meta"]
+
+
+def test_the_master_circular_is_cited_as_the_rule_in_force_and_february_only_as_its_history():
+    """The Master Circular rescinded the 26 Feb 2026 circular (para 4, page 2; Appendix serial 4, page 316), in force from 1 Apr 2026 (para 8,
+    page 3); the category rules are its paras 3.7 to 3.10 (coordinator and KC-1, 24 Dec 2026)."""
+    d, _ = _doc()
+    sec = {s["key"]: s for s in d["sections"]}
+    assert sec["glance"]["lead"].startswith("SEBI's Master Circular for Mutual Funds, in force since 1 Apr 2026, sorts schemes into five groups")
+    assert "Master Circular for Mutual Funds of 20 Mar 2026, in force since 1 Apr 2026, which rescinded the circular of 26 Feb 2026" in sec["src"]["lead"]
+    items = re.findall(r"<li>(.*?)</li>", sec["src"]["body_html"])
+    assert MC in items[0] and "the rule in force (categories, paras 3.7 to 3.10" in items[0]
+    assert "26 Feb 2026: history, rescinded by the master circular from 1 Apr 2026" in items[1]
+    mar = [r for r in content.all_changes() if r["doc_id"] == "B41" and r["happened_on"].isoformat() == "2026-03-20"][0]
+    assert "rescinded the February circular and now holds the category rules (paras 3.7 to 3.10)" in mar["text_html"]
+    assert "Category rules are SEBI's circular of 26 Feb 2026" not in sec["src"]["lead"] and "SEBI's circular of 26 Feb 2026 sorts" not in sec["glance"]["lead"]
 
 
 def test_the_old_line_is_named_retired_and_is_no_longer_in_the_pack():
