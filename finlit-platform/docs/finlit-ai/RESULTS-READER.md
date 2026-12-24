@@ -302,6 +302,14 @@ column rules taken out, and a short list of misread words and serials mended (`_
 expenses, profit before exceptional items and profit before tax tie, so revenue, every expense line and PBT are kept. Its garbled figures
 ("224328" for 2,243.28) are dropped with their reason, never guessed. Its consolidated head is too garbled to read and is declined.
 
+## A printed nil and a gap (24 Dec 2026, reader version results-pl-3)
+
+A line counts as nil only when the filing prints it as nil, zero or "-"; a line the filing does not print is a gap (the coordinator's rule).
+The reader keeps a printed nil as 0.0, only when the column's ties hold, for the exceptional items, the share of associates, discontinued
+operations, other income and the non-controlling interests, and, since version 3 (A13's derived KPIs read them), finance costs,
+depreciation, purchases of stock-in-trade and changes in inventories. A line not printed stays absent. A stored quarter that gains such a
+0.0 is stored again (its old row superseded), with the figures it held unchanged.
+
 ## The check against the exchange's XBRL: `backend/finlit/resultsread/xbrlcmp.py` (23 Dec 2026)
 
 The coordinator asked for a read-only check of the reader against the XBRL that companies file with their Reg 33 results. The XBRL is on the

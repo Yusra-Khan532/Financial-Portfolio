@@ -42,7 +42,10 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from ..kpireg import bank_results as BR
 
-READER = "results-pl-2"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342)
+READER = "results-pl-3"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342); 3: NIL_KEPT widened
+# a line the filing prints as nil ("-", "NIL") whose column ties is kept as 0.0, a printed nil; a line it does not print stays absent, a gap
+# (the coordinator's rule, 24 Dec 2026; FinEdge's rows hold 0 there too). The expense lines A13's derived KPIs read joined with version 3.
+NIL_KEPT = ("exceptional", "associates", "discontinued", "other_income", "nci", "finance", "depreciation", "purchases", "inventories")
 
 # ------------------------------------------------------------------------------------------------ units
 _UNITS: Tuple[Tuple["re.Pattern[str]", float, str], ...] = (
@@ -1168,7 +1171,7 @@ def _tie(cols: List[date], basis: str, unit: Optional[Tuple[float, str]], face: 
                 fails = [n for n, ks in failed if key in ks]
                 reason = (f"does not tie ({', '.join(fails)})" if fails else "no total of the filing bears it out")
             if reason is None:
-                if fe is None or v is None and key not in ("exceptional", "associates", "discontinued", "other_income", "nci"):
+                if fe is None or v is None and key not in NIL_KEPT:
                     continue
                 if key in ("eps_basic", "eps_diluted"):
                     col["row"][fe] = v
