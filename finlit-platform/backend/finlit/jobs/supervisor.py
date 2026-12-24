@@ -32,6 +32,7 @@ SHUTDOWN_WAIT_S = 20.0
 PROBE_EVERY_S = 300.0
 FRESHNESS_EVERY_S = 600.0
 FORCE_MAX_ATTEMPTS = 2
+STARVED_ALERT_H = 24.0   # task #928: a due job waiting this long for its turn raises an admin alert (every job runs every day)
 # A job that needs more memory than this container has had free with no job running (in the last IDLE_WINDOW_S) can never fit beside another job:
 # it runs ALONE. The jobs started before it finish, nothing new starts beside it, and once nothing else runs it starts, even below its weight, after
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
@@ -209,6 +210,7 @@ class Plan:
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
+    has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
 
 # The owner's written exception (21 Nov 2026): "Saturday night till Sunday morning the sector job is given priority; other jobs can be stopped at that
@@ -692,14 +694,20 @@ class Supervisor:
     def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
         """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
         (MEMBER_LIVE_JOBS), a job owning a market-hours dataset (market_live: listing), a live-price job past its interval (market_stale_min), or
-        a job past a market-facing promise (_market_facing). lab-rsi's 15-minute heatmap and the other run-alone jobs are not: they wait for an
-        overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
+        a job past a market-facing promise (_market_facing: candles, price-sections, lab-*), and results only while its work probe says a
+        declared result is waiting. A late job that is not market-facing (ingest, ingest-day, concalls, world-*) and lab-rsi's 15-minute heatmap
+        are not: they wait for an overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
         job = self.jobs.get(name) if name else None
         if job is None:
             return False
         if name in MEMBER_LIVE_JOBS or market_live(job) or self.market_stale_min(job, plan.states.get(name), now) is not None:
             return True
-        return name in plan.late_due and self._market_facing(job)
+        if not (name in plan.late_due and self._market_facing(job)):
+            return False      # a late job that is not market-facing (ingest, ingest-day, concalls, world-*) never takes an overdue job's slice
+        # 24 Dec 2026 (09:20:03Z, the coordinator): a late market-facing job with a work probe (results) is members' live work only while it has
+        # work waiting (a declared result not yet read); nothing waiting, the overdue export keeps its slice. An unanswerable probe counts as
+        # waiting. A late market-facing job without one (candles, price-sections, lab-*: what members see) stays members' live work
+        return not (job.work_probe and plan.has_work.get(name) is False)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
@@ -799,6 +807,9 @@ class Supervisor:
         # does not keep its turn over them: they are looked at first, and the claim goes back to the queue
         plan.late_due = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.sla.kind != "none" and n in states
                          and not yields_to_move(j) and sla_status(j, states[n], now).breached]
+        for n in plan.late_due:       # 24 Dec 2026: a late job's own work probe (results), read only while it is late (Job.work_probe)
+            if self.jobs[n].work_probe:
+                plan.has_work[n] = await self._probe(self.jobs[n].work_probe, now)
         if claim and claim not in plan.late_due and claim not in starved and plan.late_due:
             claim = None
         # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
@@ -1368,10 +1379,30 @@ class Supervisor:
             for d in self.last_fresh_report.get("datasets", []):
                 if d["status"] != "stale":
                     continue
+                # task #928 (the owner, 24 Dec 2026: "make it alert on admin and everywhere"): a stale dataset alerts the moment it is seen, not only
+                # after its job was forced twice (that could take hours). The text says what has been done about it; when the forced runs did not
+                # help, the alert is updated to say so.
                 owners = [states.get(o) for o in d.get("jobs", []) if o in states]
                 if owners and all(o.forced_attempts >= FORCE_MAX_ATTEMPTS for o in owners if o) and not any(o.running for o in owners if o):
-                    problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
-                                     f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}) even after the job was run again twice. {d.get('detail') or ''}"))
+                    done = "even after the job was run again twice."
+                elif owners:
+                    done = "its job has been asked to run again now."
+                else:
+                    done = "no job is set to refresh it automatically."
+                problems.append((f"stale:{d['key']}", f"FinLit data is stale: {d['label']}",
+                                 f"{d['label']} is stale (expected {d.get('expected')}, found {d.get('actual')}): {done} {d.get('detail') or ''}"))
+        # task #928: a due job that has waited more than STARVED_ALERT_H for its turn (memory, the lane, a run-alone job) alerts too, also one with no
+        # time promise (the FinEdge export waited 65 hours in Dec 2026 with no alert at all); a job already reported overdue is not repeated
+        overdue_keys = {k for k, _, _ in problems if k.startswith("overdue:")}
+        for name in plan.starved:
+            job, st, v = self.jobs.get(name), plan.states.get(name), plan.verdicts.get(name)
+            if job is None or st is None or v is None or f"overdue:{name}" in overdue_keys:
+                continue
+            waits = [w for w in (self.starved_h(job, st, now), self.no_promise_overdue(job, st, now)) if w is not None and w != float("inf")]
+            if waits and max(waits) >= STARVED_ALERT_H:
+                problems.append((f"starved:{name}", f"FinLit job has not run for a day: {name}",
+                                 f"{name} ({job.what}) has waited {max(waits):.1f} hours for its turn and has not run since. State: {v.state}: {v.reason}. "
+                                 f"Last result: {st.last_status}. Open /api/jobs/status for the full picture."))
         if self.extra_alerts:
             try:
                 problems += await self.extra_alerts(now)
@@ -1380,6 +1411,12 @@ class Supervisor:
         for key, subject, body in problems:
             if await self.notifier.alert(key, subject, body, now):
                 sent.append(key)
+        digest = getattr(self.notifier, "daily_digest", None)
+        if digest is not None and problems:     # task #928: one mail a day per admin while anything is open (alerts.Notifier.daily_digest)
+            try:
+                await digest(now)
+            except Exception:
+                log.exception("the daily digest failed")
         open_keys = getattr(self.notifier, "open_keys", None)
         if open_keys is not None:       # a problem that is no longer there closes its alert, with a short 'resolved' notice
             live = {k for k, _, _ in problems}
