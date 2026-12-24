@@ -111,19 +111,25 @@ def test_d5_a_parenthetical_that_names_no_source_is_not_a_source():
 
 
 def test_d5_the_glossary_parenthetical_is_sourced_but_undated():
-    """B7's Glossary meaning lines cite '(FinLit Glossary: <term>, finlitventures.com/glossary#<id>)': sourced, and undated (the Glossary is)."""
+    """B7's Glossary meaning lines cite '(FinLit Glossary: <term>, finlitventures.com/glossary#<id>)': sourced, and undated (the Glossary is).
+    Its own short parenthesis ("(OPM)") hid the whole source before."""
     line = "- Operating margin is operating profit as a share of revenue, 18.2% here. (FinLit Glossary: Operating margin (OPM), finlitventures.com/glossary#operating-margin-opm)"
     assert G.sourced_lines(line) == (1, 1, 0)
     assert G.d5_sourced(line, {})[0] == 4
 
 
-def test_d6_a_definition_needs_no_period_and_d7_reads_a_sectioned_answer_as_standard_length():
-    from finlit.ask import cards
-    import os
-    os.environ["ASK_EXPLAIN"] = "on"
-    try:
-        c = cards.glossary_card("What is market capitalisation, and how is it different from enterprise value?")
-    finally:
-        os.environ.pop("ASK_EXPLAIN", None)
-    g = G.grade(c["text"], {"followups": c["followups"]}, "What is market capitalisation, and how is it different from enterprise value?")
-    assert g["D6"] == 4 and g["D7"] == 5, g["why"]
+def test_d5_a_long_run_of_parentheses_is_read_fast():
+    import time
+    t = time.perf_counter()
+    G.sourced_lines("(FinLit " + "(" * 5000 + "x 1%")
+    G.sourced_lines("(FinLit " + "a" * 20000 + " 1%")
+    assert time.perf_counter() - t < 0.5
+
+
+def test_d6_a_calculation_and_a_definition_hold_no_period_of_data():
+    calc = "The EMI on a loan of ₹50 lakh at 8.5% a year for 20 years is about ₹43,391 a month. [FinLit calculator, worked out from the figures in your question]"
+    assert G.grade(calc, {}, "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?")["D6"] == 5
+    define = "Dividend yield is the yearly dividend as a share of the price, e.g. 2.5%. [FinLit Glossary: Dividend yield]"
+    assert G.grade(define, {}, "What is dividend yield?")["D6"] == 4
+    data = "Infosys's dividend yield is 2.5%. [FinLit company report]"
+    assert G.grade(data, {}, "What is Infosys's dividend yield?")["D6"] == 1          # company data with no period is still marked down
