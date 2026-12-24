@@ -329,6 +329,13 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
 
 
 # ---------------------------------------------------------------------------------------------- the data
+def guard_own(body: dict) -> dict:
+    """A stored ownership section with #2457's rules applied when it was built before them (23 Dec 2026, for #899: Venky's all-zero June 2026
+    filing read as missing, not 0 -> 56.11; the year-ago filing by date): normalize/ownership.guard_stored, the function the build uses too."""
+    from .normalize.ownership import guard_stored
+    return guard_stored(body)[0]
+
+
 async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[dict, Any]]:
     """23 Dec 2026 (A3-auto's report 235: JWL and TITAGARH read as "no shareholding filing" while both file every quarter): a company whose report
     was pruned (21 Dec) or never built has no stored ownership section, but the FinEdge capture keeps its shareholding-pattern answer
@@ -369,7 +376,7 @@ async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict
         except jsonx.JSONDecodeError:
             continue
         if isinstance(body, dict) and body.get("periods"):
-            owns[r["symbol"]] = body
+            owns[r["symbol"]] = guard_own(body)
             if newest is None or r["generated_at"] > newest:
                 newest = r["generated_at"]
     for sym, (body, at) in (await captured_shareholding(conn, [s for s in syms if s not in owns])).items():
