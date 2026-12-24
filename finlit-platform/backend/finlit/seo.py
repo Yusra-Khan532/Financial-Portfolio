@@ -214,8 +214,9 @@ FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the 
 # Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
 JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>; task #723:
-# /learn/indices/<slug> and /learn/tools/<slug>); a real page only while the doc is published (web.py asks finlit.learn).
-LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
+# /learn/indices/<slug> and /learn/tools/<slug>; the Knowledge Centre: /learn/knowledge/<category>/<slug>); a real page only while the doc is
+# published (web.py asks finlit.learn).
+LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools|knowledge)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
 # Task #787: FinLit's monthly data stories (/research/data, /research/data/<slug>); only the slugs in finlit/datastory.py are pages.
 DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -255,6 +256,7 @@ REDIRECTS: Dict[str, str] = {
     "learn/economy": "/learn",
     "learn/indices": "/learn",               # task #723: the index docs and the tool guides, the same way
     "learn/tools": "/learn",
+    "learn/knowledge": "/learn",             # the Knowledge Centre's documents (family K) open on their own addresses
     # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
     # company is found (web.py, timeline_moved), a made-up one is a 404
     "timeline": "/news",
