@@ -351,6 +351,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     question = service.summary_question(body.symbol or "") if kind == "summary" else body.question.strip()
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
     checking = bool(body.check and is_admin and kind == "question")
+    from . import explainswitch   # the explained answer shape's release switch, read once for this question (Console > Feature switches)
+    await explainswitch.enter(store.pool)
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)

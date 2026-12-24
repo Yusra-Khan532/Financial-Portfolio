@@ -21,7 +21,6 @@ not-held lines alone: the lines are left as they are. OWN-AI's conditions for th
 before the text is joined, behind ASK_EXPLAIN (off by default, so today's text is unchanged byte for byte)."""
 from __future__ import annotations
 
-import os
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -47,7 +46,9 @@ JUDGEMENT = re.compile(r"\b(?:expensive|cheap|overvalued|undervalued|good|bad|wo
 
 
 def on() -> bool:
-    return (os.environ.get(ENV) or "off").strip().lower() in ("on", "1", "true", "yes")
+    """The one switch (ask/explainswitch.py): the release flag as read for this question, or ASK_EXPLAIN=on in tests and bank runs."""
+    from . import explainswitch
+    return explainswitch.on()
 
 
 def _facts(lines: Sequence[str]) -> List[str]:
