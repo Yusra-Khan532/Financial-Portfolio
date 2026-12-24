@@ -30,7 +30,7 @@ RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "sea
 # Concept docs (data/concept_docs.csv, pack.CONCEPTS): economy docs B42 onwards written in the repo for what FinLit AI is asked and the pack holds.
 # Family K (docs/finlit-ai/KNOWLEDGE-CENTRE.md): the Knowledge Centre documents K001-K199 at /learn/knowledge/<category>/<slug>, listed in
 # data/knowledge_docs.csv; published (phase 1) only once its data/knowledge/<doc_id>.json is written and passes scripts/knowledge_audit.py.
-EXPECTED_FAMILIES = {"A": 290, "B": 88, "C": 7, "D": 45, "K": 199}
+EXPECTED_FAMILIES = {"A": 290, "B": 94, "C": 7, "D": 45, "K": 199}
 
 # Rule O (spec section 4, templates.json order_driven_industries): the order-driven industries among NSE's 59.
 ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "Industrial Manufacturing", "Transport Infrastructure"}
