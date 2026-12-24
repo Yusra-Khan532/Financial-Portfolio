@@ -58,8 +58,8 @@ def _int(text: Optional[str]) -> Optional[int]:
 
 
 def process(proc_self: str = PROC_SELF, cgroup: str = CGROUP, now: Optional[float] = None) -> Dict[str, Any]:
-    """webRssMb, webSwapMb (the website process), webCgMb, webCgSwapMb, webAnonMb (its container), pyBlocksK, webUpMin. A figure that
-    cannot be read is left out."""
+    """webRssMb, webSwapMb (the website process), webCgMb, webCgSwapMb, webAnonMb, webCgMaxMb, webCgSwapMaxMb, webCgLowMb, webLowEvents (its container), pyBlocksK,
+    webUpMin. A figure that cannot be read is left out."""
     out: Dict[str, Any] = {}
     for line in (_read(f"{proc_self}/status") or "").splitlines():
         for key, name in (("VmRSS:", "webRssMb"), ("VmSwap:", "webSwapMb")):
@@ -73,6 +73,19 @@ def process(proc_self: str = PROC_SELF, cgroup: str = CGROUP, now: Optional[floa
     swp = _int(_read(f"{cgroup}/memory.swap.current"))
     if swp is not None:
         out["webCgSwapMb"] = round(swp / MB)
+    for name, key in (("memory.max", "webCgMaxMb"), ("memory.swap.max", "webCgSwapMaxMb")):   # the container's real ceilings ("max" = none: left out)
+        lim = _int(_read(f"{cgroup}/{name}"))
+        if lim is not None:
+            out[key] = round(lim / MB)
+    low = _int(_read(f"{cgroup}/memory.low"))       # the protection deploy/aws/web-protect.sh sets (24 Dec 2026); 0 when none
+    if low is not None:
+        out["webCgLowMb"] = round(low / MB)
+    for line in (_read(f"{cgroup}/memory.events") or "").splitlines():
+        if line.startswith("low "):                   # how often the kernel had to reclaim below that protection
+            v = _int(line[4:])
+            if v is not None:
+                out["webLowEvents"] = v
+            break
     for line in (_read(f"{cgroup}/memory.stat") or "").splitlines():
         if line.startswith("anon "):
             v = _int(line[5:])
