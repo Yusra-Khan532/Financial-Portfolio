@@ -98,3 +98,86 @@ def test_the_pack_renders_in_the_house_shape_the_graders_read():
     assert about["text"].startswith("HDFC Bank is a private-sector bank.")                         # a broad ask leads with what it does
     assert "In the Sep 2026 quarter" in "\n".join(about["parts"]["context"])
     assert X.render({"items": []}, Q2) is None
+
+
+# ------------------------------------------------------------------ the card (A2): the run's questions decide when it answers
+import pytest  # noqa: E402
+
+from finlit.ask import companies, explainswitch  # noqa: E402
+
+RUN = {
+    "What does Titan do, and how has its business changed over the last five years?": True,       # M9 Q1
+    "Explain HDFC Bank's latest quarterly results in simple words. What went well and what did not?": True,   # Q2
+    "What happened with Reliance Industries in the last month: results, announcements and news?": True,       # Q8
+    "Tell me about Zomato.": True,                                                                 # Q9
+    "Tell me about Dixon Technologies.": True,                                                     # C1.1
+    "Is Asian Paints expensive right now compared with its own history and its peers?": False,    # Q3: the value card's
+    "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.": False,     # Q4: a comparison
+    "Should I buy Infosys now?": False,                                                            # Q10: the advice path
+    "What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?": False,   # Q5: a concept
+    "What does TCS do?": False,                                                                    # B3's profile card answers it
+}
+
+
+@pytest.mark.parametrize("question, broad", list(RUN.items()))
+def test_the_card_answers_the_runs_broad_company_asks_only(question, broad):
+    assert X.asks_company_explainer(question) is broad
+
+
+class GW:
+    def __init__(self, routes, fail=()):
+        self.routes, self.fail, self.asked = routes, set(fail), []
+
+    async def json(self, path, subject=""):
+        self.asked.append(path)
+        if path in self.fail:
+            raise RuntimeError("route down")
+        return self.routes.get(path, {})
+
+
+SUMMARY = {"profile": {"name": "HDFC Bank Ltd"}, "quote": {"asOf": "2026-12-24T15:30:00"},
+           "keyMetrics": [{"label": "Profit CAGR", "value": 18.0, "unit": "%", "period": "5Y"}]}
+
+
+@pytest.fixture
+def one_company(monkeypatch):
+    names, symbols = companies.index_from([["HDFCBANK", "HDFC Bank Ltd"], ["TITAN", "Titan Company Ltd"], ["TITANBIO", "Titan Biotech Ltd"]])
+
+    async def load(gw):
+        return names, symbols
+    monkeypatch.setattr(companies, "load", load)
+    import finlit.ask.cards as cards
+
+    async def lender(gw, sym):
+        return sym == "HDFCBANK"
+    monkeypatch.setattr(cards, "_is_lender", lender)
+    explainswitch._request.set(True)
+    yield
+    explainswitch._request.set(None)
+
+
+async def test_the_card_composes_the_runs_q2_from_held_figures(one_company):
+    gw = GW({"/api/stocks/HDFCBANK": SUMMARY, "/api/stocks/HDFCBANK/financials": HDFC})
+    card = await X.company_card(gw, None, Q2)
+    assert card["kind"] == "company" and card["subject"] == {"kind": "company", "id": "HDFCBANK"}
+    assert card["text"].startswith("In the Sep 2026 quarter, HDFC Bank Ltd's net profit was ₹17,000 Cr, up 6.2%")
+    assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in card["text"] and "- What went well:" in card["text"]
+    assert "Profit grew 18.0% a year, compounded, over the last 5 years." in "\n".join(card["parts"]["context"])
+    assert len(card["followups"]) == 3 and card["shared"] is False
+
+
+async def test_one_failing_read_never_sinks_the_card_and_nothing_held_gives_none(one_company):
+    gw = GW({"/api/stocks/HDFCBANK": SUMMARY, "/api/stocks/HDFCBANK/financials": HDFC}, fail={"/api/stocks/HDFCBANK/brief"})
+    assert (await X.company_card(gw, None, Q2)) is not None                  # the brief's route down: the rest still answers
+    empty = GW({}, fail={"/api/stocks/HDFCBANK/financials"})
+    assert (await X.company_card(empty, None, "Tell me about HDFC Bank.")) is None      # nothing held: the next card or the ladder answers
+
+
+async def test_off_ambiguous_or_narrow_asks_go_on_down_the_chain(one_company, monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)                              # the per-question switch alone decides here
+    gw = GW({"/api/stocks/HDFCBANK": SUMMARY, "/api/stocks/HDFCBANK/financials": HDFC})
+    assert await X.company_card(gw, None, "Tell me about HDFC Bank and Titan Company.") is None   # two companies: never a guess (A1 asks back)
+    assert await X.company_card(gw, None, "Should I buy HDFC Bank now?") is None
+    assert gw.asked == []                                                         # neither read a single route
+    explainswitch._request.set(False)
+    assert await X.company_card(gw, None, Q2) is None and gw.asked == []          # the switch off: no read at all

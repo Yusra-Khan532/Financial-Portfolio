@@ -234,3 +234,56 @@ def render(pack_: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
             f"How is {name} valued against its own history?", f"What are the main risks for {name}'s business?"]
     followups = [q for q in asks if not _JUDGE.search(q)][:3]
     return {"text": "\n".join(lines), "parts": parts, "followups": followups, "asOf": (pack_ or {}).get("asOf")}
+
+
+# ------------------------------------------------------------------ the company explainer card (A2; the coordinator's placement, 25 Dec 2026)
+# A broad question about one company: "Tell me about Zomato", "What does Titan do, and how has its business changed", "What happened with
+# Reliance in the last month", "Explain HDFC Bank's latest results in simple words". A plain "What does TCS do?" stays with B3's profile card
+# (the company's own About lines and its revenue mix), which answers it. It sits in the card chain before the results card, behind
+# the explained-answer switch; a narrower ask (one figure, valuation alone, a comparison, advice) goes on to the card that answers it.
+BROAD = re.compile(r"\btell me about\b|\bhow has\b.{1,60}?\b(?:business|company)\b.{0,30}?\b(?:changed|grown|evolved|done)\b|"
+                   r"\bwhat happened (?:with|to|at)\b|\boverview of\b|\bin simple words\b|\bexplain\b.{1,60}?\bresults?\b", re.I)
+
+
+def asks_company_explainer(question: str) -> bool:
+    """A broad ask about a company (BROAD), never a comparison or an advice question (those have their own answers). Pure: tested."""
+    from .advice import advice_intent
+    from .blueprints import is_comparison
+    q = question or ""
+    return bool(BROAD.search(q)) and not is_comparison(q) and not advice_intent(q)
+
+
+async def company_card(gw: Any, store: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The company explainer card, or None (the switch off, not a broad ask, not exactly one company, or nothing held to say). Its three reads
+    run together (the company summary, the quarterly results, the published brief), each failing alone; any figure it says is the reads'."""
+    import asyncio
+    from . import answershape, briefs as BR, companies as C
+    from .cards import _is_lender
+    from .profilecards import about_card
+    if not answershape.enabled() or not asks_company_explainer(question):
+        return None
+    names, symbols = await C.load(gw)
+    found = C.find(question, names, symbols, limit=2)
+    if len(found) != 1:                          # an ambiguous or missing name is the A1 rule's (B3): never a guess here
+        return None
+    sym = found[0]
+    summary, fin, brief, lender = await asyncio.gather(
+        gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}"), gw.json(f"/api/stocks/{sym}/financials", subject="The financial statements"),
+        gw.json(BR.ROUTE.format(s=sym), subject=f"The company brief of {sym}"), _is_lender(gw, sym), return_exceptions=True)
+    summary = summary if isinstance(summary, dict) else {}
+    fin = fin if isinstance(fin, dict) else {}
+    lender = lender if isinstance(lender, bool) else False
+    name = ((summary.get("profile") or {}).get("name")) or sym
+    about = None
+    if isinstance(brief, dict):
+        a = about_card(sym, BR.compact(brief), None)
+        first = next((x for x in (a or {}).get("text", "").split("\n") if x.startswith("- ")), None)
+        about = first[2:] if first else None
+    as_of = str(((summary.get("quote") or {}).get("asOf")) or "")[:10] or None
+    p = pack(question, name, sym, fin, lender, metrics=summary.get("keyMetrics") or [], about=about, as_of=as_of)
+    r = render(p, question)
+    if r is None:
+        return None
+    return {"kind": "company", "text": r["text"], "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
+            "sources": ["get_company_card", "get_financials", "get_company_brief"], "shared": False, "subject": {"kind": "company", "id": sym},
+            "followups": r["followups"], "parts": r["parts"]}
