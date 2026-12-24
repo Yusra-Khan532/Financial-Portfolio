@@ -1,0 +1,128 @@
+{
+ "symbol": "HINDUNILVR",
+ "name": "Hindustan Unilever Ltd",
+ "statement": "consolidated",
+ "generatedAt": "2026-12-23T17:47:24+00:00",
+ "price": 2189.0,
+ "priceDate": "2026-12-23",
+ "priceNote": "previous close in FinLit's quote of 24 Dec 2026 (14:03 IST)",
+ "sharesCr": 234.96,
+ "pl": {
+  "FY21": {
+   "revenue": 47028.0,
+   "operating_profit": 11626.0,
+   "depreciation": 1074.0,
+   "net_profit": 7995.0,
+   "net_profit_continuing": 7995.0,
+   "discontinued_profit": -1.0,
+   "eps": 34.03
+  },
+  "FY22": {
+   "revenue": 52446.0,
+   "operating_profit": 12857.0,
+   "depreciation": 1091.0,
+   "net_profit": 8879.0,
+   "net_profit_continuing": 8879.0,
+   "discontinued_profit": 5.0,
+   "eps": 37.79
+  },
+  "FY23": {
+   "revenue": 60580.0,
+   "operating_profit": 14149.0,
+   "depreciation": 1137.0,
+   "net_profit": 10120.0,
+   "net_profit_continuing": 10120.0,
+   "discontinued_profit": -1.0,
+   "eps": 43.07
+  },
+  "FY24": {
+   "revenue": 61896.0,
+   "operating_profit": 14663.0,
+   "depreciation": 1216.0,
+   "net_profit": 10277.0,
+   "net_profit_continuing": 10277.0,
+   "discontinued_profit": 0.0,
+   "eps": 43.74
+  },
+  "FY25": {
+   "revenue": 63121.0,
+   "operating_profit": 14851.0,
+   "depreciation": 1355.0,
+   "net_profit": 10649.0,
+   "net_profit_continuing": 10649.0,
+   "discontinued_profit": 0.0,
+   "eps": 45.32
+  },
+  "FY26": {
+   "revenue": 64468.0,
+   "operating_profit": 15054.0,
+   "depreciation": 1333.0,
+   "net_profit": 15040.0,
+   "net_profit_continuing": 10633.0,
+   "discontinued_profit": 4407.0,
+   "eps": 64.01
+  }
+ },
+ "bs": {
+  "FY26": {
+   "total_equity": 48739.0,
+   "borrowings": 0.0,
+   "cash": 2583.0,
+   "investments": 4359.0
+  }
+ },
+ "cf": {
+  "FY22": {
+   "operating": 9048.0,
+   "capex": -1228.0,
+   "free_cash_flow": 7820.0,
+   "dividends_paid": -7526.0
+  },
+  "FY23": {
+   "operating": 9991.0,
+   "capex": -1192.0,
+   "free_cash_flow": 8799.0,
+   "dividends_paid": -8474.0
+  },
+  "FY24": {
+   "operating": 15469.0,
+   "capex": -1477.0,
+   "free_cash_flow": 13992.0,
+   "dividends_paid": -9416.0
+  },
+  "FY25": {
+   "operating": 11886.0,
+   "capex": -1254.0,
+   "free_cash_flow": 10632.0,
+   "dividends_paid": -12473.0
+  },
+  "FY26": {
+   "operating": 10999.0,
+   "capex": -1361.0,
+   "free_cash_flow": 9638.0,
+   "dividends_paid": -10124.0
+  }
+ },
+ "finlitKeyMetrics": {
+  "pe": {
+   "value": 48.39,
+   "period": "TTM",
+   "basis": "Consolidated, last 4 quarters, attributable profit, continuing operations"
+  },
+  "pb": {
+   "value": 10.49,
+   "period": "As of 23 Dec 2026",
+   "basis": null
+  },
+  "ev_ebitda": {
+   "value": 31.82,
+   "period": "TTM",
+   "basis": null
+  }
+ },
+ "gsec10": {
+  "value": 7.34,
+  "date": "2026-12-04",
+  "source": "FBIL 10-year G-sec par yield, as FinLit's Learn doc B04 reads it"
+ }
+}

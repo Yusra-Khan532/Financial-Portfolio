@@ -24,6 +24,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B95": {"EDU-09": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?", "EDU-11": "How does a discounted cash flow model work, step by step?", "EDU-12": "What is WACC, and how do you estimate the cost of equity with CAPM?", "EDU-13": "Why is free cash flow more important than accounting profit for valuation?", "COM-22": "What growth is built into the current share price (a reverse DCF)?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
     "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
@@ -129,6 +130,7 @@ NEXT_RELEASE = {
     "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B95": date(2027, 1, 15),    # FinLit re-reads Hindustan Unilever's closing price and the 10-year G-sec yield monthly
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -155,7 +157,13 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
                 # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
                 # takes the next three places
-                "What do delta, gamma, theta and vega tell me about an option?": 3}
+                "What do delta, gamma, theta and vega tell me about an option?": 3,
+                # B95's own FAQ answer and glance first and second; D19 (the P/E, EPS and PEG calculator) is on the same subject and takes the
+                # next four places
+                "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?": 2,
+                # B95's FAQ answer, its free cash flow FAQ and its formulas first; B88 (XIRR, a dated-cash-flow method) and a report's method
+                # note share "cash flow" and take the next places
+                "How does a discounted cash flow model work, step by step?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
