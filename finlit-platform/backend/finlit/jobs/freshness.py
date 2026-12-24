@@ -318,8 +318,16 @@ def judge_score_lag(lag: Dict[str, Any], now: datetime, visitors: bool) -> Datas
     return ds
 
 
-def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Optional[date], exp: date) -> Dataset:
-    """Stock quotes: during market hours the newest quote must be minutes old; outside them the newest quote must be the last close's."""
+QUOTES_JOB_EVERY_MIN = 15        # the quotes job's slower rhythm (registry.py interval_idle_min): member alerts need prices at least this often
+
+
+def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Optional[date], exp: date, summaries: Optional[datetime] = None) -> Dataset:
+    """Stock quotes: during market hours the newest quote must be minutes old; outside them the newest quote must be the last close's.
+
+    For #881 (21 Dec 2026): `newest` is the listing table's, and the listing job (every 30 minutes) kept it fresh while the quotes job, which writes the
+    price into each company's summary (the company page, FinLit AI, alerts), had not run since Sunday: the pages showed Friday's close at 11:22 IST on
+    Monday and this check said fresh. Inside market hours `summaries` (the quotes job's last success; None when not read) is judged too and the worse of the two counts:
+    late when older than QUOTES_JOB_EVERY_MIN, stale when older than an hour or taken before today's open."""
     jobs = ["listing", "quotes"]
     if newest is None:
         return Dataset("quotes", "Stock quotes", jobs, status="unknown", detail="no quotes held")
@@ -328,6 +336,17 @@ def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Option
     if market_open(now):
         ds = Dataset("quotes", "Stock quotes", jobs, expected="within 60 minutes (market open)", actual=fmt_ist(n), lag=round(age_min), lagUnit="minutes")
         ds.status = "fresh" if age_min <= 60 else "late" if age_min <= 180 else "stale"
+        rank = {"fresh": 0, "late": 1, "stale": 2}
+        if summaries is None:       # not read (no job_state row, or the read failed): judged on the listing table alone, as before
+            return ds
+        sm = summaries if summaries.tzinfo else summaries.replace(tzinfo=timezone.utc)
+        s_age = (now - sm).total_seconds() / 60
+        opened = datetime.combine(ist(now).date(), time(9, 15), IST)
+        s_status = "stale" if s_age > 60 or sm < opened else "late" if s_age > QUOTES_JOB_EVERY_MIN else "fresh"
+        if rank[s_status] > rank[ds.status]:
+            ds.status, ds.actual, ds.lag = s_status, fmt_ist(sm), round(s_age)
+            ds.detail = (f"the company pages' prices (the quotes job) were last refreshed {fmt_ist(sm)}"
+                         + (", before today's open" if sm < opened else f", {s_age:.0f} min ago") + f"; the listing table's newest is {fmt_ist(n)}")
         return ds
     # outside market hours: the newest quote must have been taken at or after the close of the expected session
     close = datetime.combine(exp, time(15, 30), IST)
@@ -518,6 +537,7 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
     f: Dict[str, Any] = {}
     async with store.pool.acquire() as conn:
         f["listing_newest"] = await _one(conn, "SELECT max(updated_at) FROM listing_quotes")
+        f["quotes_job_ok"] = await _one(conn, "SELECT last_success_at FROM job_state WHERE job = 'quotes'")     # for #881: the company pages' prices
         f["price_ref"] = await _one(conn, "SELECT max(day) FROM price_daily WHERE symbol = ANY($1)", list(REFERENCE))
         f["scores_newest"] = await _one(conn, "SELECT max(updated_at) FROM scores")
         f["prism_newest"] = await _one(conn, "SELECT max(generated_at) FROM prism_reports")
@@ -678,7 +698,7 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     today = ist(now).date()
     exp = effective_expected(now, f.get("found_target"))
     ds: List[Dataset] = []
-    ds.append(judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp))
+    ds.append(judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp, f.get("quotes_job_ok")))
     ds.append(judge_session("daily_prices", "Daily price history", ["technicals", "ingest"], f.get("price_ref"), exp, now, 1.0, 14.0, "newest bar of the large reference companies"))
     ds.append(judge_index(f.get("index_t"), now, bool(f.get("visitors"))))
     ds.append(judge_technicals(int(f.get("tech_total") or 0), int(f.get("tech_behind") or 0), f.get("tech_newest_bar"), exp, now, int(f.get("tech_no_newer") or 0)))
