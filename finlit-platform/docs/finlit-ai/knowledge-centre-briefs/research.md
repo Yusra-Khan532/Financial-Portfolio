@@ -99,3 +99,11 @@ news or law-report site is a third-party copy, even of a signed order: it is not
 <date>"), never present the earlier order as final, retry before the document is finished, and record the attempt in a review note. For
 every enforcement order a document tells, look for what followed (appeal, modification, settlement, later clearance) and tell the latest
 state that a primary source shows.
+
+**Rules carried into the 2026 Mutual Funds Regulations (KC-1, 24 Dec 2026).** A duty the 2026 Regulations carry over usually began
+earlier, under the 1996 Regulations as amended: the stress-test duty began on 1 April 2025 (regulation 25(30), inserted by
+SEBI/LAD-NRO/GN/2025/230), not 1 April 2026. Date such a rule from the amendment that first imposed it, and cite the 2026 Regulations as the
+text now carrying it. The same holds for any rule restated in a new master circular or consolidated text.
+
+**SEBI's listings: single pages only.** SEBI's site refused scripted paging of its circular listing as "unauthorized activity". Open single
+pages, at least 10 s apart, and state in the review note which months a search did not cover.
