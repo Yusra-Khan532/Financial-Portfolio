@@ -4,11 +4,12 @@ five-year growth from the company card. Every figure is the company report's own
 from finlit.ask import companyexplain as X
 from finlit.ask.figcheck import figures_in
 
+# synthetic figures, round on purpose: a fixture never carries a figure from another site's answer (the coordinator's guard, 25 Dec 2026)
 HDFC = {"meta": {"statement": "standalone"},
         "quarterly": {"pl": {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"],
                              "periodEnds": ["2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"],
-                             "rows": {"revenue": [85000, 86500, 88000, 90000, 92000], "operating_profit": [20000, 20400, 20800, 21000, 20500],
-                                      "net_profit": [18630, 18900, 19100, 18155, 19510], "eps": [24.3, 24.6, 24.9, 23.7, 25.4]}}}}
+                             "rows": {"revenue": [80000, 82000, 84000, 86000, 88000], "operating_profit": [20000, 20400, 20800, 21000, 20000],
+                                      "net_profit": [16000, 16200, 16400, 16000, 17000], "eps": [20.0, 20.2, 20.4, 20.0, 21.0]}}}}
 Q2 = "Explain HDFC Bank's latest quarterly results in simple words. What went well and what did not?"
 
 
@@ -16,30 +17,32 @@ def test_the_latest_quarter_is_read_against_a_year_earlier_and_the_quarter_befor
     rows = X.quarter_rows(HDFC, lender=True)
     np_ = next(r for r in rows if r["key"] == "net_profit")
     assert np_["period"] == "Sep 2026" and np_["year_period"] == "Sep 2025" and np_["before_period"] == "Jun 2026"
-    assert round(np_["yoy"], 1) == 4.7 and round(np_["qoq"], 1) == 7.5
+    assert round(np_["yoy"], 2) == 6.25 and round(np_["qoq"], 2) == 6.25
     assert next(r for r in rows if r["key"] == "operating_profit")["label"].startswith("Operating profit (after interest")
 
 
 def test_the_verdict_restates_the_held_figures_only_and_cites_them():
     v = X.verdict("HDFC Bank", X.quarter_rows(HDFC, lender=True))
-    assert v == ("In the Sep 2026 quarter, HDFC Bank's net profit was ₹19,510 Cr, up 4.7% on the Sep 2025 quarter, on revenue up 8.2%. "
+    assert v == ("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr, up 6.2% on the Sep 2025 quarter, on revenue up 10.0%. "
                  "[FinLit company report, quarterly results · standalone]")
 
 
 def test_the_quarter_is_a_small_table_the_panel_draws():
     t = X.table(X.quarter_rows(HDFC, lender=True))
     assert t[0] == "| Sep 2026 quarter | Sep 2026 | Sep 2025 | Change |" and t[1] == "|---|---|---|---|"
-    assert "| Net profit | ₹19,510 Cr | ₹18,630 Cr | +4.7% |" in t
+    assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in t
     assert len(t) == 6
 
 
 def test_what_went_well_and_what_did_not_are_the_signs_of_held_changes():
     assert X.asks_well_and_not(Q2) and not X.asks_well_and_not("What were HDFC Bank's latest results?")
     w = X.well_and_not(X.quarter_rows(HDFC, lender=True))
-    assert "Net profit rose 4.7% on a year earlier, to ₹19,510 Cr." in w["well"]
-    assert "Operating profit fell 2.4% on the quarter before (Jun 2026)." in w["not"]
-    for line in w["well"] + w["not"]:                          # describes only: no judgement words
-        assert not any(x in line.lower() for x in ("good", "bad", "strong", "weak", "disappoint", "impressive"))
+    assert "Net profit rose 6.2% on a year earlier, to ₹17,000 Cr." in w["well"]
+    assert "Operating profit fell 4.8% on the quarter before (Jun 2026)." in w["not"]
+    from finlit.ask.answershape import _JUDGE
+    for line in w["well"] + w["not"]:                          # describes only: B3's judgement rule and the coordinator's words find nothing
+        assert not _JUDGE.search(line), line
+        assert not any(x in line.lower() for x in ("good", "bad", "strong", "weak", "disappoint", "impressive", "healthy", "solid", "poor"))
 
 
 def test_a_loss_gives_no_percentage_and_no_quarter_gives_nothing():

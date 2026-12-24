@@ -3,7 +3,7 @@ says what Titan does", "HDFC Bank's Sep 2026 quarter is on its page and was neve
 from FinLit's own figures and each cited, in the shape of the question:
 
   - the latest quarter against the same quarter a year earlier (and the quarter before), as a small table, with a one-line verdict that only
-    restates the held figures ("net profit was ₹19,510 Cr, up 4.7% on a year earlier");
+    restates the held figures ("net profit was ₹17,000 Cr, up 6.2% on a year earlier");
   - "what went well" and "what did not", when the member asks it that way: the measures that rose and the measures that fell, each said with
     its figure; a sign is a fact, never a judgement of the company;
   - the five-year growth of sales and profit from the company card, each with what it means in plain words.
