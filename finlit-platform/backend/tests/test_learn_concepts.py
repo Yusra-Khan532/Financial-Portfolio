@@ -23,6 +23,10 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B88": {"PRT-10": "What is my portfolio's XIRR, given these dated cash flows?"},
+    "B87": {"CUR-03": "How has the rupee done against the dollar, euro and yuan over 10 years?"},
+    "B86": {"NEW-10": "What did SEBI change at its latest board meeting?"},
+    "B85": {"M6-21": "Which industries are most cyclical, and how did their profits behave in the last downturn?"},
     "B84": {"NEW-16": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?"},
     "B83": {"ECO-03": "What does the Atlanta Fed GDPNow estimate say for this quarter?"},
     "B82": {"PFT-17": "Old or new tax regime: which is better for my salary and deductions?"},
@@ -114,8 +118,11 @@ NEXT_RELEASE = {
     "B81": date(2027, 2, 1),    # Union Budget 2027-28
     "B82": date(2027, 2, 1),    # Union Budget 2027-28
     "B83": date(2027, 1, 4),    # GDPNow update
+    "B85": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
+    "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ

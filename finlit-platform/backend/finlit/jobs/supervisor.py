@@ -988,7 +988,7 @@ class Supervisor:
             log.warning("job weights not recalibrated (%s); the last ones stay in use", type(exc).__name__)
             return
         cap = self.capacity_mb()
-        self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap)
+        self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap, floors={n: j.peak_floor_mb for n, j in self.jobs.items()})
         fetch_d = getattr(self.state, "recent_durations", None)
         if fetch_d is not None:
             try:
