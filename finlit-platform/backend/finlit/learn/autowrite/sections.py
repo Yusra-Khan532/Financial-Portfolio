@@ -372,7 +372,7 @@ def _peer(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         r += [c(f"c.{s}.op_margin"), c(f"c.{s}.sales_5y", "signed"), c(f"c.{s}.ret_1y", "signed")]
         rows.append(r)
     med = ["<b>Median, companies worth ₹100 Cr or more</b>", "", "", c("g.median_pe", "fixed"), c("g.median_pb", "fixed"), c("g.median_roe")] + \
-          ([] if lender else [c("g.median_roce")]) + [c("g.median_op_margin"), c("g.median_sales_5y", "signed"), c("g.median_ret_1y", "fixed")]
+          ([] if lender else [c("g.median_roce")]) + [c("g.median_op_margin"), c("g.median_sales_5y", "signed"), c("g.median_ret_1y", "signed")]
     rows.append(med)
     cap = f"The {len(L)} largest companies by market value, FinLit data, {reg.day}"
     blocks.append(Block(html=table(cap, head, rows, wide=True)))
@@ -459,6 +459,10 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                 doc = esc(f"{d.get('kind') or 'filing'}{', page ' + str(d['page']) if d.get('page') else ''}")
                 if host and any(host == o or host.endswith("." + o) for o in checks.OFFICIAL):
                     doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a>'
+                elif host and (d.get("link") or "").startswith("https://"):
+                    # a filing on the company's own site keeps its link and says where it is: the audit's known official_source warning,
+                    # never unlinked to clear it (the coordinator's rule, 23 Dec 2026, #862)
+                    doc = f'<a href="{html.escape(d["link"], quote=True)}" rel="noopener">{doc}</a> {esc("(on the company’s own site)")}'
                 rows.append([link(co["symbol"], names.get(co["symbol"], co["symbol"])), esc(v.get("label") or v.get("measure")), esc(v["asPrinted"]),
                              esc(v.get("period") or ""), doc])
         if rows:

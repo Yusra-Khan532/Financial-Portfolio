@@ -13,7 +13,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .deck_results import Spec, _p, labels, read_deck
+from .deck_results import IT_SPECS, Spec, _p, labels, read_deck
 
 _GUIDE = r"guidance|outlook|target|expect|plan(?:ned|s)?\b|aspir"
 _MOVE = r"growth|grew|declin|\bup\b|\bdown\b|y\s*-?o\s*-?y|q\s*-?o\s*-?q|change|market\s+share|share\s+of\s+industry"
@@ -223,6 +223,30 @@ MINERAL_SPECS: Tuple[Spec, ...] = (
          "mt", 0.01, 100.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|value|price|realis|per\s+tonne" + _NOT_RS), implied="mt"),
 )
 
+# ---------------------------------------------------------------------------------------------------- and five more (23 Dec 2026)
+# Consumer durables: a jeweller's or footwear chain's stores are the retailers' (RETAIL_SPECS) and a paint maker's volume growth is the
+# consumer goods makers' (FMCG_SPECS); an IT-enabled services company's headcount is the IT companies' (deck_results.IT_SPECS).
+DURABLE_SPECS: Tuple[Spec, ...] = (RETAIL_SPECS[0], FMCG_SPECS[0])
+SHIPPING_SPECS: Tuple[Spec, ...] = (
+    Spec("vessels", _p(r"(?:owned\s+|operated\s+|total\s+|current\s+)?fleet(?:\s+(?:size|strength|count))?(?:\s*\(\s*(?:vessels|ships|nos?\.?)\s*\))?|"
+                        r"(?:number\s+of\s+)?(?:vessels|ships)(?:\s+(?:owned|operated|in\s+(?:the\s+)?fleet))?"), "count", 1.0, 500.0,
+         skip=_p(r"on\s+order|order\s*book|ordered|addition|added|acqui|sold|sale|deliver|induct|\bage\b|utili[sz]|dwt|deadweight|\bgt\b|"
+                 r"tonnage|revenue|per\s+|days?\b|" + _MOVE + r"|" + _GUIDE)),
+)
+PAPER_SPECS: Tuple[Spec, ...] = (
+    Spec("paper_sales_mt", _p(r"(?:paper(?:\s+(?:and|&)\s+board)?\s+|board\s+|total\s+)?sales\s+volumes?|(?:paper|board)\s+sales|volumes?\s+sold"),
+         "mt", 0.001, 5.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|value|realis|price|per\s+tonne|exports?\s+share" + _NOT_RS), implied="mt"),
+    Spec("paper_production_mt", _p(r"(?:paper(?:\s+(?:and|&)\s+board)?\s+|board\s+|total\s+)?production\b"), "mt", 0.001, 5.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|cost|value|utili[sz]ation|pulp|per\s+tonne" + _NOT_RS), implied="mt"),
+)
+FINTECH_SPECS: Tuple[Spec, ...] = (
+    Spec("gmv", _p(r"\bgmv\b|gross\s+merchandi[sz]e\s+value|(?:total\s+)?payment\s+(?:volumes?|value)\s+processed"), "cr", 1_000.0, 10_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|take\s+rate|per\s+|bps|basis\s+points|margin|share|" + _PCT_LABEL)),
+    Spec("mtu", _p(r"monthly\s+transacting\s+users|\bmtus?\b|average\s+mtu"), "count", 100_000.0, 1_000_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|per\s+|share|revenue|" + _PCT_LABEL)),
+)
+ITES_SPECS: Tuple[Spec, ...] = tuple(s for s in IT_SPECS if s.kpi == "headcount")
+
 # (registry key, reader version, specs)
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
@@ -236,6 +260,8 @@ SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("fertilizers", "fertilizers-deck-1", FERTILIZER_SPECS), ("logistics", "logistics-deck-1", LOGISTICS_SPECS),
     ("cinemas", "cinemas-deck-1", CINEMA_SPECS), ("restaurants", "restaurants-deck-1", RESTAURANT_SPECS),
     ("minerals", "minerals-deck-1", MINERAL_SPECS),
+    ("durables", "durables-deck-1", DURABLE_SPECS), ("shipping", "shipping-deck-1", SHIPPING_SPECS), ("paper", "paper-deck-1", PAPER_SPECS),
+    ("fintech", "fintech-deck-1", FINTECH_SPECS), ("ites", "ites-deck-1", ITES_SPECS),
 )
 SPECS = {key: specs for key, _, specs in SETS}
 READER = {key: rid for key, rid, _ in SETS}

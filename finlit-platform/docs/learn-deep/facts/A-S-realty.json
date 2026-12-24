@@ -7683,6 +7683,23 @@
       119.9,
       143.8
      ],
+     "finance_costs": [
+      624.5,
+      392.1,
+      356.4,
+      397.2,
+      199.1
+     ],
+     "effective_tax_rate_pct": [
+      27.6,
+      26.7,
+      24.2,
+      null,
+      10.6
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, the tax line is a credit"
+     ],
      "capex_to_revenue_pct": [
       2.6,
       1.1,
@@ -8080,6 +8097,23 @@
       162.2,
       56.6,
       28.0
+     ],
+     "finance_costs": [
+      680.3,
+      479.1,
+      479.8,
+      549.5,
+      656.7
+     ],
+     "effective_tax_rate_pct": [
+      29.6,
+      null,
+      23.2,
+      22.2,
+      21.6
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       0.4,
@@ -8479,6 +8513,20 @@
       211.7,
       198.2
      ],
+     "finance_costs": [
+      294.5,
+      341.2,
+      395.9,
+      403.2,
+      386.8
+     ],
+     "effective_tax_rate_pct": [
+      24.4,
+      11.9,
+      19.3,
+      18.4,
+      23.4
+     ],
      "capex_to_revenue_pct": [
       84.9,
       69.2,
@@ -8877,6 +8925,20 @@
       28.0,
       269.6
      ],
+     "finance_costs": [
+      555.3,
+      806.6,
+      1219.1,
+      1333.8,
+      1582.4
+     ],
+     "effective_tax_rate_pct": [
+      19.3,
+      24.9,
+      23.4,
+      17.4,
+      23.6
+     ],
      "capex_to_revenue_pct": [
       35.5,
       19.8,
@@ -9267,6 +9329,20 @@
       145.8,
       97.2,
       55.0
+     ],
+     "finance_costs": [
+      86.0,
+      169.1,
+      47.5,
+      265.2,
+      240.6
+     ],
+     "effective_tax_rate_pct": [
+      27.5,
+      15.9,
+      22.3,
+      24.5,
+      23.6
      ],
      "capex_to_revenue_pct": [
       44.8,
@@ -9665,6 +9741,20 @@
       -95.5,
       -160.2,
       -106.0
+     ],
+     "finance_costs": [
+      167.5,
+      174.2,
+      152.1,
+      173.7,
+      136.9
+     ],
+     "effective_tax_rate_pct": [
+      23.5,
+      20.9,
+      26.0,
+      19.4,
+      27.8
      ],
      "capex_to_revenue_pct": [
       8.0,
@@ -10072,6 +10162,23 @@
       145.1,
       -21.3
      ],
+     "finance_costs": [
+      443.6,
+      434.1,
+      491.0,
+      495.5,
+      409.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      20.4,
+      29.5,
+      21.7,
+      19.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       7.0,
       9.4,
@@ -10470,6 +10577,20 @@
       22.7,
       -78.4
      ],
+     "finance_costs": [
+      27.1,
+      31.8,
+      34.6,
+      11.0,
+      12.3
+     ],
+     "effective_tax_rate_pct": [
+      32.2,
+      26.6,
+      17.0,
+      14.1,
+      16.4
+     ],
      "capex_to_revenue_pct": [
       0.3,
       1.3,
@@ -10860,6 +10981,20 @@
       1318.3,
       211.1,
       222.3
+     ],
+     "finance_costs": [
+      308.3,
+      249.0,
+      245.5,
+      195.6,
+      137.4
+     ],
+     "effective_tax_rate_pct": [
+      26.8,
+      28.1,
+      33.8,
+      28.8,
+      25.5
      ],
      "capex_to_revenue_pct": [
       0.8,
@@ -11259,6 +11394,24 @@
       null,
       null
      ],
+     "finance_costs": [
+      52.2,
+      53.9,
+      35.5,
+      45.8,
+      64.4
+     ],
+     "effective_tax_rate_pct": [
+      24.6,
+      34.7,
+      30.7,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       3.1,
       2.5,
@@ -11459,6 +11612,24 @@
       null,
       null,
       null
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -11819,6 +11990,19 @@
       495.3,
       11.5
      ],
+     "finance_costs": [
+      30.2,
+      51.5,
+      60.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      3.7,
+      16.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, the tax line is a credit"
+     ],
      "capex_to_revenue_pct": [
       2.9,
       1.8,
@@ -12101,6 +12285,12 @@
      "cash_conversion_pct": [
       -137.5
      ],
+     "finance_costs": [
+      1.9
+     ],
+     "effective_tax_rate_pct": [
+      25.5
+     ],
      "capex_to_revenue_pct": [
       0.1
      ],
@@ -12304,6 +12494,19 @@
       null,
       551.3,
       -3923.5
+     ],
+     "finance_costs": [
+      43.0,
+      61.9,
+      65.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      29.7,
+      32.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, profit before tax was nil or a loss"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -12716,6 +12919,27 @@
       708.3,
       null
      ],
+     "finance_costs": [
+      109.9,
+      27.6,
+      9.2,
+      460.8,
+      549.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, the tax line is a credit",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       0.0,
       0.2,
@@ -12998,6 +13222,18 @@
       163.4,
       -6.6,
       -536.2
+     ],
+     "finance_costs": [
+      36.0,
+      40.1,
+      51.5,
+      79.1
+     ],
+     "effective_tax_rate_pct": [
+      27.5,
+      28.9,
+      25.7,
+      14.5
      ],
      "capex_to_revenue_pct": [
       16.6,
@@ -13317,6 +13553,14 @@
       2258.1,
       905.1
      ],
+     "finance_costs": [
+      53.2,
+      70.0
+     ],
+     "effective_tax_rate_pct": [
+      66.3,
+      16.0
+     ],
      "capex_to_revenue_pct": [
       1.9,
       4.0
@@ -13556,6 +13800,20 @@
       138.4,
       68.5,
       67.3
+     ],
+     "finance_costs": [
+      36.3,
+      13.5,
+      3.7,
+      3.8,
+      4.0
+     ],
+     "effective_tax_rate_pct": [
+      27.4,
+      57.4,
+      25.7,
+      25.4,
+      28.0
      ],
      "capex_to_revenue_pct": [
       1.3,
@@ -13968,6 +14226,20 @@
       -29.9,
       -34.2
      ],
+     "finance_costs": [
+      4.7,
+      4.4,
+      7.3,
+      12.7,
+      14.9
+     ],
+     "effective_tax_rate_pct": [
+      16.9,
+      10.8,
+      20.7,
+      10.1,
+      1.2
+     ],
      "capex_to_revenue_pct": [
       19.6,
       9.0,
@@ -14044,7 +14316,322 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       14.0,
+       14.1,
+       14.7,
+       14.7,
+       14.7
+      ],
+      "reserves": [
+       2776.4,
+       2773.8,
+       3109.6,
+       3245.4,
+       3596.4
+      ],
+      "total_equity": [
+       2790.4,
+       2787.9,
+       3124.2,
+       3260.0,
+       3611.1
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       861.1
+      ],
+      "borrowings": [
+       786.9,
+       685.4,
+       374.9,
+       386.9,
+       774.2
+      ],
+      "other_liabilities": [
+       1921.5,
+       3785.4,
+       4424.5,
+       4679.6,
+       4666.5
+      ],
+      "total_liabilities": [
+       2708.5,
+       4470.8,
+       4799.4,
+       5066.5,
+       5440.7
+      ],
+      "total_assets": [
+       5498.9,
+       7258.6,
+       7923.6,
+       8326.5,
+       9912.8
+      ],
+      "fixed_assets": [
+       47.4,
+       52.2,
+       64.8,
+       72.2,
+       77.2
+      ],
+      "cwip": [
+       6.7,
+       101.2,
+       18.3,
+       31.9,
+       0.0
+      ],
+      "investments": [
+       1.7,
+       9.9,
+       2.4,
+       2.1,
+       3.7
+      ],
+      "inventories": [
+       4041.9,
+       5725.1,
+       5966.3,
+       6206.4,
+       7895.7
+      ],
+      "receivables": [
+       270.5,
+       149.6,
+       292.5,
+       117.5,
+       112.5
+      ],
+      "cash": [
+       64.5,
+       88.8,
+       59.7,
+       164.0,
+       54.4
+      ],
+      "current_assets": [
+       4994.5,
+       6593.0,
+       6895.1,
+       7300.6,
+       8901.6
+      ],
+      "current_liabilities": [
+       2251.5,
+       4034.9,
+       4518.6,
+       4882.4,
+       4929.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -30.9,
+       262.0,
+       109.0,
+       189.8,
+       -432.5
+      ],
+      "investing": [
+       33.3,
+       -16.2,
+       251.1,
+       -36.7,
+       -174.1
+      ],
+      "financing": [
+       45.9,
+       -261.4,
+       -352.7,
+       -103.5,
+       538.1
+      ],
+      "net_cash_flow": [
+       48.3,
+       -15.6,
+       7.4,
+       49.7,
+       -68.5
+      ],
+      "capex": [
+       -18.3,
+       -28.1,
+       -63.1,
+       -32.5,
+       null
+      ],
+      "free_cash_flow": [
+       -49.2,
+       233.9,
+       45.8,
+       157.3,
+       null
+      ],
+      "dividends_paid": [
+       -14.2,
+       -21.1,
+       -21.1,
+       -22.0,
+       -22.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -123.2,
+      18581.6,
+      153.7,
+      126.3,
+      -211.6
+     ],
+     "finance_costs": [
+      77.6,
+      85.9,
+      68.3,
+      40.9,
+      67.3
+     ],
+     "effective_tax_rate_pct": [
+      22.9,
+      null,
+      25.4,
+      18.2,
+      24.6
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      3.6,
+      7.8,
+      11.2,
+      3.8,
+      null
+     ],
+     "net_debt_cash_only": [
+      722.4,
+      596.6,
+      315.2,
+      222.9,
+      719.8
+     ],
+     "receivable_days": [
+      192,
+      151,
+      189,
+      50,
+      37
+     ],
+     "inventory_days": [
+      2875,
+      null,
+      null,
+      2655,
+      2564
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 222.9 is larger than the year-end fixed assets plus capital work in progress 77.2: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 222.9 is larger than the year-end fixed assets plus capital work in progress 77.2: not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY23",
+      "reason": "the balance 5,725.1 is more than ten years of the year's revenue 362.4: not trade working capital, days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY24",
+      "reason": "the balance 5,966.3 is more than ten years of the year's revenue 564.9: not trade working capital, days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "PURVA",
@@ -14277,6 +14864,24 @@
       2121.2,
       null,
       540.7
+     ],
+     "finance_costs": [
+      331.9,
+      359.7,
+      434.2,
+      554.8,
+      678.6
+     ],
+     "effective_tax_rate_pct": [
+      47.5,
+      null,
+      34.8,
+      null,
+      26.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, the tax line is a credit",
+      "FY25: no tax rate, profit before tax was nil or a loss"
      ],
      "capex_to_revenue_pct": [
       1.0,
@@ -14569,6 +15174,24 @@
       264.5,
       null
      ],
+     "finance_costs": [
+      50.0,
+      40.7,
+      97.9,
+      41.9,
+      26.6
+     ],
+     "effective_tax_rate_pct": [
+      37.3,
+      33.2,
+      null,
+      37.2,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       1.1,
       1.2,
@@ -14752,7 +15375,322 @@
    ],
    "revenue_cagr_4y_pct": 64.2,
    "ttm_net_profit": 10.13,
-   "pe_ttm": 418.56
+   "pe_ttm": 418.56,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       259.1,
+       352.1,
+       537.8,
+       538.5,
+       542.4
+      ],
+      "reserves": [
+       1629.7,
+       1785.1,
+       4477.1,
+       4354.8,
+       3549.3
+      ],
+      "total_equity": [
+       1888.7,
+       2137.2,
+       5014.9,
+       4893.3,
+       4091.7
+      ],
+      "minority_interest": [
+       -125.1,
+       -67.5,
+       71.3,
+       78.8,
+       -36.2
+      ],
+      "borrowings": [
+       3258.5,
+       2666.3,
+       2025.0,
+       1897.2,
+       746.8
+      ],
+      "other_liabilities": [
+       3738.1,
+       3711.6,
+       2051.9,
+       1678.0,
+       1556.6
+      ],
+      "total_liabilities": [
+       6996.6,
+       6377.9,
+       4076.8,
+       3575.2,
+       2303.4
+      ],
+      "total_assets": [
+       8760.1,
+       8447.7,
+       9163.0,
+       8547.3,
+       6358.9
+      ],
+      "fixed_assets": [
+       8.0,
+       5.1,
+       1492.2,
+       1498.2,
+       71.5
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       9.9,
+       6.4,
+       0.0
+      ],
+      "investments": [
+       1562.4,
+       1728.0,
+       799.8,
+       1289.6,
+       57.2
+      ],
+      "inventories": [
+       3348.0,
+       2582.2,
+       2958.5,
+       2331.1,
+       1455.6
+      ],
+      "receivables": [
+       219.8,
+       68.5,
+       82.7,
+       252.2,
+       281.6
+      ],
+      "cash": [
+       106.6,
+       39.6,
+       780.6,
+       37.2,
+       54.3
+      ],
+      "current_assets": [
+       5287.4,
+       3816.1,
+       4480.4,
+       3496.8,
+       2796.4
+      ],
+      "current_liabilities": [
+       3077.8,
+       2804.2,
+       2037.0,
+       1863.6,
+       1924.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -266.6,
+       96.3,
+       236.7,
+       540.5,
+       938.8
+      ],
+      "investing": [
+       274.5,
+       -199.6,
+       483.8,
+       -689.2,
+       -336.2
+      ],
+      "financing": [
+       86.2,
+       51.7,
+       18.0,
+       -594.6,
+       -580.4
+      ],
+      "net_cash_flow": [
+       94.1,
+       -51.5,
+       738.6,
+       -743.4,
+       22.2
+      ],
+      "capex": [
+       null,
+       null,
+       -52.2,
+       -47.7,
+       -14.0
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       184.5,
+       492.7,
+       924.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -990.0,
+      null,
+      17.9,
+      null,
+      3684.5
+     ],
+     "finance_costs": [
+      285.7,
+      54.4,
+      83.3,
+      92.9,
+      99.2
+     ],
+     "effective_tax_rate_pct": [
+      62.4,
+      null,
+      4.0,
+      null,
+      26.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      14.6,
+      4.2,
+      0.9
+     ],
+     "net_debt_cash_only": [
+      3151.9,
+      2626.7,
+      1244.4,
+      1860.0,
+      692.5
+     ],
+     "receivable_days": [
+      366,
+      36,
+      84,
+      81,
+      65
+     ],
+     "inventory_days": [
+      null,
+      1350,
+      3021,
+      751,
+      333
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 20.1 is larger than the year-end fixed assets plus capital work in progress 8.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 20.1 is larger than the year-end fixed assets plus capital work in progress 8.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 199.6: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 199.6: not stated, never zero"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY22",
+      "reason": "the balance 3,348.0 is more than ten years of the year's revenue 219.4: not trade working capital, days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "MANINFRA",
@@ -15003,6 +15941,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-22T12:46:06+00:00"
+  "statements": "2026-12-23T12:51:26+00:00"
  }
 }

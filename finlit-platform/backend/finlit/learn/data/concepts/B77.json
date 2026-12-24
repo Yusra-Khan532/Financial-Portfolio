@@ -1,0 +1,134 @@
+{
+ "doc_id": "B77",
+ "path": "/learn/economy/market-cap-vs-enterprise-value",
+ "title": "Market capitalisation and enterprise value: what each measures, with worked examples",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "What market cap and enterprise value each measure, how to work them out, why they differ, and three of FinLit's companies worked through.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FY26 results and the 23 Dec 2026 close</b></span><span>Next release <b>Q3 FY27 results, Jan–Feb 2027</b></span><span>Source: FinLit (company filings, NSE prices)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Market capitalisation": "The share price times the number of shares: the share market's value of a company's equity.",
+  "Enterprise value": "Market capitalisation plus borrowings minus cash: the value of the whole business, to lenders and shareholders together.",
+  "EBITDA": "Earnings before interest, tax, depreciation and amortisation: operating profit before the cost of funding and of wearing out assets."
+ },
+ "questions": [
+  "What is market capitalisation, and how is it different from enterprise value?",
+  "Why do analysts use enterprise value instead of market cap?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is market capitalisation, and how is it different from enterprise value?",
+   "a": "Market cap = share price × shares; enterprise value = market cap + borrowings − cash. L&T: ₹5.88 lakh crore and ₹6.95 lakh crore (23 Dec 2026, FinLit).",
+   "src": "From Market capitalisation and enterprise value › What each measures · FinLit"
+  },
+  {
+   "q": "Why do analysts use enterprise value instead of market cap?",
+   "a": "EV is set against profit before interest (EV/EBITDA); market cap against profit after interest (P/E).",
+   "src": "From Market capitalisation and enterprise value › Which ratio uses which · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Market cap values the shares; enterprise value adds borrowings and takes away cash. L&T's enterprise value is 18.1% above its market cap; ITC's is close to it.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>L&T market cap</small><b>₹5.88 lakh crore</b><span>23 Dec 2026 close · FinLit</span></div><div class=\"kd-tile\"><small>L&T enterprise value</small><b>₹6.95 lakh crore</b><span>Plus borrowings, less cash · FinLit</span></div><div class=\"kd-tile\"><small>ITC market cap</small><b>₹3.80 lakh crore</b><span>23 Dec 2026 close · FinLit</span></div><div class=\"kd-tile\"><small>ITC enterprise value</small><b>₹3.82 lakh crore</b><span>Borrowings ₹2,186 crore · FinLit</span></div><div class=\"kd-tile\"><small>HDFC Bank market cap</small><b>₹13.32 lakh crore</b><span>23 Dec 2026 close · FinLit</span></div><div class=\"kd-tile\"><small>Banks</small><b>Not used</b><span>Borrowing is their raw material</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 68
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What each measures",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Market cap is the price of all the shares. Enterprise value is the price of the whole business: what buying all the shares, repaying the debt and keeping the cash would cost.",
+   "body_html": "<p><span class=\"kd-term\">Market capitalisation</span><button type=\"button\" class=\"kd-i\" data-g=\"Market capitalisation\" aria-label=\"What is Market capitalisation?\">i</button> = share price × number of shares. <span class=\"kd-term\">Enterprise value</span><button type=\"button\" class=\"kd-i\" data-g=\"Enterprise value\" aria-label=\"What is Enterprise value?\">i</button> = market cap + borrowings − cash and cash equivalents.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th></th><th>Market capitalisation</th><th>Enterprise value</th></tr></thead><tbody><tr><td>What it values</td><td>The shares (equity)</td><td>The whole business, to lenders and shareholders</td></tr><tr><td>Changes with</td><td>The share price</td><td>The share price, borrowings and cash</td></tr><tr><td>Set against</td><td>Profit after interest (P/E), book value (P/B)</td><td><span class=\"kd-term\">EBITDA</span><button type=\"button\" class=\"kd-i\" data-g=\"EBITDA\" aria-label=\"What is EBITDA?\">i</button> (EV/EBITDA), sales (EV/sales)</td></tr><tr><td>For banks</td><td>Used</td><td>Not used: deposits and borrowings are what a bank lends</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 78
+  },
+  {
+   "no": 3,
+   "key": "worked",
+   "title": "Worked examples from FinLit's data",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "With market cap at the 23 Dec 2026 close and borrowings and cash from the 31 Mar 2026 balance sheet, L&T's enterprise value is ₹6.95 lakh crore and ITC's ₹3.82 lakh crore.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>₹ crore</th><th>Market cap</th><th>+ Borrowings</th><th>− Cash</th><th>= Enterprise value</th></tr></thead><tbody><tr><td>Larsen & Toubro</td><td>588,470</td><td>121,683</td><td>15,391</td><td>694,762</td></tr><tr><td>ITC</td><td>380,489</td><td>2,186</td><td>643</td><td>382,032</td></tr></tbody></table></div><p>Definitions differ on what counts as cash. ITC also held ₹32,840 crore of investments on 31 Mar 2026; a calculation that takes those away as well gives ₹3.49 lakh crore, below its market cap. Check which definition a published EV/EBITDA uses before comparing two of them. Sources: <a class=\"kd-lk2\" href=\"/stocks/LT\">FinLit: Larsen & Toubro</a>, <a class=\"kd-lk2\" href=\"/stocks/ITC\">FinLit: ITC</a>, <a class=\"kd-lk2\" href=\"/stocks/HDFCBANK\">FinLit: HDFC Bank</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 82
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Compare like with like: enterprise value with profit before interest, market cap with profit after it, and the same definition of cash on both sides.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Situation</th><th>What it means</th></tr></thead><tbody><tr><td>EV well above market cap</td><td>Large borrowings: L&T's include its financial-services arm</td></tr><tr><td>EV close to or below market cap</td><td>Little debt, or cash and investments larger than debt</td></tr><tr><td>Comparing two companies</td><td>EV/EBITDA is less affected by how each is funded than P/E</td></tr><tr><td>A bank or NBFC</td><td>Market cap with P/B and ROE; EV is not meaningful</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on market cap and enterprise value.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is market capitalisation, and how is it different from enterprise value?</summary><div><p>Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares. Enterprise value adds the company's borrowings and takes away its cash, so it is the value of the whole business whoever funds it. Larsen & Toubro's market cap was ₹5.88 lakh crore at the 23 Dec 2026 close; adding ₹121,683 crore of borrowings and taking away ₹15,391 crore of cash (31 Mar 2026) gives an enterprise value of ₹6.95 lakh crore, 18.1% more (FinLit).</p></div></details><details class=\"kd-dd\"><summary>Why do analysts use enterprise value instead of market cap?</summary><div><p>Because enterprise value can be set against profit before interest, which belongs to lenders and shareholders together, as in EV/EBITDA. Market cap belongs with profit after interest, as in the P/E ratio. Two companies with the same business but different debt can have very different market caps and similar enterprise values.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 158
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Market caps are at the 23 Dec 2026 close; borrowings, cash and investments are from the 31 Mar 2026 consolidated balance sheets, all from FinLit.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/stocks/LT\">FinLit: Larsen & Toubro</a>: market cap at the 23 Dec 2026 close; FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/stocks/ITC\">FinLit: ITC</a>: market cap at the 23 Dec 2026 close; FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/stocks/HDFCBANK\">FinLit: HDFC Bank</a>: market cap at the 23 Dec 2026 close; FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 87
+  }
+ ]
+}

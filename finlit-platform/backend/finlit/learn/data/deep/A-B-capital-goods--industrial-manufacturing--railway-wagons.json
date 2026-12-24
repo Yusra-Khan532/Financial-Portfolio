@@ -1,0 +1,566 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
+ "path": "/learn/sectors/capital-goods/industrial-manufacturing/railway-wagons",
+ "title": "Railway Wagons",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--industrial-manufacturing--railway-wagons.json",
+ "type": "full",
+ "questions": [],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Titagarh Rail Systems' profit rose to ₹63.2 Cr in Jul–Sep 2026 from ₹36.9 Cr a year earlier, while its revenue moved −0.8% to ₹793 Cr: wagon makers earned more on slightly lower sales.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>3 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>.</span></li><li><b>Largest.</b> <span>Titagarh Rail Systems holds 50.5% of the sub-industry's value (prices of 23 Dec 2026).</span></li><li><b>Concentration.</b> <span>The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%.</span></li><li><b>Latest quarter.</b> <span>Revenue of the 1 companies with five quarters of results rose 29.3% on a year earlier to ₹172 Cr in Jul–Sep 2026.</span></li><li><b>Profit.</b> <span>Their net profit attributable to shareholders rose 43.0% to ₹15 Cr.</span></li><li><b>Spread.</b> <span>Net profit grew at 1 companies and fell at 0 in Jul–Sep 2026.</span></li><li><b>Valuation.</b> <span>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">14.4</span>× across the 1 companies worth ₹100 Cr or more with a profit over the last four quarters.</span></li><li><b>The year.</b> <span>0 of the 3 companies worth ₹100 Cr or more rose over the year and 3 fell.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 137
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Titagarh Rail Systems and Jupiter Wagons hold <span class=\"lv\" data-lv=\"c:TITAGARH:share_of_value_pct:1\">50.5</span>% and <span class=\"lv\" data-lv=\"c:JWL:share_of_value_pct:1\">45.5</span>% of the sub-industry's market value of ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr, and Oriental Rail Infrastructure the remaining <span class=\"lv\" data-lv=\"c:ORIRAIL:share_of_value_pct:1\">4.0</span>%.",
+   "body_html": "<p>Railway wagons are the freight cars the Indian Railways uses to carry coal, ore, cement, food grain, fertiliser, steel and containers: open wagons for bulk loads, covered wagons for bagged goods, tank wagons for liquids, flat wagons for containers and special designs for cars and other cargo.</p><p>The railway buys most of them through tenders from private makers, alongside its own production units, and private buyers such as logistics, cement, steel and container companies buy wagons under the railway's schemes for privately owned rolling stock.</p><p>FinLit's classification places 3 listed companies in this sub-industry, together worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. Titagarh Rail Systems builds freight wagons and, increasingly, passenger rolling stock: metro coaches and Vande Bharat trains. Jupiter Wagons builds wagons and wagon parts and has added battery storage. Oriental Rail Infrastructure, the smallest, makes interior products for railway coaches, such as seats and berths, and freight wagons.</p><p>A fourth large listed wagon maker, Texmaco Rail &amp; Engineering, appears in the team's pack beside them, but FinLit's classification places it in industrial products, so it is not one of this group's companies and its figures stay out of the group's sums.</p><p>Only Oriental Rail Infrastructure's results are held in FinLit's stored statements; for the two larger companies, this report reads the quarter from the figures the team's pack took from their filings on the exchange, each dated, and says so each time.</p><p>The chain runs from steel to the railway's freight network. Wagon makers buy steel plate and sections, wheelsets (the wheels and axles a wagon rides on), bogies, couplers, brake equipment and bearings, then fabricate the body, fit the running gear and test the finished wagon to the railway's designs.</p><p>Some of those parts come from the railway's own factories or from a small number of approved suppliers, which makes them a bottleneck: the team's pack records that shortages of wheelsets held back wagon output in FY26.</p><p>The buyers sit downstream. The Indian Railways is the largest, ordering through open tenders that set the number of wagons, the design and the price; private buyers, from steel and cement makers to container train operators, order wagons for their own freight under the railway's schemes for privately owned stock. The wagons then earn the railway its freight revenue for decades.</p><p>Each listed company sits at a slightly different point. Titagarh Rail Systems and Jupiter Wagons are full wagon makers that also produce components and, in Titagarh Rail Systems's case, passenger trains; Oriental Rail Infrastructure supplies interior fittings for coaches and builds wagons. Order books matter more than any single quarter: the pack records Titagarh Rail Systems's at about ₹28,600 Cr and Jupiter Wagons's wagon order book at about ₹3,600 Cr, close to 10,000 wagons, both in Sep 2026.</p><p>This is an organised industry by construction. Wagons must be built to the railway's designs and pass its inspections, the buyers are few and large, and making them needs heavy fabrication shops, test tracks and approvals that small workshops do not have. The field is shared between a handful of private makers and the railway's own production units and public sector engineering companies.</p><p>Among listed companies the private makers are few: in FinLit's classification this sub-industry holds 3 names, with Titagarh Rail Systems worth ₹<span class=\"lv\" data-lv=\"c:TITAGARH:market_cap:0g\">9,470</span> Cr, Jupiter Wagons ₹<span class=\"lv\" data-lv=\"c:JWL:market_cap:0g\">8,545</span> Cr and Oriental Rail Infrastructure ₹<span class=\"lv\" data-lv=\"c:ORIRAIL:market_cap:0g\">746</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>.</p><p>Concentration is total within the group: the three companies hold 100.0% of its value, and the two largest together hold nearly all of it (prices of 23 Dec 2026). The competition that matters is for railway tenders, where the private makers bid against each other and against the railway's own capacity, and for private orders, where delivery time and price decide.</p><p>Texmaco Rail &amp; Engineering, another private wagon maker, sits outside this group in FinLit's classification but competes for the same tenders, as the team's pack shows by listing its quarter beside the others.</p><p>In the exchanges' classification this sub-industry sits inside industrial manufacturing, within capital goods. Its companies share that industry's drivers, public capital spending and the investment cycle, but depend more narrowly on one programme: the railway's plan to raise its share of India's freight, which needs many more wagons and faster ones.</p><p>The link runs in both directions. When the railway carries more freight, as it did in October 2026 with a record 145.07 million tonnes, +8.3% on a year earlier, it needs more wagons, and the wagon makers' order books grow; when steel prices rise, the wagon makers' costs rise with the rest of capital goods.</p><p>Passenger rolling stock, metro coaches and Vande Bharat trains, ties Titagarh Rail Systems to city transport and passenger spending as well. The group is a small part of the industry's market value, ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr in all, so its figures move the industry's totals little, but they give the clearest view of what rail freight growth means for the companies that build the fleet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">3</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">every company FinLit's classification places in the sub-industry</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">the value of all their shares</td></tr><tr><td>Five largest companies' share</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">how concentrated the value is</td></tr><tr><td>Ten largest companies' share</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">the same, for the ten largest</td></tr><tr><td>Median P/E</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">14.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">market value over the last four quarters' profit, the middle company</td></tr><tr><td>Median return on equity</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">the last year</td><td class=\"kd-r\">profit as a share of shareholders' money, the middle company</td></tr><tr><td>Median operating margin</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\">the last year</td><td class=\"kd-r\">operating profit as a share of revenue, the middle company</td></tr><tr><td>Latest quarter's revenue</td><td class=\"kd-r\">₹172 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">the 1 companies with five quarters of results, added up</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 829
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Indian Railways loaded 145.07 million tonnes of freight in Oct 2026, +8.3% on a year earlier and an October record, the demand behind the wagon makers' order books.",
+   "body_html": "<p>Demand for wagons comes from two places, and both rest on the amount of freight the railway carries.</p><p>The first is the Indian Railways itself. It orders wagons to carry more freight and to replace old ones, and its freight loading is the clearest sign of how many it needs. The team's pack records 145.07 million tonnes loaded in Oct 2026, +8.3% on a year earlier, and 978.78 million tonnes in the year so far to Oct 2026, +4.7% on the same months a year before.</p><p>Coal, iron ore, cement and containers make up most of that freight, so power demand, steel output and construction all feed into it.</p><p>The second is private buyers, logistics companies and industrial users that buy their own wagons to run dedicated freight trains. Their orders follow their own capacity plans, such as a new steel or cement plant, and the railway's rules on privately owned stock.</p><p>The order books give the forward view. The pack records Titagarh Rail Systems's at about ₹28,600 Cr and Jupiter Wagons's wagon order book at about ₹3,600 Cr, close to 10,000 wagons, both in Sep 2026. Wider investment shows in the official output of capital goods, which rose +22.5% in Oct 2026.</p><p>The market is set by how many wagons the railway and private buyers order each year, and by their price. The pack gives no official estimate of its value, so this report sizes it through the companies and the order books rather than with a market total.</p><p>On the companies' side, the latest quarter's revenue was ₹793 Cr for Titagarh Rail Systems and ₹772 Cr for Jupiter Wagons in Sep 2026, as reported in their filings, and ₹172 Cr for Oriental Rail Infrastructure in FinLit's stored results. Those three figures add up the group's quarterly business; the two larger companies' figures come from the pack, not from FinLit's stored statements, so the report does not present them as a FinLit sum.</p><p>On the forward side, the order books are the clearest measure of the work ahead: about ₹28,600 Cr for Titagarh Rail Systems, which includes passenger trains as well as wagons, and about ₹3,600 Cr of wagons for Jupiter Wagons. Against quarterly revenue of ₹793 Cr, Titagarh Rail Systems's order book represents several years of work at the current pace. The group's combined market value was ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>.</p><p>Trade touches this sub-industry mostly through the freight the wagons carry and the parts they are built from. Exports of wagons from India are small beside home demand, and the companies' revenue comes mostly from the Indian Railways and Indian private buyers.</p><p>Imports matter more on the cost side: some components, such as certain bearings, brake systems and wheelsets in years of short supply, have been imported, and the team's pack records that shortages of wheelsets held back wagon output in FY26. When imports of parts are slow or costly, wagon makers deliver fewer wagons even with full order books.</p><p>Freight trade feeds demand. Container traffic to and from the ports, and imported coal for power and steel plants, are large parts of the railway's freight, so a pick-up in trade raises the railway's need for container and open wagons. The pack's figure of 145.07 million tonnes loaded in Oct 2026 includes those flows.</p><p>FinLit holds no export or import series specific to wagons, so the report describes these links rather than measuring them.</p><p>Capacity in this sub-industry is the number of wagons each maker can build in a year, and it is limited as much by parts as by factory floor space. A wagon maker with a large order book but too few wheelsets, bogies or brake systems delivers fewer wagons than it could; the team's pack records that wheelset shortages held back wagon output in FY26.</p><p>The companies have been adding capacity in parts as well as in final assembly, so that their deliveries depend less on outside suppliers, and Titagarh Rail Systems has added lines for passenger trains. The order books measure how much of that capacity is already spoken for: about ₹28,600 Cr at Titagarh Rail Systems and about ₹3,600 Cr, close to 10,000 wagons, at Jupiter Wagons, in Sep 2026.</p><p>The pack notes that wagon makers earned more but sold less than a year earlier, a sign that output was limited while order books stayed large. The railway's own production units add capacity outside the listed group, which is why its tenders, not total capacity, set the pace for the private makers.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand: the dated official figures</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">What it tells you</th></tr></thead><tbody><tr><td>Railway freight loading</td><td class=\"kd-r\">145.07 million tonnes (+8.3%)</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">wagon demand</td></tr><tr><td>Freight loading, year so far</td><td class=\"kd-r\">978.78 million tonnes (+4.7%)</td><td class=\"kd-r\">to Oct 2026</td><td class=\"kd-r\">the year's pace</td></tr><tr><td>Titagarh order book</td><td class=\"kd-r\">about ₹28,600 Cr</td><td class=\"kd-r\">Sep 2026</td><td class=\"kd-r\">revenue to come</td></tr><tr><td>Jupiter wagon order book</td><td class=\"kd-r\">about ₹3,600 Cr, close to 10,000 wagons</td><td class=\"kd-r\">Sep 2026</td><td class=\"kd-r\">revenue to come</td></tr><tr><td>Capital goods output (IIP)</td><td class=\"kd-r\">+22.5%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">equipment investment</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 754
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oriental Rail Infrastructure earned an operating margin of 16.2% in Jul–Sep 2026 on revenue of ₹172 Cr, in FinLit's stored results.",
+   "body_html": "<p>Wagon makers earn on contracts. A railway tender or a private order sets the number of wagons, the design and the price, often with a formula that adjusts the price for changes in steel and other input costs. The maker buys steel and parts, fabricates and assembles the wagons, and is paid as batches are delivered and accepted.</p><p>Profit depends on the price won, on how well the price formula follows input costs, and on how many wagons the factory can complete, since its fixed costs are spread over its output.</p><p>Passenger trains work the same way but with larger contracts, longer timetables and more design work; Titagarh Rail Systems's metro and Vande Bharat orders bring larger and longer contracts than wagons. Oriental Rail Infrastructure earns on supplying interior products for coaches and on wagons, smaller contracts with their own margins.</p><p>The companies' latest figures show the model at work. Oriental Rail Infrastructure's revenue was ₹172 Cr in Jul–Sep 2026, its operating profit ₹28 Cr and its operating margin 16.2%, against 16.2% a year earlier. For the two larger companies, the pack records the quarter from their filings: Titagarh Rail Systems's revenue of ₹793 Cr and profit of ₹63.2 Cr, and Jupiter Wagons's revenue of ₹772 Cr and profit of ₹46.2 Cr.</p><p>Over the year, operating margins were 11.2% for Titagarh Rail Systems, 10.3% for Jupiter Wagons and 14.9% for Oriental Rail Infrastructure, around a group median of 11.2%.</p><p>The unit is a wagon. Its price is set in the tender, and most of its cost is steel and bought-in parts: wheelsets, bogies, couplers, brakes and bearings. Labour and the factory's fixed costs make up the rest, and they fall per wagon as output rises.</p><p>That is why a quarter in which a maker delivers fewer wagons, because parts were short, can show lower revenue even with a full order book, and why profit can still rise if the wagons delivered carry better prices or the input cost formula works in the maker's favour.</p><p>The quarter showed exactly that pattern. The team's pack records that wagon makers earned more but sold less than a year earlier: Titagarh Rail Systems's revenue moved −0.8% to ₹793 Cr while its profit rose +71% to ₹63.2 Cr, and Jupiter Wagons's revenue moved −1.7% to ₹772 Cr with profit +1.8% to ₹46.2 Cr. In FinLit's stored results, Oriental Rail Infrastructure turned revenue of ₹172 Cr into net profit of ₹15 Cr, against ₹11 Cr a year earlier.</p><p>FinLit does not hold the price or cost per wagon; those appear in tender results and the companies' presentations, and this report quotes only the figures stored or dated here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: from revenue to net profit, Jul–Sep 2026</caption><thead><tr><th>Line, Jul–Sep 2026</th><th class=\"kd-r\">Oriental Rail Infrastructure</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹172 Cr</td></tr><tr><td>Other income</td><td class=\"kd-r\">₹2 Cr</td></tr><tr><td>Total income</td><td class=\"kd-r\">₹174 Cr</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">₹28 Cr</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">16.2%</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">₹15 Cr</td></tr><tr><td>Net profit a year earlier</td><td class=\"kd-r\">₹11 Cr</td></tr><tr><td>Net profit, change on a year earlier</td><td class=\"kd-r\"><span class=\"kd-up\">+43.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 442
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oriental Rail Infrastructure's net profit was ₹15 Cr in Jul–Sep 2026, against ₹11 Cr a year earlier, the one company of the group in FinLit's stored results.",
+   "body_html": "<p>The latest quarter, Jul–Sep 2026, is read here in two parts, because FinLit's stored results hold only one of the group's three companies.</p><p>In FinLit's stored results, Oriental Rail Infrastructure's revenue was ₹172 Cr, up 29.3% on ₹133 Cr a year earlier and up 25.4% on the quarter before. Its operating margin was 16.2%, against 16.2% a year earlier and 15.2% the quarter before, and its net profit ₹15 Cr, up 43.5% on a year earlier.</p><p>Because it is the only company with five quarters of stored results, the group's quarterly sums, ₹172 Cr of revenue and ₹15 Cr of net profit, are its figures alone.</p><p>For the two larger companies, the team's pack records the quarter from their filings. Titagarh Rail Systems's revenue moved −0.8% to ₹793 Cr and its profit rose +71% to ₹63.2 Cr; Jupiter Wagons's revenue moved −1.7% to ₹772 Cr and its profit +1.8% to ₹46.2 Cr. The pack sums up the quarter as wagon makers earning more but selling less than a year earlier, with output held back by parts while freight demand stayed strong.</p><p>Management comments centred on order books and the timing of deliveries, as the team's pack records them from the results calls.</p><p>Titagarh Rail Systems, on its call of 10 Nov 2026, put its order book at about ₹28,600 Cr and said its first Vande Bharat train would be ready late in the quarter to Mar 2027. That puts the passenger business, larger contracts with longer timetables, at the centre of the company's next phase alongside wagons.</p><p>Jupiter Wagons put its wagon order book at about ₹3,600 Cr, close to 10,000 wagons, and said its battery storage orders had passed ₹500 Cr, a business outside rail that it has been building.</p><p>Oriental Rail Infrastructure's comments are not in the pack. Neither of the two larger companies gave a numeric forecast for revenue or profit in the pack's record, so the work ahead is read from the order books, which are statements of signed contracts rather than forecasts. FinLit quotes management only as reported in filings and calls on the exchange.</p><p>Wagon deliveries follow the railway's financial year more than the weather. The railway's zones and production planning push to complete orders and accept wagons before the year ends in March, so the January to March quarter is often the largest for wagon makers, and the quarters after it smaller.</p><p>Supply of parts can override that pattern: when wheelsets or other components are short, deliveries slip from one quarter to the next whatever the season.</p><p>Freight loading, which drives the railway's need for wagons, also has a season. It tends to be lighter in the monsoon months, when mining and construction slow, and heavier from October, when coal for winter power demand, the harvest and festival-season goods move. The pack's record of 145.07 million tonnes in Oct 2026, an October record, fits that pattern.</p><p>Oriental Rail Infrastructure's stored results show revenue of ₹172 Cr in Jul–Sep 2026, up 25.4% on the quarter before. With five quarters of stored history for one company, the group's seasonality is read from the railway's calendar and the companies' order flows rather than from a long run of its own figures.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 1 companies with five quarters of results combined, five quarters</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">133</td><td class=\"kd-r\">11</td><td class=\"kd-r\">16.3%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">169</td><td class=\"kd-r\">14</td><td class=\"kd-r\">15.1%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">154</td><td class=\"kd-r\">12</td><td class=\"kd-r\">15.4%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">138</td><td class=\"kd-r\">11</td><td class=\"kd-r\">15.2%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">172</td><td class=\"kd-r\">15</td><td class=\"kd-r\">16.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Jul–Sep 2026, company by company: the 1 largest with five quarters of results</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">YoY</th><th class=\"kd-r\">QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">172</td><td class=\"kd-r\"><span class=\"kd-up\">+29.3%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+25.4%</span></td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">15</td><td class=\"kd-r\"><span class=\"kd-up\">+43.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 535
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oriental Rail Infrastructure earned the group's highest return on capital employed, 20.0%, against 11.9% for Titagarh Rail Systems and 6.8% for Jupiter Wagons.",
+   "body_html": "<p>The peer table compares two large wagon makers with a much smaller supplier, so scale and returns point in different directions.</p><p>Oriental Rail Infrastructure, the smallest, shows the highest returns: a return on capital employed of 20.0% and a return on equity of 11.6%, with an operating margin of 14.9% for the year. Titagarh Rail Systems earned a return on capital employed of 11.9% and a return on equity of 8.4%, with a margin of 11.2%; Jupiter Wagons earned 6.8% and 5.5%, with a margin of 10.3%.</p><p>Both larger companies raised capital to expand into passenger trains, components and other businesses, which holds their returns below the smaller company's while that capital is put to work.</p><p>On growth, Jupiter Wagons's five-year sales growth was 25.4% a year, Oriental Rail Infrastructure's 21.1% and Titagarh Rail Systems's 15.9%. Over the past year Titagarh Rail Systems's shares <span class=\"lv\" data-lv=\"w:c:TITAGARH:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:TITAGARH:return_1y:1\">9.0</span>%, Jupiter Wagons's <span class=\"lv\" data-lv=\"w:c:JWL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JWL:return_1y:1\">21.4</span>% and Oriental Rail Infrastructure's <span class=\"lv\" data-lv=\"w:c:ORIRAIL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ORIRAIL:return_1y:1\">27.3</span>%, leaving Titagarh Rail Systems with <span class=\"lv\" data-lv=\"c:TITAGARH:share_of_value_pct:1\">50.5</span>% of the group's value.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>The 3 largest companies by market value, FinLit data, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TITAGARH\">Titagarh Rail Systems</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:market_cap:0g\">9,470</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:share_of_value_pct:1\">50.5</span>%</td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:pb:2\">3.72</span>×</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\"><span class=\"kd-up\">+15.9%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TITAGARH:return_1y:1s\">−9.0</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JWL\">Jupiter Wagons</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:market_cap:0g\">8,545</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:share_of_value_pct:1\">45.5</span>%</td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:pb:2\">2.81</span>×</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\"><span class=\"kd-up\">+25.4%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:JWL:return_1y:1s\">−21.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:market_cap:0g\">746</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:share_of_value_pct:1\">4.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:pb:2\">1.68</span>×</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\"><span class=\"kd-up\">+21.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ORIRAIL:return_1y:1s\">−27.3</span>%</span></td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\">14.4×</td><td class=\"kd-r\">2.8×</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">11.2%</td><td class=\"kd-r\"><span class=\"kd-up\">+21.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−21.4</span>%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 170
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oriental Rail Infrastructure's operating margin was 16.2% in Jul–Sep 2026, against 15.2% the quarter before, in FinLit's stored results.",
+   "body_html": "<p>Margins in this sub-industry follow two things: the price formulas in each contract and how fully the factories are used.</p><p>Oriental Rail Infrastructure's operating margin was 16.2% in Jul–Sep 2026, against 16.2% a year earlier and 15.2% the quarter before, with operating profit of ₹28 Cr against ₹22 Cr a year earlier. Its revenue rose faster than its costs in the latest quarter, so the margin widened on the quarter before.</p><p>For the two larger companies, FinLit's stored data give the year's operating margin rather than the quarter's: 11.2% for Titagarh Rail Systems and 10.3% for Jupiter Wagons, against a group median of 11.2%. The quarter's pattern in the pack, profit rising while revenue was flat or slightly lower, points to wider margins at both: Titagarh Rail Systems's profit rose +71% on revenue that moved −0.8%.</p><p>The pack does not give their operating margins, so the report does not work one out from figures it does not hold.</p><p>Steel is the main raw material. A wagon's body, frame and many of its parts are steel, so the price of steel plate, sections and castings moves the makers' costs more than anything else.</p><p>Railway tenders usually carry a price variation clause tied to official indices of steel and other inputs, which passes much of a rise in steel prices to the buyer, though with a lag and not always in full; private orders depend on the terms each buyer agrees.</p><p>The other large inputs are bought-in parts: wheelsets, bogies, couplers, brakes and bearings. Their cost matters, but their supply matters more, since a wagon cannot be delivered without them; the team's pack records that shortages of wheelsets held back wagon output in FY26.</p><p>The pack gives no official price series for steel or these parts, so this report cannot chart them against the margins; it reads their effect in the results, Oriental Rail Infrastructure's operating margin of 16.2% in Jul–Sep 2026 and the year's margins of 11.2% and 10.3% for the two larger companies.</p><p>Energy is a moderate cost for wagon makers: fabrication shops use power for welding, cutting, painting and testing, so electricity tariffs and fuel for heat treatment add to costs, though far less than steel. Labour matters more.</p><p>Wagon building is skilled work, welding, fitting and inspection, and the makers employ large workforces, often with contract labour alongside permanent staff, so wage settlements and the availability of skilled welders affect both costs and how fast output can rise.</p><p>Logistics runs both ways. Steel and parts must reach the factories, and finished wagons are moved to the railway for acceptance, usually on the railway itself. Delays in either direction tie up working capital and push deliveries into later quarters.</p><p>Oriental Rail Infrastructure's operating profit was ₹28 Cr in Jul–Sep 2026 after these costs. The pack gives no official series for wages or energy specific to the group, so these costs are described from the business rather than measured here.</p><p>Five years of margins are stored in FinLit for one of the three companies. Oriental Rail Infrastructure's yearly figures run from FY22 to FY26: revenue was ₹173 Cr in FY22 and ₹573 Cr in FY26, growth of 35.0% a year over four years, and net profit was ₹42 Cr in FY26. The yearly margins in the table above show how its operating margin moved as revenue grew.</p><p>For Titagarh Rail Systems and Jupiter Wagons, FinLit does not yet hold the stored statements, so their five-year margins are not shown here; what FinLit holds is the latest year's operating margin, 11.2% and 10.3%, and their five-year sales growth of 15.9% and 25.4% a year.</p><p>Over those years the wagon makers moved from a period of thin railway orders to large multi-year tenders, which raised their output and spread their fixed costs, the main reason their margins rose; their own filings give the year-by-year figures.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Operating margin (operating profit as a share of revenue), five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">16.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Net profit attributable to shareholders, ₹ Cr, five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">11</td><td class=\"kd-r\">14</td><td class=\"kd-r\">12</td><td class=\"kd-r\">11</td><td class=\"kd-r\">15</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 643
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Titagarh Rail Systems carried debt of 0.30 times its equity, against 0.52 for Jupiter Wagons and 0.69 for Oriental Rail Infrastructure.",
+   "body_html": "<p>Wagon makers need working capital: they buy steel and parts and pay their workers before the railway or a private buyer pays for delivered wagons, and large order books mean large inventories and receivables. Their balance sheets show how they fund it.</p><p>Titagarh Rail Systems carries the least debt relative to its equity, 0.30 times, after raising equity to fund its expansion; Jupiter Wagons carries 0.52 times and Oriental Rail Infrastructure 0.69, against a group median of 0.5. Returns reflect both the debt and the stage of investment: a return on capital employed of 20.0% for Oriental Rail Infrastructure, 11.9% for Titagarh Rail Systems and 6.8% for Jupiter Wagons, around a median of 11.9%.</p><p>The quality question for this group is cash conversion: how much of profit turns into cash once inventories and unpaid bills are counted. The working capital table above, from Oriental Rail Infrastructure's stored statements, gives its receivable and inventory days.</p><p>For the two larger companies the statements are not yet stored in FinLit, so their working capital is not shown; when they are, their receivable days will show how quickly the railway pays as deliveries rise.</p><p>Capital spending in this sub-industry goes into fabrication capacity, test facilities and, increasingly, component plants, so that the makers depend less on scarce outside parts. Both larger companies have been investing on several fronts: Titagarh Rail Systems in lines for metro coaches and Vande Bharat trains alongside wagons, and Jupiter Wagons in components and in its battery storage business.</p><p>That spending shows in their balance sheets before it shows in revenue, which is one reason their returns, a return on capital employed of 11.9% and 6.8%, sit below Oriental Rail Infrastructure's 20.0%.</p><p>For Oriental Rail Infrastructure, the cash flow table above gives its capital spending and free cash flow from its stored statements, with capital spending shown as the cash flow statement prints it.</p><p>For Titagarh Rail Systems and Jupiter Wagons, FinLit does not yet store the cash flow statements, so their capital spending is not shown here as a figure; their annual reports on the exchange give it, and the table will carry it once the statements are stored.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Balance sheets and returns of the 3 largest, FinLit data, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">Net profit FY26 ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TITAGARH\">Titagarh Rail Systems</a></td><td class=\"kd-r\">0.30</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:dividend_yield:2\">0.14</span>%</td><td class=\"kd-r\"><span title=\"not among the largest 25 with results in the fact file\">–</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JWL\">Jupiter Wagons</a></td><td class=\"kd-r\">0.52</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span title=\"not among the largest 25 with results in the fact file\">–</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">0.69</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:dividend_yield:2\">0.09</span>%</td><td class=\"kd-r\">42</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Cash flow and capital spending of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr</caption><thead><tr><th>Company</th><th class=\"kd-r\">Year</th><th class=\"kd-r\">Cash from operations</th><th class=\"kd-r\">Capital spending</th><th class=\"kd-r\">Free cash flow</th><th class=\"kd-r\">Capex / revenue</th><th class=\"kd-r\">Cash conversion</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">−30</td><td class=\"kd-r\">−25</td><td class=\"kd-r\">−55</td><td class=\"kd-r\">4.3%</td><td class=\"kd-r\">-70.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Working capital and debt of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr</caption><thead><tr><th>Company</th><th class=\"kd-r\">Year</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Inventory days</th><th class=\"kd-r\">Net debt (cash only)</th><th class=\"kd-r\">Borrowings</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">151 days</td><td class=\"kd-r\">189 days</td><td class=\"kd-r\">220</td><td class=\"kd-r\">305</td></tr></tbody></table></div><p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash from operations over net profit; receivable and inventory days are the year-end balance as days of the year's revenue; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments.</p><p>Each is worked out from the company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as not the company's own).</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 445
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Indian Railways loaded 145.07 million tonnes of freight in October 2026, +8.3% on a year earlier, and wagon order books stayed large.",
+   "body_html": "<p>Four drivers shape this group: the railway's freight growth, the supply of wagon parts, passenger rolling stock, and new businesses beyond rail. The pack's freight data and the companies' order books tie them together.</p><h3>Rail freight growth</h3><p>The railway aims to carry a larger share of India's freight, which needs many more wagons, and freight is growing: the pack records 145.07 million tonnes loaded in Oct 2026, +8.3% on a year earlier, and 978.78 million tonnes in the year so far, +4.7%.</p><p>The dedicated freight corridors, which let longer and heavier trains run faster, add to the need for modern wagons, and so does the shift to higher-capacity designs that carry more per trip. This is the source of the large order books the pack records, about ₹28,600 Cr at Titagarh and about ₹3,600 Cr at Jupiter.</p><h3>Supply of wagon parts</h3><p>Order books are large, so the limit on deliveries is parts. The pack records that wheelset shortages held back wagon output in FY26, and that the makers earned more but sold less than a year earlier in the latest quarter.</p><p>As new wheel and component capacity comes on line, inside and outside the companies, deliveries can rise towards the pace the order books allow; the next quarters' revenue will show how fast that happens. Each extra wagon delivered also spreads the factories' fixed costs, so easing supply would lift margins as well as revenue.</p><h3>Passenger rolling stock</h3><p>Metro coaches and Vande Bharat trains bring larger contracts than wagons and use more design and electrical work. Titagarh is the group's company in this market: the pack records that it expects its first Vande Bharat train late in the quarter to Mar 2027.</p><p>City metro networks across India are expanding, and each new line orders coaches, so this driver links the group to urban transport spending as well as to freight. Passenger trains also need maintenance over many years, which can add steady service revenue to the build contracts.</p><h3>New businesses beyond rail</h3><p>The larger companies are building businesses outside rail to use their engineering base and smooth the swings of railway orders. Jupiter's battery storage orders passed ₹500 Cr, the pack records from its results call, alongside its wagon order book close to 10,000 wagons. Such businesses can widen the companies' customer base, but they also bring new competition and need capital before they earn.</p><p>For now they are small beside the wagon order books, so rail freight remains the group's main driver.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Yearly revenue, ₹ Cr, FY22 to FY26</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">4-yr growth a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\">173</td><td class=\"kd-r\">325</td><td class=\"kd-r\">526</td><td class=\"kd-r\">602</td><td class=\"kd-r\">573</td><td class=\"kd-r\"><span class=\"kd-up\">+35.0%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 413
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Union Budget on 1 Feb 2027 will set the railway's capital spending for the year ahead, the largest single influence on wagon orders.",
+   "body_html": "<p>Policy drives this sub-industry more directly than most. The Indian Railways is the largest buyer, so its capital budget and its procurement plans decide how many wagons are ordered, of which types and when. The budget is set each year in the Union Budget, which the team's pack lists for 1 Feb 2027.</p><p>Several long-running policies shape demand. The railway's national plan to raise its share of freight sets the need for more and better wagons; the dedicated freight corridors allow heavier and faster trains; and schemes for privately owned wagons let industrial and logistics companies buy and run their own, adding to demand beyond the railway's own orders.</p><p>Procurement rules, the railway's tender terms and its price variation formulas decide how input cost changes reach the makers. Approvals of designs and inspection of finished wagons by the railway's standards bodies set the pace at which orders become deliveries.</p><p>No central production-linked incentive scheme covers wagon making in the facts FinLit holds; the scheme table FinLit reads from official pages lists none for this group.</p><p>The public programmes that matter are the railway's own: its capital spending on rolling stock, the dedicated freight corridors, and the schemes under which private companies may own wagons and run them on the railway's network, which let them add freight capacity of their own.</p><p>Manufacturing policy plays a part too. Preference for domestically made equipment in public procurement favours wagon and coach makers that build in India, and the push to make more railway components at home, including wheels, bears directly on the parts shortages the pack records. The date that sets the railway's money for the year ahead is the Union Budget, listed in the pack for 1 Feb 2027.</p><p>When FinLit's scheme table carries an entry for these programmes, with its outlay and period from the official release, it will appear here.</p><p>Goods and services tax applies to wagons, coaches and their parts, and to the services around them; the rates are set by the GST Council, and railway rolling stock and parts have had their own rate treatment. Because the railway is the main buyer, the tax is largely part of the contract price, but changes in it affect working capital and the price of private orders.</p><p>Customs duty matters for imported components. When parts such as wheelsets or bearings are imported during shortages, the duty on them adds to the makers' costs, and a change in duty can make domestic sources more or less competitive. Duties on steel imports move domestic steel prices too, and with them the makers' largest input cost.</p><p>The pack records no tax change specific to the group in the latest period; the next date on which central taxes and duties can change is the Union Budget, listed for 1 Feb 2027.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that matter</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">Who it affects</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Union Budget</td><td class=\"kd-r\">1 Feb 2027</td><td class=\"kd-r\">the railway's capital spending, taxes and duties</td><td class=\"kd-r\">Ministry of Finance</td></tr><tr><td>Railway freight loading for December</td><td class=\"kd-r\">Jan 2027</td><td class=\"kd-r\">wagon demand</td><td class=\"kd-r\">Ministry of Railways</td></tr><tr><td>Oct–Dec results</td><td class=\"kd-r\">by 14 Feb 2027</td><td class=\"kd-r\">deliveries, margins, order books</td><td class=\"kd-r\">company filings</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 466
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Oriental Rail Infrastructure traded at 14.4× its last four quarters' profit on 23 Dec 2026, the only P/E FinLit can work out for the group, and the median price to book was 2.8×.",
+   "body_html": "<p>Valuation is only partly visible from FinLit's stored data, because the P/E needs four quarters of stored profit. Oriental Rail Infrastructure, the one company with them, traded at <span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>× its last four quarters' profit; for Titagarh Rail Systems and Jupiter Wagons, FinLit cannot yet work out the P/E on its own basis. On book value, Titagarh Rail Systems traded at <span class=\"lv\" data-lv=\"c:TITAGARH:pb:2\">3.72</span>×, Jupiter Wagons at <span class=\"lv\" data-lv=\"c:JWL:pb:2\">2.81</span>× and Oriental Rail Infrastructure at <span class=\"lv\" data-lv=\"c:ORIRAIL:pb:2\">1.68</span>×, around a median of <span class=\"lv\" data-lv=\"a:median_pb:1\">2.8</span>×.</p><p>Set beside their own returns, the larger companies' price to book sits against returns on equity of 8.4% and 5.5%, and their order books, which the market reads as future revenue. Oriental Rail Infrastructure's price to book sits against a return on equity of 11.6%. Dividends are small: the median dividend yield was <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>%.</p><p>FinLit records foreign portfolio flows by sector, not by sub-industry, so this report has no flow figure for these three companies alone; capital goods as a whole is where foreign and domestic institutions' moves show. Ownership is read company by company from the quarterly shareholding patterns each files on the exchanges: the split between promoters, institutions and the public, and its change from one quarter to the next.</p><p>FinLit's stored copies hold the latest pattern for only the smallest of the three; the two larger companies' patterns are not yet in FinLit's data, so this report makes no comparison of who holds which company. The group was worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and with three names, a single large investor's purchase or sale can move a share price.</p><p>Against their own history, the wagon makers' valuations have moved with railway orders: low when orders were thin, high when large multi-year tenders arrived. On the latest figures, the shares stood well below their highs of the past year: Titagarh Rail Systems's <span class=\"lv\" data-lv=\"c:TITAGARH:pct_from_high:1\">27.5</span>% below its fifty-two-week high, Jupiter Wagons's <span class=\"lv\" data-lv=\"c:JWL:pct_from_high:1\">44.2</span>% and Oriental Rail Infrastructure's <span class=\"lv\" data-lv=\"c:ORIRAIL:pct_from_high:1\">37.2</span>%. On book value, <span class=\"lv\" data-lv=\"c:TITAGARH:pb:2\">3.72</span>×, <span class=\"lv\" data-lv=\"c:JWL:pb:2\">2.81</span>× and <span class=\"lv\" data-lv=\"c:ORIRAIL:pb:2\">1.68</span>× sat around a median of <span class=\"lv\" data-lv=\"a:median_pb:1\">2.8</span>×, and Oriental Rail Infrastructure's P/E was <span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>×.</p><p>Those figures describe where prices stand, not where they will go.</p><p>Breadth in a group of 3 is easy to read. Of the 3 companies with a full year of share prices, 0 rose and 3 fell over the year; the median one-year return was <span class=\"lv\" data-lv=\"w:a:median_return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"a:median_return_1y:1\">21.4</span>% for the companies worth ₹100 Cr or more.</p><p>Over shorter spans the picture changed: over six months Titagarh Rail Systems's shares <span class=\"lv\" data-lv=\"w:c:TITAGARH:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:TITAGARH:ret_6m:1\">24.6</span>%, Jupiter Wagons's <span class=\"lv\" data-lv=\"w:c:JWL:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JWL:ret_6m:1\">28.3</span>% and Oriental Rail Infrastructure's <span class=\"lv\" data-lv=\"w:c:ORIRAIL:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ORIRAIL:ret_6m:1\">17.6</span>%, and over three months <span class=\"lv\" data-lv=\"w:c:TITAGARH:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:TITAGARH:ret_3m:1\">16.1</span>%, <span class=\"lv\" data-lv=\"w:c:JWL:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JWL:ret_3m:1\">13.1</span>% and <span class=\"lv\" data-lv=\"w:c:ORIRAIL:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ORIRAIL:ret_3m:1\">12.2</span>%. With so few companies, these figures describe the three shares themselves rather than a broad market move.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Valuation against returns and growth, the 3 largest, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Profit 5-yr</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">Below the year's high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TITAGARH\">Titagarh Rail Systems</a></td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:pb:2\">3.72</span>×</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:dividend_yield:2\">0.14</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TITAGARH:pct_from_high:1\">27.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JWL\">Jupiter Wagons</a></td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:pb:2\">2.81</span>×</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\"><span class=\"kd-up\">+36.2%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JWL:pct_from_high:1\">44.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:pb:2\">1.68</span>×</td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\"><span class=\"kd-up\">+22.3%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:dividend_yield:2\">0.09</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ORIRAIL:pct_from_high:1\">37.2</span>%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\">14.4×</td><td class=\"kd-r\">2.8×</td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+29.3%</span></td><td class=\"kd-r\">0.1%</td><td class=\"kd-r\"></td></tr></tbody></table></div><p class=\"kd-cf\">Over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, 0 of the 3 companies worth ₹100 Cr or more rose and 3 fell; their median return was <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−21.4</span>%</span>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 495
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Titagarh's order book stood at about ₹28,600 Cr, so the group's next years depend on deliveries keeping pace with orders and on the railway's continued spending.",
+   "body_html": "<p>These risks would show first in the quarterly figures: in revenue that lags the order books, in margins when steel moves, and in receivables when the railway pays slowly.</p><h3>Parts shortages and delivery delays</h3><p>The pack records that wheelset shortages held back wagon output in FY26, and that the makers earned more but sold less than a year earlier in the latest quarter. If parts stay short, revenue lags the order books, fixed costs are spread over fewer wagons, and deliveries slip; the larger the order book, the larger the exposure, so Titagarh and Jupiter are most exposed.</p><h3>Steel prices and interest rates</h3><p>Steel is the largest input. Price variation clauses pass much of a rise to the railway, but with a lag and not always in full, so a sharp rise squeezes margins for a time. Higher interest rates raise the cost of the working capital large order books need; Jupiter, with debt of 0.52 times equity, and Oriental Rail, at 0.69, carry more than Titagarh.</p><h3>Safety, quality and the workplace</h3><p>Wagons and passenger trains must meet the railway's safety standards; a design fault or quality failure can stop acceptances and bring penalties, and passenger trains raise the stakes. Heavy fabrication carries workplace safety risks, and the large contract workforces bring labour relations risks. Environmental exposure is moderate: steelmaking emissions sit upstream, and rail freight itself is lower-emission than road, which supports demand.</p><h3>Dependence on one buyer</h3><p>The railway is the main customer, so a cut in its capital budget, a slower tender pipeline or a change in procurement rules would reach all three companies quickly. Private wagon orders and passenger trains spread the risk somewhat, more for Titagarh than for the others; the Union Budget on 1 Feb 2027 is the next point where the railway's spending is set.</p><h3>Execution in new businesses</h3><p>Vande Bharat trains, metro coaches and battery storage are larger or newer than the wagon business, and they need capital, skills and time before they earn. The pack records Titagarh's first Vande Bharat train as due late in the quarter to Mar 2027; delays or cost overruns in such contracts would show in margins and in the order book's conversion into revenue.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 367
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The next results for all three companies, for October to December, are due by 14 Feb 2027, and the Union Budget comes on 1 Feb 2027.",
+   "body_html": "<p>The numbers that will show where the group is heading come on a clear calendar. The railway's freight loading for December arrives in early January, the pack notes for Jan 2027; it is the monthly sign of wagon demand. The Union Budget on 1 Feb 2027 sets the railway's capital spending for the year ahead. Results for October to December are due by 14 Feb 2027.</p><p>In those results, the figures to read are deliveries against the order books, whether revenue starts to catch up with the large backlog now that parts supply is easing, and margins as steel prices move.</p><p>For Titagarh, the first Vande Bharat train, due late in the quarter to Mar 2027, is the milestone for its passenger business; for Jupiter, the size of the wagon order book, close to 10,000 wagons, and the growth of battery storage orders. New railway tenders and their results will show the order books' direction.</p><p>The exchanges publish insider-trading and substantial-acquisition disclosures whenever promoters, directors or large holders buy or sell shares, and these are often the first sign of a change in ownership. FinLit's fact file for this group holds no such disclosure for the three companies in the latest period, so the report records none.</p><p>When they are filed, they appear on the exchanges' insider-trading pages with the date, the person, the number of shares and the price, and FinLit quotes them with that date. Changes in promoter and institutional holdings also appear in each quarter's shareholding pattern, filed after the quarter ends; the next ones follow the results due by 14 Feb 2027.</p><p>Large share sales by promoters, or pledges of their shares, are the disclosures most worth reading alongside the results.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch and when</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Why it matters</th><th class=\"kd-r\">When</th></tr></thead><tbody><tr><td>Railway freight loading</td><td class=\"kd-r\">the monthly sign of wagon demand</td><td class=\"kd-r\">early each month</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">the railway's capital spending</td><td class=\"kd-r\">February</td></tr><tr><td>Quarterly results</td><td class=\"kd-r\">deliveries, margins, order books</td><td class=\"kd-r\">within six weeks of each quarter's end</td></tr><tr><td>Railway wagon tenders</td><td class=\"kd-r\">new orders for the makers</td><td class=\"kd-r\">as announced</td></tr><tr><td>Shareholding patterns</td><td class=\"kd-r\">promoter and institutional holdings</td><td class=\"kd-r\">each quarter</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 285
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Titagarh Rail Systems is the largest of the three companies by market value, at ₹9,470 Cr on 23 Dec 2026.",
+   "body_html": "<p>The 3 largest companies by market value, each with its latest quarter and its ratios. Figures are FinLit data: market values and ratios of 23 Dec 2026, results as each company reported them.</p><h3>Titagarh Rail Systems</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/TITAGARH\">Titagarh Rail Systems</a>: worth ₹<span class=\"lv\" data-lv=\"c:TITAGARH:market_cap:0g\">9,470</span> Cr; ROE 8.4%; one year <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:TITAGARH:return_1y:1s\">−9.0</span>%</span>.</p><p>Titagarh Rail Systems builds railway freight wagons and, increasingly, passenger rolling stock: coaches for city metro systems and Vande Bharat trains. Wagons for the Indian Railways and private buyers remain the core of its business, while passenger trains bring larger contracts with longer timetables. It was worth ₹9,470 Cr on 23 Dec 2026, 50.5% of the group's value, the largest of the three.</p><p>FinLit does not yet hold its stored statements, so its quarter is read from the figures the team's pack took from its filing of 10 November: revenue moved −0.8% to ₹793 Cr in Jul–Sep 2026, while profit rose to ₹63.2 Cr from ₹36.9 Cr a year earlier. Fewer wagons were delivered, as wheel supply limited output, but each earned more.</p><p>Its order book stood at about ₹28,600 Cr, the pack records, many times a quarter's revenue, and on its results call of 10 Nov 2026 the company said its first Vande Bharat train would be ready late in the quarter to Mar 2027.</p><p>In FinLit's stored ratios, its operating margin for the year was 11.2%, against a group median of 11.2%, its return on equity 8.4% and its return on capital employed 11.9%, held down by capital raised for expansion that is not yet fully earning. Five-year sales growth was 15.9% a year. It carries the least debt of the three, 0.30 times equity.</p><p>Its shares traded at <span class=\"lv\" data-lv=\"c:TITAGARH:pb:2\">3.72</span>× its book value value, against a median of <span class=\"lv\" data-lv=\"a:median_pb:1\">2.8</span>×, <span class=\"lv\" data-lv=\"w:c:TITAGARH:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:TITAGARH:return_1y:1\">9.0</span>% over the year and stood <span class=\"lv\" data-lv=\"c:TITAGARH:pct_from_high:1\">27.5</span>% below their fifty-two-week high; its dividend yield was <span class=\"lv\" data-lv=\"c:TITAGARH:dividend_yield:2\">0.14</span>%. FinLit cannot yet work out its P/E on its own basis, for want of four stored quarters.</p><p>What stands out is the gap between the order book and the quarter's revenue, and the move into passenger trains. How quickly deliveries rise as parts supply eases, and whether the first Vande Bharat train arrives on time, will shape the next year's figures.</p><p><a class=\"kd-lk2\" href=\"/stocks/TITAGARH\">Titagarh Rail Systems: the company report</a></p><h3>Jupiter Wagons</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/JWL\">Jupiter Wagons</a>: worth ₹<span class=\"lv\" data-lv=\"c:JWL:market_cap:0g\">8,545</span> Cr; ROE 5.5%; one year <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:JWL:return_1y:1s\">−21.4</span>%</span>.</p><p>Jupiter Wagons builds railway freight wagons and wagon components, such as bogies and couplers, for the Indian Railways and private buyers, and has added businesses beyond rail, including battery storage. It was worth ₹<span class=\"lv\" data-lv=\"c:JWL:market_cap:0g\">8,545</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:JWL:share_of_value_pct:1\">45.5</span>% of the group's value.</p><p>FinLit does not yet hold its stored statements, so its quarter comes from the team's pack, taken from its filing: revenue moved −1.7% to ₹772 Cr in Sep 2026, and profit +1.8% to ₹46.2 Cr. On its results call the company put its wagon order book at about ₹3,600 Cr, close to 10,000 wagons, and said its battery storage orders had passed ₹500 Cr.</p><p>Like the other makers, it delivered fewer wagons than a year earlier while parts were short.</p><p>In FinLit's stored ratios, its operating margin for the year was 10.3%, its return on equity 5.5% and its return on capital employed 6.8%, the lowest of the three, as capital raised for new capacity and businesses is still being put to work. Its five-year sales growth was 25.4% a year and its five-year profit growth 36.2% a year, the fastest of the group.</p><p>It carries debt of 0.52 times equity, against a median of 0.5. Its shares traded at <span class=\"lv\" data-lv=\"c:JWL:pb:2\">2.81</span>× its book value, <span class=\"lv\" data-lv=\"w:c:JWL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JWL:return_1y:1\">21.4</span>% over the year and stood <span class=\"lv\" data-lv=\"c:JWL:pct_from_high:1\">44.2</span>% below their fifty-two-week high; it paid no dividend. FinLit cannot yet work out its P/E on its own basis, for want of four stored quarters.</p><p>What stands out is the spread of its businesses: wagons remain the core, but components and battery storage give it revenue that does not depend on railway tenders alone. Deliveries against the wagon order book, and the margins of the newer businesses, are the figures to read in its next results.</p><p><a class=\"kd-lk2\" href=\"/stocks/JWL\">Jupiter Wagons: the company report</a></p><h3>Oriental Rail Infrastructure</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure</a>: worth ₹<span class=\"lv\" data-lv=\"c:ORIRAIL:market_cap:0g\">746</span> Cr; P/E <span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>×; ROE 11.6%; one year <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ORIRAIL:return_1y:1s\">−27.3</span>%</span>; Jul–Sep 2026 revenue ₹172 Cr (<span class=\"kd-up\">+29.3%</span> on a year earlier); net profit ₹15 Cr.</p><p>Oriental Rail Infrastructure makes interior products for railway coaches, such as seats and berths, and freight wagons. It is the smallest of the three, worth ₹746 Cr on 23 Dec 2026, 4.0% of the group's value, and the one company of the group whose results FinLit stores in full.</p><p>In Jul–Sep 2026 its revenue was ₹172 Cr, up 29.3% on ₹133 Cr a year earlier and up 25.4% on the quarter before. Operating profit was ₹28 Cr and the operating margin 16.2%, against 16.2% a year earlier and 15.2% the quarter before; net profit was ₹15 Cr, against ₹11 Cr a year earlier.</p><p>Over four years its revenue grew from ₹173 Cr in FY22 to ₹573 Cr in FY26, 35.0% a year, with net profit of ₹42 Cr in FY26.</p><p>Its returns are the group's highest: a return on capital employed of 20.0% and a return on equity of 11.6%, against medians of 11.9% and 8.4%, with an operating margin of 14.9% for the year and five-year sales growth of 21.1% a year. It carries the most debt relative to equity, 0.69 times.</p><p>Its shares traded at <span class=\"lv\" data-lv=\"c:ORIRAIL:pe_ttm:1\">14.4</span>× its last four quarters' profit, the one P/E FinLit can work out for the group, and <span class=\"lv\" data-lv=\"c:ORIRAIL:pb:2\">1.68</span>× its book value; they <span class=\"lv\" data-lv=\"w:c:ORIRAIL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ORIRAIL:return_1y:1\">27.3</span>% over the year and stood <span class=\"lv\" data-lv=\"c:ORIRAIL:pct_from_high:1\">37.2</span>% below their fifty-two-week high.</p><p>What stands out is that its revenue rose while the larger wagon makers' was flat, as its coach interior business and wagons added to each other. Its working capital and cash flow, in the tables above, show how its growth is funded.</p><p><a class=\"kd-lk2\" href=\"/stocks/ORIRAIL\">Oriental Rail Infrastructure: the company report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1009
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Titagarh's revenue moved −0.8% to ₹793 Cr in Sep 2026, and its profit rose to ₹63.2 Cr from ₹36.9 Cr.",
+   "body_html": "<details><summary>How big is the sub-industry?</summary><p>It counts 3 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of that value.</p></details><details><summary>Which is the largest company in the sub-industry?</summary><p>Titagarh Rail Systems, worth ₹9,470 Cr on 23 Dec 2026, 50.5% of the sub-industry's value.</p></details><details><summary>How did the sub-industry do in Jul–Sep 2026?</summary><p>The 1 companies with five quarters of results reported revenue of ₹172 Cr, <span class=\"kd-up\">+29.3%</span> on a year earlier, and net profit attributable to shareholders of ₹15 Cr, <span class=\"kd-up\">+43.0%</span>.</p></details><details><summary>What P/E does the sub-industry trade at?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">14.4</span>×: market value over the last four quarters' profit attributable to shareholders, across the 1 companies worth ₹100 Cr or more with a profit.</p></details><details><summary>How many shares rose over the year?</summary><p>0 of the 3 companies worth ₹100 Cr or more rose and 3 fell; the median return was <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−21.4</span>%</span>.</p></details><details><summary>How profitable are the companies?</summary><p>The median return on equity is 8.4% and the median operating margin 11.2%, across the companies worth ₹100 Cr or more.</p></details><details><summary>Why are only three companies in this group?</summary><p>FinLit's classification places three listed companies in railway wagons, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">18,761</span> Cr together on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. Texmaco Rail &amp; Engineering also builds wagons but is classified in industrial products, so it is not counted here.</p></details><details><summary>How much freight did the railways carry in October 2026?</summary><p>The railways loaded 145.07 million tonnes in October 2026, +8.3% on a year earlier, an October record that the pack ties to wagon demand.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 258
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The terms below explain the measures this report uses for a group of 3 companies, from order book to return on capital employed.",
+   "body_html": "<dl><dt>Market value</dt><dd>the price of one share times the number of shares, in ₹ crore (Cr).</dd><dt>Price to earnings (P/E)</dt><dd>market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>market value divided by the shareholders' money on the balance sheet (book value).</dd><dt>Return on equity (ROE)</dt><dd>the year's net profit as a share of the shareholders' money.</dd><dt>Return on capital employed (ROCE)</dt><dd>operating profit as a share of the shareholders' money plus borrowings.</dd><dt>Operating margin</dt><dd>operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>the profit that belongs to the company's own shareholders, after minority interests.</dd><dt>Year on year (YoY)</dt><dd>against the same quarter a year earlier.</dd><dt>Quarter on quarter (QoQ)</dt><dd>against the quarter just before.</dd><dt>Debt to equity</dt><dd>borrowings divided by the shareholders' money.</dd><dt>Dividend yield</dt><dd>the dividends of the last year as a share of the share price.</dd><dt>Median</dt><dd>the middle company when they are put in order; half are above it and half below.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 167
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "This report is built from FinLit's stored data for 3 companies, market figures of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and the team's dated pack, which supplies the quarter for the two companies whose results FinLit does not yet store.",
+   "body_html": "<p><b>What the figures cover.</b> The sub-industry is the 3 listed companies FinLit's classification table (NSE Indices) places in it. Market values, P/E, P/B, dividend yields and one-year returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; medians and rose and fell counts cover the companies worth ₹100 Cr or more. Ratios (ROE, ROCE, margins, growth) are the latest year's, from the companies' financial statements.</p><p><b>The quarter's sums.</b> The 1 companies with five complete quarters of results, Jul–Sep 2025 to Jul–Sep 2026, added up quarter by quarter. Net profit is consolidated net profit attributable to shareholders.</p><p><b>P/E.</b> Market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations); a company with a loss over the last four quarters has no P/E.</p><p><b>Sources.</b></p><ul><li><a href=\"https://www.nseindia.com\" rel=\"noopener\">NSE: company filings and the indices' classification</a> (page read 23 Dec 2026)</li><li><a href=\"https://www.bseindia.com\" rel=\"noopener\">BSE: company filings</a> (page read 23 Dec 2026)</li><li><a href=\"https://www.sebi.gov.in\" rel=\"noopener\">SEBI: rules for listed companies</a> (page read 23 Dec 2026)</li><li><a href=\"https://finlitventures.com\" rel=\"noopener\">FinLit Ventures: the screener's figures and each company report</a> (page read 23 Dec 2026)</li></ul><h4>Not covered here, and why</h4><ul><li><b>Sustainability and ESG disclosures</b> the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand.</li><li><b>Parts and their weights</b> the group split by the next level down, counts and values adding up: from aggregate.split, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Mid-size and new listings</b> the next largest and the recently listed: from companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Unlisted and foreign-owned players</b> the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure: from docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales), which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>The sub-industry's own measures</b> the companies' own operating figures from their filings: no values read yet.</li><li><b>Product split within the industry</b> the industry's revenue or volume by product (for cement: grey, white, ready-mix), from filings or official data, with its period: from filings, official data, kpis, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Entry barriers</b> what keeps new players out or lets them in (licences, capital needed, scale, brands, distribution, approvals), each with the figure or rule that shows it: from filings, official sources, companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>ESG operating measures</b> the companies' own reported operating measures (emissions intensity, green power share, water, waste, safety, and the industry's own: clinker factor for cement, TSR for metals) from their BRSR, each with its year: from SEBI BRSR filings, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Industry KPI table per company</b> the companies' own operating figures from their filings: no values read yet.</li><li><b>Named mid-size companies</b> snapshots of the next companies by value beyond the top 15, each with its figures and period: from companies, results_top, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li></ul><p>Describes the companies' financial health from their filings and prices; not a recommendation. Information only, not investment advice.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 566
+  }
+ ],
+ "standard": 2,
+ "aspects": {
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The 1 companies with five quarters of results combined, five quarters"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "listed companies worth"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Five largest companies' share"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Worked example: from revenue to net profit, Jul–Sep 2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The 1 companies with five quarters of results combined, five quarters"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jul–Sep 2026, company by company: the 1 largest with five quarters of results"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The 3 largest companies by market value, FinLit data, 23 Dec 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Operating margin (operating profit as a share of revenue), five quarters"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Balance sheets and returns of the 3 largest, FinLit data, 23 Dec 2026"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Cash flow and capital spending of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Working capital and debt of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Yearly revenue, ₹ Cr, FY22 to FY26"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Valuation against returns and growth, the 3 largest, 23 Dec 2026"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "or more rose and"
+  },
+  "sub_split": {
+   "status": "no_data",
+   "reason": "the group split by the next level down, counts and values adding up: from aggregate.split, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "the next largest and the recently listed: from companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure: from docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales), which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "the companies' own operating figures from their filings: no values read yet."
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "the industry's revenue or volume by product (for cement: grey, white, ready-mix), from filings or official data, with its period: from filings, official data, kpis, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "entry_barriers": {
+   "status": "no_data",
+   "reason": "what keeps new players out or lets them in (licences, capital needed, scale, brands, distribution, approvals), each with the figure or rule that shows it: from filings, official sources, companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "the companies' own reported operating measures (emissions intensity, green power share, water, waste, safety, and the industry's own: clinker factor for cement, TSR for metals) from their BRSR, each with its year: from SEBI BRSR filings, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "the companies' own operating figures from their filings: no values read yet."
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "snapshots of the next companies by value beyond the top 15, each with its figures and period: from companies, results_top, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Railway wagons are the freight cars the Indian Railways uses to carry coal, ore,"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from steel to the railway's freight network."
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Among listed companies the private makers are few: in FinLit's classification th"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "When the railway carries more freight, as it did in October 2026 with a record 1"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The team's pack records 145.07 million tonnes loaded in Oct 2026, +8.3% on a yea"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "On the companies' side, the latest quarter's revenue was ₹793 Cr for Titagarh Ra"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Imports matter more on the cost side: some components, such as certain bearings,"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "A wagon maker with a large order book but too few wheelsets, bogies or brake sys"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "The team's pack records that wagon makers earned more but sold less than a year"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Titagarh Rail Systems, on its call of 10 Nov 2026, put its order book at about ₹"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Oriental Rail Infrastructure, the smallest, shows the highest returns: a return"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Oriental Rail Infrastructure's operating margin was 16.2% in Jul–Sep 2026, again"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Their cost matters, but their supply matters more, since a wagon cannot be deliv"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Oriental Rail Infrastructure's operating profit was ₹28 Cr in Jul–Sep 2026 after"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Oriental Rail Infrastructure's yearly figures run from FY22 to FY26: revenue was"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The pack records that wheelset shortages held back wagon output in FY26, and tha"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Titagarh is the group's company in this market: the pack records that it expects"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "New businesses beyond rail The larger companies are building businesses outside"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The budget is set each year in the Union Budget, which the team's pack lists for"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The date that sets the railway's money for the year ahead is the Union Budget, l"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The pack records no tax change specific to the group in the latest period; the n"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Oriental Rail Infrastructure, the one company with them, traded at 14.4 × its la"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The group was worth ₹ 18,761 Cr on 23 Dec 2026 , and with three names, a single"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Parts shortages and delivery delays The pack records that wheelset shortages hel"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Higher interest rates raise the cost of the working capital large order books ne"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand."
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The railway's freight loading for December arrives in early January, the pack no"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Changes in promoter and institutional holdings also appear in each quarter's sha"
+  }
+ },
+ "writer": {
+  "by": "hand (the A3-auto session), on the pipeline's code-filled skeleton",
+  "held": []
+ },
+ "data_period": {
+  "prices": "2026-12-23",
+  "quarter": "Jul–Sep 2026"
+ },
+ "written": "2026-12-23"
+}

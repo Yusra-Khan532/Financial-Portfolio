@@ -41,7 +41,7 @@ WORDS: Dict[str, str] = {
     "headcount": r"headcount|head count|employees?|employee count|staff strength|workforce",
     "attrition": r"attrition(?: rate)?",
     "utilisation": r"utili[sz]ation(?: rate)?",
-    "geo_north_america": r"(?:revenue (?:share )?(?:from|of) )?(?:north america|the americas|the us|usa)(?: revenue)?(?: share)?",
+    "geo_north_america": r"(?:revenue (?:share )?(?:from|of) )?(?:north america|the americas|the us|usa)(?: revenue)?(?: share)?|us (?:revenue|sales) share",
     "geo_europe": r"(?:revenue (?:share )?(?:from|of) )?europe(?:an)?(?: revenue)?(?: share)?",
     "geo_india": r"(?:revenue (?:share )?(?:from|of) )?india(?:n)? (?:revenue|business)(?: share)?|revenue (?:share )?from india",
     # M6-11 (B3, 23 Dec 2026; A13's #2320 registry entry): the BFSI vertical's share
@@ -299,10 +299,14 @@ def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
     """The KPIs a question names that the registry marks not comparable across companies, each with its registry entries (one per industry
     that has it), in the order asked. Pure: tested."""
     from ..kpireg import registry as R
+    from .kpitable import group_of
     q = f" {norm(question)} "
     out: Dict[str, List[Any]] = {}
     at: Dict[str, int] = {}
+    grp = group_of(question)          # a group named ("IT companies"): only its own industry's KPIs (a pharma KPI is not an IT answer)
     for ind in R.INDUSTRIES:
+        if grp is not None and (grp[0], grp[1]) not in ind.levels:
+            continue
         for k in ind.kpis:
             if getattr(k, "comparable", True):
                 continue
@@ -346,7 +350,8 @@ def not_ranked_card(question: str, companies: int = 0) -> Optional[Dict[str, Any
         for e_ind, e_k in entries:
             lines.append(f"- {e_ind.name}: {e_k.read} [FinLit KPI registry: {e_k.name}]")
         lines.append(f"- What it measures: {k.definition} [FinLit KPI registry: {k.name}]")
-    lines.append("- One company's own figures, quarter by quarter with the document and page, come up when it is asked by name "
-                 f"(for example \"HDFC Bank {asked[0][1][0][1].name}\"). [FinLit KPI registry]")
+    ind0, k0 = asked[0][1][0]          # no company named: a hard-coded bank read wrong for an IT measure (#2433's live check)
+    lines.append(f"- One company's own figures, quarter by quarter with the document and page, come up when one {ind0.name} company is asked "
+                 f"by name with the measure (its name and \"{k0.name}\"). [FinLit KPI registry]")
     return {"kind": "kpi_not_ranked", "text": "\n".join(lines), "pages": [], "sources": ["search_documents"], "shared": False,
             "subject": {"kind": "general", "id": "kpi-not-ranked"}}
