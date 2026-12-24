@@ -1606,11 +1606,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--final", action="store_true", help="with --all-tiers or --tier: the last export (final: true); a tier with anything pending is refused")
     p_fx.add_argument("--dry-run", action="store_true", help="print each tier's pending counts and what the export would be; writes nothing")
     p_aa = sub.add_parser("finedge-ask-again", help="put chosen FinEdge requests back to pending, asked once and first by the capture job at its normal pace (no call here)")
-    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all"])
+    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all", "symbols"])
     g_aa = p_aa.add_mutually_exclusive_group(required=True)
     g_aa.add_argument("--dry-run", action="store_true", help="counts only; nothing is changed")
     g_aa.add_argument("--apply", action="store_true", help="put them back to pending")
     p_aa.add_argument("--again", action="store_true", help="also those this command already put back once")
+    p_aa.add_argument("--symbols", default="", help="with the set 'symbols': comma-separated NSE symbols or BSE codes (at most 50)")
+    p_aa.add_argument("--endpoint", default="", help="with the set 'symbols': the requests' endpoint, a LIKE pattern such as 'shareholdings:%%'")
     sub.add_parser("finedge-key-check", help="ONE call to FinEdge: is the key still accepted? Prints the HTTP status, never the key")
     p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
     p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
@@ -2008,6 +2010,18 @@ def resident(args: argparse.Namespace) -> Optional[str]:
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cmd == "finedge-ask-again":   # 24 Dec 2026 (for #899): the named set needs its choice, and the choice only goes with it
+        named, chose = "symbols" in args.sets, bool(args.symbols.strip() or args.endpoint.strip())
+        if named and not (args.symbols.strip() and args.endpoint.strip()):
+            parser.error("finedge-ask-again symbols needs --symbols and --endpoint")
+        if chose and not named:
+            parser.error("--symbols and --endpoint go only with the set 'symbols'")
+        if named:
+            from .finedge_ask_again import named_rows
+            try:
+                named_rows(args.symbols.split(","), args.endpoint, date.today())
+            except ValueError as exc:
+                parser.error(f"finedge-ask-again symbols: {exc}")
     label = resident(args)
     if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
         from . import memtrim
@@ -3448,8 +3462,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print("report pdfs: nothing queued")
             return 1 if any(d.get("error") for d in res["done"]) else 0
         if args.cmd == "finedge-ask-again":
-            from .finedge_ask_again import SETS, ask_again, lines as ask_lines
-            res = await ask_again(store, SETS if "all" in args.sets else args.sets, apply=args.apply, again=args.again)
+            from .finedge_ask_again import NAMED, SETS, ask_again, lines as ask_lines
+            names = [x for x in args.symbols.split(",") if x.strip()]
+            res = await ask_again(store, (*(SETS if "all" in args.sets else [s for s in args.sets if s != NAMED]), *([NAMED] if NAMED in args.sets else [])),
+                                  apply=args.apply, again=args.again, symbols=names, endpoint=args.endpoint)
             for text in ask_lines(res, args.apply):
                 print(text)
             return 0
