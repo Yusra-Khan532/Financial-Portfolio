@@ -127,7 +127,7 @@ def test_the_doc_behind_the_answer_is_its_first_learn_lines_doc():
 
 
 def test_the_drivers_and_watch_leads_come_under_their_headers_cited_and_a_locked_one_says_so():
-    got = nearest.doc_blocks(CEMENT_DOC, "How is the cement industry doing?", SHOWN)
+    got = [x for x in nearest.doc_blocks(CEMENT_DOC, "How is the cement industry doing?", SHOWN) if x]
     assert got[0] == nearest.MOVES_HEAD and "Housing and road building drive demand" in got[1] and "What moves the industry" in got[1]
     assert got[2] == nearest.WATCH_HEAD and "core sector data on 31 Dec 2026" in got[3] and got[3].endswith(f"{CEMENT}#watch)")
     assert ladder.LOCKED_NOTE.strip() in got[3]
@@ -194,8 +194,8 @@ async def test_switch_on_the_shaped_answer_gets_the_docs_context_and_watch(monke
     got = await ladder.no_model(gw, "How is cement demand doing?", intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data", got["text"][:400]
     parts = got.get("parts") or {}
-    explained = parts.get("meaning", []) + parts.get("context", [])            # where it sits among the two is the composer's (B7's) call
-    assert any("Housing and road building drive demand" in x for x in explained), parts
+    assert any("Housing and road building drive demand" in x for x in parts.get("context", [])), parts     # B7's #2612: the drivers are Context
+    assert not any("Housing and road building" in x for x in parts.get("meaning", []))
     assert any("core sector data on 31 Dec 2026" in x for x in parts.get("watch", [])), parts
     assert gw.calls.count("/api/learn/ai") == 2                                 # the section read, then the one read for the blocks
 
