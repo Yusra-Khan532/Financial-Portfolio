@@ -352,6 +352,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     question = service.summary_question(body.symbol or "") if kind == "summary" else body.question.strip()
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
     checking = bool(body.check and is_admin and kind == "question")
+    from . import explainswitch   # the explained answer shape's release switch, read once for this question (Console > Feature switches)
+    await explainswitch.enter(store.pool)
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -359,6 +361,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
     qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
+    # W1 (docs/finlit-ai/ANSWER-PIPELINE.md section 4): the daily budget is a hard cap. Every engine with a key at its cap: FinLit's own data
+    # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
+    over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
@@ -508,10 +513,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
     # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
     # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
-    if no_key or local or cap <= 0:
+    if no_key or local or over_cap or cap <= 0:
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
-        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "free_plan" if cap <= 0 else "local_mode" if local else "no_key",
+        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "budget",
                            ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))

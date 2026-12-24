@@ -24,9 +24,11 @@ HEADS = (("meaning", "What it means"), ("context", "Context"), ("watch", "What t
 
 
 def enabled() -> bool:
-    """The one switch for the shape on every answer path (B7's composer and the answer cards): ASK_EXPLAIN=on. Off, every answer is as today."""
-    import os
-    return os.environ.get("ASK_EXPLAIN", "").strip().lower() in ("on", "1", "true", "yes")
+    """The one switch for the shape on every answer path (B7's composer and the answer cards): the Console's release flag as read for this
+    question (ask/explainswitch.py), or ASK_EXPLAIN=on in tests and bank runs. Outside a question (the nightly precompute) it is off unless
+    ASK_EXPLAIN=on, so the night never keeps shaped cards while the flag is off. Off, every answer is as today."""
+    from .explainswitch import on
+    return on()
 MOST = {"meaning": 2, "context": 3, "watch": 2}
 FOLLOWUPS_MIN, FOLLOWUPS_MAX = 2, 3
 
@@ -275,3 +277,70 @@ def apply(fixed: Dict[str, object], text: str, done: Optional[Dict[str, object]]
         out["score"] = max(0.0, float(out["score"]) - EXPLAINS_POINTS)
         out["notes"] = list(out.get("notes") or []) + ["does not explain: " + "; ".join(str(x) for x in rep["missing"][:3])]
     return out
+
+
+# ------------------------------------------------------------------ the shared figure check (B7, 24 Dec 2026; OWN-AI's rules)
+# One function for the composer (any miss: today's lines are kept) and the graders' "explains" check (a miss fails it). A sentence the
+# composer or a card writes may carry only figures a held fact carries, with the same sign, only dates a held fact gives, and no cause unless
+# a held fact gives one. A comparison worked from two held figures comes from derived(), and figures_held accepts it only when named.
+CAUSE = re.compile(r"\b(?:because|due to|driven by|owing to|thanks to|as a result|on the back of|led by)\b", re.I)
+
+
+def _fall_before(text: str, fig: str) -> bool:
+    """A fall word just before the figure ("fell 0.4%") or just after it ("0.4% lower", "4.2% down on a year earlier"): it reads as negative."""
+    i = (text or "").find(fig)
+    if i < 0:
+        return False
+    before = i > 0 and bool(re.search(r"\b(?:fell|down|lost|lower|declined|dropped|shrank|minus)\s*(?:by\s*)?$", text[max(0, i - 14):i], re.I))
+    j = i + len(fig)
+    return before or bool(re.match(r"\s*(?:lower|down|less|smaller|below)\b", text[j:j + 14], re.I))
+
+
+_BRACKET = re.compile(r"\[[^\]]*\]")         # a source bracket ("[results filing, 16 Oct 2026, p.3]"): its page and date are not claims
+
+
+def _figs(text: str) -> List[tuple]:
+    """Each figure as ((value, unit), negative, as written), read by the figure check every answer already has (ask/figcheck.figures_in)."""
+    from .figcheck import figures_in
+    out = []
+    for f in figures_in(text or ""):
+        shown = str(f.get("text") or "").strip()
+        out.append(((round(float(f.get("value") or 0.0), 6), str(f.get("unit") or "")), bool(f.get("negative")) or _fall_before(text, shown), shown))
+    return out
+
+
+def figures_held(text: str, facts: Sequence[str], derived: Sequence[str] = ()) -> List[str]:
+    """The figures and dates in `text` that no held fact carries (a figure with the other sign counts as not held), as written; empty: every
+    one is held. A source bracket [ … ] is read in neither the text nor the facts. `derived`: phrases derived() wrote from held figures ("about 20 times"), whose figures are not looked up. Pure: tested."""
+    body = _BRACKET.sub(" ", text or "")
+    facts = [_BRACKET.sub(" ", str(x)) for x in facts]
+    for phrase in derived:
+        body = body.replace(phrase, " ")
+    pool = {(k, neg) for line in facts for k, neg, _ in _figs(line)}
+    bad = [shown for k, neg, shown in _figs(body) if (k, neg) not in pool]
+    held = " ".join(facts).lower()
+    bad += [m.group(0) for m in DATE.finditer(body) if m.group(0).lower() not in held]
+    return bad
+
+
+def derived(a: float, b: float, kind: str = "ratio") -> Optional[str]:
+    """A comparison of two held figures in plain words, checked here: "about twice", "about half", "about N times" (3 or more; to the
+    nearest whole number under 10, to the nearest 5 from 10, a half rounding up);
+    None when there is nothing worth saying (b zero, or the two within a third of each other). Pure: tested."""
+    if kind != "ratio" or not b or a <= 0 or b <= 0:
+        return None
+    r = float(a) / float(b)
+    if 0.4 <= r <= 0.6:
+        return "about half"
+    if 1.75 <= r < 2.5:
+        return "about twice"
+    if r >= 2.5:
+        n = int(r + 0.5) if r < 10 else int(r / 5.0 + 0.5) * 5         # half rounds up (2.5 -> 3, 12.5 -> 15); "about 20 times", never "about 21"
+        return f"about {n} times"
+    return None
+
+
+def causes_not_held(text: str, facts: Sequence[str]) -> List[str]:
+    """The cause words in `text` that no held fact uses (OWN-AI: "yields rose as ..." invents a reason unless a held line gives it). The word, not the claim, is checked: a cause word is accepted if any held line uses it anywhere. Pure."""
+    held = " ".join(facts)
+    return [m.group(0).lower() for m in CAUSE.finditer(text or "") if not re.search(r"\b" + re.escape(m.group(0)) + r"\b", held, re.I)]
