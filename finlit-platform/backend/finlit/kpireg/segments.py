@@ -30,8 +30,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .bank_results import _FIGURE_TOKEN, _label_of, columns, head_columns, header_dates, tokens
 
-READER = "segments-results-2"     # 2 (24 Dec 2026, from the large companies' live filings): dates split over two lines,
-#                                   a scan's spaced thousands comma ("11 ,290"), footnote markers after a segment's name ("Retail <2>")
+READER = "segments-results-2"     # 2 (24 Dec 2026, from the live run's drops): dates split over two lines,
+#                                   a scan's spaced thousands comma ("11 ,290"), footnote markers after a segment's name ("Segment <2>")
 
 _PREFIX = re.compile(r"^\s*(?:\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})[.)]\s*|[•\-–—*]\s+)", re.I)
 HEADING = re.compile(r"^\s*(?:\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})[.)]\s*)?(?:segment(?:al)?\s+revenues?|revenue\s+by\s+(?:business\s+|operating\s+)?segments?|"
@@ -80,7 +80,7 @@ def _split(line: str, ncols: int) -> Tuple[Optional[str], Optional[List[Optional
 
 
 _SPACED_COMMA = re.compile(r"(?<=\d) ,(?=\d{2,3}(?:[.,]|\s|$))")      # a scan's "11 ,290": one figure (never "2,0 00", which stays two pieces)
-_MARKER = re.compile(r"\s*<\s*\d{1,2}\s*[>Jjl)]?")                      # a footnote marker after a name: "Retail <2>", "Financial Services <1J"
+_MARKER = re.compile(r"\s*<\s*\d{1,2}\s*[>Jjl)]?")                      # a footnote marker after a name: "Segment B <2>", "Segment A <1J"
 
 
 def _joined(page: str) -> List[str]:
