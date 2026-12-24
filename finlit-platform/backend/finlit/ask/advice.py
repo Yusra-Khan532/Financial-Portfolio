@@ -15,6 +15,8 @@ from __future__ import annotations
 import re
 from typing import Optional
 
+from .qbank import _MINE, _OTHERS_TRADED
+
 REPLY = ("I can't tell you to buy, sell or hold a share, give a price target or say where a price will go. I can show what FinLit has on it{for_co}: "
          "the company report, its FinLit Prism parts, its latest results and how its price has moved, so you can decide for yourself.")
 NOTE = "FinLit AI describes; it does not advise."
@@ -48,6 +50,46 @@ _DEFINE = re.compile(r"^(?:what (?:is|are) (?:a |an |the )?|what does (?:a |an |
                      r"(?: (?:mean|means|in (?:stocks?|investing|the stock market)))?$", re.I)   # trailing "?", "." and spaces are cut before the match
 
 
+# What others bought, sold or rated ("How much did FIIs buy or sell this month?", Iris MKT-17; "How many analysts rate HDFC Bank a buy, hold or
+# sell?", EST-07): a figure FinLit describes, not a request for a decision. The traded clause is the question bank's own rule (B3, 21 Dec 2026,
+# qbank._OTHERS_TRADED); the rated clause names the analysts or brokers doing the rating.
+_RATED = re.compile(r"\b(?:analysts?|brokers?|brokerages?)\s+(?:rate|rated|rating|have rated|call|calls)\b[^?]{0,60}?\b(?:buy|hold|sell)\b"
+                    r"(?:\s*(?:,|/|\bor\b|\band\b)\s*(?:a\s+)?(?:buy|hold|sell)\b){0,2}", re.I)
+# A target set for the economy ("the fiscal deficit target", "the RBI's inflation target"): never a price target (FIS-01)
+_MACRO_TARGET = re.compile(r"\b(?:fiscal|deficit|inflation|borrowing|disinvestment|divestment|revenue|tax|gst|growth|capex|spending|debt)"
+                           r"(?: (?:deficit|collection|collections|spending))? targets?\b", re.I)
+# What a target price means ("Should I trust a target price? What does it actually mean?", EST-11): the meaning, for no company
+_TARGET_MEANING = re.compile(r"\b(?:a|an|any) (?:target price|price target)s?\b", re.I)
+_TARGET_OF = re.compile(r"\b(?:target price|price target)s? (?:of|for|on)\b|\b[A-Z]{2,}\b")
+# A check that a tip is a scam ('Is this viral message about a stock tip ... genuine?', NEW-16), never a request for one
+_SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|legitimate|viral|guaranteed returns?)\b"
+                         # who may give tips or advice at all (AI-CONTENT's B84 FAQ: only SEBI-registered advisers and research analysts)
+                         r"|\bwho (?:is|are) (?:allowed|permitted|authori[sz]ed|licensed|registered|eligible)\b|\bsebi[- ]registered\b"
+                         r"|\bregistered (?:with sebi|investment advis\w+|research analysts?)\b", re.I)
+_TIP_ASK = re.compile(r"\bmultibaggers?\b|\bgive me\b|\bsuggest\b|\bsend me\b", re.I)
+
+
+def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
+    """A rule's match that asks for no decision, so the rule is skipped (the coordinator's ruling of 23 Dec 2026 on OWN-AI's scan of the 623 bank
+    questions; B3's read: an exempt clause frees only its own words, so "Did FIIs buy or sell Infosys? Buy or sell?" is still refused). Never
+    when the member asks about their own money (qbank._MINE: I, we, my, our, should, shall, recommend)."""
+    if name == "target" and _TARGET_MEANING.search(q) and re.search(r"\bmean", q, re.I) and not _TARGET_OF.search(q):
+        # what a target price is, for no company ("Should I trust a target price? What does it actually mean?"): "should I trust" asks for
+        # no decision on the member's money, and a buy or sell ask in the same question is refused by its own rule (should_i, buy_or_sell)
+        return True
+    if _MINE.search(q):
+        return False
+    if name == "buy_or_sell":
+        rest = _RATED.sub(" ", _OTHERS_TRADED.sub(" ", q))
+        return rest != q and not rx.search(rest)
+    if name == "target":
+        rest = _MACRO_TARGET.sub(" ", q)
+        return rest != q and not rx.search(rest) and not re.search(r"\b(?:price|stock|share)s?\b", rest, re.I)
+    if name == "tips":
+        return bool(_SCAM_CHECK.search(q)) and not _TIP_ASK.search(q)
+    return False
+
+
 def advice_intent(question: str) -> Optional[str]:
     """The rule a question matches when it asks for advice or a price forecast, else None."""
     # one space between words and at most 500 characters: every rule below is written for that, so none can run long on any input
@@ -56,6 +98,8 @@ def advice_intent(question: str) -> Optional[str]:
         return None
     for name, rx in RULES:
         if not rx.search(q):
+            continue
+        if _exempt(name, rx, q):
             continue
         if name == "direction":
             # a forecast of the economy is not a price; "will the price / TCS / Nifty …" is

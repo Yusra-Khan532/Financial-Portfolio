@@ -53,6 +53,7 @@ def _p(rx: str) -> Pattern[str]:
 
 
 # ---------------------------------------------------------------------------------------------------- the three industries' labels
+_VERTICAL = _p(r"vertical|industr(?:y|ies)|segment|revenue\s+(?:by|mix|split|share)|% of revenue")
 _GEO = _p(r"geograph|region|revenue\s+(?:by|mix|split|share)|by\s+market|% of revenue|revenue\s+%|market\s+mix")
 IT_SPECS: Tuple[Spec, ...] = (
     Spec("cc_growth", _p(r"constant\s+currency|\bcc\s+(?:terms|basis|growth|revenue)|\bin\s+cc\b"), "%", -30.0, 40.0,
@@ -68,6 +69,10 @@ IT_SPECS: Tuple[Spec, ...] = (
          skip=_p(r"latin|south\s+america")),
     Spec("geo_europe", _p(r"\beurope\b|continental\s+europe|\bemea\b"), "%", 0.5, 100.0, context=_GEO, rows_only=True),
     Spec("geo_india", _p(r"\bindia\b"), "%", 0.2, 100.0, context=_GEO, rows_only=True, skip=_p(r"rest\s+of|ex[-\s]india|outside")),
+    # A13's ask (23 Dec 2026, M6-11): the BFSI share from the presentation's revenue-by-vertical block, for the companies whose results
+    # segments are not verticals (TCS and Infosys: the segment table); never a "Financial Services Software" product line
+    Spec("vertical_bfsi", _p(r"\bbfsi\b|banking,?\s+financial\s+services(?:,?\s+(?:and|&amp;|&)\s+insurance)?|financial\s+services(?:\s+(?:and|&amp;|&)\s+insurance)?"),
+         "%", 2.0, 80.0, context=_VERTICAL, rows_only=True, skip=_p(r"software|products?|platforms?")),
 )
 
 _MARKET = _p(r"revenue|sales|formulations|business|market")
@@ -92,15 +97,25 @@ CEMENT_SPECS: Tuple[Spec, ...] = (
     Spec("capacity", _p(r"(?:installed|grinding|cement)\s+capacity"), "mtpa", 0.5, 400.0, skip=_p(r"utili[sz]ation|addition|expansion|under\s+construction"
                                                                                                  r"|planned|upcoming|commissioned\s+during")),
     Spec("ebitda_per_tonne", _p(r"ebitda\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", -3000.0, 6000.0, implied="rs/t"),
+    # A13's ask (23 Dec 2026, M6-04): the printed total cost per tonne (service.derive_cost works it out only when it is not printed); a
+    # component's cost per tonne (power and fuel, freight, raw material, employees, other) is never the total
+    Spec("cost_per_tonne", _p(r"(?:total\s+)?(?:operating\s+)?cost\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", 2000.0, 9000.0, implied="rs/t",
+         skip=_p(r"power|fuel|freight|logistics|raw\s+material|employee|other")),
     Spec("realisation", _p(r"(?:net\s+)?(?:sales\s+)?reali[sz]ations?\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|\bnsr\b|net\s+sales\s+reali[sz]ation"),
          "rs_t", 1500.0, 15000.0, skip=_p(r"growth|grew"), implied="rs/t"),
 )
 
 # ---------------------------------------------------------------------------------------------------- heads of periods
+# a range of months ("July-Sept, 26", "Oct-Dec'25", "Apr-Jun 2026"): three months are that quarter; a longer range (a half year, nine months) is a
+# column read past (the first live run, 23 Dec 2026: JK Lakshmi's results release)
+_RANGE_HEAD = re.compile(r"(jan|apr|jul|oct)[a-z]*\.?\s*[-–]\s*(mar|jun|sept|sep|dec)[a-z]*\.?\s*,?\s*['’]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
+_START = {"jan": 1, "apr": 4, "jul": 7, "oct": 10}
 _Q_HEAD = re.compile(r"(?:q([1-4])|([1-4])q)\s*['’-]?\s*fy\s*['’-]?\s*(\d{2}(?:\d{2})?)", re.I)
 _MY_HEAD = re.compile(r"(mar|jun|sept|sep|dec)[a-z]*\.?\s*['’-]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
 _OTHER_HEAD = re.compile(r"(?:h[12]|9m)\s*['’-]?\s*fy\s*['’-]?\s*\d{2}(?:\d{2})?|fy\s*['’-]?\s*\d{2}(?:\d{2})?|"
-                         r"(?:y\s*-?\s*o\s*-?\s*y|q\s*-?\s*o\s*-?\s*q|growth|change|chg|var(?:iance)?)(?:\s*\(?\s*%\s*\)?)?|(?<!\S)\(?%\)?(?!\S)", re.I)
+                         r"(?:y\s*-?\s*o\s*-?\s*y|q\s*-?\s*o\s*-?\s*q|growth|change|chg|var(?:iance)?)(?:\s*\(\s*%\s*\)|\s*%)?|(?<!\S)(?:\(%\)|%)(?!\S)", re.I)
+# a bracket or sign only when it is whole: "(%)" or "%", never the "(%" that opens a qualifier ("CASA ratio (% of total deposits)": A13, 23 Dec)
+_UNIT_ONLY = re.compile(r"^\(?\s*%\s*\)?$")
 _MONTHS = {"mar": 3, "jun": 6, "sep": 9, "sept": 9, "dec": 12}
 _FILLER = re.compile(r"[a-z₹$().,/&'’:-]+", re.I)
 
@@ -136,6 +151,11 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
         return None
     cols: List[Tuple[int, Optional[date]]] = []
     rest = line
+    for m in list(_RANGE_HEAD.finditer(rest)):
+        start, end = _START[m.group(1).lower()], _MONTHS[m.group(2).lower()]
+        y = int(m.group(3)) if len(m.group(3)) == 4 else 2000 + int(m.group(3))
+        cols.append((m.start(), _end_of(end, y) if (end - start) % 12 == 2 else None))
+        rest = _blank(rest, m)
     for m in list(_Q_HEAD.finditer(rest)):
         cols.append((m.start(), _qend(int(m.group(1) or m.group(2)), int(m.group(3)[-2:]) + 2000)))
         rest = _blank(rest, m)
@@ -143,9 +163,13 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
         y = int(m.group(2)) if len(m.group(2)) == 4 else 2000 + int(m.group(2))
         cols.append((m.start(), _end_of(_MONTHS[m.group(1).lower()], y)))
         rest = _blank(rest, m)
-    if not cols:
+    if not any(d is not None for _, d in cols):
         return None
+    first = min(p for p, _ in cols)
     for m in list(_OTHER_HEAD.finditer(rest)):
+        if m.start() < first and _UNIT_ONLY.match(m.group(0)):
+            rest = _blank(rest, m)      # a unit before the periods ("Particulars (%) Q2FY26 ..."): not a column (A13, 23 Dec)
+            continue
         cols.append((m.start(), None))
         rest = _blank(rest, m)
     words = 0
@@ -160,14 +184,20 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
 
 # ---------------------------------------------------------------------------------------------------- units
 _UNIT_WORDS = re.compile(
+    r"\b(?:mw|gw|mu|bu|msf|mt|kt)\b|million\s+units|lakh\s+units|'?000\s+units|(?:mn|million|lakh)\s+sq\.?\s*ft|\bsq\.?\s*ft\b|\bunits\b|"
+    r"\bnos\b\.?|\btimes\b|(?<=\()x(?=\))|"   # A13 (Autos and the ten industries): power, metals, realty, autos, capital goods
+    r"\bmmt\b|\blmt\b|\bbcm\b|\bmmscmd\b|\bmmscm(?:/d(?:ay)?)?\b|(?:us\$|usd|\$)\s*(?:/|per)\s*(?:bbl|barrels?|bl)\b|"   # A13: oil, gas, ports
     r"(?:₹|rs\.?|inr|us\$|usd|\$)?\s*(?:lakh\s+crore|lakh\s+cr|crores?|cr\b|lakhs?|lacs?\b|mn\b|million|bn\b|billion)(?:\s+tonnes?|\s+tons?|\s+t\b)?"
     r"(?:\s+per\s+annum)?|mtpa|mnt\b|mn\s*t\b|lakh\s+tonnes?|'?000\s+tonnes|thousand\s+tonnes|(?:rs\.?|inr|₹)\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|"
-    r"per\s+tonne|bps|basis\s+points|%|per\s*cent", re.I)
+    r"per\s+tonne|bps|basis\s+points|%|per\s*cent|(?:₹|\brs\b\.?|\binr\b)", re.I)   # a lone rupee sign last: "Rs crore" stays one unit
+
+
+_LAC = re.compile(r"\blacs?\b(?=\s+(?:tonnes?|tons?|t)\b)", re.I)     # "Lac Tonnes": lakh tonnes
 
 
 def _unit_candidates(text: str) -> List[str]:
     """The unit phrases written in a piece of text, figures taken out first ("US$ 8.6 bn" -> "us$ bn"). Pure."""
-    plain = re.sub(r"\(?-?\d[\d,]*(?:\.\d+)?\)?", " ", text or "")
+    plain = re.sub(r"\(?-?\d[\d,]*(?:\.\d+)?\)?", " ", _LAC.sub("lakh", text or ""))
     plain = re.sub(r"\s+", " ", plain)
     return [m.group(0).strip() for m in _UNIT_WORDS.finditer(plain) if m.group(0).strip()]
 
@@ -221,7 +251,7 @@ def _basis_words(line: str) -> str:
     return ", ".join(seen)
 
 
-_PERIODS = re.compile(_Q_HEAD.pattern + "|" + _OTHER_HEAD.pattern + r"|" + _MY_HEAD.pattern + r"|\b20\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+"
+_PERIODS = re.compile(_RANGE_HEAD.pattern + "|" + _Q_HEAD.pattern + "|" + _OTHER_HEAD.pattern + r"|" + _MY_HEAD.pattern + r"|\b20\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+"
                       r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", re.I)
 
 
@@ -231,8 +261,12 @@ _QUALIFIER = re.compile(r"\([^()\d]{0,60}\)")      # "(LTM)", "(excluding traine
 _THOUSAND = re.compile(r"(?<![\w,.])['’]?000(?=\s+(?:tonnes?|tons?|t|units?|nos)\b)", re.I)   # "('000 tonnes)": a unit, never a figure
 
 
+_SPLIT_DECIMAL = re.compile(r"(?<=\d) \.(?=\d)")    # "61 .69": a decimal the PDF's text split (the first live run, 23 Dec 2026)
+
+
 def _lines(page: str) -> List[str]:
-    return [ln for ln in (_THOUSAND.sub("thousand", re.sub(r"[ \t]+", " ", x)).strip() for x in (page or "").splitlines()) if ln]
+    return [ln for ln in (_SPLIT_DECIMAL.sub(".", _THOUSAND.sub("thousand", re.sub(r"[ \t]+", " ", x))).strip() for x in (page or "").splitlines())
+            if ln]
 
 
 def _sentences(line: str) -> List[str]:
@@ -353,7 +387,7 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-1", "pharma-deck-1", "cement-deck-1"
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-2", "cement-deck-2"   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
 

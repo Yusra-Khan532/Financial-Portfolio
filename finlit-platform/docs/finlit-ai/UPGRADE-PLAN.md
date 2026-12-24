@@ -89,6 +89,23 @@ own, but the work should not be compromised in any case." The server is upgraded
   run-alone turns (#1886, #1891), measured cache and worker trims. Task #898 (C2) holds the list and the routes.
 - Each route is measured before and after (memory, speed, quality) and switched on only at equal quality; jobs still run and complete daily.
 - Charts are drawn in the browser or at build time, never by a server image job.
+- **Post-launch: heavy compute out of the website process (MEM, task #912, 22 Dec 2026).** Measured 22 Dec on the live server (`/api/jobs/status`,
+  hostwatch and the hourly webMemory snapshot): with every MEM website fix live (dbc0e14), the website starts with none of numpy, pandas, scipy or
+  the AI SDKs (`heavy: []`, 1,442 modules, 408 MB RSS+swap at 10 min), and at 71 min it held 569 MB against 706 to 711 MB before the fixes at the
+  same uptime. Between 19:47 and 20:48 UTC a request loaded numpy and pandas (`heavy: [numpy, pandas]`, 1,874 modules). From then on they stay
+  for the life of the process. Measured locally, numpy+pandas+scipy+sklearn add 135 MB to a process. The container's limit is 500 MiB, and its
+  RAM+swap stood at 756 MB median at 3 to 4 h before the fixes. Website-reachable code that needs them: the equity portfolio engine
+  (`portfolio_page/inputs.py`, `metrics.py` with scipy's average-linkage clustering and LAPACK eigenvalues, `risk_sizes.py`: POST
+  `/api/portfolio/page`, `/risk`, `/score`), `pattern_engine.py` via `presets/patterns.py`, `forecast/*`, `advanced/stats.py`, `lab/*` and
+  `myinvest/api.py`. Not before launch: these are member features, and a pure-Python port of eigenvalues and clustering can't match float
+  for float. The design: the website keeps only request handling and pandas-free code. Each pandas computation becomes a pure function of
+  stored inputs, run in a short-lived worker (one process, at most one at a time, exits after N jobs or M idle seconds, so its memory goes
+  back to the server) or by the jobs container. It is requested through Redis the way the report queue works, with the answer cached by
+  input hash as today, and the website waits up to a set time, then shows "being prepared". Steps: (1) `webmem.watch_heavy` (22 Dec) names,
+  in the hourly snapshot (`heavyBy`), the route and FinLit module that first loads each heavy library, so the move starts with the paths
+  live traffic actually uses. (2) Move them one route per PR, with the engine's own tests unchanged and a same-numbers test on the moved
+  path. (3) Measure the website's plateau before and after each move, at the same uptime. Target: the website stays under its 500 MiB
+  limit without swap at 6 h.
 
 ## 5b. Timeline at continuous running (estimated 20 Dec 2026, 18:10 UTC; re-checked at each hourly check-in)
 Measured basis: 86 PRs merged on 20 Dec; a PR's CI takes 45-90 minutes; about 4-5 PRs merge an hour at most (the shared runners are the
@@ -131,10 +148,18 @@ smaller base beat it, and what is being missed? Measured answer:
 - [ ] L1a registry: Banks pilot (#887, was #870)
 - [ ] L1a registry: the other 16 industries (#887)
 - [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
-- [ ] L2 new aspects (#871): standard 2 in 94 of the 210 deep reports on main before this PR, 106 with it (22 Dec 2026, A12b even batch 2, ranks 42-68: +12; the other A12b batches add their own)
+- [ ] L2 new aspects (#871): standard 2 in 158 of the 232 deep reports with this PR, #2091 and #2297 (22 Dec 2026, A12b even batches 1, 3 and 4: +12, +12 and +6)
 - [x] L3 one handle per aspect (#862 step c/f): every writer slot is one aspect's, recorded covered or owed with its reason when assembled; aspect-check errors 3,107 to 0 on 205 fact files (21 Dec)
-- [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next
-- [ ] L5 audit checks (#872)
-- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893). #868 done and live-checked 22 Dec (B3): KPI-row cards from the registry, filed values only (PR #1955), the card's filing link and the industry doc first for 26 industries (PR #1989), NIM/PCR/credit cost never ranked across companies (PR #2000); the owner's signed-in readings passed
+- [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next.
+  22 Dec (A14): charts per report, measured offline on the 210 reports (207 measurable): 3 before (187 reports), 5 or more after the
+  company-by-company charts (195 reports; revenue growth, operating margin, P/E, one-year return), plus valuation and KPI trends live.
+  Filing marks when served (#2178): 579 of 2,706 sections, 699 marks, from 0.
+  23 Dec (A14): filing marks on tables (#2386), brands (#2411) and company snapshots (#2469): 18,064 figures that can take one, in 1,564
+  sections. Step e, one data date: "prices of <date>" beside filled live figures now says the figures' date (`learn/onedate.py`, through
+  figures.fill: page, crawler HTML and FinLit AI alike); 479 dates in 136 reports follow the night's figures, a sentence with a written
+  price, a kept figure or a table keeps its written date.
+  24 Dec (A14): each figure beside its own period takes that period's filing mark: 22,815 figures that can take one, in 1,902 sections.
+- [x] L5 audit checks (#872): every fault of the 20 Dec member run is a check (PR #1945, 21 Dec), plus the bare-count warning (#1980). Measured 21 Dec: the audit passes on all 397 report views (test_learn_777)
+- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893); #867 points 1-7 plus #1979 and #1984 merged (21 Dec); the owner's check of 22 Dec passed all but point 5: fixes #2062 (point 5, the 10x clash and the basis), #2064 (since block, broad subjects), #2065 (portfolio risk), #2074 (date notes, stance, sources), #2092 (watchlist page: BSE code), #2096 (no answer contradicts its own figures). #868 done and live-checked 22 Dec (B3): KPI-row cards from the registry, filed values only (PR #1955), the card's filing link and the industry doc first for 26 industries (PR #1989), NIM/PCR/credit cost never ranked across companies (PR #2000); the owner's signed-in readings passed
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027

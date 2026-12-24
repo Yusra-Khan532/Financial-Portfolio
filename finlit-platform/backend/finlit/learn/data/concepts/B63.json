@@ -1,0 +1,134 @@
+{
+ "doc_id": "B63",
+ "path": "/learn/economy/retiring-early-and-inflation",
+ "title": "Retiring early: how inflation sets the money needed",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Inflation",
+ "sub": "How the money needed to stop work at 50 follows from spending, inflation, the years ahead and returns, with a worked example.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Method and worked example</b>, Dec 2026</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: FinLit arithmetic</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Inflation",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Retirement corpus": "The money set aside by the day work stops, to pay for the years after it.",
+  "Real return": "The return after inflation: roughly the return less the inflation rate.",
+  "Growing annuity": "A series of yearly payments that rises by a fixed rate each year."
+ },
+ "questions": [
+  "How much do I need to retire at 50, given my expenses and inflation?",
+  "How does inflation change the amount needed for retirement?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How much do I need to retire at 50, given my expenses and inflation?",
+   "a": "Spending at 50 after inflation, the years to cover and the return: ₹6 lakh today needs about ₹3.73 crore at 50 at 6% inflation and 8% returns.",
+   "src": "From Retiring early › A worked example · FinLit"
+  },
+  {
+   "q": "How does inflation change the amount needed for retirement?",
+   "a": "It raises the first year's spending and every year after; 6% instead of 4% inflation lifts the example's need sharply.",
+   "src": "From Retiring early › A worked example · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "To retire at 50 on ₹6 lakh a year in today's money, FinLit's example needs about ₹3.73 crore at 50, at 6% inflation and 8% returns.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Spending today</small><b>₹6.0 lakh</b><span>A year, the example</span></div><div class=\"kd-tile\"><small>At 50, 6% inflation</small><b>₹14.4 lakh</b><span>15 years on</span></div><div class=\"kd-tile\"><small>Years to cover</small><b>35</b><span>50 to 85</span></div><div class=\"kd-tile\"><small>Money needed at 50</small><b>₹3.73 crore</b><span>8% return</span></div><div class=\"kd-tile\"><small>At 4% inflation</small><b>₹2.14 crore</b><span>8% return</span></div><div class=\"kd-tile\"><small>Real return</small><b>1.9%</b><span>8% return, 6% inflation</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The method",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The <span class=\"kd-term\">Retirement corpus</span><button type=\"button\" class=\"kd-i\" data-g=\"Retirement corpus\" aria-label=\"What is Retirement corpus?\">i</button> needed at 50 follows from three steps: spending at 50 after inflation, the years it must last, and the return meanwhile.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>What it works out</th></tr></thead><tbody><tr><td>1. Spending at 50</td><td>Today's yearly spending × (1 + inflation) ^ years to 50</td></tr><tr><td>2. Years to cover</td><td>From 50 to the age the money has to last to</td></tr><tr><td>3. Money needed at 50</td><td>The value at 50 of a <span class=\"kd-term\">Growing annuity</span><button type=\"button\" class=\"kd-i\" data-g=\"Growing annuity\" aria-label=\"What is Growing annuity?\">i</button>: that spending each year, rising with inflation, while the rest earns a return</td></tr></tbody></table></div><p>What drives the result is the <span class=\"kd-term\">Real return</span><button type=\"button\" class=\"kd-i\" data-g=\"Real return\" aria-label=\"What is Real return?\">i</button>, the return less inflation: the closer the two, the more is needed. For today's inflation, see FinLit's <a class=\"kd-lk2\" href=\"/learn/economy/cpi-inflation\">CPI inflation</a> doc.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 93
+  },
+  {
+   "no": 3,
+   "key": "example",
+   "title": "A worked example",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "₹6 lakh a year today, retiring at 50 from 35 and spending until 85: the money needed at 50 for two inflation rates and three returns.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Inflation a year</th><th>Spending at 50</th><th>7% return</th><th>8% return</th><th>9% return</th></tr></thead><tbody><tr><td>4% inflation</td><td>₹10.8 lakh</td><td>₹2.43 crore</td><td>₹2.14 crore</td><td>₹1.90 crore</td></tr><tr><td>6% inflation</td><td>₹14.4 lakh</td><td>₹4.31 crore</td><td>₹3.73 crore</td><td>₹3.26 crore</td></tr></tbody></table></div><p>FinLit's arithmetic on round figures: spending is drawn at the start of each year and rises with inflation; what is left earns the return. Taxes, one-off costs and changes in spending with age are left out. An illustration, not a plan.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 73
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Small changes in inflation or returns change the result a great deal over 35 years, so the example is a range, not a number.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Inflation against returns</td><td>The gap is what the money really earns</td></tr><tr><td>Years to cover</td><td>Each extra year adds a year's spending</td></tr><tr><td>Spending at 50</td><td>Inflation compounds before retirement too</td></tr><tr><td>Taxes and health costs</td><td>Left out of the example</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what people ask about the money needed to retire early.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much do I need to retire at 50, given my expenses and inflation?</summary><div><p>Spending at 50 = today's yearly spending × (1 + inflation)^(years until 50); the amount needed at 50 is that spending, rising with inflation each year until the money must last, valued at the return it earns meanwhile. As an illustration only, on assumed rates: ₹6 lakh a year today becomes ₹14.4 lakh a year at 50 at an assumed 6% inflation for 15 years, and paying that, rising 6% a year, until 85 comes to about ₹3.73 crore at 50 at an assumed 8% return. At an assumed 4% inflation and 8% return it is ₹2.14 crore. FinLit shows the method; the inputs are each person's own.</p></div></details><details class=\"kd-dd\"><summary>How does inflation change the amount needed for retirement?</summary><div><p>Inflation raises both the spending you start retirement with and every year's spending after it. In the same illustration, on assumed rates, ₹6 lakh of yearly spending today is ₹10.8 lakh at 50 with 4% inflation and ₹14.4 lakh with 6%, and the money needed at 50 rises from ₹2.14 crore to ₹3.73 crore at an 8% return.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 189
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The method and the example are FinLit's arithmetic; today's inflation is in FinLit's CPI doc, from MoSPI.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: the method and the worked example, arithmetic on round figures, Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/cpi-inflation\">FinLit CPI inflation doc</a>: the latest CPI from MoSPI, with its release date, read Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  }
+ ]
+}

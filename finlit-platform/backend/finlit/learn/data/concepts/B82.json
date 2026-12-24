@@ -1,0 +1,134 @@
+{
+ "doc_id": "B82",
+ "path": "/learn/economy/old-vs-new-tax-regime",
+ "title": "Old or new tax regime: how to compare them, with worked break-even figures",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "How to work out tax under both regimes, and the deductions at which they give the same tax for salaries from ₹15 lakh to ₹40 lakh, on 2026-27 rates.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>2026-27 rates</b> (Budget, 1 Feb 2026)</span><span>Next release <b>Union Budget 2027-28, 1 Feb 2027</b></span><span>Source: Income Tax Department rates, via FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "New tax regime": "The default income-tax regime: lower slab rates and few deductions besides the ₹75,000 standard deduction for salaries.",
+  "Old tax regime": "The income-tax regime with higher slab rates that still allows deductions such as 80C, HRA and home-loan interest.",
+  "Break-even deductions": "The total of old-regime deductions at which the tax under both regimes is the same."
+ },
+ "questions": [
+  "Old or new tax regime: which is better for my salary and deductions?",
+  "How do I compare the two tax regimes?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Old or new tax regime: which is better for my salary and deductions?",
+   "a": "It turns on your deductions: at ₹15 lakh salary the regimes give equal tax with about ₹5.44 lakh of old-regime deductions; from ₹25 lakh, about ₹8 lakh (2026-27 rates).",
+   "src": "From Old or new tax regime › Break-even deductions · FinLit"
+  },
+  {
+   "q": "How do I compare the two tax regimes?",
+   "a": "Work the tax both ways: salary − ₹75,000 on the new slabs; salary − ₹50,000 − deductions on the old; rebates, then 4% cess.",
+   "src": "From Old or new tax regime › The method · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Which regime gives less tax depends on deductions: at a ₹15 lakh salary the two are equal with about ₹5.44 lakh of old-regime deductions, and from ₹25 lakh with about ₹8 lakh.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Break-even, ₹15 lakh salary</small><b>₹5.44 lakh</b><span>Old-regime deductions</span></div><div class=\"kd-tile\"><small>Break-even, ₹20 lakh</small><b>₹7.08 lakh</b><span>Old-regime deductions</span></div><div class=\"kd-tile\"><small>Break-even, ₹25 lakh and above</small><b>₹8 lakh</b><span>Old-regime deductions</span></div><div class=\"kd-tile\"><small>Nil tax, new regime</small><b>₹12 lakh</b><span>Taxable income, after rebate</span></div><div class=\"kd-tile\"><small>Standard deduction</small><b>₹75,000 / ₹50,000</b><span>New / old</span></div><div class=\"kd-tile\"><small>Rates for</small><b>2026-27</b><span>Budget 1 Feb 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The method",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Work the tax both ways on the same salary: the <span class=\"kd-term\">New tax regime</span><button type=\"button\" class=\"kd-i\" data-g=\"New tax regime\" aria-label=\"What is New tax regime?\">i</button> on salary less ₹75,000, the <span class=\"kd-term\">Old tax regime</span><button type=\"button\" class=\"kd-i\" data-g=\"Old tax regime\" aria-label=\"What is Old tax regime?\">i</button> on salary less ₹50,000 and every deduction you claim.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>New regime</th><th>Old regime</th></tr></thead><tbody><tr><td>1. Taxable income</td><td>Salary − ₹75,000</td><td>Salary − ₹50,000 − deductions (80C, HRA, home-loan interest and others)</td></tr><tr><td>2. Slab tax</td><td>Nil to ₹4 lakh, then 5% more every ₹4 lakh, to 30% above ₹24 lakh</td><td>Nil to ₹2.5 lakh, 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above</td></tr><tr><td>3. Rebate</td><td>Up to ₹60,000, if taxable income is ₹12 lakh or less</td><td>Up to ₹12,500, if taxable income is ₹5 lakh or less</td></tr><tr><td>4. Cess</td><td>Add 4%</td><td>Add 4%</td></tr></tbody></table></div><p>The slabs are set out in <a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>. Above ₹50 lakh, a surcharge also applies.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 105
+  },
+  {
+   "no": 3,
+   "key": "be",
+   "title": "Break-even deductions",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The <span class=\"kd-term\">Break-even deductions</span><button type=\"button\" class=\"kd-i\" data-g=\"Break-even deductions\" aria-label=\"What is Break-even deductions?\">i</button> rise with salary up to ₹24 lakh of taxable income, then stay at about ₹8 lakh, because both regimes then tax each extra rupee at 30%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Salary</th><th>Tax, new regime</th><th>Tax, old regime with no deductions</th><th>Old-regime deductions for equal tax</th></tr></thead><tbody><tr><td>₹15 lakh</td><td>₹97,500</td><td>₹2,57,400</td><td>₹5.44 lakh</td></tr><tr><td>₹20 lakh</td><td>₹1,92,400</td><td>₹4,13,400</td><td>₹7.08 lakh</td></tr><tr><td>₹25 lakh</td><td>₹3,19,800</td><td>₹5,69,400</td><td>₹8 lakh</td></tr><tr><td>₹30 lakh</td><td>₹4,75,800</td><td>₹7,25,400</td><td>₹8 lakh</td></tr><tr><td>₹40 lakh</td><td>₹7,87,800</td><td>₹10,37,400</td><td>₹8 lakh</td></tr></tbody></table></div><p>Tax includes 4% cess. Worked by FinLit for a salaried resident below 60 with no other income and no surcharge; with deductions above the last column, the old regime's tax is lower, and below it the new regime's.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 83
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Use your own salary and the deductions you actually claim; the table is a guide to where the line falls, not a substitute for the sum.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>Which deductions count</td><td>Only those the old regime allows, each within its own cap</td></tr><tr><td>Other income</td><td>Interest, rent and gains change the taxable income in both</td></tr><tr><td>Equity gains</td><td>Taxed at their own flat rates under both regimes</td></tr><tr><td>Next Budget</td><td>Rates can change on 1 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 48
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on choosing between the regimes.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Old or new tax regime: which is better for my salary and deductions?</summary><div><p>It depends on how large your deductions are, so work out the tax both ways: new-regime taxable income = salary − ₹75,000, on lower slabs with nil tax up to ₹12 lakh; old-regime taxable income = salary − ₹50,000 − deductions (80C, HRA, home-loan interest), on higher slabs. For a ₹15 lakh salary the two give the same tax when old-regime deductions total about ₹5.44 lakh; at ₹20 lakh, about ₹7.08 lakh; from ₹25 lakh up, about ₹8 lakh. With fewer deductions the new regime's tax is lower (FinLit's worked figures on 2026-27 rates, below 60, no surcharge). This is arithmetic, not tax advice.</p></div></details><details class=\"kd-dd\"><summary>How do I compare the two tax regimes?</summary><div><p>Take your salary, subtract ₹75,000 and apply the new slabs; then subtract ₹50,000 and all your deductions and apply the old slabs. Take away each regime's rebate if your taxable income is within its limit (₹12 lakh new, ₹5 lakh old), add 4% cess to both, and compare.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 173
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Rates, standard deductions and rebates are the Income Tax Department's for 2026-27, as set out in FinLit's income-tax doc; the break-even figures are FinLit's arithmetic.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/learn/economy/income-tax-and-capital-gains\">FinLit: Income tax and capital gains tax</a>: 2026-27 slabs, standard deductions, rebates and cess (Income Tax Department; Budget of 1 Feb 2026), read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 27
+  }
+ ]
+}

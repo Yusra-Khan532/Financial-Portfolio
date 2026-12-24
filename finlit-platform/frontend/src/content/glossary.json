@@ -25,6 +25,24 @@
  ],
  "terms": [
   {
+   "term": "2 and 20",
+   "topic": "Private equity and buyouts",
+   "meaning": "The common fee structure of private equity and hedge funds: a yearly management fee of about 2% of the money committed or managed, plus carried interest of about 20% of the profits, usually paid only after investors have received a minimum return called the hurdle rate (preferred return).",
+   "why": "The two parts pay the manager differently: the 2% is paid whatever the results, the 20% only on gains above the hurdle, so both shape investors' net return.",
+   "how": "Work out each part separately. For example, a ₹1,000 crore fund at 2 and 20 pays ₹20 crore a year in management fees; if it makes ₹500 crore of profit above the hurdle, the carry is ₹100 crore.",
+   "formula": "Manager's pay = 2% × Fee base (each year) + 20% × Profits above the hurdle",
+   "id": "2-and-20",
+   "letter": "0–9",
+   "finlit": "",
+   "aliases": [
+    "Two and twenty",
+    "2-and-20",
+    "2/20",
+    "2 and 20 fee structure"
+   ],
+   "change": "new"
+  },
+  {
    "term": "50/30/20 budgeting rule",
    "topic": "Loans, tax and planning",
    "meaning": "A simple way to split take-home pay: about 50% for needs, 30% for wants and 20% for saving and paying down debt.",

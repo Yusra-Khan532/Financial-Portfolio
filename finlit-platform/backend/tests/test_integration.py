@@ -30,8 +30,57 @@ def make_settings(**overrides):
                        "redis_url": TEST_REDIS, "rate_limit_per_minute": 100_000, "ondemand_wait_seconds": 0.0, **overrides})
 
 
+# The test database for each test (CI speed, 22 Dec 2026): about 2,030 tests use `store`, and each used to drop 21 tables (schema_migrations among
+# them) and re-run every migration, about 1.3 s a test. Now the first `store` of a process migrates a fresh database once and keeps a copy of it as a
+# template that nothing may connect to; every test then gets a new database copied from that template (CREATE DATABASE ... TEMPLATE, about 0.5 s).
+# Each test starts with EVERY table as migrate() leaves it, not only the 21: stricter isolation (all 6,428 tests of the 415 files that use it passed
+# this way at one commit before it was switched on). TEST_DB_TEMPLATE=0 keeps the old way (drop the 21 tables and migrate), e.g. for a database
+# user that may not create databases; a template that cannot be made fails the test with that hint rather than skipping it.
+_TEMPLATE = {"ready": False}
+
+
+def _template_mode() -> bool:
+    return os.getenv("TEST_DB_TEMPLATE", "1") != "0"
+
+
+async def _clone_test_database():
+    from urllib.parse import urlsplit, urlunsplit
+    parts = urlsplit(TEST_DB)
+    db = parts.path.lstrip("/")
+    tmpl = f"{db}_tmpl"
+    try:
+        admin = await asyncpg.connect(urlunsplit(parts._replace(path="/postgres")))
+    except Exception as exc:  # pragma: no cover - no database server here: the tests skip, as they always did
+        pytest.skip(f"postgres/redis not available: {exc}")
+    try:
+        if not _TEMPLATE["ready"]:
+            await admin.execute(f'ALTER DATABASE "{tmpl}" WITH IS_TEMPLATE false') if await admin.fetchval(
+                "SELECT 1 FROM pg_database WHERE datname = $1", tmpl) else None
+            await admin.execute(f'DROP DATABASE IF EXISTS "{tmpl}" WITH (FORCE)')
+            await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+            await admin.execute(f'CREATE DATABASE "{db}"')
+            s = await Store.connect(make_settings())
+            await s.migrate()
+            await s.close()
+            await admin.execute(f'CREATE DATABASE "{tmpl}" TEMPLATE "{db}"')
+            # nothing may connect to the template (TimescaleDB's background scheduler would, and a template in use cannot be copied)
+            await admin.execute(f'ALTER DATABASE "{tmpl}" WITH ALLOW_CONNECTIONS false IS_TEMPLATE true')
+            _TEMPLATE["ready"] = True
+        await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{db}" TEMPLATE "{tmpl}"')
+    finally:
+        await admin.close()
+
+
 @pytest.fixture
-async def store():
+async def store(request):
+    from_ingested = _wants_ingested_template(request)
+    if _template_mode():
+        try:
+            await (_clone_ingested_template() if from_ingested else _clone_test_database())
+        except (OSError, asyncpg.exceptions.PostgresError) as exc:     # the server answered but the copy failed: fail, never skip
+            pytest.fail(f"the test database could not be copied from its template ({type(exc).__name__}: {exc}); "
+                        "set TEST_DB_TEMPLATE=0 to use the old drop-and-migrate way")
     settings = make_settings()
     try:
         s = await Store.connect(settings)
@@ -42,7 +91,7 @@ async def store():
     except Exception as exc:  # pragma: no cover
         await s.close()
         pytest.skip(f"redis not available: {exc}")
-    for attempt in range(5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
+    for attempt in range(0 if _template_mode() else 5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
         try:
             async with s.pool.acquire() as conn:
                 # Timescale refuses to drop a hypertable in the same statement as other tables.
@@ -58,6 +107,16 @@ async def store():
             await asyncio.sleep(0.5 * (attempt + 1))
     await s.redis.flushdb()
     await s.migrate()
+    if from_ingested:
+        await _restore_redis(_INGEST_TEMPLATE["redis"])   # the keys the template's ingest left, each with its time to live
+        s.from_ingested_template = True                   # the `ingested` fixture below then has nothing left to do
+    else:
+        await _test_rows(s)
+    yield s
+    await s.close()
+
+
+async def _test_rows(s):
     async with s.pool.acquire() as conn:   # tables the drop list above does not cover but tests here write to
         await conn.execute("DELETE FROM index_members")
         await conn.execute("DELETE FROM feedback")        # test_feedback counts every row: a second run on the same database saw the first run's too
@@ -66,16 +125,127 @@ async def store():
         # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
         await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
                            "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
-    yield s
-    await s.close()
 
+
+# The ingested template (CI speed, 23 Dec 2026): 1,264 tests use `ingested`, and each loaded the FinEdge universe (5,000+ companies) and RELIANCE
+# again, about 0.9 s a test (copy 0.4 s, connect 0.25 s, universe 0.25 s, RELIANCE 0.65 s, measured locally). Now a second template holds the base
+# template's copy AFTER exactly the steps `store` and `ingested` take (the rows of _test_rows, then refresh_universe and ingest_one("RELIANCE")),
+# and a test that asks for `ingested` gets a copy of it, with Redis holding every key that ingest left (DUMP and RESTORE, each with its time to live).
+# The template is made again when it is more than INGEST_TEMPLATE_MAX_AGE_S old, so the ingest's own times are never more than five minutes old.
+# A test that needs an ingest made at its own start carries @pytest.mark.fresh_ingest and gets one, as before.
+# TEST_INGEST_TEMPLATE=0 keeps the old way everywhere. Verify mode: CI's backend shard 0 sets LEARN_MEMO_VERIFY=all (tests/learn_memo.py) and,
+# with it, runs every test the old way too, so each run proves both: shards 1 to 3 with the template, shard 0 without it.
+# Guards: tests/test_ingested_template.py (the same RELIANCE report, the same Redis keys and types, the age limit, the switches).
+INGEST_TEMPLATE_MAX_AGE_S = 300
+_INGEST_TEMPLATE = {"built": None, "redis": []}
+
+
+def _ingest_template_mode() -> bool:
+    return (_template_mode() and os.getenv("TEST_INGEST_TEMPLATE", "1") != "0"
+            and os.getenv("LEARN_MEMO_VERIFY") != "all")
+
+
+def _wants_ingested_template(request) -> bool:
+    return (_ingest_template_mode() and "ingested" in request.fixturenames
+            and request.node.get_closest_marker("fresh_ingest") is None)
+
+
+def _raw_redis():
+    import redis.asyncio as aioredis
+    return aioredis.from_url(TEST_REDIS, decode_responses=False)
+
+
+async def _dump_redis():
+    r = _raw_redis()
+    try:
+        out = []
+        async for key in r.scan_iter(count=1000):
+            data, ttl, kind = await r.dump(key), await r.pttl(key), await r.type(key)
+            if data is not None:
+                out.append((key, max(int(ttl), 0), data, kind))
+        return sorted(out)
+    finally:
+        await r.aclose()
+
+
+async def _restore_redis(keys):
+    if not keys:
+        return
+    r = _raw_redis()
+    try:
+        for key, ttl, data, _kind in keys:
+            await r.restore(key, ttl, data, replace=True)
+    finally:
+        await r.aclose()
+
+
+async def _ingest(s):
+    async with FinEdgeClient(make_settings()) as client:
+        assert await worker.refresh_universe(client, s) > 5000
+        result = await worker.ingest_one(client, s, "RELIANCE")
+    assert result["status"] in ("ok", "warnings"), result  # fixtures age, so freshness may warn
+
+
+def _db_names():
+    from urllib.parse import urlsplit
+    db = urlsplit(TEST_DB).path.lstrip("/")
+    return db, f"{db}_tmpl", f"{db}_tmpl_ing", f"{db}_ingwork"
+
+
+def _db_url(name):
+    from urllib.parse import urlsplit, urlunsplit
+    return urlunsplit(urlsplit(TEST_DB)._replace(path="/" + name))
+
+
+async def _clone_ingested_template():
+    db, _, ing, _ = _db_names()
+    built = _INGEST_TEMPLATE["built"]
+    if built is None or time.monotonic() - built > INGEST_TEMPLATE_MAX_AGE_S:
+        await _build_ingested_template()
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{db}" TEMPLATE "{ing}"')
+    finally:
+        await admin.close()
+
+
+async def _build_ingested_template():
+    """The base template's copy after _test_rows and _ingest, kept as the template `{db}_tmpl_ing`, and the Redis keys that ingest left."""
+    _, base, ing, work = _db_names()
+    await _clone_test_database()                         # makes the base template when this process has none yet
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        await admin.execute(f'DROP DATABASE IF EXISTS "{work}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{work}" TEMPLATE "{base}"')
+    finally:
+        await admin.close()
+    s = await Store.connect(make_settings(database_url=_db_url(work)))
+    try:
+        await s.redis.flushdb()
+        await s.migrate()
+        await _test_rows(s)
+        await _ingest(s)
+        keys = await _dump_redis()
+    finally:
+        await s.close()
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        if await admin.fetchval("SELECT 1 FROM pg_database WHERE datname = $1", ing):
+            await admin.execute(f'ALTER DATABASE "{ing}" WITH IS_TEMPLATE false')
+        await admin.execute(f'DROP DATABASE IF EXISTS "{ing}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{ing}" TEMPLATE "{work}"')
+        await admin.execute(f'ALTER DATABASE "{ing}" WITH ALLOW_CONNECTIONS false IS_TEMPLATE true')
+        await admin.execute(f'DROP DATABASE IF EXISTS "{work}" WITH (FORCE)')
+    finally:
+        await admin.close()
+    _INGEST_TEMPLATE.update(built=time.monotonic(), redis=keys)
 
 @pytest.fixture
 async def ingested(store):
-    async with FinEdgeClient(make_settings()) as client:
-        assert await worker.refresh_universe(client, store) > 5000
-        result = await worker.ingest_one(client, store, "RELIANCE")
-    assert result["status"] in ("ok", "warnings"), result  # fixtures age, so freshness may warn
+    if getattr(store, "from_ingested_template", False):    # copied from the ingested template (see _clone_ingested_template)
+        return store
+    await _ingest(store)
     return store
 
 
@@ -320,22 +490,39 @@ async def test_rejected_data_is_never_published(ingested, monkeypatch):
 
 async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store, monkeypatch):
     # The recorded fixtures only cover RELIANCE, so the other companies fail upstream; the run must carry on past them.
-    # 22 Dec 2026 (for #899): the top set alone here; the unbuilt companies up to prune's kept rank and those a live deep report cites are added
-    # after it (tests/test_ingest_unbuilt_day_899.py covers both)
+    # 22 Dec 2026 (for #899): the unbuilt companies up to prune's kept rank are added after the top set (tests/test_ingest_unbuilt_day_899.py);
+    # 24 Dec 2026: one cited company and one Learn gap company are added here too, through the real store, and their places are checked
     monkeypatch.setenv("PRUNE_KEEP", "5")
     monkeypatch.delenv("INGEST_LIMIT", raising=False)
 
-    async def no_cited(_store):
-        return []
-    monkeypatch.setattr(worker, "_cited", no_cited)
+    from finlit.learn import gapset
+    picked: dict = {}
+
+    async def one_cited(_store):   # one company a live deep report cites, outside the top set (learn/cited.py)
+        return [picked["cited"]]
+    monkeypatch.setattr(worker, "_cited", one_cited)
+    monkeypatch.setattr(gapset, "named", lambda: [picked["gap"]])   # the Learn gap set: one named company, outside the top set
+    order: list = []
+    real_many = worker.ingest_many
+
+    async def recording_many(client, store, items, **kw):
+        order.extend(sym for sym, _ in items)
+        return await real_many(client, store, items, **kw)
+    monkeypatch.setattr(worker, "ingest_many", recording_many)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")
         assert "RELIANCE" not in await store.pending_symbols(limit=50)  # fresh snapshots are skipped
+        everyone = await store.pending_symbols()
+        top = await store.pending_symbols(limit=5)
+        picked["cited"], picked["gap"] = [s for s in everyone if s not in top][10:12]
         result = await worker.ingest_all(client, store, limit=5, chunk=2)
-        # limit is the size of the whole set kept loaded: RELIANCE (biggest, already fresh) is one of the five, so four are attempted
-        assert sum(result[k] for k in ("ok", "warnings", "rejected", "failed")) == 4 and result["failed"] == 4  # none aborted the batch
-        assert result["tried"] == 4 and result["waiting"] == 0                                 # no time budget given: every pending company is tried
+        # limit is the size of the whole set kept loaded: RELIANCE (biggest, already fresh) is one of the five, so four of it are attempted; the cited
+        # company goes before everything else and the gap company right after it (24 Dec 2026, the coordinator), then the top set
+        assert order == [picked["cited"], picked["gap"], *top]
+        assert sum(result[k] for k in ("ok", "warnings", "rejected", "failed")) == 6 and result["failed"] == 6  # none aborted the batch
+        assert result["tried"] == 6 and result["waiting"] == 0                                 # no time budget given: every pending company is tried
+        assert result["learnGap"] == {"queued": 1, "ok": 0, "notHeld": 0, "failed": 1, "notHeldSymbols": []}
         assert len(await store.pending_symbols()) > 5000
         assert await store.pending_symbols(limit=5) == (await store.pending_symbols(limit=5))[:4]   # never more than the cap
 

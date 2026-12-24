@@ -492,8 +492,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
                                    "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                    # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
                                    **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
+                                                 **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                                  "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
@@ -1027,6 +1029,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await gw.aclose()
             rung = fb["rung"]
             await ladder.count(store.redis, why or "failed", rung, checking=checking)
+            await ladder.count_topic(store.redis, fb, checking=checking)
             await served(store, "fallback", checking)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
@@ -1305,16 +1308,25 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 named = [body.symbol] if body.symbol else []
             else:
                 try:
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, 2), DATA_NAMED_SECONDS))
+                    # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
+                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
-            fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history else None
+            if phrase:      # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
+                fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
+            else:
+                fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
         finally:
             await gw.aclose()
-        await ladder.count(store.redis, reason, fb["rung"], checking=checking)
-        await served(store, "fallback", checking)
+        if fb["rung"] == "clarify":
+            await served(store, "clarify", checking)          # a question back is no failed answer: never in ask:failed
+        else:
+            await ladder.count(store.redis, reason, fb["rung"], checking=checking)
+            await ladder.count_topic(store.redis, fb, checking=checking)
+            await served(store, "fallback", checking)
         counted, lead = False, note
         if count and fb["rung"] == "data":
             n, counted = await count_delivered(store, ctx, question, body, cap, month, kind, checking)
@@ -1323,7 +1335,12 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         # nothing waits between the count and the text: once counted, the next step hands the text out (delivered)
         yield sse("text", {"text": (lead + "\n\n" if lead else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
-                           "pages": fb["pages"], "engine": ladder.engine_of(fb["rung"]), "fallback": fb["rung"], "reason": reason, "counted": counted,
+                           "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
+                           "fallback": fb["rung"], "reason": reason, "counted": counted,
+                           # the Answer check reads the engine from done.check, as on every other path (the clarify rule needs it, #873)
+                           **({"check": {"engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]), "model": None,
+                                         "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
+                                         "fallback": fb["rung"], "reason": reason}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
     return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
@@ -1426,7 +1443,9 @@ async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, questi
                        origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
                        view_as=request.headers.get(VIEW_AS_HEADER))
     try:
-        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+        from ..sector_api import opens_sectors      # B3 (23 Dec 2026): the breadth card behind Sector Pulse's plan gate, not the old page's switch
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol, sector_ok=opens_sectors(ctx)),
+                                      cards.LOOKUP_SECONDS)
     except asyncio.TimeoutError:
         log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
     except Exception:

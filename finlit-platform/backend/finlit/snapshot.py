@@ -32,6 +32,7 @@ from .report_format import day_text
 # rebuilds those of lenders that are not banks (NBFCs, financial institutions, housing finance), in its own batches, without a SNAPSHOT_VERSION
 # bump that would rebuild every company (store.pending_symbols).
 LENDER_OP = 1
+LENDER_RULE = 2   # 22 Dec 2026 (#899): built with the lender-by-kind rule (statements.financier); normalize/lender_basis.py keeps the same number
 SNAPSHOT_VERSION = 6   # 6: weekly candles with open, high and low on 3Y, 5Y and MAX, and the 9-day and 20-day average series on every range (task 64, 12 Nov): reports built before are rebuilt when opened and by the nightly refresh. 5: FinEdge's own market cap (quote, else profile: one on the whole page), P/E, P/B, P/S and P/FCF are shown as sent; ours only as a labelled fallback. 4: since-listing return, profitability ratios filled on the provider's definitions, discontinued-operations profit kept out of P/E, ROE and margins. 3: profit and equity attributable to shareholders, lender handling, calendar return windows, one EV. Older reports are rebuilt first.
 SECTIONS = ("summary", "financials", "ratios", "price", "ownership", "events", "segments", "peers", "stats")
 # Chart ranges are cut at ingest time so the API only ever streams stored bytes.
@@ -88,11 +89,20 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     # ---------------------------------------------------------------- statements
     pl_rows = _rows(bundle.get("pl_annual"))
+    pl_q_rows = _rows(bundle.get("pl_quarterly"))
+    # 22 Dec 2026 (for #899): a lender by its kind (IRFC: lease income, not "interest earned") has its rows marked, so its operating profit is
+    # struck after interest like any lender's (statements.financier, lender_row)
+    if statements.financier(((bundle.get("profile") or {}) if isinstance(bundle.get("profile"), dict) else {}).get("sector"), pl_rows or pl_q_rows):
+        pl_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_rows]
+        pl_q_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_q_rows]
     pl = statements.profit_and_loss(pl_rows, "yearly")
     bs = statements.balance_sheet(_rows(bundle.get("bs_annual")), "yearly")
     bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
+    pl = sanity.guard_latest_pl(pl, bs)[0]   # 23 Dec 2026, rule 4b: the latest year's profit and loss, when its balance sheet was withheld with it
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
-    pl_q = statements.profit_and_loss(_rows(bundle.get("pl_quarterly")), "quarterly")
+    pl = sanity.guard_far_years(pl, bs)[0]   # 23 Dec 2026, rule 5: years in a far unit (Glittek's FY19-FY21, about 100,000 times) in every table
+    cf = sanity.guard_far_years(cf, bs)[0]
+    pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
 
     # ---------------------------------------------------------------- market
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
@@ -179,7 +189,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
-    _de_checks(ratio_view, bs, symbol)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
+    _de_checks(ratio_view, bs, symbol, pl_q)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
     _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason
     ratio_view.pop("_pe_loss", None)
     ratio_view.pop("_pe_loss_year", None)
@@ -216,6 +226,12 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         # Sections filled from the secondary data source because the main provider had none ({} = everything is from the main provider)
         "secondarySource": bundle.get("_source") or {},
         "sourceDisagreements": bundle.get("_reconcile") or [],
+        # task #923: quarters read from the company's own results filings: {"filled": [period ends the provider copy lacked], "changed": ["period
+        # end: fields" the filing's own column gave differently, each logged in filing_statement_changes]} ({} = none)
+        "filingQuarters": bundle.get("_filing") or {},
+        # and the years of the balance sheet ("bs") and cash flow ("cf") read from them: {"filled", "replaced", "borrowingsBasis", "definition",
+        # "providerYears" once the provider's feed has ended} ({} = none)
+        "filingYears": bundle.get("_filingYears") or {},
         # Years where consolidated and standalone revenue differ by more than 1% (the worker fetches the other basis when it can)
         "basisGaps": statements.basis_gaps(pl_rows, _rows(bundle.get("pl_annual_standalone"))) if statement == "consolidated" and bundle.get("pl_annual_standalone") else [],
         # task #789 (data faults): figures shown blank with their reason (a likely unit slip), periods noted "negative revenue as reported by the
@@ -238,7 +254,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         logging.getLogger("finlit.snapshot").warning("consolidated vs standalone revenue differ >1%% for %s: %s", symbol, quality["basisGaps"])
 
     meta = {"symbol": symbol, "statement": statement, "generatedAt": generated_at,
-            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP}
+            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP, "lenderRule": LENDER_RULE,
+            # task #899: built from FinLit's stored copy of FinEdge's answers: the day the oldest statement or shareholding answer in it was fetched
+            **({"providerAsOf": bundle["storedAsOf"]} if bundle.get("storedAsOf") else {})}
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)
@@ -320,7 +338,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
     summary["dataQuality"]["coverage"] = coverage.assess(bundle, sections)   # what the provider sent against what this report shows
-    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after 26 Dec 2026 are not in the data, and each fall in the
+    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after its last day are not in the data, and each fall in the
     # company's own closes after that date that no recorded action explains, named (candles.unadjusted_after)
     when = (now or datetime.now(timezone.utc))
     if when.astimezone(timezone.utc).date() > candles.ACTIONS_SOURCE_ENDS:
@@ -736,6 +754,15 @@ DE_NOTE = ("Debt / equity {v} is from the latest balance sheet the data provider
 DE_NEGATIVE = ("Debt / equity is not shown: the latest balance sheet the data provider holds (after {month}) has shareholders' equity below zero, "
                "where the ratio says the opposite of the truth.")
 DE_NEGATIVE_OWN = " The {year} balance sheet in the tables gives {own} (borrowings {b} against equity {e})."
+# 23 Dec 2026 (for #899; A3-odd-2's check, then a read of every stored report): below zero, the provider's figure means ITS equity is below zero.
+# NDTV's is explained by its own results (losses of 144.91 Cr since March against March equity of 128.26 Cr), and the note says so; where the
+# results since do not explain it (Ajwa Fun World made money; a company with no quarter held since March), the note no longer claims it. A year
+# whose borrowings are below zero (Krishanveer Forge -1.81 Cr, as the provider sends them) gives no debt / equity at all.
+DE_LOSSES = " Losses since then (Rs {loss} Cr in the {n} quarter{s} to {last}) are more than that equity."
+DE_NEGATIVE_UNEXPLAINED = ("Debt / equity is not shown: the data provider's figure ({v}) is below zero, which only equity below zero gives, but the "
+                           "{year} balance sheet in the tables has equity of {e} and the results since do not explain a fall below zero.")
+DE_BORROWINGS_NEGATIVE = ("Debt / equity is not shown: the {year} balance sheet as the data provider sends it has borrowings below zero ({b}), "
+                          "which no balance sheet can have.")
 DE_INSURER = "Debt / equity is not shown for insurers: their liabilities are mostly policyholders' money, not borrowing."
 # The taxonomy's Insurance industry holds companies that underwrite no policy; their debt / equity means what it means for any company (the
 # coordinator, 22 Dec 2026: blank only life, general and reinsurance underwriters). Each one here, with the reason, is listed in the PR.
@@ -746,23 +773,45 @@ def _cr(v: float) -> str:
     return f"Rs {v:,.2f} Cr"
 
 
-def _own_de(bs: dict) -> Optional[Tuple[str, Optional[str], float, float, float]]:
-    """(year, its end, own debt / equity, borrowings, equity) for the latest year with positive equity in the tables, or None."""
+def _latest_equity(bs: dict) -> Optional[Tuple[int, str, Optional[str], float]]:
+    """(index, year, its end, equity) of the latest year with an equity figure in the tables, or None."""
     periods, ends = bs.get("periods") or [], bs.get("periodEnds") or []
-    rows = bs.get("rows") or {}
-    eq, br = rows.get("total_equity") or [], rows.get("borrowings") or []
+    eq = (bs.get("rows") or {}).get("total_equity") or []
     for i in range(len(periods) - 1, -1, -1):
         e = eq[i] if i < len(eq) else None
-        if e is None:
-            continue
-        if e <= 0:
-            return None
-        b = (br[i] if i < len(br) else None) or 0.0
-        return periods[i], (ends[i] if i < len(ends) else None), round(b / e, 2), b, e
+        if e is not None:
+            return i, periods[i], (ends[i] if i < len(ends) else None), e
     return None
 
 
-def _de_checks(ratio_view: dict, bs: dict, symbol: str) -> None:
+def _own_de(bs: dict) -> Optional[Tuple[str, Optional[str], float, float, float]]:
+    """(year, its end, own debt / equity, borrowings, equity) for the latest year with an equity figure in the tables, or None when that equity
+    is not above zero, or (23 Dec 2026) the year has no borrowings line: unknown is not "borrowings Rs 0.00 Cr"."""
+    got = _latest_equity(bs)
+    if got is None or got[3] <= 0:
+        return None
+    i, year, end, e = got
+    br = (bs.get("rows") or {}).get("borrowings") or []
+    b = br[i] if i < len(br) else None
+    if b is None:
+        return None
+    return year, end, round(b / e, 2), b, e
+
+
+def _losses_since(pl_q: Optional[dict], end: Optional[str]) -> Tuple[float, int, Optional[str]]:
+    """(net profit of the quarters after `end`, how many, the last one's name) from the quarterly table; (0.0, 0, None) when none is held."""
+    if not isinstance(pl_q, dict) or not end:
+        return 0.0, 0, None
+    total, n, last = 0.0, 0, None
+    rows = (pl_q.get("rows") or {}).get("net_profit") or []
+    for k, (p, qe) in enumerate(zip(pl_q.get("periods") or [], pl_q.get("periodEnds") or [])):
+        x = rows[k] if k < len(rows) else None
+        if qe and str(qe) > str(end) and x is not None:
+            total, n, last = total + x, n + 1, p
+    return round(total, 2), n, last
+
+
+def _de_checks(ratio_view: dict, bs: dict, symbol: str, pl_q: Optional[dict] = None) -> None:
     latest = ratio_view.get("latest") or {}
     blanks = ratio_view.setdefault("blanks", {})
     try:
@@ -783,16 +832,30 @@ def _de_checks(ratio_view: dict, bs: dict, symbol: str) -> None:
         return
     v = float(e["value"])
     own = _own_de(bs)
+    eq = _latest_equity(bs)
+    if own and own[3] < 0:
+        latest.pop("debt_to_equity", None)
+        blanks["debt_to_equity"] = DE_BORROWINGS_NEGATIVE.format(year=own[0], b=_cr(own[3]))
+        return
     month = ""
     if own and own[1]:
         d = parse_date(own[1])
         month = d.strftime("%b %Y") if d else own[0]
     if v < 0:
         latest.pop("debt_to_equity", None)
-        reason = DE_NEGATIVE.format(month=month or "the latest year in the tables")
-        if own:
-            reason += DE_NEGATIVE_OWN.format(year=own[0], own=f"{own[2]:,.2f}", b=_cr(own[3]), e=_cr(own[4]))
-        blanks["debt_to_equity"] = reason
+        own_part = DE_NEGATIVE_OWN.format(year=own[0], own=f"{own[2]:,.2f}", b=_cr(own[3]), e=_cr(own[4])) if own else ""
+        if eq is None or eq[3] <= 0:   # its own latest equity is not above zero either: the provider's is believed
+            blanks["debt_to_equity"] = DE_NEGATIVE.format(month=month or "the latest year in the tables") + own_part
+            return
+        loss, n, last = _losses_since(pl_q, eq[2])
+        if eq[3] + loss < 0:
+            if not month:
+                d = parse_date(eq[2]) if eq[2] else None
+                month = d.strftime("%b %Y") if d else eq[1]
+            blanks["debt_to_equity"] = (DE_NEGATIVE.format(month=month) + own_part
+                                        + DE_LOSSES.format(loss=f"{-loss:,.2f}", n=n, s="" if n == 1 else "s", last=last))
+        else:
+            blanks["debt_to_equity"] = DE_NEGATIVE_UNEXPLAINED.format(v=f"{v:,.2f}", year=eq[1], e=_cr(eq[3])) + own_part
         return
     if own is None:
         return

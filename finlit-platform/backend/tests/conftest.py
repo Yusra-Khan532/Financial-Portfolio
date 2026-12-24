@@ -74,6 +74,16 @@ def _mf_clock(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _capture_not_over(monkeypatch):
+    """The FinEdge capture sends nothing from finedge_end.CAPTURE_STOPS_AT on (#899). Its tests use the real clock, so they see an end far ahead and
+    still pass after that day; the stop itself is tested with an explicit instant (tests/test_finedge_plan_files_899.py)."""
+    from datetime import datetime, timezone
+    from finlit import finedge_capture
+    monkeypatch.setattr(finedge_capture, "CAPTURE_STOPS_AT", datetime(2099, 1, 1, tzinfo=timezone.utc))
+    monkeypatch.setattr(finedge_capture, "FINAL_EARLIEST", datetime(2098, 1, 1, tzinfo=timezone.utc))
+
+
+@pytest.fixture(autouse=True)
 def _no_instant_fill(monkeypatch):
     """Adding a fund starts a background fill of its returns from the public mirror; no test may reach the network."""
     try:
@@ -319,3 +329,28 @@ def _let_old_apps_go():
     objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
     yield
     _forget_route_functions()
+
+
+# CI speed (22 Dec 2026): the Learn loader's two pure hot functions keep their answers for the session (tests/learn_memo.py).
+from learn_memo import _learn_memo  # noqa: E402,F401
+
+
+LEARN_MEASURE_SAMPLE = 6   # questions per kind
+
+
+@pytest.fixture
+def learn_measure_sample(monkeypatch):
+    """CI speed (23 Dec 2026): ask/passages.evaluate (the weekly retrieval test) also measures the Learn pieces (learn/evaluate.measure): every
+    question of the Learn set searched over every piece, inside a 300 s time box. Both grow with the Learn pack, so the work grows about as its
+    square: after train 20a (61 Learn files) test_ask_623 took 468 s on CI against 191 s the day before. The tests that use this fixture never read
+    that part of the answer; they get the same measure, through the same code, on the first LEARN_MEASURE_SAMPLE questions of each kind
+    (topic, company-deep, company, item) in the set's own order. The full set, and what it must find, is tested in test_learn_pieces_844.py,
+    which does not use this fixture."""
+    from finlit.learn import evaluate as learn_eval
+    whole = learn_eval.questions
+
+    async def sample(conn):
+        qs, per = await whole(conn), {}
+        return [q for q in qs if per.setdefault(q["kind"], []).append(q) or len(per[q["kind"]]) <= LEARN_MEASURE_SAMPLE]
+
+    monkeypatch.setattr(learn_eval, "questions", sample)

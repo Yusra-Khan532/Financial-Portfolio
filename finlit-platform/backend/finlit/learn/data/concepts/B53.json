@@ -1,0 +1,211 @@
+{
+ "doc_id": "B53",
+ "path": "/learn/economy/us-economy-growth-jobs-and-housing",
+ "title": "The US economy: growth, jobs, prices and housing",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "The latest official US figures on growth, jobs, inflation and new homes, how to read them, and why they matter in India.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>US jobs, November 2026</b>, released 4 Dec 2026</span><span>Next release <b>US jobs for December, 8 Jan 2027</b></span><span>Source: BEA, BLS, Census Bureau</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Annualised growth rate": "A quarter's growth scaled up to a yearly pace; the US reports GDP this way, while India reports growth on the same quarter a year earlier.",
+  "Nonfarm payrolls": "The monthly count of US jobs outside farming from the BLS's survey of employers; the headline figure is the change from the month before.",
+  "Core inflation": "Inflation excluding food and energy, whose prices swing most; for the US CPI the BLS calls it all items less food and energy.",
+  "Months of supply": "Homes for sale divided by the monthly sales pace: how many months it would take to sell them all at that pace."
+ },
+ "questions": [
+  "Is the US economy slowing, and which data show it?",
+  "What is the US housing market doing (prices, mortgage rates, sales)?",
+  "How can someone in India invest in US stocks, and what are the costs and taxes?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Is the US economy slowing, and which data show it?",
+   "a": "Mixed: GDP grew at a 4.3% annual rate in Jul–Sep 2026, but November payrolls were flat (−6,000) after downward revisions; unemployment 4.0%.",
+   "src": "From The US economy › At a glance · BEA, BLS"
+  },
+  {
+   "q": "What is the US housing market doing (prices, mortgage rates, sales)?",
+   "a": "New-home sales 701,000 a year in Oct 2026 (+7.5% on a year), median price $391,300 (−3.2%), 8.0 months of supply.",
+   "src": "From The US economy › Housing · Census Bureau"
+  },
+  {
+   "q": "How can someone in India invest in US stocks, and what are the costs and taxes?",
+   "a": "Up to US$250,000 per financial year under the RBI's Liberalised Remittance Scheme, including shares abroad.",
+   "src": "From The US economy › Questions people ask · RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "US GDP grew at a 4.3% annual rate in Jul–Sep 2026; payrolls were flat in November; unemployment was 4.0%, and consumer prices rose 3.7% on a year.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Real GDP growth</small><b>4.3%</b><span>Jul–Sep 2026, annual rate · BEA</span></div><div class=\"kd-tile\"><small>Payrolls</small><b>−6,000</b><span>Nov 2026 · BLS</span></div><div class=\"kd-tile\"><small>Unemployment</small><b>4.0%</b><span>Nov 2026 · BLS</span></div><div class=\"kd-tile\"><small>CPI inflation</small><b>3.7%</b><span>Nov 2026, on a year · BLS</span></div><div class=\"kd-tile\"><small>Core CPI</small><b>2.9%</b><span>Nov 2026, on a year · BLS</span></div><div class=\"kd-tile\"><small>New-home sales</small><b>701,000</b><span>Oct 2026, annual rate · Census</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 51
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "The BEA's third estimate left Jul–Sep growth at 4.3%; November's jobs report showed flat payrolls, and November's prices fell 0.1% in the month.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>23 Dec 2026</time><span>GDP for Jul–Sep 2026, third estimate: 4.3% annual rate, as in the second estimate; Apr–Jun grew 2.2%. <a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a></span></li><li><time>10 Dec 2026</time><span>CPI for November: −0.1% in the month, 3.7% on a year; core 2.9%. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>4 Dec 2026</time><span>Jobs for November: payrolls −6,000; September and October revised down by 78,000; unemployment 4.0%; hourly earnings +3.0% on a year. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/empsit.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>25 Nov 2026</time><span>New-home sales for October: 701,000 annual rate; median price $391,300. <a class=\"kd-lk2\" href=\"https://www.census.gov/construction/nrs/current/index.html\" target=\"_blank\" rel=\"noopener\">Census Bureau</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 77
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What it measures",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Four sets of official US figures show how the economy is doing: output from the BEA, jobs and prices from the BLS, and new homes from the Census Bureau.",
+   "body_html": "<p>The Bureau of Economic Analysis (BEA) estimates GDP each quarter as an <span class=\"kd-term\">Annualised growth rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Annualised growth rate\" aria-label=\"What is Annualised growth rate?\">i</button>, so the US 4.3% is not comparable with India's growth on a year earlier. The Bureau of Labor Statistics (BLS) publishes <span class=\"kd-term\">Nonfarm payrolls</span><button type=\"button\" class=\"kd-i\" data-g=\"Nonfarm payrolls\" aria-label=\"What is Nonfarm payrolls?\">i</button> and the unemployment rate on the first Friday of most months, and the consumer price index a week or so later, with <span class=\"kd-term\">Core inflation</span><button type=\"button\" class=\"kd-i\" data-g=\"Core inflation\" aria-label=\"What is Core inflation?\">i</button> beside the headline. The Census Bureau and HUD publish new-home sales, prices and <span class=\"kd-term\">Months of supply</span><button type=\"button\" class=\"kd-i\" data-g=\"Months of supply\" aria-label=\"What is Months of supply?\">i</button> each month. Every estimate is revised as more data arrive.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 93
+  },
+  {
+   "no": 4,
+   "key": "brk",
+   "title": "Latest breakdown",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "Jobs: payrolls −6,000 in November 2026, unemployment 4.0%, participation 61.8%, hourly earnings $38.10, up 3.0% on a year.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Figure</th><th>Latest</th><th>Before</th><th>Source</th></tr></thead><tbody><tr><td>Real GDP, annual rate</td><td>4.3% (Jul–Sep 2026)</td><td>2.2% (Apr–Jun)</td><td><a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a>, 23 Dec 2026</td></tr><tr><td>Payrolls, change</td><td>−6,000 (Nov 2026)</td><td>+144,000 (Oct, revised)</td><td><a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/empsit.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a>, 4 Dec 2026</td></tr><tr><td>Unemployment rate</td><td>4.0%</td><td>4.5% a year earlier</td><td>BLS, 4 Dec 2026</td></tr><tr><td>Labour force participation</td><td>61.8%</td><td>Little changed since January</td><td>BLS, 4 Dec 2026</td></tr><tr><td>Average hourly earnings</td><td>$38.10, +3.0% on a year</td><td>+0.2% in the month</td><td>BLS, 4 Dec 2026</td></tr><tr><td>CPI, 12 months</td><td>3.7% (Nov 2026)</td><td>Core 2.9%; energy 13.9%; food 3.4%</td><td><a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a>, 10 Dec 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 87
+  },
+  {
+   "no": 5,
+   "key": "housing",
+   "title": "Housing",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "New-home sales ran at 701,000 a year in October 2026, 7.5% above a year earlier, while the median new-home price was 3.2% lower at $391,300.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>New single-family homes</th><th>Oct 2026</th><th>Sep 2026</th><th>Oct 2025</th></tr></thead><tbody><tr><td>Sales, annual rate</td><td>701,000</td><td>614,000</td><td>652,000</td></tr><tr><td>Median sale price</td><td>$391,300</td><td>$392,600</td><td>$404,200</td></tr><tr><td>For sale at month end</td><td>470,000</td><td>477,000</td><td>490,000</td></tr><tr><td>Months of supply</td><td>8.0</td><td>9.3</td><td>9.0</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.census.gov/construction/nrs/current/index.html\" target=\"_blank\" rel=\"noopener\">Census Bureau and HUD</a>, New Residential Sales, 25 Nov 2026. The bureau marks the monthly changes in sales and price as not statistically significant: the margins of error are wide. Mortgage rates are published weekly by Freddie Mac; FinLit does not hold them.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read growth, jobs and prices together, and wait for revisions: a single month or a first estimate often changes.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>GDP, annual rate</td><td>The pace of output; first estimates are revised twice</td></tr><tr><td>Payrolls and revisions</td><td>Hiring; revisions to past months can matter as much as the new month</td></tr><tr><td>Unemployment</td><td>Slack in the job market</td></tr><tr><td>Core CPI</td><td>Underlying inflation the Fed watches, without fuel and food swings</td></tr><tr><td>New-home sales</td><td>Housing demand; monthly figures have wide margins of error</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 62
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "US growth and inflation shape the Fed's rate, which moves foreign money into or out of Indian shares, the rupee and US demand for Indian exports.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where</th><th>Why it matters</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">US Fed and global markets</a></td><td>US jobs and prices feed the Fed's rate decisions</td></tr><tr><td>IT services</td><td>US demand for software and outsourcing</td></tr><tr><td>Pharmaceuticals</td><td>US sales of generic medicines</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a></td><td>How residents in India can invest in the US</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 44
+  },
+  {
+   "no": 8,
+   "key": "invest",
+   "title": "Investing in US stocks from India",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Residents of India can invest in US stocks through the RBI's Liberalised Remittance Scheme, up to US$250,000 per person per financial year.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>Under the Liberalised Remittance Scheme (RBI LRS FAQ)</th></tr></thead><tbody><tr><td>Who</td><td>All resident individuals, including minors</td></tr><tr><td>How much</td><td>Up to US$250,000 per financial year (April–March), across all permitted purposes</td></tr><tr><td>What for</td><td>Permitted current or capital account transactions, including investing in shares abroad under the Overseas Investment Rules and Regulations, 2022</td></tr><tr><td>Quality rules</td><td>None prescribed; the investor is expected to exercise due diligence</td></tr><tr><td>Costs and taxes</td><td>Tax collected at source on the remittance, tax on gains and dividends, and broker and currency costs are not covered here</td></tr></tbody></table></div><p>More on the limit and the remittance rules: <a class=\"kd-lk2\" href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>. Source: <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>, LRS FAQ, updated 6 Apr 2023.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 106
+  },
+  {
+   "no": 9,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "event",
+   "lead": "US jobs for December come on 8 Jan 2027, December's CPI on 13 Jan 2027, and the BEA's first GDP estimate for Oct–Dec 2026 on 28 Jan 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>8 Jan 2027</time><span>Employment Situation for December <a class=\"kd-lk2\" href=\"https://www.bls.gov/schedule/news_release/empsit.htm\" target=\"_blank\" rel=\"noopener\">BLS schedule</a></span></li><li><time>13 Jan 2027</time><span>Consumer Price Index for December <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>26–27 Jan 2027</time><span><a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">FOMC meeting</a></span></li><li><time>28 Jan 2027</time><span>GDP for Oct–Dec 2026, advance estimate <a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 33
+  },
+  {
+   "no": 10,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about the US economy.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Is the US economy slowing, and which data show it?</summary><div><p>The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together, while unemployment was 4.0% against 4.5% a year earlier (BLS, 4 Dec 2026). The data most watched are GDP, monthly payrolls and unemployment, consumer prices, and housing.</p></div></details><details class=\"kd-dd\"><summary>What is US inflation now?</summary><div><p>US consumer prices (CPI-U) rose 3.7% in the 12 months to November 2026, and 2.9% excluding food and energy; prices fell 0.1% in the month as gasoline dropped 8.6% (BLS, 10 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>What is the US housing market doing (prices, mortgage rates, sales)?</summary><div><p>US new single-family home sales ran at an annual rate of 701,000 in October 2026, 7.5% above a year earlier; the median new-home price was $391,300, 3.2% lower than a year earlier, and 8.0 months of supply were for sale (Census Bureau and HUD, 25 Nov 2026). The Census Bureau marks these monthly changes as not statistically significant. Mortgage rates are published weekly by Freddie Mac's Primary Mortgage Market Survey; FinLit does not hold them.</p></div></details><details class=\"kd-dd\"><summary>How can someone in India invest in US stocks, and what are the costs and taxes?</summary><div><p>A resident individual in India can send up to US$250,000 per financial year (April–March) abroad under the RBI's Liberalised Remittance Scheme, for any permitted current or capital account purpose, including investing in shares abroad under the Overseas Investment Rules and Regulations, 2022 (RBI LRS FAQ). The RBI sets no rating or quality rules for these investments. The tax collected at source on such remittances and the tax on gains are not covered here.</p></div></details><details class=\"kd-dd\"><summary>When is the next US jobs report?</summary><div><p>The BLS publishes the December 2026 Employment Situation on 8 Jan 2027 at 8:30 a.m. Eastern; the December CPI follows on 13 Jan 2027.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 328
+  },
+  {
+   "no": 11,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "GDP is the BEA's, jobs and prices the BLS's, and new homes the Census Bureau's, each dated; the remittance rules are the RBI's.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a>: Gross Domestic Product, third quarter 2026 (third estimate), 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/empsit.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a>: The Employment Situation, November 2026, 4 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.bls.gov/schedule/news_release/empsit.htm\" target=\"_blank\" rel=\"noopener\">BLS</a>: Schedule of releases for the Employment Situation, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a>: Consumer Price Index, November 2026, 10 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.census.gov/construction/nrs/current/index.html\" target=\"_blank\" rel=\"noopener\">Census Bureau and HUD</a>: Monthly New Residential Sales, October 2026, 25 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>: Liberalised Remittance Scheme, Frequently Asked Questions, updated 6 Apr 2023, read 22 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 76
+  }
+ ]
+}

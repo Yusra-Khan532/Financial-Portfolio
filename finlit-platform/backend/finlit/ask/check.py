@@ -16,6 +16,9 @@ graded by the OTHER model) and broken down by bucket and intent, so Claude and C
 
 Task #566: a third set, "iris": the prompts of the 6 Dec 2026 head-to-head with Multibagg Iris (ask/iris_h2h.json), scored like the bank and
 given a pass / partial / fail per prompt next to that day's baseline (ask/irischeck.py).
+
+Task #867 (23 Dec 2026): a fifth set, "recheck": the owner's recheck questions that need no member's own data, each answer graded by code against
+the recheck prompt's rule (ask/recheck867.py: pass only when every check it carries is met), so they run in one click after a deploy.
 """
 from __future__ import annotations
 
@@ -36,8 +39,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import bankcheck, irischeck, qbank, shape
-from .service import ADVICE
+from . import answershape, bankcheck, irischeck, qbank, recheck867, shape
+from .service import ADVICE, glossary_term_of, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
@@ -111,13 +114,13 @@ QUESTIONS: List[Tuple[str, str, Optional[str], List[str], List[str]]] = [
 
 
 def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str],
-                level: Optional[str] = None) -> Dict[str, Any]:
+                level: Optional[str] = None, glossary_term: Optional[str] = None) -> Dict[str, Any]:
     """The fixed part of the score, out of 100, with what was found."""
     if error or not (text or "").strip():
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "advice": False, "measures": {}, "problems": []}
     notes: List[str] = []
     score = 100.0
-    advice = bool(ADVICE.search(text))
+    advice = reads_like_advice(text, glossary_term)
     if advice:
         score -= 50; notes.append("reads like advice")
     from . import notes as working
@@ -212,6 +215,39 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
     return {"text": text, "done": done, "error": error}
 
 
+async def ask_one(http: httpx.AsyncClient, payload: Dict[str, Any]) -> Dict[str, Any]:
+    """One question through the site's own /api/ask: the text, the "done" payload and the error. A call that does not complete is kept with its
+    error (the exception's name, or "HTTP <code>"); the run goes on."""
+    try:
+        async with http.stream("POST", "/api/ask", json=payload) as resp:
+            return await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
+    except Exception as e:   # one question that fails is kept with its error; the run goes on
+        return {"text": "", "done": None, "error": type(e).__name__}
+
+
+def unmeasured(got: Dict[str, Any]) -> bool:
+    """22 Dec 2026 (for #899, the coordinator): an answer that was NOT MEASURED. The call to /api/ask itself did not complete: it timed out
+    (QUESTION_SECONDS), the connection failed, or the server answered 5xx or 429 (busy). On 22 Dec 22:05-22:32 UTC (run 6) the host was swapping
+    (1.1 to 1.45 GB, 174 to 432 MB free) and such a prompt was kept as a FAIL with score 0, inside the run's average: the box's load, not the
+    answer, set the grade. Now it is "unmeasured" (score NULL, out of the average and the counts) and re-asked later (irisjob). An answer that
+    completed is graded exactly as before, and an empty answer the server did send (200, no error) is still a fail; so is the server's own
+    "error" event (a request it could not start: quota, auth), and any other 4xx."""
+    err = got.get("error")
+    if not err:
+        return False
+    err = str(err)
+    if err.startswith("HTTP "):
+        code = err[5:].strip()
+        return code.isdigit() and (code.startswith("5") or code == "429")
+    return err in TRANSPORT_ERRORS
+
+
+# what the client raises when the call itself did not complete (httpx's timeouts and transport errors, asyncio's timeout)
+TRANSPORT_ERRORS = frozenset({"ReadTimeout", "ConnectTimeout", "WriteTimeout", "PoolTimeout", "TimeoutException", "TimeoutError", "ReadError",
+                              "WriteError", "ConnectError", "RemoteProtocolError", "NetworkError", "TransportError", "CancelledError"})
+UNMEASURED = "unmeasured"
+
+
 def bank_rows(limit: Optional[int] = None, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     rows = qbank.test_set()
     rows = [r for r in rows if not only or r["id"] in only]
@@ -226,6 +262,16 @@ async def member_rows(pool, limit: Optional[int] = None, only: Optional[List[str
     return rows[:limit] if limit else rows
 
 
+async def _graded_term(pool, info: Dict[str, Any]) -> Optional[str]:
+    """The DEFINE_ONLY term an answer's Glossary card was for, once FinLit's company list is loaded in this grading process
+    (companies.ensure); with no list the definition is graded as advice, as it is held back when served (B3's read of #2540)."""
+    from . import companies
+    term = glossary_term_of(info)
+    if term and await companies.ensure(pool):
+        return term
+    return None
+
+
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
               engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None, cards: bool = False) -> None:
     """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude, ChatGPT or Perplexity answers
@@ -237,8 +283,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
     if qset in FACT_SETS:             # task #617: the correctness sets (live gold, IndFin-Bench)
         await run_facts(app, run_id, style, cookie, csrf, origin, host, only, engine, qset, limit, client)
         return
-    if qset in ("bank", "iris", "members"):
-        rows = bank_rows(limit, only) if qset == "bank" else irischeck.rows(only) if qset == "iris" else await member_rows(pool, limit, only)
+    if qset in ("bank", "iris", "members", "recheck"):
+        rows = (bank_rows(limit, only) if qset == "bank" else irischeck.rows(only) if qset == "iris" else recheck867.rows(only) if qset == "recheck"
+                else await member_rows(pool, limit, only))
         qs = [(r["id"], r["question"], None, [], []) for r in rows]
         by_id = {r["id"]: r for r in rows}
         from . import engine as engines
@@ -253,17 +300,27 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                      headers={"origin": origin, "x-csrf-token": csrf, "accept": "text/event-stream"}, timeout=QUESTION_SECONDS) as http:
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
-                try:
-                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine,
-                                                                     **({"cards": True} if cards else {})}) as resp:
-                        got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
-                except Exception as e:   # one question that fails is kept as failed; the run goes on
-                    got = {"text": "", "done": None, "error": type(e).__name__}
+                got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
-                if qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
+                if qset in ("bank", "iris", "members", "recheck") and unmeasured(got):
+                    # not measured (22 Dec 2026, for #899): kept with score NULL and its own verdict, out of the average; re-asked later
                     row = by_id[qid]
-                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    score, fixed, g, kind_expected = None, {"score": None, "notes": [f"not measured: {got['error']}"]}, None, row["intent"]
+                    extra = {"verdict": UNMEASURED, "unmeasured": got["error"]}
+                    if qset == "iris":
+                        extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
+                elif qset == "recheck":        # task #867: graded by code against the recheck prompt's rule, no grader model
+                    row = by_id[qid]
+                    graded = recheck867.grade_answer(got["text"], row["checks"]) if got["text"] else recheck867.grade_answer("", row["checks"])
+                    score, g, kind_expected = (graded["score"] if got["text"] else 0.0), None, row["intent"]
+                    fixed = {"score": graded["score"], "notes": graded["notes"]}
+                    extra = {"verdict": graded["verdict"], "checks": graded["checks"]}
+                elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
+                    row = by_id[qid]
+                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"), await _graded_term(pool, info))
+                    fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
                     g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
@@ -279,27 +336,39 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"])
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"],
+                                                             engine=info.get("engine"), named=row.get("entities"))   # #873: a clarify judged by its prompt
                 else:
-                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
+                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
+                                        await _graded_term(pool, info))
+                    fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     if g is None and got["text"] and client is None:
                         from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code
                         g = answer_grade(question, got["text"])
                     score = total(fixed["score"], g) if got["text"] else 0.0
                     extra = {}
-                scores.append(score)
+                if score is not None:
+                    scores.append(score)
                 usage = info.get("usage") or {}
                 async with pool.acquire() as conn:
-                    await conn.execute(
+                    # a re-ask replaces only an answer kept as not measured; any other answer is never asked twice (as before)
+                    new = await conn.fetchval(
                         "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
-                        "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
-                        run_id, qid, question, kind_expected if qset in ("bank", "iris", "members") else (info.get("kind") or kind_expected), got["text"], score,
+                        "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO UPDATE SET kind = EXCLUDED.kind, "
+                        "answer = EXCLUDED.answer, score = EXCLUDED.score, checks = EXCLUDED.checks, seconds = EXCLUDED.seconds, "
+                        "tokens_in = EXCLUDED.tokens_in, tokens_out = EXCLUDED.tokens_out, error = EXCLUDED.error, at = now() "
+                        "WHERE ask_check_answers.checks->>'verdict' = $12 RETURNING (xmax = 0)",
+                        run_id, qid, question, kind_expected if qset in ("bank", "iris", "members", "recheck") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
-                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
-                        seconds, usage.get("input"), usage.get("output"), got["error"])
-                    qbank_pair(qset, qid, question, got["text"], score, info)
-                    await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
+                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}),
+                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}), **extra}),
+                        seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
+                    if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
+                        qbank_pair(qset, qid, question, got["text"], score, info)
+                    if new:                     # a first answer counts as asked; a re-ask of a not-measured one was already counted
+                        await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
                         break
                 if i < len(qs) - 1:
@@ -380,7 +449,7 @@ class StartIn(BaseModel):
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=120)
     engine: str = Field(default="claude", pattern="^(claude|openai|perplexity)$")
-    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris|facts|indfin|members)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
+    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris|facts|indfin|members|recheck)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
     limit: Optional[int] = Field(default=None, ge=5, le=200)
 
 
@@ -397,7 +466,7 @@ async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from . import engine as engines
     st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows()), **FACTS_SIZE,
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows()), "recheck": len(recheck867.rows()), **FACTS_SIZE,
                                                                        "members": len(await member_rows(request.app.state.store.pool))}})
 
 
@@ -416,7 +485,12 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
         out["breakdown"] = bankcheck.breakdown(answers)
     elif (dict(r).get("qset") or "fixed") == "iris":        # task #566: pass / partial / fail per prompt next to the 6 Dec baseline and Iris
         out["breakdown"] = bankcheck.breakdown(answers)
+        if any(glossary_term_of(a.get("checks") if isinstance(a.get("checks"), dict) else None) for a in answers):
+            from . import companies
+            await companies.ensure(request.app.state.store.pool)        # a regrade judges a Glossary definition with the company list loaded
         out["iris"] = irischeck.breakdown(answers)
+    elif (dict(r).get("qset") or "fixed") == "recheck":     # task #867: each check's verdict, the fails, the checks left to the owner
+        out["recheck"] = recheck867.breakdown(answers)
     elif (dict(r).get("qset") or "fixed") in FACT_SETS:     # task #617: right, partly right, wrong; by kind of figure (or IndFin-Bench tier)
         from . import factcheck
         facts = [{**((a.get("checks") or {}).get("fact") or {}), "kind": ((a.get("checks") or {}).get("tier") or a.get("kind"))} for a in answers]
@@ -436,6 +510,7 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
         n = (FACTS_SIZE[body.qset] if body.qset in FACT_SETS else len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len(irischeck.rows(body.only)) if body.qset == "iris"
+             else len(recheck867.rows(body.only)) if body.qset == "recheck"
              else len(await member_rows(app.state.store.pool, body.limit, body.only)) if body.qset == "members"
              else len([q for q in QUESTIONS if not body.only or q[0] in body.only]))
         run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
@@ -475,3 +550,25 @@ async def stop(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> 
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE ask_check_runs SET status = 'stopped' WHERE id = $1 AND status = 'running'", run_id)
     return _reply({"id": run_id, "status": "stopped"})
+
+
+FIXED_ENGINES = ("guard", "refusal", "fixed")      # a fixed reply (the guard, the advice reply, the no-estimates reply) reads nothing by design
+
+
+async def held_for(pool: Any, question: str, symbol: Optional[str], engine: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """What FinLit holds for a question (ask/owncheck.py: its industry report, the company's filed KPI values); None for a fixed reply, and when it
+    cannot be read, so a store that cannot be read never costs an answer points."""
+    if engine in FIXED_ENGINES:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            return await owncheck.holds(conn, question, symbol)
+    except Exception as e:      # the registry tables missing on an older database, or a busy pool
+        log.warning("ask check: what FinLit holds was not read (%s)", type(e).__name__)
+        return None
+
+
+def own_apply(fixed: Dict[str, Any], text: str, held: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The fixed checks' result with #868's reading order applied (ask/owncheck.py apply)."""
+    from . import owncheck
+    return owncheck.apply(fixed, text, held)

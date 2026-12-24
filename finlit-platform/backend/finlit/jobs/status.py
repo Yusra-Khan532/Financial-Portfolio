@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import time
 from datetime import datetime, timezone
@@ -21,6 +22,7 @@ from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
 from .alerts import HEARTBEAT_STALE_S
 
 router = APIRouter(prefix="/api/jobs")
+log = logging.getLogger("finlit.jobs.status")
 _cache: Dict[str, Any] = {"t": 0.0, "body": None}
 
 
@@ -140,9 +142,22 @@ def starved_summary(jobs, states: Dict[str, "JobState"], rows: List[Dict[str, An
         if h is not None:
             hours[j.name] = h
     top = sorted(hours.items(), key=lambda kv: -kv[1])[:STARVED_SHOWN]
+    over = sorted(((n, h) for n, h in hours.items() if h > STARVED_DEGRADED_H), key=lambda kv: -kv[1])
     return {"count": len(hours), "oldestWaitH": round(top[0][1], 1) if top else None,
             "oldest": [{"job": n, "waitedH": round(h, 1)} for n, h in top],
+            "over24h": [{"job": n, "waitedH": round(h, 1)} for n, h in over],
             "rule": "a due job waiting longer than its own rhythm plus 3 hours, or a day without a run, takes the run-alone turn first, the longest wait first"}
+
+
+# 23 Dec 2026 (for #899, the coordinator: finedge-export had not run for 62 hours before anyone saw it): a job starved for more than a day is listed
+# under "degraded" on /api/jobs/status (and so reaches the same places a degraded job does), with how long it has waited
+STARVED_DEGRADED_H = 24.0
+
+
+def starved_degraded(summary: Dict[str, Any]) -> List[Dict[str, str]]:
+    """The jobs starved more than STARVED_DEGRADED_H, as entries of the status page's `degraded` list. Pure: tested."""
+    return [{"name": x["job"], "reason": f"starved {x['waitedH']} h: no run for more than a day (every job runs every day)"}
+            for x in (summary or {}).get("over24h") or []]
 
 
 def not_running_code(rows: List[Dict[str, Any]], jobs: list, gate: Dict[str, Any], version: Optional[str]) -> List[str]:
@@ -285,6 +300,7 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["overdue"] = overdue
     out["failing"] = failing
     out["degraded"] = [{"name": r["name"], "reason": r["reason"]} for r in rows if r["state"] == "degraded"]   # finished with the essential step done; an optional step did not work (not a failure)
+    out["degraded"] += starved_degraded(out["starved"])   # 23 Dec 2026 (for #899): a job starved more than a day is degraded too
     out["nearLimit"] = [w for w in (near_limit(j, recent_runs.get(j.name, [])) for j in jobs if not disabled_reason(j, env)) if w]
     external = {j.name for j in jobs if j.external}
     out["disabledByConfig"] = [{"name": r["name"], "reason": r["disabledReason"]} for r in rows if r["disabledByConfig"] and r["name"] not in external]
@@ -332,6 +348,12 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     # only, like the disk figures above, so a slow minute can be told apart from the website's own holds by anyone checking the site's health
     from .. import hostwatch
     out["host"] = hostwatch.public(await hostwatch.recent(redis, 60))
+    # 24 Dec 2026 (for #899): captured shareholding answers the batch read could not use (finlit/holdings_screen.py), counted, never silent
+    try:
+        from ..holdings_screen import capture_unreadable
+        out["ownershipCapture"] = capture_unreadable()
+    except Exception:   # noqa: BLE001 - a count for the status page never breaks the status page
+        log.warning("ownership capture count not read", exc_info=True)
     # 18 Dec 2026: what in the website holds the most, hourly (finlit/webmem.py): code names and estimated MB only, to see which one grows
     from .. import webmem
     out["webMemory"] = {"snapshots": await webmem.recent(redis, 12),

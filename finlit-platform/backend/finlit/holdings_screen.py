@@ -26,6 +26,7 @@ import logging
 import re
 import statistics
 import time
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import jsonx, provider_end
@@ -329,6 +330,70 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
 
 
 # ---------------------------------------------------------------------------------------------- the data
+def guard_own(body: dict) -> dict:
+    """A stored ownership section with #2457's rules applied when it was built before them (23 Dec 2026, for #899: Venky's all-zero June 2026
+    filing read as missing, not 0 -> 56.11; the year-ago filing by date): normalize/ownership.guard_stored, the function the build uses too."""
+    from .normalize.ownership import guard_stored
+    return guard_stored(body)[0]
+
+
+# 24 Dec 2026 (for #899, the coordinator): the answered patterns this website process could not use since it started, so the true number shows itself
+# in GET /api/jobs/status (`ownershipCapture`) rather than only in the log. One process serves the site (deploy/start.sh: --workers 1).
+_UNREADABLE: Dict[str, Any] = {"since": time.time(), "skipped": 0, "symbols": {}}
+
+
+def _note_unreadable(symbol: str, why: str) -> None:
+    _UNREADABLE["skipped"] += 1
+    _UNREADABLE["symbols"][symbol] = why[:120]
+
+
+def capture_unreadable() -> Dict[str, Any]:
+    """What the status page shows: how many captured shareholding answers were skipped as unreadable since this process started, by how many
+    companies, and up to 50 of them with the reason. Pure read of the process's counter."""
+    names = sorted(_UNREADABLE["symbols"])
+    return {"since": datetime.fromtimestamp(_UNREADABLE["since"], tz=timezone.utc).isoformat(timespec="seconds"), "skipped": _UNREADABLE["skipped"],
+            "companies": len(names), "examples": [{"symbol": n, "why": _UNREADABLE["symbols"][n]} for n in names[:50]],
+            "note": "captured shareholding-pattern answers the batch read (index screen, industry facts) could not use, since the website started"}
+
+
+async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[dict, Any]]:
+    """23 Dec 2026 (A3-auto's report 235: JWL and TITAGARH read as "no shareholding filing" while both file every quarter): a company whose report
+    was pruned (21 Dec) or never built has no stored ownership section, but the FinEdge capture keeps its shareholding-pattern answer
+    (finedge_raw, the same answer a report is built from). symbol -> (that answer normalised exactly as the report's section, with `capturedAt`;
+    the time it was fetched) for each of `syms` with an answered pattern that has filings. Never raises: the screen goes on without them."""
+    if not syms:
+        return {}
+    import gzip
+    import json
+    from .normalize import ownership
+    out: Dict[str, Tuple[dict, Any]] = {}
+    try:
+        rows = await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body_gz, fetched_at FROM finedge_raw WHERE endpoint = 'shareholdings:pattern' "
+                                "AND http_status = 200 AND (rows IS NULL OR rows > 0) AND symbol = ANY($1::text[]) ORDER BY symbol, fetched_at DESC",
+                                [s.upper() for s in syms])
+    except Exception as exc:
+        log.warning("captured shareholding not read: %s", type(exc).__name__)
+        return out
+    for r in rows:
+        # 24 Dec 2026 (for #899, the coordinator): an answered pattern the read cannot use is logged with the company and the error, never dropped
+        # in silence; one such answer still never stops the others, and it is still not used
+        try:
+            # parsed as the capture stored and summarised it (Python's json, as every other reader of finedge_raw): FinEdge's answers can carry
+            # NaN, which jsonx refuses (24 Dec 2026, for #899, hardening: the capture stores with json); the parser treats a NaN as a missing figure
+            body = ownership.shareholding(json.loads(gzip.decompress(bytes(r["body_gz"]))))
+        except Exception as exc:
+            log.warning("captured shareholding of %s unreadable (fetched %s): %s: %s", r["symbol"], r["fetched_at"], type(exc).__name__, str(exc)[:200])
+            _note_unreadable(r["symbol"], f"{type(exc).__name__}: {str(exc)[:100]}")
+            continue
+        if body.get("periods"):
+            body["capturedAt"] = r["fetched_at"].isoformat(timespec="seconds")
+            out[r["symbol"]] = (body, r["fetched_at"])
+        else:
+            log.warning("captured shareholding of %s unreadable (fetched %s): answered with rows but no quarter could be read", r["symbol"], r["fetched_at"])
+            _note_unreadable(r["symbol"], "answered with rows but no quarter could be read")
+    return out
+
+
 async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[Any]]:
     """(stored ownership by symbol, (pledge/lock-in structure, why missing) by symbol, the newest shareholding read time) for any list of
     companies: the index screen's reads, shared with the industry facts (task #888, finlit/industry_facts.py)."""
@@ -341,9 +406,13 @@ async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict
         except jsonx.JSONDecodeError:
             continue
         if isinstance(body, dict) and body.get("periods"):
-            owns[r["symbol"]] = body
+            owns[r["symbol"]] = guard_own(body)
             if newest is None or r["generated_at"] > newest:
                 newest = r["generated_at"]
+    for sym, (body, at) in (await captured_shareholding(conn, [s for s in syms if s not in owns])).items():
+        owns[sym] = body
+        if newest is None or at > newest:
+            newest = at
     structs: Dict[str, Tuple[Optional[dict], Optional[str]]] = {}
     try:
         for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, extra->'structure' AS st, premium_state, premium_reason FROM ownership_insights "
@@ -419,7 +488,7 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
     if any(h in ("pledge", "lock_in") for h in [*(c["holder"] for c in conds), *extra]):
         notes.insert(1, ENCUMBRANCE_NOTE)
     mark = provider_end.shareholding_mark(quarter_label(b), provider_end.today_ist())
-    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed ended on 26 Dec 2026)
+    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed has ended, finedge_end.py)
         notes.insert(0, mark["text"])
     payload = {"index": {"code": code, "name": label, "members": len(syms), "listRefreshed": listed}, **out,
                **({"provider": mark} if mark and not to else {}),

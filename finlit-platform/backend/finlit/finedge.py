@@ -16,14 +16,15 @@ import os
 import random
 import time
 from contextvars import ContextVar
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import quote as urlquote
 
 import httpx
 
 from .config import Settings, get_settings
+from .finedge_end import IST
 from .normalize.common import parse_date
 
 log = logging.getLogger("finlit.finedge")
@@ -32,6 +33,21 @@ from . import dataplatform as _dp  # noqa: E402  (Part 13: hides the key in http
 FIXTURE_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "finedge"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 OPTIONAL = object()  # marker: endpoint failure should not fail the bundle
+# task #899 (23 Dec 2026): the days (IST) FinLit's stored copy of the statement and shareholding answers of the bundle being loaded was fetched, so
+# the report can say the date of the figures it shows (provider_end.served_day). One list a load; the load's parallel requests share it.
+_STORED: ContextVar[Optional[List[str]]] = ContextVar("finedge_stored_days", default=None)
+STORED_DAY_PATHS = ("/financials/", "/shareholdings/")
+
+
+def _note_stored(path: str, fetched_at: Any) -> None:
+    days = _STORED.get()
+    if days is None or not str(path).startswith(STORED_DAY_PATHS):
+        return
+    try:
+        at = datetime.fromisoformat(str(fetched_at))
+    except ValueError:
+        return
+    days.append((at.astimezone(IST) if at.tzinfo else at).date().isoformat())
 
 
 THROTTLE_STATUS = {429, 503}      # "too many requests" / "busy": the provider is asking us to slow down, which is not a failure of the data
@@ -329,6 +345,9 @@ class FinEdgeClient:
         if self.pace_max < PACE_MAX:      # a time-bounded job never holds the whole client back for longer than its cap
             wait = min(wait, self.pace_max)
         self._next_at = max(self._next_at, self._clock() + wait)
+        # 23 Dec 2026 (for #899): a throttle was never logged, so a slow bulk run could not be told from a throttled one
+        log.warning("FinEdge asked this client to slow down (throttle %d): calls now %.1f s apart%s", self.throttled, self.pace,
+                    f", Retry-After {retry_after:g} s" if retry_after is not None else "")
 
     def _recovered(self) -> None:
         if self.pace:
@@ -396,6 +415,7 @@ class FinEdgeClient:
         if mode == "frozen":
             got = await dp.frozen(path, params)
             if got is not None:
+                _note_stored(path, got[1])
                 return got[0]
             return await self._fallback(path, params, None, stored=False)
         return await self._fallback(path, params, None)
@@ -432,6 +452,7 @@ class FinEdgeClient:
                 dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
+            _note_stored(path, got[1])
             return got[0]
         if empty is not None:
             return empty
@@ -536,6 +557,8 @@ class FinEdgeClient:
         `only` limits the load to those parts (ESSENTIAL_KEYS for a first paint); fetch_rest() gets the others. `on_part(key)` is awaited as each part arrives."""
         symbol = symbol.strip().upper()
         requests = bundle_requests(symbol, statement)
+        stored: List[str] = []
+        _STORED.set(stored)
         wanted = set(only) if only is not None else None
         if wanted is not None:
             requests = {k: v for k, v in requests.items() if k in wanted}
@@ -563,6 +586,8 @@ class FinEdgeClient:
             if bundle.get("basisChoice", {}).get("chosen") == "standalone":
                 effective = "standalone"
         bundle.update(symbol=symbol, statement=effective, requestedStatement=statement, errors=errors)
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def fetch_rest(self, bundle: Dict[str, Any], on_part=None) -> Dict[str, Any]:
@@ -571,6 +596,8 @@ class FinEdgeClient:
         symbol, basis = bundle["symbol"], bundle.get("statement") or "consolidated"
         wanted = {k: v for k, v in bundle_requests(symbol, basis).items() if k not in ESSENTIAL_KEYS and bundle.get(k) is None}
         errors = dict(bundle.get("errors") or {})
+        stored: List[str] = [bundle["storedAsOf"]] if bundle.get("storedAsOf") else []
+        _STORED.set(stored)
         if wanted:
             got, errs = await self._fetch_many(wanted, low=True, on_part=on_part)
             dropped = [k for k, why in errs.items() if why != "404"]
@@ -584,6 +611,8 @@ class FinEdgeClient:
                 errors.pop(k, None)
             errors.update(errs)
         bundle["errors"] = errors
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def _prefer_current_basis(self, symbol: str, bundle: Dict[str, Any], errors: Dict[str, str], wanted: Optional[set] = None) -> None:
