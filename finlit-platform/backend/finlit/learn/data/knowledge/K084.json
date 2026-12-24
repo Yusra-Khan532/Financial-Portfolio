@@ -1472,7 +1472,7 @@
   },
   {
    "id": "f128",
-   "text": "The ICDR Regulations, 2018 were published in the Gazette of India on September 11, 2018 (No. SEBI/LAD-NRO/GN/2018/31) and come into force on the sixtieth day from publication (10 November 2018).",
+   "text": "The ICDR Regulations, 2018 were published in the Gazette of India on September 11, 2018 (No. SEBI/LAD-NRO/GN/2018/31) and come into force on the sixtieth day from publication (10 November 2018 by FinLit's count; the text prints no date).",
    "value": null,
    "unit": null,
    "source": "s22",
@@ -1664,14 +1664,16 @@
    "rule": "Main Board IPO eligibility: net tangible assets ≥₹3 crore, average operating profit ≥₹15 crore, net worth ≥₹1 crore (three-year tests); otherwise only via book building with ≥75% of net offer to QIBs.",
    "instrument": "SEBI ICDR Regulations 2018, Reg 6(1), 6(2)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r2",
    "rule": "Minimum promoters' contribution 20% of post-issue capital (not applicable where there is no identifiable promoter).",
    "instrument": "ICDR Reg 14(1)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r2b",
@@ -1699,7 +1701,8 @@
    "rule": "Cap of the price band ≤120% of the floor price.",
    "instrument": "ICDR Reg 29(2)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r4b",
@@ -1720,7 +1723,8 @@
    "rule": "Allocation: Reg 6(1) issues ≥35% retail, ≥15% NII, ≤50% QIB (5% of QIB to MFs); Reg 6(2) issues ≤10% retail, ≤15% NII, ≥75% QIB; up to 60% of QIB portion to anchors.",
    "instrument": "ICDR Reg 32(1)-(3)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r6",
@@ -1734,7 +1738,8 @@
    "rule": "Anchor investor: a QIB applying for at least ₹10 crore in a Main Board book-built issue (₹2 crore on the SME exchange).",
    "instrument": "ICDR Schedule XIII para (10)(a)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r7b",
@@ -1755,7 +1760,8 @@
    "rule": "Main Board minimum application value ₹10,000-15,000; retail individual investor = bids up to ₹2 lakh.",
    "instrument": "ICDR Reg 47(2), Reg 2(1)(vv)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r8b",
@@ -1776,7 +1782,8 @@
    "rule": "Issue open 3-10 working days; minimum 1,000 allottees; minimum subscription 90% (except OFS); 15% p.a. interest for late allotment, refund or unblocking.",
    "instrument": "ICDR Reg 45(1), 46(1), 49(1), 50(3)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r9b",
@@ -1790,7 +1797,8 @@
    "rule": "All bids other than anchor bids accepted only through ASBA.",
    "instrument": "ICDR Reg 35",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r10b",
@@ -1811,7 +1819,8 @@
    "rule": "Draft offer document filed with SEBI and exchanges through lead managers; public comments for at least 21 days; issue to open within 12 months of SEBI's observations.",
    "instrument": "ICDR Reg 25(1), 26(1), 44(1)",
    "effective": "2018-11-10",
-   "source": "s1"
+   "source": "s1",
+   "effective_basis": "count"
   },
   {
    "id": "r12b",
