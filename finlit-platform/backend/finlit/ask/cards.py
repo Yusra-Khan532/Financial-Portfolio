@@ -1364,9 +1364,14 @@ def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     name_rx = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")s?\b", re.I)
     bare = define_card(dict(t, example=None))
     body = re.sub(r"\[[^\]]*\]", " ", bare["text"])                # the Glossary source tag names the term too
-    if reads_like_advice(name_rx.sub(" the term ", body)) or _names_a_company(body):
+    if reads_like_advice(name_rx.sub(" the term ", body)) or _names_a_company(body) or _PRICE_FIGURE.search(body):
         return None
     return bare
+
+
+# A price in rupees ("₹2,000", "Rs 450", "INR 1,200", "2,000"): beside a term the guard holds, a figure reads as a target (the coordinator,
+# 23 Dec 2026); a period ("usually 12 months") is no price
+_PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\b\d{1,3}(?:,\d{2,3})+\b")
 
 
 def _names_a_company(text: str) -> bool:

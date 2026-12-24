@@ -58,3 +58,34 @@ def test_a_definition_that_names_a_company_is_not_freed():
     t = dict(TP, id="tp2", example=None, meaning="A target price, such as the one brokers give for RELIANCE, is an opinion, not a fact.")
     assert cards.define_guard(t) is None                                         # the name is masked; RELIANCE is a company
     assert cards.define_guard(dict(t, meaning="A target price is an opinion, not a fact.")) is not None
+
+
+@pytest.mark.parametrize("meaning", [
+    "An analyst's estimate of a share's future price. You should buy when the price is well below it.",          # advice in the body
+    "An analyst's estimate of a share's future price; investors should accumulate below it.",
+    "An analyst's estimate of a share's future price, and the best stocks to buy are those far below theirs.",
+])
+def test_a_target_price_definition_whose_body_advises_is_dropped(meaning):
+    assert cards.define_guard(dict(TP, example=None, meaning=meaning)) is None
+
+
+@pytest.mark.parametrize("meaning", [
+    "A broker's estimate of a share's future price; brokers put TCS at ₹4,800, an opinion, not a fact.",          # a company and a figure
+    "A broker's estimate of a share's future price, such as Reliance Industries Limited's, an opinion, not a fact.",
+    "A broker's estimate of a share's future price; for HDFCBANK it is an opinion, not a fact.",
+])
+def test_a_target_price_definition_naming_a_company_is_dropped(meaning):
+    assert cards.define_guard(dict(TP, example=None, meaning=meaning)) is None
+
+
+def test_a_target_price_definition_with_a_figure_but_no_company_keeps_no_target():
+    # the worked example (a company's target, ₹2,000) is never shown; the meaning alone carries no company and no target figure
+    card = cards.define_guard(TP)
+    assert card is not None and "₹" not in card["text"] and "ABC" not in card["text"]
+
+
+@pytest.mark.parametrize("meaning", ["A broker's estimate, such as ₹2,000 for a share, of its future price; an opinion, not a fact.",
+                                     "A broker's estimate of a share's price in 12 months, e.g. Rs 450; an opinion, not a fact.",
+                                     "A broker's estimate of a share's future price, often a round 1,500; an opinion, not a fact."])
+def test_a_target_price_definition_naming_a_price_figure_is_dropped(meaning):
+    assert cards.define_guard(dict(TP, example=None, meaning=meaning)) is None
