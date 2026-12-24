@@ -334,3 +334,32 @@ def kpi_parts(name: str, label: str, cells: List[Dict[str, Any]], definition: st
     context = [f"{label}, {c['quarter']}: {c['valueText']} [{cite(c)}]" for c in cells[1:4]]
     return A.Parts(lead=lead, meaning=meaning, context=context, missing={} if context else {"context": "No earlier filed quarter is held for this KPI."},
                    followups=[f"What was {name}'s {label} in each of the last four quarters?", f"What is {name}'s P/E?"])
+
+
+# ------------------------------------------------------------------------------------------------ one sector's IPOs (M6-25)
+def ipo_parts(rows: List[Dict[str, Any]], lines: List[str], sector: str, span: str, as_of_text: str, src: str, follow_year: int) -> Optional[A.Parts]:
+    """The IPO card as Parts (only when it found issues): the lead names the sector and the span with its source, the issues follow it; "What
+    it means" counts, from the records alone, how many trade above and below their issue price at their latest close; Context is the
+    listing-day split; the follow-ups ask for the year before and what an issue price is."""
+    if not rows or not lines:
+        return None
+    since = [float(it["sinceIpoPct"]) for it in rows if isinstance(it.get("sinceIpoPct"), (int, float))]
+    listing = [float(it["listingPct"]) for it in rows if isinstance(it.get("listingPct"), (int, float))]
+    n = len(rows)
+    missing: Dict[str, str] = {}
+    meaning, context = [], []
+    if since:
+        up, down = sum(1 for x in since if x > 0), sum(1 for x in since if x < 0)
+        meaning.append(f"Of the {len(since)} with a close since listing, {up} {'is' if up == 1 else 'are'} above the issue price at the latest close "
+                       f"and {down} below it.")
+    else:
+        missing["meaning"] = "No close since listing is held yet for these issues."
+    if listing:
+        up, down = sum(1 for x in listing if x > 0), sum(1 for x in listing if x < 0)
+        context.append(f"On listing day, {up} of the {len(listing)} with a listing price listed above the issue price and {down} below. [{src}]")
+    else:
+        missing["context"] = "No listing-day price is held for these issues."
+    pts = [x[2:] if x.startswith("- ") else x for x in lines]
+    return A.Parts(lead=f"{n} IPO{'s' if n != 1 else ''} in {sector} {span}, newest first, as of {as_of_text}. [{src}]", lead_points=pts,
+                   meaning=meaning, context=context, missing=missing,
+                   followups=[f"Which {sector} IPOs listed in {follow_year}?", "What is issue price?"])

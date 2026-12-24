@@ -161,8 +161,13 @@ def card(items: Sequence[Dict[str, Any]], sector: str, year: Optional[int], clas
     pages = [{"to": f"/ipo/{it['id']}", "label": f"IPO: {str(it.get('name') or '')[:40]}"} for it in rows[:3] if it.get("id")]
     pages.append({"to": "/ipo/all", "label": "All IPOs"})
     slug = re.sub(r"[^a-z0-9]+", "-", sector.lower()).strip("-")
-    return {"kind": "ipos", "text": "\n".join(lines), "pages": pages, "sources": ["get_ipo_calendar"], "shared": False,
-            "subject": {"kind": "sector", "id": slug[:80]}}
+    out = {"kind": "ipos", "text": "\n".join(lines), "pages": pages, "sources": ["get_ipo_calendar"], "shared": False,
+           "subject": {"kind": "sector", "id": slug[:80]}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: only when issues were found
+    if answershape.enabled() and rows and _day(as_of):
+        out = shapedcards.shaped(out, shapedcards.ipo_parts(rows, lines[1:], sector, span, _day(as_of), f"FinLit IPO records, as of {_day(as_of)}",
+                                                            (year or today.year) - 1))
+    return out
 
 
 async def ipo_card(gw: Any, conn: Any, question: str, today: Optional[date] = None) -> Optional[Dict[str, Any]]:

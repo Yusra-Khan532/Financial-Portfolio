@@ -210,3 +210,25 @@ def test_off_the_kpi_card_is_as_before(off):
     from finlit.ask import kpicards as KC
     from test_kpi_cards_868 import _block, _cell
     assert "followups" not in KC.card(_block([_cell("Q2 FY27", 34.1, "34.1%")]), ["casa"])
+
+
+def test_on_a_sectors_ipos_explain(on):
+    from finlit.ask import ipocards as IC
+    from test_ipo_cards_m625 import CLASSES, ITEMS, TODAY
+    c = IC.card(ITEMS, "Capital Goods", 2026, CLASSES, TODAY, "2026-12-23")
+    _explains(c, "Which capital goods companies listed through IPOs in 2026?")
+    lines = c["text"].split("\n")
+    assert lines[0] == "3 IPOs in Capital Goods listed in 2026, newest first, as of 23 Dec 2026. [FinLit IPO records, as of 23 Dec 2026]"
+    assert lines[1].startswith("- ZZ Power Systems Ltd (ZZPOWER): listed 18 Sep 2026")
+    assert c["parts"]["meaning"] == ["Of the 2 with a close since listing, 1 is above the issue price at the latest close and 1 below it."]
+    assert c["parts"]["context"] == ["On listing day, 2 of the 3 with a listing price listed above the issue price and 1 below. [FinLit IPO records, as of 23 Dec 2026]"]
+    assert c["followups"] == ["Which Capital Goods IPOs listed in 2025?", "What is issue price?"]
+    assert cards.define_term(c["followups"][1]) is not None
+    assert IC.asks_ipo(c["followups"][0], {"Capital Goods"}, 2026) == ("Capital Goods", 2025)
+
+
+def test_on_no_ipo_found_keeps_its_plain_line(on):
+    from finlit.ask import ipocards as IC
+    from test_ipo_cards_m625 import CLASSES, ITEMS, TODAY
+    c = IC.card(ITEMS, "Construction", 2026, CLASSES, TODAY, "2026-12-23")
+    assert "followups" not in c and "hold no Construction IPO" in c["text"]
