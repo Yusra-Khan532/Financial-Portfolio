@@ -21,6 +21,7 @@ Future changes are made there. To update the server run `deploy.sh`: it pulls `m
 | `docker-compose.aws.yml` | `app`, `jobs`, `db`, `redis`, `caddy`, `backup`, `gatus`; `app-b` only during a deploy |
 | `Caddyfile` | https, compression, cache and security headers, proxy to the app |
 | `backup.sh` | nightly dump with 7-day rotation, and the restore procedure (runs inside the `backup` container) |
+| `web-protect.sh` | `status` (read-only), `apply MB`, `undo`: keeps the website's memory in RAM under server-wide pressure (`memory.low`, runtime only; section "Memory settings") |
 | `backup-offsite.sh` | the dumps copied to another server and checked there; this server then keeps only the newest 2 (`BACKUP_REMOTE`; section below) |
 
 ## Quick start (on a fresh Ubuntu 24.04 server, as `ubuntu`)
@@ -110,6 +111,18 @@ The jobs container's three long-running processes (the supervisor and the `drain
 MemAvailable less 250 MB (23 Dec 04:21 UTC: 301 MB gave the logged "51 MB free") and that idle baseline is part of it. They log
 `memtrim <command>: freed N MB` (`docker compose logs jobs | grep memtrim`). Job processes don't trim: they end after each run. The same
 `MALLOC_TRIM_EVERY_S` turns it off, picked up at the jobs' next move (`deploy.sh jobs`).
+
+**The website's memory kept in RAM (24 Dec 2026, `web-protect.sh`, task #912; a trial, runtime only).** In one hour on 24 Dec the website's RSS fell
+from 330-440 MB to 154, 201 and 225 MB while company-brief (387 MB) or technicals (84 MB) ran, with memory pressure "full" 5.6 to 9.7: far below its own
+500 MB limit, so the server-wide reclaim took its pages. `web-protect.sh apply MB` sets `MemoryLow` on the website container's scope and on
+`system.slice` above it (a container's protection only counts up to its parent's, and `system.slice` has none by default) with
+`systemctl set-property --runtime`, so the kernel reclaims from the others first. It is soft (it never causes an out-of-memory kill), it refuses while a
+long job runs, and it reads both values back. The cost goes to the others, which swap more: a running job gets slower (the jobs keep their 800 MB
+limit), and db and redis may too, so a trial measures their swap (`status`) and the page timings, not only the website. Steps, in the quiet gap:
+`web-protect.sh status` (read-only: cgroup v2, Docker's systemd driver, `memory_recursiveprot`, each container's memory, swap and protection), then
+`web-protect.sh apply 350`, then watch `webCgLowMb` and `webLowEvents` in `/api/jobs/status` beside the website's RSS through the next busy hour.
+Undo, at once and without a restart: `web-protect.sh undo`. A reboot also undoes it, and a website deploy drops the container's own value
+(run `apply` again). Kept beyond a trial only after it is measured, as `mem_reservation` in `docker-compose.aws.yml` (that recreates `app`).
 
 
 ## Background jobs: first-deploy steps for the job supervisor (see `docs/JOBS.md`)

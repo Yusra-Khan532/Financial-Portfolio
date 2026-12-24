@@ -12,7 +12,8 @@ nothing. Off with HOST_WATCH=0.
 Each sample: t (UTC, ISO), memAvailMb, swapUsedMb, swapInPerS and swapOutPerS (pages a second since the last sample: swapping in is what makes
 pages wait), cpuStealPct and cpuIoWaitPct (share of the CPU time since the last sample), load1, and the pressure figures (avg10, the share of the
 last 10 s some or all tasks waited for that resource): cpuSome, memSome, memFull, ioSome, ioFull. A figure the kernel does not give is left out.
-Since 18 Dec 2026 each sample also carries the website's own memory (webRssMb, webSwapMb, webCgMb, webCgSwapMb, webAnonMb, pyBlocksK, webUpMin), and
+Since 18 Dec 2026 each sample also carries the website's own memory (webRssMb, webSwapMb, webCgMb, webCgSwapMb, webAnonMb, pyBlocksK, webUpMin; since
+24 Dec 2026 webCgLowMb and webLowEvents, its protection from deploy/aws/web-protect.sh), and
 once an hour what in the website holds the most is kept beside them (finlit/webmem.py).
 """
 from __future__ import annotations
