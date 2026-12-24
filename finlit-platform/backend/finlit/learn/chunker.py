@@ -22,19 +22,21 @@ TABLE_ROW_LIMIT = 40
 
 
 def _text(html: str) -> Tuple[str, List[str]]:
-    """Prose without tables, plus tables as 'cell · cell · cell' lines, so numbers stay with their labels."""
+    """Prose without tables, plus tables as 'cell · cell · cell' lines, so numbers stay with their labels. As a reader sees it: "P&amp;K" in the
+    page is "P&K" here, so the stored text, the keyword index and our own vectors read what a member reads, and a card quoting a piece
+    (ask/cards.section_card) shows no entity (AI-CONTENT, 24 Dec 2026: about 3,400 pieces carried one; content_hash "v6")."""
     html = glue(html)                                   # "Trading day</span>s" reads as "Trading days", not "Trading day s"
     rows: List[str] = []
     for tbl in re.findall(r"<table[\s\S]*?</table>", html):
-        head = [re.sub(r"<[^>]+>", " ", c).strip() for c in re.findall(r"<th[^>]*>([\s\S]*?)</th>", tbl)]
+        head = [_unescape(re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<th[^>]*>([\s\S]*?)</th>", tbl)]
         if head:
             rows.append(" · ".join(" ".join(h.split()) for h in head))
         for tr in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", tbl)[:TABLE_ROW_LIMIT]:
-            cells = [" ".join(re.sub(r"<[^>]+>", " ", c).split()) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr)]
+            cells = [" ".join(_unescape(re.sub(r"<[^>]+>", " ", c)).split()) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr)]
             if any(cells):
                 rows.append(" · ".join(c for c in cells if c))
     prose = re.sub(r"<table[\s\S]*?</table>|<svg[\s\S]*?</svg>", " ", html)
-    prose = " ".join(re.sub(r"<[^>]+>", " ", prose).split())
+    prose = " ".join(_unescape(re.sub(r"<[^>]+>", " ", prose)).split())
     return prose, rows
 
 
@@ -65,7 +67,7 @@ _SYMBOL = re.compile(r"href=[\"']/stocks/([A-Za-z0-9&._-]{1,24})[\"'/?#]")
 
 
 def _plain(html: str) -> str:
-    return " ".join(re.sub(r"<[^>]+>", " ", glue(html)).split())
+    return " ".join(_unescape(re.sub(r"<[^>]+>", " ", glue(html))).split())
 
 
 def _words(prose: str, rows: List[str]) -> int:
@@ -76,7 +78,7 @@ def _heading(html: str) -> str:
     """A sub-heading or a FAQ question as a reader sees it: "Why did BEL&#x27;s order book fall?" is "Why did BEL's order book fall?". A member who
     asks a FAQ's question word for word then matches its heading (ladder.written_for, search.is_asked and the search's FAQ-first lead read the
     stored heading as it is); 169 FAQ headings across the library carried an entity (AI-CONTENT, 24 Dec 2026). Pure: tested."""
-    return _unescape(_plain(html))
+    return _plain(html)                                # _plain reads as a reader sees it since "v6"; kept as its own name for the heading rule
 
 
 def parts_of(html: str) -> List[Tuple[Optional[str], str]]:
