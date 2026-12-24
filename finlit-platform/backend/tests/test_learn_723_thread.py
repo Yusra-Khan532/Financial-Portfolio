@@ -54,7 +54,7 @@ def test_the_loader_writes_each_pack_page_and_each_concept_doc_and_nothing_else(
     ids = [d["doc_id"] for d in tree.doc_list()]
     concepts = set(pack.concept_files())
     assert PACK_IDS and concepts and not PACK_IDS & concepts                  # a concept doc is never also a pack page
-    assert len(K_IDS) == 186 and not K_IDS & (PACK_IDS | concepts)
+    assert len(K_IDS) == 199 and not K_IDS & (PACK_IDS | concepts)
     assert len(ids) == len(set(ids)) == DOCS and set(ids) == PACK_IDS | concepts | K_IDS
 
 

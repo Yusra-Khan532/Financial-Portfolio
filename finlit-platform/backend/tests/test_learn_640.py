@@ -44,7 +44,7 @@ def checked(doc_id, view="quick"):
 def test_the_tree_is_12_22_59_197_from_the_nse_file_with_no_duplicate_address():
     docs = tree.doc_list()
     assert tree.counts(list(docs)) == {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
-    assert len(docs) == 616          # the pack's 383 pages, the repo's 47 concept docs (B42-B88) and the 186 Knowledge Centre rows (K001-K186)
+    assert len(docs) == 629          # the pack's 383 pages, the repo's 47 concept docs (B42-B88) and the 199 Knowledge Centre rows (K001-K199)
     assert not [s for s, n in Counter(d["slug"] for d in docs).items() if n > 1]
     for d in docs:      # the slug rule, and no reserved name directly under /learn or /learn/sectors
         parts = d["slug"].split("/")
@@ -78,9 +78,9 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     # 383 pack pages + 47 concept docs, plus the Knowledge Centre documents written so far (a K row without its file is a draft, phase 2)
     from finlit.learn import knowledge
     k_written = len(knowledge.files())
-    assert len(tree.doc_list()) == 616 and len(p1) == 430 - len(tree.UNPUBLISHED) + k_written
+    assert len(tree.doc_list()) == 629 and len(p1) == 430 - len(tree.UNPUBLISHED) + k_written
     fam = Counter(d["family"] for d in tree.doc_list())
-    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 88, "C": 7, "D": 45, "K": 186}
+    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 88, "C": 7, "D": 45, "K": 199}
     assert {d["doc_id"] for d in p1 if d["family"] == "K"} == set(knowledge.files())
     assert Counter(d["family"] for d in p1)["D"] == 44
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "B") == [f"B{i:02d}" for i in range(1, 89)]
@@ -266,7 +266,7 @@ async def _seed(store):  # noqa: F811
 @pg
 async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa: F811
     got = await _seed(store)
-    assert got["docs"] == 616 and got["held"] == 0 and got["changes"] > 0
+    assert got["docs"] == 629 and got["held"] == 0 and got["changes"] > 0
     async with store.pool.acquire() as conn:
         lv = dict(await conn.fetch("SELECT level, count(*) FROM doc GROUP BY level"))
         assert (lv["macro"], lv["sector"], lv["industry"], lv["sub"]) == (12, 22, 59, 197)

@@ -289,11 +289,11 @@ def test_kcalc_examples_match_hand_checked_values():
     assert round(kcalc.dilution(900, 100), 2) == 0.1
 
 
-def test_the_list_has_186_documents_with_unique_paths_under_the_prefix():
+def test_the_list_has_199_documents_with_unique_paths_under_the_prefix():
     rows = knowledge.registry()
-    assert len(rows) == 186
-    assert len({r["path"] for r in rows}) == 186 and all(r["path"].startswith(knowledge.PREFIX) for r in rows)
-    assert [r["doc_id"] for r in rows] == [f"K{i:03d}" for i in range(1, 187)]
+    assert len(rows) == 199
+    assert len({r["path"] for r in rows}) == 199 and all(r["path"].startswith(knowledge.PREFIX) for r in rows)
+    assert [r["doc_id"] for r in rows] == [f"K{i:03d}" for i in range(1, 200)]
 
 
 def test_every_written_k_document_passes_the_audit():

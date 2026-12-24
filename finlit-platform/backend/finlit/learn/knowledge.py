@@ -1,7 +1,7 @@
-"""The Knowledge Centre documents (family K: K001-K186, docs/finlit-ai/KNOWLEDGE-CENTRE.md; the owner's roadmap of 24 Dec 2026).
+"""The Knowledge Centre documents (family K: K001-K199, docs/finlit-ai/KNOWLEDGE-CENTRE.md; the owner's roadmap of 24 Dec 2026).
 
 A K document explains one topic in full, in the roadmap's 13 sections, and lives at /learn/knowledge/<category>/<slug>. Its source file is
-data/knowledge/<doc_id>.json; the list of every K document, with its path, is data/knowledge_docs.csv (186 rows; a row whose file is not written
+data/knowledge/<doc_id>.json; the list of every K document, with its path, is data/knowledge_docs.csv (199 rows: K001-K186 from the roadmap and the register, K187-K199 from the gap research; a row whose file is not written
 yet is a draft: no page, no search, no sitemap).
 
 The source file (schema version 1):
