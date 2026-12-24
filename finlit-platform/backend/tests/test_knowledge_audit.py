@@ -253,6 +253,22 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
     assert errors_with(d, "rules")
 
 
+
+def test_a_source_or_link_on_a_closed_site_fails():
+    """NSE, BSE, CRISIL and NITI Aayog refuse automated clients (finlit-platform/CLAUDE.md): no document rests on them (24 Dec 2026)."""
+    for url in ("https://nsearchives.nseindia.com/content/circulars/FA1.pdf", "https://www.nseindia.com/static/x", "https://www.bseindia.com/a",
+                "https://www.crisil.com/b", "https://niti.gov.in/c"):
+        d = good()
+        d["sources"][0]["url"] = url
+        assert errors_with(d, "closed_site"), url
+    d = good()
+    for url in ("https://www.sebi.gov.in/legal/circulars/x.html", "https://egazette.gov.in/a?ref=nseindia.com/x",
+                "https://www.sebi.gov.in/nseindia.com-order.html"):  # matched by host only: a page that names an exchange is not failed
+        d = good()
+        d["sources"][0]["url"] = url
+        assert not errors_with(d, "closed_site"), url
+
+
 def test_an_empty_announced_list_is_stated_on_the_page():
     d = good()
     d["announced_changes"] = []
@@ -336,6 +352,39 @@ def test_kcalc_examples_match_hand_checked_values():
     assert round(kcalc.ratio(54.64, 100), 4) == 0.5464 and kcalc.after_charge(50000, 0.01) == 49500
     assert kcalc.charge_at(100000, 0.125) == 12500 and kcalc.less(25000, 3125) == 21875
 
+
+
+def test_kcalc_withdrawals_lots_and_series_statistics_match_hand_checked_values():
+    """The SWP, FIFO, return-and-risk and portfolio measures asked for by lane KC-2 (24 Dec 2026), each against a figure worked by hand."""
+    r = kcalc.swp_path(withdrawal=1000, navs=[10, 20], units=150)          # 100 units, then the last 50 at 20 pay ₹1,000: exhausted at 2
+    assert r["withdrawn"] == 2000 and r["exhausted_at"] == 2 and r["units_left"] == 0
+    r = kcalc.swp_path(withdrawal=1000, navs=[10, 20], amount=3000, nav=10)
+    assert r["units_left"] == 150 and r["value_left"] == 3000 and r["exhausted_at"] == 0
+    assert round(kcalc.swp_path(withdrawal=990, navs=[10], units=200, exit_load=0.01)["units_left"], 6) == 100
+    r = kcalc.fifo_gain([[100, 10], [100, 20]], 150, 30)                   # 100 at 10 and 50 at 20 sold at 30
+    assert (r["proceeds"], r["cost"], r["gain"], r["units_left"]) == (4500, 2000, 2500, 50)
+    with pytest.raises(ValueError):
+        kcalc.fifo_gain([[10, 1]], 11, 2)
+    assert kcalc.swp_level(1000, 0, 12, 100) == {"balance": 0, "months_lasted": 10}
+    assert round(kcalc.swp_level(10000, 0.12, 1, 100)["balance"], 6) == 10000
+    assert kcalc.stdev([2, 4, 4, 4, 5, 5, 7, 9], sample=False) == 2 and kcalc.mean([2, 4, 4, 4, 5, 5, 7, 9]) == 5
+    assert round(kcalc.annualised(0.01, 12), 6) == 0.034641
+    assert [round(x, 6) for x in kcalc.period_returns([100, 110, 99])] == [0.1, -0.1]
+    assert round(kcalc.run("period_returns", {"levels": [100, 110, 99]}, "1"), 6) == -0.1
+    assert kcalc.max_drawdown([100, 120, 90, 130]) == {"drawdown": -0.25, "peak_i": 1, "trough_i": 2, "recovery_i": 3}
+    assert kcalc.max_drawdown([100, 90, 80])["recovery_i"] == -1
+    r = kcalc.beta_alpha_r2([0.02, 0.04, 0.06], [0.01, 0.02, 0.03])
+    assert round(r["beta"], 9) == 2 and round(r["alpha"], 9) == 0 and round(r["r2"], 9) == 1
+    r = kcalc.tracking([0.02, 0.01], [0.01, 0.01], 12)
+    assert round(r["te"], 6) == 0.024495 and round(r["td"], 6) == 0.06
+    assert round(kcalc.information_ratio([0.02, 0.01], [0.01, 0.01], 12), 4) == 2.4495
+    assert round(kcalc.sharpe([0.01, 0.03], 0, 12), 5) == 4.89898
+    assert round(kcalc.sortino([0.04, -0.02], 0, 12), 5) == 2.44949
+    assert kcalc.capture([0.02, -0.01], [0.01, -0.02]) == {"up": 2, "down": 0.5}
+    r = kcalc.rolling_cagr([100, 110, 121, 133.1], 1, 1)
+    assert r["n"] == 3 and round(r["min"], 9) == round(r["max"], 9) == 0.1 and r["share_negative"] == 0
+    assert kcalc.overlap({"a": 0.5, "b": 0.5}, {"a": 0.3, "c": 0.7}) == 0.3 and kcalc.hhi([0.5, 0.5]) == 0.5
+    assert round(kcalc.top_n({"x": 0.1, "y": 0.5, "z": 0.4}, 2), 9) == 0.9 and kcalc.turnover(100, 80, 400) == 0.2
 
 def test_kcalc_sip_conventions_match_the_closed_forms_and_the_calculators_default():
     """The FinLit SIP calculator (pages/SipCalculator.tsx) starts with annual ÷ 12 and end-of-month instalments; the four conventions differ."""

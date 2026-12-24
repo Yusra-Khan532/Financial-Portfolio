@@ -29,6 +29,7 @@ import hashlib
 import html as _html
 import json
 import re
+from urllib.parse import urlsplit
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -95,6 +96,9 @@ PROVIDERS = re.compile(r"\b(?:anthropic|claude|openai|chat-?gpt|gpt-?\d\w*|gemin
                        r"large language model|llm)s?\b", re.I)
 OTHER_SITES = re.compile(r"multibagg|\bvalue ?research\b|\bmorningstar\b|\bmoneycontrol\b|\bscreener\.in\b|\bchittorgarh\b|\bgroww\b|\bzerodha\b|"
                          r"\bet ?money\b|\btickertape\b|\btrendlyne\b", re.I)
+# sites closed to FinLit's fetching (finlit-platform/CLAUDE.md): they refuse automated clients, so no document may rest on them, whether a page
+# once loaded or not (coordinator, 24 Dec 2026: NSE; BSE, CRISIL and NITI Aayog before it)
+CLOSED_HOSTS = ("nseindia.com", "bseindia.com", "bse.com", "crisil.com", "niti.gov.in")  # each with its subdomains (nsearchives.nseindia.com)
 NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
 YEAR = re.compile(r"^(?:18|19|20)\d\d$")
 DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -437,7 +441,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           library: Optional["Library"] = None, today: Optional[date] = None,
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
-    section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, link, must_link, duplicate, as_of, rules, changes,
+    section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
     questions, aspects, reviewed, refresh, schema."""
     err: List[str] = []
     warn: List[str] = []
@@ -508,6 +512,10 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         err.append(f'provider: names an AI model or its maker: "{m.group(0)}"')
     for m in OTHER_SITES.finditer(raw):
         err.append(f'other_site: names another investing site: "{m.group(0)}"')
+    for u in re.findall(r"https?://[^\s\"'<>]+", raw):
+        host = (urlsplit(u).hostname or "").lower()
+        if any(host == h or host.endswith("." + h) for h in CLOSED_HOSTS):
+            err.append(f"closed_site: rests on or links a site closed to FinLit's fetching: {u}")
 
     # sources: each dated (published and read), each used
     srcs = {s.get("id"): s for s in doc.get("sources") or []}
