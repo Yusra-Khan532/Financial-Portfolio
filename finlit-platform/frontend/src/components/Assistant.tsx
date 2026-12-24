@@ -39,6 +39,7 @@ import { SHOWN_STARTERS } from "../lib/questionBank";
 import "../styles/ask-ai.css";
 import { CoLogo } from "./CoLogo";
 import { AskSuggest, suggestCount, useSuggestKeys } from "./AskSuggest";
+import { AskFollowups, safeFollowups } from "./AskFollowups";   // the qualitative answer shape (24 Dec 2026): follow-up chips
 import { AnswerText, disclaimerOf } from "./AnswerText";
 import { Button } from "./ui";
 import { QUICK_PICKS } from "../lib/outlookPick";
@@ -73,7 +74,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; /** the qualitative answer shape (24 Dec 2026): the follow-up questions drawn as chips under the latest answer */ followups?: string[]; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -370,8 +371,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           if (!m.content.trim()) return { ...m, content: EMPTY_ANSWER, ai: { error: true, retry: q } };
           const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
+          const followups = refusal ? [] : safeFollowups(e.followups);
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...(followups.length ? { followups } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
         else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
@@ -422,7 +424,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
       const left = cardsLeftLine(a);
       if (a.card) {
         const c = a.card;
-        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
+        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60), ...(safeFollowups(c.followups).length ? { followups: safeFollowups(c.followups) } : {}) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
           ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
         return true;
       }
@@ -533,6 +535,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setView("home");
   };
   // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
+  /** The qualitative answer shape: follow-up chips stand under the latest answer only (a card's "cards left" line is not an answer). */
+  const lastAnswer = msgs.reduce((n, m, k) => (m.role === "assistant" && !m.cardsLeft ? k : n), -1);
   const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content && !m.cardsLeft) : undefined;
   // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
   const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
@@ -795,6 +799,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {!!m.charts?.length && <ProviderPageNote />}{/* task #923: charts read stored company figures */}
                 {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
+                {!!m.ai?.followups?.length && i === lastAnswer && <AskFollowups qs={m.ai.followups} busy={busy} onPick={(q) => void ask(q, view === "chat" ? back : view)} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}

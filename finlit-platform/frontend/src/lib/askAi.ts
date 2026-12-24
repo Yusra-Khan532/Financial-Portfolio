@@ -20,7 +20,7 @@ export type AskEvent =
   | { type: "relation"; tags: AskRelationTag[] }
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
-  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** task #762: each figure checked against what the answer read (components/AskFigureCheck.tsx parses it) */ figureCheck?: unknown; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
+  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; /** the qualitative answer shape (24 Dec 2026): follow-up questions, checked by components/AskFollowups safeFollowups */ followups?: unknown; figures?: string; /** task #762: each figure checked against what the answer read (components/AskFigureCheck.tsx parses it) */ figureCheck?: unknown; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
       /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
@@ -267,7 +267,7 @@ async function send(body: Record<string, unknown>, on: (e: AskEvent) => void, si
 /** Task #827 (FinLit AI E1): an answer card for a visitor or a Free member (POST /api/ask/card; backend finlit/ask/opencards.py), behind the
  *  Console switch `ai_cards_open`. `card` is null when FinLit's documents and data do not answer the question outright, or the day's or month's
  *  cards are used (`code` says which); `note` and `pages` then say what is open instead. Never a model: written answers stay on the paid plans. */
-export type OpenCard = { kind: string; text: string; pages: AskPage[]; label: string; disclaimer: string };
+export type OpenCard = { kind: string; text: string; pages: AskPage[]; label: string; disclaimer: string; /** the qualitative answer shape (24 Dec 2026) */ followups?: unknown };
 export type OpenCardAnswer = { card: OpenCard | null; used: number; limit: number; left: number | null; per: "day" | "month" | "none";
   resets?: string; note?: string; pages?: AskPage[]; code?: "no_card" | "limit_used" };
 /** Whether the panel offers answer cards to this visitor or Free member (GET /api/ask/card/open: the Console switch `ai_cards_open`). Off until
