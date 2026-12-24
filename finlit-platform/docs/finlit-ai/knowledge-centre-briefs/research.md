@@ -51,3 +51,20 @@ Write ONE JSON file (path given in your task) with:
 - No AI model or provider names anywhere. Describe, never advise.
 
 Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages refused), and the time you started and finished.
+
+## Lessons from the pilots' checks (24 Dec 2026): follow these
+- "published" is the date the page itself PRINTS: "YYYY-MM-DD", or "YYYY-MM" / "YYYY" when the page prints only a month or a year. Never pad a
+  month to day 01, never take a date from a URL folder, never use a data month's end as a publication date. A statistics page that prints only
+  "data as on <date>" is dated by that date, with "section" saying "data as on <date>, as printed; no release date printed". Prefer a listing
+  page or press release that prints the release date.
+- A rule's "effective" is the date THAT rule took effect, read from the amendment footnotes of the consolidated text (or the circular's own
+  "comes into force" paragraph), never the date of the consolidated copy or a master circular's last update. A rule whose parts took effect on
+  different dates is split into separate rules.
+- Read the direction of every announced change (raise or cut, more or fewer) from the release itself.
+- Search the regulator's circulars, press releases, board decisions and consultation papers of the last 12 months, and record each relevant one;
+  the pilots' checkers found five SEBI circulars and three consultation papers the research had missed.
+- Recompute any arithmetic a regulator prints before recording it; if it is wrong, record the printed figure and the correct one.
+- Tax and budget pages that refuse us (incometaxindia.gov.in, indiabudget.gov.in, pib.gov.in): do not work around them. Use another primary source
+  that answers: the Gazette text of the Act or Finance Act (egazette.gov.in, or the same Gazette PDF hosted on a government site), CBDT
+  notifications, Lok Sabha / Rajya Sabha bill text. A figure no answering primary source confirms is a gap; "not verified" never ships.
+- Never cite a third-party copy (a law firm's or a news site's copy of a Gazette) as a source.
