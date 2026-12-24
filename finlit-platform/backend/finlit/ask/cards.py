@@ -30,6 +30,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import html as htmllib
+import inspect
 import json
 import logging
 import os
@@ -37,7 +38,9 @@ import re
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+
+import asyncpg
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
@@ -1681,6 +1684,26 @@ def _live_only(question: str) -> bool:
     return bool(asks_group_growth(question or ""))
 
 
+async def _step(name: str, make: Callable[[], Any]) -> Optional[Dict[str, Any]]:
+    """A1 (the coordinator, 24 Dec 2026): one card of card_for's chain, in its own try. A card that fails is logged by name and gives no card,
+    so the next one is tried (card_lookup's single try turned any card's fault into no card at all, with nothing saying which); a card taking more
+    than a second is logged with its time, so the live log shows which card stalls. A timeout or cancellation is never caught here: card_lookup's
+    limit still ends the lookup."""
+    t0 = time.monotonic()
+    try:
+        got = make()
+        if inspect.isawaitable(got):
+            got = await got
+        return got
+    except Exception as e:
+        log.warning("ask cards: the %s card failed (%s); the next card is tried", name, type(e).__name__)
+        return None
+    finally:
+        took = time.monotonic() - t0
+        if took > 1.0:
+            log.info("ask cards: the %s card took %.1f s", name, took)
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
                    sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
@@ -1697,48 +1720,49 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     except Exception:
         card = None
     fresh = card is None
+    # A1 (the coordinator, 24 Dec 2026, from the owner's M9 run: the right company was found, yet no card answered): each card in its own try
+    # (_step), so one card's fault never sinks the cards after it, and the live log names a card that fails or stalls.
     if card is None:
-        card = passes_guard(_calc_card(question))
+        card = await _step("calc", lambda: passes_guard(_calc_card(question)))
     from . import pagecards as PG
     if card is None and page_symbol and PG.doc_first(question):    # B3 (23 Dec 2026): "What are the contingent liabilities?" on a page
-        card = await page_card(gw, question, page_symbol, store)
+        card = await _step("page document", lambda: page_card(gw, question, page_symbol, store))
         if card is not None:
             words = (PG.doc_ask(question) or ("", (), ""))[2]
             card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
     if card is None:                          # B3 (23 Dec 2026, PFT-17): old against new tax regime, the formula and the steps (ask/taxcards.py)
         from .taxcards import regime_card
-        card = passes_guard(regime_card(question))
+        card = await _step("tax regime", lambda: passes_guard(regime_card(question)))
     if card is None:
-        card = await glossary_answer(gw, question)
+        card = await _step("glossary", lambda: glossary_answer(gw, question))
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
-        card = await page_card(gw, question, page_symbol, store)
+        card = await _step("page", lambda: page_card(gw, question, page_symbol, store))
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
-        card = await holders_card(gw, question)
+        card = await _step("holders", lambda: holders_card(gw, question))
     if card is None:
-        card = await live_card(gw, question, store, sector_ok)
+        card = await _step("live", lambda: live_card(gw, question, store, sector_ok))
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
-        try:
-            card = await page_figures_card(gw, question, page_symbol)
-        except Exception as e:       # a route that does not answer: the ladder goes on
-            log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
-            card = None
+        card = await _step("page figures", lambda: page_figures_card(gw, question, page_symbol))
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
-        card = await versus_card(gw, question)
+        card = await _step("versus", lambda: versus_card(gw, question))
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
-        card = await results_card(gw, store, question, page_symbol)
+        card = await _step("results", lambda: results_card(gw, store, question, page_symbol))
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
-        card = await value_card(gw, question, page_symbol)
+        card = await _step("value", lambda: value_card(gw, question, page_symbol))
     if card is None:
-        async with store.pool.acquire() as conn:
-            card = await kpi_card(gw, conn, question)
-            if card is None:
-                card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
-            if card is None:
-                card = await ipo_card(gw, conn, question)
-            if card is None:
-                card = await group_growth_card(gw, conn, question)    # M6-10 (B3, 23 Dec 2026): a group's revenue growth, latest quarter        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
-            if card is None:
-                card = await library_card(conn, question, levels)
+        try:
+            async with store.pool.acquire() as conn:
+                card = await _step("kpi", lambda: kpi_card(gw, conn, question))
+                if card is None:
+                    card = await _step("profile", lambda: profile_card(gw, question, page_symbol))   # COM (B3, 22 Dec 2026): what a company does, its mix
+                if card is None:
+                    card = await _step("ipo", lambda: ipo_card(gw, conn, question))   # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year
+                if card is None:
+                    card = await _step("group growth", lambda: group_growth_card(gw, conn, question))   # M6-10 (B3, 23 Dec 2026): a group's revenue growth
+                if card is None:
+                    card = await _step("library", lambda: library_card(conn, question, levels))
+        except (asyncpg.exceptions.PostgresError, asyncpg.exceptions.InterfaceError, OSError) as e:   # the pool not reached: the written answer
+            log.warning("ask cards: the store was not reached for the KPI, profile, IPO, group and library cards (%s)", type(e).__name__)
     if fresh and card is not None and card.get("shared"):
         try:
             await store.redis.set(key, json.dumps(card), ex=LIVE_SECONDS)
