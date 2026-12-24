@@ -91,3 +91,11 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
 - egazette.gov.in fails certificate checks in curl, but its PDFs open through the web-fetch tool with TLS checks on. Never disable
   verification to reach it; where neither route opens a notification, use another primary source or state the gap.
 - sansad.in (Lok Sabha and Rajya Sabha) carries committee reports and the status of Bills.
+
+**Court and tribunal orders (24 Dec 2026).** An order is cited only from the court's or tribunal's own site (sat.gov.in, a High Court or
+the Supreme Court), from SEBI's own page on it, or (for the fact and date of the order only) from a party's own filed disclosure. A copy on a
+news or law-report site is a third-party copy, even of a signed order: it is not a source, and its outcome is not printed, not even as
+"reported". When the official site is down, state the gap ("the outcome of any appeal could not be confirmed from an official copy on
+<date>"), never present the earlier order as final, retry before the document is finished, and record the attempt in a review note. For
+every enforcement order a document tells, look for what followed (appeal, modification, settlement, later clearance) and tell the latest
+state that a primary source shows.
