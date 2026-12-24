@@ -1,0 +1,4241 @@
+{
+ "schema": 1,
+ "doc_id": "K065",
+ "path": "/learn/knowledge/mutual-funds/growth-vs-idcw-options",
+ "title": "Growth vs IDCW Options",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "Two ways to hold the same scheme: gains left in the NAV, or paid out of it. How a payout moves the NAV, what it may be paid from, how it is taxed, and what real NAVs show.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "On 25 September 2026 one equity scheme's IDCW option declared ₹1.10 a unit; its NAV went from ₹23.1933 to ₹21.8212 on the next NAV date, a market fall of 1.17% plus the ₹1.10 itself.",
+   "body_html": "<p>A mutual fund scheme usually offers two options over one portfolio. In the Growth option, whatever the scheme earns stays inside the net asset value (NAV, the price of one unit). In the IDCW option, short for Income Distribution cum Capital Withdrawal and called the dividend option until April 2021, the trustees may from time to time pay part of the NAV to the holder. The money is the holder's own: it leaves the NAV by the same amount as it reaches the bank account.</p><p>Real NAVs show it exactly. Franklin India Dividend Yield Fund, used here only as a data example, made five payouts between September 2024 and September 2026, ₹5.35 a unit in all. With each payout put back at the next NAV, ₹1,00,000 became ₹90,570, a loss of 9.43%. The Growth option of the same plan lost 9.43%. The payouts added nothing to the return and took nothing from it, before tax and stamp duty.</p><p>Tax is what separates the two. An IDCW is added to the holder's income in the year it is paid and taxed at the holder's own rate, with 10% deducted at source once the income crosses ₹10,000. From 1 April 2026 no expense, not even interest on borrowed money, may be deducted against it. A Growth holder has no income to report until units are redeemed, and then only the gain counts.</p><p>The rules follow from the capital inside the payout. A payout may come only from realised surplus, never from unrealised gains. The notice must say in bold that the NAV will fall. The money is due within 7 working days of the record date, and late money earns 15% a year from the fund house. No payout is assured, in amount or in timing.</p><p>This document explains the NAV arithmetic, the sub-options, the rules in force, the tax, and six dated cases. It describes how the two options work; it takes no view on any scheme or on which option suits a reader.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Since 1 April 2021 SEBI has required the old dividend option to carry one of 3 names built on \"Income Distribution cum capital withdrawal\", because part of a payout can be the investor's own capital.",
+   "body_html": "<p>An option is a way of holding a scheme, not a separate fund. The money of the Growth holders and of the IDCW holders is run together, in the same securities, by the same manager. The options differ in one thing: what is done with the surplus the portfolio produces.</p><p><b>Growth option.</b> No distribution is made. Interest, dividends received from companies and profits on sales are kept in the scheme and invested again, so they show up as a higher NAV. The holder turns the gain into cash only by redeeming units.</p><p><b>IDCW option.</b> The trustees may declare an amount per unit out of the scheme's distributable surplus. Holders on the register on a fixed day, the record date, receive it as cash or as more units, and the NAV drops by the amount paid. The two options start at the same NAV when a scheme opens. One scheme document says plainly that their NAVs will differ after the first IDCW is declared, and from then on the gap widens with every payout.</p><h3>Why the name changed</h3><p>Until March 2021 these options were called dividend payout, dividend reinvestment and dividend transfer. SEBI's circular of 5 October 2020 renamed all three. It said there was a need to tell the investor clearly that a certain portion of his capital can be distributed as dividend. SEBI's investor FAQ gives two more reasons: to separate a mutual fund payout from a dividend on a stock, and to end the idea that the dividend option was a guaranteed bonus.</p><p>The difference from a company dividend is worth spelling out. A company earns profit from a business and its board shares part of it; <a href=\"/learn/knowledge/corporate-finance/dividend-policy-and-share-buybacks\">Dividend Policy and Share Buybacks</a> covers how boards decide. A mutual fund has no business of its own. Its NAV is already the full value of what it holds, so money sent out is a slice of that value and nothing else.</p><h3>Where the word \"capital\" comes in</h3><p>Take an assumed example: a scheme's units have a face value of ₹10 and a price of ₹20. A new investor pays ₹20. Of that, ₹10 is face value, and the other ₹10 stands for gains the scheme had already made before this investor arrived. Suppose ₹6 of those gains had been booked by selling securities and ₹4 were still on paper. The ₹6 goes to an equalisation reserve and may later be paid out as IDCW. If the scheme then pays ₹2 a unit from that reserve, the new investor gets back ₹2 of the ₹20 just put in. No gain was earned in between. That is the \"capital withdrawal\" in the name.</p><h3>Terms this document leaves to others</h3><p>How a NAV is struck each day is in <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>. The choice between a direct and a regular plan is separate from the choice of option, and each plan carries both options; see <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a>. Scheme types are on the <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> page. A shorter side-by-side answer on the two options, beside the other basics of funds, is on <a href=\"/learn/economy/mutual-fund-basics\">mutual fund basics</a>. \"Dividend yield fund\" is a different idea again: it names a type of equity scheme that holds shares paying high dividends, and such a scheme has a Growth option too; see <a href=\"/learn/knowledge/mutual-funds/dividend-yield-funds\">Dividend Yield Funds</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A payout moves through 5 dated steps, from the trustees' decision to the credit within 7 working days, and the lower NAV appears in the record date's own NAV in some schemes and one NAV date later in others.",
+   "body_html": "<h3>Step 1: the trustees decide, and only from realised surplus</h3><p>The trustees fix the amount and the record date. The amount is paid only if the scheme has enough distributable surplus. That surplus is a narrower figure than the scheme's gain. The Eighth Schedule of the 2026 regulations keeps out any gain that exists only because prices have risen and the securities have not been sold.</p><p>The regulations print a worked layout, in ₹ lakh. Net income for the year is 100 and undistributed income brought forward is 20. Unrealised appreciation rose by 15 in the year, from 15 to 30, and that rise is taken out. Distributable income is therefore 105. The scheme pays 80, moves 5 to a reserve and carries 20 forward. A year of strong prices with few sales can thus leave a scheme with a high NAV and little to distribute.</p><h3>Step 2: the notice</h3><p>Within one calendar day of the decision, the fund house must show it on its website with the record date. The record date is two working days after the notice appears in a newspaper. Before that notice no trustee, fund house or distributor may hint at the probable date. The notice itself must state, in bold and in font size 10, that the NAV will fall to the extent of the payout and any statutory levy.</p><p>The Franklin Templeton notice used in this document follows that shape. It is dated 22 September 2026, sets Friday 25 September 2026 as the record date, lists ₹1.10 a unit for the Regular Plan and ₹1.30 for the Direct Plan of the dividend yield scheme, and adds a condition: if the surplus on the record date is smaller than the declared rate, only the available surplus is paid.</p><h3>Step 3: the record date</h3><p>The record date decides who is paid. Holders whose names are on the register that day receive the IDCW on every unit they hold, whether bought ten years or a day earlier. The Master Circular says the NAV is adjusted for the payout at the close of business on the record date.</p><h3>Step 4: the NAV without the payout</h3><p>Here lies the timing trap: schemes do not all show the drop on the same date. Two patterns appear in AMFI's NAV files.</p><p><b>The drop comes one NAV date later.</b> In the equity and hybrid payouts tested in this document, from two fund houses, the NAV published for the record date still includes the payout. For the scheme above, the NAV for Friday 25 September 2026 was ₹23.1933 and the NAV for Monday 28 September 2026 was ₹21.8212.</p><p><b>The drop is in the record date's own NAV.</b> Axis Liquid Fund's monthly IDCW option has its record date on the 25th. Its NAV was ₹1,006.9053 on 24 November 2026 and ₹1,001.2778 on 25 November 2026, while the Growth NAV rose from ₹3,168.7981 to ₹3,169.2889. Moved by the Growth option's 0.0155%, the IDCW NAV would have been ₹1,007.0613, so about ₹5.78 a unit left on the record date itself. That amount is worked out from the NAVs, not read from a notice. The weekly option, with a Monday record date, shows the same: ₹1,003.0338 on Sunday 22 November and ₹1,002.0913 on Monday 23 November.</p><p>The way to tell the pattern in any scheme is to read the NAVs of both options for the day before, the day of and the day after the record date. The rest of this section uses the first pattern.</p><p>A reader who compares the Friday and Monday figures sees a fall of ₹1.3721, or 5.92%, and may put all of it down to the payout. Two things happened at once. The market moved between Friday and Monday, and the payout left. The Growth option of the same plan separates them, because it holds the same portfolio and pays nothing. Its NAV went from ₹133.6525 to ₹132.0841, a fall of 1.17%. Applied to the IDCW NAV, that market move alone gives ₹22.9211. Take off the ₹1.10 payout and the answer is ₹21.8211, against the published ₹21.8212. The last-digit gap is rounding. So about ₹0.2722 of the fall was the market, and ₹1.10 was the payout.</p><p>The market can also hide a payout. Franklin India Aggressive Hybrid Fund paid ₹0.175 a unit with a record date of 24 July 2026. Its IDCW NAV then rose, from ₹28.0619 to ₹28.1345. The Growth NAV gained 0.88% on that date, which on its own would have taken the IDCW NAV to ₹28.3096. The payout took ₹0.175 back out. A glance at the IDCW NAV shows a gain of 0.26% and no sign that anything was paid.</p><h3>Step 5: the money, or the units</h3><p>Under payout, the cash goes to the holder within 7 working days of the record date, less any tax deducted. Under reinvestment, the same amount purchases more units of the same option. The Franklin Templeton notice allots them at the NAV of the next business day after the record date. Carnelian Liquid Fund's document uses the record date's own NAV after the payout has left it. Either way it is the NAV without the payout. Stamp duty of 0.005% applies to those units as it does to a purchase. The Finance Act, 2019 put that rate into the Indian Stamp Act, 1899, for the issue of a security other than a debenture, and it has applied to mutual fund units since 1 July 2020. Under transfer, the amount is moved into another scheme of the same fund house as a fresh purchase there.</p><h3>What the Growth option does instead</h3><p>Nothing is declared, so there is no record date, no notice and no step in the NAV. The same realised surplus stays in the portfolio and is invested. A Growth holder who wants cash redeems units and chooses the amount and the day. That can be made regular with a Systematic Withdrawal Plan, a standing instruction that redeems a set number of units or a set amount at intervals; its workings are in <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a>.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "IDCW comes in 3 forms, payout, reinvestment and transfer, and at frequencies from daily to annual; in all five scheme and fund-house documents read for defaults, silence on the option means Growth.",
+   "body_html": "<h3>The three forms</h3><ul><li><b>Payout.</b> Cash to the bank account. Small amounts may still be reinvested. SEBI's observations on draft documents restrict automatic reinvestment, for someone who chose payout, to ₹100. TRUST Mutual Fund, for example, compulsorily reinvests an IDCW of ₹100 or less under a folio.</li><li><b>Reinvestment.</b> The payout is declared, taxed as income and then used to purchase more units of the same option. The holder ends with more units at a lower NAV. Before tax and stamp duty the value is the same as if nothing had been declared.</li><li><b>Transfer.</b> The payout goes into another scheme of the same fund house. TRUST Mutual Fund's facility is for investors in a scheme's monthly IDCW option and needs at least ₹500; a smaller amount is reinvested where it is. The transfer counts as a fresh subscription in the target scheme, at the NAV of the business day after the record date.</li></ul><h3>By frequency</h3><p>The mid-cap equity scheme in the table below has one IDCW option, and its document gives no assurance that payouts will be regular. The debt and liquid schemes read here list several options, each with its own frequency. UTI Short Term Fund has monthly, quarterly, half-yearly, annual and flexi options, each with payout and reinvestment, though fresh money into its quarterly and flexi options stopped from 4 September 2026. Axis Liquid Fund has a daily option that only reinvests, a weekly one with a Monday record date and a monthly one with a record date on the 25th. Carnelian Liquid Fund offers daily and weekly reinvestment and no payout at all. What such schemes hold is explained in <a href=\"/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds\">Liquid, Overnight and Money Market Funds</a>.</p><h3>Defaults and thresholds in real documents</h3><p>The table records what each document says for an application that leaves the choice blank. The schemes are examples of wording, chosen because their documents are recent.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Document</th><th>No option named</th><th>IDCW chosen, details blank</th><th>Small amounts</th></tr></thead><tbody><tr><td>Mahindra Manulife Mid Cap Fund (19 November 2026)</td><td>Growth</td><td>Reinvestment</td><td>Not read for this table</td></tr><tr><td>Axis Liquid Fund (27 November 2026)</td><td>Growth</td><td>Daily, then reinvestment</td><td>Monthly payout of ₹500 or less, and weekly payout of ₹25,000 or less, is reinvested</td></tr><tr><td>UTI Short Term Fund (16 November 2026)</td><td>Growth</td><td>Annual payout</td><td>Payout only where the investment is at least ₹30,000</td></tr><tr><td>Carnelian Liquid Fund (30 November 2026)</td><td>Growth</td><td>Weekly</td><td>No payout offered</td></tr><tr><td>TRUST Mutual Fund, all schemes (10 December 2026)</td><td>Growth</td><td>Not read for this table</td><td>₹100 or less is reinvested</td></tr></tbody></table></div><p>Two practical limits sit in the same pages. One folio of the mid-cap scheme can hold only one IDCW form at a time: the latest choice applies to all the units, and holding both payout and reinvestment takes a second folio. The liquid scheme allows demat holding except under the daily and weekly IDCW options of debt and liquid schemes. These clauses vary by fund house, and the place to find them is the scheme information document; <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a> shows where.</p><h3>Direct and regular plans</h3><p>Each plan declares its own amount, because each has its own NAV. In September 2026 the dividend yield scheme paid ₹1.10 a unit in the Regular Plan and ₹1.30 in the Direct Plan. The larger figure is not a richer deal: it was 4.92% of the Direct Plan's NAV of ₹26.4424, against 4.74% of the Regular Plan's ₹23.1933, and in both the NAV fell by what was paid.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "The NAV after a payout equals the last NAV that included it, moved by the Growth option's change, less the payout: for the September 2026 example, ₹22.9211 less ₹1.10 is ₹21.8211, and ₹21.8212 was published.",
+   "body_html": "<h3>Formula 1: the NAV after a payout</h3><p>NAV of the IDCW option after the payout = last NAV that includes the payout × (Growth NAV on the later date ÷ Growth NAV on the earlier date) − payout per unit. The first part is the market; the second is the payout. The formula starts from the last NAV that still includes the money. That is the record-date NAV in the five payouts below, and the NAV of the day before in a scheme such as Axis Liquid Fund. FinLit ran it on five real payouts, with NAVs from AMFI's NAV history files.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Option and record date</th><th>Record-date NAV</th><th>Market move (Growth option)</th><th>NAV after the market move</th><th>Payout</th><th>Expected NAV</th><th>Published NAV</th></tr></thead><tbody><tr><td>Franklin India Dividend Yield Fund, Regular, 25 September 2026</td><td>₹23.1933</td><td>1.17% down</td><td>₹22.9211</td><td>₹1.10</td><td>₹21.8211</td><td>₹21.8212</td></tr><tr><td>Franklin India Dividend Yield Fund, Direct, 25 September 2026</td><td>₹26.4424</td><td>1.17% down</td><td>₹26.1337</td><td>₹1.30</td><td>₹24.8337</td><td>₹24.8337</td></tr><tr><td>Franklin India Balanced Advantage Fund, Regular, 25 September 2026</td><td>₹13.2608</td><td>1.00% down</td><td>₹13.1281</td><td>₹0.55</td><td>₹12.5781</td><td>₹12.5780</td></tr><tr><td>Franklin India Aggressive Hybrid Fund, Regular, 24 July 2026</td><td>₹28.0619</td><td>0.88% up</td><td>₹28.3096</td><td>₹0.175</td><td>₹28.1346</td><td>₹28.1345</td></tr><tr><td>Aditya Birla Sun Life ELSS Tax Saver Fund, Direct, 20 February 2026</td><td>₹462.26</td><td>0.59% up</td><td>₹465.00</td><td>₹27.931</td><td>₹437.07</td><td>₹437.08</td></tr></tbody></table></div><p>Four of the five match to the fourth decimal, give or take one digit. The fifth differs by about a paisa because that scheme's NAVs are published to two decimals. The payout explains the step in every case, and nothing is left over that could be called extra income.</p><h3>Formula 2: the payout rate, and why it is not a return</h3><p>Payout rate = payout per unit ÷ the last NAV that includes it. For ₹1.10 on ₹23.1933 it is 4.74%. For the tax saver scheme's ₹27.931 on ₹462.26 it is 6.04%. The rate says how much of the holding was handed back. A scheme that lost money can pay a high rate, and one that gained can pay none.</p><p>An older habit quotes payouts against face value. Against a face value of ₹10, ₹1.10 is 11% and ₹27.931 is 279.31%. Both figures are correct and neither measures the payout against what the units are worth, since they no longer trade at ₹10. SEBI's advertisement rules ask for the payout in rupees per unit, with the face value and the NAV at the time beside it.</p><h3>Formula 3: the return of an IDCW holding</h3><p>The change in the IDCW NAV is not the holder's return, because it leaves out the money already received. A fair figure puts each payout back at the next NAV and values the units at the end. The five-payout case below does this step by step and lands on the Growth option's return. How FinLit shows returns for the two options is on the <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tools</a> page. For cash taken and spent, the yearly rate comes from dated cash flows, a method set out in <a href=\"/learn/knowledge/mutual-funds/cagr-vs-xirr-for-funds\">CAGR vs XIRR for Funds</a>.</p><h3>Formula 4: what a holding of 10,000 units goes through</h3><p>Assume 10,000 units of the dividend yield scheme's Regular Plan on 25 September 2026. At ₹23.1933 they are worth ₹2,31,933. On the next NAV date they are worth ₹2,18,212, which is ₹13,721 less. The payout is ₹11,000, so the market accounts for the other ₹2,721.</p><p>Tax then decides what is kept. The slab rates here are assumptions for illustration, before surcharge and cess. Tax deducted at source (TDS) is 10% of the whole ₹11,000, or ₹1,100, because the amount is above ₹10,000, and ₹9,900 reaches the bank.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Assumed slab rate</th><th>Tax on ₹11,000</th><th>Already deducted</th><th>Balance</th><th>Kept after tax</th></tr></thead><tbody><tr><td>30%</td><td>₹3,300</td><td>₹1,100</td><td>₹2,200 still to pay</td><td>₹7,700</td></tr><tr><td>20%</td><td>₹2,200</td><td>₹1,100</td><td>₹1,100 still to pay</td><td>₹8,800</td></tr><tr><td>5%</td><td>₹550</td><td>₹1,100</td><td>₹550 deducted in excess</td><td>₹10,450</td></tr></tbody></table></div><p>With 9,000 units the payout is ₹9,900. No tax is deducted, if it is the holder's only such income from that payer in the year. The tax itself does not go away: at an assumed 30% it is ₹2,970. A missing deduction is not an exemption.</p><h3>Formula 5: the cost of paying tax every year</h3><p>Assume a scheme earns 10% every year for 10 years, a steady rate no market gives, and that the IDCW option pays out the whole 10% each year and the holder puts back what is left after tax. ₹1,00,000 then grows as below. The Growth figure is before any tax on redemption.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Case (assumed)</th><th>Yearly rate after tax</th><th>Value after 10 years</th></tr></thead><tbody><tr><td>Growth, before tax on redemption</td><td>10%</td><td>₹2,59,374</td></tr><tr><td>IDCW taxed at 5%</td><td>9.5%</td><td>₹2,47,823</td></tr><tr><td>IDCW taxed at 20%</td><td>8.0%</td><td>₹2,15,892</td></tr><tr><td>IDCW taxed at 30%</td><td>7.0%</td><td>₹1,96,715</td></tr></tbody></table></div><p>At 30% the gap is ₹62,659. The Growth holder still owes tax on a gain of ₹1,59,374 at the end, so the fair question is how heavy that tax would have to be to cancel the advantage. The answer is 39.3% of the gain. The rates that apply to a redemption are in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> and on the <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> page, and a reader can compare them with that figure. For a holder whose tax is nil the yearly cost is nil too, and the two options meet again.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "IDCW is governed by regulations 45 and 46 of the SEBI (Mutual Funds) Regulations, 2026 and Chapter 12 of the Master Circular of 20 March 2026; it is taxed as income, with no deduction allowed from 1 April 2026.",
+   "body_html": "<h3>The name and the disclosures</h3><p>The SEBI (Mutual Funds) Regulations, 2026 took effect on 1 April 2026. Regulation 45 lets a fund house declare IDCW in line with the offer document and SEBI's guidelines. Those guidelines are Chapter 12 of the Master Circular for Mutual Funds of 20 March 2026. The naming rule and the capital disclosure come from circular SEBI/HO/IMD/DF3/CIR/P/2020/194 of 5 October 2020, in force from 1 April 2021. The offer document must say that amounts can be paid out of investors' capital, and the fund house must say so again when someone subscribes.</p><p>The statement of account has to separate the two parts of a payout: income distribution, which is appreciation in the NAV, and capital distribution, which comes from the equalisation reserve. This is the one place where a holder can see how much of a given payout was a return of money paid in.</p><h3>What may and may not be paid out</h3><p>Three rules fence the surplus. Unrealised gains are out, under the Eighth Schedule. The unit premium reserve is out as well: when a unit sells above face value, the part of the price that stands for unrealised gains is credited there and treated like unit capital. That rule began with SEBI's circular of 15 March 2010 and now sits in para 12.6. Third, if units were sold below face value, the shortfall is charged to distributable reserves, and nothing can be declared until those reserves turn positive again.</p><p>What remains is realised profit, dividends and interest net of losses and expenses, plus the equalisation reserve. The equalisation account exists for fairness between holders: it keeps the surplus per unit from being diluted when new units are sold, and it changes the distributable surplus without changing the scheme's net income.</p><h3>Who decides, and the calendar</h3><p>Trustees decide the amount and the record date. For payouts up to monthly frequency they may delegate the decision to officials of the fund house, including its chief executive. The conditions are a record date fixed in the offer document, a policy with stated factors such as NAV growth since the last IDCW or minimum reserves, and ratification at the next trustee board meeting. For the same frequencies a public notice is optional if the scheme document already carries the disclosures. That is why a monthly option can pay without a newspaper notice, while an equity scheme's occasional payout has one.</p><p>The two-working-day notice and the 7-working-day limit were set by SEBI's circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, and the 2026 Master Circular carries them. The 2022 circular prints no start date, so the table of rules shows the date of the consolidated text.</p><h3>Late, unclaimed and undelivered money</h3><p>A fund house that misses the limit owes interest at 15% a year, from its own pocket, and must tell the investor the rate and the amount. The regulation and the 2026 Master Circular say the interest is for the period of the delay, and do not say from which day it is counted. SEBI had clarified in March 2021 that it runs from the record date; that circular is now on the list of rescinded ones, and the clarification is not repeated in the Master Circular. One fund house's scheme document of November 2026 still counts from the record date. On an ₹11,000 payout, a year's interest would be ₹1,650. If the money came 20 days after the record date, an assumed delay, the interest on a record-date count is ₹90.41.</p><p>Money that is never claimed moves to a separate unclaimed scheme after 90 calendar days and by 105. A holder who claims within 3 years gets the amount and what it earned. After that, the holder gets the income only up to the end of the third year, and later income goes to investor education. Paper warrants are now allowed only in exceptional circumstances, so a correct bank account on the folio matters; <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">KYC, Nomination and Account Operations</a> covers how it is kept current.</p><h3>Tax on the payout</h3><p>The scheme itself pays no income tax: a SEBI-registered mutual fund's income is exempt under Schedule VII of the Income-tax Act, 2025. The holder is taxed. One fund house's Statement of Additional Information places IDCW under section 92, \"Income from Other Sources\", at the holder's applicable rates. The slabs are kept on FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> page. The whole payout is treated as income, including the part labelled capital distribution on the statement, as far as the texts read for this document show; none of them carves that part out.</p><p><b>Tax deducted at source.</b> Section 393 sets 10% on income from mutual fund units paid to a resident, with a threshold of ₹10,000. When the year's total from the payer passes that limit, the deduction is on the entire amount and not only on the excess. It does not cover capital gains, so a resident's redemption is outside it. For a non-resident the deduction is 20% plus surcharge and cess, or a lower treaty rate where the certificate is given, and the entry shows no threshold. A resident individual whose estimated tax for the year is nil can file a declaration and receive the income without deduction. Below the age of 60 there is a second test: the income of the kinds covered by such declarations must not exceed the maximum amount not chargeable to tax, that is, the basic exemption limit. A person whose tax is nil only because of a rebate can fail it. The threshold was ₹5,000 when the deduction began on 1 April 2020; the Finance Bill, 2025 memorandum proposed ₹10,000 from 1 April 2025.</p><p><b>No deductions from 1 April 2026.</b> As first enacted, section 93 of the 2025 Act let a holder deduct interest paid on money borrowed to invest, up to 20% of the income. The Finance Act, 2026 replaced the sub-section before it ever applied to the tax year 2026-27: no deduction is allowed against dividends or income from mutual fund units. Take the ₹11,000 payout and an assumed interest cost of ₹3,000. Under the earlier text the deduction would have been capped at ₹2,200, leaving ₹8,800 taxable and, at an assumed 30%, tax of ₹2,640. Now the full ₹11,000 is taxable and the tax is ₹3,300, which is ₹660 more. The Bill's memorandum says the change applies \"for tax year 2025-26 onwards\", which does not fit its own start date; the Act's date of 1 April 2026 is the one used here.</p><p><b>Loss rules around the record date.</b> Section 175(8) deals with what is known as dividend stripping: purchasing units shortly before a record date, taking the payout, and selling at the lower NAV to book a loss. The loss is ignored, up to the income received, when three conditions hold together. The units were bought within three months before the record date, they were sold within nine months after it, and the income is exempt. Since 1 April 2020 IDCW has not been exempt in the holder's hands. On the section's own words, then, the rule bites only for a holder whose IDCW income is exempt, and not where it is taxed. FinLit has not checked whether other provisions could apply to such a pair of trades. For shares the after-window is three months.</p><p>Section 175(9), on free bonus units, has no exemption condition. If units are bought within three months before the record date, bonus units arrive free, and the original units are sold within nine months while the bonus units are kept, the loss is ignored and becomes the cost of the bonus units. The company-share version of a bonus is in <a href=\"/learn/knowledge/ipo-and-capital-raising/bonus-issues-and-stock-splits\">Bonus Issues and Stock Splits</a>.</p><p>Tax on redeeming units, in either option, is a separate subject with its own holding periods and rates. It is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>, and beside other assets in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">Taxing Your Investments</a>. FinLit found no provision that spells out the cost and holding period of units allotted on IDCW reinvestment; what the texts show is that they are allotted at a NAV without the payout and bear stamp duty like a purchase.</p><h3>What is coming</h3><p>Four dated changes touch this subject, and none is in effect yet. SEBI's Common Advertisement Code of 18 December 2026 applies from 8 April 2027, the day the regulations' own advertisement code, the Fifth Schedule, is dropped. Chapter 14 of the Master Circular stays, with its rule that an IDCW advertisement must warn of the NAV fall right below the payout figure. Two concern the main alternative to IDCW. SEBI's circular of 17 July 2026 tells the depositories to make standing withdrawal instructions possible for units held in demat form. The circular is in force, but the facility is not there yet: unit-based instructions are due by 31 January 2027 and amount-based ones by 30 April 2027. The depositories were also to publish a joint framework by 31 October 2026; FinLit has not verified that they did. When the facility arrives, a demat holder of Growth units will be able to arrange a regular withdrawal. Last, from 1 April 2027 a no-deduction declaration may be given electronically to a depository, for units or securities held with it. The Act adds that \"such securities\" must be listed on a recognised stock exchange. It does not say whether that condition also covers mutual fund units, and it leaves the procedure to be prescribed. Units held directly with the fund house fall outside that route.</p><p>One proposal is still at consultation. SEBI's draft circular of 20 May 2026 on third-party payments offers, as one option, a dedicated scheme in which investors could direct a stated part of their IDCW or redemption money to a social cause. Comments closed on 10 June 2026, no date is set, and FinLit found no final circular.</p><p>No change to the IDCW rules themselves appears in the SEBI board releases of 17 December 2025 and 23 March, 19 June, 24 September and 22 December 2026. One disclosure change is known only at second hand. Fund houses' recent documents publish an IDCW track record on their websites under a SEBI letter of 13 May 2026; FinLit did not find the letter's text and does not describe its terms.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States taxes fund payouts and, through a 90% payout test, all but requires them; the United Kingdom taxes a non-paying unit as if it had paid, so there the choice of unit does not change the tax.",
+   "body_html": "<p>The arithmetic is the same everywhere: a fund that pays money out is worth that much less. What differs is the tax design, and it decides whether a non-paying unit has any advantage.</p><h3>United States: payouts are the rule</h3><p>A US mutual fund that is a regulated investment company must pay dividends of at least 90% of its taxable investment income, plus 90% of its net tax-exempt interest, or be taxed as an ordinary company. Funds therefore distribute, and may pay two kinds of money: ordinary dividends, and capital gain distributions, which a holder always reports as long-term gains however short the holding. Most funds let holders reinvest automatically, and dividends used that way are still reported as income. The US names a capital return openly. A \"return of capital\" is not a dividend; it hands back part of the investment and lowers the holder's cost.</p><p>The US also has a loss rule for the period around a payout. The Internal Revenue Service's own example has a share bought for $20 that pays a $2 capital gain distribution and is sold for $17.50. The loss is $2.50. If the share was held for 6 months or less, $2 of it is a long-term loss, to match the long-term gain already received, and only $0.50 is short-term. India's section 175(8) aims at the same pattern by ignoring the loss, but only where the payout was exempt.</p><h3>United Kingdom: the same tax either way</h3><p>UK authorised funds issue income units, which pay the distribution, and accumulation units, which add it to the fund's capital. The second looks like India's Growth option. For tax it is not. The amount credited to capital for accumulation units still counts as a distribution, and the holder is taxed on it as income just as if it had been paid. HM Revenue & Customs gives the aim: tax is not to distort the choice. The holder then adds those notional payouts to the cost of the units, so the same money is not taxed twice on sale. Dividend rates there rose in April 2026 to 10.75% at the ordinary rate and 35.75% at the upper rate, with 39.35% unchanged at the top.</p><p>The UK also puts a figure on the capital inside a payout. In the tax manual's example, a unit bought mid-period for £510 receives £20, of which £10 is income and £10 is \"equalisation\", the buyer's own money returned. The £10 is not taxed as income and is deducted from cost. India's statement of account makes a similar split between income and capital, but this document found no matching relief in Indian tax for the capital part.</p><h3>Funds based elsewhere</h3><p>For offshore reporting funds the UK taxes a holder on a full share of the fund's reportable income even if it was not paid out, called excess reported income. FinLit has not read an official European definition of distributing and accumulating share classes, and gives none.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Can a scheme keep its income inside the unit?</td><td>Yes, Growth option</td><td>Limited by the 90% payout test</td><td>Yes, accumulation units</td></tr><tr><td>Is the holder taxed on income kept inside?</td><td>Not until redemption</td><td>Distributions are taxed whether taken in cash or reinvested</td><td>Yes, as if paid</td></tr><tr><td>Is the capital part of a payout relieved?</td><td>No relief found in the texts read</td><td>Return of capital lowers cost</td><td>Equalisation lowers cost</td></tr></tbody></table></div><p>India is the one of the three where the option itself changes the timing of tax. That is a feature of its tax law, and not of the funds.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Six dated cases, from a 2010 rule on reserves to December 2026 NAVs, show one pattern: the payout leaves the NAV, and the rules keep being rewritten to say so.",
+   "body_html": "<h3>1. Five payouts, one return: Franklin India Dividend Yield Fund, September 2024 to December 2026</h3><p>What happened: the Regular Plan's IDCW option declared five payouts, ₹5.35 a unit in all. Over the same period markets took the scheme down. The Growth NAV went from ₹146.7017 on 20 September 2024 to ₹132.8690 on 23 December 2026.</p><p>FinLit followed an assumed ₹1,00,000 placed in the IDCW option at ₹29.9617 on 20 September 2024, which gives 3,337.59 units. Each payout is put back at the next NAV, before tax and stamp duty.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Record date</th><th>Payout per unit</th><th>Growth option's move to the next NAV date</th><th>Cash paid</th><th>Next NAV</th><th>Units added</th><th>Units held</th></tr></thead><tbody><tr><td>23 September 2024</td><td>₹1.25</td><td>0.57% up</td><td>₹4,171.99</td><td>₹29.1323</td><td>143.21</td><td>3,480.80</td></tr><tr><td>21 March 2025</td><td>₹0.90</td><td>1.09% up</td><td>₹3,132.72</td><td>₹25.2960</td><td>123.84</td><td>3,604.65</td></tr><tr><td>19 September 2025</td><td>₹1.00</td><td>0.46% down</td><td>₹3,604.65</td><td>₹25.0763</td><td>143.75</td><td>3,748.39</td></tr><tr><td>13 March 2026</td><td>₹1.10</td><td>0.15% down</td><td>₹4,123.23</td><td>₹22.9504</td><td>179.66</td><td>3,928.05</td></tr><tr><td>25 September 2026</td><td>₹1.10</td><td>1.17% down</td><td>₹4,320.86</td><td>₹21.8212</td><td>198.01</td><td>4,126.06</td></tr></tbody></table></div><p>At the NAV of ₹21.9508 on 23 December 2026 the units are worth ₹90,570, a loss of 9.43%. The same ₹1,00,000 in the Growth option gives 681.66 units worth ₹90,571, a loss of 9.43%. Why: both options own the same portfolio, and a payout put back at the lower NAV restores what it removed.</p><p>Two wrong readings are possible. The IDCW NAV alone fell 26.74%, which overstates the loss because it ignores the cash. And a holder who kept the cash has ₹17,856 of payouts plus units worth ₹73,263, together ₹91,119, which is ₹548 more than Growth. That is no bonus either. The cash was out of the market while the NAV fell further. In a rising market the same habit leaves the holder behind.</p><p>What changed after: the ₹1.10 of September 2026 was 4.74% of the NAV, a higher rate than the ₹1.25 of September 2024 was of a NAV of ₹30.209. The rupee payout looked steady while the base it came from shrank.</p><h3>2. Ten years of payouts: two hybrid schemes, December 2016 to December 2026</h3><p>What happened: two Franklin Templeton hybrid schemes paid IDCW through the decade on different calendars. The conservative scheme's monthly option paid every month, 12 times in each calendar year from 2017 to 2026. The aggressive scheme's option paid once a year from 2017 to 2025, with the NAV step between 20 May and 1 June each year except 2018, when it came in March, and has paid monthly since May 2026. FinLit read these dates from the steps in AMFI's daily NAVs, using Formula 1. The table sets each option's NAV on 23 December 2016 against 23 December 2026, for the Regular Plans. <a href=\"/learn/knowledge/mutual-funds/hybrid-mutual-funds\">Hybrid Mutual Funds</a> explains the scheme types.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme and option</th><th>NAV, December 2016</th><th>NAV, December 2026</th><th>Change</th><th>A year</th></tr></thead><tbody><tr><td>Aggressive Hybrid, Growth</td><td>₹95.4379</td><td>₹272.7558</td><td>185.79% up</td><td>11.07%</td></tr><tr><td>Aggressive Hybrid, IDCW</td><td>₹20.9729</td><td>₹27.8635</td><td>32.85% up</td><td>2.88%</td></tr><tr><td>Conservative Hybrid, Growth</td><td>₹48.2822</td><td>₹94.4689</td><td>95.66% up</td><td>6.94%</td></tr><tr><td>Conservative Hybrid, Monthly IDCW</td><td>₹13.9199</td><td>₹12.4698</td><td>10.42% down</td><td>1.09% down</td></tr></tbody></table></div><p>Why: each payout leaves the IDCW NAV and stays in the Growth NAV. In the first scheme's opening five years, to 23 December 2021, Growth rose 82.02% and the IDCW NAV 22.90%. In the next five the figures were 57.01% and 8.10%. The conservative scheme's IDCW units are each worth less than ten years ago, after a decade in which the Growth NAV nearly doubled. What was paid out along the way is not in that NAV.</p><p>The IDCW rows are not returns, for the reason given in the metrics section. The steps add up to about ₹18.6 a unit for the aggressive scheme and ₹10.3 a unit for the conservative one over the ten years. These are FinLit's sums of NAV steps, not the fund house's list. For the conservative scheme the cash paid out comes to about three-quarters of the NAV it started from.</p><p>What changed after: the aggressive scheme moved to monthly payouts in May 2026, after ₹2.50 in one payout in May 2025. The factsheet of 30 October 2026 lists the aggressive scheme's last five as ₹0.17, ₹0.18, ₹0.18, ₹0.18 and ₹0.17, for record dates from 19 June to 27 October 2026. The first was 0.60% of that day's NAV of ₹28.2889. The factsheet rounds to two decimals; the notice for July shows ₹0.175.</p><h3>3. The tax moves from the fund to the holder (1 April 2020)</h3><p>What happened: until March 2020 the fund paid a tax on the income it distributed, and the holder received the rest tax-free. The Finance Act, 2020 limited that tax to income distributed up to 31 March 2020 and ended the holder's exemption for income received from 1 April 2020.</p><p>Why: the levy had grown in steps. The 2011 memorandum left equity-oriented funds outside it. The 2013 memorandum proposed raising the rate for individuals from 12.5% to 25% for other funds, from 1 June 2013. The 2014 one proposed charging it on a grossed-up amount from 1 October 2014. The 2018 one proposed 10% on equity-oriented funds from 1 April 2018, to level the field between growth and dividend paying funds. The 2020 memorandum then called a flat levy \"iniquitous and regressive\", because everyone bore the same rate whatever their own rate was.</p><p>What changed after: IDCW became income taxed at each holder's rate, with 10% deducted above ₹5,000 a year at first and above ₹10,000 now. By arithmetic, a holder whose own rate is below the old levy came out ahead, and one whose rate is above it came out behind.</p><h3>4. Dividend becomes IDCW (1 April 2021)</h3><p>What happened: SEBI's circular of 5 October 2020 gave every scheme until 1 April 2021 to rename its dividend options, state in its documents that capital can be paid out, and split income from capital in the account statement.</p><p>Why: SEBI said investors needed to be told clearly that part of a payout could be their own capital. Its FAQ adds the confusion with stock dividends and with a guaranteed bonus.</p><p>What changed after: the names in every scheme document changed, but the mechanics did not. The circular said the renaming was not a change in a scheme's fundamental attributes. The 2026 Master Circular carries the same three names and the same disclosures forward.</p><h3>5. Payouts limited to realised gains (15 March 2010)</h3><p>What happened: SEBI's circular of 15 March 2010 barred the use of the unit premium reserve for dividends. That reserve holds the part of a unit's sale price that is not backed by realised gains.</p><p>Why: a unit sold above face value brings in money that stands partly for gains still on paper. If that money could be paid out, a scheme could hand new investors' subscriptions to holders as if they were profit.</p><p>What changed after: the bar is now para 12.6 of the 2026 Master Circular, and the 2026 regulations separately say that unrealised gain cannot be distributed. FinLit read the rule in the Master Circular; the 2010 circular itself was not found as a page.</p><h3>6. A penalty over who decides (23 December 2019)</h3><p>What happened: SEBI's adjudicating officer found that ICICI Prudential's trustee company had delegated to the asset management company the power to declare dividends and fix record dates, with effect from 1 November 2015.</p><p>Why: the rule then in force left the decision to the trustees, who stand for the unitholders. The officer held that handing over the trustees' obligations could not be treated as a technical and venial breach. This finding carried ₹1,00,000 on the trustee company and ₹1,00,000 on the asset management company, within a total penalty of ₹5,00,000.</p><p>What changed after: the fund house had told SEBI on 25 July 2018 that the power was back with the trustee company alone. SEBI's circular of 4 March 2021 then allowed delegation, for payouts up to monthly frequency, with the policy, the chief executive's responsibility and the ratification described above.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For an investor taxed at an assumed 30%, an ₹11,000 payout leaves ₹7,700 and a NAV lower by ₹1.10 a unit; across the industry, FinLit's sum of AMFI's figures puts 2.1% of average assets in IDCW options.",
+   "body_html": "<h3>For a holder who does not need the cash</h3><p>Each payout breaks the compounding. Money that would have stayed invested is taxed on the way out, and what is reinvested is smaller. In the ₹11,000 example, TDS leaves ₹9,900 to reinvest, which adds 453.66 units at ₹21.8212. The full amount would have added 504.07. The rest of the tax has to be found from other money. Stamp duty is small beside this: ₹0.55 on ₹11,000.</p><h3>For a holder who needs a cash flow</h3><p>Payout gives cash without a request, but not on terms the holder sets. The trustees choose the amount and can choose nothing. One scheme document says there is no assurance as to the rate, nor that IDCW will be paid regularly. The whole amount counts as income.</p><p>The same cash can be raised from Growth units. Assume 1,700 units bought at ₹100 and now at ₹132.0841. Taking ₹11,000 means redeeming 83.28 units, whose cost was ₹8,328. Only the gain of ₹2,672 enters the tax computation, against the full ₹11,000 under IDCW. Whether the final tax is lower depends on the holder's slab, the holding period and the scheme type. The withdrawal also reduces the holding, exactly as a payout does. A redemption can also carry an exit load (<a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>); a payout is not a redemption. <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a> carries the comparison further, including how long a holding lasts.</p><p>Three things thus separate the two routes to cash: who sets the amount and the date, how much of the money is taxed, and whether units are redeemed. Where the holder's tax on the income is nil, the tax difference on the payout disappears and the other two remain.</p><h3>Buying just before a record date</h3><p>Take an assumed ₹1,00,000 at the record-date NAV of ₹23.1933, or 4,311.59 units, leaving stamp duty aside. The next NAV date leaves units worth ₹94,084 and a payout of ₹4,743, ₹98,827 together. The same sum in Growth is worth ₹98,827. The market fell; the payout made no difference. The IDCW holder, though, now has ₹4,743 of taxable income within days of investing, and at an assumed 30% owes ₹1,423 on money that was partly the original investment.</p><h3>For the scheme and the market</h3><p>A payout takes cash out of the portfolio and reduces the scheme's assets. If the cash is not at hand the scheme sells holdings, or borrows: the regulations allow borrowing to pay IDCW, up to 20% of the scheme's net assets and for up to six months. Borrowing within the day to meet such payouts is allowed separately, on conditions in SEBI's circular of 10 July 2026, in effect from 1 September 2026. It has to be repaid by the end of the day, or be converted to overnight borrowing within the 20% and six-month limits. The cost of the borrowing within the day falls on the fund house.</p><p>AMFI lists average assets each quarter for every scheme, plan and option by name, without a total by option. FinLit added up the 8,583 rows for July to September 2026, sorted by the words in each name. This is FinLit's sum of AMFI's figures, not a figure AMFI prints.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Rows named as</th><th>Rows</th><th>Average assets, July to September 2026</th><th>Share</th></tr></thead><tbody><tr><td>IDCW (also dividend, income distribution, payout, reinvestment)</td><td>4,440</td><td>₹1.85 lakh crore</td><td>2.1%</td></tr><tr><td>Growth (also Cumulative, or Gr)</td><td>3,656</td><td>₹73.67 lakh crore</td><td>84.5%</td></tr><tr><td>Neither</td><td>487</td><td>₹11.69 lakh crore</td><td>13.4%</td></tr><tr><td>All rows, as AMFI totals them</td><td>8,583</td><td>₹87.22 lakh crore</td><td>100%</td></tr></tbody></table></div><p>Of the rows named neither way, 319 are exchange-traded funds with ₹11.07 lakh crore. Another 54 are plans for unclaimed money, and 114 are index, retirement, children's, bonus and similar plans whose names state no option, with ₹0.61 lakh crore. Some of those may pay IDCW, so the IDCW share is a close estimate and not an exact count. Domestic funds of funds are left out of the totals, as AMFI does, to avoid counting money twice. By number of rows IDCW is the larger group; by money it is small. FinLit found no official figure for the total IDCW paid in a year.</p><p>Unclaimed dividends lying with mutual funds were ₹2,689 crore at 31 March 2026, up 15.7% from ₹2,324 crore a year before.</p><p>One SEBI rule names the option for people inside the industry. Where part of a designated fund employee's pay must be invested in the fund house's schemes, it goes into the Growth option, and into IDCW reinvestment only where Growth is not on offer.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The commonest error is reading a payout as income on top of the NAV: a 4.74% payout rate in September 2026 came from a scheme whose Growth option had lost 9.43% in just over two years.",
+   "body_html": "<ul><li><b>Mistaking a payout for a yield.</b> Bank interest leaves the deposit whole. An IDCW does not. The rate is a measure of money handed back, and it can be high in a falling scheme.</li><li><b>Reading the NAV on the wrong date.</b> In some schemes the record-date NAV still carries the payout; in others it has already left. A comparison that stops a day early shows no drop, and one that spans the drop mixes the market with the payout. The Growth option's NAV on the same two dates is the check.</li><li><b>Using the IDCW NAV as a return.</b> A chart of an IDCW NAV steps down at every payout. In the conservative hybrid case it shows a loss of 10.42% over ten years while the Growth option gained 95.66%.</li><li><b>Capital erosion.</b> When payouts exceed what the scheme earns, the NAV falls below where it began, and each later payout comes from a smaller base. A steady rupee amount can hide this for years.</li><li><b>No promise.</b> The amount, the date and the payout itself depend on realised surplus and on the trustees. A scheme can stop at any time, and a household budget built on past payouts has no claim to the next.</li><li><b>Tax without a choice of year.</b> The holder does not pick when the income arises. A large payout may land in a year of high income. In February 2026 one tax saver scheme's Direct Plan paid ₹27.931 a unit, 6.04% of its NAV, in one stroke. That scheme type also has a lock-in, covered in <a href=\"/learn/knowledge/mutual-funds/elss-funds\">ELSS Funds</a>, and the payout reaches locked-in holders as well.</li><li><b>Reinvestment does not avoid the tax.</b> No cash arrives, yet the income is taxed. Above the threshold, TDS shrinks the amount that is reinvested.</li><li><b>Relying on a loss after a payout.</b> The rule that ignores such a loss is written for exempt income. How an assessing officer would view a pair of trades made only to create a loss is outside this document.</li><li><b>Choosing by accident.</b> A folio can hold one IDCW form at a time in some fund houses, and the latest instruction can change every unit. A small payout may be reinvested although cash was asked for.</li><li><b>Changing the option later.</b> TRUST Mutual Fund charges no exit load for moving between Growth and IDCW within a scheme. Stamp duty applies to the units switched into. The tax effect of such a switch was not verified for this document; <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is its place.</li></ul><h3>Limits of the evidence here</h3><p>The payout tests cover a few schemes from two fund houses, picked because their notices and NAV files could be read together. They prove the arithmetic, which holds for any scheme. They say nothing about how often schemes pay, or how much. The tax examples leave out surcharge and cess, which can apply. The ten-year illustration assumes a level 10% that no market delivers and a full payout every year, which the realised-surplus rule would often prevent.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A payout can be checked with 5 numbers, the notice's rupee amount and the NAVs of both options on either side of the drop; the next dated rule changes fall on 31 January, 1 April, 8 April and 30 April 2027.",
+   "body_html": "<h3>For any one scheme</h3><ul><li><b>The fund house's IDCW notice.</b> It gives the amount per unit, the face value, the record date and a recent NAV. It is on the website within one calendar day of the decision.</li><li><b>AMFI's daily NAVs for both options.</b> The NAVs of Growth and IDCW for the day before, the day of and the day after the record date show when the drop came and are enough to run Formula 1.</li><li><b>The IDCW history in the factsheet.</b> The rupee payouts beside the record-date NAVs show whether the base is shrinking.</li><li><b>The account statement.</b> The split between income distribution and capital distribution, after each payout.</li><li><b>TDS through the year.</b> Payouts from one payer add up towards the ₹10,000 threshold.</li></ul><h3>For the rules</h3><ul><li><b>31 January 2027 and 30 April 2027:</b> the due dates for unit-based and amount-based standing withdrawal instructions on demat units.</li><li><b>1 April 2027:</b> no-deduction declarations through a depository, for units or securities held with it. The Act asks that \"such securities\" be listed and does not say whether that covers units.</li><li><b>8 April 2027:</b> the Common Advertisement Code, which will add to the present IDCW advertisement rules.</li><li><b>The Union Budget,</b> for the TDS threshold, the rate on non-residents and the bar on deductions. The threshold and the deduction rule have both changed since 2025.</li><li><b>SEBI's board releases, circulars and consultation papers,</b> for any change to Chapter 12 of the Master Circular, for a final circular on the third-party payment proposal of 20 May 2026, and for the text of the letter of 13 May 2026 on the IDCW track record.</li><li><b>SEBI's annual report,</b> for unclaimed dividends with mutual funds, ₹2,689 crore at the last count.</li></ul><p>Live NAVs, returns and scheme data are on FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tools</a> page, and scheme types on the <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> page.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "₹1,00,000 in either option of the dividend yield scheme in September 2024 was worth about ₹90,571 in December 2026 once payouts were put back; the answers below cover the points readers trip on.",
+   "body_html": "<details class=\"kd-dd\"><summary>Is an IDCW extra income on top of the NAV?</summary><div><p>No. It is part of the NAV, moved from the unit to the bank account. On 25 September 2026 a payout of ₹1.10 took an IDCW NAV of ₹23.1933 to ₹21.8212, with the market's own fall of 1.17% making up the rest. The holder's wealth was the same before and after the payout, until tax.</p></div></details><details class=\"kd-dd\"><summary>Why does the Growth NAV stand so much higher than the IDCW NAV of the same scheme?</summary><div><p>Because nothing has ever been paid out of it. On 23 December 2026 the dividend yield scheme's Growth NAV was ₹132.8690 and its IDCW NAV ₹21.9508, on one and the same portfolio. The distance is the sum of past payouts and what that money went on to earn or lose inside the Growth option. A lower NAV does not make the IDCW units cheaper.</p></div></details><details class=\"kd-dd\"><summary>On which day does the NAV drop after an IDCW?</summary><div><p>It depends on the scheme. In the equity and hybrid payouts checked here it was the next NAV date: ₹23.1933 on Friday 25 September 2026, the record date, and ₹21.8212 on Monday 28 September. In Axis Liquid Fund's monthly option it was the record date itself: ₹1,006.9053 on 24 November 2026 and ₹1,001.2778 on 25 November. The Growth option's NAVs on the same dates show the market's share of the change.</p></div></details><details class=\"kd-dd\"><summary>How soon is the money paid, and what if it is late?</summary><div><p>Within 7 working days of the record date. After that the fund house owes interest at 15% a year for the period of delay, from its own funds. On ₹11,000 paid 20 days after the record date that is ₹90.41 if the days are counted from the record date, as one November 2026 scheme document does. The present SEBI text does not name the starting day.</p></div></details><details class=\"kd-dd\"><summary>How is an IDCW taxed?</summary><div><p>As the holder's income of the year, at the holder's own slab rate, whether it is paid or reinvested. No expense can be set against it from 1 April 2026. At an assumed slab of 30%, ₹11,000 leaves ₹7,700 before surcharge and cess.</p></div></details><details class=\"kd-dd\"><summary>When is TDS deducted from an IDCW?</summary><div><p>For a resident, 10% on the entire amount once the year's income from the payer's units passes ₹10,000. For a non-resident, 20% plus surcharge and cess, or a lower treaty rate, with no threshold shown. A resident individual with nil estimated tax can give a declaration to avoid it; below the age of 60, the income covered must also be within the basic exemption limit. TDS is a collection in advance and not the final tax.</p></div></details><details class=\"kd-dd\"><summary>Does the reinvestment form give the same result as Growth?</summary><div><p>Before tax and stamp duty, yes: 9.43% and 9.43% down in the five-payout case. After tax, no. Each reinvested payout is taxed in its year, so less goes back in. With an assumed 10% a year and tax at 30%, ₹1,00,000 reaches ₹1,96,715 in 10 years under reinvestment, against ₹2,59,374 in Growth before tax on redemption.</p></div></details><details class=\"kd-dd\"><summary>Can a scheme pay an IDCW in a year when its value fell?</summary><div><p>Yes. The test is realised surplus, including amounts carried forward, and not that year's return. The dividend yield scheme paid ₹1.10 in March 2026 and again in September 2026 while its Growth NAV stood below its level of September 2024.</p></div></details><details class=\"kd-dd\"><summary>Does buying units just before the record date bring a gain?</summary><div><p>No. The payout is balanced by the lower NAV, and it creates taxable income at once. On an assumed ₹1,00,000, the September 2026 payout gave ₹4,743 of cash, a holding of ₹94,084, and tax of ₹1,423 at an assumed 30%.</p></div></details><details class=\"kd-dd\"><summary>Is a withdrawal plan from Growth units the same as an IDCW?</summary><div><p>Both turn part of a holding into cash. In a withdrawal plan the investor sets the amount and the dates, units are redeemed, and tax looks at the gain in them. In an IDCW the trustees decide, the unit count stays, and the whole payout is income. <a href=\"/learn/knowledge/mutual-funds/swp-and-stp\">SWP and STP</a> explains the plan in full.</p></div></details><details class=\"kd-dd\"><summary>Which option applies when the form is left blank?</summary><div><p>Growth, in all five documents read for this page. Within IDCW the default differs: reinvestment in one scheme, annual payout in another, daily reinvestment in a third. The scheme information document states it.</p></div></details><h3>Glossary</h3><ul><li><b>Growth option:</b> the form of a scheme that pays nothing out and keeps every gain in the NAV.</li><li><b>IDCW:</b> Income Distribution cum Capital Withdrawal, the name since April 2021 for the former dividend option.</li><li><b>Payout, reinvestment, transfer:</b> the three forms of IDCW: cash, more units of the same option, or units of another scheme.</li><li><b>Record date:</b> the day whose register of holders decides who receives a payout.</li><li><b>Distributable surplus:</b> realised profit and income, net of losses and expenses, from which a payout may be made.</li><li><b>Equalisation reserve:</b> the part of a unit's sale price that stands for gains already realised; it may be paid out.</li><li><b>Unit premium reserve:</b> the part of the sale price that does not stand for realised gains; it may not be paid out.</li><li><b>Payout rate:</b> a payout per unit divided by the last NAV that includes it; a measure of money returned.</li><li><b>Statutory levy:</b> any tax or charge the fund must take off with a payout; notices mention it \"if applicable\".</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "FinLit built this document on 24 December 2026 from SEBI circulars and regulations, tax Acts and budget memoranda, fund house notices and scheme documents, AMFI's NAV files, and US and UK tax authority pages.",
+   "body_html": "<p>Every rule, NAV, payout and rate comes from a primary source read on 24 December 2026. Payout amounts and record dates are from the fund houses' own notices and factsheet; NAVs are from AMFI's NAV history files, by scheme code. The files print no release date and are dated by the last NAV in them. Each worked example was computed in code by FinLit. Holdings, slab rates, the 10% yearly return, the interest cost and the late payment are assumptions chosen for the examples, and are labelled so. Schemes are named because their data could be checked, not as a view on them.</p><p>The Income-tax Act, 2025 was read as passed by Parliament, with the Finance Act, 2026 read separately; no official consolidated text was read. Budget memoranda describe proposals and print only their year. SEBI's annual report chapter is dated by its data date, 31 March 2026, because it prints no release date.</p><p>Not covered, and why. AMFI prints no total by option, so the split of industry assets is FinLit's own sum by the words in each row's name, for July to September 2026; 487 of the 8,583 rows name neither option. No official figure was found for the total IDCW paid in a year. The text of SEBI's letter of 13 May 2026 was not found. The 2006 and 2010 circulars were read only through the 2026 Master Circular, and the 2022 circular prints no start date, so the first effective dates of those rules are not verified. The ten-year payout dates and totals of the two hybrid schemes are read from steps in AMFI's daily NAVs, not from the fund house's own list. Surcharge and cess are left out of the tax examples. The stamp duty rate is from the Finance Act, 2019; its start date of 1 July 2020 comes from a fund house's Statement of Additional Information, because the notification was not read. The Finance Acts of 2020, 2023 and 2026 do not change that rate; those of the years between were not checked for it. No US securities regulator page could be opened, so the US section rests on the Internal Revenue Service alone.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/194, Review of Dividend option(s)/Plan(s) in case of Mutual Fund Schemes",
+   "section": "paras 1-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1601906688276.pdf",
+   "published": "2020-10-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026",
+   "section": "Chapter 12 (IDCW distribution procedure); paras 7.14.7, 14.1, 15.4, 15.5; timelines table",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended upto October 10, 2026)",
+   "section": "Regs 1, 34, 42, 43, 45, 46; Eighth Schedule (accounting policies)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/024, Circular on Mutual Funds",
+   "section": "paras 7.1, 13 and D",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1614862755176.pdf",
+   "published": "2021-03-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "FAQs for Mutual Fund Investors (not a legal document)",
+   "section": "Q32, Q33, Q40; contents updated as on August 31, 2024, as printed",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+   "published": "2024-08-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Policy related Letters/Emails issued by SEBI as on March 20, 2026 (compilation)",
+   "section": "SID observations, item 31",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "Adjudication Order ORDER/SS/SK/2019-20/6206-6207 in the matter of ICICI Prudential Mutual Fund",
+   "section": "paras 1-4, 20-22, 28-29",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2019/1577181091876.pdf",
+   "published": "2019-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 5",
+   "section": "item J and Table 5.13; data as on March 31, 2026, as printed; no release date printed",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf",
+   "published": "2026-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026, standing instructions for SWP/STP for units held in demat form",
+   "section": "paras 1-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784285542603.pdf",
+   "published": "2026-07-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Circular: Common Advertisement Code for Specified SEBI Regulated Entities",
+   "section": "paras 1-2, 13, 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "Parliament of India",
+   "document": "Income-tax Act, 2025 (Act 30 of 2025), text as passed by both Houses, assented 21 Aug 2025",
+   "section": "sections 1, 76, 92, 93, 175, 196-198, 202, 207, 393; Schedule VII",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "Ministry of Law and Justice (Gazette of India)",
+   "document": "Finance Act, 2026 (No. 4 of 2026)",
+   "section": "sections 1, 44, 84(c)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "Ministry of Law and Justice (Gazette of India)",
+   "document": "Finance Act, 2020 (No. 12 of 2020)",
+   "section": "sections 1, 7, 30, 60, 80",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/eddc3da0-64f6-425f-93a2-125ccb21cfb7/content",
+   "published": "2020-03-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum explaining the provisions in the Finance Bill, 2020 (Direct Taxes)",
+   "section": "Removing Dividend Distribution Tax, pp 27-28",
+   "url": "https://www.indiabudget.gov.in/budget2020-21/doc/memo.pdf",
+   "published": "2020",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance Bill, 2018",
+   "section": "Dividend distribution tax on dividend payouts to unit holders in an equity oriented fund",
+   "url": "https://www.indiabudget.gov.in/budget2018-2019/ub2018-19/memo/memo.pdf",
+   "published": "2018",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance Bill, 2013",
+   "section": "Rationalisation of tax on distributed income by the Mutual Funds",
+   "url": "https://www.indiabudget.gov.in/budget2013-2014/ub2013-14/mem/mem1.pdf",
+   "published": "2013",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance (No. 2) Bill, 2014",
+   "section": "Grossing up for section 115-O and 115R",
+   "url": "https://www.indiabudget.gov.in/budget2014-2015/ub2014-15/mem/mem1.pdf",
+   "published": "2014",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance Bill, 2011",
+   "section": "Rationalisation of Tax on Income distributed to unit holders",
+   "url": "https://www.indiabudget.gov.in/budget2011-2012/ub2011-12/mem/mem1.pdf",
+   "published": "2011",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance Bill, 2025",
+   "section": "Section 194K - Income in respect of units; clause 61",
+   "url": "https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf",
+   "published": "2025",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "Ministry of Finance",
+   "document": "Memorandum, Finance Bill, 2026",
+   "section": "Non-allowability of interest as a deduction against dividend income; declaration to a depository",
+   "url": "https://www.indiabudget.gov.in/doc/memo.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "TRUST Mutual Fund (hosted by AMFI)",
+   "document": "Statement of Additional Information dated December 10, 2026",
+   "section": "IDCW Transfer Facility; Plans and Options; Tax",
+   "url": "https://portal.amfiindia.com/spages/sai72.pdf",
+   "published": "2026-12-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "Mahindra Manulife Mutual Fund (hosted by AMFI)",
+   "document": "SID, Mahindra Manulife Mid Cap Fund, dated November 19, 2026",
+   "section": "Section I item X; IDCW Policy; IDCW payment; Unclaimed amounts",
+   "url": "https://portal.amfiindia.com/spages/10984.pdf",
+   "published": "2026-11-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "Axis Mutual Fund (hosted by AMFI)",
+   "document": "SID, Axis Liquid Fund, dated November 27, 2026",
+   "section": "Section I item X; Dematerialization",
+   "url": "https://portal.amfiindia.com/spages/4406.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "UTI Mutual Fund (hosted by AMFI)",
+   "document": "SID, UTI Short Term Fund, dated 16th November 2026",
+   "section": "Section I item X; IDCW policy; option descriptions",
+   "url": "https://portal.amfiindia.com/spages/2772.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "Carnelian Mutual Fund (hosted by AMFI)",
+   "document": "SID, Carnelian Liquid Fund, dated November 30, 2026",
+   "section": "Section I plans and options",
+   "url": "https://portal.amfiindia.com/spages/14589.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "quant Mutual Fund (hosted by AMFI)",
+   "document": "SID, quant Diversified Equity All Cap Active FOF, dated December 01, 2026",
+   "section": "Disclosure w.r.t. distribution of IDCW",
+   "url": "https://portal.amfiindia.com/spages/14649.pdf",
+   "published": "2026-12-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "IDCW notice, record date July 24, 2026",
+   "section": "table and notes",
+   "url": "https://www.franklintempletonindia.com/download/en-in/latest-updates/586bd1dd-3fa9-4a58-af8b-09baeec0152c/IDCW-JULY-21072026_lu.pdf",
+   "published": "2026-07-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "IDCW notice, record date September 25, 2026",
+   "section": "table and notes",
+   "url": "https://www.franklintempletonindia.com/download/en-in/latest-updates/3da4dbc9-6fce-41be-ac86-2d8eb2a6118d/IDCW-FIDYF-FIBAF-22092026_lu.pdf",
+   "published": "2026-09-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s30",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Factsheet as on October 30, 2026",
+   "section": "IDCW History pages",
+   "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/156ab331-0352-408b-80e6-6bdde7b3c297/Factsheet-as-on-October-30-2026_web.pdf",
+   "published": "2026-10-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s31",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Notice: Record Date for Distribution, February 20, 2026",
+   "section": "table and notes",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/addendums/2026/170226-record-date-for-distribution-in-few-schemes-of-abslmf.pdf",
+   "published": "2026-02-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s32",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 20-Jul-2026 to 31-Jul-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=20-Jul-2026&todt=31-Jul-2026",
+   "published": "2026-07-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s33",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 18-Sep-2026 to 02-Oct-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=18-Sep-2026&todt=02-Oct-2026",
+   "published": "2026-10-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s34",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 3, 13-Feb-2026 to 27-Feb-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=3&tp=1&frmdt=13-Feb-2026&todt=27-Feb-2026",
+   "published": "2026-02-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s35",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 20-Sep-2024 to 26-Sep-2024",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=20-Sep-2024&todt=26-Sep-2024",
+   "published": "2024-09-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s36",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 19-Mar-2025 to 26-Mar-2025",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=19-Mar-2025&todt=26-Mar-2025",
+   "published": "2025-03-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s37",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 17-Sep-2025 to 24-Sep-2025",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=17-Sep-2025&todt=24-Sep-2025",
+   "published": "2025-09-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s38",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 12-Mar-2026 to 18-Mar-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=12-Mar-2026&todt=18-Mar-2026",
+   "published": "2026-03-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s39",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 21-Dec-2026 to 24-Dec-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=21-Dec-2026&todt=24-Dec-2026",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s40",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 20-Dec-2021 to 24-Dec-2021",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=20-Dec-2021&todt=24-Dec-2021",
+   "published": "2021-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s41",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 27, 16-Dec-2016 to 23-Dec-2016",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=16-Dec-2016&todt=23-Dec-2016",
+   "published": "2016-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s42",
+   "publisher": "AMFI",
+   "document": "Monthly note, November 2026",
+   "section": "Chief Executive's message, p 18; month as printed",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s43",
+   "publisher": "US Internal Revenue Service",
+   "document": "Topic no. 404, Dividends and other corporate distributions",
+   "section": "page last reviewed date",
+   "url": "https://www.irs.gov/taxtopics/tc404",
+   "published": "2026-12-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s44",
+   "publisher": "US Internal Revenue Service",
+   "document": "Publication 550 (2025), Investment Income and Expenses",
+   "section": "dividends; reinvestment; loss on fund stock held 6 months or less",
+   "url": "https://www.irs.gov/publications/p550",
+   "published": "2026-04-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s45",
+   "publisher": "US Internal Revenue Service",
+   "document": "Instructions for Form 1120-RIC (2025)",
+   "section": "Distribution requirements",
+   "url": "https://www.irs.gov/instructions/i1120ric",
+   "published": "2026-04-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s46",
+   "publisher": "UK HM Revenue & Customs",
+   "document": "Investment Funds Manual IFM02220, distributions and unit classes",
+   "section": "manual published 5 July 2019, updated 1 October 2026",
+   "url": "https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm02220",
+   "published": "2026-10-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s47",
+   "publisher": "UK HM Revenue & Customs",
+   "document": "Investment Funds Manual IFM02230, equalisation",
+   "section": "manual updated 1 October 2026",
+   "url": "https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm02230",
+   "published": "2026-10-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s48",
+   "publisher": "UK HM Revenue & Customs",
+   "document": "Investment Funds Manual IFM03120, accumulation units",
+   "section": "manual updated 1 October 2026",
+   "url": "https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm03120",
+   "published": "2026-10-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s49",
+   "publisher": "UK HM Revenue & Customs",
+   "document": "HS284 Shares and Capital Gains Tax (2026)",
+   "section": "section 6, Accumulation units",
+   "url": "https://www.gov.uk/government/publications/shares-and-capital-gains-tax-hs284-self-assessment-helpsheet/hs284-shares-and-capital-gains-tax-2026",
+   "published": "2026-04-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s50",
+   "publisher": "UK HM Revenue & Customs",
+   "document": "HS265 Offshore funds",
+   "section": "reporting funds, excess reported income",
+   "url": "https://www.gov.uk/government/publications/offshore-funds-self-assessment-helpsheet-hs265/hs265-offshore-funds",
+   "published": "2026-04-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s51",
+   "publisher": "UK HM Treasury",
+   "document": "Changes to tax rates for property, savings & dividend income",
+   "section": "section 1",
+   "url": "https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-dividend-income/changes-to-tax-rates-for-property-savings-dividend-income",
+   "published": "2025-11-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s53",
+   "publisher": "SEBI",
+   "document": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026 (PR 85/2026)",
+   "section": "whole release, searched for IDCW and dividend",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s54",
+   "publisher": "FinLit",
+   "document": "SIP calculator tool guide (the examples' assumed rates, holdings and amounts are FinLit's own choices)",
+   "section": "tool guide",
+   "url": "https://finlitventures.com/learn/tools/sip-calculator",
+   "published": "2026-12-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s55",
+   "publisher": "AMFI",
+   "document": "NAV history report, fund house code 53, 19-Nov-2026 to 02-Dec-2026",
+   "section": "rows by scheme code; dated by the last NAV date in the file; no release date printed",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=53&tp=1&frmdt=19-Nov-2026&todt=02-Dec-2026",
+   "published": "2026-12-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s56",
+   "publisher": "AMFI",
+   "document": "NAV history reports, fund house code 27, every NAV date from 20-Dec-2016 to 24-Dec-2026",
+   "section": "read in runs of up to 85 days by changing the two dates in the address; the address given is the last run; dated by the last NAV date",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=01-Oct-2026&todt=24-Dec-2026",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s57",
+   "publisher": "AMFI",
+   "document": "Average assets under management, scheme-wise, July - September 2026 (data behind the page amfiindia.com/aum-data/average-aum)",
+   "section": "every row and the Grand Total; on 24 Dec 2026 this address returned July - September 2026; it may return another quarter later; dated by that period, no release date printed",
+   "url": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1&MF_ID=0",
+   "published": "2026-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s58",
+   "publisher": "SEBI",
+   "document": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026, Intraday borrowing facility availed by mutual funds",
+   "section": "paras 1-3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783685402131.pdf",
+   "published": "2026-07-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s59",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, Timelines for transfer of dividend and redemption proceeds to unitholders",
+   "section": "para 2(I) and (III)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2022/1669373687117.pdf",
+   "published": "2022-11-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s60",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2026, F. No. SEBI/LAD-NRO/GN/2026/324",
+   "section": "regs 2 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791796434954.pdf",
+   "published": "2026-10-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s61",
+   "publisher": "SEBI",
+   "document": "Draft circular for public comments: Enabling third party payments in Mutual Funds in certain scenarios",
+   "section": "paras 3.3-3.5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1779276447538.pdf",
+   "published": "2026-05-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s62",
+   "publisher": "Ministry of Law and Justice (Gazette of India), copy hosted by the GST Council",
+   "document": "The Finance Act, 2019 (No. 7 of 2019), Part I: Amendments to the Indian Stamp Act, 1899",
+   "section": "sections 11 and 21(v)",
+   "url": "https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_2019.pdf",
+   "published": "2019-02-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s64",
+   "publisher": "Ministry of Law and Justice (Gazette of India)",
+   "document": "Finance Act, 2023 (No. 8 of 2023)",
+   "section": "section 166 (Indian Stamp Act, 1899)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/9a2b3b97-508f-4ad7-a914-f81495020220/content",
+   "published": "2023-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s63",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 27 June 2024",
+   "section": "Appendix, list of rescinded circulars, item 73",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719488538007.pdf",
+   "published": "2024-06-27",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI's 2020 circular said there was a need to clearly communicate to the investor that, under the dividend option of a scheme, a certain portion of his capital (Equalization Reserve) can be distributed as dividend.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "para 3",
+   "as_of": "2020-10-05"
+  },
+  {
+   "id": "f2",
+   "text": "The circular renamed three options: Dividend Payout became 'Payout of Income Distribution cum capital withdrawal option', Dividend Re-investment became 'Reinvestment of Income Distribution cum capital withdrawal option', Dividend Transfer Plan became 'Transfer of Income Distribution cum capital withdrawal plan'.",
+   "value": 3,
+   "unit": "options renamed",
+   "source": "s1",
+   "locator": "para 4.1",
+   "as_of": "2020-10-05"
+  },
+  {
+   "id": "f3",
+   "text": "When units are sold above face value, a portion of the sale price that represents realized gains is credited to an Equalization Reserve Account, which can be used to pay dividend.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "para 2",
+   "as_of": "2020-10-05"
+  },
+  {
+   "id": "f4",
+   "text": "The renaming and disclosure provisions were effective from April 01, 2021, and were not to be treated as a fundamental attribute change.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "paras 5 and 7",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f5",
+   "text": "SEBI's investor FAQ says the change was made to clarify the difference between dividends from stocks and mutual funds and to avoid confusion that the dividend option was a guaranteed bonus.",
+   "value": null,
+   "unit": "",
+   "source": "s5",
+   "locator": "Q32",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f6",
+   "text": "Offer documents must disclose that amounts can be distributed out of investors' capital (Equalization Reserve), which is part of the sale price that represents realized gains; the AMC must also make this disclosure at the time of subscription.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f7",
+   "text": "When distributable surplus is distributed, the Consolidated Account Statement must show a clear segregation between income distribution (appreciation on NAV) and capital distribution (Equalization Reserve).",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "IDCW must be paid within 7 working days from the record date.",
+   "value": 7,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "para 12.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f9",
+   "text": "The AMC must display the IDCW decision, including the record date, on its website within one calendar day of the trustees' decision.",
+   "value": 1,
+   "unit": "calendar day",
+   "source": "s2",
+   "locator": "para 12.5.1(c)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f10",
+   "text": "The record date shall be two working days from the date of publication in at least one English newspaper or in a regional-language newspaper where the head office is situated, whichever is issued earlier.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "para 12.5.1(c)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f11",
+   "text": "The notice must state in bold, font size 10, that pursuant to IDCW distribution the NAV of the scheme would fall to the extent of payout and statutory levy (if applicable).",
+   "value": 10,
+   "unit": "font size",
+   "source": "s2",
+   "locator": "para 12.5.1(e)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "The NAV shall be adjusted to the extent of IDCW distribution and statutory levy, if applicable, at the close of business hours on the record date.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.5.1(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "Before the notice is issued, no trustee, AMC or distributor may issue any communication indicating the probable date of IDCW declaration.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.5.1(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "A public notice is not mandatory for options with a daily up to monthly IDCW frequency if the scheme information document makes the requisite disclosures.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.5.2(a)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f15",
+   "text": "For IDCW up to monthly frequency, trustees may delegate the record date and amount to AMC officials, including the CEO, and must ratify the IDCW actually declared at their immediately following board meeting.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.5.2(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f16",
+   "text": "Unit Premium Reserve, the part of the sale price of units not attributable to realized gains, cannot be used to pay IDCW; it is treated at par with unit capital and left out of distributable surplus.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.6.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f17",
+   "text": "If units are sold below face value, the difference is debited to distributable reserves and IDCW can be declared only when distributable reserves become positive after that debit.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.6.2(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f18",
+   "text": "The Eighth Schedule says unrealised gain arising out of appreciation on investments cannot be distributed, and must be excluded when arriving at distributable income.",
+   "value": null,
+   "unit": "",
+   "source": "s3",
+   "locator": "Eighth Schedule, para (a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f19",
+   "text": "SEBI's format for distributable income shows net income 100 plus undistributed income brought forward 20, less the 15 rise in unrealised appreciation (30 less 15), leaving 105; 80 is distributed, 5 moved to reserve and 20 carried forward (Rs. in lakh).",
+   "value": 105,
+   "unit": "Rs. in lakh (illustration in the regulations)",
+   "source": "s3",
+   "locator": "schedule on contents of the balance sheet, item vi(j)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f20",
+   "text": "An open-ended scheme credits an appropriate part of the proceeds of units sold to an Equalisation Account, which adjusts the distributable surplus without increasing or decreasing the fund's net income.",
+   "value": null,
+   "unit": "",
+   "source": "s3",
+   "locator": "Eighth Schedule, para (i)(1)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f21",
+   "text": "The AMC pays interest at fifteen per cent per annum for the period of delay if IDCW is not transferred in the specified period.",
+   "value": 15,
+   "unit": "% a year",
+   "source": "s3",
+   "locator": "Reg 46(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f22",
+   "text": "The interest for delay is borne by the AMC, and investors must be told the rate and amount paid.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "paras 15.4.1-15.4.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f23",
+   "text": "SEBI's circular of 4 March 2021 clarified that interest on delayed dividend payment is calculated from the record date. The circular is on the list of rescinded circulars (item 73 of the Appendix to the Master Circular of 27 June 2024), and the 2026 Master Circular does not repeat the clarification.",
+   "value": null,
+   "unit": "",
+   "source": "s4",
+   "locator": "para 13.2",
+   "as_of": "2021-03-04"
+  },
+  {
+   "id": "f24",
+   "text": "Physical dispatch of IDCW payments is allowed only in exceptional circumstances, with reasons recorded.",
+   "value": null,
+   "unit": "",
+   "source": "s3",
+   "locator": "Reg 46(4)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f25",
+   "text": "A mutual fund may borrow to pay IDCW to unitholders, up to twenty per cent of the scheme's net assets and for up to six months; regulation 42(2) leaves intraday borrowing outside these limits, on SEBI's conditions.",
+   "value": 20,
+   "unit": "% of net assets",
+   "source": "s3",
+   "locator": "Reg 42(1)-(2)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f26",
+   "text": "An IDCW payout advertisement must show the IDCW in rupees per unit with the face value and the NAV at the time of declaration, and must say immediately below the payout figure that the NAV would fall to the extent of the payout.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "paras 14.1.1 and 14.1.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f27",
+   "text": "The 2010-origin rule on Unit Premium Reserve is footnoted to SEBI circular SEBI/IMD/CIR No 18/198647/2010 dated March 15, 2010.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "Chapter 12, footnote 326",
+   "as_of": "2010-03-15"
+  },
+  {
+   "id": "f28",
+   "text": "Where part of a designated employee's pay must be invested in the AMC's own schemes, it goes to the Growth option; the IDCW reinvestment option is used only where Growth is not available.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 7.14.7(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f29",
+   "text": "Unclaimed IDCW must be moved to an Unclaimed Dividend and Redemption Scheme after 90 calendar days and not beyond 105 calendar days from issue of the instrument.",
+   "value": 90,
+   "unit": "calendar days (upper limit 105)",
+   "source": "s2",
+   "locator": "para 15.5.4(a)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f30",
+   "text": "An investor who claims unclaimed IDCW within 3 years gets the amount plus the income earned on it; after 3 years, income only up to the end of the third year, and later income goes to investor education.",
+   "value": 3,
+   "unit": "years",
+   "source": "s2",
+   "locator": "para 15.5.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f31",
+   "text": "Unclaimed dividend amounts with mutual funds were ₹2,689 crore at March 31, 2026, against ₹2,324 crore a year earlier, an increase of 15.7 per cent.",
+   "value": 2689,
+   "unit": "₹ crore",
+   "source": "s9",
+   "locator": "Table 5.13",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f32",
+   "text": "Unclaimed dividend amounts with mutual funds were ₹2,324 crore at March 31, 2025.",
+   "value": 2324,
+   "unit": "₹ crore",
+   "source": "s9",
+   "locator": "Table 5.13",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f36",
+   "text": "SEBI's draft-document observations restrict automatic reinvestment, where an investor opted for payout, to INR 100.",
+   "value": 100,
+   "unit": "₹",
+   "source": "s6",
+   "locator": "SID observations, item 31",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f37",
+   "text": "The mutual fund industry's assets under management were ₹88.89 lakh crore in November 2026 (all options together; the note gives no Growth/IDCW split).",
+   "value": 88.89,
+   "unit": "₹ lakh crore",
+   "source": "s42",
+   "locator": "p 18",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f38",
+   "text": "Mahindra Manulife Mid Cap Fund offers Growth and IDCW in both its regular and direct plans; the default option is Growth and the default within IDCW is reinvestment.",
+   "value": null,
+   "unit": "",
+   "source": "s23",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f39",
+   "text": "Unitholders of the same scheme can hold only one IDCW sub-option (payout or reinvestment) per folio; the latest choice applies to all units, and a second sub-option needs a separate folio.",
+   "value": 1,
+   "unit": "IDCW sub-option per folio",
+   "source": "s23",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f40",
+   "text": "The same document says there is no assurance or guarantee as to the rate of IDCW, nor that IDCW will be paid regularly.",
+   "value": null,
+   "unit": "",
+   "source": "s23",
+   "locator": "IDCW Policy",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f41",
+   "text": "The same document says the NAVs of the Growth and IDCW options will be different after the first IDCW is declared.",
+   "value": null,
+   "unit": "",
+   "source": "s23",
+   "locator": "NAV computation",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f42",
+   "text": "TRUST Mutual Fund compulsorily reinvests an IDCW payout of Rs. 100 or less under a folio.",
+   "value": 100,
+   "unit": "₹",
+   "source": "s22",
+   "locator": "Plans and Options",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f43",
+   "text": "TRUST Mutual Fund treats an application that names no option as Growth.",
+   "value": null,
+   "unit": "",
+   "source": "s22",
+   "locator": "Default Option",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f44",
+   "text": "TRUST Mutual Fund's IDCW transfer facility is for investors in a scheme's Monthly IDCW option and needs at least Rs. 500; a smaller amount is reinvested in the same scheme, and the transfer is a fresh subscription in the target scheme at the NAV of the business day after the record date.",
+   "value": 500,
+   "unit": "₹",
+   "source": "s22",
+   "locator": "IDCW Transfer Facility, points 2-3",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f45",
+   "text": "TRUST Mutual Fund describes IDCW as surplus from realised profit, dividends and interest, net of losses, expenses and taxes, paid only if available and adequate in the trustee's opinion.",
+   "value": null,
+   "unit": "",
+   "source": "s22",
+   "locator": "Plans and Options",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f46",
+   "text": "Axis Liquid Fund offers daily IDCW (reinvestment only), weekly IDCW with a Monday record date and monthly IDCW with a record date on the 25th.",
+   "value": 3,
+   "unit": "IDCW frequencies",
+   "source": "s24",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f47",
+   "text": "Axis Liquid Fund reinvests a monthly IDCW payout of Rs. 500 or less, and a weekly payout of Rs. 25,000 or less.",
+   "value": 500,
+   "unit": "₹ (monthly); 25,000 weekly",
+   "source": "s24",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f48",
+   "text": "Axis Liquid Fund's defaults are Growth, then daily frequency, then reinvestment.",
+   "value": null,
+   "unit": "",
+   "source": "s24",
+   "locator": "Default Option/Facility",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f49",
+   "text": "Axis Liquid Fund says units can be held in demat form except under daily and weekly IDCW options of debt and liquid schemes.",
+   "value": null,
+   "unit": "",
+   "source": "s24",
+   "locator": "Dematerialization of units",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f50",
+   "text": "UTI Short Term Fund lists monthly, quarterly, half-yearly, annual and flexi IDCW options, each with payout and reinvestment.",
+   "value": 5,
+   "unit": "IDCW frequencies",
+   "source": "s25",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "f51",
+   "text": "UTI Short Term Fund's default option is Growth; if IDCW is chosen without a frequency, the default is annual payout.",
+   "value": null,
+   "unit": "",
+   "source": "s25",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "f52",
+   "text": "UTI Short Term Fund offers payout only where the outstanding investment is at least Rs. 30,000.",
+   "value": 30000,
+   "unit": "₹",
+   "source": "s25",
+   "locator": "Section I, item X",
+   "as_of": "2026-11-16"
+  },
+  {
+   "id": "f53",
+   "text": "UTI Short Term Fund stopped fresh subscriptions to its quarterly and flexi IDCW options from September 04, 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s25",
+   "locator": "Section I, item X, ** note",
+   "as_of": "2026-09-04"
+  },
+  {
+   "id": "f54",
+   "text": "Carnelian Liquid Fund offers only daily and weekly IDCW reinvestment, with no payout; the default is Growth, and weekly within IDCW.",
+   "value": 2,
+   "unit": "IDCW sub-options",
+   "source": "s26",
+   "locator": "Section I, plans and options",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f55",
+   "text": "quant Mutual Fund's December 2026 document links its IDCW track record on its website 'in term of' a SEBI letter dated May 13, 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s27",
+   "locator": "Disclosure w.r.t. distribution of IDCW",
+   "as_of": "2026-12-01"
+  },
+  {
+   "id": "f56",
+   "text": "A stamp duty of 0.005% of the transaction value applies to units allotted on purchase, switch-in and IDCW reinvestment, with effect from July 1, 2020.",
+   "value": 0.005,
+   "unit": "% of transaction value",
+   "source": "s22",
+   "locator": "Tax, stamp duty paragraph",
+   "as_of": "2020-07-01"
+  },
+  {
+   "id": "f57",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan): an IDCW of ₹1.1 per unit (face value ₹10) was declared with a record date of 2026-09-25.",
+   "value": 1.1,
+   "unit": "₹ per unit",
+   "source": "s29",
+   "locator": "FIDYF - IDCW Plan",
+   "as_of": "2026-09-25"
+  },
+  {
+   "id": "f58",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), IDCW option (code 103679): NAV 23.1933 on the record date 2026-09-25 and 21.8212 on 2026-09-28, the next NAV date.",
+   "value": 21.8212,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 103679",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f59",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), Growth option (code 103678): NAV 133.6525 on 2026-09-25 and 132.0841 on 2026-09-28.",
+   "value": 132.0841,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 103678",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f60",
+   "text": "Franklin India Dividend Yield Fund (Direct Plan): an IDCW of ₹1.3 per unit (face value ₹10) was declared with a record date of 2026-09-25.",
+   "value": 1.3,
+   "unit": "₹ per unit",
+   "source": "s29",
+   "locator": "FIDYF - IDCW Plan - Direct",
+   "as_of": "2026-09-25"
+  },
+  {
+   "id": "f61",
+   "text": "Franklin India Dividend Yield Fund (Direct Plan), IDCW option (code 118526): NAV 26.4424 on the record date 2026-09-25 and 24.8337 on 2026-09-28, the next NAV date.",
+   "value": 24.8337,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 118526",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f62",
+   "text": "Franklin India Dividend Yield Fund (Direct Plan), Growth option (code 118527): NAV 147.6977 on 2026-09-25 and 145.9736 on 2026-09-28.",
+   "value": 145.9736,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 118527",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f63",
+   "text": "Franklin India Balanced Advantage Fund (Regular Plan): an IDCW of ₹0.55 per unit (face value ₹10) was declared with a record date of 2026-09-25.",
+   "value": 0.55,
+   "unit": "₹ per unit",
+   "source": "s29",
+   "locator": "FIBAF - IDCW Plan",
+   "as_of": "2026-09-25"
+  },
+  {
+   "id": "f64",
+   "text": "Franklin India Balanced Advantage Fund (Regular Plan), IDCW option (code 150478): NAV 13.2608 on the record date 2026-09-25 and 12.578 on 2026-09-28, the next NAV date.",
+   "value": 12.578,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 150478",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f65",
+   "text": "Franklin India Balanced Advantage Fund (Regular Plan), Growth option (code 150480): NAV 14.2582 on 2026-09-25 and 14.1155 on 2026-09-28.",
+   "value": 14.1155,
+   "unit": "₹ NAV",
+   "source": "s33",
+   "locator": "code 150480",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f66",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): an IDCW of ₹0.175 per unit (face value ₹10) was declared with a record date of 2026-07-24.",
+   "value": 0.175,
+   "unit": "₹ per unit",
+   "source": "s28",
+   "locator": "FIAHF - IDCW Plan",
+   "as_of": "2026-07-24"
+  },
+  {
+   "id": "f67",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan), IDCW option (code 100549): NAV 28.0619 on the record date 2026-07-24 and 28.1345 on 2026-07-27, the next NAV date.",
+   "value": 28.1345,
+   "unit": "₹ NAV",
+   "source": "s32",
+   "locator": "code 100549",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f68",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan), Growth option (code 100550): NAV 264.5237 on 2026-07-24 and 266.8584 on 2026-07-27.",
+   "value": 266.8584,
+   "unit": "₹ NAV",
+   "source": "s32",
+   "locator": "code 100550",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f69",
+   "text": "Aditya Birla Sun Life ELSS Tax Saver Fund (Direct Plan): an IDCW of ₹27.931 per unit (face value ₹10) was declared with a record date of 2026-02-20.",
+   "value": 27.931,
+   "unit": "₹ per unit",
+   "source": "s31",
+   "locator": "ELSS Tax Saver, Direct Plan - IDCW",
+   "as_of": "2026-02-20"
+  },
+  {
+   "id": "f70",
+   "text": "Aditya Birla Sun Life ELSS Tax Saver Fund (Direct Plan), IDCW option (code 119543): NAV 462.26 on the record date 2026-02-20 and 437.08 on 2026-02-23, the next NAV date.",
+   "value": 437.08,
+   "unit": "₹ NAV",
+   "source": "s34",
+   "locator": "code 119543",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f71",
+   "text": "Aditya Birla Sun Life ELSS Tax Saver Fund (Direct Plan), Growth option (code 119544): NAV 69.13 on 2026-02-20 and 69.54 on 2026-02-23.",
+   "value": 69.54,
+   "unit": "₹ NAV",
+   "source": "s34",
+   "locator": "code 119544",
+   "as_of": "2026-02-23"
+  },
+  {
+   "id": "f72",
+   "text": "The Franklin Templeton notices say reinvestment units are allotted at the NAV of the next business day after the record date, and that the payout is subject to tax deducted at source and to distributable surplus being available.",
+   "value": null,
+   "unit": "",
+   "source": "s29",
+   "locator": "notes below the table",
+   "as_of": "2026-09-22"
+  },
+  {
+   "id": "f73",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan): an IDCW of ₹1.25 per unit (face value ₹10) was declared with a record date of 2024-09-23.",
+   "value": 1.25,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2024-09-23"
+  },
+  {
+   "id": "f74",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), IDCW option (code 103679): NAV 30.209 on the record date 2024-09-23 and 29.1323 on 2024-09-24, the next NAV date.",
+   "value": 29.1323,
+   "unit": "₹ NAV",
+   "source": "s35",
+   "locator": "code 103679",
+   "as_of": "2024-09-24"
+  },
+  {
+   "id": "f75",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), Growth option (code 103678): NAV 147.9128 on 2024-09-23 and 148.7613 on 2024-09-24.",
+   "value": 148.7613,
+   "unit": "₹ NAV",
+   "source": "s35",
+   "locator": "code 103678",
+   "as_of": "2024-09-24"
+  },
+  {
+   "id": "f76",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan): an IDCW of ₹0.9 per unit (face value ₹10) was declared with a record date of 2025-03-21.",
+   "value": 0.9,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2025-03-21"
+  },
+  {
+   "id": "f77",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), IDCW option (code 103679): NAV 25.9141 on the record date 2025-03-21 and 25.296 on 2025-03-24, the next NAV date.",
+   "value": 25.296,
+   "unit": "₹ NAV",
+   "source": "s36",
+   "locator": "code 103679",
+   "as_of": "2025-03-24"
+  },
+  {
+   "id": "f78",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), Growth option (code 103678): NAV 132.3279 on 2025-03-21 and 133.7673 on 2025-03-24.",
+   "value": 133.7673,
+   "unit": "₹ NAV",
+   "source": "s36",
+   "locator": "code 103678",
+   "as_of": "2025-03-24"
+  },
+  {
+   "id": "f79",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan): an IDCW of ₹1.0 per unit (face value ₹10) was declared with a record date of 2025-09-19.",
+   "value": 1.0,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2025-09-19"
+  },
+  {
+   "id": "f80",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), IDCW option (code 103679): NAV 26.1971 on the record date 2025-09-19 and 25.0763 on 2025-09-22, the next NAV date.",
+   "value": 25.0763,
+   "unit": "₹ NAV",
+   "source": "s37",
+   "locator": "code 103679",
+   "as_of": "2025-09-22"
+  },
+  {
+   "id": "f81",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), Growth option (code 103678): NAV 138.533 on 2025-09-19 and 137.8942 on 2025-09-22.",
+   "value": 137.8942,
+   "unit": "₹ NAV",
+   "source": "s37",
+   "locator": "code 103678",
+   "as_of": "2025-09-22"
+  },
+  {
+   "id": "f82",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan): an IDCW of ₹1.1 per unit (face value ₹10) was declared with a record date of 2026-03-13.",
+   "value": 1.1,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "f83",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), IDCW option (code 103679): NAV 24.0855 on the record date 2026-03-13 and 22.9504 on 2026-03-16, the next NAV date.",
+   "value": 22.9504,
+   "unit": "₹ NAV",
+   "source": "s38",
+   "locator": "code 103679",
+   "as_of": "2026-03-16"
+  },
+  {
+   "id": "f84",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan), Growth option (code 103678): NAV 132.4455 on 2026-03-13 and 132.2524 on 2026-03-16.",
+   "value": 132.2524,
+   "unit": "₹ NAV",
+   "source": "s38",
+   "locator": "code 103678",
+   "as_of": "2026-03-16"
+  },
+  {
+   "id": "f85",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan) on 2024-09-20: Growth NAV 146.7017 (code 103678).",
+   "value": 146.7017,
+   "unit": "₹ NAV",
+   "source": "s35",
+   "locator": "code 103678",
+   "as_of": "2024-09-20"
+  },
+  {
+   "id": "f86",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan) on 2024-09-20: IDCW NAV 29.9617 (code 103679).",
+   "value": 29.9617,
+   "unit": "₹ NAV",
+   "source": "s35",
+   "locator": "code 103679",
+   "as_of": "2024-09-20"
+  },
+  {
+   "id": "f87",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan) on 2026-12-23: Growth NAV 132.8690 (code 103678).",
+   "value": 132.869,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 103678",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f88",
+   "text": "Franklin India Dividend Yield Fund (Regular Plan) on 2026-12-23: IDCW NAV 21.9508 (code 103679).",
+   "value": 21.9508,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 103679",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f89",
+   "text": "Franklin India Aggressive Hybrid Fund, IDCW option (Regular Plan): payout of ₹0.17 per unit (rounded to two decimals in the factsheet) on record date 2026-06-19, record-date NAV 28.2889.",
+   "value": 0.17,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-06-19"
+  },
+  {
+   "id": "f90",
+   "text": "Franklin India Aggressive Hybrid Fund, IDCW option (Regular Plan): payout of ₹0.18 per unit (rounded to two decimals in the factsheet) on record date 2026-07-24, record-date NAV 28.0619.",
+   "value": 0.18,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-07-24"
+  },
+  {
+   "id": "f91",
+   "text": "Franklin India Aggressive Hybrid Fund, IDCW option (Regular Plan): payout of ₹0.18 per unit (rounded to two decimals in the factsheet) on record date 2026-08-21, record-date NAV 28.4607.",
+   "value": 0.18,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-08-21"
+  },
+  {
+   "id": "f92",
+   "text": "Franklin India Aggressive Hybrid Fund, IDCW option (Regular Plan): payout of ₹0.18 per unit (rounded to two decimals in the factsheet) on record date 2026-09-18, record-date NAV 27.7589.",
+   "value": 0.18,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f93",
+   "text": "Franklin India Aggressive Hybrid Fund, IDCW option (Regular Plan): payout of ₹0.17 per unit (rounded to two decimals in the factsheet) on record date 2026-10-27, record-date NAV 26.2182.",
+   "value": 0.17,
+   "unit": "₹ per unit",
+   "source": "s30",
+   "locator": "IDCW History",
+   "as_of": "2026-10-27"
+  },
+  {
+   "id": "f94",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): Growth NAV 95.4379 on 2016-12-23 (code 100550).",
+   "value": 95.4379,
+   "unit": "₹ NAV",
+   "source": "s41",
+   "locator": "code 100550",
+   "as_of": "2016-12-23"
+  },
+  {
+   "id": "f95",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): IDCW NAV 20.9729 on 2016-12-23 (code 100549).",
+   "value": 20.9729,
+   "unit": "₹ NAV",
+   "source": "s41",
+   "locator": "code 100549",
+   "as_of": "2016-12-23"
+  },
+  {
+   "id": "f96",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): Growth NAV 173.7205 on 2021-12-23 (code 100550).",
+   "value": 173.7205,
+   "unit": "₹ NAV",
+   "source": "s40",
+   "locator": "code 100550",
+   "as_of": "2021-12-23"
+  },
+  {
+   "id": "f97",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): IDCW NAV 25.7753 on 2021-12-23 (code 100549).",
+   "value": 25.7753,
+   "unit": "₹ NAV",
+   "source": "s40",
+   "locator": "code 100549",
+   "as_of": "2021-12-23"
+  },
+  {
+   "id": "f98",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): Growth NAV 272.7558 on 2026-12-23 (code 100550).",
+   "value": 272.7558,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 100550",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f99",
+   "text": "Franklin India Aggressive Hybrid Fund (Regular Plan): IDCW NAV 27.8635 on 2026-12-23 (code 100549).",
+   "value": 27.8635,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 100549",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f100",
+   "text": "Franklin India Conservative Hybrid Fund, Monthly IDCW (Regular Plan): Growth NAV 48.2822 on 2016-12-23 (code 100948).",
+   "value": 48.2822,
+   "unit": "₹ NAV",
+   "source": "s41",
+   "locator": "code 100948",
+   "as_of": "2016-12-23"
+  },
+  {
+   "id": "f101",
+   "text": "Franklin India Conservative Hybrid Fund, Monthly IDCW (Regular Plan): IDCW NAV 13.9199 on 2016-12-23 (code 100949).",
+   "value": 13.9199,
+   "unit": "₹ NAV",
+   "source": "s41",
+   "locator": "code 100949",
+   "as_of": "2016-12-23"
+  },
+  {
+   "id": "f102",
+   "text": "Franklin India Conservative Hybrid Fund, Monthly IDCW (Regular Plan): Growth NAV 94.4689 on 2026-12-23 (code 100948).",
+   "value": 94.4689,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 100948",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f103",
+   "text": "Franklin India Conservative Hybrid Fund, Monthly IDCW (Regular Plan): IDCW NAV 12.4698 on 2026-12-23 (code 100949).",
+   "value": 12.4698,
+   "unit": "₹ NAV",
+   "source": "s39",
+   "locator": "code 100949",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f104",
+   "text": "The Finance Act, 2020 limited section 115R (tax on income distributed by a mutual fund) to income distributed on or before 31 March 2020.",
+   "value": null,
+   "unit": "",
+   "source": "s14",
+   "locator": "section 60",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f105",
+   "text": "The Finance Act, 2020 ended the unit holder's exemption in section 10(35) for income from units received on or after 1 April 2020.",
+   "value": null,
+   "unit": "",
+   "source": "s14",
+   "locator": "section 7, clause (35)",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f106",
+   "text": "The 2020 memorandum called the old flat levy 'iniquitous and regressive' because it applied irrespective of the marginal rate at which the recipient is otherwise taxed.",
+   "value": null,
+   "unit": "",
+   "source": "s15",
+   "locator": "Removing Dividend Distribution Tax",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f107",
+   "text": "The Finance Act, 2020 inserted section 194K: 10% tax deduction on income from mutual fund units paid to a resident, not applying up to five thousand rupees in a financial year or to capital gains.",
+   "value": 5000,
+   "unit": "₹ (threshold, superseded)",
+   "source": "s14",
+   "locator": "section 80",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f108",
+   "text": "The Finance Bill, 2018 memorandum proposed distribution tax of ten per cent on income distributed by equity oriented funds, from 1 April 2018, to level the field between growth and dividend paying funds.",
+   "value": 10,
+   "unit": "%",
+   "source": "s16",
+   "locator": "section on dividend payouts to unit holders in an equity oriented fund",
+   "as_of": "2018-04-01"
+  },
+  {
+   "id": "f109",
+   "text": "For funds other than equity oriented funds, the Finance Bill, 2013 memorandum proposed raising the distribution tax for individuals and HUFs from 12.5% to 25% in all cases, from 1 June 2013; for other persons it was 30%.",
+   "value": 25,
+   "unit": "%",
+   "source": "s17",
+   "locator": "Rationalisation of tax on distributed income by the Mutual Funds",
+   "as_of": "2013-06-01"
+  },
+  {
+   "id": "f110",
+   "text": "The Finance (No. 2) Bill, 2014 memorandum proposed that the distributed income be grossed up before applying the distribution tax rate, from 1 October 2014.",
+   "value": null,
+   "unit": "",
+   "source": "s18",
+   "locator": "sections 115-O and 115R",
+   "as_of": "2014-10-01"
+  },
+  {
+   "id": "f111",
+   "text": "The Finance Bill, 2011 memorandum said distribution by an equity-oriented fund would continue to be exempt from distribution tax.",
+   "value": null,
+   "unit": "",
+   "source": "s19",
+   "locator": "Rationalisation of Tax on Income distributed to unit holders",
+   "as_of": "2011-06-01"
+  },
+  {
+   "id": "f112",
+   "text": "The Finance Bill, 2025 memorandum proposed raising the section 194K threshold from Rs. 5,000 to Rs. 10,000, from 1 April 2025.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "s20",
+   "locator": "Section 194K, clause 61",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f113",
+   "text": "Income in respect of mutual fund units paid to a resident is subject to 10% tax deduction, with a threshold limit of ₹10,000.",
+   "value": 10,
+   "unit": "%",
+   "source": "s12",
+   "locator": "section 393(1), Table Sl. No. 4(i)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f114",
+   "text": "No tax is deducted under that entry if the income is of the nature of capital gain, so a resident's redemption is not covered by it.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "section 393(4), Table Sl. No. 4",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f115",
+   "text": "Income in respect of mutual fund units paid to a non-resident (not a company) or a foreign company is subject to tax deduction at 20%, or the treaty rate if lower and the certificate is furnished; the entry shows no threshold.",
+   "value": 20,
+   "unit": "%",
+   "source": "s12",
+   "locator": "section 393(2), Table Sl. No. 10 and Note 2",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f117",
+   "text": "A resident individual whose estimated tax for the year is nil can give a written declaration for no tax deduction on income from units; except for a resident individual aged sixty or more, this does not apply if the aggregate of the listed income exceeds the maximum amount not chargeable to tax.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "section 393(6), Table Sl. No. 1(d) and Note",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f118",
+   "text": "TRUST Mutual Fund's tax section says IDCW is taxable in the unitholder's hands under section 92 as 'Income from Other Sources' at the applicable rates.",
+   "value": null,
+   "unit": "",
+   "source": "s22",
+   "locator": "Tax, Income from Units",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f120",
+   "text": "As enacted in 2025, section 93(2) allowed only interest expense against mutual fund income, limited to 20% of that income.",
+   "value": 20,
+   "unit": "% (superseded before it applied to tax year 2026-27)",
+   "source": "s12",
+   "locator": "section 93(2)(b)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f121",
+   "text": "The Finance Act, 2026 replaced section 93(2): no deduction shall be allowed in respect of any dividend income or income from units of a mutual fund.",
+   "value": 0,
+   "unit": "deduction",
+   "source": "s13",
+   "locator": "section 44(b)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f122",
+   "text": "The Finance Bill, 2026 memorandum prints that the interest change applies 'for tax year 2025-26 onwards', while its effective date is 1 April 2026; the Finance Act brings section 44 into force on 1 April 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s21",
+   "locator": "Non-allowability of Interest as a deduction",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f123",
+   "text": "The income of a mutual fund registered under the SEBI Act is exempt under Schedule VII, with no conditions listed.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "Schedule VII, Table Sl. No. 20",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f124",
+   "text": "Dividend stripping, section 175(8): the loss is ignored up to the income received if a unit is bought within three months before the record date and sold within nine months after it, but only where that income is exempt.",
+   "value": 9,
+   "unit": "months after record date (units)",
+   "source": "s12",
+   "locator": "section 175(8)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f125",
+   "text": "For securities other than units, the after-record-date window in section 175(8) is three months.",
+   "value": 3,
+   "unit": "months",
+   "source": "s12",
+   "locator": "section 175(8)(b)(i)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f126",
+   "text": "Bonus stripping, section 175(9): if units are bought within three months before the record date, bonus units are allotted free, and the original units are sold within nine months while bonus units are kept, the loss is ignored.",
+   "value": 9,
+   "unit": "months",
+   "source": "s12",
+   "locator": "section 175(9)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f127",
+   "text": "The loss ignored under section 175(9) becomes the cost of the bonus units still held.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "section 175(10)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f133",
+   "text": "In a systematic withdrawal plan (SWP), a standing instruction periodically redeems a specified number of units or a specified amount.",
+   "value": null,
+   "unit": "",
+   "source": "s10",
+   "locator": "para 1",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f134",
+   "text": "In 2019 SEBI's adjudicating officer found that ICICI Prudential's trustee had delegated to the AMC the power to declare dividends and fix record dates, with effect from November 01, 2015.",
+   "value": null,
+   "unit": "",
+   "source": "s8",
+   "locator": "paras 2(c), 21",
+   "as_of": "2015-11-01"
+  },
+  {
+   "id": "f135",
+   "text": "The officer held that this delegation of the trustees' obligations could not be considered technical and venial.",
+   "value": null,
+   "unit": "",
+   "source": "s8",
+   "locator": "para 22",
+   "as_of": "2019-12-23"
+  },
+  {
+   "id": "f136",
+   "text": "The dividend-delegation finding carried a penalty of ₹1,00,000 on the trustee company and ₹1,00,000 on the AMC, part of a total of ₹5,00,000.",
+   "value": 500000,
+   "unit": "₹ (total penalty)",
+   "source": "s8",
+   "locator": "para 29 table",
+   "as_of": "2019-12-23"
+  },
+  {
+   "id": "f137",
+   "text": "The fund house told SEBI on July 25, 2018 that the power to declare dividend had been returned to the trustee company alone.",
+   "value": null,
+   "unit": "",
+   "source": "s8",
+   "locator": "para 28",
+   "as_of": "2018-07-25"
+  },
+  {
+   "id": "f138",
+   "text": "US: mutual funds, exchange traded funds and money market funds pay out dividends, and may also pay capital gain distributions, which are always reported as long-term capital gains.",
+   "value": null,
+   "unit": "",
+   "source": "s43",
+   "locator": "Dividends; Capital gain distributions",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "f139",
+   "text": "US: a return of capital is not a dividend; it returns some or all of the investment and reduces the adjusted cost basis.",
+   "value": null,
+   "unit": "",
+   "source": "s43",
+   "locator": "Return of capital",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "f140",
+   "text": "US: a regulated investment company's dividends paid must be at least 90% of its investment company taxable income (plus 90% of net tax-exempt interest), or it is taxed as a C corporation.",
+   "value": 90,
+   "unit": "%",
+   "source": "s45",
+   "locator": "Distribution requirements",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f141",
+   "text": "US: most mutual funds let shareholders automatically reinvest distributions in more shares instead of receiving cash.",
+   "value": null,
+   "unit": "",
+   "source": "s44",
+   "locator": "Dividend reinvestment",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f142",
+   "text": "US example: a share bought for $20 pays a $2 capital gain distribution and is sold for $17.50; of the $2.50 loss, $2 must be reported as a long-term loss and only $0.50 as short-term.",
+   "value": 2,
+   "unit": "US$",
+   "source": "s44",
+   "locator": "Loss on mutual fund or REIT stock held 6 months or less",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f143",
+   "text": "UK: income units pay the income distribution to unitholders; accumulation units add it to the capital of the fund.",
+   "value": null,
+   "unit": "",
+   "source": "s46",
+   "locator": "Unit classes",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f144",
+   "text": "UK: each distribution period, an authorised investment fund must distribute the total amount available for distribution, and an amount credited to capital for accumulation units counts as a distribution.",
+   "value": null,
+   "unit": "",
+   "source": "s46",
+   "locator": "Distribution",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f145",
+   "text": "UK: amounts reinvested in accumulation units are taxed as income in the same way as if they had been distributed, so that tax does not distort the choice.",
+   "value": null,
+   "unit": "",
+   "source": "s48",
+   "locator": "whole page",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f146",
+   "text": "UK: an accumulation-unit holder adds notional distributions subject to Income Tax to the cost of the units.",
+   "value": null,
+   "unit": "",
+   "source": "s49",
+   "locator": "section 6",
+   "as_of": "2026-04-06"
+  },
+  {
+   "id": "f147",
+   "text": "UK example of equalisation: a unit bought mid-period for £510 receives a £20 distribution, of which £10 is income and £10 is returned capital that is deducted from cost.",
+   "value": 10,
+   "unit": "£ returned capital",
+   "source": "s47",
+   "locator": "Example of equalisation",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "f148",
+   "text": "UK: investors in an offshore reporting fund are taxed on their full share of reportable income even if it has not been distributed ('excess reported income').",
+   "value": null,
+   "unit": "",
+   "source": "s50",
+   "locator": "excess reported income",
+   "as_of": "2026-04-06"
+  },
+  {
+   "id": "f149",
+   "text": "UK: dividend tax rates from April 2026 are 10.75% (ordinary, up from 8.75%), 35.75% (upper, up from 33.75%) and 39.35% (additional, unchanged).",
+   "value": 10.75,
+   "unit": "% (ordinary rate)",
+   "source": "s51",
+   "locator": "section 1",
+   "as_of": "2026-04-06"
+  },
+  {
+   "id": "f150",
+   "text": "Section 393(1)(a): tax is deducted on the entire amount of the income where the amount, or the aggregate of amounts, exceeds the threshold limit in the Table.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "section 393(1)(a)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f151",
+   "text": "TRUST Mutual Fund charges no exit load on a switch between options (IDCW to Growth or the reverse) within a scheme.",
+   "value": null,
+   "unit": "",
+   "source": "s22",
+   "locator": "Switching options",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f152",
+   "text": "No change to Chapter 12 of the Master Circular was found in the SEBI board releases of 17 Dec 2025, 23 Mar, 19 Jun, 24 Sep and 22 Dec 2026, or among the titles on SEBI's circular list (14 Feb 2025 to 23 Dec 2026) and consultation list (21 Feb 2025 to 24 Dec 2026), searched on 24 Dec 2026 for mutual fund, dividend and IDCW. Two earlier 2026 documents that touch IDCW payouts were read: the intraday borrowing circular of 10 July 2026 and the third-party payment draft circular of 20 May 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s53",
+   "locator": "whole release, searched",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f153",
+   "text": "Assumptions chosen by FinLit for the examples, not data and not forecasts: holdings of 10,000 and 9,000 units; ₹1,00,000 invested; tax at slab rates of 30%, 20% and 5% before surcharge and cess; a scheme return of 10% a year for 10 years; interest cost of ₹3,000; a payment made 20 days after the record date in a 365-day year; Growth units bought at ₹100 (1,700 units held).",
+   "value": null,
+   "unit": "",
+   "source": "s54",
+   "locator": "assumptions chosen for the examples",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f154",
+   "text": "Assumed unit sale for the reserve example: a unit of face value ₹10 sold at ₹20, of which ₹6 of the ₹10 above face value is realised gain and ₹4 is unrealised.",
+   "value": 20,
+   "unit": "₹ (assumed)",
+   "source": "s54",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f155",
+   "text": "Delegation of IDCW decisions needs a record date fixed in the offer document, a policy approved by the trustees with parameters such as NAV growth since the last IDCW, adequate distributable surplus or minimum reserves, and the CEO made responsible.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 12.5.2(b)(i)-(iii)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f156",
+   "text": "Axis Liquid Fund, Regular Plan, Monthly IDCW option (code 112213): NAV 1006.9053 on 2026-11-24 and 1001.2778 on the record date 2026-11-25.",
+   "value": 1001.2778,
+   "unit": "₹ NAV",
+   "source": "s55",
+   "locator": "code 112213",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f157",
+   "text": "Axis Liquid Fund, Regular Plan, Growth option (code 112210): NAV 3168.7981 on 2026-11-24 and 3169.2889 on 2026-11-25.",
+   "value": 3169.2889,
+   "unit": "₹ NAV",
+   "source": "s55",
+   "locator": "code 112210",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f158",
+   "text": "Axis Liquid Fund, Regular Plan, Weekly IDCW option (code 112212): NAV 1003.0338 on Sunday 2026-11-22 and 1002.0913 on the Monday record date 2026-11-23.",
+   "value": 1002.0913,
+   "unit": "₹ NAV",
+   "source": "s55",
+   "locator": "code 112212",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f159",
+   "text": "Carnelian Liquid Fund reinvests a payout of up to Rs. 100 under a folio, where payable by cheque, at the prevailing ex-IDCW NAV per unit on the record date.",
+   "value": null,
+   "unit": "",
+   "source": "s26",
+   "locator": "Dividend Policy",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f160",
+   "text": "Franklin India Aggressive Hybrid Fund, Regular Plan IDCW (code 100549), FinLit's reading of the steps in AMFI's daily NAVs with Growth code 100550 as the market move: one payout a year from 2017 to 2025 (about 1.75, 2.00, 1.75, 1.25, 1.75, 2.00, 2.00, 2.25 and 2.50 a unit; NAV steps between 20 May and 1 June, except 26 March in 2018), then eight monthly payouts from May to December 2026; about ₹18.6 a unit in all from 23 Dec 2016 to 23 Dec 2026.",
+   "value": 18.6,
+   "unit": "₹ per unit (FinLit's sum of NAV steps)",
+   "source": "s56",
+   "locator": "codes 100549 and 100550, every NAV date",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f161",
+   "text": "Franklin India Conservative Hybrid Fund, Regular Plan Monthly IDCW (code 100949), FinLit's reading of the steps in AMFI's daily NAVs with Growth code 100948 as the market move: 12 payouts in each calendar year from 2017 to 2026, about ₹10.3 a unit in all from 23 Dec 2016 to 23 Dec 2026.",
+   "value": 10.3,
+   "unit": "₹ per unit (FinLit's sum of NAV steps)",
+   "source": "s56",
+   "locator": "codes 100949 and 100948, every NAV date",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f162",
+   "text": "AMFI's average assets for July - September 2026, listed for 8,583 scheme, plan and option rows: grand total ₹87.22 lakh crore (₹87,21,847.57 crore), excluding domestic funds of funds and including overseas ones.",
+   "value": 87.22,
+   "unit": "₹ lakh crore",
+   "source": "s57",
+   "locator": "Grand Total row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f163",
+   "text": "FinLit's sum of those rows by the words in each name: 4,440 rows named IDCW, dividend, income distribution, payout or reinvestment (and the misspellings ICDW, IDWC and Income Cum Distribution), ₹1.85 lakh crore (₹1,85,363.49 crore); 3,656 rows named Growth or Cumulative, or in two cases Gr (SBI Arbitrage Fund, ₹46,766.84 crore), ₹73.67 lakh crore (₹73,67,181.85 crore). A word that belongs to a fund's own name, such as Growth Mid Cap or Dividend Yield, is not counted as an option.",
+   "value": 1.85,
+   "unit": "₹ lakh crore (FinLit's sum)",
+   "source": "s57",
+   "locator": "all rows, sorted by name",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f164",
+   "text": "FinLit's sum of the rows named neither way: 487 rows, ₹11.69 lakh crore (₹11,69,302.23 crore), of which 319 exchange-traded fund rows hold ₹11.07 lakh crore, 114 other rows without an option word ₹0.61 lakh crore, and 54 unclaimed-money plans about ₹794 crore.",
+   "value": 11.69,
+   "unit": "₹ lakh crore (FinLit's sum)",
+   "source": "s57",
+   "locator": "all rows, sorted by name",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f165",
+   "text": "SEBI's circular of 10 July 2026 lets mutual funds borrow within the day for unitholder payouts such as redemptions and IDCW; the borrowing is to be repaid by the end of the day, any part converted to overnight borrowing must be within the limits and purposes of regulation 42(1), the intraday cost is borne by the AMC, and the circular takes effect from 1 September 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s58",
+   "locator": "paras 2.1.1, 2.3, 2.7 and 3",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f166",
+   "text": "SEBI's circular of 25 November 2022 set the record date at two working days from the public notice and payment within seven working days of the record date; it prints no start date.",
+   "value": 7,
+   "unit": "working days",
+   "source": "s59",
+   "locator": "para 2(I)(a)-(b)",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f167",
+   "text": "The Second Amendment Regulations, 2026 omit the Fifth Schedule (the advertisement code) from 8 April 2027.",
+   "value": null,
+   "unit": "",
+   "source": "s60",
+   "locator": "reg 3(III); date from the footnote in the consolidated regulations (s3)",
+   "as_of": "2026-10-08"
+  },
+  {
+   "id": "f168",
+   "text": "SEBI's draft circular of 20 May 2026, Option A: a dedicated scheme in which investors can direct a specified portion of their dividend or redemption payout to a social cause. Comments were due by 10 June 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s61",
+   "locator": "para 3.3.1; comments paragraph",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "f169",
+   "text": "Finance Act, 2019, section 21(v): Article 56A inserted in Schedule I of the Indian Stamp Act, 1899: issue of a security other than a debenture, 0.005%. The Part comes into force on a date the Central Government notifies.",
+   "value": 0.005,
+   "unit": "%",
+   "source": "s62",
+   "locator": "sections 11 and 21(v)",
+   "as_of": "2019-02-21"
+  },
+  {
+   "id": "f170",
+   "text": "Aditya Birla Sun Life's notice describes its ELSS scheme as having a statutory lock-in of 3 years and makes all unitholders under the IDCW options on the record date eligible for the payout.",
+   "value": 3,
+   "unit": "years",
+   "source": "s31",
+   "locator": "table and eligibility paragraph",
+   "as_of": "2026-02-17"
+  },
+  {
+   "id": "f171",
+   "text": "US: a holder who uses dividends to buy more stock at a price equal to its fair market value must still report the dividends as income.",
+   "value": null,
+   "unit": "",
+   "source": "s44",
+   "locator": "Dividend reinvestment",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f172",
+   "text": "Non-residents: tax on income from units is deducted at 20% plus applicable surcharge and health and education cess, per TRUST Mutual Fund's Statement of Additional Information.",
+   "value": 20,
+   "unit": "%",
+   "source": "s22",
+   "locator": "Tax, Non-Resident Investors",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f173",
+   "text": "SEBI's circular of 17 July 2026 told the depositories to publish jointly a standard framework for the facility by October 31, 2026.",
+   "value": null,
+   "unit": "",
+   "source": "s10",
+   "locator": "para 6.1",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f174",
+   "text": "Mahindra Manulife Mid Cap Fund's document counts interest on a delayed IDCW from the record date to the date of dispatch.",
+   "value": null,
+   "unit": "",
+   "source": "s23",
+   "locator": "IDCW, Delay in payment",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f175",
+   "text": "From 1 April 2027 the no-deduction declaration may also be furnished electronically to a depository where the income is from units, interest on securities or dividends, 'such units or securities are held with such depository' and 'such securities are listed on a recognised stock exchange', by a procedure to be prescribed. The text does not say whether the listing condition covers mutual fund units.",
+   "value": null,
+   "unit": "",
+   "source": "s13",
+   "locator": "section 84(c)",
+   "as_of": "2027-04-01"
+  },
+  {
+   "id": "f177",
+   "text": "The Finance Act, 2023 amends the Indian Stamp Act, 1899 only in article 47 of Schedule I (life insurance policies), so it does not change the 0.005% in Article 56A.",
+   "value": null,
+   "unit": "",
+   "source": "s64",
+   "locator": "section 166",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f176",
+   "text": "The Appendix of rescinded circulars in SEBI's Master Circular of 27 June 2024 lists the circular SEBI/HO/IMD/DF2/CIR/P/2021/024 of 4 March 2021 as item 73.",
+   "value": 73,
+   "unit": "item number",
+   "source": "s63",
+   "locator": "Appendix, item 73",
+   "as_of": "2024-06-27"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "fr_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 133.6525,
+    "end": 132.0841
+   },
+   "key": "",
+   "result": -0.0117,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.17"
+  },
+  {
+   "id": "fr_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 23.1933,
+    "annual_rate": -0.0117349096,
+    "years": 1
+   },
+   "key": "",
+   "result": 22.9211,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "22.9211"
+  },
+  {
+   "id": "fr_ex",
+   "fn": "less",
+   "args": {
+    "amount": 22.921129,
+    "minus": 1.1
+   },
+   "key": "",
+   "result": 21.8211,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "21.8211"
+  },
+  {
+   "id": "fr_share",
+   "fn": "ratio",
+   "args": {
+    "part": 1.1,
+    "whole": 23.1933
+   },
+   "key": "",
+   "result": 0.0474,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.74"
+  },
+  {
+   "id": "fd_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 147.6977,
+    "end": 145.9736
+   },
+   "key": "",
+   "result": -0.0117,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.17"
+  },
+  {
+   "id": "fd_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 26.4424,
+    "annual_rate": -0.0116731676,
+    "years": 1
+   },
+   "key": "",
+   "result": 26.1337,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "26.1337"
+  },
+  {
+   "id": "fd_ex",
+   "fn": "less",
+   "args": {
+    "amount": 26.133733,
+    "minus": 1.3
+   },
+   "key": "",
+   "result": 24.8337,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "24.8337"
+  },
+  {
+   "id": "fd_share",
+   "fn": "ratio",
+   "args": {
+    "part": 1.3,
+    "whole": 26.4424
+   },
+   "key": "",
+   "result": 0.0492,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.92"
+  },
+  {
+   "id": "ba_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 14.2582,
+    "end": 14.1155
+   },
+   "key": "",
+   "result": -0.01,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.00"
+  },
+  {
+   "id": "ba_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 13.2608,
+    "annual_rate": -0.0100082759,
+    "years": 1
+   },
+   "key": "",
+   "result": 13.1281,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "13.1281"
+  },
+  {
+   "id": "ba_ex",
+   "fn": "less",
+   "args": {
+    "amount": 13.128082,
+    "minus": 0.55
+   },
+   "key": "",
+   "result": 12.5781,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "12.5781"
+  },
+  {
+   "id": "ah_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 264.5237,
+    "end": 266.8584
+   },
+   "key": "",
+   "result": 0.0088,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.88"
+  },
+  {
+   "id": "ah_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 28.0619,
+    "annual_rate": 0.0088260523,
+    "years": 1
+   },
+   "key": "",
+   "result": 28.3096,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "28.3096"
+  },
+  {
+   "id": "ah_ex",
+   "fn": "less",
+   "args": {
+    "amount": 28.309576,
+    "minus": 0.175
+   },
+   "key": "",
+   "result": 28.1346,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "28.1346"
+  },
+  {
+   "id": "el_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 69.13,
+    "end": 69.54
+   },
+   "key": "",
+   "result": 0.0059,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.59"
+  },
+  {
+   "id": "el_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 462.26,
+    "annual_rate": 0.0059308549,
+    "years": 1
+   },
+   "key": "",
+   "result": 465.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "465.00"
+  },
+  {
+   "id": "el_ex",
+   "fn": "less",
+   "args": {
+    "amount": 465.001597,
+    "minus": 27.931
+   },
+   "key": "",
+   "result": 437.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "437.07"
+  },
+  {
+   "id": "el_share",
+   "fn": "ratio",
+   "args": {
+    "part": 27.931,
+    "whole": 462.26
+   },
+   "key": "",
+   "result": 0.0604,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.04"
+  },
+  {
+   "id": "fr_fall",
+   "fn": "less",
+   "args": {
+    "amount": 23.1933,
+    "minus": 21.8212
+   },
+   "key": "",
+   "result": 1.3721,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "1.3721"
+  },
+  {
+   "id": "fr_fallpct",
+   "fn": "absolute_return",
+   "args": {
+    "start": 23.1933,
+    "end": 21.8212
+   },
+   "key": "",
+   "result": -0.0592,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.92"
+  },
+  {
+   "id": "fr_mktrs",
+   "fn": "less",
+   "args": {
+    "amount": 23.1933,
+    "minus": 22.921129
+   },
+   "key": "",
+   "result": 0.2722,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.2722"
+  },
+  {
+   "id": "ah_risepct",
+   "fn": "absolute_return",
+   "args": {
+    "start": 28.0619,
+    "end": 28.1345
+   },
+   "key": "",
+   "result": 0.0026,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.26"
+  },
+  {
+   "id": "fr_face",
+   "fn": "ratio",
+   "args": {
+    "part": 1.1,
+    "whole": 10
+   },
+   "key": "",
+   "result": 0.11,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "11"
+  },
+  {
+   "id": "el_face",
+   "fn": "ratio",
+   "args": {
+    "part": 27.931,
+    "whole": 10
+   },
+   "key": "",
+   "result": 2.7931,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "279.31"
+  },
+  {
+   "id": "ax_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 3168.7981,
+    "end": 3169.2889
+   },
+   "key": "",
+   "result": 0.000155,
+   "places": 4,
+   "pct": true,
+   "indian": false,
+   "text": "0.0155"
+  },
+  {
+   "id": "ax_cum",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 1006.9053,
+    "annual_rate": 0.0001548852,
+    "years": 1
+   },
+   "key": "",
+   "result": 1007.0613,
+   "places": 4,
+   "pct": false,
+   "indian": true,
+   "text": "1,007.0613"
+  },
+  {
+   "id": "ax_pay",
+   "fn": "less",
+   "args": {
+    "amount": 1007.061255,
+    "minus": 1001.2778
+   },
+   "key": "",
+   "result": 5.78,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.78"
+  },
+  {
+   "id": "s_idcw",
+   "fn": "ratio",
+   "args": {
+    "part": 185363.49,
+    "whole": 8721847.57
+   },
+   "key": "",
+   "result": 0.021,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "2.1"
+  },
+  {
+   "id": "s_growth",
+   "fn": "ratio",
+   "args": {
+    "part": 7367181.85,
+    "whole": 8721847.57
+   },
+   "key": "",
+   "result": 0.845,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "84.5"
+  },
+  {
+   "id": "s_none",
+   "fn": "ratio",
+   "args": {
+    "part": 1169302.23,
+    "whole": 8721847.57
+   },
+   "key": "",
+   "result": 0.134,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "13.4"
+  },
+  {
+   "id": "h_val0",
+   "fn": "market_cap",
+   "args": {
+    "shares": 10000,
+    "price": 23.1933
+   },
+   "key": "",
+   "result": 231933.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,31,933"
+  },
+  {
+   "id": "h_val1",
+   "fn": "market_cap",
+   "args": {
+    "shares": 10000,
+    "price": 21.8212
+   },
+   "key": "",
+   "result": 218212.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,18,212"
+  },
+  {
+   "id": "h_pay",
+   "fn": "market_cap",
+   "args": {
+    "shares": 10000,
+    "price": 1.1
+   },
+   "key": "",
+   "result": 11000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "11,000"
+  },
+  {
+   "id": "h_fall",
+   "fn": "less",
+   "args": {
+    "amount": 231933,
+    "minus": 218212
+   },
+   "key": "",
+   "result": 13721.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "13,721"
+  },
+  {
+   "id": "h_mkt",
+   "fn": "less",
+   "args": {
+    "amount": 13721,
+    "minus": 11000
+   },
+   "key": "",
+   "result": 2721.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,721"
+  },
+  {
+   "id": "h_tds",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.1
+   },
+   "key": "",
+   "result": 1100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,100"
+  },
+  {
+   "id": "h_net",
+   "fn": "less",
+   "args": {
+    "amount": 11000,
+    "minus": 1100
+   },
+   "key": "",
+   "result": 9900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "9,900"
+  },
+  {
+   "id": "h_tax30",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 3300.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,300"
+  },
+  {
+   "id": "h_keep30",
+   "fn": "less",
+   "args": {
+    "amount": 11000,
+    "minus": 3300.0
+   },
+   "key": "",
+   "result": 7700.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "7,700"
+  },
+  {
+   "id": "h_tax20",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.2
+   },
+   "key": "",
+   "result": 2200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,200"
+  },
+  {
+   "id": "h_keep20",
+   "fn": "less",
+   "args": {
+    "amount": 11000,
+    "minus": 2200.0
+   },
+   "key": "",
+   "result": 8800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "8,800"
+  },
+  {
+   "id": "h_tax5",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.05
+   },
+   "key": "",
+   "result": 550.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "550"
+  },
+  {
+   "id": "h_keep5",
+   "fn": "less",
+   "args": {
+    "amount": 11000,
+    "minus": 550.0
+   },
+   "key": "",
+   "result": 10450.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "10,450"
+  },
+  {
+   "id": "h_due30",
+   "fn": "less",
+   "args": {
+    "amount": 3300,
+    "minus": 1100
+   },
+   "key": "",
+   "result": 2200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,200"
+  },
+  {
+   "id": "h_due20",
+   "fn": "less",
+   "args": {
+    "amount": 2200,
+    "minus": 1100
+   },
+   "key": "",
+   "result": 1100.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,100"
+  },
+  {
+   "id": "h_due5",
+   "fn": "less",
+   "args": {
+    "amount": 1100,
+    "minus": 550
+   },
+   "key": "",
+   "result": 550.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "550"
+  },
+  {
+   "id": "h_small",
+   "fn": "market_cap",
+   "args": {
+    "shares": 9000,
+    "price": 1.1
+   },
+   "key": "",
+   "result": 9900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "9,900"
+  },
+  {
+   "id": "h_smalltax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 9900,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 2970.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,970"
+  },
+  {
+   "id": "h_reinv",
+   "fn": "units_bought",
+   "args": {
+    "amount": 9900,
+    "nav": 21.8212,
+    "stamp_duty": 5e-05
+   },
+   "key": "",
+   "result": 453.66,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "453.66"
+  },
+  {
+   "id": "h_reinvfull",
+   "fn": "units_bought",
+   "args": {
+    "amount": 11000,
+    "nav": 21.8212,
+    "stamp_duty": 5e-05
+   },
+   "key": "",
+   "result": 504.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "504.07"
+  },
+  {
+   "id": "h_stamp",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 5e-05
+   },
+   "key": "",
+   "result": 0.55,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.55"
+  },
+  {
+   "id": "i_cap",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.2
+   },
+   "key": "",
+   "result": 2200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,200"
+  },
+  {
+   "id": "i_base",
+   "fn": "less",
+   "args": {
+    "amount": 11000,
+    "minus": 2200
+   },
+   "key": "",
+   "result": 8800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "8,800"
+  },
+  {
+   "id": "i_taxold",
+   "fn": "charge_at",
+   "args": {
+    "amount": 8800,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 2640.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,640"
+  },
+  {
+   "id": "i_diff",
+   "fn": "less",
+   "args": {
+    "amount": 3300,
+    "minus": 2640
+   },
+   "key": "",
+   "result": 660.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "660"
+  },
+  {
+   "id": "l_year",
+   "fn": "charge_at",
+   "args": {
+    "amount": 11000,
+    "rate": 0.15
+   },
+   "key": "",
+   "result": 1650.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,650"
+  },
+  {
+   "id": "l_int",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1650,
+    "rate": 0.0547945205
+   },
+   "key": "",
+   "result": 90.41,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "90.41"
+  },
+  {
+   "id": "b_units",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 23.1933
+   },
+   "key": "",
+   "result": 4311.59,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,311.59"
+  },
+  {
+   "id": "b_pay",
+   "fn": "market_cap",
+   "args": {
+    "shares": 4311.59,
+    "price": 1.1
+   },
+   "key": "",
+   "result": 4743.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "4,743"
+  },
+  {
+   "id": "b_left",
+   "fn": "market_cap",
+   "args": {
+    "shares": 4311.59,
+    "price": 21.8212
+   },
+   "key": "",
+   "result": 94084.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "94,084"
+  },
+  {
+   "id": "b_tot",
+   "fn": "less",
+   "args": {
+    "amount": 94084.07,
+    "minus": -4742.75
+   },
+   "key": "",
+   "result": 98827.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "98,827"
+  },
+  {
+   "id": "b_g",
+   "fn": "market_cap",
+   "args": {
+    "shares": 748.209,
+    "price": 132.0841
+   },
+   "key": "",
+   "result": 98827.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "98,827"
+  },
+  {
+   "id": "b_tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 4742.75,
+    "rate": 0.3
+   },
+   "key": "",
+   "result": 1423.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,423"
+  },
+  {
+   "id": "w_units",
+   "fn": "units_bought",
+   "args": {
+    "amount": 11000,
+    "nav": 132.0841
+   },
+   "key": "",
+   "result": 83.28,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "83.28"
+  },
+  {
+   "id": "w_gain",
+   "fn": "fifo_gain",
+   "args": {
+    "lots": [
+     [
+      1700,
+      100
+     ]
+    ],
+    "sell_units": 83.280274,
+    "sell_nav": 132.0841
+   },
+   "key": "gain",
+   "result": 2672.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,672"
+  },
+  {
+   "id": "w_cost",
+   "fn": "fifo_gain",
+   "args": {
+    "lots": [
+     [
+      1700,
+      100
+     ]
+    ],
+    "sell_units": 83.280274,
+    "sell_nav": 132.0841
+   },
+   "key": "cost",
+   "result": 8328.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "8,328"
+  },
+  {
+   "id": "d_sur",
+   "fn": "less",
+   "args": {
+    "amount": 120,
+    "minus": 15
+   },
+   "key": "",
+   "result": 105.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "105"
+  },
+  {
+   "id": "d_cf",
+   "fn": "less",
+   "args": {
+    "amount": 25,
+    "minus": 5
+   },
+   "key": "",
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "20"
+  },
+  {
+   "id": "p_u0",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 29.9617
+   },
+   "key": "",
+   "result": 3337.59,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,337.59"
+  },
+  {
+   "id": "p1_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 147.9128,
+    "end": 148.7613
+   },
+   "key": "",
+   "result": 0.0057,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.57"
+  },
+  {
+   "id": "p1_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3337.594329,
+    "price": 1.25
+   },
+   "key": "",
+   "result": 4171.99,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,171.99"
+  },
+  {
+   "id": "p1_new",
+   "fn": "units_bought",
+   "args": {
+    "amount": 4171.9929,
+    "nav": 29.1323
+   },
+   "key": "",
+   "result": 143.21,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "143.21"
+  },
+  {
+   "id": "p1_tot",
+   "fn": "less",
+   "args": {
+    "amount": 3337.594329,
+    "minus": -143.208497
+   },
+   "key": "",
+   "result": 3480.8,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,480.80"
+  },
+  {
+   "id": "p2_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 132.3279,
+    "end": 133.7673
+   },
+   "key": "",
+   "result": 0.0109,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.09"
+  },
+  {
+   "id": "p2_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3480.802826,
+    "price": 0.9
+   },
+   "key": "",
+   "result": 3132.72,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,132.72"
+  },
+  {
+   "id": "p2_new",
+   "fn": "units_bought",
+   "args": {
+    "amount": 3132.7225,
+    "nav": 25.296
+   },
+   "key": "",
+   "result": 123.84,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "123.84"
+  },
+  {
+   "id": "p2_tot",
+   "fn": "less",
+   "args": {
+    "amount": 3480.802826,
+    "minus": -123.842604
+   },
+   "key": "",
+   "result": 3604.65,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,604.65"
+  },
+  {
+   "id": "p3_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 138.533,
+    "end": 137.8942
+   },
+   "key": "",
+   "result": -0.0046,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.46"
+  },
+  {
+   "id": "p3_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3604.64543,
+    "price": 1.0
+   },
+   "key": "",
+   "result": 3604.65,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,604.65"
+  },
+  {
+   "id": "p3_new",
+   "fn": "units_bought",
+   "args": {
+    "amount": 3604.6454,
+    "nav": 25.0763
+   },
+   "key": "",
+   "result": 143.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "143.75"
+  },
+  {
+   "id": "p3_tot",
+   "fn": "less",
+   "args": {
+    "amount": 3604.64543,
+    "minus": -143.7471
+   },
+   "key": "",
+   "result": 3748.39,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,748.39"
+  },
+  {
+   "id": "p4_mkt",
+   "fn": "absolute_return",
+   "args": {
+    "start": 132.4455,
+    "end": 132.2524
+   },
+   "key": "",
+   "result": -0.0015,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.15"
+  },
+  {
+   "id": "p4_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3748.39253,
+    "price": 1.1
+   },
+   "key": "",
+   "result": 4123.23,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,123.23"
+  },
+  {
+   "id": "p4_new",
+   "fn": "units_bought",
+   "args": {
+    "amount": 4123.2318,
+    "nav": 22.9504
+   },
+   "key": "",
+   "result": 179.66,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "179.66"
+  },
+  {
+   "id": "p4_tot",
+   "fn": "less",
+   "args": {
+    "amount": 3748.39253,
+    "minus": -179.658385
+   },
+   "key": "",
+   "result": 3928.05,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3,928.05"
+  },
+  {
+   "id": "p5_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3928.050915,
+    "price": 1.1
+   },
+   "key": "",
+   "result": 4320.86,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,320.86"
+  },
+  {
+   "id": "p5_new",
+   "fn": "units_bought",
+   "args": {
+    "amount": 4320.856,
+    "nav": 21.8212
+   },
+   "key": "",
+   "result": 198.01,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "198.01"
+  },
+  {
+   "id": "p5_tot",
+   "fn": "less",
+   "args": {
+    "amount": 3928.050915,
+    "minus": -198.011842
+   },
+   "key": "",
+   "result": 4126.06,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "4,126.06"
+  },
+  {
+   "id": "p_re",
+   "fn": "market_cap",
+   "args": {
+    "shares": 4126.062757,
+    "price": 21.9508
+   },
+   "key": "",
+   "result": 90570.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "90,570"
+  },
+  {
+   "id": "p_reret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100000,
+    "end": 90570.38
+   },
+   "key": "",
+   "result": -0.0943,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.43"
+  },
+  {
+   "id": "p_gu",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 146.7017
+   },
+   "key": "",
+   "result": 681.66,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "681.66"
+  },
+  {
+   "id": "p_g",
+   "fn": "market_cap",
+   "args": {
+    "shares": 681.655359,
+    "price": 132.869
+   },
+   "key": "",
+   "result": 90571.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "90,571"
+  },
+  {
+   "id": "p_gret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 146.7017,
+    "end": 132.869
+   },
+   "key": "",
+   "result": -0.0943,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.43"
+  },
+  {
+   "id": "p_iret",
+   "fn": "absolute_return",
+   "args": {
+    "start": 29.9617,
+    "end": 21.9508
+   },
+   "key": "",
+   "result": -0.2674,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "26.74"
+  },
+  {
+   "id": "p_cash",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3337.594329,
+    "price": 5.35
+   },
+   "key": "",
+   "result": 17856.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "17,856"
+  },
+  {
+   "id": "p_sum",
+   "fn": "less",
+   "args": {
+    "amount": 4.25,
+    "minus": -1.1
+   },
+   "key": "",
+   "result": 5.35,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.35"
+  },
+  {
+   "id": "p_left",
+   "fn": "market_cap",
+   "args": {
+    "shares": 3337.594329,
+    "price": 21.9508
+   },
+   "key": "",
+   "result": 73263.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "73,263"
+  },
+  {
+   "id": "p_tot",
+   "fn": "less",
+   "args": {
+    "amount": 73262.87,
+    "minus": -17856.13
+   },
+   "key": "",
+   "result": 91119.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "91,119"
+  },
+  {
+   "id": "p_extra",
+   "fn": "less",
+   "args": {
+    "amount": 91119.0,
+    "minus": 90570.87
+   },
+   "key": "",
+   "result": 548.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "548"
+  },
+  {
+   "id": "t_ahg",
+   "fn": "absolute_return",
+   "args": {
+    "start": 95.4379,
+    "end": 272.7558
+   },
+   "key": "",
+   "result": 1.8579,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "185.79"
+  },
+  {
+   "id": "t_ahg_y",
+   "fn": "cagr",
+   "args": {
+    "start": 95.4379,
+    "end": 272.7558,
+    "years": 10
+   },
+   "key": "",
+   "result": 0.1107,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.07"
+  },
+  {
+   "id": "t_ahi",
+   "fn": "absolute_return",
+   "args": {
+    "start": 20.9729,
+    "end": 27.8635
+   },
+   "key": "",
+   "result": 0.3285,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "32.85"
+  },
+  {
+   "id": "t_ahi_y",
+   "fn": "cagr",
+   "args": {
+    "start": 20.9729,
+    "end": 27.8635,
+    "years": 10
+   },
+   "key": "",
+   "result": 0.0288,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.88"
+  },
+  {
+   "id": "t_chg",
+   "fn": "absolute_return",
+   "args": {
+    "start": 48.2822,
+    "end": 94.4689
+   },
+   "key": "",
+   "result": 0.9566,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "95.66"
+  },
+  {
+   "id": "t_chg_y",
+   "fn": "cagr",
+   "args": {
+    "start": 48.2822,
+    "end": 94.4689,
+    "years": 10
+   },
+   "key": "",
+   "result": 0.0694,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.94"
+  },
+  {
+   "id": "t_chi",
+   "fn": "absolute_return",
+   "args": {
+    "start": 13.9199,
+    "end": 12.4698
+   },
+   "key": "",
+   "result": -0.1042,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.42"
+  },
+  {
+   "id": "t_chi_y",
+   "fn": "cagr",
+   "args": {
+    "start": 13.9199,
+    "end": 12.4698,
+    "years": 10
+   },
+   "key": "",
+   "result": -0.0109,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.09"
+  },
+  {
+   "id": "t_ah5g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 95.4379,
+    "end": 173.7205
+   },
+   "key": "",
+   "result": 0.8202,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "82.02"
+  },
+  {
+   "id": "t_ah5i",
+   "fn": "absolute_return",
+   "args": {
+    "start": 20.9729,
+    "end": 25.7753
+   },
+   "key": "",
+   "result": 0.229,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "22.90"
+  },
+  {
+   "id": "t_ah10g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 173.7205,
+    "end": 272.7558
+   },
+   "key": "",
+   "result": 0.5701,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "57.01"
+  },
+  {
+   "id": "t_ah10i",
+   "fn": "absolute_return",
+   "args": {
+    "start": 25.7753,
+    "end": 27.8635
+   },
+   "key": "",
+   "result": 0.081,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.10"
+  },
+  {
+   "id": "m_share",
+   "fn": "ratio",
+   "args": {
+    "part": 0.17,
+    "whole": 28.2889
+   },
+   "key": "",
+   "result": 0.006,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.60"
+  },
+  {
+   "id": "r_30",
+   "fn": "after_charge",
+   "args": {
+    "amount": 0.1,
+    "charge": 0.3
+   },
+   "key": "",
+   "result": 0.07,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.0"
+  },
+  {
+   "id": "g_30",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.07,
+    "years": 10
+   },
+   "key": "",
+   "result": 196715.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,96,715"
+  },
+  {
+   "id": "r_20",
+   "fn": "after_charge",
+   "args": {
+    "amount": 0.1,
+    "charge": 0.2
+   },
+   "key": "",
+   "result": 0.08,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.0"
+  },
+  {
+   "id": "g_20",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.08,
+    "years": 10
+   },
+   "key": "",
+   "result": 215892.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,15,892"
+  },
+  {
+   "id": "r_5",
+   "fn": "after_charge",
+   "args": {
+    "amount": 0.1,
+    "charge": 0.05
+   },
+   "key": "",
+   "result": 0.095,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.5"
+  },
+  {
+   "id": "g_5",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.095,
+    "years": 10
+   },
+   "key": "",
+   "result": 247823.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,47,823"
+  },
+  {
+   "id": "g_0",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10
+   },
+   "key": "",
+   "result": 259374.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,59,374"
+  },
+  {
+   "id": "g_gap",
+   "fn": "less",
+   "args": {
+    "amount": 259374,
+    "minus": 196715
+   },
+   "key": "",
+   "result": 62659.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "62,659"
+  },
+  {
+   "id": "g_gain",
+   "fn": "less",
+   "args": {
+    "amount": 259374,
+    "minus": 100000
+   },
+   "key": "",
+   "result": 159374.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,59,374"
+  },
+  {
+   "id": "g_be",
+   "fn": "ratio",
+   "args": {
+    "part": 62659,
+    "whole": 159374
+   },
+   "key": "",
+   "result": 0.393,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "39.3"
+  },
+  {
+   "id": "u_gr",
+   "fn": "absolute_return",
+   "args": {
+    "start": 2324,
+    "end": 2689
+   },
+   "key": "",
+   "result": 0.157,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.7"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "AMCs may declare IDCW in accordance with the offer document and SEBI guidelines.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 45",
+   "effective": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "r2",
+   "rule": "Options must be named Payout, Reinvestment or Transfer of 'Income Distribution cum capital withdrawal'; offer documents and the point of subscription must disclose that capital can be distributed; the account statement must split income from capital.",
+   "instrument": "SEBI/HO/IMD/DF3/CIR/P/2020/194 para 4, now Master Circular 2026 paras 12.1-12.3",
+   "effective": "2021-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r3",
+   "rule": "Trustees decide the amount and record date, subject to distributable surplus; NAV is adjusted at close of business on the record date.",
+   "instrument": "Master Circular 2026 para 12.5.1(a)-(b) (origin: SEBI/IMD/CIR No. 3/65370/06, 21 Apr 2006, and No.1/64057/06, 4 Apr 2006)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r4",
+   "rule": "The decision is displayed on the AMC website within one calendar day; the record date is two working days after newspaper publication.",
+   "instrument": "Master Circular 2026 para 12.5.1(c) (origin: SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, 25 Nov 2022, para 2(I)(a), for the two working days, which prints no start date)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r5",
+   "rule": "IDCW is paid within 7 working days of the record date.",
+   "instrument": "Reg 46(1); Master Circular 2026 para 12.4 (origin: SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161, 25 Nov 2022, para 2(I)(b), which prints no start date)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r6",
+   "rule": "Interest at 15% a year for the period of delay is payable by the AMC.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 46(2); Master Circular para 15.4",
+   "effective": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "r7",
+   "rule": "Trustees may delegate declaration of IDCW up to monthly frequency to AMC officials including the CEO, on stated conditions, and must ratify it.",
+   "instrument": "Master Circular 2026 para 12.5.2(b) (origin: SEBI/HO/IMD/DF2/CIR/P/2021/024, 4 Mar 2021, para 13.3, in force from the effective date of the February 2021 amendment regulations)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r8",
+   "rule": "Unrealised gains cannot be distributed.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, Eighth Schedule para (a)",
+   "effective": "2026-04-01",
+   "source": "s3"
+  },
+  {
+   "id": "r9",
+   "rule": "Unit Premium Reserve cannot be used to pay IDCW.",
+   "instrument": "Master Circular 2026 para 12.6 (origin: SEBI/IMD/CIR No 18/198647/2010, 15 Mar 2010)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r10",
+   "rule": "Payout advertisements must show rupees per unit, face value and NAV, and say the NAV falls by the payout.",
+   "instrument": "Master Circular 2026 paras 14.1.1-14.1.3",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r11",
+   "rule": "Unclaimed IDCW is moved to a separate plan after 90 and by 105 calendar days, with income paid to the investor for up to three years.",
+   "instrument": "Master Circular 2026 paras 15.5.4-15.5.5 (footnoted to a SEBI letter to AMFI of 22 Jan 2025 for the transfer window)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r12",
+   "rule": "IDCW is income of the unit holder, taxed at applicable rates; distribution tax on the fund ended for income distributed after 31 March 2020.",
+   "instrument": "Finance Act, 2020, sections 7 and 60; now Income-tax Act, 2025, section 92",
+   "effective": "2020-04-01",
+   "source": "s14"
+  },
+  {
+   "id": "r13",
+   "rule": "Tax is deducted at 10% on income from mutual fund units paid to a resident, threshold ₹10,000; not on capital gains.",
+   "instrument": "Income-tax Act, 2025, section 393(1) Table Sl. No. 4(i) and 393(4) Table Sl. No. 4",
+   "effective": "2026-04-01",
+   "source": "s12"
+  },
+  {
+   "id": "r14",
+   "rule": "Tax is deducted at 20% plus surcharge and cess (or a lower treaty rate) on income from mutual fund units paid to a non-resident.",
+   "instrument": "Income-tax Act, 2025, section 393(2) Table Sl. No. 10, Note 2 (the 20%); surcharge and cess as stated in TRUST Mutual Fund's Statement of Additional Information",
+   "effective": "2026-04-01",
+   "source": "s12"
+  },
+  {
+   "id": "r15",
+   "rule": "No deduction, including interest, is allowed against income from mutual fund units.",
+   "instrument": "Income-tax Act, 2025, section 93(2), as substituted by Finance Act, 2026, section 44",
+   "effective": "2026-04-01",
+   "source": "s13"
+  },
+  {
+   "id": "r16",
+   "rule": "Stripping losses on units are ignored in the stated windows (bought within 3 months before the record date, sold within 9 months after it): for a cash payout only where that income is exempt; for free bonus units, where the bonus units are kept.",
+   "instrument": "Income-tax Act, 2025, section 175(8)-(10)",
+   "effective": "2026-04-01",
+   "source": "s12"
+  },
+  {
+   "id": "r17",
+   "rule": "Depositories are directed to build SWP and STP standing instructions for units held in demat form, in two phases; the facility itself is due on the later dates in the table of announced changes.",
+   "instrument": "SEBI circular HO/47/14/13(2)2026-MRD-POD2/I/16590/2026 (depositories implement in two phases, see announced changes)",
+   "effective": "2026-07-17",
+   "source": "s10"
+  },
+  {
+   "id": "r18",
+   "rule": "Mutual funds may borrow within the day to meet unitholder payouts, IDCW included, and repay by the end of the day or convert to overnight borrowing within the limits of regulation 42(1); the intraday cost is the AMC's.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(2); SEBI circular HO/(92)2026-IMD-POD-2/I/16006/2026, 10 Jul 2026",
+   "effective": "2026-09-01",
+   "source": "s58"
+  },
+  {
+   "id": "r19",
+   "rule": "Stamp duty of 0.005% applies to units allotted, including on IDCW reinvestment.",
+   "instrument": "Indian Stamp Act, 1899, Schedule I, Article 56A(a), inserted by the Finance Act, 2019, section 21(v); start date from a fund house's Statement of Additional Information citing notifications of 30 Mar 2020 (not read by FinLit)",
+   "effective": "2020-07-01",
+   "source": "s62"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Common Advertisement Code applies to AMCs in addition to Chapter 14 of the Mutual Fund Master Circular, which holds the IDCW advertisement rules; the regulations' own Fifth Schedule is omitted from the same day",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "s11"
+  },
+  {
+   "id": "a2",
+   "change": "Unit-based SWP/STP standing instructions for units held in demat form (Phase I)",
+   "stage": "notified, effective later",
+   "announced": "2026-07-17",
+   "expected": "2027-01-31",
+   "source": "s10"
+  },
+  {
+   "id": "a3",
+   "change": "Amount-based SWP/STP standing instructions for units held in demat form (Phase II)",
+   "stage": "notified, effective later",
+   "announced": "2026-07-17",
+   "expected": "2027-04-30",
+   "source": "s10"
+  },
+  {
+   "id": "a4",
+   "change": "A no-deduction declaration for income from units may also be given electronically to a depository, where the units or securities are held with it (section 393(6)(b)); the Act also requires that 'such securities' be listed on a recognised stock exchange and does not say whether that covers mutual fund units",
+   "stage": "notified, effective later",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "s13"
+  },
+  {
+   "id": "a6",
+   "change": "A dedicated scheme in which investors could direct a stated part of their IDCW or redemption payout to a social cause (Option A of a draft circular on third-party payments)",
+   "stage": "consultation paper (draft circular)",
+   "announced": "2026-05-20",
+   "expected": "not announced",
+   "source": "s61"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How does an IDCW option differ from a Growth option in the same scheme?",
+   "bank_ids": [
+    "MFD-05"
+   ]
+  },
+  {
+   "q": "Is an IDCW extra income on top of the NAV?",
+   "bank_ids": []
+  },
+  {
+   "q": "On which day does the NAV drop after an IDCW?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is an IDCW taxed, and when is TDS deducted?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does IDCW reinvestment give the same result as Growth?",
+   "bank_ids": []
+  },
+  {
+   "q": "What can an IDCW be paid from?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a withdrawal plan from Growth units the same as an IDCW?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/economy/income-tax-and-capital-gains",
+   "/learn/economy/mutual-fund-categories"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "An option is a way of holding a scheme, not a separate fund."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 4: the NAV without the payout"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The three forms"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Formula 1: the NAV after a payout"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI/HO/IMD/DF3/CIR/P/2020/194"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Four dated changes touch this subject"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "No deductions from 1 April 2026."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "United Kingdom: the same tax either way"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Five payouts, one return"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For a holder who does not need the cash"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Mistaking a payout for a yield."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "AMFI's daily NAVs for both options."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Live NAVs, returns and scheme data are on FinLit's"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read Chapter 12 of the Mutual Fund Master Circular, SEBI circulars, letters and board releases on IDCW and SWP/STP each quarter, the tax sections (92, 93, 175, 393) after each Union Budget, and refresh the NAV examples each year.",
+  "every": "quarter",
+  "next_review": "2027-02-15",
+  "watch": [
+   "SWP/STP on demat units (31 Jan and 30 Apr 2027)",
+   "Union Budget 2027: TDS threshold, deductions against IDCW",
+   "Common Advertisement Code (8 Apr 2027)",
+   "Depository route for no-deduction declarations (1 Apr 2027)",
+   "SEBI letter of 13 May 2026 on the IDCW track record: find its text",
+   "SEBI annual report: unclaimed dividends"
+  ]
+ },
+ "glossary": {
+  "Growth option": "The form of a scheme that pays nothing out and keeps every gain in the NAV.",
+  "IDCW": "Income Distribution cum Capital Withdrawal: the name since April 2021 for a mutual fund's former dividend option.",
+  "Record date": "The day whose register of unit holders decides who receives a payout.",
+  "Distributable surplus": "Realised profit and income, net of losses and expenses, from which an IDCW may be paid.",
+  "Equalisation reserve": "The part of a unit's sale price that stands for gains already realised; it may be paid out as IDCW.",
+  "Unit premium reserve": "The part of a unit's sale price that does not stand for realised gains; it may not be paid out as IDCW.",
+  "Payout rate": "A payout per unit divided by the last NAV that includes it: a measure of money returned, not of return earned."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 62,
+  "calcs_recomputed": 123,
+  "findings": 13,
+  "fixed": 13,
+  "notes": 18,
+  "notes_open": []
+ }
+}
