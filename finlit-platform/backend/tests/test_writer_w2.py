@@ -23,7 +23,7 @@ COMPARE = [k for k, v in blueprints.SHAPES.items() if v.get("table")]
     ("7 the method from FinLit Learn", ["The method, so the member learns it", "FinLit Learn and the Glossary", "never invented"]),
     ("8 the member's language", ["Hinglish", "in their script", "Write in the language the member writes in"]),
     ("9 the period and the basis", ["consolidated or standalone", "nothing new since"]),
-    ("10 the close", ["What to watch", "To go\n     deeper: ", "never a price level"]),
+    ("10 the close", ["What to watch", "never a price level", "Write no next-question line after it"]),
 ])
 def test_the_writers_rules_carry_each_of_the_ten_habits(habit, words):
     for w in words:
@@ -62,12 +62,16 @@ async def test_the_system_prompt_is_one_cached_prefix_the_same_for_every_member_
     assert not re.search(r"\b20\d\d-\d\d-\d\d\b|\{[a-z_]+\}", S)       # no date of the day and no unfilled placeholder in the prefix
 
 
-def test_every_sectioned_blueprint_ends_with_meaning_context_watch_and_one_next_question():
+def test_every_sectioned_blueprint_ends_with_meaning_context_watch_as_the_graders_read_them():
     for k in SECTIONED:
         for lv in ("standard", "deep"):
             b = blueprints.blueprint(k, lv)
             assert '"What it means"' in b and '"Context"' in b and '"What to watch"' in b, (k, lv)
-            assert "To go deeper: " in b and "the other side" in b and "FinLit Learn or the Glossary" in b, (k, lv)
+            # B7's review (24 Dec 2026): the headings exactly as answershape reads them, its part sizes (MOST) and reason lines (REASON),
+            # and no next-question text line (parse() would file it as a What-to-watch point; the next questions go to the panel's chips)
+            assert '"4. What it means", "5. Context", "6. What to watch"' in b and "at most two points for What it means and What to watch, three for Context" in b, (k, lv)
+            assert 'one line starting "No ..." or "FinLit holds no ..."' in b and "To go deeper" not in b, (k, lv)
+            assert "the other side" in b and "FinLit Learn or the Glossary" in b, (k, lv)
             assert "then what the figure means in a few plain words" in b and "consolidated or standalone" in b, (k, lv)
             assert "those parts are the section titles instead" in b, (k, lv)
 
@@ -75,7 +79,8 @@ def test_every_sectioned_blueprint_ends_with_meaning_context_watch_and_one_next_
 def test_a_comparison_keeps_its_table_and_two_sections_and_gives_both_sides():
     for k in COMPARE:
         b = blueprints.blueprint(k)
-        assert "3. " not in b and b.index("one comparison table") < b.index("1. ") and "To go deeper: " in b
+        assert "3. " not in b and b.index("one comparison table") < b.index("1. ") and "To go deeper" not in b
+        assert '"N. What it means"' in b and "what the table says together" in b and '"N. Context"' in b   # answershape.problems needs both in a comparison too
         assert "each side its strength and its weaker figure" in b
 
 

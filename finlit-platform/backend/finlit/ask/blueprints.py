@@ -215,10 +215,14 @@ def blueprint(kind: Optional[str], level: str = "standard") -> str:
 _CLOSE = ("- Then, numbered on from the last section: \"What it means\" (what these figures say together, and the method behind them in two "
           "to four sentences from FinLit Learn or the Glossary, named: how this kind of business earns, how to read the measure), \"Context\" "
           "(the trend, peers or industry, and the other side: after good news the weaker figure or risk read, after bad news the strength), and "
-          "\"What to watch\" (one or two measures and the dated event that will show them, never a price level). One to three points each; a "
-          "part with nothing read for it is one line saying why. Last line: \"To go deeper: \" and one next question FinLit can answer.")
-_CLOSE_COMPARE = ("- In \"What stands out\", give each side its strength and its weaker figure, never one side only. Last line: \"To go deeper: \" "
-                  "and one next question FinLit can answer.")
+          "\"What to watch\" (one or two measures and the dated event that will show them, never a price level). Each part is a numbered "
+          "heading written exactly so (\"4. What it means\", \"5. Context\", \"6. What to watch\"); at most two points for What it means and "
+          "What to watch, three for Context; a part with nothing read for it is one line starting \"No ...\" or \"FinLit holds no ...\" saying "
+          "why. No next-question line after the parts: the panel offers the next questions.")
+_CLOSE_COMPARE = ("- In \"What stands out\", give each side its strength and its weaker figure, never one side only. Then two numbered parts, "
+                  "numbered on from the last section: \"N. What it means\", one point on what the table says together, and \"N. Context\", one "
+                  "point on the trend or the industry with its source in square brackets; a part with nothing read for it is one line starting "
+                  "\"No ...\" saying why. No next-question line after them: the panel offers the next questions.")
 # W2 habit 3: the question's own shape as headings
 _OWN_PARTS = ("When the question names its own parts (\"what went well and what did not\", \"the growth and the risks\", \"why did it fall and "
               "what next\"), those parts are the section titles instead, in the question's order, and what the sections above hold goes "
