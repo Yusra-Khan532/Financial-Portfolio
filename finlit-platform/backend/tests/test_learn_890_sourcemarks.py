@@ -72,7 +72,8 @@ def test_the_named_companys_own_figure_for_the_period_gets_the_mark():
 
 def test_a_sentence_without_one_company_one_period_and_a_statement_figure_gets_none():
     for body in ("<p>HDFC Bank earned ₹20,700 Cr of net profit in Jul–Sep 2026 and ICICI Bank ₹13,000 Cr.</p>",      # two companies
-                 "<p>HDFC Bank earned net profit of ₹20,700 Cr in Jul–Sep 2026, against ₹16,800 Cr in Jul–Sep 2025.</p>",  # two periods
+                 "<p>In Jul–Sep 2026 HDFC Bank earned net profit of ₹20,700 Cr, against Jul–Sep 2025's ₹16,800 Cr.</p>",   # two periods, no figure beside its own
+
                  "<p>HDFC Bank earned net profit of ₹20,700 Cr.</p>",                                                    # no period
                  "<p>HDFC Bank is worth ₹14,00,000 Cr in Jul–Sep 2026.</p>",                                             # not a statement figure
                  "<p>Its net profit was ₹20,700 Cr in Jul–Sep 2026.</p>",                                                 # refers back
@@ -344,8 +345,11 @@ def test_every_deep_reports_marks_name_their_company_and_period_and_change_no_te
                 assert f'href="/stocks/{c["symbol"]}"' in html.unescape(row_html), c
                 assert M._CELL_FIG.match(M._text_of(c["figure"])), c
                 continue
-            assert {p[0].isoformat() for p in M.periods(c["sentence"])} == {c["end_date"]}, c
-            if c.get("via") == "heading":                  # a snapshot's own sentence: its heading names the company (test_learn_890_snapshot_marks)
+            if c.get("via", "").startswith("own period"):  # several periods: its own is beside it (test_learn_890_own_period_marks)
+                assert c["end_date"] in {p[0].isoformat() for p in M.periods(c["sentence"])}, c
+            else:
+                assert {p[0].isoformat() for p in M.periods(c["sentence"])} == {c["end_date"]}, c
+            if c.get("via") in ("heading", "own period, heading"):                  # a snapshot's own sentence: its heading names the company (test_learn_890_snapshot_marks)
                 assert not M.named(c["sentence"], keys, words), c
             else:
                 assert set(M.named(c["sentence"], keys, words)) == {c["symbol"]}, c

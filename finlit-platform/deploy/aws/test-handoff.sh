@@ -92,12 +92,13 @@ ok "a cut-off handover: the running app-b is reused" "0:up app;stop app-b;rm app
 start; echo NEW > "$T/current"; printf 'MemAvailable: 200000 kB\nSwapFree: 100000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "little memory free: app restarted in place, no app-b" "0:up app" "$rc:$(ups)"
 ok "...nothing marked as leaving (no other website to send visitors to)" "0" "$(grep -c 'finlit-draining' "$T/calls")"
-ok "...and the log says why, with the figures" "1" "$(grep -c 'only 292 MB of memory and swap are free, under the 800 MB a second website container needs (its 500 MB ceiling + 300 MB)' "$T/calls")"
-# 9b. the guard needs app-b's WHOLE ceiling plus the reserve (800 MB by default), read live from /proc/meminfo: 700 MB free is not enough
-start; echo NEW > "$T/current"; printf 'MemAvailable: 400000 kB\nSwapFree: 316800 kB\n' > "$T/meminfo"; handoff_app; rc=$?
-ok "700 MB free (under 500 MB ceiling + 300 MB): in place, never a second container" "0:up app" "$rc:$(ups)"
-start; echo NEW > "$T/current"; printf 'MemAvailable: 500000 kB\nSwapFree: 320000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
-ok "800 MB free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...and the log says why, with the figures" "1" "$(grep -c 'only 292 MB of memory and swap are free, under the 900 MB a second website container needs (its 600 MB ceiling + 300 MB)' "$T/calls")"
+# 9b. the guard needs app-b's WHOLE ceiling plus the reserve (900 MB by default since 24 Dec 2026: 600m + 300), read live from /proc/meminfo:
+#     800 MB free (enough for the old 500m default) is not enough
+start; echo NEW > "$T/current"; printf 'MemAvailable: 500000 kB\nSwapFree: 319200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "800 MB free (under 600 MB ceiling + 300 MB): in place, never a second container" "0:up app:1" "$rc:$(ups):$(grep -c 'under the 900 MB a second website container needs (its 600 MB ceiling' "$T/calls")"
+start; echo NEW > "$T/current"; printf 'MemAvailable: 500000 kB\nSwapFree: 421600 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "900 MB free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
 # 9d. (18 Dec 2026) swap is not room to run in: 200 MB of RAM free with 1.8 GB of swap free passes memory + swap, but app-b would run from swap
 start; echo NEW > "$T/current"; printf 'MemAvailable: 204800 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "200 MB of RAM free, lots of swap: app restarted in place, no app-b" "0:up app" "$rc:$(ups)"
@@ -142,7 +143,7 @@ rm -f "$T/env"
 echo "APP_MEM_LIMIT=1g" > "$T/env"
 start; echo NEW > "$T/current"; printf 'MemAvailable: 900000 kB\nSwapFree: 300000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "APP_MEM_LIMIT=1g: 1171 MB free is under 1324 MB, in place" "0:up app:1" "$rc:$(ups):$(grep -c 'under the 1324 MB' "$T/calls")"
-for v in 600M:600 524288000:500 junk:500 '':500; do echo "APP_MEM_LIMIT=${v%%:*}" > "$T/env"; ok "APP_MEM_LIMIT=${v%%:*} reads as ${v##*:} MB" "${v##*:}" "$(app_limit_mb)"; done
+for v in 600M:600 500m:500 524288000:500 junk:600 '':600; do echo "APP_MEM_LIMIT=${v%%:*}" > "$T/env"; ok "APP_MEM_LIMIT=${v%%:*} reads as ${v##*:} MB" "${v##*:}" "$(app_limit_mb)"; done
 rm -f "$T/env"
 # 10. app not running at all (a new server): started directly, no app-b
 start; echo NEW > "$T/current"; rm -f "$T/run-app" "$T/ok-app"; handoff_app; rc=$?

@@ -75,13 +75,39 @@ def _day(iso: Any) -> str:
         return ""
 
 
+def record_levels(name: str) -> Tuple[str, ...]:
+    """The four NSE levels of the sector an issue record names (the records use NSE's basic industries: "Industrial Products", "Heavy Electrical
+    Equipment"), placed in NSE's tree (finlit/taxonomy.py) at the deepest level the name is; () when NSE's tree has no such name. Pure: tested."""
+    from .. import taxonomy
+    by = taxonomy.tree()["by"]
+    k = taxonomy.key(name)
+    for level in reversed(taxonomy.LEVELS):
+        entry = by[level].get(k) if k else None
+        if entry:
+            return tuple(str(entry[lv]) for lv in taxonomy.LEVELS[: taxonomy.LEVELS.index(level) + 1] if entry.get(lv))
+    return ()
+
+
 def in_sector(item: Dict[str, Any], sector: str, classes: Dict[str, Sequence[Optional[str]]]) -> bool:
-    """By NSE's classification of the listed symbol (any of its four levels), else by the issue record's own sector. Pure: tested."""
+    """By NSE's classification of the listed symbol (any of its four levels), else by the issue record's own sector: placed in NSE's tree and
+    matched at every level (24 Dec 2026, M6-25: "capital goods" missed this year's issues the classification did not hold yet, whose records name
+    "Industrial Products" or "Heavy Electrical Equipment"), or, for a name not in the tree, as a phrase in it. A symbol placed in no basic industry
+    yet falls back to its record when its own levels do not match. Pure: tested."""
     k = norm(sector)
+    if not k:
+        return False
     sym = str(item.get("nse") or item.get("symbol") or "").upper()
-    if sym and sym in classes:
-        return any(norm(x or "") == k for x in classes[sym])
-    return bool(k) and f" {k} " in f" {norm(str(item.get('sector') or ''))} "
+    cls = classes.get(sym) if sym else None
+    if cls is not None:
+        if any(norm(x or "") == k for x in cls):
+            return True
+        if len(cls) >= 4 and cls[3]:
+            return False                                 # fully placed by NSE's classification: the record's own sector never overrides it
+    own = str(item.get("sector") or "")
+    levels = record_levels(own)
+    if levels:
+        return any(norm(x) == k for x in levels)
+    return f" {k} " in f" {norm(own)} "
 
 
 def picked(items: Sequence[Dict[str, Any]], sector: str, year: Optional[int], classes: Dict[str, Sequence[Optional[str]]],

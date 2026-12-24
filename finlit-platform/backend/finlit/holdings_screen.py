@@ -26,6 +26,7 @@ import logging
 import re
 import statistics
 import time
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import jsonx, provider_end
@@ -336,6 +337,25 @@ def guard_own(body: dict) -> dict:
     return guard_stored(body)[0]
 
 
+# 24 Dec 2026 (for #899, the coordinator): the answered patterns this website process could not use since it started, so the true number shows itself
+# in GET /api/jobs/status (`ownershipCapture`) rather than only in the log. One process serves the site (deploy/start.sh: --workers 1).
+_UNREADABLE: Dict[str, Any] = {"since": time.time(), "skipped": 0, "symbols": {}}
+
+
+def _note_unreadable(symbol: str, why: str) -> None:
+    _UNREADABLE["skipped"] += 1
+    _UNREADABLE["symbols"][symbol] = why[:120]
+
+
+def capture_unreadable() -> Dict[str, Any]:
+    """What the status page shows: how many captured shareholding answers were skipped as unreadable since this process started, by how many
+    companies, and up to 50 of them with the reason. Pure read of the process's counter."""
+    names = sorted(_UNREADABLE["symbols"])
+    return {"since": datetime.fromtimestamp(_UNREADABLE["since"], tz=timezone.utc).isoformat(timespec="seconds"), "skipped": _UNREADABLE["skipped"],
+            "companies": len(names), "examples": [{"symbol": n, "why": _UNREADABLE["symbols"][n]} for n in names[:50]],
+            "note": "captured shareholding-pattern answers the batch read (index screen, industry facts) could not use, since the website started"}
+
+
 async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[dict, Any]]:
     """23 Dec 2026 (A3-auto's report 235: JWL and TITAGARH read as "no shareholding filing" while both file every quarter): a company whose report
     was pruned (21 Dec) or never built has no stored ownership section, but the FinEdge capture keeps its shareholding-pattern answer
@@ -344,6 +364,7 @@ async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[di
     if not syms:
         return {}
     import gzip
+    import json
     from .normalize import ownership
     out: Dict[str, Tuple[dict, Any]] = {}
     try:
@@ -354,13 +375,22 @@ async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[di
         log.warning("captured shareholding not read: %s", type(exc).__name__)
         return out
     for r in rows:
+        # 24 Dec 2026 (for #899, the coordinator): an answered pattern the read cannot use is logged with the company and the error, never dropped
+        # in silence; one such answer still never stops the others, and it is still not used
         try:
-            body = ownership.shareholding(jsonx.loads(gzip.decompress(bytes(r["body_gz"]))))
-        except Exception:   # nosec B112 - one unreadable answer never stops the others
+            # parsed as the capture stored and summarised it (Python's json, as every other reader of finedge_raw): FinEdge's answers can carry
+            # NaN, which jsonx refuses (24 Dec 2026, for #899, hardening: the capture stores with json); the parser treats a NaN as a missing figure
+            body = ownership.shareholding(json.loads(gzip.decompress(bytes(r["body_gz"]))))
+        except Exception as exc:
+            log.warning("captured shareholding of %s unreadable (fetched %s): %s: %s", r["symbol"], r["fetched_at"], type(exc).__name__, str(exc)[:200])
+            _note_unreadable(r["symbol"], f"{type(exc).__name__}: {str(exc)[:100]}")
             continue
         if body.get("periods"):
             body["capturedAt"] = r["fetched_at"].isoformat(timespec="seconds")
             out[r["symbol"]] = (body, r["fetched_at"])
+        else:
+            log.warning("captured shareholding of %s unreadable (fetched %s): answered with rows but no quarter could be read", r["symbol"], r["fetched_at"])
+            _note_unreadable(r["symbol"], "answered with rows but no quarter could be read")
     return out
 
 

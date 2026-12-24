@@ -659,8 +659,8 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
             for m in re.finditer(r'<span class="lv" data-lv="([^"]+)">([^<]*)</span>', h):
                 if m.group(1) != "d" and not m.group(1).startswith("w:"):
                     marks.setdefault(m.group(1), set()).add(m.group(2).strip())
-    # task #834: a warning until every deep report (both A3 queues) passes, then an error
-    warns += ["warn: " + w for w in bare_counts(doc, facts)]
+    # task #834: an error since 24 Dec 2026, when every deep report on main passed (both A3 queues; 268 reports, 0 warnings after #2495 and #2507)
+    errs += bare_counts(doc, facts)
     warns += ["warn: " + w for w in stored_faults(doc, facts)]   # the coordinator, 22 Dec 2026: a warning until every live report is fixed
     warns += ["warn: " + w for w in live_mark_faults(doc, facts)]   # A12b's finding, 22 Dec 2026: a warning until every stored report is fixed
     for k, texts in marks.items():

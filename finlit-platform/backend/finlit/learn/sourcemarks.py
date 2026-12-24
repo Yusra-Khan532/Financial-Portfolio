@@ -379,7 +379,7 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                     spans = period_spans(sent)
                     ps = {(p[2], p[3]) for p in spans}
                     ends = {p[0] for p in ps}
-                    if len(ends) != 1:
+                    if not ends:
                         continue
                     who = named(sent, keys, words)
                     via = ""
@@ -389,6 +389,17 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                     elif _REFERS_BACK.match(sent):
                         continue
                     if len(who) != 1:
+                        continue
+                    if len(ends) > 1:       # several periods: only a figure written right before its own period ("₹1,023 Cr in Oct–Dec 2025")
+                        sym = next(iter(who))
+                        for fs, fe, end, said in _own_period(sent, sm.start(), at, who[sym], spans):
+                            hs, he = at[fs][0], at[fe - 1][1]
+                            if (sym, end) in seen or "<" in inner[hs:he]:
+                                continue
+                            seen.add((sym, end))
+                            out.append({"section": si, "field": field, "start": off + hs, "end": off + he, "symbol": sym, "end_date": end.isoformat(),
+                                        "period": said, "figure": inner[hs:he], "sentence": sent.strip(),
+                                        "via": "own period, heading" if via == "heading" else "own period"})
                         continue
                     sym, end = next(iter(who)), next(iter(ends))
                     if (sym, end) in seen:
@@ -406,6 +417,42 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
             for tm in _TABLE.finditer(h):
                 out.extend(dict(c, section=si, field=field, start=tm.start() + c["start"], end=tm.start() + c["end"])
                            for c in table_candidates(tm.group(0)))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ own periods
+# Task #890 (A14, after #2469): a sentence naming several periods, each figure written right before its own ("revenue stepped up from
+# ₹1,023 Cr in Oct–Dec 2025 to ₹1,456 Cr in Jan–Mar 2026"). Each such figure is the named company's for its own period when: the company is
+# named before it in the same part of the sentence, a statement word is between them and no group, market or ownership word, no other's
+# possessive and no approximation; it is not followed by "a year earlier" and is not a share ("51% of its"). "From", "against" and "than" do
+# not make it another period's here: its period is written beside it.
+_OWN_GAP = re.compile(r"\s+(?:in|for)\s+(?:the\s+)?")
+
+
+def _own_period(sent: str, base: int, at: List[Tuple[int, int, bool]], where: List[Tuple[int, int]],
+                spans: List[Tuple[int, int, date, str]]) -> List[Tuple[int, int, date, str]]:
+    """[(start, end in plain text, period end, the period as written)] for each figure written right before its own period. Pure."""
+    out: List[Tuple[int, int, date, str]] = []
+    figs = list(_FIG.finditer(sent))
+    for i, m in enumerate(figs):
+        p = next((x for x in spans if x[0] >= m.end() and _OWN_GAP.fullmatch(sent[m.end():x[0]])), None)
+        if p is None:
+            continue
+        part = sent.rfind(";", 0, m.start()) + 1
+        prior = [z for a, z in where if part <= a and z <= m.start()]
+        if not prior:
+            continue
+        between = sent[max(prior):m.start()]
+        if not _STMT.search(between) or _GROUP.search(between) or _NOT_STMT.search(between) or _ROUGH.search(between):
+            continue
+        if re.search(r"\b[A-Z][A-Za-z&.-]+(?:'s|’s)(?!\w)", between) or _EARLIER.match(sent[m.end():m.end() + 40]):
+            continue
+        if m.group(0).endswith("%") and re.match(r"\s+of\s+(?:its|their|the)\b", sent[m.end():m.end() + 12]):
+            continue
+        s, e = base + m.start(), base + m.end()
+        if any(at[k][2] for k in range(s, e)):
+            continue
+        out.append((s, e, p[2], p[3]))
     return out
 
 

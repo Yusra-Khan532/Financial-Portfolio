@@ -45,6 +45,10 @@ class WindowRun:
 class Sla:
     kind: str = "none"          # none | hours | active | session
     hours: float = 0.0
+    # 24 Dec 2026 (the coordinator, member-visible: listing stood at 10:31 IST for 2 h 50 min with the market open and its row said "not late"):
+    # in market hours the job also promises a run within this many hours, counted from the later of its last success and the day's open
+    # (due.sla_status); outside market hours `hours` alone holds
+    market_hours: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -486,6 +490,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
+    "index-history": "fixed: database only (no provider call): the capture's stored index answers read in batches of 200 into index_levels, one upsert per day; measured in tests at well under a minute",
     "errors-mail": "fixed: three Redis reads of one day's error counts (at most 300 rows) and one mail to the team; measured under 1 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
     "prune": "database: deletes old rows; measured about 9 s",
@@ -592,7 +597,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=150, honours_pause=False, stall_min=10,
             interval_min=30, interval_market=True, daily_at=(15, 50), windows=(W("AFTER_CLOSE", 2), W("MORNING", 6)),
-            sla=Sla("hours", 6), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
+            sla=Sla("hours", 6, market_hours=1.0), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
         Job("alerts-flag", ("refresh-alerts",), module="finlit.wake", priority=8, max_runtime_min=3, weight_mb=60, honours_pause=False, stall_min=3,
             windows=(W("MORNING", 4), W("AFTER_CLOSE", 4), W("NIGHT", 4)), what="refreshes the 'any member alert exists' flag"),
         Job("alerts-daily", ("check-alerts", "--kind", "daily"), priority=9, max_runtime_min=10, weight_mb=170, honours_pause=False, stall_min=10,
@@ -601,6 +606,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=5, active_hours=(7, 23), sla=Sla("none"), catchup=False, gate=Gate("WAHA_URL", "WhatsApp is not set up (WAHA_URL empty; docs/WHATSAPP.md)", kind="set"),
             what="forwards members' fresh alerts to WhatsApp (opted-in paid members; batched, paced and capped)"),
         # task #672 (launch L6 part 2): yesterday's errors (server 5xx and browser errors, by fingerprint; errortrack.py) mailed once to the team, from 00:10 IST
+        # 24 Dec 2026 (for #899, CMD-10): each index's long price history from the capture's stored answers (finlit/index_history.py), so
+        # /api/indices/<code>/history reaches back as far as FinEdge gave; database only, idempotent, at once after a deploy (catchup), then nightly
+        Job("index-history", ("index-history",), priority=70, max_runtime_min=10, weight_mb=120, windows=(W("NIGHT", 20),), sla=Sla("hours", 30),
+            catchup=True, what="each index's long price history read from the FinEdge capture's stored answers (index:price-historical) into "
+                               "index_levels, FinEdge's own dates, the newest answer winning; no provider call; the history route serves the days "
+                               "older than its live five years"),
         Job("errors-mail", ("errors-mail",), priority=9, max_runtime_min=5, weight_mb=60, daily_at=(0, 10), sla=Sla("hours", 30), catchup=False,
             deploy_hold_exempt=True, what="the day's errors list mailed to the team (one message a day)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=180, windows=(W("MORNING", 20),), day_rule=_weekdays,

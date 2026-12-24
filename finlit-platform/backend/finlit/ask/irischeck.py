@@ -155,7 +155,8 @@ def regrade(a: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
     if c.get("verdict") == UNMEASURED:     # #899: a call that did not complete is no answer to grade again: not measured, in either run
         return {"verdict": UNMEASURED, "score": None, "notes": (c.get("fixed") or {}).get("notes") or [f"not measured: {err}"]}
     engine = c.get("engine")
-    fixed = adjust(bankcheck.fixed(text, err, row, engine), text, row)
+    from .service import glossary_term_of
+    fixed = adjust(bankcheck.fixed(text, err, row, engine, glossary_term_of(c)), text, row)
     g = bank_grade(row, text, fixed["score"]) if text and engine != "guard" else None
     score = bankcheck.total(fixed["score"], g) if text else 0.0
     return {"verdict": verdict(score, fixed, bool(text.strip()) and not err, text, row.get("question"), engine=engine, named=row.get("entities")),
