@@ -1068,7 +1068,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         agg["quarter_profit_grew"] = sum(1 for x in yoy if x > 0)
         agg["quarter_profit_fell"] = sum(1 for x in yoy if x <= 0)
         agg["quarter_in_loss"] = sum(1 for r in same if (r["net_profit"][-1] or 0) < 0)
-    return {"doc_id": doc_id, "industry": industry, "path": d.get("path"), "as_of": as_of,
+    return {"doc_id": doc_id, "industry": industry, "path": d.get("slug"), "as_of": as_of,
             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": base,
             "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in "
                      "results_not_stored had no stored statements when the file was built: their results are left out of every sum and median "

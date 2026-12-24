@@ -880,6 +880,13 @@ def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted:
     return out
 
 
+def tree_path(doc_id: Optional[str]) -> Optional[str]:
+    """The Learn address (tree slug) of a doc, or None for a doc outside the tree. Every deep report's "path" is this address: the page, live
+    checks and links open the report there (#862; a hand-built report went to main with "path": null, coordinator 24 Dec 2026)."""
+    from .. import tree          # here, not at the top: the tree is not needed to build a skeleton for a synthetic doc
+    return (tree.by_id().get(doc_id or "") or {}).get("slug") or None
+
+
 def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Optional[str] = None, level: Optional[str] = None,
              title: Optional[str] = None, path: Optional[str] = None, facts_path: Optional[str] = None) -> Report:
     reg = reg or Registry(facts)
@@ -931,7 +938,8 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
     for a_, (_t, why) in owed.items():
         if a_ not in aspects_mod.not_applicable(level, industry):
             asp[a_] = {"status": "no_data", "reason": why}
-    return Report(doc_id or facts.get("doc_id") or "", level, title or g.get("name") or facts.get("industry") or "", path or facts.get("path"),
+    did = doc_id or facts.get("doc_id") or ""
+    return Report(did, level, title or g.get("name") or facts.get("industry") or "", tree_path(did) or path or facts.get("path"),
                   facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp,
                   quarters=list(_q(facts)))
 
@@ -1050,7 +1058,10 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
                          "lead": lead_html, "body_html": body, "blocks": [], "lenses": list(LENSES[s.key]),
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     asp = _slot_aspects(rep, sections, written, held)
-    doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
+    path = tree_path(rep.doc_id) or rep.path          # a doc in the tree always carries its tree address, whatever the skeleton was given
+    if not path:
+        raise ValueError(f"deep report {rep.doc_id!r} has no path: it is not in the Learn tree and the skeleton was given none")
+    doc = {"doc_id": rep.doc_id, "path": path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
            "standard": STANDARD, "aspects": asp, "writer": {"by": "a3-auto", "held": sorted(held)},
            # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
