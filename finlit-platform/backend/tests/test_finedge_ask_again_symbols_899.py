@@ -114,7 +114,7 @@ async def test_an_answer_the_shareholding_read_cannot_use_is_logged_with_the_com
 
 # ------------------------------------------------------------------------------------------------ an answer with NaN is read
 # 24 Dec 2026 (for #899, hardening): the capture stores and summarises an answer with Python's json, which reads NaN; the batch read used
-# jsonx.loads, which refuses NaN and Infinity (as orjson did), and the parser's float() kept a NaN as NaN and raised on "-". (JWL and TITAGARH,
+# jsonx.loads, which refuses NaN and Infinity (as the earlier JSON library did), and the parser's float() kept a NaN as NaN and raised on "-". (JWL and TITAGARH,
 # which first raised this, read correctly once #2498 went live: their answers carry no NaN.) Now the read parses as every other reader of
 # finedge_raw does, and a NaN, an infinity or a value that is not a number is a missing figure, never a number and never a reason to drop a company.
 NAN_PATTERN = ('{"stock_symbol": "ZZNAN", "status": "Success", "columns": ["Sep 2025", "Jun 2026", "Sep 2026"], "rows": ['
