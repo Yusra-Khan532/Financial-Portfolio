@@ -440,9 +440,22 @@ async def has_work(store: Any) -> bool:
 
 
 def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
-    """The run's reading order: results filings first (the ratios a regulator's format requires), then the presentations and calls; each newest
-    first, a document without a filing date last. Pure: tested."""
-    return sorted(todo, key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+    """The run's reading order. Each reader's own documents: results filings first (the ratios a regulator's format requires), then the
+    presentations and calls, each newest first, a document without a filing date last. The readers then take turns, one document each, in
+    READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
+    fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
+    Pure: tested."""
+    rank = {rid: i for i, (_, rid, _, _) in enumerate(READERS)}
+    groups: Dict[str, List[Tuple[Any, str, Any]]] = {}
+    for t in todo:
+        groups.setdefault(t[1], []).append(t)
+    for g in groups.values():
+        g.sort(key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+    turns = sorted(groups, key=lambda rid: (rank.get(rid, len(rank)), rid))
+    out: List[Tuple[Any, str, Any]] = []
+    for i in range(max((len(g) for g in groups.values()), default=0)):
+        out += [groups[rid][i] for rid in turns if i < len(groups[rid])]
+    return out
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:

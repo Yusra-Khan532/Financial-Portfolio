@@ -25,7 +25,7 @@
  "as_of": "2026-12-22",
  "reviewed": "2026-12-22",
  "glossary": {
-  "Liberalised Remittance Scheme": "The RBI's scheme under which a resident individual may send up to USD 250,000 abroad in a financial year for permitted current and capital account purposes.",
+  "Liberalised Remittance Scheme": "The RBI's scheme under which a resident individual may send up to US$250,000 abroad in a financial year for permitted current and capital account purposes.",
   "Current account transaction": "A foreign exchange transaction that does not change a resident's assets or liabilities outside India, such as travel, study or gifts.",
   "Capital account transaction": "A foreign exchange transaction that changes a resident's assets or liabilities outside India, such as investing or buying property abroad.",
   "Tax collected at source": "Tax that a seller or bank collects from the payer at the time of a transaction and deposits with the government; TCS for short."
@@ -37,7 +37,7 @@
  "ai_answers": [
   {
    "q": "How much can a resident Indian send abroad each year under LRS, and what TCS applies?",
-   "a": "USD 250,000 per financial year per resident individual, minors included; TCS rates are set by each year's Finance Act and are not yet published here.",
+   "a": "US$250,000 per financial year per resident individual, minors included; TCS rates are set by each year's Finance Act and are not yet published here.",
    "src": "From Liberalised Remittance Scheme (LRS) › The limit · RBI"
   },
   {
@@ -54,12 +54,12 @@
    "short": null,
    "access": "free",
    "layer": "live",
-   "lead": "A resident individual, minor or adult, may send up to USD 250,000 abroad each financial year under the RBI's Liberalised Remittance Scheme.",
-   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Yearly limit</small><b>USD 250,000</b><span>Per person, April–March · RBI</span></div><div class=\"kd-tile\"><small>Started</small><b>4 Feb 2004</b><span>At USD 25,000 · RBI</span></div><div class=\"kd-tile\"><small>PAN</small><b>Required</b><span>For every remittance · RBI</span></div><div class=\"kd-tile\"><small>Unspent money back</small><b>180 days</b><span>If not reinvested · RBI</span></div></div>",
+   "lead": "A resident individual, minor or adult, may send up to US$250,000 abroad each financial year under the RBI's Liberalised Remittance Scheme.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Yearly limit</small><b>US$250,000</b><span>Per person, April–March · RBI</span></div><div class=\"kd-tile\"><small>Started</small><b>4 Feb 2004</b><span>At US$25,000 · RBI</span></div><div class=\"kd-tile\"><small>PAN</small><b>Required</b><span>For every remittance · RBI</span></div><div class=\"kd-tile\"><small>Unspent money back</small><b>180 days</b><span>If not reinvested · RBI</span></div></div>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 35
+   "words": 33
   },
   {
    "no": 2,
@@ -68,12 +68,12 @@
    "short": null,
    "access": "free",
    "layer": "event",
-   "lead": "The RBI's LRS FAQs were last updated on 6 Apr 2023; the limit has been USD 250,000 since then and before.",
-   "body_html": "<ul class=\"kd-chg\"><li><time>6 Apr 2023</time><span>RBI updated its Liberalised Remittance Scheme FAQs. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>4 Feb 2004</time><span>Scheme introduced with a limit of USD 25,000, raised in stages since. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li></ul>",
+   "lead": "The RBI's LRS FAQs were last updated on 6 Apr 2023; the limit has been US$250,000 since then and before.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>6 Apr 2023</time><span>RBI updated its Liberalised Remittance Scheme FAQs. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>4 Feb 2004</time><span>Scheme introduced with a limit of US$25,000, raised in stages since. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li></ul>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 27
+   "words": 26
   },
   {
    "no": 3,
@@ -82,12 +82,12 @@
    "short": null,
    "access": "free",
    "layer": "primer",
-   "lead": "USD 250,000 per resident individual per financial year, for any permitted current or capital account purpose or a mix of the two; companies, firms, HUFs and trusts are not covered.",
-   "body_html": "<p>Under the <span class=\"kd-term\">Liberalised Remittance Scheme</span><button type=\"button\" class=\"kd-i\" data-g=\"Liberalised Remittance Scheme\" aria-label=\"What is Liberalised Remittance Scheme?\">i</button> every resident individual, including a minor (whose form a natural guardian countersigns), may remit up to USD 250,000 in each financial year. The limit covers <span class=\"kd-term\">Current account transaction</span><button type=\"button\" class=\"kd-i\" data-g=\"Current account transaction\" aria-label=\"What is Current account transaction?\">i</button>s such as travel, studies, medical treatment, gifts and maintenance of relatives, and <span class=\"kd-term\">Capital account transaction</span><button type=\"button\" class=\"kd-i\" data-g=\"Capital account transaction\" aria-label=\"What is Capital account transaction?\">i</button>s such as investing abroad or opening a foreign currency account. Remittances may be made in any freely convertible currency, and there is no limit on how often.</p>",
+   "lead": "US$250,000 per resident individual per financial year, for any permitted current or capital account purpose or a mix of the two; companies, firms, HUFs and trusts are not covered.",
+   "body_html": "<p>Under the <span class=\"kd-term\">Liberalised Remittance Scheme</span><button type=\"button\" class=\"kd-i\" data-g=\"Liberalised Remittance Scheme\" aria-label=\"What is Liberalised Remittance Scheme?\">i</button> every resident individual, including a minor (whose form a natural guardian countersigns), may remit up to US$250,000 in each financial year. The limit covers <span class=\"kd-term\">Current account transaction</span><button type=\"button\" class=\"kd-i\" data-g=\"Current account transaction\" aria-label=\"What is Current account transaction?\">i</button>s such as travel, studies, medical treatment, gifts and maintenance of relatives, and <span class=\"kd-term\">Capital account transaction</span><button type=\"button\" class=\"kd-i\" data-g=\"Capital account transaction\" aria-label=\"What is Capital account transaction?\">i</button>s such as investing abroad or opening a foreign currency account. Remittances may be made in any freely convertible currency, and there is no limit on how often.</p>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 80
+   "words": 79
   },
   {
    "no": 4,
@@ -153,11 +153,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what people ask about sending money abroad under LRS.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much can a resident Indian send abroad each year under LRS, and what TCS applies?</summary><div><p>Up to USD 250,000 per financial year (April to March) under the RBI's Liberalised Remittance Scheme, for any permitted current or capital account purpose or both; minors included. PAN is required. Tax collected at source (TCS) is a separate income-tax rule set by each year's Finance Act; FinLit has not yet published the 2026-27 TCS rates from an official source, so they are not stated here.</p></div></details><details class=\"kd-dd\"><summary>Can family members pool their LRS limits?</summary><div><p>Yes for most remittances, if each member meets the scheme's conditions. Not for capital account items such as opening a bank account or investing abroad, unless the family members are co-owners of the account or investment (RBI).</p></div></details><details class=\"kd-dd\"><summary>What can't be done under LRS?</summary><div><p>Among others: margin or margin calls to overseas exchanges, trading in foreign exchange abroad, buying FCCBs of Indian companies in the overseas secondary market, lottery or similar items, and capital account remittances to countries FATF names as non-cooperative (RBI).</p></div></details><details class=\"kd-dd\"><summary>Is income on investments made under LRS required to come back to India?</summary><div><p>No, it may be kept and reinvested abroad; foreign exchange received or unspent and not reinvested is brought back within 180 days (RBI).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much can a resident Indian send abroad each year under LRS, and what TCS applies?</summary><div><p>Up to US$250,000 per financial year (April to March) under the RBI's Liberalised Remittance Scheme, for any permitted current or capital account purpose or both; minors included. PAN is required. Tax collected at source (TCS) is a separate income-tax rule set by each year's Finance Act; FinLit has not yet published the 2026-27 TCS rates from an official source, so they are not stated here.</p></div></details><details class=\"kd-dd\"><summary>Can family members pool their LRS limits?</summary><div><p>Yes for most remittances, if each member meets the scheme's conditions. Not for capital account items such as opening a bank account or investing abroad, unless the family members are co-owners of the account or investment (RBI).</p></div></details><details class=\"kd-dd\"><summary>What can't be done under LRS?</summary><div><p>Among others: margin or margin calls to overseas exchanges, trading in foreign exchange abroad, buying FCCBs of Indian companies in the overseas secondary market, lottery or similar items, and capital account remittances to countries FATF names as non-cooperative (RBI).</p></div></details><details class=\"kd-dd\"><summary>Is income on investments made under LRS required to come back to India?</summary><div><p>No, it may be kept and reinvested abroad; foreign exchange received or unspent and not reinvested is brought back within 180 days (RBI).</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 207
+   "words": 206
   },
   {
    "no": 9,
