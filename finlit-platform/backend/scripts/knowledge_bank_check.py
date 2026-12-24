@@ -2,6 +2,7 @@
 question bank find that document among the Learn library's pieces?
 
     python scripts/knowledge_bank_check.py [K039 K062 ...]      (default: every written K document)
+    python scripts/knowledge_bank_check.py path/to/K039.json    (a draft not yet in data/knowledge/: read in place of any written copy, in memory only)
 
 It cuts every published Learn view (pack docs, concept docs, deep reports, written K documents) into the pieces FinLit AI searches
 (learn/chunker.pieces), ranks them for each claimed bank question by BM25 over the pieces' words (the keyword list of learn/search.py, without the
@@ -53,7 +54,11 @@ def corpus():
 
 
 def main() -> int:
-    want = sys.argv[1:] or sorted(knowledge.files())
+    drafts = {Path(a).stem: Path(a) for a in sys.argv[1:] if a.endswith(".json")}
+    if drafts:
+        written = knowledge.files
+        knowledge.files = lambda: {**written(), **drafts}
+    want = [Path(a).stem if a.endswith(".json") else a for a in sys.argv[1:]] or sorted(knowledge.files())
     bank = {}
     for f in ("qbank.json", "smoke.json"):
         bank.update({q["id"]: q["question"] for q in json.loads((ROOT / "finlit" / "ask" / f).read_text(encoding="utf-8"))["questions"]})
