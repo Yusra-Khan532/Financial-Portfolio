@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from .registry import Job, JobsConfig, disabled_reason
-from .schedule import (IST, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, next_active_start, next_window_start, night_shift, open_windows,
+from .schedule import (IST, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, market_open, next_active_start, next_window_start, night_shift, open_windows,
                        session_ready_at, window_open)
 
 RETRY_STEPS_MIN = (30, 60, 120)        # after the 1st, 2nd, 3rd and later failure in a row; reset by a success
@@ -138,8 +138,17 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
         deadline = _active_add(anchor, sla.hours, job.active_hours or (8, 23))
     else:   # session: a success must exist after each trading day's data is final; overdue sla.hours after the FIRST session that was missed
         deadline = _first_ready_after(anchor) + timedelta(hours=sla.hours)
+    span = sla.hours
+    if sla.market_hours and market_open(now):
+        # 24 Dec 2026: in market hours a run within market_hours of the later of the last success and today's open (the frozen listing, 07:48Z)
+        from datetime import time as _time
+        opened = datetime.combine(ist(now).date(), _time(9, 15), IST)
+        start = max(anchor, opened)     # stored times are timezone-aware UTC (as the age above needs); C2's review: no naive branch
+        mdeadline = start + timedelta(hours=sla.market_hours)
+        if mdeadline < deadline:
+            deadline, span = mdeadline, sla.market_hours
     late = _hours(now, deadline)
-    return SlaStatus(True, deadline, age, max(late, 0.0), late > 0, late > 0.5 * sla.hours)
+    return SlaStatus(True, deadline, age, max(late, 0.0), late > 0, late > 0.5 * span)
 
 
 def _day_ok(job: Job, now: datetime) -> bool:
