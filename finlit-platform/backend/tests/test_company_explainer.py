@@ -63,3 +63,17 @@ def test_five_year_growth_from_the_company_card_is_said_with_its_span_and_cited(
     assert lines == ["Sales grew 32.3% a year, compounded, over the last 5 years. (FinLit's TITAN company page, finlitventures.com/stocks/TITAN)",
                      "Profit grew 19.0% a year, compounded, over the last 5 years. (FinLit's TITAN company page, finlitventures.com/stocks/TITAN)"]
     assert [f["text"] for f in figures_in(lines[0])][:1] == ["32.3%"]
+
+
+def test_the_evidence_pack_is_one_list_for_the_composer_and_the_writer():
+    metrics = [{"label": "Sales CAGR", "value": 22.0, "unit": "%", "period": "5Y"}]
+    p = X.pack(Q2, "HDFC Bank", "HDFCBANK", HDFC, lender=True, metrics=metrics, about="HDFC Bank is a private-sector bank. (synthetic)",
+               risk="Asset quality is the main risk for a lender. (synthetic)", watch="Next results: 18 Jan 2027. (synthetic)", as_of="2026-12-24")
+    parts = [i["part"] for i in p["items"]]
+    assert parts[:3] == ["about", "quarter", "table"] and "well" in parts and "not" in parts and parts[-3:] == ["growth", "risk", "watch"]
+    assert p["asOf"] == "2026-12-24" and p["symbol"] == "HDFCBANK"
+    assert all(set(i) == {"part", "text", "source", "date"} for i in p["items"])
+    assert next(i for i in p["items"] if i["part"] == "quarter")["date"] == "2026-09-30"
+    plain = X.pack("What were HDFC Bank's latest results?", "HDFC Bank", "HDFCBANK", HDFC, lender=True)
+    assert "well" not in [i["part"] for i in plain["items"]] and plain["asOf"] == "2026-09-30"      # asked plainly: no went-well headings
+    assert X.pack("Tell me about X", "X", "X", {}, lender=False)["items"] == []                       # nothing held: nothing invented

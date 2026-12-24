@@ -152,3 +152,38 @@ def growth_lines(metrics: Sequence[Dict[str, Any]], sym: str) -> List[str]:
                 out.append(f"{word} grew {v:.1f}% a year, compounded, over the last {span}. (FinLit's {sym} company page, "
                            f"finlitventures.com/stocks/{sym})")
     return out
+
+
+def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, metrics: Sequence[Dict[str, Any]] = (),
+         about: Optional[str] = None, risk: Optional[str] = None, watch: Optional[str] = None, as_of: Optional[str] = None) -> Dict[str, Any]:
+    """The company evidence pack (ANSWER-PIPELINE.md S2): the same items for the composer and for the writer's note, each {part, text, source,
+    date}, in the order an answer uses them, and one as-of date for the whole answer (the company page's, else the quarter's end). Parts:
+    about, quarter (the verdict), table (Markdown rows), well / not (only when the question asks it that way), growth, risk, watch. A part with
+    nothing held is left out; the pack never holds a figure the inputs do not. Pure: tested."""
+    rows = quarter_rows(fin, lender)
+    items: List[Dict[str, Any]] = []
+    page = f"FinLit's {sym} company page"
+    if about:
+        items.append({"part": "about", "text": about, "source": page, "date": as_of})
+    end = None
+    q = (((fin or {}).get("quarterly") or {}).get("pl")) or {}
+    if rows:
+        per, ends = q.get("periods") or [], q.get("periodEnds") or []
+        i = per.index(rows[0]["period"]) if rows[0]["period"] in per else -1
+        end = str(ends[i])[:10] if 0 <= i < len(ends) and ends[i] else None
+        v = verdict(name, rows)
+        if v:
+            items.append({"part": "quarter", "text": v, "source": SRC, "date": end})
+        t = table(rows)
+        if t:
+            items.append({"part": "table", "text": "\n".join(t), "source": SRC, "date": end})
+        if asks_well_and_not(question):
+            split = well_and_not(rows)
+            items += [{"part": "well", "text": x, "source": SRC, "date": end} for x in split["well"]]
+            items += [{"part": "not", "text": x, "source": SRC, "date": end} for x in split["not"]]
+    items += [{"part": "growth", "text": x, "source": page, "date": as_of} for x in growth_lines(metrics, sym)]
+    if risk:
+        items.append({"part": "risk", "text": risk, "source": "FinLit Learn", "date": None})
+    if watch:
+        items.append({"part": "watch", "text": watch, "source": page, "date": as_of})
+    return {"company": name, "symbol": sym, "asOf": as_of or end, "items": items}
