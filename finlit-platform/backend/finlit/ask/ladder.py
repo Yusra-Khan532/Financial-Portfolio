@@ -574,7 +574,7 @@ HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answe
 
 
 def have_text(question: str, named: Sequence[str], written: bool = True,
-              nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
+              nearest: Sequence[Dict[str, str]] = (), opener: Optional[str] = None, gap: Optional[str] = None) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
     pages the question's words point to, Learn). Never empty. Pure: tested."""
@@ -592,6 +592,13 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
+    if opener:          # behind ASK_EXPLAIN (OWN-AI, 24 Dec 2026): the nearest held fact first, then the gap in one short line (ask/nearest)
+        from .nearest import GAP, opener_leads
+        said = kept or gap or GAP          # the meaning leads only when it is the answer; otherwise the gap does, and the meaning follows
+        lines = ([opener, said] if opener_leads(question) else [said, opener]) + ["The nearest figures FinLit has are on these pages:"]
+        lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+        lines.append(HAVE_AGAIN if written else HAVE_NARROW)
+        return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
              f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
@@ -3544,15 +3551,31 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     except _Unnamed:
         pass
     except _OnlyNotHeld as e:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        op = _have_opener(question)
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=op)
         said = " ".join(x[2:].strip() for x in e.args[0])
+        from .nearest import opener_leads
+        if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest
+            first, rest = text.split("\n", 1)
+            return {"rung": "have", "text": first + "\n" + said + "\n" + rest, "calls": [], "tools": [], "pages": links}
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
-        if hidden.get("gap") and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
-            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        op = _have_opener(question)
+        gap1 = hidden["gap"].split(";")[0].rstrip(".") + "." if hidden.get("gap") else None
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"], opener=op, gap=gap1)
+        if not op and gap1 and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
+            text = gap1 + "\n" + text
         return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
-    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
+
+
+def _have_opener(question: str) -> Optional[str]:
+    """Behind ASK_EXPLAIN only: the nearest held fact a have-reply opens with (ask/nearest.have_opener); None with the switch off."""
+    from . import explain
+    if not explain.on():
+        return None
+    from . import nearest
+    return nearest.have_opener(question)
