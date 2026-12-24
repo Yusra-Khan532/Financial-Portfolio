@@ -219,3 +219,24 @@ async def test_a_busy_host_never_stops_a_job_from_running_it_waits_for_the_first
     sup.clock.advance(seconds=60)
     await sup.step()
     assert sup.runner.started[:2] == ["bulky", "checker"]                        # bulky done: alone now, never asked, it runs (as a run-alone turn would)
+
+
+class BrokenResources(CalmResources):
+    def host_sample(self):
+        raise OSError("no /proc here")
+
+    def host_calm(self, need_mb):
+        raise OSError("no /proc here")
+
+
+@pytest.mark.asyncio
+async def test_an_unreadable_host_fails_open_the_job_is_admitted_and_the_reason_logged(caplog, tmp_path):
+    clock = FakeClock(DAY)
+    sup = Supervisor(jobs=[bulk(), audit()], state=MemoryState(), runner=FakeRunner(clock), resources=BrokenResources(False), signals=FakeSignals(),
+                     pause=FakePause(), clock=clock, config=config(boot_delay_s=0), env={}, probes={"w": _yes})
+    with caplog.at_level("WARNING", logger="finlit.jobs"):
+        await sup.step()
+    assert sorted(sup.runner.started) == ["bulky", "checker"]                     # never stuck
+    assert "host-calm check unavailable for" in caplog.text and "admitted" in caplog.text
+    calm = HostCalm(proc=str(tmp_path / "missing"))                                # no /proc files at all: no figures, admitted
+    assert calm.verdict(180) == (True, "no host figures to read")

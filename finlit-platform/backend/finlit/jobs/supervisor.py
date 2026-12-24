@@ -394,7 +394,11 @@ class Supervisor:
                       if n != job.name and self.jobs[n].cls in LONG_CLASSES]
             calm = getattr(self.resources, "host_calm", None)
             if beside and calm is not None:
-                ok, note = calm(self.weight_mb(job))
+                try:
+                    ok, note = calm(self.weight_mb(job))
+                except Exception as exc:   # an unreadable host never holds a job: it is admitted, and the reason logged (fail open)
+                    log.warning("host-calm check unavailable for %s (%s): admitted as before this rule", job.name, type(exc).__name__)
+                    ok, note = True, "host figures unreadable"
                 if not ok:
                     return f"waiting for a calm host before a second long job beside {beside[0]} ({note})"
         overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None and not market_open(now)   # #899; never in market hours
