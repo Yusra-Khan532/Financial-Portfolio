@@ -576,7 +576,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- prices and alerts
         Job("quotes", ("refresh-quotes", "--max-minutes", "7"), priority=4, max_runtime_min=10, weight_mb=210, honours_pause=False, stall_min=10,
             interval_min=qe, interval_idle_min=15, interval_market=True, visitor_gate="visitor_or_alerts", owns=("quotes",),
-            catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them"),
+            # 24 Dec 2026: the last run was at 14:03 and none came before 15:45, so every company page kept the 14:03 price after the close (listing writes
+            # another table). One run a weekday after the session, visitors or not, is owed until it succeeds: the closing prices.
+            daily_at=(15, 47), day_rule=_weekdays, catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them, and once after the close"),
         Job("scores-live", ("refresh-scores-live", "--max-minutes", "10"), priority=7, max_runtime_min=15, weight_mb=420, honours_pause=False, stall_min=10, probe="scores-live", min_gap_min=3,
             windows=(W("MORNING", 6),), catchup=False, owns=("score_lag",),
             what="real-time scores: the FinLit Prism rating of every company whose results were just stored, recalculated within minutes, one at a time (docs/REALTIME-SCORES.md)"),
