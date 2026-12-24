@@ -86,7 +86,7 @@ async def test_the_intake_writes_what_the_store_lacks_once_with_its_link_and_cat
         st = day.strftime("%d%m%Y")
         lists[day] = [_item("ZZIN1", f"{day} 10:30:01", link.format(1, st, 1)),               # listed, stored already (under the .in name)
                       _item("ZZIN2", f"{day} 10:30:02", link.format(2, st, 2)),               # listed, the store lacks it
-                      _item("ZZIN3", f"{day} 10:30:03", ""),                                  # listed, no exchange link: not written
+                      _item("ZZIN3", f"{day} 10:30:03", "-"),                                  # listed, no exchange link: stored without one
                       _item("ZZNOTLISTED", f"{day} 10:30:04", link.format(9, st, 4))]         # not a company FinLit lists
     for d in FF.BACKFILL_DAYS:
         st = d.strftime("%d%m%Y")
@@ -113,15 +113,16 @@ async def test_the_intake_writes_what_the_store_lacks_once_with_its_link_and_cat
         rep = await FF.intake(store, None, today=today, platform_client=client)
         days = [today - timedelta(days=i) for i in range(4)]
         assert asked == days + list(FF.BACKFILL_DAYS)
-        assert rep["days"][today.isoformat()] == {"status": "ok", "platform": 4, "added": 1, "notListedHere": 1, "noLink": 1}
-        assert rep["days"][(today - timedelta(days=1)).isoformat()]["added"] == 2                 # ZZIN1 and ZZIN2: neither stored that day
+        assert rep["days"][today.isoformat()] == {"status": "ok", "platform": 4, "added": 2, "notListedHere": 1, "noLink": 1}
+        assert rep["days"][(today - timedelta(days=1)).isoformat()]["added"] == 3                 # ZZIN1, ZZIN2 and ZZIN3: none stored that day
         assert rep["days"][(today - timedelta(days=3)).isoformat()]["status"] == "no answer: HTTP 503"
         assert rep["backfilled"] == [d.isoformat() for d in FF.BACKFILL_DAYS] and rep["caughtUp"] is None
         async with store.pool.acquire() as conn:
             row = await conn.fetchrow("SELECT link, company, source, title FROM feed_items WHERE symbol = 'ZZIN2' AND item_date = $1", today)
             assert row["link"] == link.format(2, today.strftime("%d%m%Y"), 2) and row["company"] == "Zz Intake Two" and row["source"] == "Exchange filing"
             assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN1' AND item_date = $1", today) == 1   # not twice
-            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol IN ('ZZIN3', 'ZZNOTLISTED')") == 0
+            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZNOTLISTED'") == 0
+            assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN3' AND item_date = $1 AND link IS NULL", today) == 1
             assert await conn.fetchval("SELECT count(*) FROM feed_items WHERE symbol = 'ZZIN2' AND item_date = ANY($1::date[])", list(FF.BACKFILL_DAYS)) == len(FF.BACKFILL_DAYS)
         # the next run: today, and the day that did not answer (the catch-up is not done until every day before answered); no backfill again
         asked.clear()
@@ -144,8 +145,8 @@ async def test_the_intake_writes_what_the_store_lacks_once_with_its_link_and_cat
             s = await FF.summary(conn, today)
         top = {d["day"]: d for d in s["days"]}
         y = top[(today - timedelta(days=1)).isoformat()]
-        assert y["platformListed"] == 3 and y["storedHasOfPlatform"] == 2 and y["storeLacks"] == 1 and y["storeLacksCompanies"] == ["ZZIN3"]
-        assert s["verdict"]["state"] == "short" and "platformVsFinedge" in s                       # ZZIN3 has no link: listed as missing, never hidden
+        assert y["platformListed"] == 3 and y["storedHasOfPlatform"] == 3 and y["storeLacks"] == 0 and y["storeLacksCompanies"] == []
+        assert s["verdict"]["state"] == "complete" and "platformVsFinedge" in s
         FF._cache.clear()
         st = await FF.status(store)
         assert "members see" in st["rules"]["complete"] and "every 30 minutes in market hours" in st["rules"]["intake"]
@@ -209,4 +210,51 @@ async def test_the_evening_check_stores_what_the_feed_lacks_and_keeps_its_counts
     finally:
         await client.aclose()
         async with store.pool.acquire() as conn:
+            await conn.execute(clean)
+
+
+def test_a_dash_is_no_link_and_the_date_is_the_exchanges_own():
+    from finlit.normalize.events import announcement, announcements
+    row = _item("ZZA", "2026-12-23 23:59:30", "-")
+    assert announcement(row)["link"] is None and announcement(row)["date"] == "2026-12-23"
+    assert announcement({**row, "announcement_date": ""}) is None
+    two = announcements([row, {**row, "description": "Other words"}, dict(row)])
+    assert len(two) == 2                                                              # no link: told apart by their words, the repeat dropped
+    r = FF.rows_of({"data": [{**row, "bse_code": "543210"}]}, date(2026, 12, 23))[0]
+    assert r["feed"] == announcement(row) and r["codes"] == ["ZZA", "543210"] and r["link"] is False
+
+
+@pg
+async def test_the_market_wide_save_and_the_company_loader_never_store_one_filing_twice(store):  # noqa: F811
+    """Part 07 (24 Dec 2026): no limit of 25 a company, "-" is no link, the company found by its symbol or codes, and the per-company refresh
+    after it adds nothing (the same dedupe_key), the other way round too."""
+    from finlit.feed import save_announcements
+    from finlit.normalize.events import announcements
+    day, now = date(2026, 12, 22), datetime(2026, 12, 22, 15, 0, tzinfo=timezone.utc)
+    link = "https://nsearchives.nseindia.com/corporate/ZZDK_221220261930{:02d}_X.pdf"
+    long = "Zz Dedupe Ltd has informed the Exchange regarding   " + "a long disclosure under Regulation 30 " * 40
+    items = [_item("ZZDKNSE", f"{day} 19:30:{i:02d}", link.format(i), f"filing number {i}") for i in range(30)]
+    items += [_item("ZZDKNSE", f"{day} 20:00:00", "-", "one with no link"), {**_item("ZZDKNSE", f"{day} 20:00:01", "-"), "description": long},
+              {**_item("ZZDKNSE", f"{day} 20:00:02", "-"), "description": "Short"},
+              {**_item("", f"{day} 20:00:03", "https://www.bseindia.com/xml-data/corpfiling/AttachLive/zzdk.pdf"), "bse_code": "999543"}]
+    clean = "DELETE FROM filing_feed_seen; DELETE FROM filing_feed_daily; DELETE FROM feed_items WHERE symbol LIKE 'ZZDK%'; DELETE FROM companies WHERE symbol LIKE 'ZZDK%'"
+    count = "SELECT count(*) FROM feed_items WHERE symbol = $1"
+    async with store.pool.acquire() as conn:
+        await conn.execute(clean)
+        await conn.execute("INSERT INTO companies (symbol, name, nse_code, bse_code) VALUES ('ZZDK', 'Zz Dedupe', 'ZZDKNSE', NULL), ('ZZDKB', 'Zz Bse', NULL, '999543')")
+        try:
+            rep = await FF._intake_day(conn, day, FF.rows_of({"data": items}, day), now)
+            assert rep == {"status": "ok", "platform": 34, "added": 34, "notListedHere": 0, "noLink": 3}
+            assert await conn.fetchval(count, "ZZDK") == 33 and await conn.fetchval(count, "ZZDKB") == 1
+            await save_announcements(conn, "ZZDK", "Zz Dedupe", announcements(items[:33], limit=100))          # the per-company refresh after it
+            assert await conn.fetchval(count, "ZZDK") == 33
+            assert (await FF._intake_day(conn, day, FF.rows_of({"data": items}, day), now))["added"] == 0      # and the intake again
+            s = (await FF.summary(conn, day))["days"][0]
+            assert s["platformListed"] == 34 and s["storeLacks"] == 0 and s["stored"]["announcements"] == 34   # the ones with no link counted too
+            await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZDK'")
+            await save_announcements(conn, "ZZDK", "Zz Dedupe", announcements(items[:33], limit=100))          # the company loader first
+            n = await conn.fetchval(count, "ZZDK")
+            assert (await FF._intake_day(conn, day, FF.rows_of({"data": items}, day), now))["added"] == 33 - n
+            assert await conn.fetchval(count, "ZZDK") == 33
+        finally:
             await conn.execute(clean)

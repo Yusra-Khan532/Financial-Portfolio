@@ -192,29 +192,39 @@ def dividends_by_fiscal_year(actions: List[dict], years: int = 6) -> dict:
 NOISE = {"Trading Window", "Copy of Newspaper Publication", "Shareholders meeting"}
 
 
+def announcement(row: Any) -> Optional[dict]:
+    """One provider announcement as the feed stores it; None without a usable date. The per-company loader (below) and the market-wide intake
+    (finlit/filingfeed.py) both read a row here, so one filing always gets one feed key (feed.dedupe_key) whichever stored it first. A link that
+    is no web address ("-", the data platform's mark for none) is no link."""
+    if not isinstance(row, dict):
+        return None
+    when = parse_date(row.get("announcement_date"))
+    if when is None:
+        return None
+    link = str(row.get("pdf_file_link") or "").strip()
+    return {
+        "date": when.isoformat(),
+        "time": str(row.get("announcement_date") or "")[11:16] or None,
+        "category": (row.get("category") or "General").strip(),
+        "description": (row.get("description") or "").strip(),
+        "link": link if link.startswith("http") else None,
+    }
+
+
 def announcements(payload: Any, limit: int = 25) -> List[dict]:
     rows = payload if isinstance(payload, list) else (payload or {}).get("announcements") or []
     out = []
     seen = set()
     for row in rows:
-        if not isinstance(row, dict):
+        a = announcement(row)
+        if a is None or a["category"] in NOISE:
             continue
-        when = parse_date(row.get("announcement_date"))
-        category = (row.get("category") or "General").strip()
-        link = row.get("pdf_file_link") or None
-        description = " ".join((row.get("description") or "").split())
-        key = (when, category, link)
-        content_key = (when, category, description.lower())
-        if when is None or key in seen or content_key in seen or category in NOISE:
+        content_key = (a["date"], a["category"], " ".join(a["description"].split()).lower())
+        key = (a["date"], a["category"], a["link"])
+        if content_key in seen or (a["link"] and key in seen):     # two filings with no link are one only when their words are the same
             continue
         seen.update({key, content_key})
-        out.append({
-            "date": when.isoformat(),
-            "time": str(row.get("announcement_date") or "")[11:16] or None,
-            "category": category,
-            "description": (row.get("description") or "").strip(),
-            "link": link,
-        })
+        out.append(a)
     out.sort(key=lambda r: (r["date"], r["time"] or ""), reverse=True)
     return out[:limit]
 
