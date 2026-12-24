@@ -533,7 +533,10 @@ async def _hub_public(store) -> Dict[str, Any]:
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
             # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)],
+            # the Knowledge Centre (family K): written documents only, by category in the list's order (KNOWLEDGE-CENTRE.md section 8a)
+            "knowledge": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs
+                          if x["family"] == "K" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
@@ -599,6 +602,7 @@ async def hub(request: Request):
         "pulse_date": (b or {}).get("date"),
         "indices": pub["indices"],
         "tools": pub["tools"],
+        "knowledge": pub.get("knowledge") or [],
         # task #751 D1: F&O Academy is no longer listed under Learn (its pages stay at /learn/fno-academy)
         "also": [{"name": "Glossary", "to": "/glossary"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
@@ -618,7 +622,7 @@ def _syn() -> Dict[str, List[str]]:
     return out
 
 
-GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
+GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

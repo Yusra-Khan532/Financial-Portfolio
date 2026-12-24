@@ -113,12 +113,19 @@ NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel
 # ------------------------------------------------------------------------------------------------ the list
 @lru_cache(maxsize=1)
 def registry() -> Tuple[Dict[str, str], ...]:
-    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave."""
+    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary."""
     if not LIST.exists():
         return ()
     with open(LIST, newline="", encoding="utf-8") as f:
         rows = tuple(dict(r) for r in csv.DictReader(f))
     return rows
+
+
+def primaries(doc_id: str) -> List[str]:
+    """The bank questions whose home is this document (the overlap map's bank_primary, kept in knowledge_docs.csv): FinLit AI should answer
+    them from it, so the document claims each one and the bank check fails when one misses the top 6."""
+    row = next((r for r in registry() if r["doc_id"] == doc_id), None)
+    return (row.get("bank_primary") or "").split() if row else []
 
 
 def by_path() -> Dict[str, Dict[str, str]]:
@@ -198,22 +205,48 @@ def _src_html(doc: Dict[str, Any]) -> str:
     return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
 
 
+TABLE_WORDS = 280      # a generated table is cut into runs of at most this many words, each under its own heading, so each run is one piece
+                       # the chunker keeps whole (learn/chunker.py cuts tables only by row count, and rule rows are long)
+
+
+def _runs(rows: List[str]) -> List[List[str]]:
+    out: List[List[str]] = [[]]
+    n = 0
+    for r in rows:
+        w = len(text_of(r).split())
+        if out[-1] and (n + w > TABLE_WORDS or len(out[-1]) >= 12):
+            out.append([])
+            n = 0
+        out[-1].append(r)
+        n += w
+    return [x for x in out if x]
+
+
+def _tables(title: str, head: str, rows: List[str]) -> str:
+    runs = _runs(rows)
+    parts = []
+    for i, run in enumerate(runs):
+        h = f"<h3>{title}</h3>" if i == 0 else f"<h4>{title}, continued ({i + 1} of {len(runs)})</h4>"
+        parts.append(f'{h}<div class="kd-tw"><table class="kd-t"><thead><tr>{head}</tr></thead><tbody>{"".join(run)}</tbody></table></div>')
+    return "".join(parts)
+
+
 def _rules_html(doc: Dict[str, Any]) -> str:
     out = ""
     rules = doc.get("rules") or []
     if rules:
-        rows = "".join(f"<tr><td>{_html.escape(r.get('rule') or '')}</td><td>{_html.escape(r.get('instrument') or '')}</td>"
-                       f"<td>{_html.escape(r.get('effective') or '')}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
-                       for r in rules)
-        out += ('<h3>Rules in force</h3><div class="kd-tw"><table class="kd-t"><thead><tr><th>Rule</th><th>Instrument</th><th>In force from</th>'
-                f"<th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>")
+        rows = [f"<tr><td>{_html.escape(r.get('rule') or '')}</td><td>{_html.escape(r.get('instrument') or '')}</td>"
+                f"<td>{_html.escape(r.get('effective') or '')}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
+                for r in rules]
+        out += _tables("Rules in force", "<th>Rule</th><th>Instrument</th><th>In force from</th><th>Source</th>", rows)
     ch = doc.get("announced_changes") or []
-    rows = "".join(f"<tr><td>{_html.escape(c.get('change') or '')}</td><td>{_html.escape(c.get('stage') or '')}</td>"
-                   f"<td>{_html.escape(c.get('announced') or '')}</td><td>{_html.escape(c.get('expected') or 'not announced')}</td>"
-                   f"<td><a href=\"#src-{_html.escape(c.get('source') or '')}\">source</a></td></tr>" for c in ch)
-    out += ('<h3>Changes announced, not yet in force</h3>' + (
-        '<div class="kd-tw"><table class="kd-t"><thead><tr><th>Change</th><th>Stage</th><th>Announced</th><th>Expected</th><th>Source</th></tr>'
-        f"</thead><tbody>{rows}</tbody></table></div>" if ch else f"<p>None announced as of {doc.get('as_of')}.</p>"))
+    rows = [f"<tr><td>{_html.escape(c.get('change') or '')}</td><td>{_html.escape(c.get('stage') or '')}</td>"
+            f"<td>{_html.escape(c.get('announced') or '')}</td><td>{_html.escape(c.get('expected') or 'not announced')}</td>"
+            f"<td><a href=\"#src-{_html.escape(c.get('source') or '')}\">source</a></td></tr>" for c in ch]
+    if ch:
+        out += _tables("Changes announced, not yet in force", "<th>Change</th><th>Stage</th><th>Announced</th><th>Expected</th><th>Source</th>", rows)
+    else:
+        out += f"<h3>Changes announced, not yet in force</h3><p>None announced as of {doc.get('as_of')}.</p>"
     return out
 
 
@@ -588,6 +621,10 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         for b in q.get("bank_ids") or []:
             if bank_ids is not None and b not in bank_ids:
                 err.append(f"questions: bank id {b} is not in the question bank")
+    claimed = {b for q in qs for b in q.get("bank_ids") or []}
+    for b in primaries(doc.get("doc_id") or ""):
+        if b not in claimed:
+            err.append(f"questions: the bank question {b} has this document as its home (knowledge_docs.csv) but no question claims it")
 
     # aspects
     asp = doc.get("aspects") or {}

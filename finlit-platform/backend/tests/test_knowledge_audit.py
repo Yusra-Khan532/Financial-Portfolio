@@ -249,6 +249,20 @@ def test_an_empty_announced_list_is_stated_on_the_page():
     assert "None announced as of 2026-12-24" in india["body_html"]
 
 
+def test_a_document_must_claim_every_bank_question_whose_home_it_is(monkeypatch):
+    monkeypatch.setattr(knowledge, "primaries", lambda doc_id: ["MFD-01", "MFD-02"] if doc_id == "K999" else [])
+    d = good()
+    assert any("MFD-02" in e for e in errors_with(d, "questions"))
+    d["questions"][1]["bank_ids"] = ["MFD-02"]
+    assert errors_with(d, "questions") == []
+
+
+def test_the_register_carries_the_290_primary_bank_questions_once_each():
+    homes = [b for r in knowledge.registry() for b in (r.get("bank_primary") or "").split()]
+    assert len(homes) == len(set(homes)) == 290
+    assert knowledge.primaries("K062") == ["MFD-21", "MFD-22", "PFT-02"] and knowledge.primaries("K084") == []
+
+
 def test_bank_ids_must_exist():
     d = good()
     d["questions"][0]["bank_ids"] = ["ZZZ-99"]
@@ -351,3 +365,17 @@ def test_every_written_k_document_passes_the_audit():
         lib = knowledge.library_paragraphs(skip_k=doc_id)
         err, _, _ = knowledge.audit(knowledge.load(doc_id), link_ok=ok, bank_ids=bank, library=lib)
         assert err == [], (doc_id, err[:20])
+
+
+def test_long_rule_tables_are_cut_into_runs_the_chunker_keeps_under_480_words():
+    """K062's 16 long rules once made one 718-word piece: the rules and changes tables are cut into runs of at most TABLE_WORDS words."""
+    from finlit.learn import chunker
+    d = good()
+    d["rules"] = [{"id": f"r{i}", "rule": "A long rule text " * 12, "instrument": "SEBI Master Circular para 1.2.3 " * 3, "effective": "2024-01-01",
+                   "source": "s1"} for i in range(20)]
+    pk = knowledge.to_pack(d)
+    india = next(s for s in pk["sections"] if s["key"] == "india")
+    assert india["body_html"].count("<table") > 2 and "Rules in force, continued" in india["body_html"]
+    ps = [p for p in chunker.pieces(pk, "d") if p["section_key"] == "india"]
+    assert ps and all(len(p["text"].split()) + sum(len(r.split()) for r in p["table_rows"]) <= 480 for p in ps)
+    assert sum(len(p["table_rows"]) for p in ps) >= 20

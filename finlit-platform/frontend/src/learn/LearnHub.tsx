@@ -294,6 +294,22 @@ function More({ h }: { h: Hub }) {
   );
 }
 
+/** The Knowledge Centre (docs/finlit-ai/KNOWLEDGE-CENTRE.md): the written K documents by category, shown once the first one is out. */
+function Knowledge({ h }: { h: Hub }) {
+  const docs = h.knowledge || [];
+  if (!docs.length) return null;
+  return (
+    <section id="knowledge" className="kh-block" aria-labelledby="knowledge-h">
+      <h2 id="knowledge-h">Knowledge Centre</h2>
+      <div className="kh-card"><h3>Knowledge Centre · {docs.length} docs</h3>
+        <p className="lk-sm">Deep guides to how markets, funds and capital raising work in India, with the rules in force and their sources.</p>
+        {toolAreas(docs).map(([g, ts]) => (
+          <details key={g} className="kh-tg" open><summary><span>{g}</span><small>{ts.length}</small></summary>
+            <div className="kh-tchips">{ts.map((t) => t.to ? <Link key={t.name} className="lk-chip" to={t.to}>{t.name}</Link> : <span key={t.name} className="lk-chip is-off">{t.name}</span>)}</div></details>))}</div>
+    </section>
+  );
+}
+
 export function HubView({ h }: { h: Hub }) {
   return (
     <div className="wrap lk kh">
@@ -316,6 +332,7 @@ export function HubView({ h }: { h: Hub }) {
       <Economy h={h} />
       <Industries h={h} />
       <More h={h} />
+      <Knowledge h={h} />
       <section id="ask-docs" className="kh-askrow" aria-label="Ask across all docs">
         <h2>Ask across all docs</h2>
         <div>{h.starters.map((q) => h.ai_on ? <button key={q} type="button" className="lk-chip" onClick={() => askAi(q)}>{q}</button> : <span key={q} className="lk-chip is-off">{q}</span>)}

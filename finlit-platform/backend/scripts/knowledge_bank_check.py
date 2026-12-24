@@ -8,7 +8,7 @@ It cuts every published Learn view (pack docs, concept docs, deep reports, writt
 (learn/chunker.pieces), ranks them for each claimed bank question by BM25 over the pieces' words (the keyword list of learn/search.py, without the
 database), and reports where the K document's first piece lands: hit@1, hit@3 and hit@6 (the weekly retrieval test's "page hit at 6"). The live
 search adds companies and FinLit's own vectors on top; this is the floor, measured before the page goes live, and again after (the bank's pass
-count must not fall). Exit 1 when a claimed primary question misses the top 6.
+count must not fall). Exit 1 when a primary question (bank_primary in knowledge_docs.csv) misses the top 6; a miss on an 'also' question is only reported.
 """
 from __future__ import annotations
 
@@ -74,6 +74,7 @@ def main() -> int:
         if not doc:
             print(f"{doc_id}: not written")
             continue
+        home = set(knowledge.primaries(doc_id))
         for q in doc.get("questions") or []:
             for b in q.get("bank_ids") or []:
                 qw = words(bank[b])
@@ -92,8 +93,8 @@ def main() -> int:
                     if len(ranked) >= 6:
                         break
                 rank = ranked.index(doc_id) + 1 if doc_id in ranked else None
-                misses += rank is None
-                print(f"{doc_id} {b} rank {rank or '>6'} | {bank[b]} | top: {ranked[:3]}")
+                misses += rank is None and b in home
+                print(f"{doc_id} {b} {'primary' if b in home else 'also'} rank {rank or '>6'} | {bank[b]} | top: {ranked[:3]}")
     return 1 if misses else 0
 
 

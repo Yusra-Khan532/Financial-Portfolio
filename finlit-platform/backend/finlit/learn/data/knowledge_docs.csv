@@ -1,200 +1,200 @@
-doc_id,category_no,category,category_slug,slug,path,title,wave
-K001,1,Macroeconomics & Economic Indicators,macroeconomics,gdp,/learn/knowledge/macroeconomics/gdp,GDP – Gross Domestic Product,2
-K002,1,Macroeconomics & Economic Indicators,macroeconomics,inflation-cpi-wpi-core,/learn/knowledge/macroeconomics/inflation-cpi-wpi-core,"Inflation: CPI, WPI and Core Inflation",2
-K003,1,Macroeconomics & Economic Indicators,macroeconomics,interest-rates-and-the-cost-of-money,/learn/knowledge/macroeconomics/interest-rates-and-the-cost-of-money,Interest Rates and the Cost of Money,2
-K004,1,Macroeconomics & Economic Indicators,macroeconomics,monetary-policy,/learn/knowledge/macroeconomics/monetary-policy,Monetary Policy,2
-K005,1,Macroeconomics & Economic Indicators,macroeconomics,fiscal-policy-and-government-budgeting,/learn/knowledge/macroeconomics/fiscal-policy-and-government-budgeting,Fiscal Policy and Government Budgeting,2
-K006,1,Macroeconomics & Economic Indicators,macroeconomics,fiscal-deficit-revenue-deficit-and-primary-deficit,/learn/knowledge/macroeconomics/fiscal-deficit-revenue-deficit-and-primary-deficit,"Fiscal Deficit, Revenue Deficit and Primary Deficit",2
-K007,1,Macroeconomics & Economic Indicators,macroeconomics,government-debt-and-debt-to-gdp,/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp,Government Debt and Debt-to-GDP,2
-K008,1,Macroeconomics & Economic Indicators,macroeconomics,unemployment-and-labour-market-indicators,/learn/knowledge/macroeconomics/unemployment-and-labour-market-indicators,Unemployment and Labour Market Indicators,2
-K009,1,Macroeconomics & Economic Indicators,macroeconomics,industrial-production-and-iip,/learn/knowledge/macroeconomics/industrial-production-and-iip,Industrial Production and IIP,2
-K010,1,Macroeconomics & Economic Indicators,macroeconomics,purchasing-managers-index-pmi,/learn/knowledge/macroeconomics/purchasing-managers-index-pmi,Purchasing Managers’ Index (PMI),2
-K011,1,Macroeconomics & Economic Indicators,macroeconomics,consumer-confidence-and-household-spending,/learn/knowledge/macroeconomics/consumer-confidence-and-household-spending,Consumer Confidence and Household Spending,2
-K012,1,Macroeconomics & Economic Indicators,macroeconomics,balance-of-payments,/learn/knowledge/macroeconomics/balance-of-payments,Balance of Payments,2
-K013,1,Macroeconomics & Economic Indicators,macroeconomics,current-account-deficit-and-trade-balance,/learn/knowledge/macroeconomics/current-account-deficit-and-trade-balance,Current Account Deficit and Trade Balance,2
-K014,1,Macroeconomics & Economic Indicators,macroeconomics,foreign-exchange-reserves,/learn/knowledge/macroeconomics/foreign-exchange-reserves,Foreign Exchange Reserves,2
-K015,1,Macroeconomics & Economic Indicators,macroeconomics,exchange-rates-and-currency-regimes,/learn/knowledge/macroeconomics/exchange-rates-and-currency-regimes,Exchange Rates and Currency Regimes,2
-K016,1,Macroeconomics & Economic Indicators,macroeconomics,yield-curve-and-term-structure,/learn/knowledge/macroeconomics/yield-curve-and-term-structure,Yield Curve and Term Structure,2
-K017,1,Macroeconomics & Economic Indicators,macroeconomics,economic-cycles-and-recessions,/learn/knowledge/macroeconomics/economic-cycles-and-recessions,Economic Cycles and Recessions,2
-K018,1,Macroeconomics & Economic Indicators,macroeconomics,productivity-and-potential-gdp,/learn/knowledge/macroeconomics/productivity-and-potential-gdp,Productivity and Potential GDP,2
-K019,1,Macroeconomics & Economic Indicators,macroeconomics,commodity-prices-and-imported-inflation,/learn/knowledge/macroeconomics/commodity-prices-and-imported-inflation,Commodity Prices and Imported Inflation,2
-K020,1,Macroeconomics & Economic Indicators,macroeconomics,economic-indicators-dashboard,/learn/knowledge/macroeconomics/economic-indicators-dashboard,Economic Indicators Dashboard,2
-K021,2,"Global Economy, Institutions & Financial Markets",global-markets,global-financial-system,/learn/knowledge/global-markets/global-financial-system,Global Financial System: How It Works,2
-K022,2,"Global Economy, Institutions & Financial Markets",global-markets,united-states-financial-markets,/learn/knowledge/global-markets/united-states-financial-markets,United States Financial Markets,2
-K023,2,"Global Economy, Institutions & Financial Markets",global-markets,european-financial-markets,/learn/knowledge/global-markets/european-financial-markets,European Financial Markets,2
-K024,2,"Global Economy, Institutions & Financial Markets",global-markets,asian-financial-markets,/learn/knowledge/global-markets/asian-financial-markets,Asian Financial Markets,2
-K025,2,"Global Economy, Institutions & Financial Markets",global-markets,global-central-banks,/learn/knowledge/global-markets/global-central-banks,Global Central Banks,2
-K026,2,"Global Economy, Institutions & Financial Markets",global-markets,global-bond-markets,/learn/knowledge/global-markets/global-bond-markets,Global Bond Markets,2
-K027,2,"Global Economy, Institutions & Financial Markets",global-markets,global-foreign-exchange-markets,/learn/knowledge/global-markets/global-foreign-exchange-markets,Global Foreign Exchange Markets,2
-K028,2,"Global Economy, Institutions & Financial Markets",global-markets,global-commodity-markets,/learn/knowledge/global-markets/global-commodity-markets,Global Commodity Markets,2
-K029,2,"Global Economy, Institutions & Financial Markets",global-markets,international-trade-tariffs-and-trade-agreements,/learn/knowledge/global-markets/international-trade-tariffs-and-trade-agreements,"International Trade, Tariffs and Trade Agreements",2
-K030,2,"Global Economy, Institutions & Financial Markets",global-markets,imf,/learn/knowledge/global-markets/imf,"IMF: Mandate, Lending and Surveillance",2
-K031,2,"Global Economy, Institutions & Financial Markets",global-markets,world-bank-group,/learn/knowledge/global-markets/world-bank-group,World Bank Group,2
-K032,2,"Global Economy, Institutions & Financial Markets",global-markets,wto-and-global-trade-rules,/learn/knowledge/global-markets/wto-and-global-trade-rules,WTO and Global Trade Rules,2
-K033,2,"Global Economy, Institutions & Financial Markets",global-markets,bank-for-international-settlements,/learn/knowledge/global-markets/bank-for-international-settlements,Bank for International Settlements (BIS),2
-K034,2,"Global Economy, Institutions & Financial Markets",global-markets,sovereign-credit-ratings,/learn/knowledge/global-markets/sovereign-credit-ratings,Sovereign Credit Ratings,2
-K035,2,"Global Economy, Institutions & Financial Markets",global-markets,global-liquidity-and-the-us-dollar,/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar,Global Liquidity and the US Dollar,2
-K036,2,"Global Economy, Institutions & Financial Markets",global-markets,developed-vs-emerging-markets,/learn/knowledge/global-markets/developed-vs-emerging-markets,Developed vs Emerging Markets,2
-K037,2,"Global Economy, Institutions & Financial Markets",global-markets,geopolitics-and-financial-markets,/learn/knowledge/global-markets/geopolitics-and-financial-markets,Geopolitics and Financial Markets,2
-K038,2,"Global Economy, Institutions & Financial Markets",global-markets,global-financial-crises-case-studies,/learn/knowledge/global-markets/global-financial-crises-case-studies,Global Financial Crises: Case Studies,2
-K039,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-funds-introduction,/learn/knowledge/mutual-funds/mutual-funds-introduction,Mutual Funds: Complete Introduction,1
-K040,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-categories-in-india,/learn/knowledge/mutual-funds/mutual-fund-categories-in-india,Mutual Fund Categories in India,1
-K041,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,large-cap-funds,/learn/knowledge/mutual-funds/large-cap-funds,Large-Cap Funds,1
-K042,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mid-cap-funds,/learn/knowledge/mutual-funds/mid-cap-funds,Mid-Cap Funds,1
-K043,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,small-cap-funds,/learn/knowledge/mutual-funds/small-cap-funds,Small-Cap Funds,1
-K044,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,flexi-cap-and-multi-cap-funds,/learn/knowledge/mutual-funds/flexi-cap-and-multi-cap-funds,Flexi-Cap and Multi-Cap Funds,1
-K045,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,elss-funds,/learn/knowledge/mutual-funds/elss-funds,ELSS Funds,1
-K046,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sectoral-and-thematic-funds,/learn/knowledge/mutual-funds/sectoral-and-thematic-funds,Sectoral and Thematic Funds,1
-K047,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,value-contra-and-focused-funds,/learn/knowledge/mutual-funds/value-contra-and-focused-funds,"Value, Contra and Focused Funds",1
-K048,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,dividend-yield-funds,/learn/knowledge/mutual-funds/dividend-yield-funds,Dividend Yield Funds,1
-K049,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,debt-mutual-funds,/learn/knowledge/mutual-funds/debt-mutual-funds,Debt Mutual Funds: Complete Guide,1
-K050,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,liquid-overnight-and-money-market-funds,/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds,"Liquid, Overnight and Money-Market Funds",1
-K051,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,corporate-bond-and-banking-and-psu-funds,/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds,Corporate Bond and Banking & PSU Funds,1
-K052,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,gilt-and-government-securities-funds,/learn/knowledge/mutual-funds/gilt-and-government-securities-funds,Gilt and Government Securities Funds,1
-K053,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,credit-risk-funds,/learn/knowledge/mutual-funds/credit-risk-funds,Credit Risk Funds,1
-K054,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,hybrid-mutual-funds,/learn/knowledge/mutual-funds/hybrid-mutual-funds,Hybrid Mutual Funds,1
-K055,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,balanced-advantage-and-dynamic-asset-allocation-funds,/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds,Balanced Advantage and Dynamic Asset Allocation Funds,1
-K056,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,multi-asset-allocation-funds,/learn/knowledge/mutual-funds/multi-asset-allocation-funds,Multi-Asset Allocation Funds,1
-K057,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,index-funds,/learn/knowledge/mutual-funds/index-funds,Index Funds,1
-K058,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,exchange-traded-funds-etfs,/learn/knowledge/mutual-funds/exchange-traded-funds-etfs,Exchange-Traded Funds (ETFs),1
-K059,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,fund-of-funds,/learn/knowledge/mutual-funds/fund-of-funds,Fund of Funds,1
-K060,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,international-mutual-funds,/learn/knowledge/mutual-funds/international-mutual-funds,International Mutual Funds,1
-K061,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,gold-and-silver-funds,/learn/knowledge/mutual-funds/gold-and-silver-funds,Gold and Silver Funds,1
-K062,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sip-lumpsum-and-step-up-sip,/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip,"SIP, Lumpsum and Step-up SIP",1
-K063,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,swp-and-stp,/learn/knowledge/mutual-funds/swp-and-stp,SWP and STP,1
-K064,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,direct-vs-regular-plans,/learn/knowledge/mutual-funds/direct-vs-regular-plans,Direct vs Regular Plans,1
-K065,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,growth-vs-idcw-options,/learn/knowledge/mutual-funds/growth-vs-idcw-options,Growth vs IDCW Options,1
-K066,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,nav-aum-and-expense-ratio,/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio,"NAV, AUM and Expense Ratio",1
-K067,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,exit-load-redemption-and-settlement,/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement,"Exit Load, Redemption and Settlement",1
-K068,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-taxation-in-india,/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india,Mutual Fund Taxation in India,1
-K069,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,kyc-nomination-and-account-operations,/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations,"Mutual Fund KYC, Nomination and Account Operations",1
-K070,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,scheme-documents-sid-kim-sai,/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai,"Scheme Documents: SID, KIM and SAI",1
-K071,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,riskometer-and-scheme-risk-classification,/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification,Riskometer and Scheme Risk Classification,1
-K072,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-portfolio-disclosure,/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure,Mutual Fund Portfolio Disclosure,1
-K073,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,how-to-analyse-a-mutual-fund,/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund,How to Analyse a Mutual Fund,1
-K074,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,fund-manager-analysis,/learn/knowledge/mutual-funds/fund-manager-analysis,Fund Manager Analysis,1
-K075,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,rolling-returns-vs-point-to-point-returns,/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns,Rolling Returns vs Point-to-Point Returns,1
-K076,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,cagr-vs-xirr-for-funds,/learn/knowledge/mutual-funds/cagr-vs-xirr-for-funds,CAGR vs XIRR for Funds,1
-K077,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,alpha-beta-and-r-squared,/learn/knowledge/mutual-funds/alpha-beta-and-r-squared,"Alpha, Beta and R-Squared",1
-K078,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sharpe-sortino-and-information-ratios,/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios,"Sharpe, Sortino and Information Ratios",1
-K079,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,standard-deviation-and-maximum-drawdown,/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown,Standard Deviation and Maximum Drawdown,1
-K080,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,tracking-error-and-tracking-difference,/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference,Tracking Error and Tracking Difference,1
-K081,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,portfolio-turnover-and-concentration,/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration,Portfolio Turnover and Concentration,1
-K082,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-portfolio-overlap,/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap,Mutual Fund Portfolio Overlap,1
-K083,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,benchmark-selection-and-peer-comparison,/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison,Benchmark Selection and Peer Comparison,1
-K084,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-introduction,/learn/knowledge/ipo-and-capital-raising/ipo-introduction,IPO: Complete Introduction,1
-K085,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,why-companies-go-public,/learn/knowledge/ipo-and-capital-raising/why-companies-go-public,Why Companies Go Public,1
-K086,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fresh-issue-vs-offer-for-sale,/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale,Fresh Issue vs Offer for Sale,1
-K087,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-process-end-to-end,/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end,IPO Process in India: End to End,1
-K088,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,book-building-and-price-discovery,/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery,Book Building and Price Discovery,1
-K089,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fixed-price-ipos,/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos,Fixed-Price IPOs,1
-K090,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-price-band-and-cut-off-price,/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price,IPO Price Band and Cut-off Price,1
-K091,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-subscription-qib-nii-and-retail,/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail,"IPO Subscription: QIB, NII and Retail",1
-K092,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-allotment-and-basis-of-allotment,/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment,IPO Allotment and Basis of Allotment,1
-K093,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,grey-market-premium-gmp,/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp,Grey Market Premium (GMP),1
-K094,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-valuation,/learn/knowledge/ipo-and-capital-raising/ipo-valuation,IPO Valuation,1
-K095,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-financial-statement-analysis,/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis,IPO Financial Statement Analysis,1
-K096,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,drhp-analysis,/learn/knowledge/ipo-and-capital-raising/drhp-analysis,DRHP Analysis,1
-K097,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,rhp-and-final-offer-document-analysis,/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis,RHP and Final Offer Document Analysis,1
-K098,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-risk-factors-and-governance-red-flags,/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags,IPO Risk Factors and Governance Red Flags,1
-K099,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,anchor-investors-and-institutional-demand,/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand,Anchor Investors and Institutional Demand,3
-K100,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-lock-in-and-shareholding-changes,/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes,IPO Lock-in and Shareholding Changes,3
-K101,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,sme-ipos,/learn/knowledge/ipo-and-capital-raising/sme-ipos,SME IPOs,3
-K102,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,mainboard-vs-sme-ipos,/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos,Mainboard vs SME IPOs,3
-K103,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-listing-and-post-listing-performance,/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance,IPO Listing and Post-Listing Performance,3
-K104,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-underwriting-and-merchant-bankers,/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers,IPO Underwriting and Merchant Bankers,3
-K105,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fpo-follow-on-public-offer,/learn/knowledge/ipo-and-capital-raising/fpo-follow-on-public-offer,FPO – Follow-on Public Offer,3
-K106,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,rights-issues,/learn/knowledge/ipo-and-capital-raising/rights-issues,Rights Issues,3
-K107,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,preferential-allotment-and-private-placement,/learn/knowledge/ipo-and-capital-raising/preferential-allotment-and-private-placement,Preferential Allotment and Private Placement,3
-K108,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,qualified-institutions-placement-qip,/learn/knowledge/ipo-and-capital-raising/qualified-institutions-placement-qip,Qualified Institutions Placement (QIP),3
-K109,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,offer-for-sale-through-exchange-mechanism,/learn/knowledge/ipo-and-capital-raising/offer-for-sale-through-exchange-mechanism,Offer for Sale through Exchange Mechanism,3
-K110,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,bonus-issues-and-stock-splits,/learn/knowledge/ipo-and-capital-raising/bonus-issues-and-stock-splits,Bonus Issues and Stock Splits,3
-K111,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,share-buybacks,/learn/knowledge/ipo-and-capital-raising/share-buybacks,Share Buybacks,3
-K112,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,esops-and-sweat-equity,/learn/knowledge/ipo-and-capital-raising/esops-and-sweat-equity,ESOPs and Sweat Equity,3
-K113,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,green-shoe-option,/learn/knowledge/ipo-and-capital-raising/green-shoe-option,Green Shoe Option,3
-K114,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fpo-rights-qip-preferential-compared,/learn/knowledge/ipo-and-capital-raising/fpo-rights-qip-preferential-compared,"FPO, Rights, QIP and Preferential Issue: Comparison",3
-K115,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-regulatory-framework,/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework,IPO Regulatory Framework in India,3
-K116,5,Alternative Investments & Private Capital,alternative-investments,private-equity,/learn/knowledge/alternative-investments/private-equity,Private Equity: Complete Guide,4
-K117,5,Alternative Investments & Private Capital,alternative-investments,venture-capital,/learn/knowledge/alternative-investments/venture-capital,Venture Capital,4
-K118,5,Alternative Investments & Private Capital,alternative-investments,hedge-funds,/learn/knowledge/alternative-investments/hedge-funds,Hedge Funds,4
-K119,5,Alternative Investments & Private Capital,alternative-investments,private-credit,/learn/knowledge/alternative-investments/private-credit,Private Credit,4
-K120,5,Alternative Investments & Private Capital,alternative-investments,real-estate-private-funds,/learn/knowledge/alternative-investments/real-estate-private-funds,Real Estate Private Funds,4
-K121,5,Alternative Investments & Private Capital,alternative-investments,sovereign-wealth-funds,/learn/knowledge/alternative-investments/sovereign-wealth-funds,Sovereign Wealth Funds,4
-K122,5,Alternative Investments & Private Capital,alternative-investments,pension-funds-and-retirement-institutions,/learn/knowledge/alternative-investments/pension-funds-and-retirement-institutions,Pension Funds and Retirement Institutions,4
-K123,5,Alternative Investments & Private Capital,alternative-investments,endowment-funds-and-foundations,/learn/knowledge/alternative-investments/endowment-funds-and-foundations,Endowment Funds and Foundations,4
-K124,5,Alternative Investments & Private Capital,alternative-investments,infrastructure-funds,/learn/knowledge/alternative-investments/infrastructure-funds,Infrastructure Funds,4
-K125,5,Alternative Investments & Private Capital,alternative-investments,invits-and-infrastructure-yield-vehicles,/learn/knowledge/alternative-investments/invits-and-infrastructure-yield-vehicles,InvITs and Infrastructure Yield Vehicles,3
-K126,5,Alternative Investments & Private Capital,alternative-investments,distressed-asset-investing,/learn/knowledge/alternative-investments/distressed-asset-investing,Distressed Asset Investing,4
-K127,5,Alternative Investments & Private Capital,alternative-investments,fund-of-funds-in-private-markets,/learn/knowledge/alternative-investments/fund-of-funds-in-private-markets,Fund of Funds in Private Markets,4
-K128,5,Alternative Investments & Private Capital,alternative-investments,family-offices,/learn/knowledge/alternative-investments/family-offices,Family Offices,4
-K129,5,Alternative Investments & Private Capital,alternative-investments,institutional-investing,/learn/knowledge/alternative-investments/institutional-investing,Institutional Investing,4
-K130,5,Alternative Investments & Private Capital,alternative-investments,aifs-in-india,/learn/knowledge/alternative-investments/aifs-in-india,AIFs in India,4
-K131,5,Alternative Investments & Private Capital,alternative-investments,private-vs-public-markets,/learn/knowledge/alternative-investments/private-vs-public-markets,Private vs Public Markets,4
-K132,6,Financial Instruments & Structured Products,financial-instruments,government-and-corporate-bonds,/learn/knowledge/financial-instruments/government-and-corporate-bonds,Government and Corporate Bonds,3
-K133,6,Financial Instruments & Structured Products,financial-instruments,treasury-bills,/learn/knowledge/financial-instruments/treasury-bills,Treasury Bills,3
-K134,6,Financial Instruments & Structured Products,financial-instruments,commercial-paper-and-certificates-of-deposit,/learn/knowledge/financial-instruments/commercial-paper-and-certificates-of-deposit,Commercial Paper and Certificates of Deposit,3
-K135,6,Financial Instruments & Structured Products,financial-instruments,zero-coupon-and-deep-discount-bonds,/learn/knowledge/financial-instruments/zero-coupon-and-deep-discount-bonds,Zero-Coupon and Deep-Discount Bonds,3
-K136,6,Financial Instruments & Structured Products,financial-instruments,convertible-bonds-and-debentures,/learn/knowledge/financial-instruments/convertible-bonds-and-debentures,Convertible Bonds and Debentures,3
-K137,6,Financial Instruments & Structured Products,financial-instruments,perpetual-bonds-and-at1-instruments,/learn/knowledge/financial-instruments/perpetual-bonds-and-at1-instruments,Perpetual Bonds and AT1 Instruments,3
-K138,6,Financial Instruments & Structured Products,financial-instruments,municipal-bonds,/learn/knowledge/financial-instruments/municipal-bonds,Municipal Bonds,5
-K139,6,Financial Instruments & Structured Products,financial-instruments,mortgage-backed-securities-mbs,/learn/knowledge/financial-instruments/mortgage-backed-securities-mbs,Mortgage-Backed Securities (MBS),5
-K140,6,Financial Instruments & Structured Products,financial-instruments,asset-backed-securities-abs,/learn/knowledge/financial-instruments/asset-backed-securities-abs,Asset-Backed Securities (ABS),5
-K141,6,Financial Instruments & Structured Products,financial-instruments,collateralised-debt-obligations-cdos,/learn/knowledge/financial-instruments/collateralised-debt-obligations-cdos,Collateralised Debt Obligations (CDOs),5
-K142,6,Financial Instruments & Structured Products,financial-instruments,credit-default-swaps-cds,/learn/knowledge/financial-instruments/credit-default-swaps-cds,Credit Default Swaps (CDS),5
-K143,6,Financial Instruments & Structured Products,financial-instruments,interest-rate-swaps,/learn/knowledge/financial-instruments/interest-rate-swaps,Interest Rate Swaps,5
-K144,6,Financial Instruments & Structured Products,financial-instruments,currency-swaps-and-cross-currency-swaps,/learn/knowledge/financial-instruments/currency-swaps-and-cross-currency-swaps,Currency Swaps and Cross-Currency Swaps,5
-K145,6,Financial Instruments & Structured Products,financial-instruments,futures-and-forwards,/learn/knowledge/financial-instruments/futures-and-forwards,Futures and Forwards,5
-K146,6,Financial Instruments & Structured Products,financial-instruments,options-and-options-strategies,/learn/knowledge/financial-instruments/options-and-options-strategies,Options and Options Strategies,5
-K147,6,Financial Instruments & Structured Products,financial-instruments,repo-and-reverse-repo-markets,/learn/knowledge/financial-instruments/repo-and-reverse-repo-markets,Repo and Reverse Repo Markets,5
-K148,6,Financial Instruments & Structured Products,financial-instruments,securitisation,/learn/knowledge/financial-instruments/securitisation,Securitisation,5
-K149,6,Financial Instruments & Structured Products,financial-instruments,structured-finance,/learn/knowledge/financial-instruments/structured-finance,Structured Finance,5
-K150,6,Financial Instruments & Structured Products,financial-instruments,special-purpose-vehicles-spvs,/learn/knowledge/financial-instruments/special-purpose-vehicles-spvs,Special Purpose Vehicles (SPVs),5
-K151,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,investment-banking,/learn/knowledge/corporate-finance/investment-banking,Investment Banking: Complete Overview,5
-K152,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,mergers-and-acquisitions,/learn/knowledge/corporate-finance/mergers-and-acquisitions,Mergers and Acquisitions,5
-K153,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,leveraged-buyouts,/learn/knowledge/corporate-finance/leveraged-buyouts,Leveraged Buyouts,5
-K154,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,enterprise-value-vs-equity-value,/learn/knowledge/corporate-finance/enterprise-value-vs-equity-value,Enterprise Value vs Equity Value,5
-K155,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,discounted-cash-flow-valuation,/learn/knowledge/corporate-finance/discounted-cash-flow-valuation,Discounted Cash Flow Valuation,5
-K156,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,comparable-company-analysis,/learn/knowledge/corporate-finance/comparable-company-analysis,Comparable Company Analysis,5
-K157,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,precedent-transaction-analysis,/learn/knowledge/corporate-finance/precedent-transaction-analysis,Precedent Transaction Analysis,5
-K158,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,cost-of-capital-and-wacc,/learn/knowledge/corporate-finance/cost-of-capital-and-wacc,Cost of Capital and WACC,5
-K159,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,capital-structure,/learn/knowledge/corporate-finance/capital-structure,Capital Structure,5
-K160,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,dividend-policy-and-share-buybacks,/learn/knowledge/corporate-finance/dividend-policy-and-share-buybacks,Dividend Policy and Share Buybacks,5
-K161,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,corporate-restructuring,/learn/knowledge/corporate-finance/corporate-restructuring,Corporate Restructuring,5
-K162,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,bankruptcy-and-insolvency,/learn/knowledge/corporate-finance/bankruptcy-and-insolvency,Bankruptcy and Insolvency,5
-K163,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,financial-and-commercial-due-diligence,/learn/knowledge/corporate-finance/financial-and-commercial-due-diligence,Financial and Commercial Due Diligence,5
-K164,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-diversification-and-asset-allocation,/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation,Portfolio Diversification and Asset Allocation,5
-K165,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,strategic-vs-tactical-asset-allocation,/learn/knowledge/corporate-finance/strategic-vs-tactical-asset-allocation,Strategic vs Tactical Asset Allocation,5
-K166,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-rebalancing,/learn/knowledge/corporate-finance/portfolio-rebalancing,Portfolio Rebalancing,5
-K167,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,factor-investing,/learn/knowledge/corporate-finance/factor-investing,Factor Investing,5
-K168,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,smart-beta-and-quantitative-investing,/learn/knowledge/corporate-finance/smart-beta-and-quantitative-investing,Smart Beta and Quantitative Investing,5
-K169,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,algorithmic-trading,/learn/knowledge/corporate-finance/algorithmic-trading,Algorithmic Trading,5
-K170,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-hedging-and-risk-management,/learn/knowledge/corporate-finance/portfolio-hedging-and-risk-management,Portfolio Hedging and Risk Management,5
-K171,8,Financial Glossary & Market Concepts,market-concepts,alpha-and-beta,/learn/knowledge/market-concepts/alpha-and-beta,Alpha and Beta,2
-K172,8,Financial Glossary & Market Concepts,market-concepts,sharpe-and-sortino-ratios,/learn/knowledge/market-concepts/sharpe-and-sortino-ratios,Sharpe and Sortino Ratios,2
-K173,8,Financial Glossary & Market Concepts,market-concepts,maximum-drawdown-and-recovery,/learn/knowledge/market-concepts/maximum-drawdown-and-recovery,Maximum Drawdown and Recovery,2
-K174,8,Financial Glossary & Market Concepts,market-concepts,volatility-and-standard-deviation,/learn/knowledge/market-concepts/volatility-and-standard-deviation,Volatility and Standard Deviation,2
-K175,8,Financial Glossary & Market Concepts,market-concepts,duration-and-convexity,/learn/knowledge/market-concepts/duration-and-convexity,Duration and Convexity,2
-K176,8,Financial Glossary & Market Concepts,market-concepts,yield-to-maturity-and-yield-to-call,/learn/knowledge/market-concepts/yield-to-maturity-and-yield-to-call,Yield to Maturity and Yield to Call,2
-K177,8,Financial Glossary & Market Concepts,market-concepts,credit-spread-and-risk-premium,/learn/knowledge/market-concepts/credit-spread-and-risk-premium,Credit Spread and Risk Premium,2
-K178,8,Financial Glossary & Market Concepts,market-concepts,liquidity-premium,/learn/knowledge/market-concepts/liquidity-premium,Liquidity Premium,2
-K179,8,Financial Glossary & Market Concepts,market-concepts,market-capitalisation-and-free-float,/learn/knowledge/market-concepts/market-capitalisation-and-free-float,Market Capitalisation and Free Float,2
-K180,8,Financial Glossary & Market Concepts,market-concepts,market-breadth,/learn/knowledge/market-concepts/market-breadth,Market Breadth,2
-K181,8,Financial Glossary & Market Concepts,market-concepts,fii-fpi-and-dii-flows,/learn/knowledge/market-concepts/fii-fpi-and-dii-flows,FII/FPI and DII Flows,2
-K182,8,Financial Glossary & Market Concepts,market-concepts,fdi-vs-fpi,/learn/knowledge/market-concepts/fdi-vs-fpi,FDI vs FPI,2
-K183,8,Financial Glossary & Market Concepts,market-concepts,leverage-margin-and-short-selling,/learn/knowledge/market-concepts/leverage-margin-and-short-selling,"Leverage, Margin and Short Selling",3
-K184,8,Financial Glossary & Market Concepts,market-concepts,insider-trading-and-front-running,/learn/knowledge/market-concepts/insider-trading-and-front-running,Insider Trading and Front Running,3
-K185,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,national-pension-system,/learn/knowledge/mutual-funds/national-pension-system,National Pension System (NPS),3
-K186,5,Alternative Investments & Private Capital,alternative-investments,reits,/learn/knowledge/alternative-investments/reits,REITs in India,3
-K187,6,Financial Instruments & Structured Products,financial-instruments,small-savings-schemes,/learn/knowledge/financial-instruments/small-savings-schemes,"Small Savings Schemes: PPF, EPF, NSC, SCSS, Sukanya Samriddhi and Post Office Deposits",3
-K188,6,Financial Instruments & Structured Products,financial-instruments,sovereign-gold-bonds-and-gold-routes,/learn/knowledge/financial-instruments/sovereign-gold-bonds-and-gold-routes,"Sovereign Gold Bonds and Exchange Gold Routes: SGBs, EGRs and Digital Gold Compared",1
-K189,6,Financial Instruments & Structured Products,financial-instruments,insurance-and-investing,/learn/knowledge/financial-instruments/insurance-and-investing,"Insurance and Investing: Term Cover, ULIPs and Endowment Plans",3
-K190,8,Financial Glossary & Market Concepts,market-concepts,demat-depositories-and-settlement,/learn/knowledge/market-concepts/demat-depositories-and-settlement,"Demat Accounts, Depositories and How a Share Trade Settles",1
-K191,8,Financial Glossary & Market Concepts,market-concepts,corporate-actions-record-date,/learn/knowledge/market-concepts/corporate-actions-record-date,"Corporate Actions for Shareholders: Record Date, Ex-Date and Entitlements",3
-K192,6,Financial Instruments & Structured Products,financial-instruments,equity-derivatives-rules-for-individuals,/learn/knowledge/financial-instruments/equity-derivatives-rules-for-individuals,"Equity Derivatives in India: SEBI's Rules for Individual Traders, Costs and Tax",3
-K193,5,Alternative Investments & Private Capital,alternative-investments,crypto-and-virtual-digital-assets,/learn/knowledge/alternative-investments/crypto-and-virtual-digital-assets,"Crypto and Virtual Digital Assets in India: Tax, Reporting and Regulatory Status",3
-K194,8,Financial Glossary & Market Concepts,market-concepts,investor-protection-and-grievance-redress,/learn/knowledge/market-concepts/investor-protection-and-grievance-redress,"Investor Protection and Grievance Redress: SCORES, SMART ODR, Ombudsmen and Who May Advise You",1
-K195,6,Financial Instruments & Structured Products,financial-instruments,fixed-deposits,/learn/knowledge/financial-instruments/fixed-deposits,"Fixed Deposits in India: Bank FDs, Corporate and NBFC Deposits, and Deposit Insurance",1
-K196,8,Financial Glossary & Market Concepts,market-concepts,taxing-your-investments,/learn/knowledge/market-concepts/taxing-your-investments,"Taxing Your Investments in India: Capital Gains, Dividends, Interest, Losses and the 2025 Act",1
-K197,8,Financial Glossary & Market Concepts,market-concepts,nomination-transmission-and-unclaimed-investments,/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments,"Nomination, Transmission and Unclaimed Investments",1
-K198,5,Alternative Investments & Private Capital,alternative-investments,portfolio-management-services,/learn/knowledge/alternative-investments/portfolio-management-services,Portfolio Management Services and the MF-SIF-PMS-AIF Ladder,1
-K199,8,Financial Glossary & Market Concepts,market-concepts,investing-in-india-as-an-nri,/learn/knowledge/market-concepts/investing-in-india-as-an-nri,"Investing in India as an NRI: Accounts, Routes, Repatriation and Tax",3
+doc_id,category_no,category,category_slug,slug,path,title,wave,bank_primary
+K001,1,Macroeconomics & Economic Indicators,macroeconomics,gdp,/learn/knowledge/macroeconomics/gdp,GDP – Gross Domestic Product,2,ECO-02
+K002,1,Macroeconomics & Economic Indicators,macroeconomics,inflation-cpi-wpi-core,/learn/knowledge/macroeconomics/inflation-cpi-wpi-core,"Inflation: CPI, WPI and Core Inflation",2,ECO-08 ECO-09 ECO-10 ECO-11 EDU-05
+K003,1,Macroeconomics & Economic Indicators,macroeconomics,interest-rates-and-the-cost-of-money,/learn/knowledge/macroeconomics/interest-rates-and-the-cost-of-money,Interest Rates and the Cost of Money,2,CBK-16 EDU-18 PFT-13 EDU-06
+K004,1,Macroeconomics & Economic Indicators,macroeconomics,monetary-policy,/learn/knowledge/macroeconomics/monetary-policy,Monetary Policy,2,CBK-10 CBK-13 CBK-14 CBK-15 CBK-20 CBK-12
+K005,1,Macroeconomics & Economic Indicators,macroeconomics,fiscal-policy-and-government-budgeting,/learn/knowledge/macroeconomics/fiscal-policy-and-government-budgeting,Fiscal Policy and Government Budgeting,2,FIS-17 EDU-20
+K006,1,Macroeconomics & Economic Indicators,macroeconomics,fiscal-deficit-revenue-deficit-and-primary-deficit,/learn/knowledge/macroeconomics/fiscal-deficit-revenue-deficit-and-primary-deficit,"Fiscal Deficit, Revenue Deficit and Primary Deficit",2,FIS-04
+K007,1,Macroeconomics & Economic Indicators,macroeconomics,government-debt-and-debt-to-gdp,/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp,Government Debt and Debt-to-GDP,2,FIS-08
+K008,1,Macroeconomics & Economic Indicators,macroeconomics,unemployment-and-labour-market-indicators,/learn/knowledge/macroeconomics/unemployment-and-labour-market-indicators,Unemployment and Labour Market Indicators,2,ECO-14 EDU-21
+K009,1,Macroeconomics & Economic Indicators,macroeconomics,industrial-production-and-iip,/learn/knowledge/macroeconomics/industrial-production-and-iip,Industrial Production and IIP,2,
+K010,1,Macroeconomics & Economic Indicators,macroeconomics,purchasing-managers-index-pmi,/learn/knowledge/macroeconomics/purchasing-managers-index-pmi,Purchasing Managers’ Index (PMI),2,
+K011,1,Macroeconomics & Economic Indicators,macroeconomics,consumer-confidence-and-household-spending,/learn/knowledge/macroeconomics/consumer-confidence-and-household-spending,Consumer Confidence and Household Spending,2,ECO-18 ECO-17
+K012,1,Macroeconomics & Economic Indicators,macroeconomics,balance-of-payments,/learn/knowledge/macroeconomics/balance-of-payments,Balance of Payments,2,EDU-24
+K013,1,Macroeconomics & Economic Indicators,macroeconomics,current-account-deficit-and-trade-balance,/learn/knowledge/macroeconomics/current-account-deficit-and-trade-balance,Current Account Deficit and Trade Balance,2,
+K014,1,Macroeconomics & Economic Indicators,macroeconomics,foreign-exchange-reserves,/learn/knowledge/macroeconomics/foreign-exchange-reserves,Foreign Exchange Reserves,2,CUR-07 CUR-08 CMD-09
+K015,1,Macroeconomics & Economic Indicators,macroeconomics,exchange-rates-and-currency-regimes,/learn/knowledge/macroeconomics/exchange-rates-and-currency-regimes,Exchange Rates and Currency Regimes,2,CUR-06 CUR-09 CUR-17 CUR-19 EDU-23
+K016,1,Macroeconomics & Economic Indicators,macroeconomics,yield-curve-and-term-structure,/learn/knowledge/macroeconomics/yield-curve-and-term-structure,Yield Curve and Term Structure,2,BND-03 BND-05 BND-24
+K017,1,Macroeconomics & Economic Indicators,macroeconomics,economic-cycles-and-recessions,/learn/knowledge/macroeconomics/economic-cycles-and-recessions,Economic Cycles and Recessions,2,MAC-06 ECO-06 MAC-11
+K018,1,Macroeconomics & Economic Indicators,macroeconomics,productivity-and-potential-gdp,/learn/knowledge/macroeconomics/productivity-and-potential-gdp,Productivity and Potential GDP,2,MAC-27 MAC-25
+K019,1,Macroeconomics & Economic Indicators,macroeconomics,commodity-prices-and-imported-inflation,/learn/knowledge/macroeconomics/commodity-prices-and-imported-inflation,Commodity Prices and Imported Inflation,2,MAC-21 CMD-04 CMD-16 CMD-17 CMD-19
+K020,1,Macroeconomics & Economic Indicators,macroeconomics,economic-indicators-dashboard,/learn/knowledge/macroeconomics/economic-indicators-dashboard,Economic Indicators Dashboard,2,ECO-19 ECO-23
+K021,2,"Global Economy, Institutions & Financial Markets",global-markets,global-financial-system,/learn/knowledge/global-markets/global-financial-system,Global Financial System: How It Works,2,
+K022,2,"Global Economy, Institutions & Financial Markets",global-markets,united-states-financial-markets,/learn/knowledge/global-markets/united-states-financial-markets,United States Financial Markets,2,CTY-US-02 BND-08 TRD-23 ETF-11 ETF-14 ETF-15 ETF-16 ETF-17 CTY-US-06
+K023,2,"Global Economy, Institutions & Financial Markets",global-markets,european-financial-markets,/learn/knowledge/global-markets/european-financial-markets,European Financial Markets,2,CTY-EU-02
+K024,2,"Global Economy, Institutions & Financial Markets",global-markets,asian-financial-markets,/learn/knowledge/global-markets/asian-financial-markets,Asian Financial Markets,2,CTY-KR-01 CTY-KR-05 CTY-JP-01
+K025,2,"Global Economy, Institutions & Financial Markets",global-markets,global-central-banks,/learn/knowledge/global-markets/global-central-banks,Global Central Banks,2,CBK-07 CBK-17 CBK-18 CBK-19
+K026,2,"Global Economy, Institutions & Financial Markets",global-markets,global-bond-markets,/learn/knowledge/global-markets/global-bond-markets,Global Bond Markets,2,MAC-23 BND-06 BND-09 BND-14 BND-11
+K027,2,"Global Economy, Institutions & Financial Markets",global-markets,global-foreign-exchange-markets,/learn/knowledge/global-markets/global-foreign-exchange-markets,Global Foreign Exchange Markets,2,CUR-18 CUR-05 CUR-12 PFT-24
+K028,2,"Global Economy, Institutions & Financial Markets",global-markets,global-commodity-markets,/learn/knowledge/global-markets/global-commodity-markets,Global Commodity Markets,2,CMD-05 CMD-11 CMD-13 CMD-22 MAC-29
+K029,2,"Global Economy, Institutions & Financial Markets",global-markets,international-trade-tariffs-and-trade-agreements,/learn/knowledge/global-markets/international-trade-tariffs-and-trade-agreements,"International Trade, Tariffs and Trade Agreements",2,MAC-26 MAC-28 XIM-11 XIM-15 XIM-18 XIM-20 XIM-21 EDU-22 CMD-20
+K030,2,"Global Economy, Institutions & Financial Markets",global-markets,imf,/learn/knowledge/global-markets/imf,"IMF: Mandate, Lending and Surveillance",2,MAC-05
+K031,2,"Global Economy, Institutions & Financial Markets",global-markets,world-bank-group,/learn/knowledge/global-markets/world-bank-group,World Bank Group,2,
+K032,2,"Global Economy, Institutions & Financial Markets",global-markets,wto-and-global-trade-rules,/learn/knowledge/global-markets/wto-and-global-trade-rules,WTO and Global Trade Rules,2,XIM-16
+K033,2,"Global Economy, Institutions & Financial Markets",global-markets,bank-for-international-settlements,/learn/knowledge/global-markets/bank-for-international-settlements,Bank for International Settlements (BIS),2,BNK-19
+K034,2,"Global Economy, Institutions & Financial Markets",global-markets,sovereign-credit-ratings,/learn/knowledge/global-markets/sovereign-credit-ratings,Sovereign Credit Ratings,2,FIS-10
+K035,2,"Global Economy, Institutions & Financial Markets",global-markets,global-liquidity-and-the-us-dollar,/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar,Global Liquidity and the US Dollar,2,MAC-18 MAC-13 MAC-16 CUR-04 CUR-10 CTY-EM-03
+K036,2,"Global Economy, Institutions & Financial Markets",global-markets,developed-vs-emerging-markets,/learn/knowledge/global-markets/developed-vs-emerging-markets,Developed vs Emerging Markets,2,MAC-10 MAC-19 CTY-IN-03 MKT-28
+K037,2,"Global Economy, Institutions & Financial Markets",global-markets,geopolitics-and-financial-markets,/learn/knowledge/global-markets/geopolitics-and-financial-markets,Geopolitics and Financial Markets,2,NEW-09 MAC-24 CTY-US-04 MAC-22
+K038,2,"Global Economy, Institutions & Financial Markets",global-markets,global-financial-crises-case-studies,/learn/knowledge/global-markets/global-financial-crises-case-studies,Global Financial Crises: Case Studies,2,BNK-17
+K039,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-funds-introduction,/learn/knowledge/mutual-funds/mutual-funds-introduction,Mutual Funds: Complete Introduction,1,MFD-01
+K040,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-categories-in-india,/learn/knowledge/mutual-funds/mutual-fund-categories-in-india,Mutual Fund Categories in India,1,MFD-03
+K041,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,large-cap-funds,/learn/knowledge/mutual-funds/large-cap-funds,Large-Cap Funds,1,
+K042,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mid-cap-funds,/learn/knowledge/mutual-funds/mid-cap-funds,Mid-Cap Funds,1,
+K043,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,small-cap-funds,/learn/knowledge/mutual-funds/small-cap-funds,Small-Cap Funds,1,
+K044,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,flexi-cap-and-multi-cap-funds,/learn/knowledge/mutual-funds/flexi-cap-and-multi-cap-funds,Flexi-Cap and Multi-Cap Funds,1,
+K045,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,elss-funds,/learn/knowledge/mutual-funds/elss-funds,ELSS Funds,1,
+K046,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sectoral-and-thematic-funds,/learn/knowledge/mutual-funds/sectoral-and-thematic-funds,Sectoral and Thematic Funds,1,ESG-06
+K047,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,value-contra-and-focused-funds,/learn/knowledge/mutual-funds/value-contra-and-focused-funds,"Value, Contra and Focused Funds",1,
+K048,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,dividend-yield-funds,/learn/knowledge/mutual-funds/dividend-yield-funds,Dividend Yield Funds,1,
+K049,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,debt-mutual-funds,/learn/knowledge/mutual-funds/debt-mutual-funds,Debt Mutual Funds: Complete Guide,1,BND-18 BND-20
+K050,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,liquid-overnight-and-money-market-funds,/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds,"Liquid, Overnight and Money-Market Funds",1,
+K051,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,corporate-bond-and-banking-and-psu-funds,/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds,Corporate Bond and Banking & PSU Funds,1,
+K052,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,gilt-and-government-securities-funds,/learn/knowledge/mutual-funds/gilt-and-government-securities-funds,Gilt and Government Securities Funds,1,
+K053,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,credit-risk-funds,/learn/knowledge/mutual-funds/credit-risk-funds,Credit Risk Funds,1,
+K054,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,hybrid-mutual-funds,/learn/knowledge/mutual-funds/hybrid-mutual-funds,Hybrid Mutual Funds,1,
+K055,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,balanced-advantage-and-dynamic-asset-allocation-funds,/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds,Balanced Advantage and Dynamic Asset Allocation Funds,1,
+K056,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,multi-asset-allocation-funds,/learn/knowledge/mutual-funds/multi-asset-allocation-funds,Multi-Asset Allocation Funds,1,
+K057,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,index-funds,/learn/knowledge/mutual-funds/index-funds,Index Funds,1,MFD-09
+K058,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,exchange-traded-funds-etfs,/learn/knowledge/mutual-funds/exchange-traded-funds-etfs,Exchange-Traded Funds (ETFs),1,ETF-01 ETF-02 ETF-07 ETF-09 ETF-04
+K059,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,fund-of-funds,/learn/knowledge/mutual-funds/fund-of-funds,Fund of Funds,1,ETF-05
+K060,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,international-mutual-funds,/learn/knowledge/mutual-funds/international-mutual-funds,International Mutual Funds,1,ETF-13 PRT-03 ETF-10
+K061,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,gold-and-silver-funds,/learn/knowledge/mutual-funds/gold-and-silver-funds,Gold and Silver Funds,1,CMD-10
+K062,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sip-lumpsum-and-step-up-sip,/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip,"SIP, Lumpsum and Step-up SIP",1,MFD-21 MFD-22 PFT-02
+K063,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,swp-and-stp,/learn/knowledge/mutual-funds/swp-and-stp,SWP and STP,1,
+K064,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,direct-vs-regular-plans,/learn/knowledge/mutual-funds/direct-vs-regular-plans,Direct vs Regular Plans,1,MFD-02 MFD-24
+K065,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,growth-vs-idcw-options,/learn/knowledge/mutual-funds/growth-vs-idcw-options,Growth vs IDCW Options,1,MFD-05
+K066,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,nav-aum-and-expense-ratio,/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio,"NAV, AUM and Expense Ratio",1,MFD-04 MFD-16
+K067,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,exit-load-redemption-and-settlement,/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement,"Exit Load, Redemption and Settlement",1,MFD-17
+K068,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-taxation-in-india,/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india,Mutual Fund Taxation in India,1,MFD-23
+K069,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,kyc-nomination-and-account-operations,/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations,"Mutual Fund KYC, Nomination and Account Operations",1,
+K070,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,scheme-documents-sid-kim-sai,/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai,"Scheme Documents: SID, KIM and SAI",1,
+K071,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,riskometer-and-scheme-risk-classification,/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification,Riskometer and Scheme Risk Classification,1,MFD-15
+K072,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-portfolio-disclosure,/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure,Mutual Fund Portfolio Disclosure,1,
+K073,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,how-to-analyse-a-mutual-fund,/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund,How to Analyse a Mutual Fund,1,MFD-26
+K074,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,fund-manager-analysis,/learn/knowledge/mutual-funds/fund-manager-analysis,Fund Manager Analysis,1,MFD-14
+K075,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,rolling-returns-vs-point-to-point-returns,/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns,Rolling Returns vs Point-to-Point Returns,1,MFD-13
+K076,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,cagr-vs-xirr-for-funds,/learn/knowledge/mutual-funds/cagr-vs-xirr-for-funds,CAGR vs XIRR for Funds,1,PRT-10 EDU-14 EDU-01 EDU-19
+K077,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,alpha-beta-and-r-squared,/learn/knowledge/mutual-funds/alpha-beta-and-r-squared,"Alpha, Beta and R-Squared",1,
+K078,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,sharpe-sortino-and-information-ratios,/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios,"Sharpe, Sortino and Information Ratios",1,
+K079,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,standard-deviation-and-maximum-drawdown,/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown,Standard Deviation and Maximum Drawdown,1,MFD-10 MFD-12
+K080,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,tracking-error-and-tracking-difference,/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference,Tracking Error and Tracking Difference,1,
+K081,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,portfolio-turnover-and-concentration,/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration,Portfolio Turnover and Concentration,1,MFD-20
+K082,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,mutual-fund-portfolio-overlap,/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap,Mutual Fund Portfolio Overlap,1,MFD-08
+K083,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,benchmark-selection-and-peer-comparison,/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison,Benchmark Selection and Peer Comparison,1,MKT-27
+K084,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-introduction,/learn/knowledge/ipo-and-capital-raising/ipo-introduction,IPO: Complete Introduction,1,
+K085,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,why-companies-go-public,/learn/knowledge/ipo-and-capital-raising/why-companies-go-public,Why Companies Go Public,1,VCS-18
+K086,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fresh-issue-vs-offer-for-sale,/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale,Fresh Issue vs Offer for Sale,1,
+K087,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-process-end-to-end,/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end,IPO Process in India: End to End,1,
+K088,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,book-building-and-price-discovery,/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery,Book Building and Price Discovery,1,
+K089,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fixed-price-ipos,/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos,Fixed-Price IPOs,1,
+K090,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-price-band-and-cut-off-price,/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price,IPO Price Band and Cut-off Price,1,
+K091,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-subscription-qib-nii-and-retail,/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail,"IPO Subscription: QIB, NII and Retail",1,
+K092,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-allotment-and-basis-of-allotment,/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment,IPO Allotment and Basis of Allotment,1,DEA-06
+K093,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,grey-market-premium-gmp,/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp,Grey Market Premium (GMP),1,DEA-05
+K094,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-valuation,/learn/knowledge/ipo-and-capital-raising/ipo-valuation,IPO Valuation,1,DEA-08
+K095,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-financial-statement-analysis,/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis,IPO Financial Statement Analysis,1,
+K096,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,drhp-analysis,/learn/knowledge/ipo-and-capital-raising/drhp-analysis,DRHP Analysis,1,DEA-03
+K097,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,rhp-and-final-offer-document-analysis,/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis,RHP and Final Offer Document Analysis,1,
+K098,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-risk-factors-and-governance-red-flags,/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags,IPO Risk Factors and Governance Red Flags,1,ESG-05
+K099,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,anchor-investors-and-institutional-demand,/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand,Anchor Investors and Institutional Demand,3,
+K100,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-lock-in-and-shareholding-changes,/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes,IPO Lock-in and Shareholding Changes,3,PEQ-16 REG-08
+K101,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,sme-ipos,/learn/knowledge/ipo-and-capital-raising/sme-ipos,SME IPOs,3,
+K102,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,mainboard-vs-sme-ipos,/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos,Mainboard vs SME IPOs,3,DEA-09
+K103,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-listing-and-post-listing-performance,/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance,IPO Listing and Post-Listing Performance,3,
+K104,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-underwriting-and-merchant-bankers,/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers,IPO Underwriting and Merchant Bankers,3,
+K105,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fpo-follow-on-public-offer,/learn/knowledge/ipo-and-capital-raising/fpo-follow-on-public-offer,FPO – Follow-on Public Offer,3,
+K106,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,rights-issues,/learn/knowledge/ipo-and-capital-raising/rights-issues,Rights Issues,3,
+K107,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,preferential-allotment-and-private-placement,/learn/knowledge/ipo-and-capital-raising/preferential-allotment-and-private-placement,Preferential Allotment and Private Placement,3,
+K108,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,qualified-institutions-placement-qip,/learn/knowledge/ipo-and-capital-raising/qualified-institutions-placement-qip,Qualified Institutions Placement (QIP),3,DEA-16
+K109,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,offer-for-sale-through-exchange-mechanism,/learn/knowledge/ipo-and-capital-raising/offer-for-sale-through-exchange-mechanism,Offer for Sale through Exchange Mechanism,3,
+K110,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,bonus-issues-and-stock-splits,/learn/knowledge/ipo-and-capital-raising/bonus-issues-and-stock-splits,Bonus Issues and Stock Splits,3,COM-40
+K111,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,share-buybacks,/learn/knowledge/ipo-and-capital-raising/share-buybacks,Share Buybacks,3,DEA-18 COM-39
+K112,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,esops-and-sweat-equity,/learn/knowledge/ipo-and-capital-raising/esops-and-sweat-equity,ESOPs and Sweat Equity,3,VCS-12
+K113,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,green-shoe-option,/learn/knowledge/ipo-and-capital-raising/green-shoe-option,Green Shoe Option,3,
+K114,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,fpo-rights-qip-preferential-compared,/learn/knowledge/ipo-and-capital-raising/fpo-rights-qip-preferential-compared,"FPO, Rights, QIP and Preferential Issue: Comparison",3,
+K115,4,"IPO, Primary Markets & Capital Raising",ipo-and-capital-raising,ipo-regulatory-framework,/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework,IPO Regulatory Framework in India,3,REG-07 DEA-15
+K116,5,Alternative Investments & Private Capital,alternative-investments,private-equity,/learn/knowledge/alternative-investments/private-equity,Private Equity: Complete Guide,4,PEQ-01 PEQ-04 PEQ-05 PEQ-12 PEQ-14 PEQ-15
+K117,5,Alternative Investments & Private Capital,alternative-investments,venture-capital,/learn/knowledge/alternative-investments/venture-capital,Venture Capital,4,VCS-07 VCS-08 VCS-09 VCS-11 VCS-17 VCS-19 VCS-20
+K118,5,Alternative Investments & Private Capital,alternative-investments,hedge-funds,/learn/knowledge/alternative-investments/hedge-funds,Hedge Funds,4,ALT-16
+K119,5,Alternative Investments & Private Capital,alternative-investments,private-credit,/learn/knowledge/alternative-investments/private-credit,Private Credit,4,ALT-18
+K120,5,Alternative Investments & Private Capital,alternative-investments,real-estate-private-funds,/learn/knowledge/alternative-investments/real-estate-private-funds,Real Estate Private Funds,4,
+K121,5,Alternative Investments & Private Capital,alternative-investments,sovereign-wealth-funds,/learn/knowledge/alternative-investments/sovereign-wealth-funds,Sovereign Wealth Funds,4,CTY-EM-04
+K122,5,Alternative Investments & Private Capital,alternative-investments,pension-funds-and-retirement-institutions,/learn/knowledge/alternative-investments/pension-funds-and-retirement-institutions,Pension Funds and Retirement Institutions,4,
+K123,5,Alternative Investments & Private Capital,alternative-investments,endowment-funds-and-foundations,/learn/knowledge/alternative-investments/endowment-funds-and-foundations,Endowment Funds and Foundations,4,
+K124,5,Alternative Investments & Private Capital,alternative-investments,infrastructure-funds,/learn/knowledge/alternative-investments/infrastructure-funds,Infrastructure Funds,4,
+K125,5,Alternative Investments & Private Capital,alternative-investments,invits-and-infrastructure-yield-vehicles,/learn/knowledge/alternative-investments/invits-and-infrastructure-yield-vehicles,InvITs and Infrastructure Yield Vehicles,3,
+K126,5,Alternative Investments & Private Capital,alternative-investments,distressed-asset-investing,/learn/knowledge/alternative-investments/distressed-asset-investing,Distressed Asset Investing,4,
+K127,5,Alternative Investments & Private Capital,alternative-investments,fund-of-funds-in-private-markets,/learn/knowledge/alternative-investments/fund-of-funds-in-private-markets,Fund of Funds in Private Markets,4,PEQ-13
+K128,5,Alternative Investments & Private Capital,alternative-investments,family-offices,/learn/knowledge/alternative-investments/family-offices,Family Offices,4,
+K129,5,Alternative Investments & Private Capital,alternative-investments,institutional-investing,/learn/knowledge/alternative-investments/institutional-investing,Institutional Investing,4,
+K130,5,Alternative Investments & Private Capital,alternative-investments,aifs-in-india,/learn/knowledge/alternative-investments/aifs-in-india,AIFs in India,4,ALT-15 PEQ-18
+K131,5,Alternative Investments & Private Capital,alternative-investments,private-vs-public-markets,/learn/knowledge/alternative-investments/private-vs-public-markets,Private vs Public Markets,4,PEQ-11 VCS-14
+K132,6,Financial Instruments & Structured Products,financial-instruments,government-and-corporate-bonds,/learn/knowledge/financial-instruments/government-and-corporate-bonds,Government and Corporate Bonds,3,BND-04 BND-10 BND-17 BND-19 ESG-07 REG-10
+K133,6,Financial Instruments & Structured Products,financial-instruments,treasury-bills,/learn/knowledge/financial-instruments/treasury-bills,Treasury Bills,3,
+K134,6,Financial Instruments & Structured Products,financial-instruments,commercial-paper-and-certificates-of-deposit,/learn/knowledge/financial-instruments/commercial-paper-and-certificates-of-deposit,Commercial Paper and Certificates of Deposit,3,BNK-12
+K135,6,Financial Instruments & Structured Products,financial-instruments,zero-coupon-and-deep-discount-bonds,/learn/knowledge/financial-instruments/zero-coupon-and-deep-discount-bonds,Zero-Coupon and Deep-Discount Bonds,3,EDU-16
+K136,6,Financial Instruments & Structured Products,financial-instruments,convertible-bonds-and-debentures,/learn/knowledge/financial-instruments/convertible-bonds-and-debentures,Convertible Bonds and Debentures,3,
+K137,6,Financial Instruments & Structured Products,financial-instruments,perpetual-bonds-and-at1-instruments,/learn/knowledge/financial-instruments/perpetual-bonds-and-at1-instruments,Perpetual Bonds and AT1 Instruments,3,BND-16
+K138,6,Financial Instruments & Structured Products,financial-instruments,municipal-bonds,/learn/knowledge/financial-instruments/municipal-bonds,Municipal Bonds,5,
+K139,6,Financial Instruments & Structured Products,financial-instruments,mortgage-backed-securities-mbs,/learn/knowledge/financial-instruments/mortgage-backed-securities-mbs,Mortgage-Backed Securities (MBS),5,
+K140,6,Financial Instruments & Structured Products,financial-instruments,asset-backed-securities-abs,/learn/knowledge/financial-instruments/asset-backed-securities-abs,Asset-Backed Securities (ABS),5,
+K141,6,Financial Instruments & Structured Products,financial-instruments,collateralised-debt-obligations-cdos,/learn/knowledge/financial-instruments/collateralised-debt-obligations-cdos,Collateralised Debt Obligations (CDOs),5,
+K142,6,Financial Instruments & Structured Products,financial-instruments,credit-default-swaps-cds,/learn/knowledge/financial-instruments/credit-default-swaps-cds,Credit Default Swaps (CDS),5,
+K143,6,Financial Instruments & Structured Products,financial-instruments,interest-rate-swaps,/learn/knowledge/financial-instruments/interest-rate-swaps,Interest Rate Swaps,5,
+K144,6,Financial Instruments & Structured Products,financial-instruments,currency-swaps-and-cross-currency-swaps,/learn/knowledge/financial-instruments/currency-swaps-and-cross-currency-swaps,Currency Swaps and Cross-Currency Swaps,5,
+K145,6,Financial Instruments & Structured Products,financial-instruments,futures-and-forwards,/learn/knowledge/financial-instruments/futures-and-forwards,Futures and Forwards,5,TRD-13 CUR-11 CUR-13 CMD-21
+K146,6,Financial Instruments & Structured Products,financial-instruments,options-and-options-strategies,/learn/knowledge/financial-instruments/options-and-options-strategies,Options and Options Strategies,5,TRD-09 TRD-14 TRD-15 TRD-16 TRD-17 MKT-23
+K147,6,Financial Instruments & Structured Products,financial-instruments,repo-and-reverse-repo-markets,/learn/knowledge/financial-instruments/repo-and-reverse-repo-markets,Repo and Reverse Repo Markets,5,
+K148,6,Financial Instruments & Structured Products,financial-instruments,securitisation,/learn/knowledge/financial-instruments/securitisation,Securitisation,5,
+K149,6,Financial Instruments & Structured Products,financial-instruments,structured-finance,/learn/knowledge/financial-instruments/structured-finance,Structured Finance,5,
+K150,6,Financial Instruments & Structured Products,financial-instruments,special-purpose-vehicles-spvs,/learn/knowledge/financial-instruments/special-purpose-vehicles-spvs,Special Purpose Vehicles (SPVs),5,
+K151,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,investment-banking,/learn/knowledge/corporate-finance/investment-banking,Investment Banking: Complete Overview,5,
+K152,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,mergers-and-acquisitions,/learn/knowledge/corporate-finance/mergers-and-acquisitions,Mergers and Acquisitions,5,DEA-11 DEA-13 DEA-14
+K153,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,leveraged-buyouts,/learn/knowledge/corporate-finance/leveraged-buyouts,Leveraged Buyouts,5,PEQ-02
+K154,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,enterprise-value-vs-equity-value,/learn/knowledge/corporate-finance/enterprise-value-vs-equity-value,Enterprise Value vs Equity Value,5,EDU-03
+K155,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,discounted-cash-flow-valuation,/learn/knowledge/corporate-finance/discounted-cash-flow-valuation,Discounted Cash Flow Valuation,5,EDU-11 EDU-13 COM-22
+K156,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,comparable-company-analysis,/learn/knowledge/corporate-finance/comparable-company-analysis,Comparable Company Analysis,5,EDU-09 BNK-11
+K157,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,precedent-transaction-analysis,/learn/knowledge/corporate-finance/precedent-transaction-analysis,Precedent Transaction Analysis,5,
+K158,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,cost-of-capital-and-wacc,/learn/knowledge/corporate-finance/cost-of-capital-and-wacc,Cost of Capital and WACC,5,EDU-12
+K159,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,capital-structure,/learn/knowledge/corporate-finance/capital-structure,Capital Structure,5,DEA-19
+K160,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,dividend-policy-and-share-buybacks,/learn/knowledge/corporate-finance/dividend-policy-and-share-buybacks,Dividend Policy and Share Buybacks,5,
+K161,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,corporate-restructuring,/learn/knowledge/corporate-finance/corporate-restructuring,Corporate Restructuring,5,DEA-20
+K162,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,bankruptcy-and-insolvency,/learn/knowledge/corporate-finance/bankruptcy-and-insolvency,Bankruptcy and Insolvency,5,
+K163,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,financial-and-commercial-due-diligence,/learn/knowledge/corporate-finance/financial-and-commercial-due-diligence,Financial and Commercial Due Diligence,5,COM-44
+K164,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-diversification-and-asset-allocation,/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation,Portfolio Diversification and Asset Allocation,5,PRT-06 PRT-07 PRT-08 PRT-09
+K165,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,strategic-vs-tactical-asset-allocation,/learn/knowledge/corporate-finance/strategic-vs-tactical-asset-allocation,Strategic vs Tactical Asset Allocation,5,PRT-01 PRT-02 PRT-05 PRT-16 PRT-17 MAC-15
+K166,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-rebalancing,/learn/knowledge/corporate-finance/portfolio-rebalancing,Portfolio Rebalancing,5,PRT-15
+K167,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,factor-investing,/learn/knowledge/corporate-finance/factor-investing,Factor Investing,5,PRT-14
+K168,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,smart-beta-and-quantitative-investing,/learn/knowledge/corporate-finance/smart-beta-and-quantitative-investing,Smart Beta and Quantitative Investing,5,ETF-03
+K169,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,algorithmic-trading,/learn/knowledge/corporate-finance/algorithmic-trading,Algorithmic Trading,5,
+K170,7,"Corporate Finance, Investment Banking & Portfolio Strategy",corporate-finance,portfolio-hedging-and-risk-management,/learn/knowledge/corporate-finance/portfolio-hedging-and-risk-management,Portfolio Hedging and Risk Management,5,PRT-12 PRT-13 TRD-21
+K171,8,Financial Glossary & Market Concepts,market-concepts,alpha-and-beta,/learn/knowledge/market-concepts/alpha-and-beta,Alpha and Beta,2,M5-N-beta COM-43
+K172,8,Financial Glossary & Market Concepts,market-concepts,sharpe-and-sortino-ratios,/learn/knowledge/market-concepts/sharpe-and-sortino-ratios,Sharpe and Sortino Ratios,2,PRT-11
+K173,8,Financial Glossary & Market Concepts,market-concepts,maximum-drawdown-and-recovery,/learn/knowledge/market-concepts/maximum-drawdown-and-recovery,Maximum Drawdown and Recovery,2,EDU-17 MKT-24
+K174,8,Financial Glossary & Market Concepts,market-concepts,volatility-and-standard-deviation,/learn/knowledge/market-concepts/volatility-and-standard-deviation,Volatility and Standard Deviation,2,MKT-21
+K175,8,Financial Glossary & Market Concepts,market-concepts,duration-and-convexity,/learn/knowledge/market-concepts/duration-and-convexity,Duration and Convexity,2,BND-22
+K176,8,Financial Glossary & Market Concepts,market-concepts,yield-to-maturity-and-yield-to-call,/learn/knowledge/market-concepts/yield-to-maturity-and-yield-to-call,Yield to Maturity and Yield to Call,2,BND-23
+K177,8,Financial Glossary & Market Concepts,market-concepts,credit-spread-and-risk-premium,/learn/knowledge/market-concepts/credit-spread-and-risk-premium,Credit Spread and Risk Premium,2,BND-13 BND-15 BND-12 MKT-10
+K178,8,Financial Glossary & Market Concepts,market-concepts,liquidity-premium,/learn/knowledge/market-concepts/liquidity-premium,Liquidity Premium,2,
+K179,8,Financial Glossary & Market Concepts,market-concepts,market-capitalisation-and-free-float,/learn/knowledge/market-concepts/market-capitalisation-and-free-float,Market Capitalisation and Free Float,2,MKT-25 MKT-09 MKT-11
+K180,8,Financial Glossary & Market Concepts,market-concepts,market-breadth,/learn/knowledge/market-concepts/market-breadth,Market Breadth,2,MKT-15 MKT-22
+K181,8,Financial Glossary & Market Concepts,market-concepts,fii-fpi-and-dii-flows,/learn/knowledge/market-concepts/fii-fpi-and-dii-flows,FII/FPI and DII Flows,2,MKT-18
+K182,8,Financial Glossary & Market Concepts,market-concepts,fdi-vs-fpi,/learn/knowledge/market-concepts/fdi-vs-fpi,FDI vs FPI,2,REG-12 REG-13 VCS-21
+K183,8,Financial Glossary & Market Concepts,market-concepts,leverage-margin-and-short-selling,/learn/knowledge/market-concepts/leverage-margin-and-short-selling,"Leverage, Margin and Short Selling",3,TRD-22
+K184,8,Financial Glossary & Market Concepts,market-concepts,insider-trading-and-front-running,/learn/knowledge/market-concepts/insider-trading-and-front-running,Insider Trading and Front Running,3,REG-03
+K185,3,"Mutual Funds, ETFs & Fund Investing",mutual-funds,national-pension-system,/learn/knowledge/mutual-funds/national-pension-system,National Pension System (NPS),3,PFT-06 PFT-08 PFT-09
+K186,5,Alternative Investments & Private Capital,alternative-investments,reits,/learn/knowledge/alternative-investments/reits,REITs in India,3,ALT-01 ALT-03 ALT-04
+K187,6,Financial Instruments & Structured Products,financial-instruments,small-savings-schemes,/learn/knowledge/financial-instruments/small-savings-schemes,"Small Savings Schemes: PPF, EPF, NSC, SCSS, Sukanya Samriddhi and Post Office Deposits",3,PFT-07
+K188,6,Financial Instruments & Structured Products,financial-instruments,sovereign-gold-bonds-and-gold-routes,/learn/knowledge/financial-instruments/sovereign-gold-bonds-and-gold-routes,"Sovereign Gold Bonds and Exchange Gold Routes: SGBs, EGRs and Digital Gold Compared",1,ETF-08
+K189,6,Financial Instruments & Structured Products,financial-instruments,insurance-and-investing,/learn/knowledge/financial-instruments/insurance-and-investing,"Insurance and Investing: Term Cover, ULIPs and Endowment Plans",3,PFT-10 PFT-11 PFT-01
+K190,8,Financial Glossary & Market Concepts,market-concepts,demat-depositories-and-settlement,/learn/knowledge/market-concepts/demat-depositories-and-settlement,"Demat Accounts, Depositories and How a Share Trade Settles",1,EDU-07 REG-02 TRD-19
+K191,8,Financial Glossary & Market Concepts,market-concepts,corporate-actions-record-date,/learn/knowledge/market-concepts/corporate-actions-record-date,"Corporate Actions for Shareholders: Record Date, Ex-Date and Entitlements",3,COM-37
+K192,6,Financial Instruments & Structured Products,financial-instruments,equity-derivatives-rules-for-individuals,/learn/knowledge/financial-instruments/equity-derivatives-rules-for-individuals,"Equity Derivatives in India: SEBI's Rules for Individual Traders, Costs and Tax",3,REG-01 TRD-18 TRD-20
+K193,5,Alternative Investments & Private Capital,alternative-investments,crypto-and-virtual-digital-assets,/learn/knowledge/alternative-investments/crypto-and-virtual-digital-assets,"Crypto and Virtual Digital Assets in India: Tax, Reporting and Regulatory Status",3,ALT-08 ALT-09
+K194,8,Financial Glossary & Market Concepts,market-concepts,investor-protection-and-grievance-redress,/learn/knowledge/market-concepts/investor-protection-and-grievance-redress,"Investor Protection and Grievance Redress: SCORES, SMART ODR, Ombudsmen and Who May Advise You",1,REG-04 REG-05 REG-06
+K195,6,Financial Instruments & Structured Products,financial-instruments,fixed-deposits,/learn/knowledge/financial-instruments/fixed-deposits,"Fixed Deposits in India: Bank FDs, Corporate and NBFC Deposits, and Deposit Insurance",1,
+K196,8,Financial Glossary & Market Concepts,market-concepts,taxing-your-investments,/learn/knowledge/market-concepts/taxing-your-investments,"Taxing Your Investments in India: Capital Gains, Dividends, Interest, Losses and the 2025 Act",1,PFT-15 PFT-18 ALT-06 PFT-16 PFT-19 PFT-20 BND-21
+K197,8,Financial Glossary & Market Concepts,market-concepts,nomination-transmission-and-unclaimed-investments,/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments,"Nomination, Transmission and Unclaimed Investments",1,
+K198,5,Alternative Investments & Private Capital,alternative-investments,portfolio-management-services,/learn/knowledge/alternative-investments/portfolio-management-services,Portfolio Management Services and the MF-SIF-PMS-AIF Ladder,1,ALT-13 ALT-12
+K199,8,Financial Glossary & Market Concepts,market-concepts,investing-in-india-as-an-nri,/learn/knowledge/market-concepts/investing-in-india-as-an-nri,"Investing in India as an NRI: Accounts, Routes, Repatriation and Tax",3,PFT-21 PFT-22 MFD-25

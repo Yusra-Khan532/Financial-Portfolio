@@ -51,7 +51,7 @@ export type Hub = {
   changes: ChangeRow[]; feed: ChangeRow[]; calendar: { rows: CalendarRow[]; more: boolean; note: string }; tiles: { tiles: Tile[] } | null; tiles_lead: string;
   economy: { group: string; docs: EconDoc[] }[]; macros: HubMacro[];
   moving_now: { locked: true; opens_on: string; line: string } | { locked: false; groups: { code: string; word: string; industries: { doc_id: string; name: string; to: string | null; coming?: boolean; sector: string }[] }[] };
-  pulse_date: string | null; indices: HubLink[]; tools: (HubLink & { group: string })[];
+  pulse_date: string | null; indices: HubLink[]; tools: (HubLink & { group: string })[]; knowledge?: (HubLink & { group: string })[];
   also: { name: string; to: string }[]; starters: string[]; disclaimer: string;
 };
 /** An index doc or a tool guide on the hub (task #723): its address once it is published. */

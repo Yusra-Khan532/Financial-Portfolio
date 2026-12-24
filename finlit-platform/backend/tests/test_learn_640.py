@@ -99,7 +99,7 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     assert concepts == {f"B{i}" for i in range(42, 89)} and not concepts & {v["doc_id"] for v in sheet.values()}       # never an id the pack uses
     assert set(sheet) == {d["slug"] for d in tree.doc_list() if d["doc_id"] not in concepts and d["family"] != "K"}
     assert {d["slug"] for d in tree.doc_list() if d["family"] == "K"} == set(k_paths.values())      # family K: exactly its list
-    assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1 if d["doc_id"] not in concepts)
+    assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1 if d["doc_id"] not in concepts and d["family"] != "K")
     assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
     assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
     team_full = {k[0] for k in pack._index() if k[1] == "full"}       # the team pack's Full reports (a session's hand-written A3-extra deep report is not one)
@@ -284,9 +284,9 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         # each repo concept doc (learn/data/concepts/, B42 onwards)
         from finlit.learn import pack
         extra_full = [d for d in pack.deep_ids() if (d, "full") not in pack._index()]
-        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589 + len(extra_full) + len(pack.concept_files())
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589 + len(extra_full) + len(pack.concept_files()) + len(pack.knowledge_files())
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
-        assert fam == {"A": 290, "B": 88, "C": 7, "D": 44}   # B42-B57: concept docs; 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
+        assert fam == {"A": 290, "B": 88, "C": 7, "D": 44, **({"K": len(pack.knowledge_files())} if pack.knowledge_files() else {})}   # B42-B57: concept docs; 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
         ver = await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3")
     again = await loader.sync(store.pool)

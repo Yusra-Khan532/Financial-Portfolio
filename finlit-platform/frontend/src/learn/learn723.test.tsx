@@ -150,3 +150,24 @@ describe("routes and styles (task #723)", () => {
     expect(css).toMatch(/\.lk-pmeta \{ display: contents; \}/);
   });
 });
+
+describe("the hub's Knowledge Centre (KNOWLEDGE-CENTRE.md)", () => {
+  const K = [
+    { doc_id: "K039", name: "Mutual Funds: Complete Introduction", group: "Mutual Funds, ETFs & Fund Investing", to: "/learn/knowledge/mutual-funds/mutual-funds-introduction" },
+    { doc_id: "K062", name: "SIP, Lumpsum and Step-up SIP", group: "Mutual Funds, ETFs & Fund Investing", to: "/learn/knowledge/mutual-funds/sip-lumpsum-and-step-up-sip" },
+    { doc_id: "K084", name: "IPO: Complete Introduction", group: "IPO, Primary Markets & Capital Raising", to: "/learn/knowledge/ipo-and-capital-raising/ipo-introduction" },
+  ];
+  it("is absent until a K document is written, and leaves Indices and tools as they were", () => {
+    const { container } = wrap(<HubView h={hub()} />);
+    expect(container.querySelector("#knowledge")).toBeNull();
+    const { container: c2 } = wrap(<HubView h={hub({ knowledge: K })} />);
+    expect(c2.querySelectorAll("#indices .kh-tg")).toHaveLength(6);
+  });
+  it("lists each written document once, by category in the server's order, each a link to its address", () => {
+    const { container } = wrap(<HubView h={hub({ knowledge: K })} />);
+    const box = container.querySelector("#knowledge") as HTMLElement;
+    expect(within(box).getByText("Knowledge Centre · 3 docs")).toBeTruthy();
+    expect([...box.querySelectorAll("summary span")].map((x) => x.textContent)).toEqual(["Mutual Funds, ETFs & Fund Investing", "IPO, Primary Markets & Capital Raising"]);
+    expect([...box.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(K.map((k) => k.to));
+  });
+});
