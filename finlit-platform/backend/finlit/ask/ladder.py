@@ -516,8 +516,9 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
     if not q:
         return False
     for line in lines:
-        # up to the cite's " · <date>" (a question may hold brackets: B7's review, 23 Dec 2026); else up to the first "·" or ")"
-        got = re.findall(r"› Questions people ask › (.+?) · \d{1,2} [A-Z][a-z]{2} \d{4}", line or "") or \
+        # up to the cite's " · <date>" (a question may hold brackets: B7's review, 23 Dec 2026); else up to the first "·" or ")". The question
+        # is bounded at 200 characters (OWN-AI's review of #2522): a line with no date after the marker is not scanned to its end at every "·"
+        got = re.findall(r"› Questions people ask › (.{1,200}?) · \d{1,2} [A-Z][a-z]{2} \d{4}", line or "") or \
             re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or "")
         if any(norm(g) == q for g in got):
             return True
