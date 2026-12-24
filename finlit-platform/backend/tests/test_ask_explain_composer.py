@@ -390,3 +390,33 @@ def test_u_a_glossary_meaning_is_never_the_guarded_target_price_and_never_a_figu
     monkeypatch.setattr(explain, "_GLOSS_PHRASES", {})
     for q in ("What is the target price of TCS?", "What is the book value of TCS?", "What is the gross margin of TCS?"):
         assert explain.glossary_meaning(q, "- x") is None, q
+
+
+def test_w_b3s_answershape_reads_the_composed_text_as_its_parts(on):
+    # one shape on every path: the graders' explains check (answershape.parse / problems) reads what the composer wrote
+    from finlit.ask import answershape
+    got = explain.compose(Q_FLOW, FLOWS)
+    p = answershape.parse("\n".join(got["lines"]), got["followups"])
+    assert p.lead == FLOWS[1]
+    assert p.meaning == got["parts"]["meaning"]
+    assert p.context == got["parts"]["context"] or p.missing.get("context") == got["parts"]["missing"].get("context")
+    assert p.watch == [] and p.followups == got["followups"]
+    assert not [x for x in answershape.followup_problems(Q_FLOW, got["followups"])]       # describe-only follow-ups, by B3's own rule
+
+
+def test_x_the_term_the_question_names_first_and_never_a_denominator():
+    q = "What is a QIP, and why do companies use it instead of a rights issue?"
+    assert explain.glossary_meaning(q, "- x").startswith("QIP (qualified institutions placement):")
+    assert explain.glossary_meaning("What is India's fiscal deficit as a share of GDP?", "- x").startswith("Fiscal deficit:")
+
+
+# the owner's D9: two or three follow-ups FinLit answers from what it holds (B3's chips, #2584)
+def test_y_follow_ups_come_from_the_faqs_the_answers_own_lines_cite_and_the_glossary_term():
+    shown = ["- China grew 4.8% (FinLit Learn: China › Questions people ask › How is China's economy doing now? · 24 Dec 2026, x#faq)",
+             "- Property (FinLit Learn: China property › Questions people ask › How deep is China's property crisis? · 24 Dec 2026, x#faq)",
+             "- Tips (FinLit Learn: Tips › Questions people ask › Should I buy Chinese stocks now? · 24 Dec 2026, x#faq)"]
+    got = explain.followups_for("How exposed is the world economy to a slowdown in China?", shown, glossary_term="Gross domestic product (GDP)")
+    assert got == ["How is China's economy doing now?", "How deep is China's property crisis?", "What is Gross domestic product?"]
+    assert explain.followups_for("How is China's economy doing now?", shown[:1]) == []        # never the member's own question back
+    from finlit.ask import answershape
+    assert not answershape.followup_problems("How exposed is the world economy to a slowdown in China?", got)
