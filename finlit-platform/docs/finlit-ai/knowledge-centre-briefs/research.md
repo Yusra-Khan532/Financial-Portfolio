@@ -117,3 +117,9 @@ for what it does change.
 open single pages, and never retry a refused request with cookies, another agent string or another route. A refusal is a gap, stated.
 A rule restated in a NEW statute that repeals the old (the Income-tax Act, 2025) does start on that statute's commencement; say in the rule
 text which old provision it replaces and from when (K196's r4 and r5 are the model).
+What a refusal closes: a page that refuses (403, 429, a block page) closes that document on that site. Do not try other addresses, mirrors
+or tools on the same site for the same document; state the gap or use another primary publisher of it. A different document that the
+site serves normally to our plain client may still be read (an OECD report PDF after one OECD web page refused). When a site refuses
+generally (several pages, or a block page naming automated access), treat the whole site as refused for that document's work and say so.
+The owner's closed list (NSE, BSE, CRISIL, NITI Aayog) stays closed whatever a page does. egazette.gov.in, whose certificate curl cannot
+verify here, is read with the fetch tool with verification on; that is not a refusal.
