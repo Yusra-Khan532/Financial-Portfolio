@@ -163,9 +163,8 @@ IT = Industry(
         Kpi("employee_cost_pct", "Employee cost, % of revenue", "Worked out by FinLit from the results filing's own lines "
             "(kpireg/results_derived.py): 100 x employee benefits expense / revenue from operations.", "%",
             (RESULTS,), "How much of the revenue goes to the people who deliver the work.",
-            "Only when the results filing prints both lines (RESULTS-READER's reader, tied to the filing's totals). A line Schedule III lets a "
-            "company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the company prints itself for the "
-            "quarter is shown first.",
+            "Only when the results filing prints both lines (RESULTS-READER's reader, tied to the filing's totals); a line not printed leaves "
+            "no figure, never a guess. A figure the company prints itself for the quarter is shown first.",
             sources=("employee_cost_pct",)),
     ),
 )
@@ -197,8 +196,9 @@ PHARMA = Industry(
 EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
                     "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
                     "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
-                    "Only when the results filing prints revenue and total expenses (RESULTS-READER's reader, tied to the filing's totals). Finance "
-                    "costs or depreciation not printed count as nil; a figure the company prints itself for the quarter is shown first.",
+                    "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line "
+                    "printed as zero counts as zero, a line not printed (finance costs or depreciation included) leaves no figure, never a guess. "
+                    "A figure the company prints itself for the quarter is shown first.",
                     sources=("ebitda_margin",))
 
 CEMENT = Industry(
@@ -255,9 +255,9 @@ AUTOS = Industry(
         Kpi("material_cost_pct", "Material cost, % of revenue", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
             "100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations.", "%",
             (RESULTS,), "How much of the revenue goes on materials and bought-in goods; it moves with commodity prices and the mix.",
-            "Only when the results filing prints revenue and the cost of materials (RESULTS-READER's reader, tied to the filing's totals). A line "
-            "Schedule III lets a company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the company prints "
-            "itself for the quarter is shown first.",
+            "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line printed "
+            "as zero counts as zero, a line not printed leaves no figure, never a guess. A figure the company prints itself for the quarter is "
+            "shown first.",
             sources=("material_cost_pct",)),
     ),
 )
@@ -425,8 +425,8 @@ FMCG = Industry(
           _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue, as the company prints it; where it does "
              "not, worked out from the results filing: 100 x (revenue from operations - (cost of materials consumed + purchases of "
              "stock-in-trade + changes in inventories)) / revenue from operations.", "%", "What is left after the cost of materials.",
-             "A line Schedule III lets a company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the "
-             "company prints itself for the quarter is shown first.", filed=(RESULTS, DECK, CALL), comparable=False),
+             "A line printed as zero counts as zero; a line not printed leaves no figure, never a guess. A figure the company prints itself "
+             "for the quarter is shown first.", filed=(RESULTS, DECK, CALL), comparable=False),
           _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
              "How much the company spends on its brands.", comparable=False)),
 )

@@ -11,9 +11,9 @@ Each KPI here is one formula over named lines of ONE filing's ONE column (a quar
 - EBITDA margin (capital goods, construction, cement, steel, non-ferrous metals; 24 Dec 2026): 100 x (revenue from operations - total
   expenses + finance costs + depreciation and amortisation) / revenue from operations (other income and exceptional items left out).
 Rules (each tested, tests/test_kpi_registry_887_results_derived.py):
-- revenue from operations and the formula's main line must be printed; a line Schedule III lets a company leave out when it is nil (purchases of
-  stock-in-trade, changes in inventories, finance costs, depreciation) counts as nil, and the basis names it; any other missing line gives a
-  gap with its reason;
+- every line the formula uses must be in the filing's column: a line printed as zero counts as zero (the basis names it); a line not in the
+  column gives a gap with its reason, never a nil (the coordinator, 24 Dec 2026: a guess would understate EBITDA for capital-heavy
+  companies). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so that is a gap too;
 - the column is the consolidated one when the filing prints it, else the standalone; the filing's own quarter (role current) before the same
   quarter printed as a comparative in a later filing; a restated column is never used;
 - the figure is worked out from the lines as quoted (in Rs crore, to two decimals), so it recomputes from its own quote; a value outside the
@@ -137,12 +137,14 @@ def derive(industry: str, rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str
         if isinstance(row, str):                          # jsonb as text, as asyncpg gives it without a codec
             row = json.loads(row)
         for f in formulas:
-            missing = [label for field, label in (REVENUE,) + f.needed if row.get(field) is None]
+            # every line the formula uses must be in the column: a line printed as zero is there (0); a line not there gives a gap, never a
+            # nil (the coordinator, 24 Dec 2026). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so it is a gap too.
+            missing = [label for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus if row.get(field) is None]
             if missing:
                 gap(f"{f.kpi}: {missing[0]} not printed")
                 continue
-            parts = {label: _cr(row[field]) for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus if row.get(field) is not None}
-            nil = [label for field, label in f.nil_ok + f.plus if row.get(field) is None]
+            parts = {label: _cr(row[field]) for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus}
+            nil = [label for field, label in f.nil_ok + f.plus if float(row[field]) == 0.0]
             if parts[REVENUE[1]] <= 0:
                 gap(f"{f.kpi}: revenue from operations not above zero")
                 continue
@@ -152,7 +154,7 @@ def derive(industry: str, rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str
                 continue
             quote = "; ".join(f"{label} Rs {_fmt(v)} cr" for label, v in parts.items())
             basis = (f"worked out by FinLit from the results filing's {r['basis']} column: {f.text}"
-                     + (f"; {', '.join(nil)}: not printed, nil in Schedule III's format" if nil else ""))
+                     + (f"; {', '.join(nil)}: printed as zero" if nil else ""))
             vals.append({"id": None, "symbol": r["symbol"], "kpi": f.kpi, "period": _label_of(r["period_end"]), "period_end": r["period_end"],
                          "value": value, "unit": "%", "basis": basis, "link": r["source_link"], "kind": RESULTS, "filed": r.get("filed"),
                          "page": r.get("page"), "quote": quote, "made_at": r.get("read_at"), "source": "derived"})
