@@ -368,26 +368,39 @@ async def test_rejected_data_is_never_published(ingested, monkeypatch):
 
 async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store, monkeypatch):
     # The recorded fixtures only cover RELIANCE, so the other companies fail upstream; the run must carry on past them.
-    # 22 Dec 2026 (for #899): the top set alone here; the unbuilt companies up to prune's kept rank and those a live deep report cites are added
-    # after it (tests/test_ingest_unbuilt_day_899.py covers both)
+    # 22 Dec 2026 (for #899): the unbuilt companies up to prune's kept rank are added after the top set (tests/test_ingest_unbuilt_day_899.py);
+    # 24 Dec 2026: one cited company and one Learn gap company are added here too, through the real store, and their places are checked
     monkeypatch.setenv("PRUNE_KEEP", "5")
     monkeypatch.delenv("INGEST_LIMIT", raising=False)
 
-    async def no_cited(_store):
-        return []
-    monkeypatch.setattr(worker, "_cited", no_cited)
+    from finlit.learn import gapset
+    picked: dict = {}
 
-    async def no_gap(*_a):   # the Learn gap set (its named companies go first at any rank) is tests/test_learn_gap_ingest.py's
-        return []
-    monkeypatch.setattr(worker, "_learn_gap", no_gap)
+    async def one_cited(_store):   # one company a live deep report cites, outside the top set (learn/cited.py)
+        return [picked["cited"]]
+    monkeypatch.setattr(worker, "_cited", one_cited)
+    monkeypatch.setattr(gapset, "named", lambda: [picked["gap"]])   # the Learn gap set: one named company, outside the top set
+    order: list = []
+    real_many = worker.ingest_many
+
+    async def recording_many(client, store, items, **kw):
+        order.extend(sym for sym, _ in items)
+        return await real_many(client, store, items, **kw)
+    monkeypatch.setattr(worker, "ingest_many", recording_many)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")
         assert "RELIANCE" not in await store.pending_symbols(limit=50)  # fresh snapshots are skipped
+        everyone = await store.pending_symbols()
+        top = await store.pending_symbols(limit=5)
+        picked["cited"], picked["gap"] = [s for s in everyone if s not in top][10:12]
         result = await worker.ingest_all(client, store, limit=5, chunk=2)
-        # limit is the size of the whole set kept loaded: RELIANCE (biggest, already fresh) is one of the five, so four are attempted
-        assert sum(result[k] for k in ("ok", "warnings", "rejected", "failed")) == 4 and result["failed"] == 4  # none aborted the batch
-        assert result["tried"] == 4 and result["waiting"] == 0                                 # no time budget given: every pending company is tried
+        # limit is the size of the whole set kept loaded: RELIANCE (biggest, already fresh) is one of the five, so four of it are attempted; the cited
+        # company goes before everything else and the gap company right after it (24 Dec 2026, the coordinator), then the top set
+        assert order == [picked["cited"], picked["gap"], *top]
+        assert sum(result[k] for k in ("ok", "warnings", "rejected", "failed")) == 6 and result["failed"] == 6  # none aborted the batch
+        assert result["tried"] == 6 and result["waiting"] == 0                                 # no time budget given: every pending company is tried
+        assert result["learnGap"] == {"queued": 1, "ok": 0, "notHeld": 0, "failed": 1, "notHeldSymbols": []}
         assert len(await store.pending_symbols()) > 5000
         assert await store.pending_symbols(limit=5) == (await store.pending_symbols(limit=5))[:4]   # never more than the cap
 

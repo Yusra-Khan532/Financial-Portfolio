@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import itertools
 import json
 import logging
 import os
@@ -968,7 +969,9 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     gap_rows = await _learn_gap(store, statement, limit, pending)
     gap = [s for s, _ in gap_rows]
     if gap:
-        pending = gap[:LEARN_GAP_PER_RUN] + pending + gap[LEARN_GAP_PER_RUN:]
+        # the cited companies pending_symbols put first stay first ("before everything else"); the gap set's share comes right after them
+        lead = len(list(itertools.takewhile(set(first).__contains__, pending)))
+        pending = pending[:lead] + gap[:LEARN_GAP_PER_RUN] + pending[lead:] + gap[LEARN_GAP_PER_RUN:]
         log.info("ingest-all: Learn gap set: %d companies with no stored report (%d named by a deep report, %d of Full-report groups, %d of A3-extra "
                  "groups); the first %d go first this run", len(gap), sum(1 for _, k in gap_rows if k == "named"),
                  sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
@@ -1027,7 +1030,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
 
 
 # 22 Dec 2026 (the coordinator): the Learn gap set (Store.learn_gap_symbols, at most LEARN_GAP_LIMIT) gets the first LEARN_GAP_PER_RUN places of each
-# night's run, ahead of the top set. Strictly after the top set it would never start: the top set alone is more than a night's budget (ranks 1-500
+# night's run, ahead of the top set (24 Dec 2026, the coordinator: right after the cited companies, which go before everything else). Strictly after the top set it would never start: the top set alone is more than a night's budget (ranks 1-500
 # were a median 46 h old on 21 Dec), so the run never reaches its end. The rest of the gap set follows the top set; the run's length and budget are
 # unchanged, the share only decides which companies the same budget loads first. 300 companies at 100 a night: three nights.
 LEARN_GAP_PER_RUN = int(os.environ.get("LEARN_GAP_PER_RUN") or 100)
