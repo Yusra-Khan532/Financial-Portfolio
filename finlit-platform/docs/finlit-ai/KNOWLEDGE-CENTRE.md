@@ -16,24 +16,25 @@ The topic register, with one row per document, is in `knowledge-centre-topics.cs
 |---|---|---|---|
 | 1 | Macroeconomics & Economic Indicators | 20 | K001-K020 |
 | 2 | Global Economy, Institutions & Financial Markets | 18 | K021-K038 |
-| 3 | Mutual Funds, ETFs & Fund Investing | 45 | K039-K083 |
+| 3 | Mutual Funds, ETFs & Fund Investing | 46 | K039-K083, K185 |
 | 4 | IPO, Primary Markets & Capital Raising | 32 | K084-K115 |
-| 5 | Alternative Investments & Private Capital | 16 | K116-K131 |
-| 6 | Financial Instruments & Structured Products | 19 | K132-K150 |
+| 5 | Alternative Investments & Private Capital | 19 | K116-K131, K186, K193, K198 |
+| 6 | Financial Instruments & Structured Products | 24 | K132-K150, K187-K189, K192, K195 |
 | 7 | Corporate Finance, Investment Banking & Portfolio Strategy | 20 | K151-K170 |
-| 8 | Financial Glossary & Market Concepts | 14 | K171-K184 |
+| 8 | Financial Glossary & Market Concepts | 20 | K171-K184, K190, K191, K194, K196, K197, K199 |
+| | **All** | **199** | K001-K199 |
 
 The waves follow the roadmap's rollout sequence:
 
 | Wave | Focus | Documents |
 |---|---|---|
-| 1 | Investor education: mutual funds (all of category 3) and IPO basics to the risk-factor guide (K084-K098) | 60 |
+| 1 | Investor education: mutual funds (all of category 3) and IPO basics to the risk-factor guide (K084-K098); from the gap research K188, K190, K194-K198, which the wave's documents link to | 67 |
 | 2 | Economic literacy and global markets: categories 1 and 2, plus the core glossary concepts K171-K182 | 50 |
-| 3 | Capital markets: anchors, lock-ins, SME IPOs, FPO, rights, QIP, OFS, bonus, buyback, ESOP, green shoe, ICDR (K099-K115); bonds, T-bills, CP/CD, zero-coupon, convertibles, AT1 (K132-K137); InvITs (K125); leverage and insider trading (K183-K184) | 26 |
+| 3 | Capital markets: anchors, lock-ins, SME IPOs, FPO, rights, QIP, OFS, bonus, buyback, ESOP, green shoe, ICDR (K099-K115); bonds, T-bills, CP/CD, zero-coupon, convertibles, AT1 (K132-K137); InvITs (K125); leverage and insider trading (K183-K184); NPS and REITs (K185, K186); from the gap research K187, K189, K191-K193, K199 | 34 |
 | 4 | Institutional finance: PE, VC, hedge funds, private credit, AIFs and the rest of category 5 | 15 |
 | 5 | Advanced instruments and corporate finance: K138-K150 and category 7 | 33 |
 
-The roadmap's waves name **NPS** and **REITs**, but neither has a document number. They are added as **K185 National Pension System** and **K186 REITs in India**, with their own register rows. The gap research in stage P0 may propose more (section 4). The coordinator decides those on the owner's standing rule ("do whatever you recommend") and records them here.
+The roadmap's waves name **NPS** and **REITs**, but neither has a document number. They are added as **K185 National Pension System** and **K186 REITs in India**, with their own register rows. The gap research in stage P0 proposed 13 more, and the coordinator accepted all of them on 24 Dec 2026, on the owner's standing rule ("do whatever you recommend"): K187-K199 (section 8c), each with its own register row. K190, K194 and K196 are in wave 1 by the coordinator's decision; K188, K195, K197 and K198 are in wave 1 too, because wave-1 documents link to them (K061, K049, K069, K039). The rest are in wave 3, the wave of the documents that link to them.
 
 ## 3. Where the documents live, and how they relate to what exists
 
@@ -143,22 +144,23 @@ The roadmap's waves name **NPS** and **REITs**, but neither has a document numbe
   - three pilots through P1-P6: K039 Mutual funds: complete introduction, K062 SIP, lumpsum and step-up SIP, and K084 IPO: complete introduction.
   - The pilots set the bar. Every later document is held to them.
 - **Writer lanes (start after launch, once the pilots pass):** six lanes, each running researcher, writer and checker as separate agents:
-  - KC-1 mutual funds part 1 (K039-K061);
-  - KC-2 mutual funds part 2 (K062-K083, K185);
-  - KC-3 IPOs and capital raising (K084-K115);
-  - KC-4 economy and global (K001-K038);
-  - KC-5 alternatives and instruments (K116-K150, K186);
-  - KC-6 corporate finance and glossary (K151-K184).
+  - KC-1 mutual funds part 1 (K039-K061; K188 gold routes, K198 PMS and the ladder);
+  - KC-2 mutual funds part 2 (K062-K083, K185; K187 small savings, K196 investment tax, K197 nomination and unclaimed investments);
+  - KC-3 IPOs and capital raising (K084-K115; K190 demat and settlement, K191 corporate actions);
+  - KC-4 economy and global (K001-K038; K199 NRI investing);
+  - KC-5 alternatives and instruments (K116-K150, K186; K189 insurance, K192 derivatives rules, K193 virtual digital assets, K195 fixed deposits);
+  - KC-6 corporate finance and glossary (K151-K184; K194 investor protection).
+  - Each of K187-K199 sits with the lane whose documents it is closest to; KC-4 takes only one, because it is already the largest lane (38).
   - Each lane works in wave order within its range.
 - The existing sessions keep their work. A K document that needs a FinLit data block asks the owning session (for example C2 for filings, A13 for the KPI registry); it doesn't build that itself.
 
 ## 6. Targets and how progress is reported
 
-- Every document has P0-P6 done, the audit PASS and a live proof. Progress is reported as documents live out of 186, per wave.
+- Every document has P0-P6 done, the audit PASS and a live proof. Progress is reported as documents live out of 199, per wave.
 - It goes on workspace task #796 and in the owner's half-hourly reports.
 - **Expected pace, to be measured on the pilots and then restated:**
   - pilots live in the first post-launch train;
-  - waves 1-2 (110 documents) about 7 days after the lanes start;
+  - waves 1-2 (117 documents) about 7 days after the lanes start;
   - waves 3-5 about 5 days after that.
   - If measured pace differs, this section is corrected with the measured figure, and quality is never traded for speed.
 - **Upkeep:** every K document carries a refresh rule, like the concept docs. When a rule or tax changes, the document changes too, and the regulator's page is re-read on each refresh.
@@ -169,6 +171,7 @@ The roadmap's waves name **NPS** and **REITs**, but neither has a document numbe
 |---|---|
 | 24 Dec 2026 | The owner's roadmap received. Register K001-K184 written, K185 NPS and K186 REITs added, pipeline set, KC-PLAN started. |
 | 24 Dec 2026 | Stage P0 done (KC-PLAN): addresses for K001-K186, the overlap map (`knowledge-centre-overlap.csv`: 956 links, 273 primary and 218 background bank questions), gap research (`knowledge-centre-gaps.csv`: 31 candidates; 13 new documents K187-K199 proposed, for the coordinator) and the one-home rule for the roadmap's internal overlaps (section 8). |
+| 24 Dec 2026 | The coordinator's decisions on P0: all 13 gap documents accepted (K187-K199; register 199 rows; lanes and waves in sections 2 and 5); the 16 folds and 2 not-needed stand; migration 343 for family K; a tax or budget figure from a page that refuses us is confirmed from another primary source that answers (the Gazette, CBDT notifications, the Finance Act, the Parliament bill text) or left out with the gap stated, never shipped as "not verified". The overlap map now has 199 rows: 997 links, 290 primary and 529 background bank questions, 501 of the 623 touched; 12 primaries moved to the new documents (section 8c). |
 
 ## 8. Stage P0 results (KC-PLAN, 24 Dec 2026)
 
@@ -262,6 +265,33 @@ Files: `knowledge-centre-overlap.csv` (one row per K document: path, the pages i
   - Peer-to-peer lending: concept B45 covers it; K119 links it.
   - Credit scores: borrower-side; a short library page could answer BNK-20.
 - **Ids and lanes:** if accepted, K187-K199 join the register with their own rows, and the lanes are KC-5 (K187-K189, K192, K193, K195, K198) and KC-6 (K190, K191, K194, K196, K197, K199). Wave 1 takes K190, K194 and K196, because every wave-1 fund and IPO document needs them to link.
+- **Decision (the coordinator, 24 Dec 2026):** all 13 accepted, with the folds and not-needed as above. Their rows are in the register, the overlap map and the address list. Lanes are in section 5 (KC-4 takes K199, KC-5 takes K195, beside the proposal above), and waves are in section 2.
+- **Bank questions moved to the new documents as their main answer** (the earlier owner keeps each as background):
+  - ETF-08: K061 to K188;
+  - PFT-01: K050 to K189;
+  - EDU-07: K084 to K190;
+  - TRD-19: K169 to K190;
+  - REG-01: K146 to K192;
+  - PFT-16, PFT-19, PFT-20: K068 to K196;
+  - BND-21: K132 to K196;
+  - ALT-13: K039 to K198;
+  - ALT-12: K130 to K198;
+  - MFD-25: K069 to K199.
+  - Newly answered: PFT-07, PFT-10, PFT-11, REG-02, COM-37, TRD-18, TRD-20, ALT-08, ALT-09, REG-04 to REG-06, PFT-15, PFT-18, ALT-06, PFT-21, PFT-22.
+- **Addresses:**
+  - K187 `/learn/knowledge/financial-instruments/small-savings-schemes`
+  - K188 `.../financial-instruments/sovereign-gold-bonds-and-gold-routes`
+  - K189 `.../financial-instruments/insurance-and-investing`
+  - K190 `.../market-concepts/demat-depositories-and-settlement`
+  - K191 `.../market-concepts/corporate-actions-record-date`
+  - K192 `.../financial-instruments/equity-derivatives-rules-for-individuals`
+  - K193 `.../alternative-investments/crypto-and-virtual-digital-assets`
+  - K194 `.../market-concepts/investor-protection-and-grievance-redress`
+  - K195 `.../financial-instruments/fixed-deposits`
+  - K196 `.../market-concepts/taxing-your-investments`
+  - K197 `.../market-concepts/nomination-transmission-and-unclaimed-investments`
+  - K198 `.../alternative-investments/portfolio-management-services`
+  - K199 `.../market-concepts/investing-in-india-as-an-nri`
 
 ### 8d. Overlaps inside the roadmap: one home for each core explanation
 
