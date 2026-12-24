@@ -12,15 +12,16 @@ from typing import Any, Dict, List, Optional
 from . import answershape as A
 
 
-def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "") -> Optional[Dict[str, Any]]:
-    """The card with its text in the shape, its follow-ups and its parts; the card unchanged when the parts are missing or do not explain."""
+def shaped(card: Optional[Dict[str, Any]], parts: Optional[A.Parts], question: str = "", glossary_term: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The card with its text in the shape, its follow-ups and its parts; the card unchanged when the parts are missing or do not explain.
+    `glossary_term`: a DEFINE_ONLY term's definition card, judged as service.reads_like_advice judges it (the term's own name taken out)."""
     if card is None or parts is None:
         return card
     try:
         text = A.render(parts)
     except ValueError:
         return card
-    if A.problems(text, parts.followups, question):
+    if A.problems(text, parts.followups, question, glossary_term):
         return card
     return dict(card, text=text, followups=list(parts.followups), parts=parts.as_dict())
 
@@ -141,6 +142,8 @@ def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str)
         fu.append(f"How is {_named(term)} worked out?")
     if len(fu) < 2:
         fu += [f"What is {_named(str(e.get('term') or ''))}?" for e in _mentioned(t, idx, most=2 - len(fu) + len(named), fill=True)[len(named):]]
+    from .advice import advice_intent
+    fu = [q for q in fu if not advice_intent(q)]       # a follow-up the question gate would refuse ("How is target price worked out?") is never offered
     missing: Dict[str, str] = {}
     if not why:
         missing["meaning"] = "No note on why it matters is held for this term."

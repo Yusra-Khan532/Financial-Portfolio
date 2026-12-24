@@ -232,3 +232,50 @@ def test_on_no_ipo_found_keeps_its_plain_line(on):
     from test_ipo_cards_m625 import CLASSES, ITEMS, TODAY
     c = IC.card(ITEMS, "Construction", 2026, CLASSES, TODAY, "2026-12-23")
     assert "followups" not in c and "hold no Construction IPO" in c["text"]
+
+
+# ------------------------------------------------------------------ B7's review of the shaped define and breadth cards
+@pytest.fixture
+def tp_gloss(monkeypatch):
+    from finlit.ask import companies
+    from test_ask_glossary_define_guard import MB, ROWS, TP
+    idx = dict(cards.glossary_index())
+    for t in (TP, MB):
+        for name in [t["term"], *t["aliases"]]:
+            idx[cards._gkey(name)] = t
+    monkeypatch.setattr(cards, "glossary_index", lambda: idx)
+    names, symbols = companies.index_from(ROWS)
+    monkeypatch.setitem(companies._cache, "names", names)
+    monkeypatch.setitem(companies._cache, "symbols", symbols)
+    return TP
+
+
+def test_on_the_target_price_definition_is_shaped_and_still_judged_by_its_guard(on, tp_gloss):
+    """The shaped text is what define_guard judges (reads_like_advice with the term); apart from the term's own name, every part passes the
+    plain advice check, and the example (a company's target) stays out."""
+    import re
+    from finlit.ask import service
+    c = cards.glossary_card("What is a target price?")
+    assert c is not None and "followups" in c and "1. What it means" in c["text"]
+    assert not service.reads_like_advice(c["text"], glossary_term="Target price")
+    masked = service._DEFINE_ONLY_NAME.sub(" the term ", c["text"])
+    assert not service.ADVICE.search(masked) and "ABC Ltd" not in c["text"] and "₹" not in c["text"]
+    for part in c["parts"]["meaning"] + c["parts"]["context"]:
+        assert not service.ADVICE.search(service._DEFINE_ONLY_NAME.sub(" the term ", part)), part
+    from finlit.ask.advice import advice_intent
+    assert "How is target price worked out?" not in c["followups"]          # the question gate refuses it, so it is never offered
+    assert c["followups"] and all(advice_intent(q) is None for q in c["followups"])
+    assert cards.define_term("How is target price worked out?")["id"] == "target-price"         # asked anyway, the words reach only its card
+
+
+@pytest.mark.parametrize("q", ["How is Reliance's ROE calculated?", "How is TCS's P/E worked out?", "How is HDFC Bank's NIM computed?",
+                               "How is Infosys's target price worked out?"])
+def test_a_company_named_how_is_x_worked_out_is_never_a_definition(q, off):
+    assert cards.define_term(q) is None, q
+
+
+def test_on_a_single_session_says_nothing_of_a_session_before(on):
+    one = dict(BREADTH, days=BREADTH["days"][-1:])
+    c = cards.breadth_card_of(one, False)
+    _explains(c, "How many stocks are above their 200-day average?")
+    assert "session before" not in c["parts"]["meaning"][0] and "against" not in c["text"].split("\n")[0]

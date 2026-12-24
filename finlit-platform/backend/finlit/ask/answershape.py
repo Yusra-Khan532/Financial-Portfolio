@@ -130,9 +130,9 @@ def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
     return p
 
 
-def _advice(text: str) -> bool:
+def _advice(text: str, glossary_term: Optional[str] = None) -> bool:
     from .service import reads_like_advice
-    return reads_like_advice(text)
+    return reads_like_advice(text, glossary_term) if glossary_term else reads_like_advice(text)
 
 
 def watch_problem(line: str) -> Optional[str]:
@@ -172,7 +172,7 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
     return out
 
 
-def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "") -> List[str]:
+def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None) -> List[str]:
     """What keeps an answer from explaining, in words (empty: it explains). The grader's "explains" check (P2) adds these to its notes; it never
     replaces a check that exists. Callers leave out the fixed advice reply, a clarify, a greeting, an error and a "not held" note."""
     p = parse(text, followups)
@@ -184,12 +184,12 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
     if _FIG.search(p.lead) and not DATE.search(p.lead):
         out.append("the lead line's figure has no date")
     for x in p.lead_points:
-        if _advice(x):
+        if _advice(x, glossary_term):
             out.append(f"a point under the lead reads like advice: {x[:60]}")
     if not p.meaning and "meaning" not in p.missing:
         out.append("no 'What it means'")
     for s in p.meaning:
-        if _advice(s):
+        if _advice(s, glossary_term):
             out.append("'What it means' reads like advice")
         elif _FORECAST.search(s):
             out.append("'What it means' forecasts")
@@ -198,7 +198,7 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
     for c in p.context:
         if not _SOURCE.search(c):
             out.append(f"a context point names no source: {c[:60]}")
-        if _advice(c):
+        if _advice(c, glossary_term):
             out.append("a context point reads like advice")
     for w in p.watch:
         why = watch_problem(w)

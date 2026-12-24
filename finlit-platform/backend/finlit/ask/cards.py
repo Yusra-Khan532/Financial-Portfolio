@@ -262,7 +262,10 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
             "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}, "term": str(t.get("term") or "")[:80]}
     from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
     if answershape.enabled():
-        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE))
+        from .service import DEFINE_ONLY
+        term = str(t.get("term") or "")
+        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE), "",
+                                  term if term.strip().lower() in DEFINE_ONLY else None)
     return card
 
 
