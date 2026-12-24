@@ -60,6 +60,9 @@ async def test_inside_the_window_the_capture_goes_before_a_starved_run_alone_job
 
 async def test_in_market_hours_nothing_changes():
     sup, clock = await _night_with_a_starved_run_alone_job(NOON)                                    # Friday 12:00 IST: market hours
+    # 24 Dec 2026: a server with room for stress (500 MB), so the market-hours heavy-job rule (it waits for the close when heavier than the
+    # server's MemAvailable: tests/test_jobs_market_hours_heavy_defer_899.py) does not decide here; this test is about the capture's window
+    sup.resources.host_available_mb = lambda: 900
     plan = await sup.plan()
     assert plan.night_first == [] and plan.alone == "stress"
 

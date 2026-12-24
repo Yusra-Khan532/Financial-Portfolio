@@ -23,7 +23,7 @@ from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobS
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
-from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
+from .resources import HOST_RESERVE_MB, WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
 from .schedule import fmt_ist, ist, market_open, shift_start
 
 log = logging.getLogger("finlit.jobs")
@@ -375,6 +375,20 @@ class Supervisor:
             if retry_at is not None and now >= retry_at:
                 return (f"waiting: {claim}'s run-alone turn waits for the jobs running to finish; this retry starts after that turn "
                         "(24 Dec 2026: a retry started inside the waiting turn kept it from ever coming)")
+        # 24 Dec 2026 (for #899, the coordinator after the 08:29 UTC stall): presets (800 MB measured) started at 13:57 IST on a freshness force,
+        # in market hours, with about 272 MB available on the server beside a website of about 410 MB; its own memory pushed the website into swap
+        # (memory pressure "full" 90.7%) and /api/health missed an answer. The minute before was calm, so no check of the host could have caught it.
+        # In market hours a long job heavier than the server's MemAvailable does not START, whatever made it due; it starts at the close (the
+        # session bounds the wait: at most 6 h 15 min, and it runs every day). A late market-facing job (#2535) and the sector build in its own
+        # hours keep their turn; light jobs and everything outside market hours are unchanged; nothing running is stopped. Placed before the
+        # memory gate, so a deferred job never claims the run-alone turn and holds the queue behind it for the session.
+        if (job.cls in LONG_CLASSES and market_open(now) and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
+                and not (job.name in plan.late_due and self._market_facing(job))):
+            host = self.host_available_mb()
+            weight = self.weight_mb(job)
+            if host is not None and weight > host:
+                return (f"waiting for the close: in market hours a job this size (about {weight} MB) does not start while the server has about "
+                        f"{host} MB available; it starts after 15:30 IST (24 Dec 2026: such a start stalled the website)")
         if plan.first and plan.first != job.name and job.cls in LONG_CLASSES:
             return f"waiting: the {plan.first} job has this time to itself (owner, 21 Nov 2026); this one starts when it has finished"
         if plan.deploy_hold and job.cls in LONG_CLASSES and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
@@ -1020,6 +1034,20 @@ class Supervisor:
             return fn() if fn else None
         except Exception:
             return None
+
+    def host_available_mb(self) -> Optional[int]:
+        """The server's MemAvailable now (resources.host_available_mb), else the most it has been with no job of ours running (idle_max_mb plus
+        the reserve the gate keeps for the website, the database and Redis), else None (then nothing is deferred: never held on a guess)."""
+        read = getattr(self.resources, "host_available_mb", None)
+        if callable(read):
+            try:
+                v = read()
+                if v is not None:
+                    return int(v)
+            except Exception:   # noqa: BLE001 - an unreadable figure falls back, it never holds a job
+                log.warning("host MemAvailable unreadable; the idle figure is used", exc_info=True)
+        most = self.idle_max_mb()
+        return most + HOST_RESERVE_MB if most is not None else None
 
     def idle_max_mb(self) -> Optional[int]:
         """The most memory this container had free with no job of ours running, in the last IDLE_WINDOW_S; None before the first such reading."""

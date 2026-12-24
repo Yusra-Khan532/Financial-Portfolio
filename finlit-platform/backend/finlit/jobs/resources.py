@@ -97,6 +97,10 @@ def oom_kills(root: str = "/sys/fs/cgroup") -> Optional[int]:
 
 
 class SystemResources:
+    def host_available_mb(self) -> Optional[int]:
+        """The server's MemAvailable in MB now (supervisor: a long job heavier than it waits for the close in market hours)."""
+        return host_available_mb()
+
     def oom_kills(self) -> Optional[int]:
         return oom_kills()
 
