@@ -238,7 +238,7 @@ def _tables(title: str, head: str, rows: List[str]) -> str:
 RULE_BASIS = {  # effective_basis: how a rule's date was arrived at, shown in its date cell so the column never misstates it
     "start": "",                                                                     # the day the rule took effect, as printed
     "consolidated": ": in force under the consolidated text of this date (start date not verified)",  # K190, 24 Dec 2026
-    "issue": ": the date of the circular, in force with immediate effect",           # KC-1, 24 Dec 2026
+    "issue": ": the date of the circular (no separate start date printed)",           # KC-1, 24 Dec 2026
     "count": ": counted by FinLit from the period the instrument sets (no date printed)",  # KC-1, 24 Dec 2026
 }
 
@@ -246,7 +246,7 @@ RULE_BASIS = {  # effective_basis: how a rule's date was arrived at, shown in it
 def _rule_date(r: Dict[str, Any]) -> str:
     """A rule's date cell: the date, and after it how it was arrived at (RULE_BASIS). "start" (the default) is the day the rule took effect;
     "consolidated" the date of the consolidated text or master circular carrying a rule whose own start was not read; "issue" the date of a
-    circular in force "with immediate effect"; "count" FinLit's count of a period the instrument sets ("from the 30th day")."""
+    circular that prints no separate start date ("with immediate effect", or nothing); "count" FinLit's count of a period the instrument sets ("from the 30th day")."""
     d = r.get("effective") or ""
     return d + RULE_BASIS.get(r.get("effective_basis") or "start", "")
 
@@ -597,7 +597,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
         if r.get("effective_basis", "start") not in RULE_BASIS:
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
-                       f" it), 'issue' (a circular in force with immediate effect) or 'count' (FinLit's count of a period the instrument sets)")
+                       f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
     if "announced_changes" not in doc:
         err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
     for c in doc.get("announced_changes") or []:
