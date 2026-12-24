@@ -279,3 +279,21 @@ def test_on_a_single_session_says_nothing_of_a_session_before(on):
     c = cards.breadth_card_of(one, False)
     _explains(c, "How many stocks are above their 200-day average?")
     assert "session before" not in c["parts"]["meaning"][0] and "against" not in c["text"].split("\n")[0]
+
+
+def test_an_entry_left_unshaped_is_byte_identical_with_the_switch_on_and_off(monkeypatch):
+    """B7: every Glossary entry the shape leaves as it is (78 of 1,272 today: a lead figure with no date, judgement-only follow-ups, why/how
+    words that trip ADVICE, one follow-up) gives the very same card with ASK_EXPLAIN on and off, so the switch never changes what the define
+    guard sees for them."""
+    idx = cards.glossary_index()
+    entries = list({id(v): v for v in idx.values()}.values())
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    off_cards = {str(t.get("id")): cards.define_card(t) for t in entries}
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    left = 0
+    for t in entries:
+        on_card = cards.define_card(t)
+        if "followups" not in on_card:
+            left += 1
+            assert on_card == off_cards[str(t.get("id"))], t.get("term")
+    assert 0 < left < 0.2 * len(entries)
