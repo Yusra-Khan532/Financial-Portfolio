@@ -1,0 +1,5028 @@
+{
+ "schema": 1,
+ "doc_id": "K066",
+ "path": "/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio",
+ "title": "NAV, AUM and Expense Ratio",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How a fund's unit price is computed, when it applies and how it can go wrong; what fund size does and does not say; and how the yearly cost is capped, charged each day and compounds over 20 years.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Two Nifty 50 index funds with NAVs of ₹249.8541 and ₹15.1705 on 23 December 2026 had returned 56.29% and 56.32% over five years: the size of a NAV says nothing about how cheap a fund is.",
+   "body_html": "<p>Three numbers describe a mutual fund scheme before anyone looks at its returns. The <b>NAV</b> (net asset value) is the value of one unit. The <b>AUM</b> (assets under management) is the value of all the units together. The <b>expense ratio</b> is the share of those assets taken each year to run the scheme. They are linked: the AUM decides the cap on the expense ratio, and the expense ratio is taken out of the NAV a little every day.</p><p><b>NAV is a division, not a price set by demand.</b> The scheme's investments are valued, what it owes is subtracted, and the rest is divided by the units outstanding. SEBI requires this every day. A NAV of ₹15 is not cheaper than one of ₹250, because each rupee invested owns the same slice of a portfolio either way. It gets more units at the lower figure, and that is the whole difference.</p><p><b>The NAV an investor gets depends on when the application and the money arrive.</b> For schemes other than liquid and overnight funds, a purchase gets the closing NAV of the business day by whose 3 pm cut-off both the application and the money are in, whatever the amount. If either comes later, the NAV is a later one.</p><p><b>AUM moves for two reasons.</b> Prices change, and investors put in or take out money. In November 2026 the industry's assets rose 6.6% while ₹4,179 crore, net, went out. A growing AUM is not a return.</p><p><b>The cost is capped in two layers since 1 April 2026.</b> The base expense ratio (BER) covers the management fee, running costs and distribution, and has a limit that falls as an active scheme grows: 2.10% on the first ₹500 crore of an equity scheme down to 0.95% above ₹50,000 crore. Brokerage, transaction cost and statutory levies come on top, and the sum of all four is the total expense ratio (TER). Ratios printed before and after that date do not measure the same thing.</p><p><b>A small yearly ratio becomes a large sum.</b> On FinLit's assumption of 10% a year before costs, ₹10,00,000 grows to ₹67,27,500 in 20 years with no cost and to ₹56,04,411 with a cost of 1% a year. The gap of ₹11,23,089 is 16.7% of the no-cost value, far more than 1%.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Regulation 43 of the SEBI (Mutual Funds) Regulations, 2026 requires every scheme's NAV each day as net assets divided by units outstanding; AUM is those net assets, and the expense ratio is the yearly cost as a percentage of them.",
+   "body_html": "<p>How a scheme is set up, and who its trustee, AMC and custodian are, is explained in <a href=\"/learn/knowledge/mutual-funds/mutual-funds-introduction\">Mutual Funds: Complete Introduction</a>. This document begins where the money is already inside.</p><h3>Net asset value</h3><p>The master circular of 20 March 2026 writes the formula out. Take the market or fair value of the scheme's investments, add its current assets, subtract its current liabilities and provisions, and divide by the number of units outstanding on the valuation date. \"Current assets\" are items such as cash, dividends due and money owed by brokers. \"Liabilities and provisions\" include expenses that have built up but have not been paid. \"Fair value\" is used where there is no reliable market price.</p><p>The definition has a consequence that is easy to miss. The NAV is worked out after the event, from closing values. It is not a quotation at which someone offers to deal, and no buyer can push it up by wanting units. In this it differs from a share price, and from the market price of an exchange traded fund, whose units also trade between investors.</p><p>A scheme with several plans and options has several NAVs. One portfolio is shared among the direct and regular plans, and among growth and payout options, and each has its own unit count and its own figure. The reasons those figures drift apart are the subject of <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> and of <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth vs IDCW Options</a>. FinLit's page on <a href=\"/learn/economy/mutual-fund-basics\">mutual fund basics</a> gives the short answer on NAV with one fund's two plans; this document covers the working behind it.</p><h3>Assets under management</h3><p>AUM is the total value of what a scheme, a fund house or the whole industry manages. It comes in two versions. The <b>closing AUM</b> is the figure on one day, usually a month-end. The <b>average AUM</b> is the mean over a month or a quarter, which smooths out a large deposit or withdrawal on the last day. AMFI, the industry's association, publishes the quarterly average for every fund house and scheme. How that average drives a fund house's income is explained in FinLit's report on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management companies</a>.</p><h3>Expense ratio</h3><p>The expense ratio is the yearly cost of a scheme as a percentage of its daily net assets. Since 1 April 2026 Indian rules use two names for two different sums.</p><ul><li>The <b>base expense ratio (BER)</b> is the management and advisory fee, the running expenses and the distribution cost. It leaves out government levies and transaction cost. This is the figure that the main cap applies to.</li><li>The <b>total expense ratio (TER)</b> is the BER plus brokerage, transaction cost and statutory levies. This is what the investor bears in full.</li></ul><p>Beyond the TER, the rules allow one other charge to investors, the exit load, which applies only on leaving and is credited to the scheme rather than to the fund house. It is covered in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>How the three fit together</h3><p>Think of the scheme as a tank of water. AUM is the volume in the tank. NAV is the volume divided by the number of equal shares in it. The expense ratio is a slow leak, measured as a percentage a year. New investors add water and receive new shares in proportion, so the volume per share does not change on their account. Only three things change it: what the investments earn or lose, what leaks out as cost, and what is paid out to holders.</p><p>The rest of this document takes each in turn. It does not discuss which size or cost suits a particular person, and it names schemes only as data examples.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "On 31 March 2026 one equity scheme's units multiplied by its four published NAVs came to ₹1,49,065.58 lakh, within ₹1.31 lakh of the net assets in its balance sheet: the formula can be checked from public documents.",
+   "body_html": "<h3>Step 1: value what the scheme owns</h3><p>After the market closes, each investment is given a value. A share that traded is valued at its last quoted closing price on the principal exchange. How that price is set changed in 2026, as the India section explains. If it did not trade that day, the last earlier price may be used, provided that it is not more than 30 days old. Bonds and money market paper are valued at the average of the prices given by independent valuation agencies. Physical gold and silver have been valued since 1 April 2026 at the spot prices polled by recognised stock exchanges.</p><p>Two rules sit above the detail. Investments are to be valued at what they could be realised for, in good faith. And if the guidelines clash with those fair value principles, the principles win. The AMC (asset management company, the fund house's operating company) stays responsible for a true and fair NAV even when it has followed its own written policy: where the policy gives an unfair value, it has to depart from it, record why and disclose the departure.</p><h3>Step 2: subtract what it owes, including a day of cost</h3><p>Major expenses are accrued daily. \"Accrued\" means counted as they build up, not when they are paid. A yearly cost is spread over the days of the year and one day's share is taken from the assets every day. On ₹10,00,000 at a cost of 2% a year, the year's charge is about ₹20,000 and one day's share is about ₹54.79. No bill is sent. The cost has already been taken when the NAV is published, so a published return is a return after costs.</p><p>Minor expenses and income need not be accrued daily if leaving them out changes the NAV by no more than 1%.</p><h3>Step 3: divide by the units, and round</h3><p>The units counted are those outstanding on the valuation date. NAVs of index funds and all debt-oriented schemes are rounded to four decimals. Those of other schemes are rounded to two, and a fund house may show more. Four decimals matter where daily movements are tiny. On an assumed debt fund unit of ₹25, a one-day rise of 0.019%, seen below in a real liquid fund, is less than one paisa, and two decimals could miss it.</p><h3>The formula on a printed example</h3><p>One mid cap scheme's offer document of 19 November 2026 works an illustration. Investments are ₹8,66,42,94,753, current assets ₹15,00,000 and liabilities ₹5,00,000, over 33,81,85,338.724 units. Assets less liabilities, divided by units, give ₹25.6229. FinLit's calculation agrees with the printed figure to the fourth decimal.</p><h3>The formula on a real balance sheet</h3><p>An annual report allows a stronger test, on real money. HSBC Focused Fund, chosen only as a data example, reported total assets of ₹1,49,586.43 lakh and current liabilities and provisions of ₹519.54 lakh on 31 March 2026. Net assets are therefore ₹1,49,066.89 lakh. The same report prints the units and the NAV of each option, so the sum can be run the other way.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Option</th><th>Units, 31 March 2026</th><th>NAV</th><th>Units × NAV</th></tr></thead><tbody><tr><td>Regular, growth</td><td>60,93,15,838.699</td><td>₹22.6065</td><td>₹1,37,744.99 lakh</td></tr><tr><td>Regular, IDCW</td><td>1,41,58,477.581</td><td>₹15.9837</td><td>₹2,263.05 lakh</td></tr><tr><td>Direct, growth</td><td>3,60,76,270.430</td><td>₹24.4446</td><td>₹8,818.70 lakh</td></tr><tr><td>Direct, IDCW</td><td>12,02,811.851</td><td>₹19.8572</td><td>₹238.84 lakh</td></tr><tr><td>All four</td><td></td><td></td><td>₹1,49,065.58 lakh</td></tr></tbody></table></div><p>The two totals differ by ₹1.31 lakh, about 0.001% of the fund. NAVs are printed to four decimals and the balance sheet to two decimals of a lakh, so a gap of this size is what rounding leaves. The table shows something else as well: one portfolio stands behind four NAVs from ₹15.9837 to ₹24.4446. The lower ones are not cheaper pieces of it. The payout options have handed out money, and the regular plan has borne a higher cost.</p><h3>Step 4: publish</h3><p>Most schemes calculate a NAV for each business day. Liquid and overnight funds do so for every calendar day, since interest builds up over weekends too. AMFI's files show both patterns. HDFC's Nifty 50 index fund had a NAV of ₹251.8462 on Friday 18 December 2026 and the next one, ₹250.2156, on Monday. The same fund house's liquid fund printed ₹5,671.6888 on Saturday 19 December and ₹5,672.7814 on Sunday 20 December, a one-day rise of 0.019%.</p><p>Deadlines depend on what the scheme holds.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Type of scheme</th><th>NAV due by (T is the valuation day, T+1 the next business day)</th></tr></thead><tbody><tr><td>Most schemes</td><td>11 pm on day T</td></tr><tr><td>Schemes with exchange traded commodity derivatives</td><td>9 am on T+1</td></tr><tr><td>Fund of funds</td><td>10 am on T+1</td></tr><tr><td>Schemes with at least 80% overseas, index funds and ETFs included</td><td>10 am on T+1</td></tr><tr><td>Schemes that cannot value their holdings the same day</td><td>The time stated in the offer document, with reasons</td></tr></tbody></table></div><p>If a NAV is not out before business opens the next day, the fund house has to issue a press release giving the reasons and saying when it will be. A fund of funds waits longer because it needs the NAVs of the funds it holds before it can work out its own.</p><h3>Step 5: decide which day's NAV applies</h3><p>The <b>applicable NAV</b> is the one at which a particular order is carried out. It is set by a <b>cut-off time</b>. The rules differ by type of scheme and by direction.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Transaction</th><th>Condition</th><th>NAV applied</th></tr></thead><tbody><tr><td>Purchase, schemes other than liquid and overnight</td><td>Application by 3 pm, money available to the scheme by 3 pm the same day</td><td>Closing NAV of that day, whatever the size</td></tr><tr><td>Purchase, the same schemes</td><td>Application after 3 pm, money available by 3 pm that day</td><td>Closing NAV of the next business day</td></tr><tr><td>Purchase, the same schemes</td><td>Application by 3 pm, money after 3 pm or on a later day</td><td>Closing NAV of the later business day by whose 3 pm the money is available</td></tr><tr><td>Purchase, the same schemes</td><td>Application after 3 pm, money after 3 pm or on a later day</td><td>Closing NAV of the later business day by whose 3 pm the money is available</td></tr><tr><td>Redemption, the same schemes</td><td>Request by 3 pm on a business day</td><td>Closing NAV of that day</td></tr><tr><td>Redemption, the same schemes</td><td>After 3 pm, or on a holiday</td><td>Closing NAV of the next business day</td></tr><tr><td>Purchase, liquid and overnight</td><td>Application and money by 1:30 pm</td><td>Closing NAV of the day just before the application day</td></tr><tr><td>Purchase, liquid and overnight</td><td>Application after 1:30 pm, money by 1:30 pm</td><td>Closing NAV of the day just before the next business day</td></tr><tr><td>Purchase, liquid and overnight</td><td>Money after 1:30 pm</td><td>Closing NAV of the day just before the day on which the money is available</td></tr><tr><td>Redemption, liquid and overnight</td><td>Request by 3 pm (7 pm online for overnight funds)</td><td>Closing NAV of the day just before the next business day</td></tr><tr><td>Redemption, liquid and overnight</td><td>After that time</td><td>Closing NAV of the next business day</td></tr></tbody></table></div><p>A real pair of NAVs shows what the first row is worth. If an application and its ₹1,00,000 both reached the index fund above by 3 pm on Friday 18 December, the purchase was priced at ₹251.8462 and obtained 397.07 units. If either came after the cut-off that day, the next NAV was Monday's ₹250.2156, and the same money obtained 399.66 units. The delay happened to help, because the NAV fell by −0.65%. On another weekend it would have hurt. The rule does not favour either side; it only stops anyone from choosing after the fact. Stamp duty is left out of both counts.</p><p>That is the purpose of the word <b>prospective</b> in the master circular. For every scheme other than a liquid or overnight fund, only a NAV that has yet to be worked out may be used. Someone who sends an order at 2 pm does not know the price. Someone who could deal at a price already fixed, after news had broken, would be taking money from the other holders.</p><p>A purchase in a liquid or overnight fund is the exception: it takes the closing NAV of the day before, as the table sets out. The effect is that the units carry the return of the day on which the money came in. Cut-off times do not apply to international schemes, or to units bought and sold on a stock exchange, where the trade price applies.</p><p>For a SIP (systematic investment plan), AMFI's note on the 2021 rule gives the practical case. A debit due on the 10th gets the 10th's NAV only if the money is credited to the scheme before 3 pm that day. The due date alone does not fix the NAV, because banks and payment systems take time.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "NAVs come in unswung, swung and segregated forms, AUM as a closing or an average figure, and expense ratios as base or total, with base limits from 0.70% to 2.10% of daily net assets by type and size of scheme.",
+   "body_html": "<h3>Kinds of NAV</h3><ul><li><b>Closing NAV.</b> The ordinary daily figure, one for each plan and option.</li><li><b>Applicable NAV.</b> The closing NAV of the day that the cut-off rules assign to an order. It is not a separate number but a choice of date.</li><li><b>Sale and repurchase price.</b> The price of a purchase is the applicable NAV itself. The price of a redemption is the applicable NAV × (1 − exit load).</li><li><b>Swung NAV.</b> A NAV adjusted by a \"swing factor\" when large net outflows would otherwise leave the cost of selling bonds with the holders who stay. In India it covers open-ended debt schemes other than overnight and gilt funds. With an assumed NAV of ₹100 and a factor of 2%, a redemption is paid at ₹98. Those who enter that day also get the adjusted NAV, and performance is still reported on the unadjusted one.</li><li><b>NAV of a segregated portfolio.</b> When a bond defaults or is downgraded below investment grade, a scheme may split it off into a separate pool. Both the main and the separate part publish a NAV from the day of the credit event. Holders get an equal number of units in the separated part, which cannot be redeemed and has to be listed within 10 business days.</li><li><b>Intra-day value.</b> Large investors who deal in an exchange traded fund directly with the fund house do so at the price at which the underlying securities are actually bought or sold. Everyone else trades ETF units on the exchange, at a market price that can stand above or below the NAV; that is explained in <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">Exchange-Traded Funds</a>.</li></ul><h3>Kinds of AUM</h3><ul><li><b>Closing AUM</b>, on one date. It is the right figure for \"how large is the scheme today\".</li><li><b>Average AUM</b>, over a month, a quarter or a year. It is the right base for anything earned or charged over the period. AMFI published fund house averages monthly until September 2010 and has done so quarterly since the quarter that ended on 31 December 2010.</li><li><b>Scheme, fund house and industry AUM.</b> The three levels answer different questions. Only the scheme's own assets decide the scheme's expense cap. A large fund house can run very small schemes at the highest slab.</li><li><b>With or without fund of funds.</b> A domestic fund of funds holds units of other schemes. Counting it in an industry total would count the same rupee twice, which is why the quarterly totals in this document leave domestic fund of funds out.</li></ul><h3>Kinds of cost</h3><p>The parts of a total expense ratio have different payees and different limits.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Part</th><th>What it pays for</th><th>Limit since 1 April 2026</th></tr></thead><tbody><tr><td>Base expense ratio</td><td>Management and advisory fee, distribution cost, registrar, custodian, trustee and audit fees, investor communication</td><td>By type and size of scheme</td></tr><tr><td>Brokerage</td><td>The broker's charge for carrying out trades</td><td>0.06% of trade value in the cash market, 0.02% in derivatives; any more counts inside the base limit</td></tr><tr><td>Transaction cost</td><td>Exchange, clearing and regulatory charges on trades</td><td>Outside the base; no percentage limit in the clause</td></tr><tr><td>Statutory levies</td><td>Taxes such as GST, securities transaction tax and stamp duty</td><td>Outside the base; set by tax law</td></tr></tbody></table></div><p>Two items never enter the ratio. The exit load is charged to the person who leaves and goes to the scheme. The cost of launching a new fund, up to allotment, is borne by the AMC, the trustee or the sponsor. So are expenses above the limits.</p><h3>Limits by type of scheme</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Base expense ratio limit</th></tr></thead><tbody><tr><td>Index funds and exchange traded funds</td><td>0.90%</td></tr><tr><td>Close-ended, equity-oriented</td><td>1.00%</td></tr><tr><td>Close-ended, other</td><td>0.80%</td></tr><tr><td>Fund of funds holding liquid, index funds or ETFs</td><td>0.90%, underlying cost included</td></tr><tr><td>Fund of funds with at least 65% in equity-oriented schemes</td><td>2.10%, underlying cost included</td></tr><tr><td>Other fund of funds</td><td>1.85%, underlying cost included</td></tr><tr><td>Open-ended active schemes</td><td>Slabs by size, in the metrics section</td></tr></tbody></table></div><p>A fund of funds has a second limit. What it adds may not exceed twice the weighted average base ratio of the schemes it holds. If those averaged an assumed 0.20%, the fund of funds could add at most 0.40%, well inside its overall cap.</p><p>A cap is a ceiling, not a price. FinLit's page on <a href=\"/learn/economy/smart-beta-factor-etfs\">smart beta and factor ETFs</a> sets a factor ETF's cost beside that of a plain Nifty 50 ETF, and the <a href=\"/learn/tools/etf-portfolio\">ETF portfolio tool</a> shows the combined cost of several ETFs together.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "At 10% a year before costs, an assumed rate, ₹10,00,000 ends 20 years lower by 4.4% at a cost of 0.25% a year, by 16.7% at 1% and by 36.9% at 2.50%.",
+   "body_html": "<h3>Measure 1: return per rupee, not NAV per unit</h3><p>The test of whether a low NAV is cheap is to put the same rupees into two funds that hold the same thing. The table takes two Nifty 50 index funds, direct plan and growth option, whose NAVs come from AMFI's history. Funds of this kind are described in <a href=\"/learn/knowledge/mutual-funds/index-funds\">Index Funds</a>. They are data examples, picked because their NAVs differ by a multiple of 16.5 while their index is the same.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Index fund with the higher NAV (HDFC)</th><th>Index fund with the lower NAV (Edelweiss)</th></tr></thead><tbody><tr><td>NAV, 23 December 2021</td><td>₹159.8692</td><td>₹9.7045</td></tr><tr><td>Units for ₹1,00,000</td><td>625.511</td><td>10,304.498</td></tr><tr><td>NAV, 23 December 2026</td><td>₹249.8541</td><td>₹15.1705</td></tr><tr><td>Value after five years</td><td>₹1,56,287</td><td>₹1,56,324</td></tr><tr><td>Change over five years</td><td>56.29%</td><td>56.32%</td></tr><tr><td>The same, a year</td><td>9.34%</td><td>9.35%</td></tr><tr><td>Change in the last year</td><td>−1.77%</td><td>−1.49%</td></tr></tbody></table></div><p>The second investor obtained over 10,000 units and the first 625.511. After five years their holdings were worth almost the same. The lower NAV did not rise faster, did not fall less because of its size and did not have \"more room to grow\". Values are before stamp duty and tax. The small gap left between them comes from cost and from how closely each fund follows its index, a subject treated in <a href=\"/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference\">Tracking Error and Tracking Difference</a>.</p><p>The mistake has a simple source. A move of ₹1 is 0.40% of the higher NAV and 6.59% of the lower one, so the lower one looks livelier in rupees. But both funds own the same shares. When the index rises 1%, the higher NAV gains about ₹2.50 and the lower about ₹0.15, and each investor's holding gains 1%. A NAV is low when a scheme is young, when it began at a low face value, when it has paid money out or when its investments have fallen. None of the four makes the portfolio inside it cheap. Whether the shares in a portfolio are cheap is a question about their prices and profits, not about the number of units the fund was cut into.</p><p>A new fund offer is the same point again. The price of a unit on the first day is a starting number chosen for convenience, and the money raised is then used to purchase securities at the market prices of the day.</p><h3>Measure 2: what new money does to a NAV</h3><p>Assume a scheme with net assets of ₹1,000 crore and 10 crore units, a NAV of ₹100. An investor puts in ₹100 crore and receives 1 crore units. The scheme now has ₹1,100 crore and 11 crore units, and the NAV is ₹100, as before. Inflow lifts AUM and leaves NAV alone. The same holds for redemptions, apart from the cost of trading to meet them, which is the problem that swing pricing deals with.</p><h3>Measure 3: splitting a change in AUM</h3><p>Net flow = closing AUM − opening AUM − the gain or loss from prices. Assume a scheme that opens the month at ₹1,000 crore, gains 5% (₹50 crore) and closes at ₹1,020 crore. The gain alone would have taken it to ₹1,050 crore, so ₹30 crore left. A headline of \"assets up 2%\" hides both facts.</p><p>A real fund-year shows how far AUM and performance can part. HSBC Focused Fund's assets went from ₹1,55,494 lakh to ₹1,49,066 lakh between 31 March 2025 and 31 March 2026, a change of −4.13%. Its regular growth NAV went from ₹22.4887 to ₹22.6065 over the same year, up 0.52%. The assets shrank although a unit gained, so on balance money had gone out, through redemptions and payouts. The average for the year was ₹1,66,850 lakh, and the closing figure was only 89.3% of it. A ratio of cost to closing assets would have been wrong by that much, which is why costs are measured against the average.</p><h3>Measure 4: average AUM</h3><p>Average AUM = the sum of the periodic balances ÷ their number. With assumed month-end assets of ₹1,000 crore, ₹1,000 crore and ₹1,600 crore, the mean is ₹1,200 crore while the closing figure is ₹1,600 crore. A large deposit in the final month raises the closing number at once and the average slowly. An average built from more balances behaves in the same way.</p><p>The industry's quarterly average, excluding domestic fund of funds, was ₹87.22 lakh crore in July to September 2026 against ₹77.14 lakh crore a year earlier, up 13.1%. It had been ₹24.47 lakh crore in January to March 2019 and ₹7.00 lakh crore in January to March 2011. That is growth of 18.5% a year since 2019 and 17.7% a year since 2011. AMFI's fund-wise page prints no industry total, so these are FinLit's additions of its rows. They mix price gains with new money and are not investors' returns. The closing total and the monthly flows are on FinLit's page on <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows</a>.</p><h3>Measure 5: the blended cap</h3><p>For an open-ended active scheme the limit works like income tax slabs. Each slab's rate applies only to the money inside it. The table shows today's limits beside the ones they replaced, which counted levies inside, except GST on management fees.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Slab of daily net assets</th><th>Equity-oriented, base</th><th>Other schemes, base</th><th>Equity-oriented until March 2026</th><th>Other schemes until March 2026</th></tr></thead><tbody><tr><td>First ₹500 crore</td><td>2.10%</td><td>1.85%</td><td>2.25%</td><td>2.00%</td></tr><tr><td>Next ₹250 crore</td><td>1.90%</td><td>1.65%</td><td>2.00%</td><td>1.75%</td></tr><tr><td>Next ₹1,250 crore</td><td>1.60%</td><td>1.40%</td><td>1.75%</td><td>1.50%</td></tr><tr><td>Next ₹3,000 crore</td><td>1.50%</td><td>1.25%</td><td>1.60%</td><td>1.35%</td></tr><tr><td>Next ₹5,000 crore</td><td>1.40%</td><td>1.15%</td><td>1.50%</td><td>1.25%</td></tr><tr><td>Next ₹40,000 crore</td><td>Lower by 0.05% for each ₹5,000 crore or part</td><td>The same step</td><td>The same step</td><td>The same step</td></tr><tr><td>Above ₹50,000 crore</td><td>0.95%</td><td>0.70%</td><td>1.05%</td><td>0.80%</td></tr></tbody></table></div><p>Take an equity-oriented scheme of ₹2,000 crore, a size assumed for the example. The first ₹500 crore allows ₹10.50 crore, the next ₹250 crore ₹4.75 crore and the remaining ₹1,250 crore ₹20.00 crore. Together that is ₹35.25 crore a year, or 1.7625% of the whole. The scheme is \"in the 1.60% slab\", but its cap is 1.7625%, because the earlier slabs still count.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Equity-oriented scheme of</th><th>Blended base cap</th></tr></thead><tbody><tr><td>₹500 crore</td><td>2.10%</td></tr><tr><td>₹2,000 crore</td><td>1.7625%</td></tr><tr><td>₹10,000 crore</td><td>1.5025%</td></tr><tr><td>₹50,000 crore</td><td>1.2405%</td></tr><tr><td>₹1,00,000 crore</td><td>1.0953%</td></tr></tbody></table></div><p>The first few thousand crore pull the cap down quickly. After that each addition matters less: moving from ₹50,000 crore to ₹1,00,000 crore doubles the scheme and lowers its cap by only 0.145 percentage point.</p><h3>Measure 6: from the base ratio to the total</h3><p>Four flexi cap schemes of very different size show the layers. The BER and TER are those AMFI's file gives for 30 September 2026, and the size is the average for July to September. They are data examples, not a ranking.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Average assets</th><th>Blended base cap</th><th>Regular plan BER</th><th>Regular plan TER</th><th>Added on top (points)</th><th>Direct plan BER and TER</th></tr></thead><tbody><tr><td>Shriram Flexi Cap</td><td>₹131.19 crore</td><td>2.10%</td><td>2.10%</td><td>2.57%</td><td>0.47</td><td>0.75%, 1.04%</td></tr><tr><td>HSBC Flexi Cap</td><td>₹5,805.95 crore</td><td>1.58%</td><td>1.58%</td><td>2.10%</td><td>0.52</td><td>0.91%, 1.31%</td></tr><tr><td>HDFC Flexi Cap</td><td>₹1,10,925.08 crore</td><td>1.08%</td><td>1.08%</td><td>1.37%</td><td>0.29</td><td>0.57%, 0.77%</td></tr><tr><td>Parag Parikh Flexi Cap</td><td>₹1,47,064.47 crore</td><td>1.05%</td><td>1.05%</td><td>1.30%</td><td>0.25</td><td>0.53%, 0.69%</td></tr></tbody></table></div><p>Two things stand out. In all four, the regular plan's base ratio matches the cap for its average size, to two decimals. In these schemes the cap is not a distant ceiling: the regular plan charges what it allows, and that falls as the scheme grows. The part added on top, from 0.25 to 0.52 point, does not follow size in the same way. It depends on the GST on the base and on how much the scheme trades. The gap between the last column and the others is distribution cost, which <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">Direct vs Regular Plans</a> takes apart.</p><h3>Measure 7: what a yearly cost takes over 20 years</h3><p>The scheme's own ratio comes first. AMFI and every fund house publish it daily for each plan, and FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> shows the latest figure for a chosen scheme. The figure to use is the TER of the plan actually held, since the BER leaves out part of the cost.</p><p>In rupees, the first year is simple: 1% of ₹10,00,000 is ₹10,000. Later years are not a repeat of it. The charge falls on a balance that has grown, and every rupee taken also stops earning. FinLit's calculation takes the yearly cost off the yearly growth: final value = amount × (1 + growth − cost) raised to the number of years. The inputs are assumptions chosen for the example, not forecasts: ₹10,00,000 in one sum, a portfolio growing 10% every year before costs, a constant ratio and no tax. With no cost at all it would reach ₹67,27,500.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Yearly cost</th><th>Value after 20 years</th><th>Less than with no cost</th><th>Share of the no-cost value taken</th></tr></thead><tbody><tr><td>0.25%</td><td>₹64,28,218</td><td>₹2,99,282</td><td>4.4%</td></tr><tr><td>0.50%</td><td>₹61,41,612</td><td>₹5,85,888</td><td>8.7%</td></tr><tr><td>1.00%</td><td>₹56,04,411</td><td>₹11,23,089</td><td>16.7%</td></tr><tr><td>1.50%</td><td>₹51,12,046</td><td>₹16,15,454</td><td>24.0%</td></tr><tr><td>2.00%</td><td>₹46,60,957</td><td>₹20,66,543</td><td>30.7%</td></tr><tr><td>2.50%</td><td>₹42,47,851</td><td>₹24,79,649</td><td>36.9%</td></tr></tbody></table></div><p>The same method takes any scheme's printed ratio. At the 1.37% shown above for one large regular plan, held constant for 20 years, the end value on these assumptions is ₹52,35,951, lower by ₹14,91,549 or 22.2%. At the 2.57% of the small one it is ₹41,92,871, lower by 37.7%. Real schemes would not earn the same 10% before costs, and ratios change as assets change, so this measures the weight of the cost alone.</p><p>Time does more than the rate suggests. At 1% a year the share taken is 4.5% after 5 years, 8.7% after 10, 16.7% after 20 and 24.0% after 30. A rule of thumb follows from the table: over 20 years, the first percentage point of yearly cost takes 16.7% of the no-cost value, and a second point takes another 14.0 points.</p><p>Monthly investing feels the cost less, because the later instalments are exposed to it for a shorter time. Take an assumed ₹10,000 a month for 20 years, ₹24,00,000 in all, invested at each month's end with the yearly rate divided by 12. At 10% a year it becomes ₹75,93,688; at 9%, which is 10% less a cost of 1%, it becomes ₹66,78,869. The difference is ₹9,14,819, or 12.0% of the no-cost value.</p><p>One check from a real report shows that the subtraction works. In 2025-26 HSBC Focused Fund charged 2.11% of average assets in its regular plan and 0.96% in its direct plan, 1.15 points apart. The plans returned 0.51% and 1.64%, 1.13 points apart, from the same portfolio. Its management fee was 0.70% in both.</p><h3>Measure 8: the cost of trading</h3><p>Brokerage is limited per trade, not per year. On a cash market trade of ₹1 crore the charge above the base can be at most ₹6,000, and on a derivatives trade of the same value ₹2,000. The more a scheme trades, the more often it pays. Two schemes with the same BER can therefore have different totals. How trading is measured is covered in <a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">Portfolio Turnover and Concentration</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Since 1 April 2026 the SEBI (Mutual Funds) Regulations, 2026 cap a base expense ratio, 2.10% on an equity scheme's first ₹500 crore, and keep brokerage, transaction cost and statutory levies outside it.",
+   "body_html": "<h3>The NAV rules and where they come from</h3><p>Regulation 43 makes the daily NAV a duty of the AMC. The working rules are in chapters 9 and 10 of the Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, dated 20 March 2026. Most of them are older. The rounding rule is from a circular of 22 August 2002. The publication times took their present form in a circular of 29 March 2023, in force from 1 July 2023.</p><p>The cut-off rules grew in four steps. SEBI set uniform times in a circular of 19 March 2004. From 30 October 2008, purchases of ₹1 crore or more in debt schemes got the NAV of the day the money was available. From 1 October 2012, purchases of ₹2 lakh or more in all schemes other than liquid funds followed the same test. A circular of 17 September 2020 extended that test to every size of purchase in all schemes other than liquid and overnight funds. It was to start on 1 January 2021 and was put off by one month, to 1 February 2021, at the industry's request. The latest change is small: since 1 June 2025, online redemptions from overnight funds have until 7 pm.</p><h3>Who pays when a NAV is wrong</h3><p>The rules separate two kinds of error. The first is a transaction recorded late. Changes in holdings and units are to be entered by the first valuation date after the deal, or within 7 calendar days if the effect on the NAV is no more than 1%. If the NAV was out by more than 1% for this reason, the difference is made good in both directions. An investor who paid too much, or received too little, is paid by the scheme. Where an investor paid too little or received too much, the AMC pays the scheme, and may recover the money from the investor. The threshold used to be 2%; an amendment notified on 30 July 2002 cut it to 1% and added the compensation clause. On a NAV of ₹22.6065, 1% is about ₹0.23 a unit.</p><p>The second kind is a wrong valuation. Regulation 22(9) makes the AMC and the sponsor liable to compensate investors or the scheme for unfair treatment caused by it. No percentage is attached to that liability.</p><h3>How a share's closing price is set</h3><p>An equity scheme's NAV rests on the closing prices of its shares, and SEBI names NAVs among the uses of that price. Since 3 August 2026 the closing price of shares that have derivative contracts comes from a closing auction, a short session in which buy and sell orders are matched at one price. It was first set for 3:15 to 3:35 pm and, since 7 December 2026, runs from 3:30 to 3:40 pm. For all other shares the closing price is still the volume-weighted average of the trades of the last 30 minutes. The NAV formula is the same as before; one of its inputs is made in a different way.</p><h3>Valuation when there is no price</h3><ul><li><b>Shares that hardly trade.</b> A share is thinly traded if its trades in a month are below ₹5 lakh in value and below 50,000 shares. Such shares, and untraded ones, are valued from the accounts. The rule averages the net worth per share with earnings capitalised at 25% of the industry's price-to-earnings ratio, then cuts the result by 10% for illiquidity. With an assumed net worth of ₹100, earnings of ₹8 and an industry ratio of 20, the usable ratio is 5, the capitalised value ₹40, the average ₹70 and the final value ₹63. If one such share is more than 5% of the scheme's assets, an independent valuer is appointed.</li><li><b>Too much that cannot be sold.</b> Illiquid securities may not exceed 15% of a scheme's assets. Any excess is valued at zero.</li><li><b>Bonds.</b> All debt is valued at the average of the valuation agencies' prices. For years short-dated paper could instead be valued by spreading its cost over its remaining life (\"amortised cost\"), which gives a smooth line and hides market moves. SEBI narrowed this to paper with up to 91 days left from 1 July 2010, 60 days from 30 September 2012 and 30 days under a circular of 22 March 2019, to be applied within 90 days, and ended it from 1 April 2020.</li><li><b>Bonds in trouble.</b> Debt is below investment grade when its long-term rating is below BBB- or its short-term rating is below A3. Until the agencies price such a security, SEBI's rules apply a set cut in value from the date of the credit event, to interest due as well. In April 2020 SEBI said that a delay caused only by the COVID-19 lockdown or the Reserve Bank's moratorium need not be treated as a default.</li></ul><h3>The cost rules in force</h3><p>Regulation 66(7) defines the base expense ratio and sets its limits. Regulation 66(9) deals with brokerage alone: up to 0.06% of trade value in the cash market and 0.02% in derivatives may be charged over the base, and any more has to fit inside the base limit. Regulation 66(10) deals with transaction cost, meaning regulatory levies and other charges by the exchanges and clearing bodies on a trade. It sits outside the base, and the clause sets no percentage limit on it. Regulation 67 adds the parts together as the TER and bars any other charge to investors except exit load.</p><p>Disclosure is daily. Fund houses and AMFI publish the TER of each scheme for each date in a downloadable sheet. Expenses of direct and regular plans have been shown separately under a circular of 5 November 2024. A change in the BER needs a notice by email or SMS at least three working days ahead. There are two exceptions: a change caused by a change in the scheme's assets, and a fall that follows from other regulatory requirements. A scheme that shrinks can therefore move up the slabs without a message to its investors, though the daily sheet will show it.</p><h3>What moved on 1 April 2026, and what did not</h3><p>The change is often described as \"taxes and brokerage were taken out of the ratio\". That is not accurate. Three items stood outside the old limit already: GST on management fees, brokerage, and transaction cost, the last two together up to 0.12% of trade value in the cash market and 0.05% in derivatives. What moved out in April 2026 was mainly GST on the other expenses. SEBI's consultation paper of 28 October 2025 lowered the proposed limits by the GST on all expenses other than management fees. Taxes on trades moved too, in a smaller way: securities transaction tax had to fit inside the 0.12% and 0.05% with the other costs of a trade, and what did not fit counted inside the limit. They now stand outside both.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Item</th><th>Until 31 March 2026</th><th>Since 1 April 2026</th></tr></thead><tbody><tr><td>Management fee, running cost, distribution</td><td>Inside the limit</td><td>Inside the base limit</td></tr><tr><td>GST on management fees</td><td>Outside</td><td>Outside</td></tr><tr><td>GST on expenses other than the management fee</td><td>Inside the limit</td><td>Outside</td></tr><tr><td>Taxes on trades (securities transaction tax, stamp duty)</td><td>In the 0.12% and 0.05% allowance; any excess inside the limit</td><td>Outside</td></tr><tr><td>Brokerage</td><td>Outside, with transaction cost, up to 0.12% and 0.05% of trade value, levies included</td><td>Outside, up to 0.06% and 0.02%, levies excluded</td></tr><tr><td>Transaction cost</td><td>Outside, within the same 0.12% and 0.05%</td><td>Outside, on its own, no percentage limit</td></tr><tr><td>Extra charge for schemes with an exit load</td><td>Up to 0.05% on top</td><td>Removed</td></tr></tbody></table></div><p>The caps came down by 0.15 percentage point on the first equity slab and by 0.10 at the other end. Part of that is only levies leaving, chiefly the GST just named. SEBI's release of 17 December 2025 labels the old figures as including statutory levies and the new ones as excluding them; GST on management fees was outside both. The brokerage cut is easier to compare, because SEBI gave the old cap without levies too: 0.0859% in the cash market, now 0.06%, and 0.0389% in derivatives, now 0.02%. SEBI's paper had proposed deeper cuts, to 0.02% and 0.01%; the final caps were set higher. On a ₹1 crore cash trade the old ceiling was ₹12,000, levies and exchange charges included.</p><p>So a ratio from March 2026 and one from April 2026 are not like for like, neither at the base nor at the total. The March files had no column for brokerage and transaction cost, so the totals printed then were not complete. A lower base ratio after the date does not prove that the scheme became cheaper, and a higher printed total does not prove that it became dearer.</p><h3>How the limits got here</h3><p>Before April 2019 the cap for schemes other than index funds, ETFs and funds of funds was 2.5% on the first ₹100 crore, 2.25% on the next ₹300 crore, 2.0% on the next ₹300 crore and 1.75% on everything above. Schemes investing in bonds had to stay at least 0.25 percentage point lower, and funds of funds had their own limit of 2.50%. From ₹700 crore upwards every further rupee had the same ceiling, however large the scheme became. SEBI's board release of September 2018 observed that the benefits of scale had not been fully shared with investors although assets had crossed ₹25 lakh crore. From April 2019 the first slab became ₹500 crore, with more steps down to 1.05%, and the limit for index funds and ETFs fell from 1.5% to 1.00%.</p><p>Additions on top were removed one by one. An extra 0.20% linked to exit loads became 0.05% from 30 May 2018 and is absent from the 2026 regulations. An extra 0.30% for money from smaller cities was kept in abeyance by a SEBI letter of 24 February 2023 and removed from the regulations from 1 November 2025.</p><h3>Taxes</h3><p>Taxes enter at two points. Inside the scheme, GST, securities transaction tax and stamp duty on trades are the statutory levies in the TER, and the NAV is already net of them. Outside it, the investor may owe tax on a gain when units are redeemed; the NAV on which that gain is measured is already after costs. Rates and holding periods are in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><h3>What the announced changes would do</h3><p><b>Orders carried into the closing auction.</b> From 8 February 2027, unexecuted iceberg orders (large orders that show only part of their quantity) go into the auction in full view, unless the participant opted out when placing them. This can affect how a closing price forms. It does not alter how a NAV is computed from it.</p><p><b>Net settlement of funds.</b> Under a circular of 5 November 2026, a scheme's outright purchases and sales in the cash market can be settled as one net sum of money from 1 April 2027. The securities still move gross, and netting is allowed only inside one scheme and one settlement cycle. The circular says that it must not affect NAV computation. For an investor the published number is worked out as before.</p><p><b>Performance-linked cost.</b> The 2026 regulations leave room for a base ratio that depends on a scheme's performance, in a form SEBI has still to specify. SEBI's 2025 paper said that it would be voluntary. FinLit found no circular that sets it out up to 24 December 2026, so no scheme's cost can be read that way today.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "US funds have to deal at the NAV next computed after an order arrives, the same forward-pricing idea as India's; swing pricing, allowed there up to 2% of NAV, had not been reported by any US fund as of 31 October 2025.",
+   "body_html": "<h3>Forward pricing</h3><p>The US rule, 22c-1, requires a fund to sell and redeem at the NAV next computed after it receives the order. India's rule for schemes other than liquid and overnight funds has the same aim, with one more condition: the money has to be there as well. In the US rule the order's arrival is the test. In India, for a purchase, both the order and usable money have to arrive by 3 pm.</p><p>The US regulator proposed a stricter version in December 2003, after investigations into late trading. Orders would have had to reach the fund, its transfer agent or a clearing agency by the pricing time, 4 pm in its example. FinLit has not confirmed how that proposal ended. The rule text as of 1 December 2026 still uses the words \"next computed after receipt\".</p><h3>Swing pricing and other ways to protect those who stay</h3><p>When many investors leave a fund at once, it has to sell assets, and the cost of selling falls on those who remain unless the NAV is adjusted. The Financial Stability Board's 2023 recommendations say that anti-dilution tools should make the investors who redeem bear the liquidity cost of their redemptions. Countries have gone about it differently.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Position</th></tr></thead><tbody><tr><td>India</td><td>Open-ended debt schemes other than overnight and gilt funds; mandatory full swing of at least 1% to 2% for high-risk schemes when SEBI declares market dislocation; redemptions up to ₹2 lakh per scheme exempt</td></tr><tr><td>United States</td><td>Allowed for most open-end funds, up to 2% of NAV; no fund had reported using it as of 31 October 2025; proposed changes of 2022 not adopted for the time being, the regulator said in 2024</td></tr><tr><td>European Union</td><td>Managers of UCITS funds (the EU's standard retail fund) pick at least two liquidity tools from a list that includes swing pricing; most of the directive applies from 16 April 2026</td></tr><tr><td>United Kingdom</td><td>Widely used: in a survey of 272 funds, monthly uses of partial swing rose from 185 to 399 between late 2019 and the first half of 2020</td></tr></tbody></table></div><p>India's version is narrow in one way and firm in another. It leaves out equity funds, and it works only on net outflows. But once SEBI has declared dislocation, the riskier debt schemes have no choice about applying it. A Bank for International Settlements paper of 2017 found that swing pricing dampens outflows after weak performance and has a limited effect in stress. It is a tool for fairness between holders more than a shield against a run.</p><h3>Cost</h3><p>India sets a legal ceiling on cost that steps down with the size of the scheme. FinLit could not open the pages of the US fund industry's association or of the OECD on fund costs, or the global regulators' body's guidance on fees and valuation, so this document gives no comparison of average costs between countries. The UK fund rulebook's current text on dealing was not read either; the UK figures above come from a central bank survey published in 2021.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Six dated episodes, from late trading in 2003 to the expense reset of April 2026, show a NAV or a ratio meeting real life; in one, a debt fund's NAV rose 19.85% over a single weekend.",
+   "body_html": "<h3>1. Late trading and one cut-off time for all (December 2003 to March 2004)</h3><p><b>What happened.</b> In December 2003 the US securities regulator reported that investigations had found intermediaries passing on orders after the 4 pm close at that day's price, in some cases with the help of fund managers.</p><p><b>Why.</b> A closing NAV reflects the news up to the close. Someone who may still deal at it in the evening can act on later news with little risk. The gain comes from the other holders, whose fund sells units too low or takes them back too high.</p><p><b>What changed after.</b> The US regulator proposed a firm time limit for receipt. In India, SEBI's circular of 19 March 2004 cited media reports of late trading in some countries and set uniform cut-off times, with 3 pm for schemes other than liquid ones, to be in force by 25 March 2004. The principle has stayed; for purchases the test now asks for the money as well as the application.</p><h3>2. Debt valuation in the squeeze of October 2008</h3><p><b>What happened.</b> On 18 October 2008 SEBI widened the adjustment that a fund could make for risk when it valued a bond. For rated debt with a duration of up to two years the range became minus 1.50% to plus 5.00%. It had been minus 0.50% to plus 1.00%. Six days later it tied purchases of ₹1 crore or more in debt schemes to the day the money was available, from 30 October.</p><p><b>Why.</b> SEBI said that AMFI and a rating agency had told it the old discretion was inadequate, because similar securities were trading over a wide range of yields. If the adjustment allowed is too small for what the market is charging, a bond is shown at too high a value, the NAV is too high with it, and whoever leaves first is overpaid.</p><p><b>What changed after.</b> The long answer was to take discretion away. Valuing debt by spreading its cost was cut in steps from paper of up to 91 days in 2010 to none in April 2020, and every bond is now valued at the average of agency prices.</p><h3>3. A NAV that could not be paid in full: six fixed maturity plans (April 2019 to July 2026)</h3><p><b>What happened.</b> Six close-ended Kotak plans matured in April and May 2019. They had put about ₹266 crore of ₹1,625 crore collected, 16.4%, into zero coupon debentures of two Essel group companies, backed by pledged shares. Investors did not receive the full proceeds based on the declared NAV on maturity. About ₹376 crore of about ₹2,116 crore payable, 17.8%, was paid later, the last of it on 25 September 2019.</p><p><b>Why.</b> The value of the pledged shares had fallen below the agreed cover. By its own account the AMC had two options: a sale of the shares, or joining other lenders in giving the companies more time. It chose the second. The debentures then ran past the dates on which the plans had to be wound up.</p><p><b>What changed after.</b> A SEBI order of 27 August 2021 imposed a penalty of ₹50 lakh on the AMC, directed a refund of part of its fees with interest at 15% a year and restrained it from launching new fixed maturity plans for six months. It held that the AMC had not valued the debentures close to their market realisable value and had kept an overstated NAV. An adjudicating officer's order of 30 June 2022 penalised the trustee company and senior executives. On 6 March 2026 the Securities Appellate Tribunal set aside the direction on the refund of fees, allowing the AMC's appeal in part, and dismissed the other appeal. On 13 July 2026 the Supreme Court dismissed the appeals of all of them (<i>Nilesh Shah and others v. SEBI</i>, 2026 INSC 681) and set costs of ₹30 lakh on the AMC and ₹20 lakh on the trustee company. The AMC had argued that investors gained in the end. The court answered that \"profit or loss to investors is immaterial to determine whether a regulatory infraction has occurred\". The judgment turns on due diligence, the extension of the debentures and disclosure; it does not rule on how the NAV was computed.</p><h3>4. A valuation behind the facts: Franklin Templeton's debt schemes (October 2019 to June 2021)</h3><p><b>What happened.</b> Franklin Templeton Mutual Fund wound up six debt schemes in April 2020. SEBI's order of 7 June 2021 found that the AMC had kept the NAV of four of them artificially high from 16 October 2019 to 23 March 2020.</p><p><b>Why.</b> SEBI's order found that one issuer could not pay on the date the fund could ask for its money, and that the terms of the holding were then changed. It found that the AMC did not pass the change to the valuation agencies, so the agencies went on pricing the old terms, and that this hurt the investors who entered in that period and benefited those who left.</p><p><b>What changed after.</b> The order's directions are not given here as final: the outcome of any appeal could not be confirmed from an official copy on 24 December 2026. The case is told only for what SEBI's order found about the NAV. The order also noted that the whole exposure was stated to have been received in full in April 2020. Agencies can price a bond only on the terms they have been given, so a change in terms that is not passed on leaves the NAV wrong, however carefully the prices are averaged.</p><h3>5. A jump over one weekend (3 to 6 July 2020)</h3><p><b>What happened.</b> Six JM Financial schemes sold defaulted securities of a housing finance company, DHFL, for ₹11.18 crore on Monday 6 July 2020. The direct growth NAV of the low duration fund went from ₹23.9273 on Friday to ₹28.6762 on Monday, up 19.85%.</p><p><b>Why.</b> The securities had been carried at nil. When a holding is valued at zero, the whole sale price is a gain on the day it is sold. Those who had borne the loss and left earlier had no part in it; those who came in just before did.</p><p><b>What changed after.</b> An adjudication order of 31 July 2024 imposed penalties on seven parties, among them the AMC and its chief executive. The main charges concerned units bought before the sale had been made known. Whether the penalties were paid or the order was appealed is not covered: the fund house's own page on penalties and pending cases could not be opened on 24 December 2026. The lesson about NAV stands apart from the order: a sudden rise can be the recovery of an old loss, not a sign of what the portfolio earns.</p><h3>6. The reset of expense ratios (1 April 2026)</h3><p><b>What happened.</b> The caps moved to a base ratio without levies. FinLit matched 562 equity schemes with regular plans in AMFI's files for 31 March and 30 April 2026. In 561 of them the base ratio was lower at the end of April. The median went from 1.93% to 1.755%, down 0.175 point.</p><p><b>Why.</b> Two causes acted together. Limits were lowered, and the GST on expenses other than the management fee, which used to sit inside the limit, left it. The files do not show how much each contributed, and FinLit has not measured the split.</p><p><b>What changed after.</b> The median total printed in the same files went up, from 2.09% to 2.245%, by 0.155 point. Investors did not suddenly pay more by that amount: the March files had no column for brokerage and transaction cost. One large flexi cap scheme (HDFC) shows the base alone, day by day. It was 1.21% on 31 March, 1.11% on 1 April, a drop of 0.10 point overnight, 1.08% on 30 September and 1.07% on 22 December 2026.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "In 2021-22 the weighted average regular-plan cost, all charges included, was 2.78% in equity schemes up to ₹500 crore and 1.79% in those above ₹20,000 crore: size shows up in what investors pay.",
+   "body_html": "<h3>For investors: reading a NAV</h3><p>The useful content of a NAV is its change between two dates, not its level. Two NAVs of the same plan and option give a return after costs. One NAV gives nothing until it is multiplied by a number of units. Comparing the NAV levels of two schemes, or of two options of one scheme, compares how the money was cut into units.</p><p>Payouts disturb even the change. In HSBC Focused Fund the regular payout option's NAV went from ₹17.3485 to ₹15.9837 over 2025-26 while the growth option of the same plan rose. The portfolio was one and the same; money had been paid out of the first. A return worked out from a payout option's NAV alone is too low.</p><h3>For investors: reading a cost</h3><p>Cost is the one part of a fund's result that is published before the result. It is also certain in direction: it lowers the outcome in good years and bad. In a year when the portfolio earns 10%, a 2% cost takes a fifth of the gain. In a year when it earns 2%, the same cost takes nearly all of it. The same ratio therefore weighs more in a product with a low return.</p><p>A lower ratio does not make one scheme a better choice than another, since schemes differ in what they hold and how they are run. It does allow like to be set beside like: two funds that follow one index, or one scheme over time. The comparison is clean only inside the same definition, which means that dates on either side of 1 April 2026 do not mix.</p><h3>For investors: reading a size</h3><p>AUM has a direct effect through the cap, and it is visible. A growing active scheme has to charge less at its limit, and all its holders gain from it, old and new. The effect is strong at the small end and weak at the top. AUM also has indirect effects that no table settles. A very large scheme has to deal in larger amounts, which can move the prices of smaller shares; a very small one spreads its fixed costs over little money, and one large redemption can disturb it. FinLit has found no official figure that turns these into a rule about a right size.</p><h3>For fund houses</h3><p>Income is a percentage of assets, so it rises and falls with the market even when no investor moves. When a scheme grows, its rupee income rises but its percentage falls. The 2026 rules added pressure on what fund houses pay to trade: SEBI's paper said that high brokerage could be attributed to services other than execution, possibly research, for which investors already pay through the management fee. What the caps mean for profits is in FinLit's report on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management companies</a>.</p><h3>For the market</h3><p>NAVs carry information between investors and markets. When a debt fund's NAV is marked down promptly, those who leave take their share of the loss. When it lags, leaving early pays, and the incentive to run grows. Daily fair valuation is therefore a matter of stability as well as fairness, and SEBI tightened its valuation rules in 2010, 2012 and 2019.</p><p>AUM figures influence attention too. Headlines about record assets mix prices with flows. In November 2026 assets rose 6.6% in a month in which more money left than came in. A reader who took the rise for new money would have had the direction of the flow wrong.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A NAV can mislead when holdings are hard to price: SEBI's 2021 order found four debt schemes with an artificially high NAV for more than five months. Separately, SEBI's rules allow a 1% error before compensation is due.",
+   "body_html": "<ul><li><b>A NAV is an estimate.</b> For listed shares it rests on a closing price. For bonds it rests on agencies' models, and for untraded shares on a formula with a fixed cut. The figure is printed to two or four decimals whether the value behind it is firm or not. The decimals describe rounding, not accuracy.</li><li><b>Stale prices.</b> A share that has not traded may carry a price up to 30 days old. In a falling market such a price is likely to be too high, and those who redeem first gain from it.</li><li><b>A sudden jump or fall.</b> A write-off, a recovery or the separation of a bad bond can move a NAV in one day by more than years of income. The return for a period that includes such a day says little about the portfolio that remains.</li><li><b>The wrong day's NAV.</b> A form sent in time does not help if the payment reaches the scheme after 3 pm. A delay of one day over a weekend or a holiday can mean three or more days of market movement. The rule protects other holders and leaves the timing risk with the person who pays.</li><li><b>Small errors stay where they fall.</b> The compensation rule for late recording begins above 1% of NAV. An error below it need not be made good under that rule, though the duty to publish a correct NAV applies at any size.</li><li><b>AUM as a sign of quality.</b> Assets can grow because of past returns, strong distribution or a rising market. None of these says that the next period will be good. A closing AUM can also be swollen by one large deposit just before the date.</li><li><b>Averages and closing figures mixed.</b> Dividing a period's cost by a closing AUM, or comparing one source's average with another's closing figure, gives a wrong ratio. In the fund-year measured above, the closing figure was only 89.3% of the average.</li><li><b>A ratio is not the whole cost.</b> The TER leaves out exit load, which applies on leaving, and stamp duty on a purchase. The price effect of a scheme's own large trades is in no published ratio; it shows only in returns.</li><li><b>The base ratio read as the total.</b> The BER is the smaller number. In the four schemes above, the total was 0.25 to 0.52 point higher.</li><li><b>Ratios change.</b> A shrinking scheme climbs back into the higher slabs, and no notice is needed when a change in assets is the reason. A 20-year sum that holds one ratio constant is arithmetic, not a prediction.</li><li><b>Comparisons across 1 April 2026.</b> Neither the base nor the total can be followed across the date as one series.</li><li><b>Limits of the data used here.</b> The before-and-after medians count schemes, not money, so a small scheme weighs as much as a large one. The two index funds and the four flexi cap schemes are examples, not samples. The weighted average ratios by size are for 2021-22, all charges included, under the older rules, and FinLit has no later official figures on the same basis.</li></ul><p>There is also a limit to what cost can explain. In the 20-year table every fund earns the same 10% before costs. Real portfolios do not earn the same, and the difference can be larger than the cost, in either direction. The table measures the weight of the cost and nothing else.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "AMFI publishes every scheme's NAV each business day, mostly by 11 pm, and its expense ratios daily; the next dated changes, on 8 February and 1 April 2027, leave the NAV formula as it is.",
+   "body_html": "<ul><li><b>The daily NAV file.</b> AMFI's site carries the NAV of every plan and option, with a history. FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> shows each scheme's latest NAV, fund size and yearly cost from official data.</li><li><b>The daily expense ratio sheet.</b> It gives each plan's base ratio beside its total. A move in the base is a decision or a slab effect; a move in the part on top can reflect trading or levies.</li><li><b>Notices of a change in the BER.</b> They arrive by email or SMS at least three working days ahead, except when a change in assets is the cause.</li><li><b>Quarterly average AUM.</b> AMFI adds the figures after each quarter, by fund house and by scheme. Dividing a scheme's average into the slabs gives its cap, which can be compared with the base ratio it charges.</li><li><b>AMFI's monthly note.</b> It separates the change in assets from net flows. FinLit's page on <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows</a> follows both.</li><li><b>The scheme's annual report.</b> It prints net assets, units, NAVs, average assets and the plan-wise ratio for the year, enough to repeat the check made in this document.</li><li><b>SEBI's circulars.</b> A structure for performance-linked expense ratios would come there first. None had appeared by 24 December 2026.</li><li><b>Declarations of market dislocation.</b> Swing pricing becomes mandatory for the riskier debt schemes only after SEBI makes one, for a stated period.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A 1% yearly cost takes about 16.7% of the no-cost value over 20 years at an assumed 10% growth; the answers below cover units, timing, the daily charge, fund size and errors.",
+   "body_html": "<details class=\"kd-dd\"><summary>Does a purchase get the NAV of the day the form was sent?</summary><div><p>Only if the form and the money were both in by the cut-off. For schemes other than liquid and overnight funds, the NAV is that of the business day by whose 3 pm both the application and the money have reached the scheme. If the money is there but the application comes after 3 pm, it is the next business day's. The size of the purchase does not matter.</p></div></details><details class=\"kd-dd\"><summary>Why is a liquid fund unit priced at the previous day's NAV?</summary><div><p>Liquid and overnight funds have their own rule. An application and money that arrive by 1:30 pm get the closing NAV of the day just before the application day, so the units carry the return of the day the money came in. If the money is in by 1:30 pm but the application comes later, it is the NAV of the day just before the next business day. If the money comes after 1:30 pm, it is that of the day just before the day on which the money is available.</p></div></details><details class=\"kd-dd\"><summary>Is the expense ratio billed separately or taken from the NAV?</summary><div><p>It is taken from the NAV. One day's share of the yearly cost is counted as a liability each day before the units are divided into the net assets. A published NAV, and any return worked out from it, is already after costs.</p></div></details><details class=\"kd-dd\"><summary>What does one percentage point a year take from ₹10 lakh over two decades?</summary><div><p>About ₹11,23,089 on FinLit's assumptions: 10% growth a year before costs, a constant 1% charge, one sum and no tax. The end value is ₹56,04,411 against ₹67,27,500 with no cost, which is 16.7% lower.</p></div></details><details class=\"kd-dd\"><summary>What does the base expense ratio leave out?</summary><div><p>Statutory levies, transaction cost and brokerage up to 0.06% of trade value in the cash market and 0.02% in derivatives. Brokerage above those limits counts inside the base. All the parts together make the total expense ratio, which is the full yearly cost.</p></div></details><details class=\"kd-dd\"><summary>Why did printed totals rise in April 2026 although the caps came down?</summary><div><p>The sheet changed what it counts. Until March it had no column for brokerage and transaction cost; since April the total includes them. The median total of matched equity schemes went from 2.09% to 2.245%, and the two figures are not like for like.</p></div></details><details class=\"kd-dd\"><summary>Can a scheme's cost go up without a message to investors?</summary><div><p>Yes, when a change in the scheme's assets is the reason. The cap rises as a scheme shrinks, and no prior notice is needed for that. Other increases in the base ratio need an email or SMS at least three working days ahead. The daily sheet shows every change.</p></div></details><details class=\"kd-dd\"><summary>Is quarterly average AUM the same as the closing figure?</summary><div><p>No. The average covers the whole quarter, while the closing figure is one day's. In one equity scheme the closing assets on 31 March 2026 were 89.3% of the year's average. Costs are measured against averages.</p></div></details><details class=\"kd-dd\"><summary>Does new money coming into a scheme lift its NAV?</summary><div><p>No. New money brings new units at the current NAV, so assets and units rise together. In FinLit's example a scheme of ₹1,000 crore that receives ₹100 crore has a NAV of ₹100 before and after. Prices, costs and payouts are what move it.</p></div></details><details class=\"kd-dd\"><summary>Is a larger scheme always charged less than a smaller one?</summary><div><p>Its cap is lower if both are active schemes of the same kind, but a cap is only a ceiling. Trading cost and levies come on top. Index funds have one limit of 0.90% at any size, so their ratios differ by choice of the fund house.</p></div></details><details class=\"kd-dd\"><summary>Who pays when a NAV was wrong?</summary><div><p>If late recording put the NAV out by more than 1%, the scheme pays investors who lost by it, and the AMC pays the scheme where investors gained. For unfair treatment caused by wrong valuation, the AMC and the sponsor are liable to compensate, with no percentage threshold.</p></div></details><details class=\"kd-dd\"><summary>Why do some schemes publish their NAV the next morning?</summary><div><p>They wait for prices from elsewhere. A fund of funds needs the NAVs of the schemes it holds, and a scheme with at least 80% overseas, index funds and ETFs included, holds shares priced in other time zones. Both have until 10 am the next business day; most other schemes have until 11 pm the same day.</p></div></details><h3>Glossary</h3><ul><li><b>NAV:</b> Net asset value: a scheme's investments and current assets, less liabilities and provisions, divided by the units outstanding.</li><li><b>AUM:</b> Assets under management: the value of everything a scheme, fund house or industry manages, on a date or as an average.</li><li><b>Quarterly average AUM:</b> The average of assets over a quarter, published by AMFI for each fund house and scheme.</li><li><b>Base expense ratio (BER):</b> Management fee, running expenses and distribution cost as a yearly percentage of daily net assets, without levies, brokerage within its limit or transaction cost.</li><li><b>Total expense ratio (TER):</b> The BER plus brokerage, transaction cost and statutory levies.</li><li><b>Applicable NAV:</b> The closing NAV of the day that the cut-off rules assign to an order.</li><li><b>Cut-off time:</b> The latest time in a day at which an order, and for a purchase the money, can arrive and still get the NAV set for that day.</li><li><b>Accrual:</b> Counting a cost or income as it builds up each day, before it is paid or received.</li><li><b>Blended cap:</b> The limit on a whole scheme after each slab's rate is applied to the assets inside that slab.</li><li><b>Swing factor:</b> The percentage by which a NAV is adjusted when net outflows would leave trading cost with the remaining holders.</li><li><b>Amortised cost:</b> Valuing a bond by spreading the difference between its cost and its maturity value over its life; not allowed for Indian funds since 1 April 2020.</li><li><b>Statutory levies:</b> Taxes and duties set by law on fees and trades, such as GST, securities transaction tax and stamp duty.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "FinLit built this document on 24 December 2026 from SEBI, AMFI, court and foreign regulators' documents, and computed the worked examples in code.",
+   "body_html": "<p>The rules come from SEBI's regulations of 2026, the master circular of 20 March 2026, the circulars behind it and SEBI's board releases. NAVs, average assets and expense ratios come from AMFI's own files. The balance sheet check uses one scheme's abridged annual report, which prints its year end but no release date. The court case was read in the Supreme Court's own copy of the judgment, and the other cases in SEBI's orders.</p><p>The growth rates, returns, unit counts and cost sums are FinLit's calculations from those figures. The blended caps were worked out slab by slab from regulation 66(7)(c), and the industry's quarterly averages by adding AMFI's fund house rows. Every assumed amount, rate and size is named as an assumption where it is used. The cost examples subtract the ratio from the yearly growth once a year; a daily charge gives a slightly different figure.</p><p>Where a rule was read only in the master circular, the table in the India section carries that circular's date and says that the start date is not verified. AMFI's statistics print no release date and are dated by their data.</p><p>Not covered, and why: the directions in SEBI's Franklin Templeton order of 2021 (the outcome of any appeal could not be confirmed from an official copy on 24 December 2026); what followed the JM Financial order of 2024 (the fund house's own page could not be opened); how much of the April 2026 fall in base ratios came from levies leaving (not measured); average fund costs abroad and the global regulators' guidance on valuation (pages could not be opened); an exchange's or clearing body's own schedule of charges. Nothing here says which scheme, size or cost suits a particular reader.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended upto October 10, 2026)",
+   "section": "regs 2, 22, 43, 44, 46, 66, 67, 70 and Seventh Schedule",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "paras 5.8, 6.6, 9.1-9.4, 10.1-10.12, 11.2-11.9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (last amended on November 01, 2025)",
+   "section": "reg 52(6), 52(6A) and footnotes, PDF pages 76-79 of 162",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Press Release 84/2025, SEBI Board Meeting",
+   "section": "pages 3-9, review of the Mutual Funds Regulations",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765977060104.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "Consultation paper on comprehensive review of SEBI (Mutual Funds) Regulations, 1996",
+   "section": "expense ratio and brokerage proposals, pages 4-8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761660314120.pdf",
+   "published": "2025-10-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Total Expense Ratio charged by AMCs",
+   "section": "expense tables, page 7 and following; date as on the SEBI listing",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2023/1684756281533.pdf",
+   "published": "2023-05-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "Press Release 41/2018, SEBI Board Meeting",
+   "section": "total expense ratio item",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537273303454.pdf",
+   "published": "2018-09-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI as on March 20, 2026",
+   "section": "item 102, letter of 24 February 2023, page 116",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "Circular on disclosure of expenses, half yearly returns, yield and risk-o-meter",
+   "section": "para 10 and expense disclosure paras",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2024/1730809272616.pdf",
+   "published": "2024-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 8/5611/2004, uniform cut-off timings for applicability of NAV",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/legal/circulars/mar-2004/uniform-cut-off-timings-for-applicability-of-net-asset-value-nav-of-mutual-fund-scheme-s-plan-s-_9602.html",
+   "published": "2004-03-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.11/142521/08, applicability of NAV for income/debt oriented schemes",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1291268492321.pdf",
+   "published": "2008-10-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 9/141601/08, valuation of debt securities by mutual funds",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1291268034560.pdf",
+   "published": "2008-10-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2020/175, Circular on Mutual Funds",
+   "section": "paras on realisation of funds, and para 3 (applicability)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2020/1600340944693.pdf",
+   "published": "2020-09-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "AMFI",
+   "document": "Press release: SEBI defers NAV applicability based on availability of funds",
+   "section": "whole release",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/AMFIPressRelease_01Jan2021.pdf",
+   "published": "2020-12-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "AMFI",
+   "document": "New Rule on Applicable NAV effective from 1st Feb. 2021 (FAQ)",
+   "section": "whole document; no release date printed, dated by the effective date it prints",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/NewRuleonApplicableNAVeffectivefromFebruary12021.pdf",
+   "published": "2021-02-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56, cut-off timings for overnight schemes",
+   "section": "paras 3-4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745324364753.pdf",
+   "published": "2025-04-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "Circular on review of time limit for disclosure of NAV of schemes investing overseas",
+   "section": "timeline table and para 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2023/1680091529402.pdf",
+   "published": "2023-03-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "SEBI",
+   "document": "Circular on review of time limit for updating NAV on AMFI website",
+   "section": "paras 1-3",
+   "url": "https://www.sebi.gov.in/legal/circulars/mar-2006/review-of-time-limit-for-updating-nav-on-amfi-website_14693.html",
+   "published": "2006-03-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/11/16159/2002, Rounding off NAVs",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2002/rounding-off-navs_16470.html",
+   "published": "2002-08-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "SEBI",
+   "document": "Circular carrying the SEBI (Mutual Funds) (Third Amendment) Regulations, 2002, S.O. 809(E)",
+   "section": "Eighth Schedule, clauses 5 and 6",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2002/gazette-notification-dated-30-7-02-bi-monthly-meetings-of-trustees-compensation-to-investors-schemes-due-to-variation-in-navs_16466.html",
+   "published": "2002-08-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No.16/193388/2010, valuation of debt and money market instruments",
+   "section": "para I and applicability",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1288587609939.pdf",
+   "published": "2010-02-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "SEBI",
+   "document": "Circular Cir/IMD/DF/6/2012, circular on mutual funds",
+   "section": "amortisation clause",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1330426357024.pdf",
+   "published": "2012-02-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF4/CIR/P/2019/41, valuation of money market and debt securities",
+   "section": "paras 1.1 and 2.0",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553266453349.pdf",
+   "published": "2019-03-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF4/CIR/P/2019/102, valuation of money market and debt securities",
+   "section": "para 1.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2019/1569342616444.pdf",
+   "published": "2019-09-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/70, review of valuation provisions due to COVID-19",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2020/1587641954400.pdf",
+   "published": "2020-04-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "SEBI",
+   "document": "Circular HO/(68)2026-IMD-POD-2/I/5780/2026, valuation of physical gold and silver",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772102397057.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "SEBI",
+   "document": "Circular on swing pricing framework, extension of timeline (2022/24)",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2022/1645783179462.pdf",
+   "published": "2022-02-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "SEBI",
+   "document": "Circular on creation of segregated portfolio in mutual fund schemes",
+   "section": "paras 3-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2018/1545995832816.pdf",
+   "published": "2018-12-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/(1)2026-IMD-POD-2/I/25242/2026, net settlement of funds in cash market",
+   "section": "paras 3-14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874209372.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s33",
+   "publisher": "SEBI",
+   "document": "Order WTM/GM/IMD/08/2021-22, inspection of six debt schemes of Franklin Templeton Mutual Fund",
+   "section": "opening para and paras 5.3.1-5.3.8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623071597911.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s34",
+   "publisher": "SEBI",
+   "document": "Adjudication Order in the matter of JM Financial Mutual Fund",
+   "section": "paras 1-3, Tables 1-2 and Table 16",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1722441005035_1.pdf",
+   "published": "2024-07-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s35",
+   "publisher": "SEBI",
+   "document": "Order WTM/SM/IMD/IMD-I DOF2/13158/2021-22, certain Fixed Maturity Plans of Kotak Mahindra Mutual Fund",
+   "section": "paras 1-2, 98, 113-115 and 127",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1630062006174_3.pdf",
+   "published": "2021-08-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s36",
+   "publisher": "Supreme Court of India",
+   "document": "Nilesh Shah and others v. SEBI, 2026 INSC 681",
+   "section": "paras 2-10, 20-35, 48-53",
+   "url": "https://api.sci.gov.in/supremecourt/2026/24050/24050_2026_7_1506_72002_Judgement_13-Jul-2026.pdf",
+   "published": "2026-07-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s37",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Note, November 2026",
+   "section": "opening section and AUM table; month as printed",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s38",
+   "publisher": "AMFI",
+   "document": "Average AUM, fund-wise disclosure",
+   "section": "statistics page data by quarter; the quarter is the date of the data",
+   "url": "https://www.amfiindia.com/aum-data/average-aum",
+   "published": "2026-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s39",
+   "publisher": "AMFI",
+   "document": "Average AUM, scheme-wise disclosure, July-September 2026",
+   "section": "statistics page data; the quarter is the date of the data",
+   "url": "https://www.amfiindia.com/api/average-aum-schemewise?strType=Categorywise&fyId=1&periodId=1&MF_ID=0",
+   "published": "2026-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s40",
+   "publisher": "AMFI",
+   "document": "TER of Mutual Fund Schemes, 03-2026 file",
+   "section": "daily scheme-wise rows; statistics file, dated by its month",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=03-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s41",
+   "publisher": "AMFI",
+   "document": "TER of Mutual Fund Schemes, 04-2026 file",
+   "section": "daily scheme-wise rows; statistics file, dated by its month",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=04-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-04",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s42",
+   "publisher": "AMFI",
+   "document": "TER of Mutual Fund Schemes, 09-2026 file",
+   "section": "daily scheme-wise rows; statistics file, dated by its month",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=09-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s43",
+   "publisher": "AMFI",
+   "document": "TER of Mutual Fund Schemes, 12-2026 file",
+   "section": "daily scheme-wise rows; statistics file, dated by its month",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=12-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s44",
+   "publisher": "AMFI",
+   "document": "NAV history report, 23 December 2021",
+   "section": "statistics download, dated by the NAV date",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=23-Dec-2021&todt=23-Dec-2021",
+   "published": "2021-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s45",
+   "publisher": "AMFI",
+   "document": "NAV history report, 23 December 2025",
+   "section": "statistics download, dated by the NAV date",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=23-Dec-2025&todt=23-Dec-2025",
+   "published": "2025-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s46",
+   "publisher": "AMFI",
+   "document": "NAV history report, 17-23 December 2026",
+   "section": "statistics download, dated by the last NAV date",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=17-Dec-2026&todt=23-Dec-2026",
+   "published": "2026-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s47",
+   "publisher": "Mahindra Manulife Mutual Fund",
+   "document": "Scheme Information Document, Mahindra Manulife Mid Cap Fund",
+   "section": "NAV illustration and expense illustration",
+   "url": "https://portal.amfiindia.com/spages/10984.pdf",
+   "published": "2026-11-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s48",
+   "publisher": "HSBC Mutual Fund",
+   "document": "HSBC Focused Fund, Abridged Annual Report 2025-2026",
+   "section": "pages 23, 25, 26 and 28; no release date printed, year ended 31 March 2026",
+   "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/39343be2-7eea-4760-aebf-d1ed9d2d6c99/hsbc-focused-fund-arb-25-26.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s49",
+   "publisher": "US Government (eCFR), rules of the US Securities and Exchange Commission",
+   "document": "17 CFR 270.22c-1, Pricing of redeemable securities",
+   "section": "para (a), (a)(3); text as of 1 December 2026",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-17.xml?part=270&section=270.22c-1",
+   "published": "2026-12-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s50",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Amendments to Rules Governing Pricing of Mutual Fund Shares, proposed rule, Release IC-26288",
+   "section": "summary and part II, 68 FR 70388",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2003-12-17/html/03-31071.htm",
+   "published": "2003-12-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s51",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Form N-PORT and Form N-CEN Reporting, final rule",
+   "section": "introduction",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-11/html/2024-19819.htm",
+   "published": "2024-09-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s52",
+   "publisher": "US SEC, in the Federal Register",
+   "document": "Information collection notice, Extension: Rule 22c-1",
+   "section": "page 5545 and footnote 1",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-06/html/2026-02406.htm",
+   "published": "2026-02-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s53",
+   "publisher": "European Union",
+   "document": "Directive (EU) 2024/927",
+   "section": "Article 2, Annex IIA and Article 3 (transposition)",
+   "url": "https://eur-lex.europa.eu/eli/dir/2024/927/oj/eng",
+   "published": "2024-03-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s54",
+   "publisher": "Bank of England",
+   "document": "Liquidity management in UK open-ended funds",
+   "section": "sections 3-4",
+   "url": "https://www.bankofengland.co.uk/report/2021/liquidity-management-in-uk-open-ended-funds",
+   "published": "2021-03-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s55",
+   "publisher": "Financial Stability Board",
+   "document": "Revised Policy Recommendations to Address Structural Vulnerabilities from Liquidity Mismatch in Open-Ended Funds",
+   "section": "Recommendation 5",
+   "url": "https://www.fsb.org/2023/12/revised-policy-recommendations-to-address-structural-vulnerabilities-from-liquidity-mismatch-in-open-ended-funds/",
+   "published": "2023-12-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s56",
+   "publisher": "Bank for International Settlements",
+   "document": "Working Paper 664 on swing pricing (Lewrick and Schanz)",
+   "section": "abstract page",
+   "url": "https://www.bis.org/publ/work664.htm",
+   "published": "2017-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s57",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s58",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, steps to re-energise the mutual fund industry",
+   "section": "para G.1 and the closing paragraph on effective dates",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s59",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026, introduction of a closing auction session in the equity cash segment",
+   "section": "paras 1, 2.2, 4.1, 4.2 and 6.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf",
+   "published": "2026-01-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s60",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, review of certain aspects of the closing auction session",
+   "section": "paras 4 (4.2.1, 4.8) and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A scheme's NAV must be computed every day by dividing its net assets by the units outstanding on the valuation date.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 43",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f2",
+   "text": "The SEBI formula adds the market or fair value of investments and current assets, subtracts current liabilities and provisions, and divides by units outstanding.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.1.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f3",
+   "text": "NAVs of index funds and all debt-oriented schemes are rounded up to four decimals.",
+   "value": 4,
+   "unit": "decimals",
+   "source": "s2",
+   "locator": "para 9.1.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f4",
+   "text": "NAVs of other schemes, such as equity and balanced ones, are rounded up to two decimals, though a fund may show more.",
+   "value": 2,
+   "unit": "decimals",
+   "source": "s2",
+   "locator": "para 9.1.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f5",
+   "text": "The sale price of a unit is the applicable NAV, and the repurchase price is the applicable NAV times (1 minus the exit load).",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.2.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f6",
+   "text": "Major expenses are accrued every day. Minor ones need not be, if leaving them out does not change the NAV by more than 1%.",
+   "value": 1,
+   "unit": "% of NAV",
+   "source": "s2",
+   "locator": "para 9.2.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f7",
+   "text": "If the NAV is out by more than 1% because transactions were not recorded, those who overpaid or were underpaid are compensated by the scheme.",
+   "value": 1,
+   "unit": "% of NAV",
+   "source": "s2",
+   "locator": "para 9.2.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "The NAV error threshold was cut from 2% to 1%, and the compensation clause added, by an amendment notified on 30 July 2002.",
+   "value": 1,
+   "unit": "% of NAV",
+   "source": "s20",
+   "locator": "Eighth Schedule, clauses 5-6",
+   "as_of": "2002-07-30"
+  },
+  {
+   "id": "f9",
+   "text": "Exit load is credited to the scheme, and an open-ended scheme's exit load cannot exceed 3% of NAV.",
+   "value": 3,
+   "unit": "% of NAV",
+   "source": "s1",
+   "locator": "reg 44(3)-(4)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f10",
+   "text": "Liquid and overnight funds calculate NAV for every calendar day; other schemes do so for each business day.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.3.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f11",
+   "text": "NAVs of most schemes must be out by 11 pm on the same day.",
+   "value": "23:00",
+   "unit": "time, day T",
+   "source": "s2",
+   "locator": "para 9.3.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "Fund of funds, and schemes with at least 80% of total assets in overseas investments, index funds and ETFs included, have until 10 am on the next business day; schemes holding exchange traded commodity derivatives have until 9 am.",
+   "value": "10:00",
+   "unit": "time, day T+1",
+   "source": "s2",
+   "locator": "para 9.3.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "If the NAV is not out before business opens the next day, the fund must issue a press release with the reasons.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.3.7",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "HDFC Liquid Fund, Direct Growth, showed NAVs on Saturday and Sunday: 5,671.6888 on 19 December and 5,672.7814 on 20 December 2026.",
+   "value": 5672.7814,
+   "unit": "₹ per unit",
+   "source": "s46",
+   "locator": "scheme code 119091",
+   "as_of": "2026-12-20"
+  },
+  {
+   "id": "f15",
+   "text": "HDFC Nifty 50 Index Fund, Direct Growth, showed no NAV for 19 and 20 December 2026; it went from 251.8462 on Friday to 250.2156 on Monday.",
+   "value": 250.2156,
+   "unit": "₹ per unit",
+   "source": "s46",
+   "locator": "scheme code 119063",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f16",
+   "text": "HSBC Focused Fund held investments of ₹1,43,410.89 lakh on 31 March 2026.",
+   "value": 143410.89,
+   "unit": "₹ lakh",
+   "source": "s48",
+   "locator": "page 23, abridged balance sheet",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f17",
+   "text": "HSBC Focused Fund's total assets were ₹1,49,586.43 lakh.",
+   "value": 149586.43,
+   "unit": "₹ lakh",
+   "source": "s48",
+   "locator": "page 23",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f18",
+   "text": "HSBC Focused Fund's current liabilities and provisions were ₹519.54 lakh.",
+   "value": 519.54,
+   "unit": "₹ lakh",
+   "source": "s48",
+   "locator": "page 23",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f19",
+   "text": "HSBC Focused Fund's report prints closing assets of ₹1,49,066 lakh.",
+   "value": 149066,
+   "unit": "₹ lakh",
+   "source": "s48",
+   "locator": "page 25",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f20",
+   "text": "Regular Growth units: 60,93,15,838.699, with NAV ₹22.6065.",
+   "value": 22.6065,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "pages 25 and 28",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f21",
+   "text": "Regular IDCW units: 1,41,58,477.581, with NAV ₹15.9837.",
+   "value": 15.9837,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "pages 25 and 28",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f22",
+   "text": "Direct Growth units: 3,60,76,270.430, with NAV ₹24.4446.",
+   "value": 24.4446,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "pages 25 and 28",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f23",
+   "text": "Direct IDCW units: 12,02,811.851, with NAV ₹19.8572.",
+   "value": 19.8572,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "pages 25 and 28",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f25",
+   "text": "For 2025-26 the scheme's expenses were 2.11% of average assets in the regular plan and 0.96% in the direct plan.",
+   "value": 2.11,
+   "unit": "% of average AUM",
+   "source": "s48",
+   "locator": "page 25",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f26",
+   "text": "Over that year the regular plan returned 0.51% and the direct plan 1.64%, from the same portfolio.",
+   "value": 1.64,
+   "unit": "% one year",
+   "source": "s48",
+   "locator": "page 26",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f27",
+   "text": "A scheme document's NAV example: investments ₹8,66,42,94,753 plus current assets ₹15,00,000 less liabilities ₹5,00,000, over 33,81,85,338.724 units, gives ₹25.6229.",
+   "value": 25.6229,
+   "unit": "₹ per unit",
+   "source": "s47",
+   "locator": "NAV illustration",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f28",
+   "text": "For all schemes except liquid and overnight, a purchase gets the closing NAV of the business day by whose cut-off time both the application and the money have reached the scheme, whatever the size.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "paras 9.4.2(e) and 9.4.3(a), row 4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f29",
+   "text": "For those schemes the cut-off for the application and for the money in the scheme's bank account is 3 pm.",
+   "value": "15:00",
+   "unit": "time",
+   "source": "s2",
+   "locator": "paras 9.4.2(e) and 9.4.3(a), row 4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f30",
+   "text": "A liquid or overnight purchase, with application and money in by 1:30 pm, gets the closing NAV of the day just before the application day.",
+   "value": "13:30",
+   "unit": "time",
+   "source": "s2",
+   "locator": "para 9.4.3(a), row 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f31",
+   "text": "If the liquid or overnight application comes after 1:30 pm and the money is in by 1:30 pm, the NAV is that of the day just before the next business day.",
+   "value": "13:30",
+   "unit": "time",
+   "source": "s2",
+   "locator": "para 9.4.3(a), row 2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f32",
+   "text": "Redemptions of other schemes received by 3 pm on a business day get that day's closing NAV; later ones, or those on a holiday, get the next business day's.",
+   "value": "15:00",
+   "unit": "time",
+   "source": "s2",
+   "locator": "para 9.4.3(b), rows 3-4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f33",
+   "text": "Liquid and overnight redemptions received by 3 pm get the NAV of the day just before the next business day.",
+   "value": "15:00",
+   "unit": "time",
+   "source": "s2",
+   "locator": "para 9.4.3(b), row 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f34",
+   "text": "Online redemptions from overnight funds have until 7 pm.",
+   "value": "19:00",
+   "unit": "time",
+   "source": "s2",
+   "locator": "para 9.4.3(b), row 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f35",
+   "text": "Cut-off times do not apply to international schemes or to units bought and sold on a stock exchange.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.4.3(c)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f36",
+   "text": "Only a prospective NAV may be used for schemes other than liquid and overnight funds.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.4.2(f)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f37",
+   "text": "Uniform cut-off times came in 2004, after SEBI noted media reports of \"late trading\" in mutual funds in some countries.",
+   "value": null,
+   "unit": "",
+   "source": "s10",
+   "locator": "opening para",
+   "as_of": "2004-03-19"
+  },
+  {
+   "id": "f38",
+   "text": "The 2004 circular was to be in force by 25 March 2004, with a 3 pm cut-off for schemes other than liquid.",
+   "value": "2004-03-25",
+   "unit": "date",
+   "source": "s10",
+   "locator": "implementation para",
+   "as_of": "2004-03-19"
+  },
+  {
+   "id": "f39",
+   "text": "From 30 October 2008, purchases of ₹1 crore or more in debt schemes got the NAV of the day the money was available.",
+   "value": 1,
+   "unit": "₹ crore",
+   "source": "s11",
+   "locator": "paras 3 and 5",
+   "as_of": "2008-10-24"
+  },
+  {
+   "id": "f40",
+   "text": "SEBI's September 2020 circular extended the realised-money rule to every size of purchase, first from 1 January 2021.",
+   "value": "2021-01-01",
+   "unit": "date",
+   "source": "s13",
+   "locator": "para 3",
+   "as_of": "2020-09-17"
+  },
+  {
+   "id": "f41",
+   "text": "The start was put off by one month to 1 February 2021, at the industry's request.",
+   "value": "2021-02-01",
+   "unit": "date",
+   "source": "s14",
+   "locator": "whole release",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f42",
+   "text": "AMFI's SIP example: a debit due on the 10th gets the 10th's NAV only if the money is credited before 3 pm that day.",
+   "value": "15:00",
+   "unit": "time",
+   "source": "s15",
+   "locator": "illustration (b)",
+   "as_of": "2021-02-01"
+  },
+  {
+   "id": "f43",
+   "text": "Investments are to be valued at realisable value, in good faith, under the fair value principles in the Seventh Schedule.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "Seventh Schedule",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f44",
+   "text": "The AMC is responsible for a true and fair NAV, and must depart from its own policy where that policy does not give a fair value.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "Seventh Schedule, clause (i)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f45",
+   "text": "If the valuation guidelines clash with the fair value principles, the principles win.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "Seventh Schedule, clause (j)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f46",
+   "text": "The AMC and sponsor are liable to compensate investors or the scheme for unfair treatment caused by wrong valuation.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 22(9)(b)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f47",
+   "text": "A traded share is valued at its last quoted closing price on the principal exchange; an earlier price may be used if it is not over 30 days old.",
+   "value": 30,
+   "unit": "days",
+   "source": "s2",
+   "locator": "para 10.2.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f48",
+   "text": "A share is thinly traded if, in a month, trades are below ₹5 lakh in value and below 50,000 shares.",
+   "value": 50000,
+   "unit": "shares a month",
+   "source": "s2",
+   "locator": "para 10.1.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f49",
+   "text": "An untraded share is valued from net worth and capitalised earnings, using 25% of the industry P/E, and then cut by 10% for illiquidity.",
+   "value": 25,
+   "unit": "% of industry P/E",
+   "source": "s2",
+   "locator": "para 10.2.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f50",
+   "text": "Illiquid securities may not exceed 15% of a scheme's total assets; any excess is valued at zero.",
+   "value": 15,
+   "unit": "% of assets",
+   "source": "s2",
+   "locator": "para 10.7.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f51",
+   "text": "Debt and money market securities are valued at the average of the security-level prices given by the valuation agencies.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 10.2.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f52",
+   "text": "From 1 July 2010, valuing debt by spreading cost over time was limited to paper with up to 91 days left.",
+   "value": 91,
+   "unit": "days",
+   "source": "s21",
+   "locator": "para I and applicability",
+   "as_of": "2010-07-01"
+  },
+  {
+   "id": "f53",
+   "text": "That limit became 60 days from 30 September 2012.",
+   "value": 60,
+   "unit": "days",
+   "source": "s22",
+   "locator": "amortisation clause",
+   "as_of": "2012-09-30"
+  },
+  {
+   "id": "f54",
+   "text": "A circular of 22 March 2019 reduced it to 30 days, within a band of 0.025% either side of the agency reference price, to be applied within 90 days of the circular.",
+   "value": 30,
+   "unit": "days",
+   "source": "s23",
+   "locator": "paras 1.1 and 3.1",
+   "as_of": "2019-03-22"
+  },
+  {
+   "id": "f55",
+   "text": "From 1 April 2020 amortised-cost valuation ended, and all debt is valued at the average agency price whatever its maturity.",
+   "value": "2020-04-01",
+   "unit": "date",
+   "source": "s24",
+   "locator": "para 1.1.2",
+   "as_of": "2019-09-24"
+  },
+  {
+   "id": "f56",
+   "text": "Debt is below investment grade when its long-term rating is below BBB- or its short-term rating is below A3.",
+   "value": "below BBB-",
+   "unit": "rating",
+   "source": "s2",
+   "locator": "para 10.1.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f57",
+   "text": "Until agencies price a downgraded security, SEBI's rules apply a set haircut from the date of the credit event, to accrued interest too.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 10.2.3(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f58",
+   "text": "From 1 April 2026 gold and silver held by schemes are valued at the spot prices polled by recognised stock exchanges.",
+   "value": "2026-04-01",
+   "unit": "date",
+   "source": "s26",
+   "locator": "whole circular",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f59",
+   "text": "In April 2020 SEBI said a payment delay caused only by the COVID-19 lockdown or the RBI moratorium need not be treated as a default by valuation agencies.",
+   "value": null,
+   "unit": "",
+   "source": "s25",
+   "locator": "para 3",
+   "as_of": "2020-04-23"
+  },
+  {
+   "id": "f60",
+   "text": "A segregated portfolio separates a downgraded or defaulted security, and both parts must publish an NAV from the day of the credit event.",
+   "value": null,
+   "unit": "",
+   "source": "s28",
+   "locator": "para 5(b)",
+   "as_of": "2018-12-28"
+  },
+  {
+   "id": "f61",
+   "text": "Holders get equal units in the segregated portfolio; the units must be listed within 10 business days, as no redemption is allowed.",
+   "value": 10,
+   "unit": "business days",
+   "source": "s2",
+   "locator": "para 5.5.4(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f63",
+   "text": "Assets rose 6.6% in November 2026 even though ₹4,179 crore net left the industry, so the rise came from prices.",
+   "value": -4179,
+   "unit": "₹ crore",
+   "source": "s37",
+   "locator": "AUM and flows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f67",
+   "text": "AMFI published average assets monthly until September 2010 and quarterly since the quarter ended 31 December 2010.",
+   "value": "2010-12-31",
+   "unit": "date",
+   "source": "s38",
+   "locator": "page note",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f68",
+   "text": "Since 1 April 2026 the Base Expense Ratio (BER) is the management fee plus running and distribution costs, without government levies and transaction costs.",
+   "value": "2026-04-01",
+   "unit": "date",
+   "source": "s1",
+   "locator": "reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f69",
+   "text": "The Total Expense Ratio (TER) is the BER plus brokerage, transaction costs and government levies.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 67(1)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f70",
+   "text": "Beyond the TER, the only other charge to investors is the exit load.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 67(2)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f71",
+   "text": "BER cap on the first ₹500 crore of an active open-ended scheme: 2.10% for equity-oriented, 1.85% for others.",
+   "value": 2.1,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f72",
+   "text": "BER cap on the next ₹250 crore of an active open-ended scheme: 1.90% for equity-oriented, 1.65% for others.",
+   "value": 1.9,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f73",
+   "text": "BER cap on the next ₹1,250 crore of an active open-ended scheme: 1.60% for equity-oriented, 1.40% for others.",
+   "value": 1.6,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f74",
+   "text": "BER cap on the next ₹3,000 crore of an active open-ended scheme: 1.50% for equity-oriented, 1.25% for others.",
+   "value": 1.5,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f75",
+   "text": "BER cap on the next ₹5,000 crore of an active open-ended scheme: 1.40% for equity-oriented, 1.15% for others.",
+   "value": 1.4,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f76",
+   "text": "On the next ₹40,000 crore the cap falls by 0.05% for every ₹5,000 crore or part of it.",
+   "value": 0.05,
+   "unit": "percentage point step",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f77",
+   "text": "On assets above that, the cap is 0.95% for equity-oriented schemes and 0.70% for others.",
+   "value": 0.95,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(c)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f78",
+   "text": "The BER cap for index funds and ETFs is 0.90%.",
+   "value": 0.9,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(b)(i)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f79",
+   "text": "Close-ended schemes are capped at 1.00% if equity-oriented and 0.80% otherwise.",
+   "value": 1.0,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(a)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f80",
+   "text": "Fund of funds caps, including the underlying schemes' cost, are 0.90% for liquid, index and ETF holdings, 2.10% for those at least 65% in equity-oriented schemes and 1.85% for the rest.",
+   "value": 2.1,
+   "unit": "% of daily net assets",
+   "source": "s1",
+   "locator": "reg 66(7)(b)(ii)-(iv)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f81",
+   "text": "Brokerage may be charged over the BER up to 0.06% of trade value in the cash market and 0.02% in derivatives; any more must fit inside the BER.",
+   "value": 0.06,
+   "unit": "% of trade value",
+   "source": "s1",
+   "locator": "reg 66(9)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f82",
+   "text": "Exchange, clearing and regulatory charges on trades are transaction costs and sit outside the BER.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 66(10)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f83",
+   "text": "Expenses above the limits are borne by the AMC, the trustee or the sponsor.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 66(2) and 66(11)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f84",
+   "text": "TER must be shown every day, scheme by scheme, on the AMC and AMFI websites.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 11.2.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f85",
+   "text": "Investors must be told by email or SMS at least three working days before a BER change.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "para 11.4.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f86",
+   "text": "From April 2019 to March 2026 the first slab was 2.25% for equity-oriented and 2.00% for other schemes, levies included, except GST on management fees.",
+   "value": 2.25,
+   "unit": "% of daily net assets",
+   "source": "s3",
+   "locator": "reg 52(6)(c)",
+   "as_of": "2019-04-01"
+  },
+  {
+   "id": "f87",
+   "text": "Before April 2019 the cap for schemes other than index funds, ETFs and funds of funds was 2.5% on the first ₹100 crore, 2.25% on the next ₹300 crore, 2.0% on the next ₹300 crore and 1.75% on the rest, and at least 0.25 percentage point less for schemes investing in bonds. Funds of funds had a limit of 2.50%, underlying charges included.",
+   "value": 2.5,
+   "unit": "% of net assets",
+   "source": "s3",
+   "locator": "reg 52(6), footnote 276",
+   "as_of": "2019-03-31"
+  },
+  {
+   "id": "f88",
+   "text": "Index fund and ETF limits fell from 1.5% to 1.00% in April 2019, then to a 0.90% BER excluding levies in April 2026.",
+   "value": 1.0,
+   "unit": "% of daily net assets",
+   "source": "s3",
+   "locator": "reg 52(6) and footnote",
+   "as_of": "2019-04-01"
+  },
+  {
+   "id": "f89",
+   "text": "An extra 0.30% for money from beyond the top 30 cities (B-30) was kept in abeyance by a SEBI letter of 24 February 2023.",
+   "value": 0.3,
+   "unit": "% of daily net assets",
+   "source": "s8",
+   "locator": "item 102, page 116",
+   "as_of": "2023-02-24"
+  },
+  {
+   "id": "f90",
+   "text": "That B-30 clause was removed from the regulations from 1 November 2025.",
+   "value": "2025-11-01",
+   "unit": "date",
+   "source": "s3",
+   "locator": "reg 52(6A)(b), footnote",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f91",
+   "text": "An extra 0.20% tied to exit loads was cut to 0.05% from 30 May 2018.",
+   "value": 0.05,
+   "unit": "% of daily net assets",
+   "source": "s3",
+   "locator": "reg 52(6A)(c), footnote",
+   "as_of": "2018-05-30"
+  },
+  {
+   "id": "f92",
+   "text": "The remaining 0.05% allowance was removed under the 2026 regulations.",
+   "value": 0.05,
+   "unit": "% of daily net assets",
+   "source": "s4",
+   "locator": "pages 3-9",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f93",
+   "text": "The brokerage cap fell from 0.12% including levies, which SEBI put at 0.0859% without them, to 0.06% in the cash market.",
+   "value": 0.06,
+   "unit": "% of trade value",
+   "source": "s4",
+   "locator": "pages 3-9",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f94",
+   "text": "SEBI's October 2025 paper had proposed 0.02% and 0.01%; the final brokerage caps were set higher.",
+   "value": 0.02,
+   "unit": "% of trade value",
+   "source": "s5",
+   "locator": "brokerage proposal",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f99",
+   "text": "Shriram Flexi Cap on 30 September 2026: regular plan BER 2.10% and TER 2.57%, direct plan 0.75% and 1.04%.",
+   "value": 2.1,
+   "unit": "% of daily net assets",
+   "source": "s42",
+   "locator": "scheme row for 30 September 2026",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f100",
+   "text": "Shriram Flexi Cap average assets, July-September 2026: ₹131.19 crore.",
+   "value": 131.19,
+   "unit": "₹ crore",
+   "source": "s39",
+   "locator": "scheme row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f101",
+   "text": "HSBC Flexi Cap on 30 September 2026: regular plan BER 1.58% and TER 2.10%, direct plan 0.91% and 1.31%.",
+   "value": 1.58,
+   "unit": "% of daily net assets",
+   "source": "s42",
+   "locator": "scheme row for 30 September 2026",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f102",
+   "text": "HSBC Flexi Cap average assets, July-September 2026: ₹5,805.95 crore.",
+   "value": 5805.95,
+   "unit": "₹ crore",
+   "source": "s39",
+   "locator": "scheme row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f103",
+   "text": "HDFC Flexi Cap on 30 September 2026: regular plan BER 1.08% and TER 1.37%, direct plan 0.57% and 0.77%.",
+   "value": 1.08,
+   "unit": "% of daily net assets",
+   "source": "s42",
+   "locator": "scheme row for 30 September 2026",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f104",
+   "text": "HDFC Flexi Cap average assets, July-September 2026: ₹1,10,925.08 crore.",
+   "value": 110925.08,
+   "unit": "₹ crore",
+   "source": "s39",
+   "locator": "scheme row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f105",
+   "text": "Parag Parikh Flexi Cap on 30 September 2026: regular plan BER 1.05% and TER 1.30%, direct plan 0.53% and 0.69%.",
+   "value": 1.05,
+   "unit": "% of daily net assets",
+   "source": "s42",
+   "locator": "scheme row for 30 September 2026",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f106",
+   "text": "Parag Parikh Flexi Cap average assets, July-September 2026: ₹1,47,064.47 crore.",
+   "value": 147064.47,
+   "unit": "₹ crore",
+   "source": "s39",
+   "locator": "scheme row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f107",
+   "text": "In 2021-22 equity schemes up to ₹500 crore had a weighted average regular-plan expense, all charges included, of 2.78%, against 1.79% for those above ₹20,000 crore.",
+   "value": 2.78,
+   "unit": "% of AUM",
+   "source": "s6",
+   "locator": "page 7",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's board release of September 2018 said the benefit of economies of scale had not been fully shared with investors, though assets had crossed ₹25 lakh crore.",
+   "value": 25,
+   "unit": "₹ lakh crore",
+   "source": "s7",
+   "locator": "TER item",
+   "as_of": "2018-08-31"
+  },
+  {
+   "id": "f109",
+   "text": "Of 562 equity schemes with regular plans matched in AMFI's files across the change, 561 had a lower regular-plan base ratio on 30 April than on 31 March 2026.",
+   "value": 561,
+   "unit": "schemes",
+   "source": "s41",
+   "locator": "FinLit's count in the March and April 2026 files",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f112",
+   "text": "HDFC Flexi Cap's regular-plan base ratio was 1.21% on 31 March 2026.",
+   "value": 1.21,
+   "unit": "% of daily net assets",
+   "source": "s40",
+   "locator": "scheme row",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f113",
+   "text": "HDFC Flexi Cap's regular-plan base ratio was 1.11% on 1 April 2026.",
+   "value": 1.11,
+   "unit": "% of daily net assets",
+   "source": "s41",
+   "locator": "scheme row",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f114",
+   "text": "HDFC Flexi Cap's regular-plan base ratio was 1.07% on 22 December 2026.",
+   "value": 1.07,
+   "unit": "% of daily net assets",
+   "source": "s43",
+   "locator": "scheme row",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f115",
+   "text": "HDFC Nifty 50 Index Fund, Direct Growth: NAV ₹159.8692 on 23 December 2021.",
+   "value": 159.8692,
+   "unit": "₹ per unit",
+   "source": "s44",
+   "locator": "scheme code 119063",
+   "as_of": "2021-12-23"
+  },
+  {
+   "id": "f116",
+   "text": "HDFC Nifty 50 Index Fund, Direct Growth: NAV ₹254.3515 on 23 December 2025.",
+   "value": 254.3515,
+   "unit": "₹ per unit",
+   "source": "s45",
+   "locator": "scheme code 119063",
+   "as_of": "2025-12-23"
+  },
+  {
+   "id": "f117",
+   "text": "HDFC Nifty 50 Index Fund, Direct Growth: NAV ₹249.8541 on 23 December 2026.",
+   "value": 249.8541,
+   "unit": "₹ per unit",
+   "source": "s46",
+   "locator": "scheme code 119063",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f119",
+   "text": "Edelweiss Nifty 50 Index Fund, Direct Growth: NAV ₹9.7045 on 23 December 2021.",
+   "value": 9.7045,
+   "unit": "₹ per unit",
+   "source": "s44",
+   "locator": "scheme code 149250",
+   "as_of": "2021-12-23"
+  },
+  {
+   "id": "f120",
+   "text": "Edelweiss Nifty 50 Index Fund, Direct Growth: NAV ₹15.3996 on 23 December 2025.",
+   "value": 15.3996,
+   "unit": "₹ per unit",
+   "source": "s45",
+   "locator": "scheme code 149250",
+   "as_of": "2025-12-23"
+  },
+  {
+   "id": "f121",
+   "text": "Edelweiss Nifty 50 Index Fund, Direct Growth: NAV ₹15.1705 on 23 December 2026.",
+   "value": 15.1705,
+   "unit": "₹ per unit",
+   "source": "s46",
+   "locator": "scheme code 149250",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f124",
+   "text": "US funds must sell and redeem at the NAV next computed after they receive the order: rule 22c-1.",
+   "value": null,
+   "unit": "",
+   "source": "s49",
+   "locator": "para (a)",
+   "as_of": "2026-12-01"
+  },
+  {
+   "id": "f125",
+   "text": "US rule 22c-1 lets most open-end funds adjust NAV by swing pricing, with a swing factor of up to 2% of NAV.",
+   "value": 2,
+   "unit": "% of NAV",
+   "source": "s49",
+   "locator": "para (a)(3)(i)(C)",
+   "as_of": "2026-12-01"
+  },
+  {
+   "id": "f126",
+   "text": "No US fund had reported using swing pricing as of 31 October 2025.",
+   "value": 0,
+   "unit": "funds",
+   "source": "s52",
+   "locator": "footnote 1",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f127",
+   "text": "In 2024 the US SEC said it was not adopting, for the time being, the swing pricing rule changes it had proposed in 2022.",
+   "value": null,
+   "unit": "",
+   "source": "s51",
+   "locator": "introduction",
+   "as_of": "2024-09-11"
+  },
+  {
+   "id": "f128",
+   "text": "In December 2003 the US SEC reported that investigations had found late trading by intermediaries, in some cases with fund managers' help.",
+   "value": null,
+   "unit": "",
+   "source": "s50",
+   "locator": "part II",
+   "as_of": "2003-12-17"
+  },
+  {
+   "id": "f129",
+   "text": "It proposed that orders reach the fund, its transfer agent or a clearing agency by the pricing time, for example 4 pm, to get that day's price.",
+   "value": "16:00",
+   "unit": "time",
+   "source": "s50",
+   "locator": "summary and part II",
+   "as_of": "2003-12-17"
+  },
+  {
+   "id": "f130",
+   "text": "Under an EU directive, managers of UCITS funds must pick at least two liquidity tools from a list that includes swing pricing; a money market fund may pick one.",
+   "value": 2,
+   "unit": "tools",
+   "source": "s53",
+   "locator": "recital 53, Article 2 and Annex IIA",
+   "as_of": "2024-03-26"
+  },
+  {
+   "id": "f131",
+   "text": "EU member states were to apply most of the directive from 16 April 2026.",
+   "value": "2026-04-16",
+   "unit": "date",
+   "source": "s53",
+   "locator": "Article 3",
+   "as_of": "2024-03-26"
+  },
+  {
+   "id": "f132",
+   "text": "A UK survey of 272 funds found monthly use of partial swing rose from 185 to 399 between late 2019 and the first half of 2020.",
+   "value": 399,
+   "unit": "uses a month",
+   "source": "s54",
+   "locator": "section 4",
+   "as_of": "2020-06-30"
+  },
+  {
+   "id": "f133",
+   "text": "The Financial Stability Board says anti-dilution tools should make investors who redeem bear the liquidity cost of their redemptions.",
+   "value": null,
+   "unit": "",
+   "source": "s55",
+   "locator": "Recommendation 5",
+   "as_of": "2023-12-20"
+  },
+  {
+   "id": "f134",
+   "text": "A BIS paper found that swing pricing dampens outflows after weak performance but has a limited effect in stress.",
+   "value": null,
+   "unit": "",
+   "source": "s56",
+   "locator": "abstract",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f135",
+   "text": "India's swing pricing covers open-ended debt schemes other than overnight and gilt funds, and only net outflows.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 5.8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f136",
+   "text": "When SEBI declares market dislocation, full swing is mandatory for high-risk schemes, with minimum factors of 1% to 2% by risk class.",
+   "value": 2,
+   "unit": "% of NAV",
+   "source": "s2",
+   "locator": "para 5.8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f137",
+   "text": "Redemptions up to ₹2 lakh per scheme are exempt from swing pricing in India.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "s2",
+   "locator": "para 5.8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f138",
+   "text": "In October 2008 SEBI said that AMFI and a rating agency had brought to its notice that the discretion allowed in valuing debt, minus 0.50% to plus 1.00%, was inadequate, as similar securities were trading over a wide range of yields.",
+   "value": null,
+   "unit": "",
+   "source": "s12",
+   "locator": "opening paras",
+   "as_of": "2008-10-18"
+  },
+  {
+   "id": "f139",
+   "text": "For rated debt with a duration of up to two years SEBI widened the range to minus 1.50% to plus 5.00%.",
+   "value": 500,
+   "unit": "basis points",
+   "source": "s12",
+   "locator": "table",
+   "as_of": "2008-10-18"
+  },
+  {
+   "id": "f140",
+   "text": "Six JM Financial schemes sold defaulted DHFL securities, carried at nil value, for ₹11.18 crore on 6 July 2020.",
+   "value": 11.18,
+   "unit": "₹ crore",
+   "source": "s34",
+   "locator": "para 2, Table 1",
+   "as_of": "2020-07-06"
+  },
+  {
+   "id": "f141",
+   "text": "JM Low Duration Fund's direct growth NAV went from ₹23.9273 on 3 July to ₹28.6762 on 6 July 2020, up 19.85%.",
+   "value": 19.85,
+   "unit": "%",
+   "source": "s34",
+   "locator": "Table 2",
+   "as_of": "2020-07-06"
+  },
+  {
+   "id": "f142",
+   "text": "SEBI's 2024 order fined seven parties, among them the AMC and its chief executive; the main charges concerned units bought before the sale was known.",
+   "value": null,
+   "unit": "",
+   "source": "s34",
+   "locator": "Table 16",
+   "as_of": "2024-07-31"
+  },
+  {
+   "id": "f143",
+   "text": "Franklin Templeton Mutual Fund wound up six debt schemes in April 2020.",
+   "value": 6,
+   "unit": "schemes",
+   "source": "s33",
+   "locator": "opening para",
+   "as_of": "2020-04-23"
+  },
+  {
+   "id": "f144",
+   "text": "SEBI's 2021 order found the AMC kept the NAV of four schemes artificially high from 16 October 2019 to 23 March 2020 by not passing on changed bond terms.",
+   "value": 4,
+   "unit": "schemes",
+   "source": "s33",
+   "locator": "paras 5.3.6-5.3.7",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f145",
+   "text": "The order said this hurt investors who entered in that period and benefited those who left.",
+   "value": null,
+   "unit": "",
+   "source": "s33",
+   "locator": "para 5.3.6",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f147",
+   "text": "Six Kotak fixed maturity plans, maturing in April and May 2019, had put about ₹266 crore of ₹1,625 crore into zero coupon debentures of two Essel group companies.",
+   "value": 266,
+   "unit": "₹ crore",
+   "source": "s36",
+   "locator": "para 3(b)-(c)",
+   "as_of": "2019-05-15"
+  },
+  {
+   "id": "f148",
+   "text": "About ₹376 crore of about ₹2,116 crore payable was paid after the maturity dates, the last of it on 25 September 2019.",
+   "value": 376,
+   "unit": "₹ crore",
+   "source": "s36",
+   "locator": "para 3(j) and (m)",
+   "as_of": "2019-09-25"
+  },
+  {
+   "id": "f149",
+   "text": "SEBI fined the AMC ₹50 lakh in August 2021 and barred it from new fixed maturity plans for six months.",
+   "value": 50,
+   "unit": "₹ lakh",
+   "source": "s35",
+   "locator": "paras 127.2-127.3",
+   "as_of": "2021-08-27"
+  },
+  {
+   "id": "f150",
+   "text": "The Supreme Court dismissed the appeals on 13 July 2026, holding that gain or loss to investors does not decide whether rules were broken (Nilesh Shah and others v. SEBI, 2026 INSC 681).",
+   "value": "2026-07-13",
+   "unit": "date",
+   "source": "s36",
+   "locator": "paras 7, 29-30 and 52",
+   "as_of": "2026-07-13"
+  },
+  {
+   "id": "f151",
+   "text": "Before 1 April 2026 GST on management fees could be charged over and above the total expense limit; SEBI described the other statutory charges as part of the limit, and the 2026 limits were lowered by the GST on all expenses other than management fees.",
+   "value": null,
+   "unit": "",
+   "source": "s5",
+   "locator": "pages 5-6, items 1 and 2",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f152",
+   "text": "Before 1 April 2026 brokerage and transaction costs could be charged in addition to the limit, up to 0.12% of trade value in the cash market and 0.05% in derivatives.",
+   "value": 0.12,
+   "unit": "% of trade value",
+   "source": "s3",
+   "locator": "reg 52(6A)(a)",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f153",
+   "text": "SEBI's release of 17 December 2025 set the revised limits, excluding statutory levies, beside the current ones, including them: 2.10% against 2.25% on the first equity slab, 1.85% against 2.00% for other schemes, 0.90% against 1.00% for index funds and ETFs, 0.95% against 1.05% for equity assets above ₹50,000 crore.",
+   "value": 2.25,
+   "unit": "% of daily net assets",
+   "source": "s4",
+   "locator": "pages 4-7",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f154",
+   "text": "SEBI put the old derivatives brokerage cap of 0.05% at 0.0389% without levies; the new cap is 0.02%.",
+   "value": 0.0389,
+   "unit": "% of trade value",
+   "source": "s4",
+   "locator": "pages 7-8",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f155",
+   "text": "Where an investor paid too little or was paid too much because of a NAV out by more than 1%, the AMC pays the difference to the scheme and may recover it from the investor.",
+   "value": 1,
+   "unit": "% of NAV",
+   "source": "s2",
+   "locator": "para 9.2.5(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f156",
+   "text": "Changes in holdings and units are to be recorded no later than the first valuation date after the transaction, or within 7 calendar days if the NAV is not affected by more than 1%.",
+   "value": 7,
+   "unit": "calendar days",
+   "source": "s2",
+   "locator": "para 9.2.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f157",
+   "text": "No prior notice is needed when a BER changes because the assets changed, or when it falls because of other regulatory requirements.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 11.4.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f158",
+   "text": "Liquid and overnight redemptions received after 3 pm get the next business day's closing NAV.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.4.3(b), row 2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f159",
+   "text": "When swing pricing applies, incoming and outgoing investors both get the adjusted NAV, and scheme performance is computed on the unadjusted NAV.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 5.8.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f160",
+   "text": "If one untraded or thinly traded share is more than 5% of a scheme's total assets, an independent valuer is appointed for it.",
+   "value": 5,
+   "unit": "% of total assets",
+   "source": "s2",
+   "locator": "para 10.2.2(d)(vi)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f161",
+   "text": "HSBC Focused Fund's average assets for 2025-26 were ₹1,66,850 lakh; its closing assets were ₹1,55,494 lakh on 31 March 2025 and ₹1,49,066 lakh on 31 March 2026.",
+   "value": 166850,
+   "unit": "₹ lakh",
+   "source": "s48",
+   "locator": "page 25",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f162",
+   "text": "HSBC Focused Fund's regular growth NAV was ₹22.4887 at the start of 2025-26. The management fee was 0.70% of average assets in both plans.",
+   "value": 22.4887,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "page 25",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f163",
+   "text": "On 6 March 2026 the Securities Appellate Tribunal allowed the Kotak AMC's appeal in part, setting aside the direction on refund of fees, and dismissed the appeal of the trustee company and senior executives, whom an adjudicating officer's order of 30 June 2022 had penalised.",
+   "value": null,
+   "unit": "",
+   "source": "s36",
+   "locator": "paras 2 and 3(o)-(p)",
+   "as_of": "2026-03-06"
+  },
+  {
+   "id": "f164",
+   "text": "The Supreme Court dismissed the appeals of the AMC, the trustee company and the senior executives and set costs of ₹30 lakh on the AMC and ₹20 lakh on the trustee company.",
+   "value": 30,
+   "unit": "₹ lakh",
+   "source": "s36",
+   "locator": "paras 52-53",
+   "as_of": "2026-07-13"
+  },
+  {
+   "id": "f165",
+   "text": "By its own account the Kotak AMC had two options, to sell the pledged shares or to agree with other lenders to restructure the repayment; it chose the second.",
+   "value": 2,
+   "unit": "options",
+   "source": "s36",
+   "locator": "para 3(g)",
+   "as_of": "2026-07-13"
+  },
+  {
+   "id": "f166",
+   "text": "SEBI's 2021 Kotak order held that the AMC had failed to value the debentures close to market realisable value and had kept an overstated NAV.",
+   "value": null,
+   "unit": "",
+   "source": "s35",
+   "locator": "paras 113-115",
+   "as_of": "2021-08-27"
+  },
+  {
+   "id": "f167",
+   "text": "SEBI's 2021 Kotak order also directed a refund of part of the management fee with simple interest of 15% a year.",
+   "value": 15,
+   "unit": "% a year",
+   "source": "s35",
+   "locator": "para 127.1",
+   "as_of": "2021-08-27"
+  },
+  {
+   "id": "f168",
+   "text": "SEBI's Franklin Templeton order noted that the whole exposure, principal included, was stated to have been received in full in April 2020.",
+   "value": null,
+   "unit": "",
+   "source": "s33",
+   "locator": "para 5.3.6",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f169",
+   "text": "The November 2026 circular says the netting must not affect scheme-wise accounting, NAV computation, asset allocation or investment limits, and is in force from 1 April 2027.",
+   "value": null,
+   "unit": "",
+   "source": "s29",
+   "locator": "paras 7.4 and 14",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f170",
+   "text": "SEBI's October 2025 paper said charging by performance would be voluntary and that a detailed framework would be finalised separately.",
+   "value": null,
+   "unit": "",
+   "source": "s5",
+   "locator": "page 8, item 5",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f171",
+   "text": "Limits on open-ended active schemes until 31 March 2026, levies included, except GST on management fees: 2.25%, 2.00%, 1.75%, 1.60% and 1.50% on the first five equity slabs and 1.05% above ₹50,000 crore; 2.00%, 1.75%, 1.50%, 1.35%, 1.25% and 0.80% for other schemes.",
+   "value": 1.05,
+   "unit": "% of daily net assets",
+   "source": "s3",
+   "locator": "reg 52(6)(c)",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f172",
+   "text": "HSBC Focused Fund's IDCW NAVs over 2025-26 went from ₹17.3485 to ₹15.9837 in the regular plan.",
+   "value": 17.3485,
+   "unit": "₹ per unit",
+   "source": "s48",
+   "locator": "page 25",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f173",
+   "text": "In a transaction in ETF units made directly with the AMC by large investors and authorised participants, the value used is the price at which the underlying securities were actually bought or sold.",
+   "value": null,
+   "unit": "",
+   "source": "s2",
+   "locator": "para 9.4.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f174",
+   "text": "The base expense ratio is the sum of the management and advisory fee, distribution cost and recurring expenses such as registrar, trustee, audit and custodian fees and investor communication, without the statutory levy on them.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 66(4)-(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f175",
+   "text": "Expenses of launching a new fund, up to the allotment of units, are borne by the AMC, the trustee or the sponsor.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "reg 66(3)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f176",
+   "text": "A departure from the AMC's valuation policy has to be documented with its reasons, reported to the boards of the trustee and the AMC and disclosed to investors.",
+   "value": null,
+   "unit": "",
+   "source": "s1",
+   "locator": "Seventh Schedule, clause (i), proviso",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f177",
+   "text": "SEBI's October 2025 paper said high brokerage could be attributed to services other than execution, which may include research, so that investors may pay twice for research.",
+   "value": null,
+   "unit": "",
+   "source": "s5",
+   "locator": "pages 6-7, item 3",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f178",
+   "text": "SEBI noted that investors of certain Kotak fixed maturity plans were not paid their full proceeds based on the declared NAV on the maturity dates.",
+   "value": null,
+   "unit": "",
+   "source": "s35",
+   "locator": "para 1",
+   "as_of": "2021-08-27"
+  },
+  {
+   "id": "f179",
+   "text": "The debentures were backed by a pledge of shares, whose value fell and took the security cover below the agreed 1.5 times.",
+   "value": 1.5,
+   "unit": "times",
+   "source": "s36",
+   "locator": "para 3(c) and (e)",
+   "as_of": "2026-07-13"
+  },
+  {
+   "id": "f180",
+   "text": "The Franklin Templeton order found that the issuer could not pay on the date the fund could ask for repayment and that the terms were then renegotiated.",
+   "value": null,
+   "unit": "",
+   "source": "s33",
+   "locator": "para 5.3.5",
+   "as_of": "2021-06-07"
+  },
+  {
+   "id": "f181",
+   "text": "A liquid or overnight purchase whose money comes after 1:30 pm gets the closing NAV of the day just before the day on which the money is available.",
+   "value": 13.5,
+   "unit": "hours, 24-hour clock",
+   "source": "s2",
+   "locator": "para 9.4.3(a), row 3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f182",
+   "text": "For schemes other than liquid and overnight funds, AMFI's note gives an application received after 3 pm the NAV of the next business day even when the money was in by 3 pm; money that comes later gives the NAV of the later business day by whose 3 pm it is available.",
+   "value": 15,
+   "unit": "hours, 24-hour clock",
+   "source": "s15",
+   "locator": "table on applicable NAV, rows 1-4",
+   "as_of": "2021-02-01"
+  },
+  {
+   "id": "f183",
+   "text": "From 1 October 2012 purchases of ₹2 lakh or more in all schemes other than liquid ones got the closing NAV of the day on which the money was available for use.",
+   "value": 2,
+   "unit": "₹ lakh",
+   "source": "s58",
+   "locator": "para G.1 and closing paragraph",
+   "as_of": "2012-10-01"
+  },
+  {
+   "id": "f184",
+   "text": "Before 1 April 2026 the 0.12% and 0.05% allowance for trading cost had to hold all costs of a trade, securities transaction tax included.",
+   "value": 0.12,
+   "unit": "% of trade value",
+   "source": "s6",
+   "locator": "page 13, para 5.1.1.10",
+   "as_of": "2023-05-18"
+  },
+  {
+   "id": "f185",
+   "text": "Since 3 August 2026 the closing price of shares on which derivative contracts are available is set in a closing auction session; for other shares it remains the volume-weighted average price of the last 30 minutes of trading.",
+   "value": 30,
+   "unit": "minutes",
+   "source": "s59",
+   "locator": "paras 4.1.1, 4.1.2 and 6.1",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f186",
+   "text": "SEBI's circular on the closing auction names the computation of mutual fund NAVs among the uses of a share's closing price.",
+   "value": null,
+   "unit": "",
+   "source": "s59",
+   "locator": "para 2.2",
+   "as_of": "2026-01-16"
+  },
+  {
+   "id": "f187",
+   "text": "The closing auction runs from 3:30 pm to 3:40 pm since 7 December 2026; it had been set at 3:15 pm to 3:35 pm.",
+   "value": 10,
+   "unit": "minutes",
+   "source": "s60",
+   "locator": "para 4 (4.2.1) and para 6.1; earlier times in the circular of 16 January 2026, para 4.2.1",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "f188",
+   "text": "From 8 February 2027 unexecuted iceberg orders, which show only part of their quantity, are to be carried into the closing auction as fully disclosed limit orders, unless the participant opted out when placing the order.",
+   "value": null,
+   "unit": "",
+   "source": "s60",
+   "locator": "para 4 (4.8.2) and para 6.2",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f189",
+   "text": "AMFI's file for March 2026 has no column for brokerage or transaction cost; the file for April 2026 has one for each.",
+   "value": null,
+   "unit": "",
+   "source": "s41",
+   "locator": "column headings of the 03-2026 and 04-2026 files",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f190",
+   "text": "AMFI's fund-wise page prints each fund house's quarterly average assets, without domestic fund of funds, and no industry total.",
+   "value": null,
+   "unit": "",
+   "source": "s38",
+   "locator": "fund-wise rows by quarter",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f191",
+   "text": "Assumptions chosen by FinLit for the cost examples, not forecasts: ₹10,00,000 in one sum or ₹10,000 a month, a portfolio that grows 10% a year before costs, costs of 0.25%, 0.50%, 1.00%, 1.50%, 2.00% and 2.50% a year, every rate held constant for the whole period, no tax.",
+   "value": 10,
+   "unit": "% a year (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f192",
+   "text": "Assumptions chosen by FinLit for the flow examples: a scheme with net assets of ₹1,000 crore and 10 crore units; an inflow of ₹100 crore; a scheme that opens a month at ₹1,000 crore, gains 5% from prices and closes at ₹1,020 crore; month-end assets of ₹1,000 crore, ₹1,000 crore and ₹1,600 crore.",
+   "value": 1000,
+   "unit": "₹ crore (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f193",
+   "text": "Assumptions chosen by FinLit for the untraded share example: net worth of ₹100 a share, earnings of ₹8 a share, an industry price-to-earnings ratio of 20, so a capitalised value of ₹40.",
+   "value": 100,
+   "unit": "₹ a share (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f194",
+   "text": "Assumptions chosen by FinLit for the smaller examples: a NAV of ₹100 with a swing factor of 2%; a trade of ₹1 crore; a fund of funds whose underlying schemes average 0.20%; a scheme of ₹2,000 crore for the slab table; a purchase of ₹1,00,000; a debt fund unit of ₹25.",
+   "value": 100,
+   "unit": "₹ (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "sid",
+   "fn": "nav",
+   "args": {
+    "assets": 8665794753,
+    "liabilities": 500000,
+    "units": 338185338.724
+   },
+   "result": 25.6229,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "₹25.6229"
+  },
+  {
+   "id": "hnet",
+   "fn": "less",
+   "args": {
+    "amount": 149586.43,
+    "minus": 519.54
+   },
+   "result": 149066.89,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,49,066.89 lakh"
+  },
+  {
+   "id": "hv1",
+   "fn": "amount_for",
+   "args": {
+    "units": 6093.15838699,
+    "per_unit": 22.6065
+   },
+   "result": 137744.99,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,37,744.99 lakh"
+  },
+  {
+   "id": "hv2",
+   "fn": "amount_for",
+   "args": {
+    "units": 141.58477581,
+    "per_unit": 15.9837
+   },
+   "result": 2263.05,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,263.05 lakh"
+  },
+  {
+   "id": "hv3",
+   "fn": "amount_for",
+   "args": {
+    "units": 360.7627043,
+    "per_unit": 24.4446
+   },
+   "result": 8818.7,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,818.70 lakh"
+  },
+  {
+   "id": "hv4",
+   "fn": "amount_for",
+   "args": {
+    "units": 12.02811851,
+    "per_unit": 19.8572
+   },
+   "result": 238.84,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹238.84 lakh"
+  },
+  {
+   "id": "hs",
+   "fn": "total",
+   "args": {
+    "values": [
+     137744.9851,
+     2263.0486,
+     8818.7,
+     238.8448
+    ]
+   },
+   "result": 149065.58,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,49,065.58 lakh"
+  },
+  {
+   "id": "hp",
+   "fn": "ratio",
+   "args": {
+    "part": 1.31,
+    "whole": 149066.89
+   },
+   "result": 1e-05,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.001%"
+  },
+  {
+   "id": "hgap",
+   "fn": "less",
+   "args": {
+    "amount": 149066.89,
+    "minus": 149065.58
+   },
+   "result": 1.31,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹1.31 lakh"
+  },
+  {
+   "id": "n0",
+   "fn": "nav",
+   "args": {
+    "assets": 1000,
+    "liabilities": 0,
+    "units": 10
+   },
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹100"
+  },
+  {
+   "id": "nu",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100,
+    "nav": 100
+   },
+   "result": 1.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "1 crore"
+  },
+  {
+   "id": "n1",
+   "fn": "nav",
+   "args": {
+    "assets": 1100,
+    "liabilities": 0,
+    "units": 11
+   },
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹100"
+  },
+  {
+   "id": "day",
+   "fn": "ratio",
+   "args": {
+    "part": 20000,
+    "whole": 365
+   },
+   "result": 54.79,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹54.79"
+  },
+  {
+   "id": "err",
+   "fn": "charge_at",
+   "args": {
+    "amount": 22.6065,
+    "rate": 0.01
+   },
+   "result": 0.23,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹0.23"
+  },
+  {
+   "id": "cu1",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 251.8462
+   },
+   "result": 397.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "397.07"
+  },
+  {
+   "id": "cu2",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 250.2156
+   },
+   "result": 399.66,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "399.66"
+  },
+  {
+   "id": "cfall",
+   "fn": "absolute_return",
+   "args": {
+    "start": 251.8462,
+    "end": 250.2156
+   },
+   "result": -0.0065,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−0.65%"
+  },
+  {
+   "id": "liq",
+   "fn": "absolute_return",
+   "args": {
+    "start": 5671.6888,
+    "end": 5672.7814
+   },
+   "result": 0.00019,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.019%"
+  },
+  {
+   "id": "ia_u",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 159.8692
+   },
+   "result": 625.511,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "625.511"
+  },
+  {
+   "id": "ib_u",
+   "fn": "units_bought",
+   "args": {
+    "amount": 100000,
+    "nav": 9.7045
+   },
+   "result": 10304.498,
+   "places": 3,
+   "pct": false,
+   "indian": true,
+   "text": "10,304.498"
+  },
+  {
+   "id": "ia_v",
+   "fn": "amount_for",
+   "args": {
+    "units": 625.511356,
+    "per_unit": 249.8541
+   },
+   "result": 156287.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,56,287"
+  },
+  {
+   "id": "ib_v",
+   "fn": "amount_for",
+   "args": {
+    "units": 10304.497913,
+    "per_unit": 15.1705
+   },
+   "result": 156324.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,56,324"
+  },
+  {
+   "id": "ia_r",
+   "fn": "absolute_return",
+   "args": {
+    "start": 159.8692,
+    "end": 249.8541
+   },
+   "result": 0.5629,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "56.29%"
+  },
+  {
+   "id": "ib_r",
+   "fn": "absolute_return",
+   "args": {
+    "start": 9.7045,
+    "end": 15.1705
+   },
+   "result": 0.5632,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "56.32%"
+  },
+  {
+   "id": "ia_c",
+   "fn": "cagr",
+   "args": {
+    "start": 159.8692,
+    "end": 249.8541,
+    "years": 5
+   },
+   "result": 0.0934,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.34%"
+  },
+  {
+   "id": "ib_c",
+   "fn": "cagr",
+   "args": {
+    "start": 9.7045,
+    "end": 15.1705,
+    "years": 5
+   },
+   "result": 0.0935,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.35%"
+  },
+  {
+   "id": "ia_1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 254.3515,
+    "end": 249.8541
+   },
+   "result": -0.0177,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−1.77%"
+  },
+  {
+   "id": "ib_1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 15.3996,
+    "end": 15.1705
+   },
+   "result": -0.0149,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−1.49%"
+  },
+  {
+   "id": "ix",
+   "fn": "ratio",
+   "args": {
+    "part": 249.8541,
+    "whole": 15.1705
+   },
+   "result": 16.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "16.5"
+  },
+  {
+   "id": "r1a",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 249.8541
+   },
+   "result": 0.004,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.40%"
+  },
+  {
+   "id": "r1b",
+   "fn": "ratio",
+   "args": {
+    "part": 1,
+    "whole": 15.1705
+   },
+   "result": 0.0659,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.59%"
+  },
+  {
+   "id": "p1a",
+   "fn": "charge_at",
+   "args": {
+    "amount": 249.8541,
+    "rate": 0.01
+   },
+   "result": 2.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹2.50"
+  },
+  {
+   "id": "p1b",
+   "fn": "charge_at",
+   "args": {
+    "amount": 15.1705,
+    "rate": 0.01
+   },
+   "result": 0.15,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹0.15"
+  },
+  {
+   "id": "un1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 20,
+    "rate": 0.25
+   },
+   "result": 5.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "5"
+  },
+  {
+   "id": "un2",
+   "fn": "mean",
+   "args": {
+    "values": [
+     100,
+     40
+    ]
+   },
+   "result": 70.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹70"
+  },
+  {
+   "id": "un3",
+   "fn": "after_charge",
+   "args": {
+    "amount": 70,
+    "charge": 0.1
+   },
+   "result": 63.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹63"
+  },
+  {
+   "id": "sw",
+   "fn": "after_charge",
+   "args": {
+    "amount": 100,
+    "charge": 0.02
+   },
+   "result": 98.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹98"
+  },
+  {
+   "id": "jm",
+   "fn": "absolute_return",
+   "args": {
+    "start": 23.9273,
+    "end": 28.6762
+   },
+   "result": 0.1985,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "19.85%"
+  },
+  {
+   "id": "k1",
+   "fn": "ratio",
+   "args": {
+    "part": 266,
+    "whole": 1625
+   },
+   "result": 0.164,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "16.4%"
+  },
+  {
+   "id": "k2",
+   "fn": "ratio",
+   "args": {
+    "part": 376,
+    "whole": 2116
+   },
+   "result": 0.178,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "17.8%"
+  },
+  {
+   "id": "qy",
+   "fn": "absolute_return",
+   "args": {
+    "start": 77.14,
+    "end": 87.22
+   },
+   "result": 0.131,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "13.1%"
+  },
+  {
+   "id": "q19",
+   "fn": "cagr",
+   "args": {
+    "start": 24.47,
+    "end": 87.22,
+    "years": 7.5
+   },
+   "result": 0.185,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "18.5%"
+  },
+  {
+   "id": "q11",
+   "fn": "cagr",
+   "args": {
+    "start": 7.0,
+    "end": 87.22,
+    "years": 15.5
+   },
+   "result": 0.177,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "17.7%"
+  },
+  {
+   "id": "ha",
+   "fn": "absolute_return",
+   "args": {
+    "start": 155494,
+    "end": 149066
+   },
+   "result": -0.0413,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−4.13%"
+  },
+  {
+   "id": "hr",
+   "fn": "absolute_return",
+   "args": {
+    "start": 22.4887,
+    "end": 22.6065
+   },
+   "result": 0.0052,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.52%"
+  },
+  {
+   "id": "hc",
+   "fn": "ratio",
+   "args": {
+    "part": 149066,
+    "whole": 166850
+   },
+   "result": 0.893,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "89.3%"
+  },
+  {
+   "id": "m3",
+   "fn": "mean",
+   "args": {
+    "values": [
+     1000,
+     1000,
+     1600
+    ]
+   },
+   "result": 1200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,200 crore"
+  },
+  {
+   "id": "mg",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 0.05
+   },
+   "result": 50.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹50 crore"
+  },
+  {
+   "id": "mf",
+   "fn": "less",
+   "args": {
+    "amount": 1050,
+    "minus": 1020
+   },
+   "result": 30.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹30 crore"
+  },
+  {
+   "id": "s1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 500,
+    "rate": 0.021
+   },
+   "result": 10.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹10.50 crore"
+  },
+  {
+   "id": "s2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 250,
+    "rate": 0.019
+   },
+   "result": 4.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹4.75 crore"
+  },
+  {
+   "id": "s3",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1250,
+    "rate": 0.016
+   },
+   "result": 20.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹20.00 crore"
+  },
+  {
+   "id": "s4",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 2000,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 35.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹35.25 crore",
+   "key": "charge"
+  },
+  {
+   "id": "kp0",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 500,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.021,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.10%",
+   "key": "rate"
+  },
+  {
+   "id": "kp2",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 2000,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.017625,
+   "places": 4,
+   "pct": true,
+   "indian": false,
+   "text": "1.7625%",
+   "key": "rate"
+  },
+  {
+   "id": "kp10",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 10000,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.015025,
+   "places": 4,
+   "pct": true,
+   "indian": false,
+   "text": "1.5025%",
+   "key": "rate"
+  },
+  {
+   "id": "kp50",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 50000,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.012405,
+   "places": 4,
+   "pct": true,
+   "indian": false,
+   "text": "1.2405%",
+   "key": "rate"
+  },
+  {
+   "id": "kp100",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 100000,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.010953,
+   "places": 4,
+   "pct": true,
+   "indian": false,
+   "text": "1.0953%",
+   "key": "rate"
+  },
+  {
+   "id": "kpa",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 131.19,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.021,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.10%",
+   "key": "rate"
+  },
+  {
+   "id": "kpb",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 5805.95,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.0158,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.58%",
+   "key": "rate"
+  },
+  {
+   "id": "kpc",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 110925.08,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.0108,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.08%",
+   "key": "rate"
+  },
+  {
+   "id": "kpd",
+   "fn": "slab_charge",
+   "args": {
+    "amount": 147064.47,
+    "slabs": [
+     [
+      500,
+      0.021
+     ],
+     [
+      250,
+      0.019
+     ],
+     [
+      1250,
+      0.016
+     ],
+     [
+      3000,
+      0.015
+     ],
+     [
+      5000,
+      0.014
+     ],
+     [
+      5000,
+      0.0135
+     ],
+     [
+      5000,
+      0.013
+     ],
+     [
+      5000,
+      0.0125
+     ],
+     [
+      5000,
+      0.012
+     ],
+     [
+      5000,
+      0.0115
+     ],
+     [
+      5000,
+      0.011
+     ],
+     [
+      5000,
+      0.0105
+     ],
+     [
+      5000,
+      0.01
+     ],
+     [
+      null,
+      0.0095
+     ]
+    ]
+   },
+   "result": 0.0105,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.05%",
+   "key": "rate"
+  },
+  {
+   "id": "qa26",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.128252943,
+     0.101008016,
+     4.417869709,
+     0.000898405,
+     0.006211986,
+     0.001035049,
+     3.829660146,
+     0.378418613,
+     2.177486637,
+     0.179776575,
+     0.546455336,
+     1.244041358,
+     0.006302646,
+     0.002611855,
+     2.44022146,
+     1.770987045,
+     1.327755484,
+     0.065713133,
+     9.690759542,
+     0.144661189,
+     1.569951811,
+     11.558705625,
+     0.00950014,
+     1.646865727,
+     0.124686746,
+     0.224674024,
+     0.134997253,
+     6.141157136,
+     2.4051e-05,
+     0.500350176,
+     0.38140068,
+     2.374208461,
+     0.000264391,
+     1.588575815,
+     0.099441465,
+     7.870529931,
+     0.073754586,
+     0.047362254,
+     0.278588243,
+     1.69069047,
+     1.042739524,
+     0.03321717,
+     0.02546037,
+     13.096074057,
+     0.011709061,
+     0.825220771,
+     2.36198879,
+     0.010968218,
+     0.018486256,
+     0.074450761,
+     0.016763924,
+     0.285515659,
+     4.023369553,
+     0.448446861,
+     0.168208638
+    ]
+   },
+   "result": 87.22,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹87.22 lakh crore"
+  },
+  {
+   "id": "qa25",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.12959845,
+     4.251712732,
+     0.003605997,
+     3.512378885,
+     0.292259864,
+     1.863776006,
+     0.13428499,
+     0.505007559,
+     1.197268635,
+     0.000691904,
+     2.110967476,
+     1.565861965,
+     1.222098547,
+     0.025354886,
+     8.81428807,
+     0.052089088,
+     1.357058839,
+     10.147581128,
+     0.008778825,
+     1.28237904,
+     0.107153788,
+     0.128902771,
+     0.149018307,
+     5.559521392,
+     0.414898183,
+     0.316726765,
+     2.104099947,
+     1.215155956,
+     0.084528161,
+     6.565186882,
+     0.071327903,
+     0.01953303,
+     0.269270585,
+     1.321806179,
+     0.962405483,
+     0.028962922,
+     0.029636211,
+     11.995329796,
+     0.010305422,
+     0.740052303,
+     2.169607579,
+     0.009795257,
+     0.037937164,
+     0.011958237,
+     0.235482338,
+     3.784132886,
+     0.249434822,
+     0.072825395
+    ]
+   },
+   "result": 77.14,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹77.14 lakh crore"
+  },
+  {
+   "id": "qa19",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.016403018,
+     2.464796544,
+     0.897200574,
+     0.693519591,
+     0.03626493,
+     0.113196894,
+     0.072092003,
+     0.145834167,
+     0.783357794,
+     0.11665108,
+     1.189122326,
+     0.048078591,
+     3.422905801,
+     0.102078416,
+     3.207928715,
+     0.09265793,
+     0.015928613,
+     0.239903853,
+     0.087123854,
+     1.500994004,
+     0.709443606,
+     0.152399186,
+     0.047481062,
+     0.241912942,
+     0.190904304,
+     0.014164074,
+     2.336168247,
+     0.076272973,
+     0.018052025,
+     0.070907032,
+     0.001961973,
+     0.013603623,
+     2.838066727,
+     0.001237263,
+     0.304972707,
+     0.541935924,
+     0.004242111,
+     0.042591006,
+     1.596942326,
+     0.020001241
+    ]
+   },
+   "result": 24.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹24.47 lakh crore"
+  },
+  {
+   "id": "qa11",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.636961952,
+     0.083016978,
+     0.212920766,
+     0.002885755,
+     0.025847918,
+     0.034036329,
+     0.046741811,
+     0.078236349,
+     0.002439025,
+     0.081866004,
+     0.306007121,
+     0.001819696,
+     0.090744044,
+     0.378827174,
+     0.862822446,
+     0.040304478,
+     0.734649026,
+     0.035278047,
+     0.013013246,
+     0.115049591,
+     0.059178318,
+     0.03409571,
+     0.32202471,
+     0.04029843,
+     0.111955716,
+     0.003795032,
+     0.020760965,
+     0.00300519,
+     0.042021403,
+     1.015766046,
+     0.01629365,
+     0.007958978,
+     0.052462265,
+     0.00196854,
+     0.001235994,
+     0.416718019,
+     0.144785809,
+     0.226811053,
+     0.025597685,
+     0.671888258
+    ]
+   },
+   "result": 7.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹7.00 lakh crore"
+  },
+  {
+   "id": "mb0",
+   "fn": "mean",
+   "args": {
+    "values": [
+     1.93,
+     1.93
+    ]
+   },
+   "result": 1.93,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.93%"
+  },
+  {
+   "id": "mb1",
+   "fn": "mean",
+   "args": {
+    "values": [
+     1.75,
+     1.76
+    ]
+   },
+   "result": 1.755,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "1.755%"
+  },
+  {
+   "id": "mt0",
+   "fn": "mean",
+   "args": {
+    "values": [
+     2.09,
+     2.09
+    ]
+   },
+   "result": 2.09,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.09%"
+  },
+  {
+   "id": "mt1",
+   "fn": "mean",
+   "args": {
+    "values": [
+     2.24,
+     2.25
+    ]
+   },
+   "result": 2.245,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "2.245%"
+  },
+  {
+   "id": "g1",
+   "fn": "less",
+   "args": {
+    "amount": 2.57,
+    "minus": 2.1
+   },
+   "result": 0.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.47"
+  },
+  {
+   "id": "g2",
+   "fn": "less",
+   "args": {
+    "amount": 2.1,
+    "minus": 1.58
+   },
+   "result": 0.52,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.52"
+  },
+  {
+   "id": "g3",
+   "fn": "less",
+   "args": {
+    "amount": 1.37,
+    "minus": 1.08
+   },
+   "result": 0.29,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.29"
+  },
+  {
+   "id": "g4",
+   "fn": "less",
+   "args": {
+    "amount": 1.3,
+    "minus": 1.05
+   },
+   "result": 0.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.25"
+  },
+  {
+   "id": "md",
+   "fn": "less",
+   "args": {
+    "amount": 1.93,
+    "minus": 1.755
+   },
+   "result": 0.175,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "0.175"
+  },
+  {
+   "id": "mt",
+   "fn": "less",
+   "args": {
+    "amount": 2.245,
+    "minus": 2.09
+   },
+   "result": 0.155,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "0.155"
+  },
+  {
+   "id": "hd",
+   "fn": "less",
+   "args": {
+    "amount": 1.21,
+    "minus": 1.11
+   },
+   "result": 0.1,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10"
+  },
+  {
+   "id": "b1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 10000000,
+    "rate": 0.0006
+   },
+   "result": 6000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,000"
+  },
+  {
+   "id": "b2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 10000000,
+    "rate": 0.0012
+   },
+   "result": 12000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,000"
+  },
+  {
+   "id": "b3",
+   "fn": "charge_at",
+   "args": {
+    "amount": 10000000,
+    "rate": 0.0002
+   },
+   "result": 2000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,000"
+  },
+  {
+   "id": "fof",
+   "fn": "charge_at",
+   "args": {
+    "amount": 0.2,
+    "rate": 2
+   },
+   "result": 0.4,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.40%"
+  },
+  {
+   "id": "dp",
+   "fn": "less",
+   "args": {
+    "amount": 2.11,
+    "minus": 0.96
+   },
+   "result": 1.15,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.15"
+  },
+  {
+   "id": "dr",
+   "fn": "less",
+   "args": {
+    "amount": 1.64,
+    "minus": 0.51
+   },
+   "result": 1.13,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.13"
+  },
+  {
+   "id": "d0",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.01
+   },
+   "result": 6727500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹67,27,500",
+   "key": "value_a"
+  },
+  {
+   "id": "av",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.0025
+   },
+   "result": 6428218.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹64,28,218",
+   "key": "value_b"
+  },
+  {
+   "id": "ag",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.0025
+   },
+   "result": 299282.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,99,282",
+   "key": "gap"
+  },
+  {
+   "id": "as",
+   "fn": "ratio",
+   "args": {
+    "part": 299282,
+    "whole": 6727500
+   },
+   "result": 0.044,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.4%"
+  },
+  {
+   "id": "bv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.005
+   },
+   "result": 6141612.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹61,41,612",
+   "key": "value_b"
+  },
+  {
+   "id": "bg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.005
+   },
+   "result": 585888.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,85,888",
+   "key": "gap"
+  },
+  {
+   "id": "bs",
+   "fn": "ratio",
+   "args": {
+    "part": 585888,
+    "whole": 6727500
+   },
+   "result": 0.087,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.7%"
+  },
+  {
+   "id": "cv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.01
+   },
+   "result": 5604411.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹56,04,411",
+   "key": "value_b"
+  },
+  {
+   "id": "cg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.01
+   },
+   "result": 1123089.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,23,089",
+   "key": "gap"
+  },
+  {
+   "id": "cs",
+   "fn": "ratio",
+   "args": {
+    "part": 1123089,
+    "whole": 6727500
+   },
+   "result": 0.167,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "16.7%"
+  },
+  {
+   "id": "dv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.015
+   },
+   "result": 5112046.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹51,12,046",
+   "key": "value_b"
+  },
+  {
+   "id": "dg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.015
+   },
+   "result": 1615454.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹16,15,454",
+   "key": "gap"
+  },
+  {
+   "id": "ds",
+   "fn": "ratio",
+   "args": {
+    "part": 1615454,
+    "whole": 6727500
+   },
+   "result": 0.24,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "24.0%"
+  },
+  {
+   "id": "ev",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.02
+   },
+   "result": 4660957.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹46,60,957",
+   "key": "value_b"
+  },
+  {
+   "id": "eg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.02
+   },
+   "result": 2066543.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹20,66,543",
+   "key": "gap"
+  },
+  {
+   "id": "es",
+   "fn": "ratio",
+   "args": {
+    "part": 2066543,
+    "whole": 6727500
+   },
+   "result": 0.307,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "30.7%"
+  },
+  {
+   "id": "fv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.025
+   },
+   "result": 4247851.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹42,47,851",
+   "key": "value_b"
+  },
+  {
+   "id": "fg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.025
+   },
+   "result": 2479649.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹24,79,649",
+   "key": "gap"
+  },
+  {
+   "id": "fs",
+   "fn": "ratio",
+   "args": {
+    "part": 2479649,
+    "whole": 6727500
+   },
+   "result": 0.369,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "36.9%"
+  },
+  {
+   "id": "xv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.0257
+   },
+   "result": 4192871.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹41,92,871",
+   "key": "value_b"
+  },
+  {
+   "id": "xs",
+   "fn": "ratio",
+   "args": {
+    "part": 2534629,
+    "whole": 6727500
+   },
+   "result": 0.377,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "37.7%"
+  },
+  {
+   "id": "yv",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.0137
+   },
+   "result": 5235951.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹52,35,951",
+   "key": "value_b"
+  },
+  {
+   "id": "yg",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 1000000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.0137
+   },
+   "result": 1491549.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,91,549",
+   "key": "gap"
+  },
+  {
+   "id": "ys",
+   "fn": "ratio",
+   "args": {
+    "part": 1491549,
+    "whole": 6727500
+   },
+   "result": 0.222,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "22.2%"
+  },
+  {
+   "id": "t5s",
+   "fn": "ratio",
+   "args": {
+    "part": 71886,
+    "whole": 1610510
+   },
+   "result": 0.045,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "4.5%"
+  },
+  {
+   "id": "t10s",
+   "fn": "ratio",
+   "args": {
+    "part": 226379,
+    "whole": 2593742
+   },
+   "result": 0.087,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.7%"
+  },
+  {
+   "id": "t30s",
+   "fn": "ratio",
+   "args": {
+    "part": 4181724,
+    "whole": 17449402
+   },
+   "result": 0.24,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "24.0%"
+  },
+  {
+   "id": "fee1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000000,
+    "rate": 0.01
+   },
+   "result": 10000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,000"
+  },
+  {
+   "id": "sp0",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly",
+    "annual_rate": 0.1
+   },
+   "result": 7593688.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,93,688"
+  },
+  {
+   "id": "sp1",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly",
+    "annual_rate": 0.09
+   },
+   "result": 6678869.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹66,78,869"
+  },
+  {
+   "id": "spi",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20
+   },
+   "result": 2400000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹24,00,000"
+  },
+  {
+   "id": "spg",
+   "fn": "less",
+   "args": {
+    "amount": 7593688,
+    "minus": 6678869
+   },
+   "result": 914819.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,14,819"
+  },
+  {
+   "id": "sps",
+   "fn": "ratio",
+   "args": {
+    "part": 914819,
+    "whole": 7593688
+   },
+   "result": 0.12,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "12.0%"
+  },
+  {
+   "id": "kd",
+   "fn": "less",
+   "args": {
+    "amount": 1.2405,
+    "minus": 1.0953
+   },
+   "result": 0.145,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "0.145"
+  },
+  {
+   "id": "c0",
+   "fn": "less",
+   "args": {
+    "amount": 2.25,
+    "minus": 2.1
+   },
+   "result": 0.15,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.15"
+  },
+  {
+   "id": "c9",
+   "fn": "less",
+   "args": {
+    "amount": 1.05,
+    "minus": 0.95
+   },
+   "result": 0.1,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10"
+  },
+  {
+   "id": "p2",
+   "fn": "less",
+   "args": {
+    "amount": 30.7,
+    "minus": 16.7
+   },
+   "result": 14.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "14.0"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "NAV is computed daily as net assets divided by units outstanding.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 43",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "NAV rounding: up to four decimals for index and debt-oriented schemes, up to two (or more) for others.",
+   "instrument": "SEBI circular MFD/CIR/11/16159/2002; now MC para 9.1.3",
+   "effective": "2002-08-31",
+   "source": "s19"
+  },
+  {
+   "id": "r3",
+   "rule": "Compensation where the NAV is out by more than 1% through unrecorded transactions: the scheme pays investors who lost; the AMC pays the scheme where investors gained.",
+   "instrument": "SEBI (Mutual Funds) (Third Amendment) Regulations, 2002; now MC para 9.2.5",
+   "effective": "2002-07-30",
+   "source": "s20"
+  },
+  {
+   "id": "r4",
+   "rule": "Repurchase price is NAV times (1 minus exit load).",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 9.2.1",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r5",
+   "rule": "Open-ended scheme exit load may not exceed 3% of NAV.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 44(4)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "NAV disclosure deadlines: 11 pm T; 9 am T+1 for schemes with commodity derivatives; 10 am T+1 for fund of funds and for schemes with at least 80% overseas, index funds and ETFs included.",
+   "instrument": "SEBI circular of 29 March 2023; now MC para 9.3.4",
+   "effective": "2023-07-01",
+   "source": "s17"
+  },
+  {
+   "id": "r7",
+   "rule": "A press release is due if the NAV is not out before the next day's business hours.",
+   "instrument": "SEBI circular of 29 March 2006, restating one of 9 February 2001; now MC para 9.3.7",
+   "effective": "2006-03-29",
+   "source": "s18",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r8",
+   "rule": "Purchases in all schemes other than liquid and overnight get the NAV of the business day by whose 3 pm both the application and the money are in, whatever the size.",
+   "instrument": "SEBI circular 2020/175 as deferred; now MC paras 9.4.2(e) and 9.4.3(a)",
+   "effective": "2021-02-01",
+   "source": "s14"
+  },
+  {
+   "id": "r9",
+   "rule": "Liquid and overnight purchases: 1:30 pm cut-off for application and money, with the closing NAV of the day before; money after 1:30 pm gets the closing NAV of the day before it is available.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 9.4.3(a)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r10",
+   "rule": "Redemptions: 3 pm cut-off for all schemes.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 9.4.3(b)",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r11",
+   "rule": "Online overnight fund redemptions: 7 pm cut-off.",
+   "instrument": "SEBI circular 2025/56, para 4; now MC para 9.4.3(b)",
+   "effective": "2025-06-01",
+   "source": "s16"
+  },
+  {
+   "id": "r12",
+   "rule": "Fair value principles override the valuation guidelines, and the AMC is responsible for a fair NAV.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 22(9) and Seventh Schedule",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r13",
+   "rule": "Amortised-cost valuation of debt ended; the average of agency prices applies to all maturities.",
+   "instrument": "SEBI circular DF4/CIR/P/2019/102",
+   "effective": "2020-04-01",
+   "source": "s24"
+  },
+  {
+   "id": "r14",
+   "rule": "Illiquid securities are capped at 15% of assets, with the excess valued at zero.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 10.7.1",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r15",
+   "rule": "Unlisted and untraded shares are valued from net worth and earnings with set discounts.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 10.2.2",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r16",
+   "rule": "Physical gold and silver are valued at exchange-polled spot prices.",
+   "instrument": "SEBI circular of 26 February 2026",
+   "effective": "2026-04-01",
+   "source": "s26"
+  },
+  {
+   "id": "r17",
+   "rule": "Swing pricing for open-ended debt schemes other than overnight and gilt funds.",
+   "instrument": "SEBI circulars 2021/631 and 2022/24; now MC para 5.8",
+   "effective": "2022-05-01",
+   "source": "s27"
+  },
+  {
+   "id": "r18",
+   "rule": "Base Expense Ratio caps by slab and scheme type, excluding levies, brokerage and transaction costs.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(7)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r19",
+   "rule": "Brokerage above the BER is limited to 0.06% (cash) and 0.02% (derivatives) of trade value; any more counts inside the BER limit.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(9)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r25",
+   "rule": "Transaction cost (exchange, clearing and regulatory charges on trades) is charged outside the BER; the clause sets no percentage limit.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(10)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r20",
+   "rule": "TER is the BER plus brokerage, transaction costs and statutory levies; only exit load may be charged besides.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 67",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r21",
+   "rule": "Fund of funds: the added BER may not exceed twice the weighted average BER of the underlying schemes.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(8)",
+   "effective": "2026-04-01",
+   "source": "s1"
+  },
+  {
+   "id": "r22",
+   "rule": "Daily scheme-wise TER disclosure on AMC and AMFI websites.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 11.2.2",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r23",
+   "rule": "Three working days' notice to investors before a BER change.",
+   "instrument": "Master Circular for Mutual Funds, 20 March 2026, para 11.4.1",
+   "effective": "2026-03-20",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r24",
+   "rule": "Separate disclosure of expenses for direct and regular plans.",
+   "instrument": "SEBI circular of 5 November 2024, para 10",
+   "effective": "2024-12-05",
+   "source": "s9"
+  },
+  {
+   "id": "r26",
+   "rule": "The closing price of shares with derivative contracts comes from a closing auction; other shares stay on the volume-weighted average of the last 30 minutes.",
+   "instrument": "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026, paras 4.1 and 6.1",
+   "effective": "2026-08-03",
+   "source": "s59"
+  },
+  {
+   "id": "r27",
+   "rule": "The closing auction runs for 10 minutes, from 3:30 pm to 3:40 pm.",
+   "instrument": "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, paras 4 and 6.1",
+   "effective": "2026-12-07",
+   "source": "s60"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a4",
+   "change": "Unexecuted iceberg orders in shares go into the closing auction as fully disclosed limit orders, unless the participant opted out. It touches how a closing price is formed, not the NAV formula.",
+   "stage": "circular issued, effective later",
+   "announced": "2026-10-15",
+   "expected": "2027-02-08",
+   "source": "s60"
+  },
+  {
+   "id": "a1",
+   "change": "Net settlement of funds for a scheme's outright cash market trades. Securities still settle gross, and the netting must not affect NAV computation.",
+   "stage": "circular issued, effective later",
+   "announced": "2026-11-05",
+   "expected": "2027-04-01",
+   "source": "s29"
+  },
+  {
+   "id": "a3",
+   "change": "A base expense ratio linked to a scheme's performance. The 2026 regulations allow it only under a structure SEBI is to specify; FinLit found no such circular up to 24 December 2026.",
+   "stage": "proposed in October 2025, enabled in the regulations, structure awaited",
+   "announced": "2025-10-28",
+   "expected": null,
+   "source": "s5"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How is a fund's NAV worked out, and does the size of the number say anything about value?",
+   "bank_ids": [
+    "MFD-04"
+   ]
+  },
+  {
+   "q": "Where is a scheme's yearly cost published, and what does it add up to over 20 years?",
+   "bank_ids": [
+    "MFD-16"
+   ]
+  },
+  {
+   "q": "By what time does purchase money have to reach a scheme for that day's NAV?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does the base expense ratio leave out?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why are expense ratios before and after 1 April 2026 not like for like?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is quarterly average AUM the same as the closing figure?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who pays when a NAV was wrong?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does the cost cap change with the size of a scheme?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company",
+   "/learn/economy/mutual-fund-and-sip-flows",
+   "/learn/economy/smart-beta-factor-etfs",
+   "/learn/tools/etf-portfolio"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "divide by the number of units outstanding on the valuation date"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Major expenses are accrued daily."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Only the scheme's own assets decide the scheme's expense cap."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Net flow = closing AUM − opening AUM − the gain or loss from prices."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Regulation 66(7) defines the base expense ratio and sets its limits."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The circular says that it must not affect NAV computation."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "GST, securities transaction tax and stamp duty on trades are the statutory levies in the TER"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "requires a fund to sell and redeem at the NAV next computed after it receives the order"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Six JM Financial schemes sold defaulted securities"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Cost is the one part of a fund's result that is published before the result."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "The decimals describe rounding, not accuracy."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "AMFI adds the figures after each quarter, by fund house and by scheme."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "shows each scheme's latest NAV, fund size and yearly cost"
+  }
+ },
+ "glossary": {
+  "NAV": "Net asset value: a scheme's investments and current assets, less liabilities and provisions, divided by the units outstanding.",
+  "AUM": "Assets under management: the value of everything a scheme, fund house or industry manages, on a date or as an average.",
+  "Quarterly average AUM": "The average of assets over a quarter, published by AMFI for each fund house and scheme.",
+  "Base expense ratio (BER)": "Management fee, running expenses and distribution cost as a yearly percentage of daily net assets, without levies, brokerage within its limit or transaction cost.",
+  "Total expense ratio (TER)": "The BER plus brokerage, transaction cost and statutory levies.",
+  "Applicable NAV": "The closing NAV of the day that the cut-off rules assign to an order.",
+  "Cut-off time": "The latest time in a day at which an order, and for a purchase the money, can arrive and still get the NAV set for that day.",
+  "Accrual": "Counting a cost or income as it builds up each day, before it is paid or received.",
+  "Blended cap": "The limit on a whole scheme after each slab's rate is applied to the assets inside that slab.",
+  "Swing factor": "The percentage by which a NAV is adjusted when net outflows would leave trading cost with the remaining holders.",
+  "Amortised cost": "Valuing a bond by spreading the difference between its cost and its maturity value over its life; not allowed for Indian funds since 1 April 2020.",
+  "Statutory levies": "Taxes and duties set by law on fees and trades, such as GST, securities transaction tax and stamp duty."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 56,
+  "calcs_recomputed": 120,
+  "findings": 13,
+  "fixed": 13,
+  "notes": 6,
+  "notes_open": [
+   "The outcome of any appeal against SEBI's order of 7 June 2021 on Franklin Templeton could not be confirmed: sat.gov.in answered 503 at 22:18 UTC on 24 December 2026."
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read SEBI's circulars each month for a performance-linked expense structure or a change in regulations 66 and 67; replace the scheme-wise ratios and average assets after each quarter; extend the index fund NAVs once a year; check for appeals in the cases twice a year.",
+  "every": "quarter",
+  "next_review": "2027-02-08",
+  "watch": [
+   "Closing auction: carry-over of iceberg orders (8 February 2027)",
+   "SEBI circular on performance-linked base expense ratios",
+   "Net settlement of funds in force (1 April 2027)",
+   "AMFI quarterly average AUM and daily TER files",
+   "SEBI master circular for mutual funds, next edition",
+   "The Securities Appellate Tribunal's site, for the outcome of any appeal against SEBI's Franklin Templeton order",
+   "The fund house's own disclosure of penalties and pending cases, for the JM Financial order"
+  ]
+ }
+}
