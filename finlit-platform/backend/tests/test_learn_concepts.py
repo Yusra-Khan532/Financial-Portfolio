@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B84": {"NEW-16": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?"},
     "B83": {"ECO-03": "What does the Atlanta Fed GDPNow estimate say for this quarter?"},
     "B82": {"PFT-17": "Old or new tax regime: which is better for my salary and deductions?"},
     "B81": {"FIS-10": "Why do credit rating agencies care about a country's fiscal deficit?"},
@@ -114,7 +115,7 @@ NEXT_RELEASE = {
     "B82": date(2027, 2, 1),    # Union Budget 2027-28
     "B83": date(2027, 1, 4),    # GDPNow update
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
