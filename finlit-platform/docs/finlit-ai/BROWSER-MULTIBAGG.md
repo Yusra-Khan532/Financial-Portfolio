@@ -488,5 +488,6 @@ J. Log
 | M6 30 industry prompts | 20 Dec 2026, 19:08-19:42 IST | the owner | FinLit sourced 27 of 30, Iris 8; tasks #866, #867, #868, #873 |
 | M7 alerts, portfolio, chat actions, memory, apps, plans | 20 Dec 2026, 19:43-19:55 IST | the owner | notes on #859, #831, #816, #854, #781; tasks #875, #876, #878 |
 | M8 only on Multibagg, faults, speed | 20 Dec 2026, 19:56-20:04 IST | the owner | tasks #872, #874, #877, #879, #880 |
-| M9, M10 answer quality | written 24 Dec 2026 after the owner's test of FinLit AI | the owner | (pending) |
+| M9 answer quality, part 1 (14 questions) | 24-25 Dec 2026, about 23:36-00:45 IST | the owner | `runs/M9-2026-12-25.md`: FinLit 22.7/50, Iris 37.8; prefer Iris 12 of 14 |
+| M10 answer quality, part 2 (12 questions, 3 conversations) | 25 Dec 2026, after M9 | the owner | `runs/M10-2026-12-25.md`: FinLit 22.9/50, Iris 40.8; prefer Iris 20 of 21, 1 tie. 34 of 35 FinLit replies were 'no written answer' |
 | Not yet done | | | M4's 10 filing-delay checks: next run (4 Jan 2027) |
