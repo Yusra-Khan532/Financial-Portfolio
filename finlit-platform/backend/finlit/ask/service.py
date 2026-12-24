@@ -352,13 +352,24 @@ Emit = Callable[[str, Dict[str, Any]], Awaitable[None]]
 
 
 # Terms the advice guard holds by their very name that FinLit's Glossary defines (the coordinator's list, 24 Dec 2026; widening it is the
-# coordinator's call, term by term). Their Glossary definition ("Target price: A broker's estimate ... FinLit gives none") is judged on its
-# other words, by the answers and the graders alike (B3's review: one judge for both).
+# coordinator's call, term by term). Only the Glossary definition card of such a term (cards.define_guard) and the graders reading an answer
+# that card gave (its done: card "define" with cardTerm) ask for the judgement below; every other caller gets ADVICE exactly as always (B3's
+# review: a model's or our writer's text carrying the Glossary tag is never freed by it).
 DEFINE_ONLY = ("target price", "price target")
 _DEFINE_ONLY_NAME = re.compile(r"\b(?:target[- ]prices?|price[- ]targets?)\b", re.I)
-_DEFINE_ONLY_TAG = re.compile(r"\[FinLit Glossary: (?:target[- ]prices?|price[- ]targets?)\]", re.I)
-# a price in rupees ("₹2,000", "Rs 450", "INR 1,200", "2,000"): beside these terms a figure reads as a target; a period ("12 months") is no price
-_PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\b\d{1,3}(?:,\d{2,3})+\b")
+_GLOSSARY_TAG = re.compile(r"\[FinLit Glossary: [^\]]{1,80}\]")
+# a price or an implied move ("₹2,000", "₹ 2,000", "Rs 450", "INR", "rupees", "1,500", "3 lakh", "12 crore", "20% upside"): beside these terms a
+# figure reads as a target; a period ("usually 12 months") is no price
+_PRICE_FIGURE = re.compile(r"₹|\bRs\.?\s*\d|\bINR\b|\brupees?\b|\b\d{1,3}(?:,\d{2,3})+\b|\b\d+(?:\.\d+)?\s*(?:lakh|lac|crore|cr)\b|"
+                           r"\d\s*%[^.;]{0,30}\b(?:upside|downside|target|potential|return)|\b(?:upside|downside)\b[^.;]{0,30}\d\s*%", re.I)
+
+
+def glossary_term_of(done: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The DEFINE_ONLY term an answer's done says its Glossary definition card was for ({"card": "define", "cardTerm": ...}), else None."""
+    if not isinstance(done, dict) or done.get("card") != "define":
+        return None
+    term = str(done.get("cardTerm") or "").strip()
+    return term if term.lower() in DEFINE_ONLY else None
 
 
 def _names_a_company(text: str) -> bool:
@@ -371,16 +382,16 @@ def _names_a_company(text: str) -> bool:
     return bool(C.find(text, names, symbols, limit=1)) or any(w in symbols for w in re.findall(r"\b[A-Z][A-Z0-9&]{1,14}\b", text))
 
 
-def reads_like_advice(text: str) -> bool:
-    """The advice guard, for every answer and every grader (check.fixed_score, smoke, bankcheck). A text without a DEFINE_ONLY Glossary
-    definition is judged by ADVICE exactly as it always was; a Glossary definition of one of those terms is judged with the term's own name
-    taken out, and only when it names no listed company and no price figure."""
+def reads_like_advice(text: str, glossary_term: Optional[str] = None) -> bool:
+    """The advice guard for every answer and every grader: ADVICE, exactly as always. Only with `glossary_term`, a DEFINE_ONLY term passed by the
+    Glossary definition card or by a grader reading an answer that card gave, is the text judged with the term's own name taken out, and only
+    when it names no listed company and no price figure."""
     t = text or ""
     if not ADVICE.search(t):
         return False
-    if not _DEFINE_ONLY_TAG.search(t):
+    if not glossary_term or str(glossary_term).strip().lower() not in DEFINE_ONLY:
         return True
-    body = _DEFINE_ONLY_TAG.sub(" ", t)
+    body = _GLOSSARY_TAG.sub(" ", t)
     if _PRICE_FIGURE.search(body) or _names_a_company(body):
         return True
     return bool(ADVICE.search(_DEFINE_ONLY_NAME.sub(" the term ", body)))

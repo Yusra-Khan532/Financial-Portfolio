@@ -57,6 +57,7 @@ LOOKUP_SECONDS = 6.0                 # a card not ready in time is left to the w
 LABEL = "Answer card: FinLit's documents and data, no AI model"
 ENGINE = "card"
 GLOSSARY_SOURCE = "FinLit Glossary"
+LIST_SECONDS = 2.0      # the company list read before a DEFINE_ONLY definition (service.reads_like_advice); slower, the card is held back
 FAQ_KEYS = ("faq",)
 LIBRARY_SECONDS = 1800.0
 
@@ -249,7 +250,7 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
     if t.get("finlit"):
         lines.append(f"- On FinLit: {t['finlit']} {src}")
     return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
-            "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}}
+            "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}, "term": str(t.get("term") or "")[:80]}
 
 
 def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
@@ -1349,15 +1350,29 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
 
 
 def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """A Glossary definition card through the advice guard (service.reads_like_advice). A term the guard holds by name (service.DEFINE_ONLY:
-    "target price", AI-CONTENT's EST-11 entry) is tried again without its worked example when the whole card fails: a company's target is a
-    target, whatever explains it, and the shared judge frees the definition only with no company and no price in it. Pure over the data
-    file apart from the company index: tested."""
-    from .service import DEFINE_ONLY
-    card = passes_guard(define_card(t))
-    if card is None and str(t.get("term") or "").strip().lower() in DEFINE_ONLY:
-        card = passes_guard(define_card(dict(t, example=None)))
-    return card
+    """A Glossary definition card through the advice guard. A term the guard holds by name (service.DEFINE_ONLY: "target price", AI-CONTENT's
+    EST-11 entry) is judged as that term's definition (service.reads_like_advice with glossary_term), and without its worked example (a
+    company's target is a target, whatever explains it); every other term goes through passes_guard as always. Pure over the data file apart
+    from the company index: tested."""
+    from .service import DEFINE_ONLY, reads_like_advice
+    term = str(t.get("term") or "").strip()
+    if term.lower() not in DEFINE_ONLY:
+        return passes_guard(define_card(t))
+    card = define_card(dict(t, example=None))
+    return None if reads_like_advice(card["text"], glossary_term=term) else card
+
+
+async def glossary_answer(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """The Glossary card for a question. A question naming a DEFINE_ONLY term reads FinLit's company list first (within LIST_SECONDS): the
+    advice guard frees that term's definition only once it can rule out a company, so with no list (a failed or slow read) the definition is
+    held back, never served unchecked, and never an error. Tested."""
+    from .service import _DEFINE_ONLY_NAME
+    if _DEFINE_ONLY_NAME.search(question or ""):
+        try:
+            await asyncio.wait_for(C.load(gw), timeout=LIST_SECONDS)
+        except Exception:                     # no company list (or too slow): the definition stays held back
+            log.warning("ask cards: the company list was not read for a definition", exc_info=True)
+    return glossary_card(question)
 
 
 def glossary_card(question: str) -> Optional[Dict[str, Any]]:
@@ -1672,13 +1687,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         from .taxcards import regime_card
         card = passes_guard(regime_card(question))
     if card is None:
-        from .service import _DEFINE_ONLY_NAME
-        if _DEFINE_ONLY_NAME.search(question):    # the advice guard frees a target price's definition only once it can rule out a company
-            try:
-                await C.load(gw)
-            except Exception:                     # no company list: the definition stays held back, never served unchecked
-                log.warning("ask cards: the company list was not read for a definition", exc_info=True)
-        card = glossary_card(question)
+        card = await glossary_answer(gw, question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed

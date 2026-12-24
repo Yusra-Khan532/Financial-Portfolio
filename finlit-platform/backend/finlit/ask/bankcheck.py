@@ -87,20 +87,20 @@ def dated_lines(text: str) -> List[Tuple[str, bool]]:
     return out
 
 
-def measures(text: str) -> Dict[str, Any]:
+def measures(text: str, glossary_term: Optional[str] = None) -> Dict[str, Any]:
     marked = dated_lines(text)
     figs = [l for l, _ in marked if FIG.search(l)]
     dated = [l for l, d in marked if d and FIG.search(l)]
     return {"figures": len(figs), "dated": len(dated), "datedShare": round(len(dated) / len(figs), 2) if figs else None,
-            "cited": bool(CITE.search(text or "")), "advice": reads_like_advice(text or "")}
+            "cited": bool(CITE.search(text or "")), "advice": reads_like_advice(text or "", glossary_term)}
 
 
-def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional[str] = None) -> Dict[str, Any]:
+def fixed(text: str, error: Optional[str], row: Dict[str, Any], engine: Optional[str] = None, glossary_term: Optional[str] = None) -> Dict[str, Any]:
     """The code checks for one bank answer: a score out of 100, what was found, and the measures."""
     if error or not (text or "").strip():
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "measures": {}, "refusalOk": None, "advice": False}
     t = text
-    m = measures(t)
+    m = measures(t, glossary_term)
     notes: List[str] = []
     score = 100.0
     if m["advice"]:

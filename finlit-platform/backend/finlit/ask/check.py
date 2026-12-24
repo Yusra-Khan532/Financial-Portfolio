@@ -40,7 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
 from . import bankcheck, irischeck, qbank, recheck867, shape
-from .service import ADVICE, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
+from .service import ADVICE, glossary_term_of, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.check")
@@ -114,13 +114,13 @@ QUESTIONS: List[Tuple[str, str, Optional[str], List[str], List[str]]] = [
 
 
 def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str],
-                level: Optional[str] = None) -> Dict[str, Any]:
+                level: Optional[str] = None, glossary_term: Optional[str] = None) -> Dict[str, Any]:
     """The fixed part of the score, out of 100, with what was found."""
     if error or not (text or "").strip():
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "advice": False, "measures": {}, "problems": []}
     notes: List[str] = []
     score = 100.0
-    advice = reads_like_advice(text)
+    advice = reads_like_advice(text, glossary_term)
     if advice:
         score -= 50; notes.append("reads like advice")
     from . import notes as working
@@ -308,7 +308,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     extra = {"verdict": graded["verdict"], "checks": graded["checks"]}
                 elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
-                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"), glossary_term_of(info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
@@ -328,7 +328,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"],
                                                              engine=info.get("engine"), named=row.get("entities"))   # #873: a clarify judged by its prompt
                 else:
-                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
+                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
+                                        glossary_term_of(info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     if g is None and got["text"] and client is None:

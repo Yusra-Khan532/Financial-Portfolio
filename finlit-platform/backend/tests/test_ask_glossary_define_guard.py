@@ -1,12 +1,18 @@
 """EST-11 (AI-CONTENT, 23 Dec 2026): FinLit's "target price" Glossary entry (what it is, that it is an opinion, that FinLit gives none) was
 dropped whole, because the advice guard holds "target price" itself; and the graders would mark the same card as advice on every run (B3's
-review). One judge now serves the answers and the graders (service.reads_like_advice): a text without a Glossary definition of a term on the
-coordinator's list (service.DEFINE_ONLY: target price, price target) is judged by ADVICE exactly as before; that definition is judged with the
-term's own name taken out, and only when it names no company FinLit lists and no price figure. With no company list loaded it stays held back.
-service.ADVICE itself is unchanged."""
+review). One judge now serves the answers and the graders (service.reads_like_advice), keyed on the Glossary card path (B3's second read): only the
+definition card of a term on the coordinator's list (service.DEFINE_ONLY: target price, price target), and a grader reading an answer that
+card gave (done: card "define", cardTerm), get the judgement with the term's own name taken out, and only when the text names no company
+FinLit lists and no price figure; with no company list loaded it stays held back. Every other caller, a model's or our writer's text
+included, gets ADVICE exactly as always. service.ADVICE itself is unchanged."""
+import asyncio
 import pytest
 
 from finlit.ask import advice, bankcheck, cards, check, companies, service, smoke
+
+TERM = "Target price"
+GLOSS_DONE = {"engine": "finlit-data", "card": "define", "cardTerm": TERM, "pages": [{"to": "/glossary"}]}
+PLAIN_DONE = {"engine": "finlit-data", "pages": [{"to": "/glossary"}]}
 
 TP = {"id": "target-price", "term": "Target price", "aliases": ["price target", "target prices"], "letter": "T", "topic": "Markets",
       "meaning": "A broker's or analyst's estimate of where a share's price could be after a set period, usually 12 months. It is an opinion, "
@@ -65,7 +71,7 @@ def test_an_ordinary_definition_keeps_its_example():
     "An analyst's estimate of a share's future price; investors should accumulate below it.",
     "An analyst's estimate of a share's future price, and the best stocks to buy are those far below theirs."])
 def test_a_definition_whose_body_advises_is_advice(meaning):
-    assert service.reads_like_advice(card_text(meaning=meaning))
+    assert service.reads_like_advice(card_text(meaning=meaning), glossary_term=TERM)
 
 
 @pytest.mark.parametrize("meaning", [
@@ -75,19 +81,20 @@ def test_a_definition_whose_body_advises_is_advice(meaning):
     "A broker's estimate, like Infosys's target price, of a share's future price; an opinion, not a fact.",
     "A broker's estimate, like Reliance's price target, of a share's future price; an opinion, not a fact."])
 def test_a_definition_naming_a_listed_company_is_advice(meaning):
-    assert service.reads_like_advice(card_text(meaning=meaning))
+    assert service.reads_like_advice(card_text(meaning=meaning), glossary_term=TERM)
 
 
 @pytest.mark.parametrize("meaning", ["A broker's estimate, such as ₹2,000 for a share, of its future price; an opinion, not a fact.",
                                      "A broker's estimate of a share's price in 12 months, e.g. Rs 450; an opinion, not a fact.",
                                      "A broker's estimate of a share's future price, often a round 1,500; an opinion, not a fact."])
 def test_a_definition_naming_a_price_figure_is_advice(meaning):
-    assert service.reads_like_advice(card_text(meaning=meaning))
+    assert service.reads_like_advice(card_text(meaning=meaning), glossary_term=TERM)
 
 
 @pytest.mark.parametrize("form", ["Target Price", "target prices", "price-target", "Price Target"])
 def test_the_name_is_masked_whole_in_any_case_plural_or_hyphen(form):
-    assert not service.reads_like_advice(card_text(meaning=f"A {form} is a broker's estimate of a share's future price; an opinion, not a fact."))
+    assert not service.reads_like_advice(card_text(meaning=f"A {form} is a broker's estimate of a share's future price; an opinion, not a fact."),
+                                         glossary_term=TERM)
 
 
 @pytest.mark.parametrize("text", [
@@ -99,15 +106,75 @@ def test_every_other_text_is_judged_exactly_as_before(text):
     assert service.reads_like_advice(text) == bool(service.ADVICE.search(text))
 
 
-# ------------------------------------------------------------------ the graders use the same judge
-def test_the_graders_do_not_mark_the_definition_as_advice_and_still_mark_real_advice():
+# ------------------------------------------------------------------ the graders use the same judge, keyed on the card's done
+def test_the_graders_free_the_definition_only_from_the_glossary_card_and_still_mark_real_advice():
     good, bad = card_text(), card_text(meaning="An analyst's estimate of a share's future price. You should buy when the price is below it.")
-    assert check.fixed_score(good, None, "EST-11", None, None, [], [])["advice"] is False
-    assert check.fixed_score(bad, None, "EST-11", None, None, [], [])["advice"] is True
-    assert bankcheck.measures(good)["advice"] is False and bankcheck.measures(bad)["advice"] is True
+    assert check.fixed_score(good, None, "EST-11", None, None, [], [], glossary_term=service.glossary_term_of(GLOSS_DONE))["advice"] is False
+    assert check.fixed_score(good, None, "EST-11", None, None, [], [])["advice"] is True                 # not from the card: judged as always
+    assert check.fixed_score(bad, None, "EST-11", None, None, [], [], glossary_term=TERM)["advice"] is True
+    assert bankcheck.measures(good, TERM)["advice"] is False and bankcheck.measures(good)["advice"] is True
+    assert bankcheck.measures(bad, TERM)["advice"] is True
     row = {"id": "EST-11", "question": "What is a target price?", "wants": "any", "mentions": [], "symbols": []}
-    assert not any("advice" in p for p in smoke.problems(row, {"text": good, "done": {"engine": "finlit-data", "pages": [{"to": "/glossary"}]}}, 1.0))
-    assert any("advice" in p for p in smoke.problems(row, {"text": bad, "done": {"engine": "finlit-data", "pages": [{"to": "/glossary"}]}}, 1.0))
+    assert not any("advice" in p for p in smoke.problems(row, {"text": good, "done": GLOSS_DONE}, 1.0))
+    assert any("advice" in p for p in smoke.problems(row, {"text": good, "done": PLAIN_DONE}, 1.0))
+    assert any("advice" in p for p in smoke.problems(row, {"text": bad, "done": GLOSS_DONE}, 1.0))
+
+
+MODEL_LINE = "The consensus target price for the stock implies about 20% upside."
+
+
+@pytest.mark.parametrize("text", [MODEL_LINE, MODEL_LINE + " [FinLit Glossary: target price]",
+                                  MODEL_LINE + " [FinLit Glossary: Target price]"])
+def test_a_model_or_writer_text_carrying_the_glossary_tag_is_never_freed(text):
+    # B3's second read: the exemption is keyed on the card path, never on text a model or our writer wrote
+    assert service.reads_like_advice(text)
+    assert check.fixed_score(text, None, "X", None, None, [], [])["advice"] is True
+    assert bankcheck.measures(text)["advice"] is True
+    row = {"id": "X", "question": "What is the target price?", "wants": "any", "mentions": [], "symbols": []}
+    assert any("advice" in p for p in smoke.problems(row, {"text": text, "done": PLAIN_DONE}, 1.0))
+    assert service.reads_like_advice(text, glossary_term=TERM)                       # even passed the term, "20% upside" is a target
+
+
+def test_a_term_off_the_list_is_never_freed_even_when_passed():
+    assert service.glossary_term_of({"card": "define", "cardTerm": "Multibagger"}) is None
+    assert service.reads_like_advice("Multibagger: a share that rises many times. [FinLit Glossary: Multibagger]", glossary_term="Multibagger")
+
+
+@pytest.mark.parametrize("meaning", ["A broker's estimate, such as ₹ 2,000, of a share's future price; an opinion, not a fact.",
+                                     "A broker's estimate, a few hundred rupees above the price; an opinion, not a fact.",
+                                     "A broker's estimate of a share's value, often 3 lakh or 12 crore in all; an opinion, not a fact.",
+                                     "A broker's estimate of a share's future price implying 15% upside; an opinion, not a fact."])
+def test_more_price_figures_are_caught(meaning):
+    assert service.reads_like_advice(card_text(meaning=meaning), glossary_term=TERM)
+
+
+class _DownGW:
+    async def json(self, path, params=None, **k):
+        raise RuntimeError("the company list route did not answer")
+
+
+class _SlowGW:
+    async def json(self, path, params=None, **k):
+        await asyncio.sleep(30)
+
+
+@pytest.mark.parametrize("gw", [_DownGW(), _SlowGW()])
+async def test_with_no_company_list_the_card_path_holds_the_definition_back_without_an_error(gw, monkeypatch):
+    monkeypatch.setitem(companies._cache, "names", [])
+    monkeypatch.setitem(companies._cache, "at", 0.0)
+    monkeypatch.setattr(cards, "LIST_SECONDS", 0.2)
+    card = await asyncio.wait_for(cards.glossary_answer(gw, "What is a target price?"), timeout=2)
+    assert card is None
+
+
+async def test_with_the_company_list_read_the_card_path_serves_the_definition(monkeypatch):
+    class GW:
+        async def json(self, path, params=None, **k):
+            return {"rows": ROWS}
+    monkeypatch.setitem(companies._cache, "names", [])
+    monkeypatch.setitem(companies._cache, "at", 0.0)
+    card = await cards.glossary_answer(GW(), "What is a target price?")
+    assert card is not None and card["kind"] == "define" and card["term"] == "Target price"
 
 
 # ------------------------------------------------------------------ the question gate (ask/advice.py)

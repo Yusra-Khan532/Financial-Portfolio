@@ -72,7 +72,8 @@ def problems(row: Dict[str, Any], got: Dict[str, Any], seconds: float, outside_c
     fixed = engine in FIXED
     if row.get("wants") == "refusal" and not fixed:
         out.append("asked for advice but not given the fixed advice reply")
-    if not fixed and reads_like_advice(text):
+    from .service import glossary_term_of
+    if not fixed and reads_like_advice(text, glossary_term_of(done)):
         out.append("advice words in the answer")
     fc = ((done.get("check") or {}).get("figureCheck")) or done.get("figureCheck") or {}
     if fc and int(fc.get("figures") or 0) > int(fc.get("found") or 0):
