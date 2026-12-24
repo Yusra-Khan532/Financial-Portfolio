@@ -496,7 +496,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   "card": cd["kind"], "level": cd.get("level") or "brief", "counted": card_counted,
                                    **({"cardTerm": cd["term"]} if cd.get("kind") == "define" and cd.get("term") else {}),
                                    # the qualitative shape (24 Dec 2026, ASK_EXPLAIN on): the follow-up chips and the parts, when the card has them
                                    **({"followups": list(cd["followups"])} if cd.get("followups") else {}), **({"parts": cd["parts"]} if cd.get("parts") else {}),

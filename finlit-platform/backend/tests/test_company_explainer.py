@@ -24,21 +24,22 @@ def test_the_latest_quarter_is_read_against_a_year_earlier_and_the_quarter_befor
 def test_the_verdict_restates_the_held_figures_only_and_cites_them():
     v = X.verdict("HDFC Bank", X.quarter_rows(HDFC, lender=True))
     assert v == ("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr, up 6.2% on the Sep 2025 quarter, on revenue up 10.0%. "
-                 "[FinLit company report, quarterly results · standalone]")
+                 "[FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]")
 
 
 def test_the_quarter_is_a_small_table_the_panel_draws():
     t = X.table(X.quarter_rows(HDFC, lender=True))
-    assert t[0] == "| Sep 2026 quarter | Sep 2026 | Sep 2025 | Change |" and t[1] == "|---|---|---|---|"
+    assert t[0] == "Source: FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026" and t[1] == ""
+    assert t[2] == "| Sep 2026 quarter | Sep 2026 | Sep 2025 | Change |" and t[3] == "|---|---|---|---|"
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in t
-    assert len(t) == 6
+    assert len(t) == 8
 
 
 def test_what_went_well_and_what_did_not_are_the_signs_of_held_changes():
     assert X.asks_well_and_not(Q2) and not X.asks_well_and_not("What were HDFC Bank's latest results?")
     w = X.well_and_not(X.quarter_rows(HDFC, lender=True))
-    assert "Net profit rose 6.2% on a year earlier, to ₹17,000 Cr." in w["well"]
-    assert "Operating profit fell 4.8% on the quarter before (Jun 2026)." in w["not"]
+    assert "Net profit rose 6.2% on a year earlier, to ₹17,000 Cr. [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in w["well"]
+    assert "Operating profit fell 4.8% on the quarter before (Jun 2026). [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in w["not"]
     from finlit.ask.answershape import _JUDGE
     for line in w["well"] + w["not"]:                          # describes only: B3's judgement rule and the coordinator's words find nothing
         assert not _JUDGE.search(line), line
@@ -52,16 +53,18 @@ def test_a_loss_gives_no_percentage_and_no_quarter_gives_nothing():
     np_ = next(r for r in rows if r["key"] == "net_profit")
     assert np_["yoy"] is None
     assert X.verdict("Eternal", rows) == ("In the Sep 2026 quarter, Eternal's net profit was ₹35 Cr, against a loss of ₹120 Cr in the Sep 2025 quarter, "
-                                          "on revenue up 30.0%. [FinLit company report, quarterly results]")
+                                          "on revenue up 30.0%. [FinLit company report, quarterly results, quarter ended 30 Sep 2026]")
+    assert "| Net profit | ₹35 Cr | loss ₹120 Cr | — |" in X.table(rows)          # a loss in the table reads as one, never "₹−120 Cr"
     assert X.quarter_rows({}, lender=False) == [] and X.verdict("X", []) is None and X.table([]) == []
 
 
 def test_five_year_growth_from_the_company_card_is_said_with_its_span_and_cited():
     metrics = [{"label": "Sales CAGR", "value": 32.26, "unit": "%", "period": "5Y"}, {"label": "Profit CAGR", "value": 19.02, "unit": "%",
                "period": "5Y"}, {"label": "P/E", "value": 60.56, "unit": "x", "period": "TTM"}]
-    lines = X.growth_lines(metrics, "TITAN")
-    assert lines == ["Sales grew 32.3% a year, compounded, over the last 5 years. (FinLit's TITAN company page, finlitventures.com/stocks/TITAN)",
-                     "Profit grew 19.0% a year, compounded, over the last 5 years. (FinLit's TITAN company page, finlitventures.com/stocks/TITAN)"]
+    lines = X.growth_lines(metrics, "TITAN", "2026-12-24")
+    assert lines == ["Sales grew 32.3% a year, compounded, over the last 5 years. [FinLit's TITAN company page, 24 Dec 2026]",
+                     "Profit grew 19.0% a year, compounded, over the last 5 years. [FinLit's TITAN company page, 24 Dec 2026]"]
+    assert X.growth_lines(metrics, "TITAN")[0].endswith("[FinLit's TITAN company page]")
     assert [f["text"] for f in figures_in(lines[0])][:1] == ["32.3%"]
 
 
@@ -87,11 +90,12 @@ def test_the_pack_renders_in_the_house_shape_the_graders_read():
     text = got["text"]
     assert text.startswith("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr")      # the answer first (D1)
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in text                              # the table under it (D8)
-    assert "- What went well: Net profit rose 6.2% on a year earlier, to ₹17,000 Cr." in text        # the question's own parts (habit 3)
-    assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026)." in text
+    assert "- What went well: Net profit rose 6.2% on a year earlier, to ₹17,000 Cr. [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in text        # the question's own parts (habit 3)
+    assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026). [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in text
     parsed = answershape.parse(text, got["followups"])
     assert parsed.lead == text.split("\n")[0]
-    assert parsed.meaning == ["HDFC Bank is a private-sector bank. (synthetic)"] and parsed.context and parsed.watch == []
+    assert parsed.meaning[0].startswith("Net income (net profit, PAT): Profit left after every expense")    # the measure's meaning (D2)
+    assert parsed.meaning[1] == "HDFC Bank is a private-sector bank. (synthetic)" and parsed.context and parsed.watch == []
     assert not answershape.followup_problems(Q2, got["followups"]) and len(got["followups"]) == 3
     about = X.render(X.pack("Tell me about HDFC Bank.", "HDFC Bank", "HDFCBANK", HDFC, lender=True,
                             about="HDFC Bank is a private-sector bank. (synthetic)"), "Tell me about HDFC Bank.")
@@ -162,8 +166,8 @@ async def test_the_card_composes_the_runs_q2_from_held_figures(one_company):
     assert card["kind"] == "company" and card["subject"] == {"kind": "company", "id": "HDFCBANK"}
     assert card["text"].startswith("In the Sep 2026 quarter, HDFC Bank Ltd's net profit was ₹17,000 Cr, up 6.2%")
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in card["text"] and "- What went well:" in card["text"]
-    assert "Profit grew 18.0% a year, compounded, over the last 5 years." in "\n".join(card["parts"]["context"])
-    assert len(card["followups"]) == 3 and card["shared"] is False
+    assert "Profit grew 18.0% a year, compounded, over the last 5 years. [FinLit's HDFCBANK company page, 24 Dec 2026]" in "\n".join(card["parts"]["context"])
+    assert len(card["followups"]) == 3 and card["shared"] is False and card["level"] == "standard"
 
 
 async def test_one_failing_read_never_sinks_the_card_and_nothing_held_gives_none(one_company):
@@ -181,3 +185,14 @@ async def test_off_ambiguous_or_narrow_asks_go_on_down_the_chain(one_company, mo
     assert gw.asked == []                                                         # neither read a single route
     explainswitch._request.set(False)
     assert await X.company_card(gw, None, Q2) is None and gw.asked == []          # the switch off: no read at all
+
+
+
+def test_a_long_glossary_meaning_is_kept_to_its_sentences_that_fit():
+    long = ("Net income: Profit left after every expense, interest and tax. Often called PAT. It is the profit that belongs to the shareholders "
+            "and is the base of earnings per share, the payout and the return on equity over many years of reports. "
+            "(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")
+    got = X._fit(long)
+    assert got == ("Net income: Profit left after every expense, interest and tax. Often called PAT. "
+                   "(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")
+    assert len(got.split()) <= 45

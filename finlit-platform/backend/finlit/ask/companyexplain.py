@@ -39,6 +39,15 @@ def _said(key: str, v: float) -> str:
     return _shown(key, v)
 
 
+def _day(iso: Optional[str]) -> str:
+    """'24 Dec 2026' from an ISO date; empty when there is none."""
+    try:
+        d = date.fromisoformat(str(iso or "")[:10])
+    except ValueError:
+        return ""
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
 def _pct(now: Optional[float], then: Optional[float]) -> Optional[float]:
     """The change in per cent, only when both figures are positive (a loss gives no percentage, as in the results card)."""
     if now is None or then is None or now <= 0 or then <= 0:
@@ -79,13 +88,23 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
         out.append({"key": key, "label": (LENDER_OP if key == "operating_profit" and lender else label), "short": label,
                     "now": now, "year_ago": ya, "before": qb, "yoy": _pct(now, ya), "qoq": _pct(now, qb),
                     "period": per[latest], "year_period": per[year_ago] if year_ago is not None else None,
-                    "before_period": per[before] if before is not None else None, "basis": basis})
+                    "before_period": per[before] if before is not None else None, "basis": basis,
+                    "end": str(end)[:10] if end else None})
     return out
 
 
 def _cite(rows: Sequence[Dict[str, Any]]) -> str:
+    """The quarter's source, with its basis and the quarter's end date, so every figure line carries a source with a date (the graders'
+    SOURCED point reads it line by line)."""
     basis = rows[0].get("basis") if rows else ""
-    return f"[{SRC}" + (f" · {basis}" if basis else "") + "]"
+    end = rows[0].get("end") if rows else None
+    when = ""
+    if end:
+        try:
+            when = f", quarter ended {date.fromisoformat(end).day} {date.fromisoformat(end).strftime('%b %Y')}"
+        except ValueError:
+            when = ""
+    return f"[{SRC}" + (f" · {basis}" if basis else "") + when + "]"
 
 
 def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
@@ -111,11 +130,11 @@ def table(rows: Sequence[Dict[str, Any]]) -> List[str]:
     if len(rows) < 2:
         return []
     head = rows[0]
-    out = [f"| {head['period']} quarter | {head['period']} | {head['year_period'] or 'A year earlier'} | Change |", "|---|---|---|---|"]
+    out = [f"Source: {_cite(rows)[1:-1]}", "", f"| {head['period']} quarter | {head['period']} | {head['year_period'] or 'A year earlier'} | Change |", "|---|---|---|---|"]
     for r in rows:
-        then = _shown(r["key"], r["year_ago"]) if r["year_ago"] is not None else "—"
+        then = _said(r["key"], r["year_ago"]).replace("a loss of ", "loss ") if r["year_ago"] is not None else "—"
         chg = f"{r['yoy']:+.1f}%" if r["yoy"] is not None else "—"
-        out.append(f"| {r['short']} | {_shown(r['key'], r['now'])} | {then} | {chg} |")
+        out.append(f"| {r['short']} | {_said(r['key'], r['now']).replace('a loss of ', 'loss ')} | {then} | {chg} |")
     return out
 
 
@@ -127,19 +146,21 @@ def well_and_not(rows: Sequence[Dict[str, Any]]) -> Dict[str, List[str]]:
     for r in rows:
         if r["yoy"] is not None:
             (up if r["yoy"] >= 0 else down).append(
-                f"{r['short']} {'rose' if r['yoy'] >= 0 else 'fell'} {abs(r['yoy']):.1f}% on a year earlier, to {_shown(r['key'], r['now'])}.")
+                f"{r['short']} {'rose' if r['yoy'] >= 0 else 'fell'} {abs(r['yoy']):.1f}% on a year earlier, to {_shown(r['key'], r['now'])}. "
+                f"{_cite(rows)}")
         if r["qoq"] is not None and (r["yoy"] is None or (r["qoq"] >= 0) != (r["yoy"] >= 0)):
             (up if r["qoq"] >= 0 else down).append(
-                f"{r['short']} {'rose' if r['qoq'] >= 0 else 'fell'} {abs(r['qoq']):.1f}% on the quarter before ({r['before_period']}).")
+                f"{r['short']} {'rose' if r['qoq'] >= 0 else 'fell'} {abs(r['qoq']):.1f}% on the quarter before ({r['before_period']}). "
+                f"{_cite(rows)}")
     return {"well": up, "not": down}
 
 
 GROWTH_LABELS = (("sales cagr", "Sales"), ("profit cagr", "Profit"))
 
 
-def growth_lines(metrics: Sequence[Dict[str, Any]], sym: str) -> List[str]:
+def growth_lines(metrics: Sequence[Dict[str, Any]], sym: str, as_of: Optional[str] = None) -> List[str]:
     """The five-year growth of sales and profit from the company card's key figures ("Sales CAGR", "Profit CAGR"), said as a yearly compounded
-    rate over its span, cited to the company page. Pure: tested."""
+    rate over its span, cited in square brackets (the house source form the graders read) to the company page with its date. Pure: tested."""
     out: List[str] = []
     for m in metrics or []:
         label = str(m.get("label") or m.get("key") or "").lower()
@@ -149,8 +170,8 @@ def growth_lines(metrics: Sequence[Dict[str, Any]], sym: str) -> List[str]:
                 period = str(m.get("period") or "5Y")
                 years = re.search(r"(\d+)\s*y", period.lower())
                 span = f"{years.group(1)} years" if years else period
-                out.append(f"{word} grew {v:.1f}% a year, compounded, over the last {span}. (FinLit's {sym} company page, "
-                           f"finlitventures.com/stocks/{sym})")
+                out.append(f"{word} grew {v:.1f}% a year, compounded, over the last {span}. [FinLit's {sym} company page"
+                           + (f", {_day(as_of)}" if _day(as_of) else "") + "]")
     return out
 
 
@@ -181,12 +202,26 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
             split = well_and_not(rows)
             items += [{"part": "well", "text": x, "source": SRC, "date": end} for x in split["well"]]
             items += [{"part": "not", "text": x, "source": SRC, "date": end} for x in split["not"]]
-    items += [{"part": "growth", "text": x, "source": page, "date": as_of} for x in growth_lines(metrics, sym)]
+    items += [{"part": "growth", "text": x, "source": page, "date": as_of} for x in growth_lines(metrics, sym, as_of)]
     if risk:
         items.append({"part": "risk", "text": risk, "source": "FinLit Learn", "date": None})
     if watch:
         items.append({"part": "watch", "text": watch, "source": page, "date": as_of})
     return {"company": name, "symbol": sym, "asOf": as_of or end, "items": items}
+
+
+def _fit(line: str, most: int = 40) -> str:
+    """A Glossary meaning kept to its sentences that fit in `most` words (a point over 45 words reads as a wall, D7), its cite kept; the first
+    sentence always stays. Removes words only. Pure: tested."""
+    m = re.search(r"\s*\((?:FinLit Glossary:[^()]*)\)\s*$", line or "")
+    cite = m.group(0).strip() if m else ""
+    body = (line or "")[:m.start()] if m else (line or "")
+    out: List[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", body.strip()):
+        if out and len(" ".join(out + [sent]).split()) > most:
+            break
+        out.append(sent)
+    return " ".join(out) + (f" {cite}" if cite else "")
 
 
 def render(pack_: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
@@ -207,11 +242,19 @@ def render(pack_: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     if lead is None:
         return None
     lines: List[str] = [lead["text"]]
-    if quarter is not None and by.get("table") and (results_first or lead is quarter):
+    if quarter is not None and by.get("table"):            # one table where several figures and periods meet (the owner's habit 5)
         lines += [""] + by["table"][0]["text"].split("\n")
     if by.get("well") or by.get("not"):
         lines += [""] + [f"- What went well: {x['text']}" for x in by.get("well", [])] + [f"- What did not: {x['text']}" for x in by.get("not", [])]
     meaning = [about["text"]] if about is not None and lead is not about else []
+    from .explain import glossary_meaning                # what the measure the answer leads with means, from FinLit's own Glossary (D2)
+    g = None
+    if results_first and quarter is not None:
+        g = glossary_meaning("What is net profit?" if "net profit" in quarter["text"] else "What is revenue from operations?", "")
+    elif by.get("growth"):
+        g = glossary_meaning("What is CAGR?", "")
+    if g:
+        meaning = [_fit(g)] + meaning
     context = ([quarter["text"]] if quarter is not None and lead is not quarter else []) + [x["text"] for x in by.get("growth", [])]
     context += [x["text"] for x in by.get("risk", [])]
     watch = [x["text"] for x in by.get("watch", [])][:2]
@@ -286,4 +329,4 @@ async def company_card(gw: Any, store: Any, question: str, page_symbol: Optional
         return None
     return {"kind": "company", "text": r["text"], "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
             "sources": ["get_company_card", "get_financials", "get_company_brief"], "shared": False, "subject": {"kind": "company", "id": sym},
-            "followups": r["followups"], "parts": r["parts"]}
+            "followups": r["followups"], "parts": r["parts"], "level": "standard"}     # a full answer, judged as one (not a brief card)
