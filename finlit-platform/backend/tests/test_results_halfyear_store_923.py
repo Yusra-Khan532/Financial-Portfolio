@@ -39,7 +39,7 @@ def test_a_quarterly_filings_six_month_column_is_never_stored_as_a_half_year():
 
 
 def test_the_reader_version_moved_so_kept_filings_are_read_again():
-    assert pl.READER == "results-pl-2" and ST.JOB_READER.startswith("results-pl-2+")
+    assert pl.READER == "results-pl-3" and ST.JOB_READER.startswith("results-pl-3+")   # 2: half years (342); 3: printed nils
 
 
 def test_migration_342_widens_the_statement_check_and_holds_half_years_to_their_ends():
