@@ -568,10 +568,12 @@ def _f(v: Any) -> float:
 
 
 def project_month(month_to_date: float, today: date) -> float:
-    """The month's likely total at today's pace (month to date / days so far * days in the month). Pure: tested."""
+    """The month's likely total at today's pace (month to date / days so far * days in the month), to 4 places and never below the month to
+    date (OWN-AI, 24 Dec 2026: rounded to 2 places, a small month such as 0.004 by day 25 projected 0.00, below what was already spent, and the
+    admin cost table's own check failed). Pure: tested."""
     nxt = (today.replace(day=28) + timedelta(days=4)).replace(day=1)
     days_in = (nxt - today.replace(day=1)).days
-    return round(month_to_date / max(1, today.day) * days_in, 2)
+    return max(month_to_date, round(month_to_date / max(1, today.day) * days_in, 4))
 
 
 async def costs(pool, days: int) -> Dict[str, Any]:
