@@ -195,3 +195,15 @@ def test_the_new_shape_needs_a_glossary_term_and_the_meaning_asked():
     assert cards.define_term("Should I trust a target price? What does it actually mean?")["term"] == "Target price"
     assert cards.define_term("Should I trust a target price?") is None
     assert cards.define_term("Is a zorblax good? What does it mean?") is None
+
+
+async def test_the_document_card_path_judges_the_definition_the_same_way(monkeypatch):
+    # B3's final read: cards.document_card (no gateway, e.g. the nightly kept cards) calls glossary_card, which goes through define_guard:
+    # served with the company list loaded, held back without it, never served unchecked
+    async def no_library(conn, question, levels):
+        return None
+    monkeypatch.setattr(cards, "library_card", no_library)
+    got = await cards.document_card(None, "What is a target price?", ["free"])
+    assert got is not None and got["kind"] == "define" and "₹" not in got["text"]
+    monkeypatch.setitem(companies._cache, "names", [])
+    assert await cards.document_card(None, "What is a target price?", ["free"]) is None
