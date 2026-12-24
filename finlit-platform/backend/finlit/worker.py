@@ -32,7 +32,7 @@ from .config import Settings, get_settings
 from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
 from .normalize.common import bad_dates
-from .store import REFUSED_HOLD_S, Store, code_version, refused_key
+from .store import BY_HAND_COMMAND_TIMEOUT_S, REFUSED_HOLD_S, Store, code_version, refused_key
 
 log = logging.getLogger("finlit.worker")
 
@@ -1982,6 +1982,10 @@ def resident(args: argparse.Namespace) -> Optional[str]:
     return None
 
 
+# Commands an operator runs by hand whose statements read the whole FinEdge capture: 300 s a statement, not the website's 10 s (24 Dec 2026, for #899)
+BY_HAND_LONG = ("finedge-ask-again", "export-finedge-capture")
+
+
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -2087,7 +2091,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     looping = args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False)
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
-    store = await Store.connect(settings, migrate=not looping)
+    by_hand = BY_HAND_COMMAND_TIMEOUT_S if args.cmd in BY_HAND_LONG else None
+    store = await Store.connect(settings, migrate=not looping, by_hand_timeout=by_hand)
     from .ai import ledger as _ledger   # task #780 (plan F0): the outside calls this job makes are written to the job's own database
     _ledger.use_pool(store.pool)
     from . import ai_modes        # task #794 (F2): every job follows the AI modes; local mode never reaches an outside AI host
