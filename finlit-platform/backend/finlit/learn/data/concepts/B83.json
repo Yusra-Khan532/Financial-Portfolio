@@ -1,0 +1,148 @@
+{
+ "doc_id": "B83",
+ "path": "/learn/economy/atlanta-fed-gdpnow",
+ "title": "The Atlanta Fed's GDPNow: what it estimates for this quarter, and how far to trust it",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "GDPNow's latest estimate of US growth for October–December 2026, what a nowcast is, how it is built and how accurate it has been.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>GDPNow</b>, 23 Dec 2026</span><span>Next release <b>4 Jan 2027</b></span><span>Source: Federal Reserve Bank of Atlanta</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Nowcast": "A running estimate of a figure for the current period, built from data already released, before the official figure is out.",
+  "Annual rate": "A quarter's growth scaled up to a year (seasonally adjusted annualised rate, SAAR), the way US GDP growth is reported.",
+  "Advance estimate": "The BEA's first official estimate of a quarter's GDP, about a month after the quarter ends; later estimates revise it."
+ },
+ "questions": [
+  "What does the Atlanta Fed GDPNow estimate say for this quarter?",
+  "How accurate is GDPNow?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What does the Atlanta Fed GDPNow estimate say for this quarter?",
+   "a": "0.8% at an annual rate for Oct–Dec 2026, updated 23 Dec 2026; next update 4 Jan 2027 (Atlanta Fed). Not an official forecast.",
+   "src": "From The Atlanta Fed's GDPNow › The latest estimate · FinLit"
+  },
+  {
+   "q": "How accurate is GDPNow?",
+   "a": "Root-mean-squared error 1.15 points, average absolute error 0.76 points against the BEA's advance estimate (Atlanta Fed).",
+   "src": "From The Atlanta Fed's GDPNow › How accurate it has been · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "GDPNow put US growth for October–December 2026 at 0.8% at an annual rate on 23 Dec 2026, against 4.3% in the quarter before (BEA).",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>GDPNow, Oct–Dec 2026</small><b>0.8%</b><span>Annual rate · 23 Dec 2026</span></div><div class=\"kd-tile\"><small>Last quarter, BEA</small><b>4.3%</b><span>Jul–Sep 2026 · third estimate</span></div><div class=\"kd-tile\"><small>Average miss</small><b>0.76 pts</b><span>Against BEA advance · Atlanta Fed</span></div><div class=\"kd-tile\"><small>Next update</small><b>4 Jan 2027</b><span>Atlanta Fed</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 36
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What GDPNow is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "GDPNow is a <span class=\"kd-term\">Nowcast</span><button type=\"button\" class=\"kd-i\" data-g=\"Nowcast\" aria-label=\"What is Nowcast?\">i</button>: a model that adds up GDP's parts from the month's data as they are released, the way the BEA builds GDP, with no judgment added.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th></th><th>GDPNow</th><th>BEA GDP</th></tr></thead><tbody><tr><td>Who</td><td>Federal Reserve Bank of Atlanta (a model)</td><td>US Bureau of Economic Analysis (official)</td></tr><tr><td>When</td><td>Updated several times a month during the quarter</td><td><span class=\"kd-term\">Advance estimate</span><button type=\"button\" class=\"kd-i\" data-g=\"Advance estimate\" aria-label=\"What is Advance estimate?\">i</button> about a month after the quarter, then revised</td></tr><tr><td>Status</td><td>Not an official Atlanta Fed forecast</td><td>The official figure</td></tr><tr><td>Units</td><td><span class=\"kd-term\">Annual rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Annual rate\" aria-label=\"What is Annual rate?\">i</button></td><td>Annual rate</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  },
+  {
+   "no": 3,
+   "key": "now",
+   "title": "The latest estimate",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "On 23 Dec 2026 GDPNow estimated 0.8% growth for the fourth quarter of 2026, well below the 4.3% the BEA measured for the third quarter.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Quarter</th><th>Figure</th><th>Source</th></tr></thead><tbody><tr><td>Oct–Dec 2026</td><td>0.8% (estimate, 23 Dec 2026)</td><td>Atlanta Fed GDPNow</td></tr><tr><td>Jul–Sep 2026</td><td>4.3% (third estimate, 23 Dec 2026)</td><td>BEA, via FinLit</td></tr><tr><td>Apr–Jun 2026</td><td>2.2%</td><td>BEA, via FinLit</td></tr></tbody></table></div><p>Sources: <a class=\"kd-lk2\" href=\"https://www.atlantafed.org/cqer/research/gdpnow\" target=\"_blank\" rel=\"noopener\">Federal Reserve Bank of Atlanta, GDPNow</a>; <a class=\"kd-lk2\" href=\"/learn/economy/us-economy-growth-jobs-and-housing\">FinLit: The US economy</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  },
+  {
+   "no": 4,
+   "key": "acc",
+   "title": "How accurate it has been",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The Atlanta Fed reports a root-mean-squared error of 1.15 points and an average absolute error of 0.76 points against the BEA's advance estimate.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>Percentage points</th></tr></thead><tbody><tr><td>Root-mean-squared error</td><td>1.15</td></tr><tr><td>Average absolute error</td><td>0.76</td></tr></tbody></table></div><p>A 0.8% estimate with a typical miss of about 0.8 points is consistent with an advance estimate anywhere from roughly zero to 1.6%; estimates early in a quarter move most.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 40
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read GDPNow as the data so far, not a prediction: it changes with each release, and the official figure can differ by a point or more.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>The update date</td><td>It moves after each data release</td></tr><tr><td>Annual rate</td><td>Divide by about four for the quarter-on-quarter change</td></tr><tr><td>Model, not forecast</td><td>The Atlanta Fed says it is not its official forecast</td></tr><tr><td>The BEA's figure</td><td>The official estimate settles it</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 42
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on GDPNow.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What does the Atlanta Fed GDPNow estimate say for this quarter?</summary><div><p>The Atlanta Fed's GDPNow estimate for this quarter, October–December 2026, is 0.8% US real GDP growth at an annual rate, as of 23 Dec 2026; its next update is on 4 Jan 2027. That compares with 4.3% in July–September, the BEA's third estimate. GDPNow is a model's running estimate from data already released, not an official forecast of the Atlanta Fed; its average miss against the BEA's first estimate has been 0.76 percentage points (Atlanta Fed).</p></div></details><details class=\"kd-dd\"><summary>How accurate is GDPNow?</summary><div><p>The Atlanta Fed puts its track record at a root-mean-squared error of 1.15 percentage points and an average absolute error of 0.76 points against the BEA's advance estimate of GDP growth. Estimates early in a quarter rest on little data and move most; they settle as the quarter's data come in.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 142
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The estimate and its track record are the Atlanta Fed's, updated 23 Dec 2026; the BEA's quarters are from FinLit's US economy doc.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.atlantafed.org/cqer/research/gdpnow\" target=\"_blank\" rel=\"noopener\">Federal Reserve Bank of Atlanta, GDPNow</a>: estimate for 2026:Q4 and forecast accuracy, updated 23 Dec 2026, next update 4 Jan 2027, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/us-economy-growth-jobs-and-housing\">FinLit: The US economy</a>: BEA GDP for Apr–Jun and Jul–Sep 2026 (third estimate, 23 Dec 2026)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  }
+ ]
+}
