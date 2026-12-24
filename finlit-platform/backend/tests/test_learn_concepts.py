@@ -143,7 +143,10 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "Use the rule of 72: how long does money take to double at 9%?": 2,
                 # B90's own FAQ answer first; B69 and B63 (the money needed for retirement, spending at 50) are worked on the same future-value
                 # arithmetic and take the next places after B90's EMI answer
-                "How much do I need to save each month to have ₹2 crore in 20 years?": 2}
+                "How much do I need to save each month to have ₹2 crore in 20 years?": 2,
+                # B91's own FAQ answer and its rules section first and second; other docs' pieces on SIP flows (B82, the capital-markets
+                # industry FAQ, D08) share "SIP", a rare word, and take the next places
+                "SIP or lump sum: which works better when markets are high?": 2}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
