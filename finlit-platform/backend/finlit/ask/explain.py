@@ -1,0 +1,211 @@
+"""The owner's ask (24 Dec 2026): FinLit AI explains, not only states a figure. With no model, a data answer's lines are composed into the
+agreed shape (B3's answershape house format, the cards' and the written answers' one shape):
+
+    <the direct answer: a held line, verbatim, its cite kept>
+
+    1. What it means
+    - <a held line written to explain it, verbatim; or a plain-words reading built only from the answer's own figures>
+
+    2. Context
+    - <the other held lines, verbatim>
+
+    3. What to watch
+    - <a held "what to watch next" line, verbatim>
+
+A part with nothing held behind it is one reason line ("No ..."), never padding; follow-ups go apart (done.followups), never in the text.
+
+Nothing is invented. Every held line is copied whole, cite and all (the on-topic guard, faq_answers and the graders read them as before). A
+sentence the composer writes itself carries only figures that a held line carries, with the same sign (figures_not_held), and no cause
+("because", "driven by") unless a held line gives it. Any miss, no line that answers (a header or a not-held line first), or a reply of
+not-held lines alone: the lines are left as they are. OWN-AI's conditions for the hook (24 Dec 2026): composed from no_model's lines,
+before the text is joined, behind ASK_EXPLAIN (off by default, so today's text is unchanged byte for byte)."""
+from __future__ import annotations
+
+import os
+import re
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from .figcheck import figures_in
+
+ENV = "ASK_EXPLAIN"
+HEADINGS = ("1. What it means", "2. Context", "3. What to watch")
+CONTEXT_MAX = 3
+WATCH_MAX = 2
+
+# a line that says what was not held or could not be read is never the answer (ladder._NOT_HELD_LINE, and the phrases every such line uses)
+_NOT_HELD = re.compile(r"\bnothing is guessed\b|\bcould not read\b|\bholds? no\b|\bdoes not hold\b|\bnot worked out\b", re.I)
+_CITE_HEAD = re.compile(r"\((?:FinLit Learn|FinLit)\s*:?\s*([^()]*)\)\s*\.?\s*$")
+_EXPLAINS = re.compile(r"›\s*(?:what (?:the |it |this |a |an )?[^›·]{0,60}\b(?:is|are|means?|measures?)|how to read[^›·]*)\s*·", re.I)
+_WATCH = re.compile(r"›\s*what to watch(?: next)?\s*·", re.I)
+_WRITTEN_FAQ = re.compile(r"^\*\*[^*]+\?\*\*")
+# words that give a reason: allowed in a sentence the composer writes only when a held line has the same word
+CAUSE = re.compile(r"\b(?:because|due to|driven by|owing to|thanks to|as a result|on the back of|led by)\b", re.I)
+# follow-ups never invite a judgement (the coordinator, 24 Dec 2026: "How is the Nifty 50 valued against its history?", never "expensive?")
+JUDGEMENT = re.compile(r"\b(?:expensive|cheap|overvalued|undervalued|good|bad|worth|should|safe|best|worst|buy|sell|hold)\b", re.I)
+
+
+def on() -> bool:
+    return (os.environ.get(ENV) or "off").strip().lower() in ("on", "1", "true", "yes")
+
+
+def _facts(lines: Sequence[str]) -> List[str]:
+    return [x for x in lines if isinstance(x, str) and x.startswith("- ")]
+
+
+def answer_line(lines: Sequence[str]) -> Optional[str]:
+    """The first fact line that answers (OWN-AI's rule): never a source or scope header ending in ":", never a line saying what was not held,
+    and one that carries a figure or is a Learn FAQ written for a question. None: no line answers. Pure: tested."""
+    for line in _facts(lines):
+        body = line[2:].strip()
+        if body.rstrip().endswith(":") or _NOT_HELD.search(body):
+            continue
+        if figures_in(body) or _WRITTEN_FAQ.match(body):
+            return line
+    return None
+
+
+def _key(f: Dict[str, Any]) -> Tuple[float, str]:
+    return (round(float(f.get("value") or 0.0), 6), str(f.get("unit") or ""))
+
+
+def _fall_word_before(text: str, fig: str) -> bool:
+    """A fall word just before the figure ("fell 0.4%", "down 2%"): the figure reads as negative."""
+    i = (text or "").find(fig)
+    return i > 0 and bool(re.search(r"\b(?:fell|down|lost|lower|declined|dropped|shrank|minus)\s*(?:by\s*)?$", text[max(0, i - 14):i], re.I))
+
+
+def _signed(text: str) -> List[Tuple[Tuple[float, str], bool]]:
+    """Each figure as (value, unit) and whether it reads as negative (a minus sign, or a fall word before it)."""
+    return [(_key(f), bool(f.get("negative")) or _fall_word_before(text, str(f.get("text") or ""))) for f in figures_in(text or "")]
+
+
+def figures_not_held(sentence: str, held: Sequence[str]) -> List[str]:
+    """The figures a sentence the composer wrote carries that no held line carries, or carries with the other sign (OWN-AI: a "rose" on
+    -0.4% must fail). Pure: tested."""
+    pool = {x for line in held for x in _signed(line)}
+    keys = {k for k, _ in pool}
+    bad = []
+    for f in figures_in(sentence or ""):
+        k, neg = _key(f), bool(f.get("negative")) or _fall_word_before(sentence, str(f.get("text") or ""))
+        if k not in keys or (k, neg) not in pool:
+            bad.append(str(f.get("text") or "").strip())
+    return bad
+
+
+def _sentences(text: str) -> List[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])", text or "") if s.strip()]
+
+
+# plain-words readings built only from the answer's own figures (the composer's templates; each passes figures_not_held)
+_CAGR = re.compile(r"compound annual growth \(CAGR\) of (?P<rate>[\d.]+%) a year over (?P<n>\d+) years.*?\(in all (?P<all>[\d.]+%)\)", re.I)
+_NET_SOLD = re.compile(r"\b(?:net sellers?|sold a net)\b", re.I)
+_NET_BOUGHT = re.compile(r"\b(?:net buyers?|bought a net)\b", re.I)
+
+
+def _meaning_of(answer: str, others: Sequence[str]) -> Tuple[List[str], Optional[str]]:
+    """The "what it means" points and, when none, the reason line. A held line written to explain the subject (its cite's section is "What
+    ... is", "How to read ...") is used verbatim; else a plain-words reading of the answer's own figures; else the reason."""
+    for line in others:
+        if _EXPLAINS.search(line):
+            return [line[2:].strip()], None
+    m = _CAGR.search(answer)
+    if m:
+        return [f"That is {m.group('all')} in all over {m.group('n')} years, about {m.group('rate')} compounded each year."], None
+    body = re.sub(r"^\*\*[^*]+\*\*\s*", "", answer[2:])
+    last = _sentences(body)
+    flow = next((s for s in reversed(last) if _NET_SOLD.search(s) or _NET_BOUGHT.search(s)), "")
+    if _NET_SOLD.search(flow):
+        return ["Over that period they sold more shares on the exchanges than they bought."], None
+    if _NET_BOUGHT.search(flow):
+        return ["Over that period they bought more shares on the exchanges than they sold."], None
+    return [], "No plain-words reading of this figure is held beside it."
+
+
+# follow-up questions FinLit answers with no model (pinned no-key tests: OWN-AI's rungs and the Learn FAQ set), keyed by what is asked
+FOLLOWUPS: Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...] = (
+    (re.compile(r"\b(?:fiis?|fpis?|foreign (?:portfolio )?investors?|diis?|flows?)\b", re.I),
+     ("How much did FIIs buy or sell this financial year?", "How much have DIIs bought this year?")),
+    (re.compile(r"\b(?:nifty|sensex|index|market (?:fall|correction))\b", re.I),
+     ("How far is the Nifty from its all-time high?", "How is the Nifty 50 valued against its history?")),
+    (re.compile(r"\b(?:neutral rate|repo|policy rate|central banks?|rbi|fed|ecb)\b", re.I),
+     ("Where is the RBI's repo rate now?", "When is the RBI's next policy meeting?")),
+)
+
+
+def followups_for(question: str) -> List[str]:
+    """Up to 3 follow-ups for the question's subject, never the question itself, never one inviting a judgement. Pure: tested."""
+    q = (question or "").strip().lower().rstrip("?")
+    out: List[str] = []
+    for rx, qs in FOLLOWUPS:
+        if rx.search(question or ""):
+            out += [x for x in qs if x.lower().rstrip("?") != q and not JUDGEMENT.search(x) and x not in out]
+    return out[:3]
+
+
+def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
+    composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
+    if not on():
+        return None
+    facts = _facts(lines)
+    answer = answer_line(lines)
+    if answer is None or all(_NOT_HELD.search(x) for x in facts):
+        return None
+    # the lines come in blocks (a header, then its points; a blank line between): the block holding the answer stays whole and in order, as
+    # the direct answer (a list's header and every point of it: "Who owns RELIANCE ...:" then each holder); the other blocks are the context
+    blocks: List[List[str]] = []
+    for x in lines:
+        if not str(x).strip():
+            if blocks and blocks[-1]:
+                blocks.append([])
+            continue
+        if not blocks:
+            blocks.append([])
+        blocks[-1].append(x)
+    blocks = [b for b in blocks if b]
+    block = next(b for b in blocks if any(y is answer for y in b))
+    first = next((y for y in block if y.startswith("- ")), "")
+    if first.rstrip().endswith(":"):
+        lead_block = block                             # a list under its header: the answer is the whole list, in order
+    else:                                              # independent pieces, each with its own cite (a Learn block): the answer alone leads
+        lead_block = [y for y in block[:block.index(answer)] if not y.startswith("- ")] + [answer]
+    rest = [y for b in blocks for y in b if not any(y is z for z in lead_block)]
+    others = [y for y in rest if y.startswith("- ")]
+    meaning, why_none = _meaning_of(answer, others)
+    taken = {y for y in others if y[2:].strip() in meaning}
+    watch_lines = [y for y in others if _WATCH.search(y) and y not in taken][:WATCH_MAX]
+    taken |= set(watch_lines)
+    context_lines = [y for y in rest if y not in taken]
+    # a block header left with no point of its own under it ("From FinLit Learn:") is dropped from the context
+    def orphan(k: int, y: str) -> bool:                # a header ending in ":" with no point after it is the only line ever left out
+        return not y.startswith("- ") and y.rstrip().endswith(":") and not any(z.startswith("- ") for z in context_lines[k + 1:k + 2])
+    context_lines = [y for k, y in enumerate(context_lines) if not orphan(k, y)]
+    held = list(lines)
+    held_text = "\n".join(held)
+    for s_ in meaning:
+        if s_ in held_text:
+            continue                                   # a held line, copied whole
+        if figures_not_held(s_, held):
+            return None
+        if CAUSE.search(s_) and not CAUSE.search(held_text):
+            return None
+    watch = [y[2:].strip() for y in watch_lines]
+    context = [y[2:].strip() for y in context_lines if y.startswith("- ")]
+    missing: Dict[str, str] = {}
+    if not meaning:
+        missing["meaning"] = why_none or "No plain-words reading of this figure is held beside it."
+    if not context:
+        missing["context"] = "No earlier period, peer or driver is held beside this figure."
+    if not watch:
+        missing["watch"] = "No dated event to watch is held for this."
+    out: List[str] = list(lead_block) + [""]
+    out += [HEADINGS[0]] + ([f"- {p}" for p in meaning] if meaning else [missing["meaning"]]) + [""]
+    out += [HEADINGS[1]] + (context_lines if context else [missing["context"]]) + [""]
+    out += [HEADINGS[2]] + (watch_lines if watch else [missing["watch"]])
+    # every held line is still in the text, word for word, "- " and all (no fact, note or source is ever dropped by the shape); only a
+    # header with nothing under it may go
+    kept = set(out)
+    if any(x.strip() and x not in kept and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
+        return None
+    return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
+            "followups": followups_for(question)}

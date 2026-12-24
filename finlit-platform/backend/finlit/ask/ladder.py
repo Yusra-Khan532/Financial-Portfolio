@@ -3510,7 +3510,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            text = "\n".join(head + lines).strip()
+            from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
+            shaped = explain.compose(question, lines)
+            text = "\n".join(head + (shaped["lines"] if shaped else lines)).strip()
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
@@ -3518,7 +3520,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             score = topic_score(question, text, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
-                        **({"onTopic": round(score, 3)} if score is not None else {})}
+                        **({"onTopic": round(score, 3)} if score is not None else {}),
+                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass

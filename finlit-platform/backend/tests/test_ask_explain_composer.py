@@ -1,0 +1,142 @@
+"""The owner's ask (24 Dec 2026): FinLit AI explains, not only states a figure. With no model, a data answer's lines are composed into the agreed
+shape (B3's answershape house format): the direct answer first (a held line, verbatim with its cite), then "1. What it means", "2. Context"
+and "3. What to watch", each from held lines or a reason line when nothing is held; follow-ups apart. Nothing is invented: every figure
+in a line the composer writes comes from a held line, with its sign; a line held is copied whole, cite and all; a reply whose lines say
+only what was not held is left as it is; and with ASK_EXPLAIN off (the default) the text is byte-identical to today."""
+import pytest
+
+from finlit.ask import explain, ladder
+
+CITE_FLOW = "(FinLit Learn: FPI and DII flows › Questions people ask › Did foreign investors buy or sell in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/fpi-and-dii-flows#faq)"
+FLOWS = ["From FinLit Learn:",
+         "- **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr on the exchanges. What about December? Net "
+         "sellers of ₹1,253 Cr in 1–11 Dec; DIIs bought ₹25,696 Cr. " + CITE_FLOW,
+         "- NSDL reports only the Utilities sector as a whole: FPIs sold a net ₹135 Cr from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 "
+         "fortnight and selling in 5. (FinLit Learn: Multi Utilities › Questions people ask › Are foreign investors buying the sector? · 24 Dec 2026, "
+         "finlitventures.com/learn/sectors/utilities/other-utilities/multi-utilities?view=full#faq)"]
+Q_FLOW = "How much did foreign investors (FIIs) buy or sell this month?"
+CAGR = ["- RELIANCE EPS: FY21 ₹23.62, FY26 ₹32.40; compound annual growth (CAGR) of 6.5% a year over 5 years, worked as (32.4 ÷ 23.62)^(1/5) − 1 "
+        "(in all 37.2%) (FinLit's financials, finlitventures.com/stocks/RELIANCE).",
+        "- Basis: FinLit's per-share figures, already on today's share count after every later bonus and split; they are never adjusted again."]
+Q_CAGR = "What is Reliance Industries' 5-year EPS CAGR from FY21 to FY26?"
+NEUTRAL = ["From FinLit Learn:",
+           "- **What is the neutral interest rate, and where do central banks think it is?** The neutral interest rate is the policy rate that "
+           "neither speeds up nor slows the economy once inflation is at target. Fed officials' median long-run rate is 3.4% (December 2026 "
+           "projections). (FinLit Learn: Central bank meetings and the neutral rate › Questions people ask › What is the neutral interest rate, "
+           "and where do central banks think it is? · 24 Dec 2026, finlitventures.com/learn/economy/central-bank-meetings-and-neutral-rate#faq)",
+           "- The neutral rate is the policy rate at which monetary policy neither pushes growth up nor holds it back once inflation is at target; "
+           "it is estimated by models, never observed. (FinLit Learn: Central bank meetings and the neutral rate › What the neutral rate is · 24 Dec "
+           "2026, finlitventures.com/learn/economy/central-bank-meetings-and-neutral-rate#what)",
+           "- The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan. (FinLit Learn: Central bank meetings and the neutral "
+           "rate › What to watch next · 24 Dec 2026, finlitventures.com/learn/economy/central-bank-meetings-and-neutral-rate#watch)"]
+Q_NEUTRAL = "What is the neutral interest rate, and where do central banks think it is?"
+
+
+@pytest.fixture
+def on(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+
+def sections(text):
+    return [x for x in text.splitlines() if x[:3] in ("1. ", "2. ", "3. ")]
+
+
+def test_off_by_default_nothing_changes(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    assert explain.compose(Q_FLOW, FLOWS) is None
+
+
+def test_the_shape_with_the_answer_first_and_every_held_line_kept(on):
+    got = explain.compose(Q_FLOW, FLOWS)
+    assert got is not None
+    text = "\n".join(got["lines"])
+    assert got["lines"][:2] == FLOWS[:2]                          # the direct answer: its block, verbatim, header, cite and all
+    assert sections(text) == ["1. What it means", "2. Context", "3. What to watch"]
+    assert FLOWS[2] in got["lines"]                               # every held fact line is still there, verbatim
+    assert "sold more" in text                                    # net sellers, read in plain words, with the held sign
+
+
+def test_a_cagr_line_reads_as_its_total_and_its_yearly_rate(on):
+    got = explain.compose(Q_CAGR, CAGR)
+    meaning = got["parts"]["meaning"][0]
+    assert "37.2%" in meaning and "6.5%" in meaning and "5 years" in meaning
+    assert explain.figures_not_held(meaning, CAGR) == []
+
+
+def test_a_held_explainer_and_a_held_watch_line_are_used_verbatim(on):
+    got = explain.compose(Q_NEUTRAL, NEUTRAL)
+    assert got["parts"]["meaning"] == [NEUTRAL[2][2:]]
+    assert got["parts"]["watch"] == [NEUTRAL[3][2:]]
+
+
+def test_a_part_with_nothing_held_is_one_reason_line(on):
+    got = explain.compose(Q_CAGR, CAGR)
+    assert got["parts"]["watch"] == [] and got["parts"]["missing"]["watch"].startswith(("No ", "Nothing ", "FinLit holds no"))
+
+
+def test_no_qualifying_answer_line_leaves_the_text_alone(on):
+    headers = ["- From FinLit's index prices (closes to 23 Dec 2026); they describe the latest levels:",
+               "- FinLit could not read the index and USD/INR series right now, so this is not worked out; nothing is guessed. Ask again in a few minutes."]
+    assert explain.compose("What is the Nifty at?", headers) is None
+
+
+def test_the_answer_line_skips_headers_and_not_held_lines(on):
+    lines = ["- From FinLit's index prices (closes to 23 Dec 2026); they describe the latest levels:",
+             "- Nifty 50: 25,526.00 on 23 Dec (+0.24% on the day) (FinLit's index prices, finlitventures.com/markets)."]
+    got = explain.compose("What is the Nifty at?", lines)
+    assert got["lines"][:2] == lines                             # the header and its point stay together, in order, as the answer
+    assert got["parts"]["lead"] == lines[1][2:]
+
+
+@pytest.mark.parametrize("sentence, held, bad", [
+    ("That is 37.2% in all over 5 years.", CAGR, []),
+    ("That is 38% in all over 5 years.", CAGR, ["38%"]),
+    ("Foreign investors sold ₹9,999 Cr.", FLOWS, ["₹9,999 Cr"]),
+])
+def test_the_figure_check(sentence, held, bad):
+    assert explain.figures_not_held(sentence, held) == bad
+
+
+def test_a_figure_check_miss_leaves_the_text_alone(on, monkeypatch):
+    monkeypatch.setattr(explain, "_meaning_of", lambda answer, others: (["Profit rose 99.9% in the year."], None))
+    assert explain.compose(Q_CAGR, CAGR) is None
+
+
+def test_no_cause_words_unless_held(on, monkeypatch):
+    monkeypatch.setattr(explain, "_meaning_of", lambda answer, others: (["They sold because of the rupee."], None))
+    assert explain.compose(Q_FLOW, FLOWS) is None
+
+
+def test_follow_ups_are_describe_only(on):
+    got = explain.compose(Q_FLOW, FLOWS)
+    for q in got["followups"]:
+        assert not explain.JUDGEMENT.search(q), q
+
+
+def test_the_sign_must_match_the_held_line():
+    held = ["- The Nifty 50 fell 0.4% on 23 Dec (FinLit's index prices, finlitventures.com/markets)."]
+    assert explain.figures_not_held("The Nifty fell 0.4% that day.", held) == []
+    assert explain.figures_not_held("The Nifty rose 0.4% that day.", held) == ["0.4%"]
+    assert explain.figures_not_held("The Nifty was down 0.4% that day.", held) == []
+
+
+def test_a_list_answer_keeps_its_header_and_every_point_in_order(on):
+    lines = ["- Who owns RELIANCE, from its shareholding filing for the quarter to Jun 2026 (FinLit's ownership records, finlitventures.com/stocks/RELIANCE#ownership); changes are against Jun 2025:",
+             "- Promoters: 50.48% of shares (+0.41 percentage points in a year).",
+             "- Foreign institutions: 17.20% of shares (-2.01 percentage points in a year).",
+             "", "- Price: ₹1,184 (-1.21% on the day), as of 2026-09-29 (FinLit's RELIANCE company page, finlitventures.com/stocks/RELIANCE)"]
+    got = explain.compose("Who owns Reliance?", lines)
+    assert got["lines"][:3] == lines[:3]
+    assert got["lines"].index(lines[4]) > got["lines"].index("2. Context")
+
+
+def test_a_note_or_source_line_in_a_block_is_never_dropped(on):
+    lines = ["- FinLit's shareholding screen of the NIFTY 50, Jun 2026 to Sep 2026:",
+             "- HDFCBANK Ltd (HDFCBANK): FII/FPI 41.83% → 39.40% (−2.43 pts)",
+             "Not applied: Mutual funds rose more than 1 pt (no fund holding is filed separately).",
+             "Source: Each company's quarterly shareholding filing.",
+             "", "From FinLit Learn:", "- The Nifty 50 is weighted by free-float market value (FinLit Learn: Nifty 50 › What it is · 24 Dec 2026, finlitventures.com/learn/indices/nifty-50#what)"]
+    got = explain.compose("Which Nifty 50 stocks saw FII ownership fall?", lines)
+    for x in lines:
+        if x.strip() and x != "From FinLit Learn:":
+            assert x in got["lines"], x
