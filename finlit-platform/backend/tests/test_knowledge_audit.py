@@ -241,6 +241,18 @@ def test_rules_in_force_and_announced_changes_are_required():
     assert errors_with(d, "changes")
 
 
+
+def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date():
+    """K190 (24 Dec 2026): a rule whose own start date was not read carries the consolidated text's date, marked so on the page."""
+    d = good()
+    d["rules"][0]["effective_basis"] = "consolidated"
+    assert not errors_with(d, "rules")
+    india = knowledge.to_pack(d)["sections"][5]["body_html"]
+    assert d["rules"][0]["effective"] + ": in force under the consolidated text of this date (start date not verified)" in india
+    d["rules"][0]["effective_basis"] = "guessed"
+    assert errors_with(d, "rules")
+
+
 def test_an_empty_announced_list_is_stated_on_the_page():
     d = good()
     d["announced_changes"] = []
@@ -257,10 +269,12 @@ def test_a_document_must_claim_every_bank_question_whose_home_it_is(monkeypatch)
     assert errors_with(d, "questions") == []
 
 
-def test_the_register_carries_the_290_primary_bank_questions_once_each():
+def test_the_register_carries_the_288_primary_bank_questions_once_each():
+    # 290 less DEA-06 and MFD-22, whose homes are the concept docs B93 and B91 on main, guarded by test_learn_concepts (coordinator,
+    # 24 Dec 2026): K092 links to B93 for application and allotment, K062 to B91 for SIP against lump sum
     homes = [b for r in knowledge.registry() for b in (r.get("bank_primary") or "").split()]
-    assert len(homes) == len(set(homes)) == 290
-    assert knowledge.primaries("K062") == ["MFD-21", "MFD-22", "PFT-02"] and knowledge.primaries("K084") == []
+    assert len(homes) == len(set(homes)) == 288 and not {"DEA-06", "MFD-22"} & set(homes)
+    assert knowledge.primaries("K062") == ["MFD-21", "PFT-02"] and knowledge.primaries("K084") == []
 
 
 def test_bank_ids_must_exist():
@@ -320,6 +334,7 @@ def test_kcalc_examples_match_hand_checked_values():
     assert kcalc.indian(12345678) == "1,23,45,678" and kcalc.indian(999) == "999"
     assert round(kcalc.dilution(900, 100), 2) == 0.1
     assert round(kcalc.ratio(54.64, 100), 4) == 0.5464 and kcalc.after_charge(50000, 0.01) == 49500
+    assert kcalc.charge_at(100000, 0.125) == 12500 and kcalc.less(25000, 3125) == 21875
 
 
 def test_kcalc_sip_conventions_match_the_closed_forms_and_the_calculators_default():
