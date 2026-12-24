@@ -269,6 +269,8 @@ KPI's definition in the registry:
 | IT - Software | employee cost, % of revenue (new) | 100 x employee benefits expense / revenue from operations |
 | Automobiles | material cost, % of revenue (new) | 100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations |
 | Capital Goods, Construction, Cement & Cement Products, Ferrous Metals, Non - Ferrous Metals | EBITDA margin (new, second batch) | 100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations |
+| Pharmaceuticals & Biotechnology | gross margin (new, third batch) | 100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / revenue from operations |
+| Pharmaceuticals & Biotechnology, Power, Telecom - Services | EBITDA margin (new, third batch) | as above |
 
 - **Missing lines:** every line the formula uses must be in the filing's column. A line printed as zero counts as zero, and the basis says
   so. A line not in the column gives a gap with its reason, never a nil: a guess would understate EBITDA for capital-heavy companies (the

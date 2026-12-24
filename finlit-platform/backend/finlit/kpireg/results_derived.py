@@ -3,12 +3,12 @@ company's own results filing, as RESULTS-READER's reader keeps them (filing_stat
 rupees, every column tied to the filing's own totals before it is kept; docs/finlit-ai/RESULTS-READER.md).
 
 Each KPI here is one formula over named lines of ONE filing's ONE column (a quarter):
-- gross margin (FMCG): 100 x (revenue from operations - cost of materials consumed - purchases of stock-in-trade - changes in inventories)
+- gross margin (FMCG; pharma, third batch): 100 x (revenue from operations - cost of materials consumed - purchases of stock-in-trade - changes in inventories)
   / revenue from operations;
 - employee cost share (IT): 100 x employee benefits expense / revenue from operations;
 - material cost share (Autos): 100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from
   operations;
-- EBITDA margin (capital goods, construction, cement, steel, non-ferrous metals; 24 Dec 2026): 100 x (revenue from operations - total
+- EBITDA margin (capital goods, construction, cement, steel, non-ferrous metals; pharma, power, telecom; 24 Dec 2026): 100 x (revenue from operations - total
   expenses + finance costs + depreciation and amortisation) / revenue from operations (other income and exceptional items left out).
 Rules (each tested, tests/test_kpi_registry_887_results_derived.py):
 - every line the formula uses must be in the filing's column: a line printed as zero counts as zero (the basis names it); a line not in the
@@ -81,6 +81,10 @@ FORMULAS: Dict[Tuple[str, str], Formula] = {(f.industry, f.kpi): f for f in (
     Formula("autos", "material_cost_pct", "share", (MATERIALS,), (PURCHASES, INVENTORIES), 5.0, 95.0,
             f"100 x ({_MAT_TEXT}) / revenue from operations"),
     *(_ebitda(k) for k in ("capgoods", "construction", "cement", "steel", "nonferrous")),
+    # the third batch (24 Dec 2026): pharma's gross margin, and the EBITDA margin for pharma, power and telecom
+    Formula("pharma", "gross_margin", "margin", (MATERIALS, PURCHASES, INVENTORIES), (), 0.0, 95.0,
+            f"100 x (revenue from operations - ({_MAT_TEXT})) / revenue from operations"),
+    *(_ebitda(k) for k in ("pharma", "power", "telecom")),
 )}
 KEYS = {k for k, _ in FORMULAS}
 _ROLE = {"current": 0, "comparative": 1}

@@ -145,6 +145,10 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("rnd_pct", "R&D spend, % of revenue", "%", "research and development expense as a % of revenue"),
         Measure("anda_filed", "ANDAs filed", "count", "abbreviated new drug applications filed (cumulative or in the period, as printed)"),
         Measure("anda_pending", "ANDAs pending approval", "count", "ANDAs pending approval with the US FDA"),
+        Measure("gross_margin", "Gross margin", "%",
+                "revenue from operations less the cost of materials, purchases of stock-in-trade and changes in inventories, as a % of revenue"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "autos": (
         Measure("vol_total", "Vehicles sold", "units", "total vehicles sold in the period"),
@@ -165,12 +169,16 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("plf", "Plant load factor", "%", "plant load factor (PLF) of the thermal fleet, or of the company's plants as printed"),
         Measure("generation_mu", "Electricity generated", "mu", "electricity generated in the period, in million units (MU) or billion units (BU)"),
         Measure("renewable_share", "Renewable share of capacity", "%", "renewable (solar, wind, hydro) capacity as a % of total capacity"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "telecom": (
         Measure("subscribers", "Subscribers", "count", "total subscribers or customers at the end of the period"),
         Measure("arpu", "ARPU", "rs", "average revenue per user (ARPU) per month, in rupees"),
         Measure("churn", "Monthly churn", "%", "monthly churn (customers leaving), as a %"),
         Measure("towers", "Towers", "count", "towers (sites) at the end of the period, for a tower company"),
+        Measure("ebitda_margin", "EBITDA margin", "%",
+                "revenue from operations less total expenses, with finance costs and depreciation added back, as a % of revenue"),
     ),
     "steel": (
         Measure("steel_sales", "Steel sales volume", "mt", "steel sold in the period (million tonnes)"),
