@@ -293,7 +293,25 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
                 and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
+        rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+# OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
+# the Emergency Services sector (112 and 108 ambulances): the open search ranked it first on "emergency" and the word gate kept it ("funded"
+# carries "fund"). The hand-read answers held the same pattern for TRD-21 (risk per trade: a minerals-trading report), BNK-16 (deposit
+# insurance: the Banks report), PFT-10 (term cover: Life Insurance) and PRT-10 (a portfolio's XIRR: Insurance). A question about the member's
+# own money (my, I, should I) that names no company, industry, sector or listed share is not answered by an industry report's pieces.
+_MY = re.compile(r"\b(?:my|mine|i|i'm|i've|me|myself)\b", re.I)
+_INDUSTRY_WORDS = re.compile(r"\b(?:compan(?:y|ies|y's)|industr\w*|sectors?|listed|stocks?|shares?|firms?|makers?|insurers|lenders|banks|"
+                             r"producers|manufacturers|players|peers)\b", re.I)
+
+
+def my_money(question: str) -> bool:
+    """A question about the member's own money (my, I, should I ...) that names no company, industry, sector or listed share. Pure: tested."""
+    q = question or ""
+    return bool(_MY.search(q)) and not _INDUSTRY_WORDS.search(q)
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
