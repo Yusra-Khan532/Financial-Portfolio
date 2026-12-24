@@ -786,7 +786,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
                   return <>{m.figureCheck && !m.ai.refusal && <AskFigureCheck check={m.figureCheck} onLeave={() => { if (!big) setOpen(false); }} />}
-                    {!m.ai.refusal && <AnswerWords text={m.content} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
+                    {!m.ai.refusal && <AnswerWords text={m.content} question={q} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
                     {m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}

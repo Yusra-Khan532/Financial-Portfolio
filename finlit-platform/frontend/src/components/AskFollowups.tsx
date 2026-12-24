@@ -26,8 +26,8 @@ export function AskFollowups({ qs, busy, onPick }: { qs: string[]; busy: boolean
   if (!qs.length) return null;
   const pick = (q: string) => { if (busy || chosen) return; setChosen(q); onPick(q); };
   return (
-    <div className="aif-fu" role="group" aria-label="You could ask next">
-      <p className="aif-fu-l" aria-hidden="true">You could ask next</p>
+    <div className="aif-fu" role="group" aria-label="To go deeper">
+      <p className="aif-fu-l" aria-hidden="true">To go deeper:</p>
       <ul>
         {qs.map((q) => (
           <li key={q}><button type="button" className="aif-fu-q" aria-pressed={chosen === q} disabled={busy || !!chosen} onClick={() => pick(q)}>{q}</button></li>

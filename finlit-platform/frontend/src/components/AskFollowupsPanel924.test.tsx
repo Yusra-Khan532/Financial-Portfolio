@@ -39,7 +39,7 @@ describe("follow-up chips under the latest answer", () => {
     ai.reply = CARD(FU);
     open();
     await type("Ask FinLit AI anything", "How fast did Infosys's revenue grow last quarter?");
-    expect(screen.getByRole("group", { name: "You could ask next" })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "To go deeper" })).toBeTruthy();
     // the sections of the shape are drawn as the answer's numbered sections
     expect(screen.getAllByText(/What it means/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/^\s*(?:2\.\s*)?Context\s*$/).length).toBeGreaterThan(0);
@@ -54,7 +54,7 @@ describe("follow-up chips under the latest answer", () => {
     ai.reply = CARD(["What is operating margin?", "How is operating margin worked out?"]);
     await type("Search the listed questions", "Explain the growth drivers of dairy products");
     expect(ai.carded).toHaveLength(2);
-    expect(screen.getAllByRole("group", { name: "You could ask next" })).toHaveLength(1);
+    expect(screen.getAllByRole("group", { name: "To go deeper" })).toHaveLength(1);
     expect(screen.queryByRole("button", { name: FU[0] })).toBeNull();
     expect(screen.getByRole("button", { name: "What is operating margin?" })).toBeTruthy();
   });
@@ -68,7 +68,7 @@ describe("follow-up chips under the latest answer", () => {
     ai.events = [{ type: "text", text: "Infosys's operating margin was 21.0% in Q2 FY27. [results filing]" }, { type: "done", disclaimer: "d", sources: [] }];
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: FU[0] })); });
     expect(ai.sent).toEqual(["How fast did Infosys's revenue grow last quarter?", FU[0]]);
-    expect(screen.queryByRole("group", { name: "You could ask next" })).toBeNull();          // the new answer brought none
+    expect(screen.queryByRole("group", { name: "To go deeper" })).toBeNull();          // the new answer brought none
   });
 
   it("a refusal never shows chips, and malformed follow-ups are dropped", async () => {
@@ -76,9 +76,9 @@ describe("follow-up chips under the latest answer", () => {
     ai.events = [{ type: "text", text: "I can't tell you to buy, sell or hold a share." }, { type: "done", disclaimer: "d", sources: [], refusal: true, followups: FU }];
     open();
     await type("Your question for FinLit AI", "Should I buy Infosys?");
-    expect(screen.queryByRole("group", { name: "You could ask next" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "To go deeper" })).toBeNull();
     ai.events = [{ type: "text", text: TEXT }, { type: "done", disclaimer: "d", sources: [], followups: ["no question mark", 7, null] }];
     await type("Your question for FinLit AI", "How fast did Infosys's revenue grow?");
-    expect(screen.queryByRole("group", { name: "You could ask next" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "To go deeper" })).toBeNull();
   });
 });

@@ -23,7 +23,7 @@ describe("follow-up chips (the qualitative answer shape, 24 Dec 2026)", () => {
   it("asks a question on tap, once", () => {
     const onPick = vi.fn();
     render(<AskFollowups qs={["How did margins change in Q2 FY27?", "How does it compare with TCS?"]} busy={false} onPick={onPick} />);
-    expect(screen.getByRole("group", { name: "You could ask next" })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "To go deeper" })).toBeTruthy();
     const b = screen.getByRole("button", { name: "How does it compare with TCS?" });
     fireEvent.click(b);
     expect(onPick).toHaveBeenCalledWith("How does it compare with TCS?");
