@@ -520,7 +520,8 @@ async def section_card(conn: Any, key: str, doc: Doc, levels: Sequence[str]) -> 
     if not pieces:
         return None
     c = cite(doc, s["title"], "", s["as_of"])
-    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
+    # the section's lead as a reader sees it: it is stored as the page writes it ("P&amp;K subsidies"), the pieces as read (chunker, "v6")
+    lead = _plain(s["answer_line"] or "") or sentences(pieces[0]["text"], 1)
     if not lead:
         return None
     lines = [f"{s['title']}: {doc.name} (FinLit Learn, {'Full report' if s['view'] == 'full' else 'Quick view'})", f"{lead} [{c}]"]
