@@ -160,6 +160,8 @@ def eyebrow(d: Dict[str, Any], view: str) -> str:
         return "Indices"
     if d["family"] == "D":
         return "Tool guide" + (f" · {d['group']}" if d.get("group") else "")
+    if d["family"] == "K":
+        return "Knowledge Centre" + (f" · {d['group']}" if d.get("group") else "")
     return "Economy · " + GROUP_OF.get(d["doc_id"], "Indian economy")
 
 
