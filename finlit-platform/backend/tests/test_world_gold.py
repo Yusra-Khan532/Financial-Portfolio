@@ -164,7 +164,7 @@ def test_a_label_is_checked_before_it_is_saved():
 def test_the_world_gold_job_is_declared_in_full():
     job = next(j for j in build_jobs({}) if j.name == "world-gold")
     assert job.args == ("refresh-world-gold", "--max-minutes", "2") and job.cls == "light" and job.daily_at == (21, 40)
-    assert job.max_runtime_min == 5 and job.weight_mb == 120 and job.sla.kind == "hours" and job.sla.hours == 30 and job.gate is None
+    assert job.max_runtime_min == 5 and job.weight_mb == 190 and job.sla.kind == "hours" and job.sla.hours == 30 and job.gate is None   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert not (3 * 60 + 30 <= 21 * 60 + 40 < 7 * 60 + 30)            # outside the sector job's morning hours
     assert LIMIT_POLICY["world-gold"].startswith("deadline:")
     assert "| world-gold (`refresh-world-gold --max-minutes 2`, task #637) |" in (DOCS / "JOBS.md").read_text()

@@ -68,7 +68,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 | redirect |
 | 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 | deep |
-| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
+| 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | redirect |
 | 66 | even | `A-I-healthcare--healthcare-services` | Healthcare Services | industry | 92 | 8,53,950 | deep |
 | 67 | odd | `A-I-metals-mining--ferrous-metals` | Ferrous Metals | industry | 36 | 8,46,121 | deep |
 | 68 | even | `A-I-realty--realty` | Realty | industry | 197 | 8,34,175 | deep |
@@ -250,7 +250,7 @@ deep report for one of them also gives the doc its Full report.
 | 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 | deep |
 | 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 | deep |
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 | deep |
-| 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
+| 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 | deep |
 | 236 | auto | `A-B-consumer-services--retailing--pharmacy-retail` | Pharmacy Retail | sub | 3 | 15,258 | deep |
 | 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 | deep |
 | 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 | deep |

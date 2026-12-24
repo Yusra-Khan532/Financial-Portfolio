@@ -80,3 +80,22 @@ def test_not_kept_grows_linearly_on_a_long_question_that_never_matches():
     for unit in ("analysts ", "cement ", "unicorns ", "freight "[:-1] + "x "):
         small, big = took(unit * 1500), took(unit * 6000)
         assert big < 0.02 or big < 10 * max(small, 1e-4), (unit, small, big)
+
+
+def test_a_learn_faq_written_for_the_question_is_never_told_not_kept():
+    # AI-CONTENT (23 Dec 2026, h2h ECO-03): the GDPNow concept doc's FAQ answers the question word for word, so the NOT_KEPT line is not said above it
+    q = "What does the Atlanta Fed GDPNow estimate say for this quarter?"
+    faq = ("- The Atlanta Fed's GDPNow estimate for this quarter, October–December 2026, is 0.8% ... (FinLit Learn: The Atlanta Fed's GDPNow › "
+           "Questions people ask › What does the Atlanta Fed GDPNow estimate say for this quarter? · 23 Dec 2026, finlitventures.com/learn/economy/atlanta-fed-gdpnow#faq)")
+    other = ("- GDPNow is a nowcast ... (FinLit Learn: The Atlanta Fed's GDPNow › Questions people ask › How accurate is GDPNow? · 23 Dec 2026, "
+             "finlitventures.com/learn/economy/atlanta-fed-gdpnow#faq)")
+    assert ladder.faq_answers(q, ["From FinLit Learn:", faq])
+    assert ladder.faq_answers(q.lower().rstrip("?"), [faq])                     # case and the question mark aside
+    assert not ladder.faq_answers(q, ["From FinLit Learn:", other])             # another question's FAQ is not this one's answer
+    assert not ladder.faq_answers(q, []) and not ladder.faq_answers("", [faq])
+    assert ladder.not_kept(q)                                                   # the line itself stays for the honest reply
+    # B7's review (23 Dec 2026): a question with brackets is matched up to the cite's " · <date>", not cut at the "("
+    qb = "What is the GDPNow (Atlanta Fed) estimate?"
+    fb = ("- GDPNow is 0.8% ... (FinLit Learn: The Atlanta Fed's GDPNow › Questions people ask › What is the GDPNow (Atlanta Fed) estimate? · 23 Dec 2026, "
+          "finlitventures.com/learn/economy/atlanta-fed-gdpnow#faq)")
+    assert ladder.faq_answers(qb, [fb]) and not ladder.faq_answers("What is the GDPNow estimate?", [fb])

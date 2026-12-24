@@ -23,6 +23,19 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B88": {"PRT-10": "What is my portfolio's XIRR, given these dated cash flows?"},
+    "B87": {"CUR-03": "How has the rupee done against the dollar, euro and yuan over 10 years?"},
+    "B86": {"NEW-10": "What did SEBI change at its latest board meeting?"},
+    "B85": {"M6-21": "Which industries are most cyclical, and how did their profits behave in the last downturn?"},
+    "B84": {"NEW-16": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?"},
+    "B83": {"ECO-03": "What does the Atlanta Fed GDPNow estimate say for this quarter?"},
+    "B82": {"PFT-17": "Old or new tax regime: which is better for my salary and deductions?"},
+    "B81": {"FIS-10": "Why do credit rating agencies care about a country's fiscal deficit?"},
+    "B80": {"CMD-03": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?"},
+    "B79": {"ETF-03": "What are smart-beta or factor ETFs (momentum, low volatility, quality)?"},
+    "B78": {"EDU-10": "What is the DuPont breakdown of ROE?"},
+    "B77": {"EDU-03": "What is market capitalisation, and how is it different from enterprise value?"},
+    "B76": {"EDU-17": "How much do I need to earn after a 50% loss to get back to where I started?"},
     "B75": {"CUR-17": "What is purchasing power parity, and does it predict exchange rates?"},
     "B74": {"CTY-US-03": "What are the Magnificent Seven, and how much of the index's return came from them?"},
     "B73": {"CTY-EU-02": "Why are European stocks cheaper than US stocks?"},
@@ -43,7 +56,8 @@ ASKED = {
     "B58": {"PRT-03": "How much international exposure should an Indian investor have, and why?",
             "ETF-10": "Which ETFs give exposure to the Nasdaq 100 from India?"},
     "B42": {"CBK-03": "When is the next RBI MPC, FOMC and ECB meeting?",
-            "CBK-10": "What is the neutral interest rate, and where do central banks think it is?"},
+            "CBK-10": "What is the neutral interest rate, and where do central banks think it is?",
+            "FIS-17": "How does fiscal policy affect inflation and interest rates?"},
     "B43": {"BND-10": "What are state development loans, and why do they yield more than G-secs?",
             "BND-17": "How can I buy government bonds through RBI Retail Direct?"},
     "B44": {"REG-03": "What are the insider trading rules, including the trading window?"},
@@ -98,8 +112,17 @@ NEXT_RELEASE = {
     "B73": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
     "B74": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
     "B75": date(2027, 7, 31),    # World Bank WDI update (PPP and exchange-rate series)
+    "B77": date(2027, 2, 15),    # Q3 FY27 results
+    "B78": date(2027, 6, 30),    # FY27 annual results
+    "B80": date(2027, 1, 12),    # EIA Short-Term Energy Outlook
+    "B81": date(2027, 2, 1),    # Union Budget 2027-28
+    "B82": date(2027, 2, 1),    # Union Budget 2027-28
+    "B83": date(2027, 1, 4),    # GDPNow update
+    "B85": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
+    "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
@@ -108,7 +131,9 @@ GRACE = timedelta(days=14)
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
-                "What happens to global markets if the yen carry trade unwinds?": 3}
+                "What happens to global markets if the yen carry trade unwinds?": 3,
+                # B42's own FAQ answer first and second; B81 (fiscal deficits and ratings) shares "fiscal", a rare word, and takes two places
+                "How does fiscal policy affect inflation and interest rates?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],

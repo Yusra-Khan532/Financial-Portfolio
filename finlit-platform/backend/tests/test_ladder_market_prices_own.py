@@ -22,6 +22,7 @@ from test_world_screen import NOW, _clean
     ("What drives the gold-silver ratio, and where is it now?", ["gold", "silver"], "ratio", True),
     ("What is the price of Bitcoin now, and why did it move?", ["btc"], "level", True),
     ("Where is the US VIX now?", ["usvix"], "level", False),
+    ("What is the US 10-year Treasury yield, and why has it moved this week?", ["us10y"], "level", True),     # BND-02: the week's move
 ])
 def test_where_one_world_market_stands_now_reads_the_market_screen(q, keys, kind, why):
     assert ladder.market_ask(q) == {"keys": keys, "kind": kind, "why": why}
@@ -102,3 +103,11 @@ async def test_a_member_asking_indias_10_year_yield_today_gets_the_screens_ccil_
         async with st.pool.acquire() as conn:
             await _clean(conn)
         await screen_api.forget(st)
+
+
+def test_the_weeks_move_of_a_yield_is_in_points_and_its_cause_is_not_held():
+    """BND-02 (train 25): "this week" reads the screen like "now"; the 1-week move answers how it moved, the cause is said as not held."""
+    data = {"tiles": [tile("us10y", "US 10-year Treasury", 4.21, "%", source="US Treasury", d1=0.02, w1=-0.11, m1=0.18)]}
+    got = ladder.market_lines(ladder.market_ask("What is the US 10-year Treasury yield, and why has it moved this week?"), data)
+    assert "1 week -0.11 percentage points" in got[1] and got[1].startswith("- US 10-year Treasury: 4.21%"), got
+    assert got[-1].startswith("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes")

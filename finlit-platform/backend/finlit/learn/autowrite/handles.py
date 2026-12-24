@@ -42,6 +42,7 @@ FREEZE = re.compile(r"\b(?:highest|lowest|cheapest|dearest|most expensive|least 
 COMPARE = re.compile(r"\b(highest|lowest|largest|smallest|biggest|most|least|fastest|slowest|cheapest|dearest|only|second|third|top|bottom|"
                      r"below (?:their |its )?book|above (?:their |its )?book|more than|less than|half|twice|double|range|runs from|led by|"
                      r"in order|ahead of|behind|premium|discount)\b", re.I)
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"      # as scripts/deep_report_audit.py's MONTH
 # STANDARD.md "Valuation in context" and the working rules: describe, never advise (checks.CALLS covers the calls themselves)
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
                    r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?|"
@@ -218,7 +219,9 @@ class Registry:
             pre, body = "−₹", body[1:]
         live = None
         if mark:
-            key = f"{mark}:{dec}{'g' if unit == 'cr' else ''}"
+            # a count is a whole number: its live key has no decimals (a:companies:0 writes "3"; a:companies:1 wrote "3.0", which never matched
+            # the printed "3", so every count lost its live mark and stood bare in the report, #862 / #834, 24 Dec 2026)
+            key = f"{mark}:{0 if unit == 'count' else dec}{'g' if unit == 'cr' else ''}"
             try:
                 now = figures.text_for(key, self.figs)
             except (ValueError, KeyError, TypeError):
@@ -483,8 +486,27 @@ class Registry:
             s = "".join(parts)
             if froze and self.day not in html.unescape(re.sub(r"<[^>]+>", "", s)):
                 s = re.sub(r"([.!?]?)(\s*)$", f" (prices of {self.day})" + r"\1\2", s, count=1)
+            elif self.bare_group_count(s):
+                s = re.sub(r"([.!?]?)(\s*)$", f" (FinLit's data of {self.day})" + r"\1\2", s, count=1)
             out.append(s)
         return "".join(out).strip()
+
+    def bare_group_count(self, sentence_html: str) -> bool:
+        """True when a written sentence prints the group's own count of listed companies (followed by "companies" or the group's noun) neither
+        as its live mark nor dated: the count moves when a listing stops trading, so the sentence is dated instead (task #834's rule, the
+        audit's bare_counts, which A3-odd makes an error; #862, 24 Dec 2026). A count of a part that happens to equal the group's is dated too:
+        the reader cannot tell them apart."""
+        g = self.handles.get("g.companies")
+        if not g or not g.value:
+            return False
+        plain = html.unescape(re.sub(r'<span class="lv" data-lv="(?!d")[^"]+">[^<]*</span>', "LIVE", sentence_html))
+        plain = re.sub(r"<[^>]+>", "", plain)
+        n = int(g.value)
+        if not re.search(r"(?<![\d,.₹])(?:" + re.escape(f"{n:,}") + "|" + re.escape(str(n)) + r")(?![\d,.])(?!\s+of\b)\s+(?:listed\s+)?"
+                         r"(?:[a-z&-]+\s+){0,3}?(?:compan(?:y|ies)|banks?|lenders?|makers?|insurers?|exchanges?)\b"
+                         r"(?!\s+(?:worth|with|that|whose|in\s+the\s+quarter))", plain, re.I):
+            return False
+        return not re.search(r"\b(?:data|prices|figures) of\b|\bon \d{1,2} " + _MONTH + r"\b|\b\d{1,2} " + _MONTH + r" \d{4}\b", plain, re.I)
 
     def render(self, prose: str, split: bool = True) -> str:
         """Prose (paragraphs split by a blank line) as HTML paragraphs. A paragraph longer than PARA_WORDS is split again at its sentence

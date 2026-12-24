@@ -58,3 +58,33 @@ def test_ci_shard_0_verifies_every_kept_answer_on_every_run():
     wf = yaml.safe_load((Path(__file__).resolve().parents[3] / ".github" / "workflows" / "platform-ci.yml").read_text())
     steps = [s for job in wf["jobs"].values() for s in job.get("steps", []) if s.get("name") == "Backend tests (this shard's files)"]
     assert steps and steps[0]["env"]["LEARN_MEMO_VERIFY"] == "${{ matrix.shard == 0 && 'all' || '' }}"
+
+
+_DOC = {"doc_id": "T1", "title": "Test doc", "sections": [
+    {"key": "s1", "title": "One", "access": "free", "lead": "Revenue grew 12% in FY26.",
+     "body_html": '<p>Revenue grew 12%; see <a href="https://www.example.com/r">the filing</a>.</p><table><tr><td>FY26</td><td>12%</td></tr></table>'},
+    {"key": "s2", "title": "Two", "access": "paid", "lead": "Margins held at 18%.", "body_html": "<p>Margins held at 18% across the year.</p>"}]}
+
+
+def test_chunks_and_run_doc_are_kept_too_and_give_the_functions_answers():
+    assert isinstance(chunker.chunks, Memo) and isinstance(checks.run_doc, Memo)
+    for _ in range(2):                                                                      # the fresh answer, then the kept one
+        assert chunker.chunks(_DOC, "2026-12-23T10:00:00") == chunker.chunks.original(_DOC, "2026-12-23T10:00:00")
+        assert checks.run_doc(_DOC) == checks.run_doc.original(_DOC)
+
+
+def test_kept_chunks_carry_each_call_s_own_date():
+    a = chunker.chunks(_DOC, "2026-12-23T10:00:00")
+    b = chunker.chunks(_DOC, "2026-12-24T09:30:00")
+    assert {c["as_of"] for c in a} == {"2026-12-23T10:00:00"} and {c["as_of"] for c in b} == {"2026-12-24T09:30:00"}
+    assert [dict(c, as_of=None) for c in a] == [dict(c, as_of=None) for c in b]
+
+
+def test_a_check_a_test_swaps_gives_run_doc_a_fresh_answer(monkeypatch):
+    before = checks.run_doc(_DOC)
+    extra = checks.Issue("error", "T1", "swapped in by a test", "test_rule")
+    monkeypatch.setattr(checks, "check_links", lambda where, html, company_domains=(): [extra])
+    after = checks.run_doc(_DOC)
+    assert sum(i.rule == "test_rule" for i in after) == 2 and not any(i.rule == "test_rule" for i in before)
+    monkeypatch.undo()
+    assert checks.run_doc(_DOC) == before

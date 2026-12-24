@@ -37,11 +37,11 @@ ECON_GROUPS = [
     ("Growth and activity", ["B07", "B08", "B09", "B10", "B11", "B35"]),
     ("Spending and demand", ["B19", "B21", "B22", "B20", "B23", "B64"]),
     ("Money flows", ["B24", "B25", "B41", "B31", "B32"]),
-    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51", "B65", "B66"]),
-    ("Government", ["B18", "B17", "B36", "B37", "B38"]), ("Banks and jobs", ["B15", "B16", "B49"]),
-    ("World", ["B28", "B53", "B54", "B55", "B56", "B57", "B26", "B40", "B39", "B27", "B50", "B73", "B74", "B75"]),
-    ("Whole market", ["B01", "B02", "B29", "B30", "B34", "B59", "B61", "B67", "B68", "B70", "B72"]),
-    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52", "B58", "B60", "B62", "B71"]),
+    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51", "B65", "B66", "B87"]),
+    ("Government", ["B18", "B17", "B36", "B37", "B38", "B81"]), ("Banks and jobs", ["B15", "B16", "B49"]),
+    ("World", ["B28", "B53", "B54", "B55", "B56", "B57", "B26", "B40", "B39", "B27", "B50", "B73", "B74", "B75", "B80", "B83"]),
+    ("Whole market", ["B01", "B02", "B29", "B30", "B34", "B59", "B61", "B67", "B68", "B70", "B72", "B76", "B77", "B78", "B79", "B85", "B88"]),
+    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52", "B58", "B60", "B62", "B71", "B82", "B84", "B86"]),
 ]
 GROUP_OF = {d: g for g, ids in ECON_GROUPS for d in ids}
 
