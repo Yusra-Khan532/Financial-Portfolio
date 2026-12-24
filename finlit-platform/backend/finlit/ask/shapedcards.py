@@ -314,3 +314,23 @@ def holders_parts(name: str, sym: str, own: Dict[str, Any], lines: List[str], qu
     return A.Parts(lead=f"{name} ({sym}): what institutions hold, from its shareholding pattern for {as_of}. {src}",
                    lead_points=[x[2:] if x.startswith("- ") else x for x in inst], meaning=meaning, context=context[:3], missing=missing,
                    followups=[f"How did {name}'s FII holding change over the last four quarters?", f"What is the DII holding in {name}?"])
+
+
+# ------------------------------------------------------------------------------------------------ one company's KPI (the KPI registry)
+def kpi_parts(name: str, label: str, cells: List[Dict[str, Any]], definition: str, cite: Any) -> Optional[A.Parts]:
+    """One company's one KPI as Parts: the newest filed value leads with its document and page; "What it means" says what the KPI measures
+    (the registry's own definition) and whether the newest value is above or below the quarter filed before it (the same KPI, the same
+    company: the only comparison the registry allows); Context is the earlier filed quarters; the follow-ups ask for the quarters and the
+    company's P/E."""
+    if not cells or not definition:
+        return None
+    newest = cells[0]
+    lead = f"{name}'s {label} was {newest['valueText']} in {newest['quarter']}. [{cite(newest)}]"
+    meaning = [f"{label} measures this: {' '.join(definition.split())}"]
+    if len(cells) > 1 and isinstance(newest.get("value"), (int, float)) and isinstance(cells[1].get("value"), (int, float)):
+        a, b = float(newest["value"]), float(cells[1]["value"])
+        way = "higher than" if a > b else ("lower than" if a < b else "the same as")
+        meaning.append(f"The {newest['quarter']} figure is {way} the {cells[1]['quarter']} figure ({cells[1]['valueText']}).")
+    context = [f"{label}, {c['quarter']}: {c['valueText']} [{cite(c)}]" for c in cells[1:4]]
+    return A.Parts(lead=lead, meaning=meaning, context=context, missing={} if context else {"context": "No earlier filed quarter is held for this KPI."},
+                   followups=[f"What was {name}'s {label} in each of the last four quarters?", f"What is {name}'s P/E?"])

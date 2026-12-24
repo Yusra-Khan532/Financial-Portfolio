@@ -243,8 +243,15 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
             lines.append(f"- What it measures: {d} [FinLit KPI registry: {label}]")
     if not any_filed:
         lines[0] = f"{name} ({sym}), {block.get('industry')}: what the company's filings hold for what was asked (FinLit KPI registry):"
-    return {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
-            "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
+    out = {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
+           "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: one KPI with filed values
+    if answershape.enabled() and len(kpis) == 1 and _filed(row, kpis[0]):
+        k = kpis[0]
+        cells = _filed(row, k)
+        lab = (defs.get(k) or {}).get("name") or cells[0].get("label") or k
+        out = shapedcards.shaped(out, shapedcards.kpi_parts(name, lab, cells[:MOST], (defs.get(k) or {}).get("definition") or "", cite))
+    return out
 
 
 async def with_kpi(conn: Any, question: str, syms: Sequence[str], names: List[Tuple[str, str, bool]]) -> List[str]:

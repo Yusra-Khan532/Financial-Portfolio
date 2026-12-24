@@ -190,3 +190,23 @@ async def test_on_a_named_companys_holders_explain(on, monkeypatch):
     assert c["parts"]["context"][0].startswith("Mutual funds are part of the domestic institutions")
     assert all(PG.asks_holders(q) for q in c["followups"])
     assert not any(w in c["text"].lower() for w in ("buying", "selling", "bullish", "bearish", "confidence"))     # describes shares owned, never why
+
+
+def test_on_one_companys_kpi_explains(on):
+    from finlit.ask import kpicards as KC
+    from test_kpi_cards_868 import _block, _cell
+    cells = [_cell("Q2 FY27", 34.1, "34.1%", quote="CASA ratio 34.1%"), _cell("Q1 FY27", 35.0, "35.0%", filed="2026-07-19", page=11),
+             _cell("Q3 FY26", 36.2, "36.2%", filed="2026-01-17", page=10)]
+    c = KC.card(_block(cells), ["casa"])
+    _explains(c, "What is ZZ A Bank's CASA ratio?")
+    assert c["text"].split("\n")[0] == "ZZ A Bank's CASA ratio was 34.1% in Q2 FY27. [Investor presentation, filed 18 Oct 2026, p.12]"
+    assert c["parts"]["meaning"][0].startswith("CASA ratio measures this: Current and savings account deposits")
+    assert c["parts"]["meaning"][1] == "The Q2 FY27 figure is lower than the Q1 FY27 figure (35.0%)."
+    assert c["parts"]["context"][0] == "CASA ratio, Q1 FY27: 35.0% [Investor presentation, filed 19 Jul 2026, p.11]"
+    assert KC.asks_kpi(c["followups"][0])
+
+
+def test_off_the_kpi_card_is_as_before(off):
+    from finlit.ask import kpicards as KC
+    from test_kpi_cards_868 import _block, _cell
+    assert "followups" not in KC.card(_block([_cell("Q2 FY27", 34.1, "34.1%")]), ["casa"])
