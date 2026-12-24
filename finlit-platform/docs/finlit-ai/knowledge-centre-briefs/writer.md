@@ -72,3 +72,9 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
 - Re-read every announced change's direction (raise vs cut, more vs fewer) against the release itself before writing it.
 - A statistics page that prints no release date but prints "data as on <date>" is dated by that printed date, and its source "section"
   says "data as on <date>, as printed; no release date printed". Prefer a printed release date when one exists (e.g. AMFI's monthly note).
+- Every FAQ answers its question in the document's own words. An FAQ that only points to another page takes search places from the page that
+  holds the answer, and CI's retrieval guards fail it (K062, 24 Dec 2026).
+- A term whose home is another K document (the one-home rule, KNOWLEDGE-CENTRE.md 8d) is mentioned and linked, never defined in the glossary or
+  the FAQ glossary list. K039's "Exit load" entry outranked the established answer for MFD-17, whose home is K067.
+- Before the pull request, the coordinator runs the retrieval guards with the document in place: tests/test_learn_concepts.py,
+  test_learn_pieces_gold_873.py, test_launch_nokey_own.py, test_ladder_*_own.py, test_own_reports_868.py, test_kpis_763.py and the Learn suites.
