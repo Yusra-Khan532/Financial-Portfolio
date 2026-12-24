@@ -45,3 +45,7 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
   run them last, on their own (KC-2, 24 Dec 2026).
 - tests/test_learn_pieces_gold_873.py is a second retrieval guard: it asks bank questions such as MFD-17 ("Is there an exit load, and when
   does it end?") and wants a named page in the first places. Run it with your document in place as well as test_learn_concepts.
+- Run tests/test_learn_760_pieces.py with every document in place (about a minute) besides the two retrieval guards: it fails a piece of
+  more than 480 words (a long paragraph between two headings). Split the text under a sub-heading; never change the test (KC-1, 24 Dec 2026).
+- For every SEBI or court order a document tells, the checker looks for what followed (appeal, settlement, later order) on SEBI's own pages
+  and the court's site: K084's Trafiksol case had left out the tribunal's dismissal of the appeal and the lead manager's settlement (KC-3).
