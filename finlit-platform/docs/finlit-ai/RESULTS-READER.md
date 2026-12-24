@@ -290,9 +290,11 @@ A company on the SME platform files its results half-yearly (SEBI LODR Reg 33). 
 the same half year a year ago and the year (with the March half: the year and the year before), and its head says "half year". C2 found the
 reader read none of them (Rajesh Power, 544291). `pl.half_columns` reads that shape when the quarterly shape is not there. The columns are
 `H1` (six months to 30 September), `H2` (six months to 31 March) and `FY`, with every tie of the quarterly reader. None is `Q`, so the store,
-the proof and the XBRL check, which take quarters only, are unchanged, and quarterly reading is untouched (it is tried first). Storing
-half-years (a statement of their own in filing_statement_rows, a migration) and the reader version bump that re-reads filings come with that
-step. The fixtures `abc_sme_h1fy27` and `abc_sme_h2fy26` are SYNTHETIC. The real layout is confirmed on Rajesh Power's own published H1 FY27
+the proof and the XBRL check, which take quarters only, are unchanged, and quarterly reading is untouched (it is tried first). Half-years are stored
+(24 Dec 2026, migration 342) as statement `pl_halfyear`, only from a half-year table (the first column a half year; a quarterly filing's
+six-month column is never stored as one), each ending 30 September or 31 March (a check in the table). The quarterly path reads
+`pl_quarterly` only, so a half year never fills a quarter. The reader version moved to `results-pl-2`, so the job reads every kept filing
+again, 10 at a time (an unchanged row is not written again). Serving half-years on the site is a later step. The fixtures `abc_sme_h1fy27` and `abc_sme_h2fy26` are SYNTHETIC. The real layout is confirmed on Rajesh Power's own published H1 FY27
 results (`rajeshpower_h1fy27_stand_LAYOUT_FIXTURE.json`, the standalone table only, fetched once with the coordinator's leave on 23 Dec 2026,
 robots.txt allowing it; the PDF is not kept). It is a scan with a text layer, as pypdf gives it, and needed three things, all on the
 half-year path only: a head whose months carry some days inline and take the others from the line below (`mixed_month_dates`), the
