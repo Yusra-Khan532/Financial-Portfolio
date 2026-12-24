@@ -24,11 +24,13 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 NSE_FILE = HERE.parent / "data" / "nse_classification.json"
 EXPECTED = {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
-RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "search"}
+RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "search", "knowledge"}
 
 # Task #640 Phase 1 published 15 economy docs and a 10-sub-industry pilot; since task #723 every doc the pack has written is published.
 # Concept docs (data/concept_docs.csv, pack.CONCEPTS): economy docs B42 onwards written in the repo for what FinLit AI is asked and the pack holds.
-EXPECTED_FAMILIES = {"A": 290, "B": 88, "C": 7, "D": 45}
+# Family K (docs/finlit-ai/KNOWLEDGE-CENTRE.md): the Knowledge Centre documents K001-K186 at /learn/knowledge/<category>/<slug>, listed in
+# data/knowledge_docs.csv; published (phase 1) only once its data/knowledge/<doc_id>.json is written and passes scripts/knowledge_audit.py.
+EXPECTED_FAMILIES = {"A": 290, "B": 88, "C": 7, "D": 45, "K": 186}
 
 # Rule O (spec section 4, templates.json order_driven_industries): the order-driven industries among NSE's 59.
 ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "Industrial Manufacturing", "Transport Infrastructure"}
@@ -115,6 +117,18 @@ def non_tree(path: Path = DATA / "doc_list_non_tree.csv", concepts: Optional[Pat
     return out
 
 
+def knowledge_docs() -> List[Dict[str, Any]]:
+    """Family K, from data/knowledge_docs.csv (finlit/learn/knowledge.registry): one doc per row, its category as its group."""
+    from . import knowledge
+    out = []
+    for r in knowledge.registry():
+        out.append({"doc_id": r["doc_id"], "family": "K", "template": "T-K", "level": "knowledge", "code": r["doc_id"], "name": r["title"],
+                    "slug": r["path"], "parent_id": None, "full_report": False, "canonical": None, "order_driven": False,
+                    "refresh": None, "publisher": None, "phase": None, "group": r["category"], "category_slug": r["category_slug"],
+                    "wave": int(r["wave"]) if (r.get("wave") or "").isdigit() else None, "synonyms": []})
+    return out
+
+
 # Written docs kept unpublished on purpose (phase 2, as a draft: no page, no hub link, no search, no sitemap), each with its reason.
 UNPUBLISHED = {
     "D45": "21 Dec 2026, the owner: Connect AI assistants (/mcp) is for administrators only until its plan is decided",
@@ -134,7 +148,7 @@ def doc_list() -> Tuple[Dict[str, Any], ...]:
         d["classification_version"] = version
         d["synonyms"] = []
         d["group"] = None
-    out = tree + non_tree()
+    out = tree + non_tree() + knowledge_docs()
     for d in out:
         d["phase"] = 1 if pack.has(d["doc_id"], "quick") and d["doc_id"] not in UNPUBLISHED else 2
     slugs = [d["slug"] for d in out]

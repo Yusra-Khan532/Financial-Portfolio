@@ -355,6 +355,13 @@ def related(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         for x in tree.phase1():
             if x["family"] == "D" and x.get("group") == d.get("group"):
                 add(x, f"Tool guides · {d.get('group')}" if d.get("group") else "Tool guides")
+    elif d["family"] == "K":                      # the overlap map's pages (the document's must_link), then its category's other documents
+        from . import knowledge
+        for p in ((knowledge.load(d["doc_id"]) or {}).get("links") or {}).get("must_link") or []:
+            add(tree.by_slug().get(p), "Linked in this document")
+        for x in tree.phase1():
+            if x["family"] == "K" and x.get("group") == d.get("group"):
+                add(x, f"Knowledge Centre · {d.get('group')}")
     else:
         for e in ["B01"] + [x["doc_id"] for x in tree.phase1() if x["family"] == "B" and content.GROUP_OF.get(x["doc_id"]) == content.GROUP_OF.get(d["doc_id"])]:
             add(tree.by_id().get(e), "Economy")
@@ -369,6 +376,10 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         out.append({"name": "Tool guides", "to": "/learn#indices"})
         if d.get("group"):
             out.append({"name": d["group"], "to": "/learn#indices"})
+    elif d["family"] == "K":
+        out.append({"name": "Knowledge Centre", "to": "/learn#knowledge"})
+        if d.get("group"):
+            out.append({"name": d["group"], "to": "/learn#knowledge"})
     elif d["family"] == "B":
         if d["doc_id"] != "B01":
             out.append({"name": "Indian economy", "to": tree.by_id()["B01"]["slug"]})

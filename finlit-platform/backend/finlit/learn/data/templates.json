@@ -1646,6 +1646,142 @@
      "note": ""
     }
    ]
+  },
+  "T-K": {
+   "name": "Knowledge Centre document",
+   "sections": [
+    {
+     "no": 1,
+     "key": "summary",
+     "title": "Executive summary",
+     "access": "free",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 150 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 2,
+     "key": "definition",
+     "title": "Definition and context",
+     "access": "free",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 300 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 3,
+     "key": "how",
+     "title": "How it works",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 400 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 4,
+     "key": "types",
+     "title": "Types and classifications",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 300 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 5,
+     "key": "metrics",
+     "title": "Key metrics and formulas",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 300 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 6,
+     "key": "india",
+     "title": "India-specific framework",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 500 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 7,
+     "key": "global",
+     "title": "Global context",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 250 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 8,
+     "key": "cases",
+     "title": "Real-world case studies",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 600 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 9,
+     "key": "impact",
+     "title": "Impact on investors and markets",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 250 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 10,
+     "key": "risks",
+     "title": "Risks and limitations",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 300 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 11,
+     "key": "monitor",
+     "title": "What to monitor",
+     "access": "paid",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 150 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 12,
+     "key": "faq",
+     "title": "FAQs and glossary",
+     "access": "free",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "At least 300 words of prose (knowledge.MIN_SECTION_WORDS); no cap."
+    },
+    {
+     "no": 13,
+     "key": "sources",
+     "title": "Sources and methodology",
+     "access": "free",
+     "layer": "primer",
+     "words": 0,
+     "live_blocks": [],
+     "note": "Rendered from the document's sources (knowledge.to_pack)."
+    }
+   ],
+   "rule": "docs/finlit-ai/KNOWLEDGE-CENTRE.md: the roadmap's 13 sections, 5,000 words a floor; audited by scripts/knowledge_audit.py."
   }
  },
  "order_driven_industries": [

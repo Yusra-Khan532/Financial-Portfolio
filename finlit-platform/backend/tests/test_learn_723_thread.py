@@ -36,15 +36,17 @@ async def test_the_event_loop_keeps_running_while_the_views_are_built(monkeypatc
 # ------------------------------------------------------------------------------------------------ a rolling release (seen live 14 Dec 2026)
 from datetime import datetime, timezone  # noqa: E402
 
-from finlit.learn import live, pack  # noqa: E402
+from finlit.learn import knowledge, live, pack  # noqa: E402
 
 from test_learn_640 import _seed, pg  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
 # What the loader writes, from the pack itself (no count kept here to go stale): one doc for each page of the team's pack (its manifest) and one
-# for each concept doc written in the repo (learn/data/concepts/, B42 onwards)
+# for each concept doc written in the repo (learn/data/concepts/, B42 onwards), and one for each row of the Knowledge Centre's list
+# (learn/data/knowledge_docs.csv; a row whose document is not written yet is a draft)
 PACK_IDS = {page["doc_id"] for page in pack.manifest()["page"].values()}
-DOCS = len(PACK_IDS) + len(pack.concept_files())
+K_IDS = {r["doc_id"] for r in knowledge.registry()}
+DOCS = len(PACK_IDS) + len(pack.concept_files()) + len(K_IDS)
 
 
 def test_the_loader_writes_each_pack_page_and_each_concept_doc_and_nothing_else():
@@ -52,7 +54,8 @@ def test_the_loader_writes_each_pack_page_and_each_concept_doc_and_nothing_else(
     ids = [d["doc_id"] for d in tree.doc_list()]
     concepts = set(pack.concept_files())
     assert PACK_IDS and concepts and not PACK_IDS & concepts                  # a concept doc is never also a pack page
-    assert len(ids) == len(set(ids)) == DOCS and set(ids) == PACK_IDS | concepts
+    assert len(K_IDS) == 186 and not K_IDS & (PACK_IDS | concepts)
+    assert len(ids) == len(set(ids)) == DOCS and set(ids) == PACK_IDS | concepts | K_IDS
 
 
 def test_pack_numbers_compare_as_numbers():

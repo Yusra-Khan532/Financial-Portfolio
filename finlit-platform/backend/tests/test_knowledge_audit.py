@@ -1,0 +1,317 @@
+"""The Knowledge Centre's P5 audit (finlit/learn/knowledge.audit; docs/finlit-ai/KNOWLEDGE-CENTRE.md section 4, P5). One valid document passes;
+each rule the plan names fails its own mistake: a missing section, a figure absent from the fact file, a source without a date, advice wording,
+an AI model or provider name, a dead internal link, a paragraph duplicated across the library, a missing "data as of", a formula result not
+computed in code. The fixture's prose is made up for the test (no fact in it is a claim)."""
+import copy
+import json
+from datetime import date
+
+import pytest
+
+from finlit.learn import kcalc, knowledge
+
+TODAY = date(2026, 12, 24)
+WORDS = ("alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango "
+         "uniform victor whiskey xray yankee zulu").split()
+
+
+def prose(tag: str, n: int) -> str:
+    """n words of made-up prose in paragraphs of 50, each paragraph different (tagged), no figures."""
+    out, i = [], 0
+    while i < n:
+        w = [f"{tag}{i // 50}"] + [WORDS[(i + j * 7 + len(tag)) % len(WORDS)] for j in range(49)]
+        out.append("<p>" + " ".join(w) + ".</p>")
+        i += 50
+    return "".join(out)
+
+
+def good() -> dict:
+    sv = kcalc.sip_fv(10000, 0.12, 120)
+    secs = []
+    for key, title, access in knowledge.SECTIONS:
+        n = max(knowledge.MIN_SECTION_WORDS[key], 450)
+        body = prose(key, n)
+        if key == "cases":
+            body = "<h3>Case one</h3>" + prose("caseone", 350) + "<h3>Case two</h3>" + prose("casetwo", 350)
+        if key == "metrics":
+            body += f"<p>A monthly amount of ₹10,000 for 120 months at 12% a year grows to ₹{kcalc.indian(sv)} in the worked example.</p>"
+        if key == "definition":
+            body += '<p>See <a href="/learn/economy/mutual-fund-categories">the categories page</a> and <a href="https://www.sebi.gov.in/x">SEBI</a>.</p>'
+        if key == "india":
+            body += "<p>The rule took effect on 1 Oct 2024 under SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90 and Regulation 52(6A).</p>"
+        secs.append({"key": key, "title": title, "access": access, "lead": f"The {key} part answers with the figure 12% a year.",
+                     "body_html": body})
+    return {
+        "schema": 1, "doc_id": "K999", "path": "/learn/knowledge/test/k999", "title": "Test document", "category": "test", "sub": "A test.",
+        "as_of": "2026-12-24", "sections": secs,
+        "sources": [{"id": "s1", "publisher": "SEBI", "document": "Master circular", "section": "2.1", "url": "https://www.sebi.gov.in/x",
+                     "published": "2024-06-27", "read": "2026-12-24"}],
+        "facts": [{"id": "f1", "text": "12% a year (illustration rate)", "value": 12, "unit": "%", "source": "s1", "locator": "2.1",
+                   "as_of": "2024-06-27"}],
+        "calcs": [{"id": "c1", "fn": "sip_fv", "args": {"monthly": 10000, "annual_rate": 0.12, "months": 120}, "result": round(sv, 2),
+                   "places": 0, "indian": True, "text": kcalc.indian(sv)}],
+        "rules": [{"id": "r1", "rule": "A rule", "instrument": "SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90", "effective": "2024-10-01", "source": "s1"}],
+        "announced_changes": [{"id": "a1", "change": "A change", "stage": "consultation paper", "announced": "2026-11-01",
+                               "expected": "not announced", "source": "s1"}],
+        "questions": [{"q": f"Question {i}?", "bank_ids": ["MFD-01"] if i == 0 else []} for i in range(5)],
+        "links": {"must_link": ["/learn/economy/mutual-fund-categories"]},
+        "aspects": {a: ({"status": "covered", "section": sec, "evidence": "alpha"} if sec else
+                        {"status": "no_data", "reason": "FinLit holds no live block for this topic yet; plan stage P2."})
+                    for a, (sec, _) in knowledge.ASPECTS.items()},
+        "reviewed": {"by": "checker", "date": "2026-12-24", "sources_reread": 1, "calcs_recomputed": 1, "findings": 2, "fixed": 2},
+        "refresh": {"rule": "Re-read SEBI's circulars each quarter.", "every": "quarter", "next_review": "2027-03-31", "watch": ["SEBI"]},
+    }
+
+
+def run(doc, library=None, links=("/learn/economy/mutual-fund-categories",)):
+    return knowledge.audit(doc, link_ok=lambda p: p in links, bank_ids={"MFD-01", "MFD-02"}, library=library or knowledge.Library(), today=TODAY)
+
+
+def errors_with(doc, rule, **kw):
+    err, _, _ = run(doc, **kw)
+    return [e for e in err if e.startswith(rule + ":")]
+
+
+def test_the_valid_document_passes():
+    err, warn, stats = run(good())
+    assert err == [], err
+    assert stats["sections"] == 13 and stats["words"] >= knowledge.MIN_WORDS and stats["cases"] == 2
+
+
+def test_a_missing_section_fails():
+    d = good()
+    d["sections"] = [s for s in d["sections"] if s["key"] != "risks"]
+    assert errors_with(d, "section")
+
+
+def test_sections_out_of_order_fail():
+    d = good()
+    d["sections"][2], d["sections"][3] = d["sections"][3], d["sections"][2]
+    assert errors_with(d, "section")
+
+
+def test_a_member_section_cannot_be_opened():
+    d = good()
+    d["sections"][4]["access"] = "free"
+    assert errors_with(d, "section")
+
+
+def test_a_shallow_document_fails():
+    d = good()
+    d["sections"][7]["body_html"] = "<h3>Only</h3><p>one case, briefly.</p>"
+    assert errors_with(d, "depth")
+
+
+def test_a_figure_absent_from_the_fact_file_fails():
+    d = good()
+    d["sections"][3]["body_html"] += "<p>The industry managed ₹81.2 lakh crore.</p>"
+    assert any("81.2" in e for e in errors_with(d, "figure"))
+
+
+def test_dates_circular_numbers_and_level_names_are_not_figures():
+    d = good()
+    d["sections"][5]["body_html"] += "<p>Settlement moved to T+1 on 27 Jan 2023; AT1 bonds; Nifty 50; section 112A; Regulation 31(3); Tier 2.</p>"
+    assert errors_with(d, "figure") == []
+
+
+def test_a_source_without_a_date_fails():
+    for f in ("published", "read"):
+        d = good()
+        d["sources"][0].pop(f)
+        assert errors_with(d, "source_date"), f
+
+
+def test_a_fact_without_a_listed_source_fails():
+    d = good()
+    d["facts"][0]["source"] = "nowhere"
+    assert errors_with(d, "fact_source")
+
+
+@pytest.mark.parametrize("words", ["You should start a SIP now.", "These are the best funds of the year.", "Investors should buy this fund.",
+                                   "A multibagger in the making.", "Guaranteed returns every year.", "The target price is high."])
+def test_advice_wording_fails(words):
+    d = good()
+    d["sections"][8]["body_html"] += f"<p>{words}</p>"
+    assert errors_with(d, "advice"), words
+
+
+@pytest.mark.parametrize("name", ["ChatGPT", "Claude", "OpenAI", "Gemini", "a large language model", "GPT-4o"])
+def test_an_ai_model_or_provider_name_fails(name):
+    d = good()
+    d["sections"][1]["body_html"] += f"<p>Written with {name}.</p>"
+    assert errors_with(d, "provider"), name
+
+
+def test_another_investing_site_named_fails():
+    d = good()
+    d["sources"][0]["publisher"] = "Multibagg"
+    assert errors_with(d, "other_site")
+
+
+def test_a_dead_internal_link_fails():
+    d = good()
+    d["sections"][2]["body_html"] += '<p><a href="/learn/economy/no-such-page">x</a></p>'
+    assert any("no-such-page" in e for e in errors_with(d, "link"))
+
+
+def test_a_page_of_the_overlap_map_not_linked_fails():
+    d = good()
+    d["links"]["must_link"].append("/learn/tools/sip-calculator")
+    assert errors_with(d, "must_link", links=("/learn/economy/mutual-fund-categories", "/learn/tools/sip-calculator"))
+
+
+def test_a_paragraph_duplicated_across_the_library_fails():
+    d = good()
+    para = knowledge.paragraphs(d["sections"][2]["body_html"])[0]
+    lib = knowledge.Library()
+    lib.add("/learn/economy/cpi-inflation#what", para)
+    assert errors_with(d, "duplicate", library=lib)
+
+
+def test_a_near_duplicate_paragraph_fails():
+    d = good()
+    para = knowledge.paragraphs(d["sections"][2]["body_html"])[0]
+    near = para.replace(para.split()[0], "changed", 1)
+    lib = knowledge.Library()
+    lib.add("/learn/economy/cpi-inflation#what", near)
+    assert errors_with(d, "duplicate", library=lib)
+
+
+def test_the_documents_own_paragraphs_are_not_duplicates_of_itself():
+    d = good()
+    para = knowledge.paragraphs(d["sections"][2]["body_html"])[0]
+    lib = knowledge.Library()
+    lib.add(d["path"] + "#how", para)
+    assert errors_with(d, "duplicate", library=lib) == []
+
+
+def test_a_missing_data_as_of_fails():
+    d = good()
+    d.pop("as_of")
+    assert errors_with(d, "as_of")
+    d["as_of"] = "2027-01-05"
+    assert errors_with(d, "as_of")
+
+
+def test_a_formula_result_not_computed_in_code_fails():
+    d = good()
+    d["calcs"][0]["result"] = 2300000            # a hand figure
+    assert errors_with(d, "calc")
+    d = good()
+    d["calcs"][0]["text"] = "23,00,000"          # text that the code does not give
+    assert errors_with(d, "calc")
+    d = good()
+    d["calcs"][0]["fn"] = "eval"                 # only kcalc's functions run
+    assert errors_with(d, "calc")
+
+
+def test_a_calc_result_not_quoted_in_the_text_fails():
+    d = good()
+    d["sections"][4]["body_html"] = d["sections"][4]["body_html"].replace(d["calcs"][0]["text"], "a large sum")
+    assert errors_with(d, "calc")
+
+
+def test_rules_in_force_and_announced_changes_are_required():
+    d = good()
+    d["rules"] = []
+    assert errors_with(d, "rules")
+    d = good()
+    d.pop("announced_changes")
+    assert errors_with(d, "changes")
+    d = good()
+    d["announced_changes"][0].pop("stage")
+    assert errors_with(d, "changes")
+
+
+def test_an_empty_announced_list_is_stated_on_the_page():
+    d = good()
+    d["announced_changes"] = []
+    assert errors_with(d, "changes") == []
+    india = next(s for s in knowledge.to_pack(d)["sections"] if s["key"] == "india")
+    assert "None announced as of 2026-12-24" in india["body_html"]
+
+
+def test_bank_ids_must_exist():
+    d = good()
+    d["questions"][0]["bank_ids"] = ["ZZZ-99"]
+    assert errors_with(d, "questions")
+
+
+def test_every_aspect_is_accounted_for():
+    d = good()
+    d["aspects"].pop("cases")
+    assert errors_with(d, "aspects")
+    d = good()
+    d["aspects"]["tax"] = {"status": "covered", "section": "india", "evidence": "words not in the section"}
+    assert errors_with(d, "aspects")
+    d = good()
+    d["aspects"]["live"] = {"status": "no_data", "reason": "none"}
+    assert errors_with(d, "aspects")
+
+
+def test_the_checkers_review_and_every_fix_are_required():
+    d = good()
+    d["reviewed"] = {}
+    assert errors_with(d, "reviewed")
+    d = good()
+    d["reviewed"]["fixed"] = 1
+    assert errors_with(d, "reviewed")
+
+
+def test_a_refresh_rule_is_required():
+    d = good()
+    d["refresh"] = {}
+    assert errors_with(d, "refresh")
+
+
+def test_to_pack_gives_the_13_sections_with_rendered_sources_and_rules():
+    p = knowledge.to_pack(good())
+    assert [s["key"] for s in p["sections"]] == list(knowledge.KEYS)
+    assert p["level"] == "knowledge" and "Data as of" in p["meta"]
+    src = p["sections"][-1]["body_html"]
+    assert "Published 2024-06-27; read 2026-12-24" in src and 'id="src-s1"' in src
+    india = p["sections"][5]["body_html"]
+    assert "Rules in force" in india and "Changes announced, not yet in force" in india
+    assert [s["access"] for s in p["sections"]] == [a for _, _, a in knowledge.SECTIONS]
+    json.dumps(p)
+
+
+def test_kcalc_examples_match_hand_checked_values():
+    assert round(kcalc.lumpsum_fv(100000, 0.10, 2), 2) == 121000.00
+    assert round(kcalc.cagr(100, 121, 2), 6) == 0.1
+    assert round(kcalc.monthly_rate(0.12) * 12, 4) == 0.1139         # 12 months at the monthly equivalent give exactly 12%
+    assert kcalc.invested(10000, 10) == 1200000
+    assert round(kcalc.invested(10000, 2, 0.10)) == 252000
+    r = kcalc.rupee_cost_average(1000, [10, 20])
+    assert round(r["avg_cost"], 4) == 13.3333 and r["avg_nav"] == 15
+    assert round(kcalc.xirr([("2025-01-01", -1000), ("2026-01-01", 1100)]), 4) == 0.1
+    assert kcalc.indian(12345678) == "1,23,45,678" and kcalc.indian(999) == "999"
+    assert round(kcalc.dilution(900, 100), 2) == 0.1
+
+
+def test_the_list_has_186_documents_with_unique_paths_under_the_prefix():
+    rows = knowledge.registry()
+    assert len(rows) == 186
+    assert len({r["path"] for r in rows}) == 186 and all(r["path"].startswith(knowledge.PREFIX) for r in rows)
+    assert [r["doc_id"] for r in rows] == [f"K{i:03d}" for i in range(1, 187)]
+
+
+def test_every_written_k_document_passes_the_audit():
+    """Each written document in data/knowledge passes the full audit, the library-wide duplicate check included."""
+    written = knowledge.files()
+    if not written:
+        pytest.skip("no K document written yet")
+    from finlit.learn import tree
+    from pathlib import Path
+    paths = {d["slug"] for d in tree.doc_list()} | {r["path"] for r in knowledge.registry()}
+    front = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "App.tsx").read_text(encoding="utf-8")
+    import re
+    roots = {"/" + p.split("/")[0].split(":")[0] for p in re.findall(r'<Route path="([^"*]+)', front)}
+    bank = {q["id"] for f in ("qbank.json", "smoke.json")
+            for q in json.loads((Path(knowledge.__file__).resolve().parents[1] / "ask" / f).read_text(encoding="utf-8"))["questions"]}
+    def ok(p):
+        return p in paths or (not p.startswith("/learn/") and "/" + p.strip("/").split("/")[0] in roots)
+    for doc_id in written:
+        lib = knowledge.library_paragraphs(skip_k=doc_id)
+        err, _, _ = knowledge.audit(knowledge.load(doc_id), link_ok=ok, bank_ids=bank, library=lib)
+        assert err == [], (doc_id, err[:20])

@@ -13,7 +13,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import p2a_flags, seo
-from finlit.learn import access, checks, chunker, content, loader, pack, templates, tree
+from finlit.learn import access, checks, chunker, content, knowledge, loader, pack, templates, tree
 from finlit.learn import api as learn_api
 from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
@@ -44,12 +44,12 @@ def checked(doc_id, view="quick"):
 def test_the_tree_is_12_22_59_197_from_the_nse_file_with_no_duplicate_address():
     docs = tree.doc_list()
     assert tree.counts(list(docs)) == {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
-    assert len(docs) == 430          # the pack's 383 pages and the repo's 47 concept docs (B42-B88)
+    assert len(docs) == 616          # the pack's 383 pages, the repo's 47 concept docs (B42-B88) and the 186 Knowledge Centre rows (K001-K186)
     assert not [s for s, n in Counter(d["slug"] for d in docs).items() if n > 1]
     for d in docs:      # the slug rule, and no reserved name directly under /learn or /learn/sectors
         parts = d["slug"].split("/")
         assert re.fullmatch(r"/learn(/[a-z0-9]+(-[a-z0-9]+)*)+", d["slug"]), d["slug"]
-        assert parts[2] not in tree.RESERVED or parts[2] in ("sectors", "economy", "indices", "tools"), d["slug"]
+        assert parts[2] not in tree.RESERVED or parts[2] in ("sectors", "economy", "indices", "tools", "knowledge"), d["slug"]
         if parts[2] == "sectors" and len(parts) > 3:
             assert parts[3] not in tree.RESERVED - {"map"}, d["slug"]
         assert not re.search(r"(19|20)\d\d|/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b", d["slug"]), d["slug"]   # no month or year in an address
@@ -75,21 +75,30 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     p1 = tree.phase1()
     # 21 Dec 2026 (the owner): D45, Connect AI assistants, is written but kept unpublished while /mcp is for administrators only (tree.UNPUBLISHED)
     assert set(tree.UNPUBLISHED) == {"D45"}
-    assert len(tree.doc_list()) == 430 and len(p1) == 430 - len(tree.UNPUBLISHED)       # 383 pack pages + 47 concept docs
+    # 383 pack pages + 47 concept docs, plus the Knowledge Centre documents written so far (a K row without its file is a draft, phase 2)
+    from finlit.learn import knowledge
+    k_written = len(knowledge.files())
+    assert len(tree.doc_list()) == 616 and len(p1) == 430 - len(tree.UNPUBLISHED) + k_written
     fam = Counter(d["family"] for d in tree.doc_list())
-    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 88, "C": 7, "D": 45}
+    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 88, "C": 7, "D": 45, "K": 186}
+    assert {d["doc_id"] for d in p1 if d["family"] == "K"} == set(knowledge.files())
     assert Counter(d["family"] for d in p1)["D"] == 44
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "B") == [f"B{i:02d}" for i in range(1, 89)]
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "C") == [f"C{i:02d}" for i in range(1, 8)]
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "D") == [f"D{i:02d}" for i in range(1, 45)]
+    k_paths = {r["doc_id"]: r["path"] for r in knowledge.registry()}
     for d in p1:
+        if d["family"] == "K":                                        # the Knowledge Centre: the address from its list (knowledge_docs.csv)
+            assert d["slug"] == k_paths[d["doc_id"]], d["slug"]
+            continue
         want = {"B": "/learn/economy/", "C": "/learn/indices/", "D": "/learn/tools/"}.get(d["family"], "/learn/sectors/")
         assert d["slug"] == want + d["code"] if d["family"] != "A" else d["slug"].startswith(want), d["slug"]
     sheet = pack.manifest()["page"]                                   # every page's address and page key, from the pack
     assert pack.manifest()["pack"] == "v44" and pack.manifest()["files"] == 610 and len(sheet) == 383
     concepts = set(pack.concept_files())                              # the repo's concept docs are not in the pack's sheet
     assert concepts == {f"B{i}" for i in range(42, 89)} and not concepts & {v["doc_id"] for v in sheet.values()}       # never an id the pack uses
-    assert set(sheet) == {d["slug"] for d in tree.doc_list() if d["doc_id"] not in concepts}
+    assert set(sheet) == {d["slug"] for d in tree.doc_list() if d["doc_id"] not in concepts and d["family"] != "K"}
+    assert {d["slug"] for d in tree.doc_list() if d["family"] == "K"} == set(k_paths.values())      # family K: exactly its list
     assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1 if d["doc_id"] not in concepts)
     assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
     assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
@@ -257,7 +266,7 @@ async def _seed(store):  # noqa: F811
 @pg
 async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa: F811
     got = await _seed(store)
-    assert got["docs"] == 430 and got["held"] == 0 and got["changes"] > 0
+    assert got["docs"] == 616 and got["held"] == 0 and got["changes"] > 0
     async with store.pool.acquire() as conn:
         lv = dict(await conn.fetch("SELECT level, count(*) FROM doc GROUP BY level"))
         assert (lv["macro"], lv["sector"], lv["industry"], lv["sub"]) == (12, 22, 59, 197)

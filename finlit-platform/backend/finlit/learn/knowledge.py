@@ -1,0 +1,594 @@
+"""The Knowledge Centre documents (family K: K001-K186, docs/finlit-ai/KNOWLEDGE-CENTRE.md; the owner's roadmap of 24 Dec 2026).
+
+A K document explains one topic in full, in the roadmap's 13 sections, and lives at /learn/knowledge/<category>/<slug>. Its source file is
+data/knowledge/<doc_id>.json; the list of every K document, with its path, is data/knowledge_docs.csv (186 rows; a row whose file is not written
+yet is a draft: no page, no search, no sitemap).
+
+The source file (schema version 1):
+  doc_id, path, title, category (slug), sub (one line), as_of (ISO date: "data as of"), schema: 1,
+  sections   the 13 sections, in order, each {key, title, access, lead, body_html}; keys and access as SECTIONS below;
+  sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
+  facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
+  calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
+  rules      [{id, rule, instrument, effective, source}]: the rules in force (circular number and effective date);
+  announced_changes [{id, change, stage, announced, expected, source}]: announced and not yet in force (stage: board decision, consultation
+             paper, draft, Budget proposal, notified-not-effective ...), each with its date;
+  questions  [{q, bank_ids}]: the questions the document answers, with the question bank ids (ask/qbank.json, ask/smoke.json) it answers;
+  links      {must_link: [paths]}: the overlap map's pages (knowledge-centre-overlap.csv), each linked from the body;
+  aspects    {aspect: {status: covered, section, evidence} | {status: no_data|not_applicable, reason}} over ASPECTS;
+  reviewed   {date, by: "checker", sources_reread, calcs_recomputed, findings, fixed}: the independent check (stage P4);
+  refresh    {rule, every, next_review, watch: [what to re-read]}.
+
+to_pack(doc) turns it into the pack's shape that the loader, the page and FinLit AI's chunker read (the sources section and the rules table are
+rendered from the data, so the page and the data never disagree). audit(doc, ...) is the P5 check (scripts/knowledge_audit.py, and the tests).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import html as _html
+import json
+import re
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+from . import checks, kcalc
+
+DATA = Path(__file__).resolve().parent / "data"
+KDIR = DATA / "knowledge"
+LIST = DATA / "knowledge_docs.csv"
+PREFIX = "/learn/knowledge/"
+SCHEMA = 1
+
+# The roadmap's 13 sections, in order: key, title, access. Open: the summary, the definition, the FAQs and the sources (as the deep reports keep
+# their highlights, overview, FAQ, terms and method open); the rest is for members.
+SECTIONS: Tuple[Tuple[str, str, str], ...] = (
+    ("summary", "Executive summary", "free"),
+    ("definition", "Definition and context", "free"),
+    ("how", "How it works", "paid"),
+    ("types", "Types and classifications", "paid"),
+    ("metrics", "Key metrics and formulas", "paid"),
+    ("india", "India-specific framework", "paid"),
+    ("global", "Global context", "paid"),
+    ("cases", "Real-world case studies", "paid"),
+    ("impact", "Impact on investors and markets", "paid"),
+    ("risks", "Risks and limitations", "paid"),
+    ("monitor", "What to monitor", "paid"),
+    ("faq", "FAQs and glossary", "free"),
+    ("sources", "Sources and methodology", "free"),
+)
+KEYS = tuple(k for k, _, _ in SECTIONS)
+MIN_WORDS = 5000                       # a floor, not a cap (the owner's "very deep report"; KNOWLEDGE-CENTRE.md P3)
+MIN_SECTION_WORDS = {"summary": 150, "definition": 300, "how": 400, "types": 300, "metrics": 300, "india": 500, "global": 250, "cases": 600,
+                     "impact": 250, "risks": 300, "monitor": 150, "faq": 300, "sources": 0}
+MIN_CASES = 2                          # real, dated, sourced case studies (each an <h3> in "cases")
+MIN_PARA_WORDS = 25                    # paragraphs shorter than this are not compared across the library
+
+# What every K document accounts for (covered with its evidence, or the reason it cannot be).
+ASPECTS: Dict[str, Tuple[str, str]] = {
+    "definition": ("definition", "What it is, in one exact definition"),
+    "mechanism": ("how", "How it works, step by step"),
+    "types": ("types", "Its types and how they are classified"),
+    "formulas": ("metrics", "The measures and formulas, each with a worked example computed in code"),
+    "rule_in_force": ("india", "The rule in force in India, with its circular and effective date"),
+    "announced": ("india", "Changes announced and not yet in force, with their stage and date"),
+    "tax": ("india", "How it is taxed in India, where tax applies"),
+    "global": ("global", "How it works outside India, and how India compares"),
+    "cases": ("cases", "Real, dated, sourced case studies"),
+    "impact": ("impact", "What it means for investors and markets"),
+    "risks": ("risks", "Risks and limitations"),
+    "monitor": ("monitor", "What to monitor: the indicators, releases and dates"),
+    "live": ("", "FinLit's live data for the topic, where FinLit holds it"),
+}
+
+ADVICE = [                                                       # on top of checks.CALLS (the site's own call words)
+    (r"\byou should\b|\byou must\b|\bwe recommend\b|\bwe suggest\b|\bour (?:pick|view|recommendation)\b", "tells the reader what to do"),
+    (r"\b(?:best|top) (?:funds?|stocks?|schemes?|ipos?|picks?)\b|\btop picks?\b|\bmultibaggers?\b", "ranks for the reader"),
+    (r"\b(?:should|must) (?:invest|apply|subscribe|redeem|switch|exit|start)\b", "tells the reader what to do"),
+    (r"\b(?:hold|buy|sell)(?:ing)? (?:it|them|this fund|this stock|the fund|the stock|the ipo)\b", "call phrase"),
+    (r"\b(?:sure-?shot|guaranteed (?:returns?|gains?|profits?)|risk-?free returns? of)\b", "promises a return"),
+]
+# Names of outside AI models and their makers: never in a K document (the owner's rule; CLAUDE.md "No model names").
+PROVIDERS = re.compile(r"\b(?:anthropic|claude|openai|chat-?gpt|gpt-?\d\w*|gemini|bard|llama|mistral|copilot|perplexity|deepseek|grok|"
+                       r"large language model|llm)s?\b", re.I)
+OTHER_SITES = re.compile(r"multibagg|\bvalue ?research\b|\bmorningstar\b|\bmoneycontrol\b|\bscreener\.in\b|\bchittorgarh\b|\bgroww\b|\bzerodha\b|"
+                         r"\bet ?money\b|\btickertape\b|\btrendlyne\b", re.I)
+NUM = re.compile(r"(?<![\w.])[−\-+]?(?:₹\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|×|x\b|Cr\b|crore|lakh|bn|billion|mn|million|pp|points?|bps))?")
+YEAR = re.compile(r"^(?:18|19|20)\d\d$")
+DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ISO_IN_TEXT = re.compile(r"\b(?:18|19|20)\d\d-\d\d-\d\d\b")
+DAY_MONTH = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)? (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?(?= |,|$)", re.I)
+MONTH_DAY = re.compile(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}(?=,| \d{4})", re.I)
+REF_NO = re.compile(r"\b[A-Z][A-Za-z]*(?:[/-][A-Za-z0-9.()]+){2,}")   # circular numbers: SEBI/HO/IMD/IMD-PoD-1/P/CIR/2024/90
+SECTION_NO = re.compile(r"\b(?:Section|section|Regulation|regulation|Rule|rule|Clause|clause|Schedule|para|paragraph|Para|Chapter|chapter|"
+                        r"Article|article|Form|form)s? \d+[A-Za-z]*(?:\(\d+\))*(?:\([a-z]+\))*(?:(?:, | and | to |-)\d+[A-Za-z]*(?:\(\d+\))*)*")
+# a level name with a digit, never a figure: AT1, T+1, T+2, Q3, FY27, H1, Tier 1, Category I ...
+NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel[- ]?I{1,3}|Article \d+|Nifty \d+|Sensex \d+|NIFTY \d+|"
+                   r"BSE ?\d+|S&P \d+|FTSE \d+|DAX \d+|MSCI \w+ \d+|G-?\d+|top \d+|\d+(?:st|nd|rd|th)(?= )|\d+-day|\d+-year|\d+-month|"
+                   r"\d+ (?:days?|months?|years?|weeks?|working days?|lots?)(?= )|\d+:\d+|section \d+)", re.I)
+
+
+# ------------------------------------------------------------------------------------------------ the list
+@lru_cache(maxsize=1)
+def registry() -> Tuple[Dict[str, str], ...]:
+    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave."""
+    if not LIST.exists():
+        return ()
+    with open(LIST, newline="", encoding="utf-8") as f:
+        rows = tuple(dict(r) for r in csv.DictReader(f))
+    return rows
+
+
+def by_path() -> Dict[str, Dict[str, str]]:
+    return {r["path"]: r for r in registry()}
+
+
+def files() -> Dict[str, Path]:
+    """Each written K document's id and file, from the folder's own listing (a request's id only picks a listed file)."""
+    return {p.stem: p for p in sorted(KDIR.glob("K*.json"))} if KDIR.is_dir() else {}
+
+
+def load(doc_id: str) -> Optional[Dict[str, Any]]:
+    p = files().get(doc_id)
+    return json.loads(p.read_text(encoding="utf-8")) if p else None
+
+
+# ------------------------------------------------------------------------------------------------ text helpers
+def text_of(h: str) -> str:
+    return _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or "")).replace("\xa0", " ")).strip()
+
+
+def prose_words(h: str) -> int:
+    t = re.sub(r"<table[\s\S]*?</table>|<svg[\s\S]*?</svg>", " ", h or "")
+    return len(text_of(t).split())
+
+
+def paragraphs(h: str) -> List[str]:
+    """The body's paragraphs and list items, as plain text."""
+    out = []
+    for m in re.finditer(r"<(p|li|dd)\b[^>]*>([\s\S]*?)</\1>", h or "", re.I):
+        t = text_of(m.group(2))
+        if t:
+            out.append(t)
+    return out
+
+
+def para_key(t: str) -> str:
+    w = re.findall(r"[a-z0-9]+", t.lower())
+    return " ".join(w)
+
+
+def shingles(t: str, n: int = 8) -> Set[int]:
+    w = para_key(t).split()
+    return {hash(" ".join(w[i:i + n])) for i in range(max(0, len(w) - n + 1))}
+
+
+def norm_num(tok: str) -> str:
+    t = tok.strip().replace("₹", "").replace("−", "-").strip()
+    m = re.match(r"^[+\-]?([\d,]*\.?\d+)", t)
+    return m.group(1).replace(",", "") if m else ""
+
+
+def variants(v: float) -> Set[str]:
+    out = {f"{v:.0f}", f"{v:.1f}", f"{v:.2f}", f"{v:.3f}"}
+    if float(int(v)) == v:
+        out.add(str(int(v)))
+    return {s.rstrip("0").rstrip(".") if "." in s else s for s in out} | out
+
+
+def scrub(t: str) -> str:
+    """The text with what is not a figure taken out: dates, circular and section numbers, and level names with a digit (T+1, AT1, Nifty 50)."""
+    for rx in (ISO_IN_TEXT, REF_NO, SECTION_NO, DAY_MONTH, MONTH_DAY, NAMED):
+        t = rx.sub(" ", t)
+    return t
+
+
+# ------------------------------------------------------------------------------------------------ the page shape
+def _src_html(doc: Dict[str, Any]) -> str:
+    items = []
+    for s in doc.get("sources") or []:
+        bits = [f"<b>{_html.escape(s.get('publisher') or '')}</b>", _html.escape(s.get("document") or "")]
+        if s.get("section"):
+            bits.append(_html.escape(s["section"]))
+        link = f'<a class="kd-lk2" href="{_html.escape(s.get("url") or "")}" rel="noopener">{_html.escape(s.get("url") or "")}</a>'
+        items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {s.get("published")}; '
+                     f'read {s.get("read")}. {link}</li>')
+    return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
+
+
+def _rules_html(doc: Dict[str, Any]) -> str:
+    out = ""
+    rules = doc.get("rules") or []
+    if rules:
+        rows = "".join(f"<tr><td>{_html.escape(r.get('rule') or '')}</td><td>{_html.escape(r.get('instrument') or '')}</td>"
+                       f"<td>{_html.escape(r.get('effective') or '')}</td><td><a href=\"#src-{_html.escape(r.get('source') or '')}\">source</a></td></tr>"
+                       for r in rules)
+        out += ('<h3>Rules in force</h3><div class="kd-tw"><table class="kd-t"><thead><tr><th>Rule</th><th>Instrument</th><th>In force from</th>'
+                f"<th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    ch = doc.get("announced_changes") or []
+    rows = "".join(f"<tr><td>{_html.escape(c.get('change') or '')}</td><td>{_html.escape(c.get('stage') or '')}</td>"
+                   f"<td>{_html.escape(c.get('announced') or '')}</td><td>{_html.escape(c.get('expected') or 'not announced')}</td>"
+                   f"<td><a href=\"#src-{_html.escape(c.get('source') or '')}\">source</a></td></tr>" for c in ch)
+    out += ('<h3>Changes announced, not yet in force</h3>' + (
+        '<div class="kd-tw"><table class="kd-t"><thead><tr><th>Change</th><th>Stage</th><th>Announced</th><th>Expected</th><th>Source</th></tr>'
+        f"</thead><tbody>{rows}</tbody></table></div>" if ch else f"<p>None announced as of {doc.get('as_of')}.</p>"))
+    return out
+
+
+def to_pack(doc: Dict[str, Any]) -> Dict[str, Any]:
+    """The pack's shape ({doc_id, path, title, level, view, eb, sub, meta, bc, type, as_of, reviewed, glossary, questions, ai_answers,
+    sections}) for the loader, the page and the chunker. Quick view only: a K document is one page."""
+    reg = {r["doc_id"]: r for r in registry()}.get(doc["doc_id"], {})
+    cat = reg.get("category") or doc.get("category") or ""
+    secs = []
+    for no, (key, title, access) in enumerate(SECTIONS, 1):
+        s = next((x for x in doc.get("sections") or [] if x.get("key") == key), None) or {}
+        body = s.get("body_html") or ""
+        if key == "india":
+            body += _rules_html(doc)
+        if key == "sources":
+            body += _src_html(doc)
+        secs.append({"no": no, "key": key, "title": s.get("title") or title, "short": None, "access": access, "layer": "primer",
+                     "lead": s.get("lead") or "", "body_html": body, "blocks": [], "lenses": [], "words": prose_words(body)})
+    reviewed = (doc.get("reviewed") or {}).get("date")
+    return {"doc_id": doc["doc_id"], "path": doc["path"], "title": doc["title"], "level": "knowledge", "view": "quick",
+            "eb": f"Knowledge Centre · {cat}".strip(" ·"), "sub": doc.get("sub") or "",
+            "meta": (f'<span><span class="kd-dot"></span>Data as of <b>{_html.escape(doc.get("as_of") or "")}</b></span>'
+                     f'<span>Checked <b>{_html.escape(reviewed or "not yet")}</b></span>'
+                     f'<span>Next review <b>{_html.escape((doc.get("refresh") or {}).get("next_review") or "")}</b></span>'),
+            "bc": [{"name": "Learn", "to": "/learn"}, {"name": "Knowledge Centre", "to": "/learn"}, {"name": cat, "to": "/learn"}],
+            "type": "quick", "as_of": doc.get("as_of"), "reviewed": reviewed,
+            "glossary": doc.get("glossary") or {}, "questions": [q["q"] for q in doc.get("questions") or []], "ai_answers": [],
+            "sections": secs}
+
+
+# ------------------------------------------------------------------------------------------------ the library (duplicate check)
+class Library:
+    """The library's paragraphs for the duplicate check: exact (normalised text -> where) and an inverted index of 8-word shingles, so a
+    near-copy is found without comparing every pair."""
+
+    def __init__(self) -> None:
+        self.exact: Dict[str, List[str]] = {}
+        self.index: Dict[int, List[int]] = {}
+        self.where: List[str] = []
+        self.size: List[int] = []
+
+    def add(self, where: str, text: str) -> None:
+        self.exact.setdefault(para_key(text), []).append(where)
+        sh = shingles(text)
+        n = len(self.where)
+        self.where.append(where)
+        self.size.append(len(sh))
+        for h in sh:
+            self.index.setdefault(h, []).append(n)
+
+    def same(self, text: str) -> List[str]:
+        return self.exact.get(para_key(text), [])
+
+    def near(self, text: str, skip: str = "", share: float = 0.6) -> Optional[Tuple[str, float]]:
+        """The library paragraph sharing the most of this paragraph's shingles (as a share of the smaller), when it is `share` or more."""
+        sh = shingles(text)
+        if not sh:
+            return None
+        hits: Dict[int, int] = {}
+        for h in sh:
+            for n in self.index.get(h, ()):
+                hits[n] = hits.get(n, 0) + 1
+        best = None
+        for n, c in hits.items():
+            if skip and self.where[n].startswith(skip):
+                continue
+            j = c / max(1, min(len(sh), self.size[n]))
+            if j >= share and (best is None or j > best[1]):
+                best = (self.where[n], j)
+        return best
+
+
+def library_paragraphs(extra: Iterable[Tuple[str, str]] = (), skip_k: str = "") -> Library:
+    """Every paragraph of the existing library of MIN_PARA_WORDS words or more: the pack's docs (both views), the concept docs, the deep reports
+    and the written K documents (skip_k: one K document's id to leave out). extra: (where, html) pairs to add."""
+    from . import pack
+    lib = Library()
+
+    def add(where: str, h: str) -> None:
+        for p in paragraphs(h):
+            if len(p.split()) >= MIN_PARA_WORDS:
+                lib.add(where, p)
+    for (doc_id, view) in pack.keys():
+        d = pack.doc(doc_id, view) or {}
+        for s in d.get("sections") or []:
+            add(f"{d.get('path')}#{s.get('key')}", s.get("body_html") or "")
+    for doc_id in pack.deep_ids():
+        d = pack.doc(doc_id, "full") or {}
+        for s in d.get("sections") or []:
+            add(f"{d.get('path')}?view=full#{s.get('key')}", s.get("body_html") or "")
+    for doc_id in files():
+        if doc_id == skip_k:
+            continue
+        d = load(doc_id) or {}
+        for s in d.get("sections") or []:
+            add(f"{d.get('path')}#{s.get('key')}", s.get("body_html") or "")
+    for where, h in extra:
+        add(where, h)
+    return lib
+
+
+# ------------------------------------------------------------------------------------------------ the audit (P5)
+def _date_ok(v: Any) -> bool:
+    if not isinstance(v, str) or not DATE_RX.match(v):
+        return False
+    try:
+        date.fromisoformat(v)
+        return True
+    except ValueError:
+        return False
+
+
+def _known_numbers(doc: Dict[str, Any]) -> Set[str]:
+    out: Set[str] = set()
+
+    def walk(o: Any) -> None:
+        if isinstance(o, bool) or o is None:
+            return
+        if isinstance(o, (int, float)):
+            out.update(variants(abs(float(o))))
+        elif isinstance(o, str):
+            for m in NUM.finditer(o):
+                n = norm_num(m.group(0))
+                if n:
+                    out.add(n)
+                    try:
+                        out.update(variants(abs(float(n))))
+                    except ValueError:
+                        pass
+        elif isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk([f.get("value") for f in doc.get("facts") or []])
+    walk([f.get("text") for f in doc.get("facts") or []])
+    walk([c.get("text") for c in doc.get("calcs") or []])
+    walk([c.get("args") for c in doc.get("calcs") or []])
+    walk([c.get("result") for c in doc.get("calcs") or []])
+    return out
+
+
+def _is_label(tok: str) -> bool:
+    n = norm_num(tok)
+    if not n:
+        return True
+    bare = not re.search(r"%|×|Cr\b|crore|lakh|bn|billion|mn|million|bps|₹|pp\b|points?", tok)
+    return bare and (bool(YEAR.match(n)) or (n.isdigit() and int(n) <= 12))
+
+
+def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: True, bank_ids: Optional[Set[str]] = None,
+          library: Optional["Library"] = None, today: Optional[date] = None,
+          require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
+    """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
+    section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, link, must_link, duplicate, as_of, rules, changes,
+    questions, aspects, reviewed, refresh, schema."""
+    err: List[str] = []
+    warn: List[str] = []
+    today = today or date.today()
+    did = doc.get("doc_id", "?")
+
+    # schema and identity
+    if doc.get("schema") != SCHEMA:
+        err.append(f"schema: schema must be {SCHEMA}")
+    reg = {r["doc_id"]: r for r in registry()}.get(did)
+    if reg and doc.get("path") != reg["path"]:
+        err.append(f"schema: path {doc.get('path')} differs from the list's {reg['path']}")
+    if not str(doc.get("path") or "").startswith(PREFIX):
+        err.append(f"schema: path must start with {PREFIX}")
+
+    # data as of
+    if not _date_ok(doc.get("as_of")):
+        err.append("as_of: no 'data as of' date (ISO)")
+    elif date.fromisoformat(doc["as_of"]) > today:
+        err.append(f"as_of: {doc['as_of']} is in the future")
+
+    # sections: all 13, in order, with the right access and depth
+    secs = doc.get("sections") or []
+    keys = [s.get("key") for s in secs]
+    if keys != list(KEYS):
+        missing = [k for k in KEYS if k not in keys]
+        err.append(f"section: the 13 sections in order are required; missing {missing}" if missing else f"section: out of order or extra: {keys}")
+    total = 0
+    for s in secs:
+        k = s.get("key")
+        want = next((a for kk, _, a in SECTIONS if kk == k), None)
+        if want and s.get("access", want) != want:
+            err.append(f"section: {k} access must be {want}")
+        body = s.get("body_html") or ""
+        n = prose_words(body)
+        total += n
+        if k != "sources" and not text_of(body):
+            err.append(f"section: {k} is empty")
+        elif n < MIN_SECTION_WORDS.get(k, 0):
+            err.append(f"depth: {k} has {n} words of prose (minimum {MIN_SECTION_WORDS[k]})")
+        for i in checks.run_section(did, dict(s, body_html=body)):
+            if i.rule in ("call_words",):
+                err.append(f"advice: {i.where}: {i.what}")
+            elif i.rule in ("broker_source", "sample_values", "empty"):
+                err.append(f"{i.rule}: {i.where}: {i.what}")
+            elif i.rule == "official_source":
+                warn.append(f"{i.where}: {i.what}")
+            elif i.level == "error":
+                err.append(f"{i.rule}: {i.where}: {i.what}")
+            else:
+                warn.append(f"{i.where}: {i.what} [{i.rule}]")
+    if total < MIN_WORDS:
+        err.append(f"depth: {total} words of prose (floor {MIN_WORDS})")
+    cases = next((s for s in secs if s.get("key") == "cases"), {})
+    n_cases = len(re.findall(r"<h3\b", cases.get("body_html") or ""))
+    if n_cases < MIN_CASES:
+        err.append(f"depth: {n_cases} case studies (each an <h3> in 'cases'; at least {MIN_CASES})")
+
+    # every text the reader sees
+    all_text = " ".join([doc.get("title") or "", doc.get("sub") or ""] + [(s.get("lead") or "") + " " + text_of(s.get("body_html") or "")
+                                                                         for s in secs] + [q.get("q", "") for q in doc.get("questions") or []]
+                        + [str(v) for v in (doc.get("glossary") or {}).values()])
+    for rx, why in ADVICE:
+        for m in re.finditer(rx, all_text, re.I):
+            err.append(f'advice: {why}: "…{all_text[max(0, m.start() - 40):m.end() + 30]}…"')
+    raw = json.dumps(doc, ensure_ascii=False)
+    for m in PROVIDERS.finditer(raw):
+        err.append(f'provider: names an AI model or its maker: "{m.group(0)}"')
+    for m in OTHER_SITES.finditer(raw):
+        err.append(f'other_site: names another investing site: "{m.group(0)}"')
+
+    # sources: each dated (published and read), each used
+    srcs = {s.get("id"): s for s in doc.get("sources") or []}
+    if not srcs:
+        err.append("source_date: no sources")
+    for sid, s in srcs.items():
+        for f in ("publisher", "document", "url"):
+            if not s.get(f):
+                err.append(f"source_date: source {sid} has no {f}")
+        if not _date_ok(s.get("published")):
+            err.append(f"source_date: source {sid} has no publication date")
+        if not _date_ok(s.get("read")):
+            err.append(f"source_date: source {sid} has no date read")
+        elif date.fromisoformat(s["read"]) > today:
+            err.append(f"source_date: source {sid} read in the future ({s['read']})")
+    used = {f.get("source") for f in doc.get("facts") or []} | {r.get("source") for r in doc.get("rules") or []} | \
+           {c.get("source") for c in doc.get("announced_changes") or []}
+    for sid in srcs:
+        if sid not in used:
+            warn.append(f"source {sid} is listed but no fact, rule or change cites it")
+
+    # facts: each from a listed source, dated
+    for f in doc.get("facts") or []:
+        if f.get("source") not in srcs:
+            err.append(f"fact_source: fact {f.get('id')} cites {f.get('source')!r}, not a listed source")
+        if not _date_ok(f.get("as_of")):
+            err.append(f"fact_source: fact {f.get('id')} has no date")
+        if not f.get("text"):
+            err.append(f"fact_source: fact {f.get('id')} has no text")
+
+    # worked examples: recomputed in code
+    for c in doc.get("calcs") or []:
+        try:
+            v = kcalc.run(c["fn"], c.get("args") or {}, c.get("key") or "")
+        except Exception as e:          # noqa: BLE001 (any failure of a worked example is the document's error)
+            err.append(f"calc: {c.get('id')}: {c.get('fn')} does not run: {e}")
+            continue
+        places = int(c.get("places", 2))
+        if c.get("result") is None or abs(float(c["result"]) - v) > 0.5 * 10 ** (-places) + 1e-12 * max(1, abs(v)):
+            err.append(f"calc: {c.get('id')}: stored result {c.get('result')} but {c['fn']} gives {v}")
+        want = c.get("text") or ""
+        got = kcalc.shown(v, places, bool(c.get("pct"))) if not c.get("indian") else kcalc.indian(v, max(places, 0))
+        if norm_num(want) != norm_num(got):
+            err.append(f"calc: {c.get('id')}: text {want!r} but the computed result reads {got!r}")
+        if want and want not in all_text:
+            err.append(f"calc: {c.get('id')}: its result {want!r} is not quoted in the text")
+
+    # figures: every figure in the text is a fact, a calc input or result
+    known = _known_numbers(doc)
+    for s in secs:
+        if s.get("key") in ("sources",):
+            continue
+        t = scrub((s.get("lead") or "") + " " + text_of(s.get("body_html") or ""))
+        for m in NUM.finditer(t):
+            tok = m.group(0)
+            if _is_label(tok):
+                continue
+            n = norm_num(tok)
+            if n not in known and n.rstrip("0").rstrip(".") not in known:
+                err.append(f"figure: {s.get('key')}: {tok.strip()!r} is not in the fact file (…{t[max(0, m.start() - 50):m.end() + 20]}…)")
+
+    # rules in force and announced changes
+    rules = doc.get("rules") or []
+    if not rules:
+        err.append("rules: no rule in force listed (circular number and effective date)")
+    for r in rules:
+        if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
+            err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
+    if "announced_changes" not in doc:
+        err.append("changes: 'announced_changes' is required (an empty list states none is announced)")
+    for c in doc.get("announced_changes") or []:
+        if not c.get("stage") or not _date_ok(c.get("announced")) or c.get("source") not in srcs:
+            err.append(f"changes: {c.get('id')} needs its stage, an ISO announced date and a listed source")
+        if c.get("expected") and not _date_ok(c.get("expected")) and c.get("expected") != "not announced":
+            err.append(f"changes: {c.get('id')} expected date must be ISO or 'not announced'")
+
+    # links: internal links resolve; the overlap map's pages are linked
+    hrefs: List[str] = []
+    for s in secs:
+        hrefs += re.findall(r'href="([^"]+)"', s.get("body_html") or "")
+    for h in hrefs:
+        if h.startswith("/"):
+            p = h.split("#")[0].split("?")[0]
+            if not link_ok(p):
+                err.append(f"link: dead internal link {h}")
+        elif h.startswith("#"):
+            continue
+        elif not h.startswith("https://"):
+            err.append(f"link: {h} is neither an internal path nor https")
+    linked = {h.split("#")[0].split("?")[0] for h in hrefs}
+    for p in (doc.get("links") or {}).get("must_link") or []:
+        if p not in linked:
+            err.append(f"must_link: the overlap map's page {p} is not linked")
+
+    # duplicates: no paragraph repeats one elsewhere in the library (exactly, or 60% of its 8-word runs)
+    if library is not None:
+        mine = f"{doc.get('path')}#"
+        for s in secs:
+            for p in paragraphs(s.get("body_html") or ""):
+                if len(p.split()) < MIN_PARA_WORDS:
+                    continue
+                hits = [w for w in library.same(p) if not w.startswith(mine)]
+                if hits:
+                    err.append(f"duplicate: {s.get('key')}: a paragraph repeats {hits[0]}: \"{p[:80]}…\"")
+                    continue
+                if len(p.split()) >= 40:
+                    nb = library.near(p, skip=mine)
+                    if nb:
+                        err.append(f"duplicate: {s.get('key')}: a paragraph is {nb[1]:.0%} the same as {nb[0]}: \"{p[:80]}…\"")
+
+    # questions and the bank
+    qs = doc.get("questions") or []
+    if len(qs) < 5:
+        err.append(f"questions: {len(qs)} questions (at least 5)")
+    for q in qs:
+        for b in q.get("bank_ids") or []:
+            if bank_ids is not None and b not in bank_ids:
+                err.append(f"questions: bank id {b} is not in the question bank")
+
+    # aspects
+    asp = doc.get("aspects") or {}
+    for a in ASPECTS:
+        e = asp.get(a)
+        if not e:
+            err.append(f"aspects: {a} is not accounted for")
+            continue
+        if e.get("status") == "covered":
+            sec = next((s for s in secs if s.get("key") == e.get("section")), None)
+            if not sec or not e.get("evidence") or e["evidence"] not in text_of(sec.get("body_html") or ""):
+                err.append(f"aspects: {a}: its evidence is not in section {e.get('section')}")
+        elif e.get("status") in ("no_data", "not_applicable"):
+            if len(e.get("reason") or "") < 20:
+                err.append(f"aspects: {a}: a {e['status']} entry needs its reason (20 characters or more)")
+        else:
+            err.append(f"aspects: {a}: unknown status {e.get('status')!r}")
+
+    # the independent check and upkeep
+    rv = doc.get("reviewed") or {}
+    if require_reviewed:
+        if rv.get("by") != "checker" or not _date_ok(rv.get("date")):
+            err.append("reviewed: the independent checker's review (by: checker, date) is required")
+        elif rv.get("findings") is None or rv.get("fixed") is None or int(rv["fixed"]) < int(rv["findings"]):
+            err.append("reviewed: every checker finding must be fixed (findings, fixed)")
+    rf = doc.get("refresh") or {}
+    if not rf.get("rule") or not _date_ok(rf.get("next_review")):
+        err.append("refresh: a refresh rule and an ISO next_review date are required")
+
+    stats = {"doc_id": did, "words": total, "sections": len(secs), "sources": len(srcs), "facts": len(doc.get("facts") or []),
+             "calcs": len(doc.get("calcs") or []), "rules": len(rules), "changes": len(doc.get("announced_changes") or []),
+             "cases": n_cases, "questions": len(qs), "bank_ids": sorted({b for q in qs for b in q.get("bank_ids") or []}),
+             "links": len(set(hrefs)), "digest": hashlib.sha1(raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]}
+    return err, warn, stats
