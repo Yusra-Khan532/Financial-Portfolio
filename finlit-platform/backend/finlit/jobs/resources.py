@@ -96,7 +96,39 @@ def oom_kills(root: str = "/sys/fs/cgroup") -> Optional[int]:
     return None
 
 
+# 24 Dec 2026 (task #16 for #899, C2 from the host samples of 11:19-12:05 UTC): the website was not pushed out by a burst. The steady load (website,
+# ingest, the database) sits about 100-150 MB over the server's memory; every 5 to 11 minutes the kernel moves 100-240 MB of the website to swap,
+# and MemAvailable then reads 410-630 MB for a minute. The gate counted that as free and started a light job into it within seconds
+# (filing-feed-check 11:49:25 after the 11:49:11 swap-out, results-light 11:59:50 after 11:59:40), and the website swapped back in against the new
+# process: /api/health missed. These two readings let the supervisor see a swap-out as it happens (supervisor.SWAP_SETTLE_S).
+def swap_out_pages(vmstat: str = "/proc/vmstat") -> Optional[int]:
+    """The server's pages swapped out since boot (/proc/vmstat pswpout), or None when it cannot be read."""
+    for line in (_read(vmstat) or "").splitlines():
+        k, _, v = line.partition(" ")
+        if k == "pswpout" and v.strip().isdigit():
+            return int(v.strip())
+    return None
+
+
+def memory_full_avg10(path: str = "/proc/pressure/memory") -> Optional[float]:
+    """The share of the last 10 s in which every task waited for memory (the "full" avg10 of /proc/pressure/memory), or None."""
+    for line in (_read(path) or "").splitlines():
+        parts = line.split()
+        if parts and parts[0] == "full":
+            for p in parts[1:]:
+                if p.startswith("avg10="):
+                    try:
+                        return float(p[6:])
+                    except ValueError:
+                        return None
+    return None
+
+
 class SystemResources:
+    def swap_reading(self) -> tuple:
+        """(pages swapped out since boot, memory pressure full avg10); either may be None when it cannot be read."""
+        return swap_out_pages(), memory_full_avg10()
+
     def oom_kills(self) -> Optional[int]:
         return oom_kills()
 

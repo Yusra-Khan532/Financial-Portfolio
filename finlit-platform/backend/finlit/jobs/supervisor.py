@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import signal as sigmod
 import time
 from dataclasses import dataclass, field
@@ -74,6 +75,22 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 24 Dec 2026 (task #16 for #899, C2 from the host samples of 11:19-12:05 UTC; the coordinator and MEM agreed): the website's health misses while
+# ingest ran were not a burst. The steady load sits about 100-150 MB over the server's memory, every 5 to 11 minutes the kernel moves 100-240 MB of
+# the website to swap, MemAvailable then reads 410-630 MB, and the gate started a light job into that room within seconds (filing-feed-check
+# 11:49:25 after the 11:49:11 swap-out, results-light 11:59:50 after 11:59:40; world-tag and world-gauges in swap-out minutes). The website then
+# swapped back in against the new process and /api/health missed. After a swap-out (SWAP_SETTLE_PAGES_S pages a second over the last
+# SWAP_WINDOW_S, or memory pressure "full" at SWAP_SETTLE_FULL) no NEW job starts for SWAP_SETTLE_S, so the memory freed by swapping goes back to
+# the website, not to a new job. Running jobs are never stopped or slowed. Nothing is skipped: a job waits for the settle at most
+# SWAP_SETTLE_MAX_WAIT_S in all, then starts as before even if the server keeps swapping. Measured thresholds: every swap-out with a health miss was
+# 1,276 to 2,745 pages a second over its minute, calm minutes at most 662. A reading that cannot be taken changes nothing (never a wait on a guess).
+SWAP_SETTLE_S = float(os.getenv("JOBS_SWAP_SETTLE_S", "120"))
+SWAP_SETTLE_PAGES_S = float(os.getenv("JOBS_SWAP_SETTLE_PAGES_S", "800"))
+SWAP_SETTLE_FULL = float(os.getenv("JOBS_SWAP_SETTLE_FULL", "10"))
+SWAP_WINDOW_S = 60.0                 # the swap-out rate is taken over the readings of the last minute (the host samples' own span)
+SWAP_MIN_SPAN_S = 20.0               # and only over at least this long: a few seconds' rate says nothing
+SWAP_MAX_SPAN_S = 300.0              # a reading older than this is not compared (after a long pause the rate would say nothing about now)
+SWAP_SETTLE_MAX_WAIT_S = 600.0
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
@@ -198,6 +215,7 @@ class Plan:
     yield_for: Optional[str] = None        # the job a no-promise job pauses for (one that runs alone, or a late one waiting for memory)
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
+    swap_settle: Optional[str] = None      # the server has just swapped memory out: no new job starts (SWAP_SETTLE_S); the reason
     between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
     alone_info: Optional[Dict[str, Any]] = None        # the run-alone turn's numbers for the status page (22 Dec 2026, for #899)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
@@ -246,6 +264,10 @@ class Supervisor:
         self._probe_cache: Dict[str, tuple] = {}
         self._last_reason: Dict[str, str] = {}
         self._due_since: Dict[str, float] = {}
+        self._swap_seen: List[Tuple[float, int]] = []      # (time, pages swapped out since boot) over the last SWAP_WINDOW_S
+        self._settle_until = 0.0
+        self._settle_why = ""
+        self._settle_since: Dict[str, float] = {}           # when each job first waited for a settle (SWAP_SETTLE_MAX_WAIT_S)
         self.last_fresh_report: Optional[Dict[str, Any]] = None
         self.last_error: Optional[str] = None
         self.db_ok = True
@@ -392,6 +414,12 @@ class Supervisor:
             since = (now - self.started_at).total_seconds()
             if since < self.cfg.boot_delay_s:
                 return f"waiting for the web server to settle after the start ({int(self.cfg.boot_delay_s - since)} s)"
+        if plan.swap_settle:
+            first = self._settle_since.setdefault(job.name, now.timestamp())
+            if now.timestamp() - first < SWAP_SETTLE_MAX_WAIT_S:
+                return plan.swap_settle
+        else:
+            self._settle_since.pop(job.name, None)
         running_bulk = [r.job.name for r in self.running.values() if r.job.cls == "bulk"] + [j.name for j in plan.start if j.cls == "bulk"]
         running_light = [r.job.name for r in self.running.values() if r.job.cls == "light"] + [j.name for j in plan.start if j.cls == "light"]
         running_audit = [r.job.name for r in self.running.values() if r.job.cls == "audit"] + [j.name for j in plan.start if j.cls == "audit"]
@@ -683,6 +711,41 @@ class Supervisor:
             return []
         return live
 
+    def _swap_settle(self, now: datetime) -> Optional[str]:
+        """The reason no new job starts now because the server has just swapped memory out (SWAP_SETTLE_S), or None. Reads
+        resources.swap_reading() (pages swapped out since boot, memory pressure full avg10); without it, or when a reading fails, None."""
+        fn = getattr(self.resources, "swap_reading", None)
+        if SWAP_SETTLE_S <= 0 or fn is None:
+            return None
+        try:
+            out, full = fn()
+        except Exception:
+            return None
+        t = now.timestamp()
+        hit = []
+        if isinstance(out, int):
+            self._swap_seen = [(t0, o0) for t0, o0 in self._swap_seen if t - t0 <= SWAP_MAX_SPAN_S and o0 <= out]
+            # the oldest reading of the last minute; when the ticks were further apart (a slow tick), the newest one before it
+            inside = [r for r in self._swap_seen if t - r[0] <= SWAP_WINDOW_S]
+            before = [r for r in self._swap_seen if t - r[0] > SWAP_WINDOW_S]
+            ref = inside[0] if inside and t - inside[0][0] >= SWAP_MIN_SPAN_S else (before[-1] if before else None)
+            if ref is not None:
+                t0, o0 = ref
+                rate = (out - o0) / (t - t0)
+                if rate >= SWAP_SETTLE_PAGES_S:
+                    hit.append(f"{rate:.0f} pages a second swapped out over the last {int(t - t0)} s")
+            self._swap_seen.append((t, out))
+        if isinstance(full, (int, float)) and full >= SWAP_SETTLE_FULL:
+            hit.append(f"memory pressure full {full:g}%")
+        if hit:
+            if t >= self._settle_until:
+                log.info("the server is swapping memory out (%s): no new job starts for %d s", ", ".join(hit), int(SWAP_SETTLE_S))
+            self._settle_until, self._settle_why = t + SWAP_SETTLE_S, ", ".join(hit)
+        if t < self._settle_until:
+            return (f"waiting: the server has just moved memory to swap ({self._settle_why}); new jobs start once it settles (about "
+                    f"{int(self._settle_until - t) + 1} s), so the memory freed by swapping goes back to the website, not to a new job")
+        return None
+
     def _keeps_slice(self, r: Running, plan: Plan, now: datetime, member_live: bool) -> bool:
         """A running no-promise job that is overdue (no_promise_overdue), or a due_by job behind its pace line (plan.behind), keeps its slice:
         off market hours always (the earlier rule), in market hours unless what it would step aside for is members' live work. Pure: tested."""
@@ -740,6 +803,7 @@ class Supervisor:
                            and (n in self.running or verdicts[n].due)), None)
         await self.refresh_weights(now)
         snap = self.resources.snapshot()
+        plan.swap_settle = self._swap_settle(now)
         await self._load_idle(now)
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
