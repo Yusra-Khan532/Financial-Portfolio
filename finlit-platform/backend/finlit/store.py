@@ -218,20 +218,24 @@ WEB_COMMAND_TIMEOUT_S = 10.0
 JOB_COMMAND_TIMEOUT_S = 120.0
 WEB_CONNECT_TIMEOUT_S = 15.0
 JOB_CONNECT_TIMEOUT_S = 60.0
+# A command an operator runs by hand (docker exec, no FINLIT_JOB_NAME) got the website's 10 s: finedge-ask-again's dry run ended on a TimeoutError on the
+# live server (23 Dec 2026, for #899). The worker commands that read the whole FinEdge capture ask for this instead (worker.BY_HAND_LONG).
+BY_HAND_COMMAND_TIMEOUT_S = 300.0
 
 
 def is_job_process() -> bool:
     return bool(os.getenv("FINLIT_JOB_NAME", "").strip())
 
 
-def command_timeout() -> float:
+def command_timeout(by_hand: Optional[float] = None) -> float:
+    """`by_hand`: the limit of a command run by hand (not by the job runner). The setting overrides it, and a job process keeps its own."""
     raw = os.getenv("FINLIT_DB_COMMAND_TIMEOUT", "").strip()
     try:
         if raw and float(raw) > 0:
             return float(raw)
     except ValueError:
         pass
-    return JOB_COMMAND_TIMEOUT_S if is_job_process() else WEB_COMMAND_TIMEOUT_S
+    return JOB_COMMAND_TIMEOUT_S if is_job_process() else by_hand or WEB_COMMAND_TIMEOUT_S
 
 
 def connect_timeout() -> float:
@@ -412,16 +416,17 @@ class Store:
 
     @classmethod
     async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS,
-                      patient: bool = False) -> "Store":
+                      patient: bool = False, by_hand_timeout: Optional[float] = None) -> "Store":
         """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed.
-        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S)."""
+        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S).
+        `by_hand_timeout`: the statement limit of a long command run by hand (see command_timeout)."""
         settings = settings or get_settings()
         dsn, extra = prepare_dsn(settings.database_url)
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
         pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(by_hand_timeout), timeout=connect_timeout(),
                      server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         pool.patient = patient

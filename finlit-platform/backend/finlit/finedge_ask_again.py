@@ -48,7 +48,9 @@ async def _limits(conn) -> List[str]:
 
 async def _price_gaps(conn) -> List[str]:
     """Single refused years with an earlier year held. "Held" is read from the answers themselves (first_period of an answer with rows), never from the
-    window asked. Per endpoint, through the plan's (tier, endpoint, ...) index and finedge_raw's request-key index; no answer body is read."""
+    window asked. Per endpoint, through the plan's (tier, endpoint, ...) index and finedge_raw's request-key index; no answer body is read.
+    Only the answers of ok and pending requests are looked up: an answer with rows leaves its request ok (or pending, while it is asked again), and
+    the refused ones, about six of every seven in tier 5, hold none (24 Dec 2026: looking those up too passed the statement limit on the live server)."""
     keys: List[str] = []
     for ep in DAILY_ENDPOINTS:
         refused = await conn.fetch(
@@ -61,7 +63,7 @@ async def _price_gaps(conn) -> List[str]:
         for i in range(0, len(symbols), 500):
             for r in await conn.fetch(
                     "SELECT p.symbol, coalesce(p.basis, '') AS basis, min(left(w.first_period, 4)::int) AS y FROM finedge_plan p JOIN finedge_raw w ON w.req_key = p.req_key "
-                    "WHERE p.tier = 5 AND p.endpoint = $1 AND p.symbol = ANY($2::text[]) AND w.http_status = 200 AND w.rows > 0 AND w.first_period ~ '^[0-9]{4}' "
+                    "WHERE p.tier = 5 AND p.endpoint = $1 AND p.state IN ('ok', 'pending') AND p.symbol = ANY($2::text[]) AND w.http_status = 200 AND w.rows > 0 AND w.first_period ~ '^[0-9]{4}' "
                     "GROUP BY 1, 2", ep, symbols[i:i + 500]):
                 first[(r["symbol"], r["basis"])] = r["y"]
         keys += [r["req_key"] for r in refused if first.get((r["symbol"], r["basis"]), 9999) < r["y"]]
