@@ -193,7 +193,7 @@ def _src_html(doc: Dict[str, Any]) -> str:
         if s.get("section"):
             bits.append(_html.escape(s["section"]))
         link = f'<a class="kd-lk2" href="{_html.escape(s.get("url") or "")}" rel="noopener">{_html.escape(s.get("url") or "")}</a>'
-        items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {s.get("published")}; '
+        items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {_html.escape(published_text(s.get("published")))}; '
                      f'read {s.get("read")}. {link}</li>')
     return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
 
@@ -316,6 +316,33 @@ def library_paragraphs(extra: Iterable[Tuple[str, str]] = (), skip_k: str = "") 
 
 
 # ------------------------------------------------------------------------------------------------ the audit (P5)
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def _published(v: Any) -> Optional[date]:
+    """A source's publication date as the page prints it: a day (2026-12-24), or only a month (2026-11) or a year (1979) when the page prints
+    no day; never a day made up to fill the field. Returns the earliest date it can mean, or None when it is not one of the three forms."""
+    if not isinstance(v, str):
+        return None
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            return date.fromisoformat(v)
+        if re.fullmatch(r"\d{4}-\d{2}", v):
+            return date(int(v[:4]), int(v[5:]), 1)
+        if re.fullmatch(r"\d{4}", v):
+            return date(int(v), 1, 1)
+    except ValueError:
+        return None
+    return None
+
+
+def published_text(v: Any) -> str:
+    """2026-12-24 stays as it is; 1979-06 reads "June 1979"; 1979 reads "1979"."""
+    if isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}", v) and _published(v):
+        return f"{MONTHS[int(v[5:]) - 1]} {v[:4]}"
+    return str(v or "")
+
+
 def _date_ok(v: Any) -> bool:
     if not isinstance(v, str) or not DATE_RX.match(v):
         return False
@@ -449,12 +476,15 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         for f in ("publisher", "document", "url"):
             if not s.get(f):
                 err.append(f"source_date: source {sid} has no {f}")
-        if not _date_ok(s.get("published")):
-            err.append(f"source_date: source {sid} has no publication date")
+        pub = _published(s.get("published"))
+        if pub is None:
+            err.append(f"source_date: source {sid} has no publication date (a day, or the month or year the page prints)")
         if not _date_ok(s.get("read")):
             err.append(f"source_date: source {sid} has no date read")
         elif date.fromisoformat(s["read"]) > today:
             err.append(f"source_date: source {sid} read in the future ({s['read']})")
+        elif pub and pub > date.fromisoformat(s["read"]):
+            err.append(f"source_date: source {sid} published ({s['published']}) after it was read ({s['read']})")
     used = {f.get("source") for f in doc.get("facts") or []} | {r.get("source") for r in doc.get("rules") or []} | \
            {c.get("source") for c in doc.get("announced_changes") or []}
     for sid in srcs:

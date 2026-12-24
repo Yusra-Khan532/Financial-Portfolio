@@ -121,6 +121,24 @@ def test_a_source_without_a_date_fails():
         assert errors_with(d, "source_date"), f
 
 
+def test_a_source_dated_only_by_month_or_year_passes_and_reads_as_printed():
+    """A page that prints only "June 1979" or "2026" is dated as printed, never padded to a made-up day."""
+    for v, shown in (("1979-06", "June 1979"), ("1979", "1979"), ("2024-06-27", "2024-06-27")):
+        d = good()
+        d["sources"][0]["published"] = v
+        assert errors_with(d, "source_date") == [], v
+        assert knowledge.published_text(v) == shown
+        assert f"Published {shown};" in knowledge.to_pack(d)["sections"][-1]["body_html"]
+
+
+def test_a_malformed_publication_date_or_one_after_the_date_read_fails():
+    for v in ("2026-13", "June 1979", "79", "2026-02-30", "2026-12-25"):
+        d = good()
+        d["sources"][0]["published"] = v
+        d["sources"][0]["read"] = "2026-12-24"
+        assert errors_with(d, "source_date"), v
+
+
 def test_a_fact_without_a_listed_source_fails():
     d = good()
     d["facts"][0]["source"] = "nowhere"
@@ -287,6 +305,24 @@ def test_kcalc_examples_match_hand_checked_values():
     assert round(kcalc.xirr([("2025-01-01", -1000), ("2026-01-01", 1100)]), 4) == 0.1
     assert kcalc.indian(12345678) == "1,23,45,678" and kcalc.indian(999) == "999"
     assert round(kcalc.dilution(900, 100), 2) == 0.1
+    assert round(kcalc.ratio(54.64, 100), 4) == 0.5464 and kcalc.after_charge(50000, 0.01) == 49500
+
+
+def test_kcalc_sip_conventions_match_the_closed_forms_and_the_calculators_default():
+    """The FinLit SIP calculator (pages/SipCalculator.tsx) starts with annual ÷ 12 and end-of-month instalments; the four conventions differ."""
+    p, n = 10000, 180
+    i_m, i_e = 0.01, 1.12 ** (1 / 12) - 1
+    closed = {("monthly", False): p * ((1 + i_m) ** n - 1) / i_m, ("effective", False): p * ((1 + i_e) ** n - 1) / i_e}
+    closed[("monthly", True)] = closed[("monthly", False)] * (1 + i_m)
+    closed[("effective", True)] = closed[("effective", False)] * (1 + i_e)
+    for (comp, start), want in closed.items():
+        assert round(kcalc.sip_fv(p, 0.12, n, at_start=start, compounding=comp), 2) == round(want, 2), (comp, start)
+    assert round(kcalc.sip_fv(p, 0.12, n, at_start=False, compounding="monthly")) == 4995802      # the calculator's default reading
+    assert round(kcalc.sip_fv(p, 0.12, n)) == 4759314                                             # effective, start of month
+    flat = kcalc.step_up_sip_fv(p, 0.12, 15, 0.0, at_start=False, compounding="monthly")
+    assert round(flat, 2) == round(closed[("monthly", False)], 2)
+    with pytest.raises(ValueError):
+        kcalc.period_rate(0.12, "daily")
 
 
 def test_the_list_has_199_documents_with_unique_paths_under_the_prefix():

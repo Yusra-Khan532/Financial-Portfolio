@@ -21,20 +21,32 @@ def monthly_rate(annual_rate: float) -> float:
     return (1 + annual_rate) ** (1 / 12) - 1
 
 
-def sip_fv(monthly: float, annual_rate: float, months: int, at_start: bool = True) -> float:
-    """The value after `months` of equal monthly instalments, each compounding at the monthly equivalent of annual_rate. at_start: each
-    instalment is invested at the start of its month (the usual SIP convention, one month's growth on the last instalment)."""
-    i = monthly_rate(annual_rate)
+def period_rate(annual_rate: float, compounding: str = "effective") -> float:
+    """The monthly rate a SIP example uses. "effective": the rate that compounds to exactly annual_rate over 12 months; "monthly": annual ÷ 12
+    (the formula sheet's convention and the FinLit SIP calculator's default, /tools/sip-calculator). A document names the one it uses."""
+    if compounding == "monthly":
+        return annual_rate / 12
+    if compounding == "effective":
+        return monthly_rate(annual_rate)
+    raise ValueError(f"compounding is 'effective' or 'monthly', not {compounding!r}")
+
+
+def sip_fv(monthly: float, annual_rate: float, months: int, at_start: bool = True, compounding: str = "effective") -> float:
+    """The value after `months` of equal monthly instalments, each compounding at period_rate(annual_rate, compounding). at_start: each
+    instalment is invested at the start of its month (one month's growth on the last instalment); False: at the end (the calculator's
+    default)."""
+    i = period_rate(annual_rate, compounding)
     if i == 0:
         return monthly * months
     fv = monthly * (((1 + i) ** months - 1) / i)
     return fv * (1 + i) if at_start else fv
 
 
-def step_up_sip_fv(monthly: float, annual_rate: float, years: int, step_up: float, at_start: bool = True) -> float:
+def step_up_sip_fv(monthly: float, annual_rate: float, years: int, step_up: float, at_start: bool = True,
+                   compounding: str = "effective") -> float:
     """A SIP whose instalment rises by `step_up` (0.10 = 10%) once a year: year k's twelve instalments are monthly × (1 + step_up)^k, each
-    compounded to the end of the last month."""
-    i = monthly_rate(annual_rate)
+    compounded to the end of the last month at period_rate(annual_rate, compounding)."""
+    i = period_rate(annual_rate, compounding)
     total = 0.0
     n = years * 12
     for m in range(n):
@@ -153,9 +165,21 @@ def pe(price: float, eps: float) -> float:
     return price / eps
 
 
+def ratio(part: float, whole: float) -> float:
+    """part ÷ whole: a share (an offer for sale's part of an issue, 0.5464 = 54.64%) or a plain ratio. A document uses this, not pe(), for a
+    share, so the example reads as what it is."""
+    return part / whole
+
+
+def after_charge(amount: float, charge: float) -> float:
+    """What is left of `amount` after a charge of `charge` (0.01 = 1%): an exit load on a redemption, a fee taken from a sum."""
+    return amount * (1 - charge)
+
+
 FUNCS: Dict[str, Callable[..., object]] = {f.__name__: f for f in (
     lumpsum_fv, monthly_rate, sip_fv, step_up_sip_fv, invested, cagr, absolute_return, xirr, sip_xirr, units_bought, rupee_cost_average,
-    expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe)}
+    expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe, period_rate, ratio,
+    after_charge)}
 
 
 def run(fn: str, args: Dict[str, object], key: str = "") -> float:
