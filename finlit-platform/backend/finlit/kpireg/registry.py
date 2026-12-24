@@ -159,6 +159,14 @@ IT = Industry(
             sources=("vertical_bfsi",), comparable=False,
             segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
                                  r"(?: \(bfsi\))?")),
+        # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
+        Kpi("employee_cost_pct", "Employee cost, % of revenue", "Worked out by FinLit from the results filing's own lines "
+            "(kpireg/results_derived.py): 100 x employee benefits expense / revenue from operations.", "%",
+            (RESULTS,), "How much of the revenue goes to the people who deliver the work.",
+            "Only when the results filing prints both lines (RESULTS-READER's reader, tied to the filing's totals). A line Schedule III lets a "
+            "company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the company prints itself for the "
+            "quarter is shown first.",
+            sources=("employee_cost_pct",)),
     ),
 )
 
@@ -233,6 +241,14 @@ AUTOS = Industry(
             "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",), comparable=False),
         Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
             "How much of the volume is electric.", _OWN, sources=("ev_share",), comparable=False),
+        # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
+        Kpi("material_cost_pct", "Material cost, % of revenue", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+            "100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations.", "%",
+            (RESULTS,), "How much of the revenue goes on materials and bought-in goods; it moves with commodity prices and the mix.",
+            "Only when the results filing prints revenue and the cost of materials (RESULTS-READER's reader, tied to the filing's totals). A line "
+            "Schedule III lets a company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the company prints "
+            "itself for the quarter is shown first.",
+            sources=("material_cost_pct",)),
     ),
 )
 
@@ -393,7 +409,11 @@ FMCG = Industry(
             ("industry", "Household Products"), ("industry", "Beverages")),
     kpis=(_k("volume_growth", "Underlying volume growth", "Growth in the quantity sold over the same quarter a year ago, as the company prints it.", "%",
              "Growth from selling more, not from prices.", "Many companies say it only in words.", comparable=False),
-          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials.", comparable=False),
+          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue, as the company prints it; where it does "
+             "not, worked out from the results filing: 100 x (revenue from operations - (cost of materials consumed + purchases of "
+             "stock-in-trade + changes in inventories)) / revenue from operations.", "%", "What is left after the cost of materials.",
+             "A line Schedule III lets a company leave out when nil counts as nil; any other line not printed leaves no figure. A figure the "
+             "company prints itself for the quarter is shown first.", filed=(RESULTS, DECK, CALL), comparable=False),
           _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
              "How much the company spends on its brands.", comparable=False)),
 )

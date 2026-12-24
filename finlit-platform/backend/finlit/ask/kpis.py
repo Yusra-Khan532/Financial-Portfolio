@@ -134,6 +134,7 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("geo_europe", "Revenue share: Europe", "%", "share of revenue from Europe (with the UK when printed together)"),
         Measure("geo_india", "Revenue share: India", "%", "share of revenue from India"),
         Measure("vertical_bfsi", "Revenue share: BFSI", "%", "share of revenue from banking, financial services and insurance (BFSI) clients"),
+        Measure("employee_cost_pct", "Employee cost, % of revenue", "%", "employee benefits expense as a % of revenue from operations"),
     ),
     "pharma": (
         Measure("us_revenue", "US revenue", "cr", "revenue from the US or North America formulations"),
@@ -153,6 +154,7 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("vol_export", "Vehicles exported", "units", "vehicles exported"),
         Measure("asp", "Average selling price", "rs", "average selling price or realisation per vehicle"),
         Measure("ev_share", "Electric vehicles, share of volume", "%", "electric vehicles as a % of volumes sold"),
+        Measure("material_cost_pct", "Material cost, % of revenue", "%", "cost of materials, purchases of stock-in-trade and changes in inventories as a % of revenue from operations"),
     ),
     # task #887 (the Industry KPI registry): the other ten industries' measures, read the same way (each value with its quote on its page)
     "power": (

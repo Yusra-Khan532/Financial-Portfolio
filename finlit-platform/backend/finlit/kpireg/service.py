@@ -27,6 +27,7 @@ from .. import jsonx
 from . import bank_deck as BD
 from . import bank_results as BR
 from . import deck_more as DM
+from . import results_derived as RDV
 from . import deck_results as DR
 from . import insurance_results as IR
 from . import life_deck as LD
@@ -181,12 +182,14 @@ def segment_values(ind: R.Industry, rows: Sequence[Dict[str, Any]]) -> List[Dict
 
 
 def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
-    """One value per company, KPI and quarter: a results filing before a presentation before a call; the rule reader before the model on the
-    same document kind; then the newest filing. Pure."""
+    """One value per company, KPI and quarter: a printed figure before a worked-out one; a results filing before a presentation before a call;
+    the rule reader before the model on the same document kind; then the newest filing. Pure."""
     out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
 
-    def rank(v: Dict[str, Any]) -> Tuple[int, int, int]:
-        return (KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
+    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int]:
+        # a figure the company prints always before one FinLit works out (derive_cost, results_derived), whatever the document
+        return (1 if v["source"] == "derived" else 0, KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1,
+                -(v["filed"].toordinal() if v.get("filed") else 0))
 
     for v in values:
         k = (v["symbol"], v["kpi"], v["period_end"])
@@ -373,13 +376,19 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     values = await _values(conn, ind, syms, since) if syms else []
     if "cost_per_tonne" in ind.kpi_ids:
         values += derive_cost(values)
+    if ind.key in RDV.KEYS and syms:                # worked out from the results filing's own lines (#887, 24 Dec 2026)
+        derived, _ = RDV.derive(ind.key, [dict(r) for r in await conn.fetch(
+            "SELECT symbol, basis, statement, period_end, row, role, source_link, filed, page, reader, read_at FROM filing_statement_rows "
+            "WHERE symbol = ANY($1::text[]) AND statement = 'pl_quarterly' AND superseded_at IS NULL AND period_end >= $2", syms, since)])
+        values += derived
     docs, read = await _docs(conn, syms, since) if syms else ([], {})
     titles = {d["link"]: d["title"] for d in docs if d.get("title")}
     body = table(ind, companies, values, docs, read, today, titles)
     return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
             "kpis": R.public(ind)["kpis"], "note": ind.note, **body,
-            "rule": ("Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit); a "
-                     "blank gives its reason. Describes the companies' filings; not a recommendation.")}
+            "rule": ("Each figure is the company's own, copied from the document, page and line given with it; a figure marked derived is worked "
+                     "out by FinLit from that document's own lines, with its formula in the basis, and only where the company prints none. A blank "
+                     "gives its reason. Describes the companies' filings; not a recommendation.")}
 
 
 async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
