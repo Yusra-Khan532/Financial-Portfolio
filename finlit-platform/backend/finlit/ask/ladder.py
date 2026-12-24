@@ -413,13 +413,21 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
             # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
             # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
             # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            # OWN-AI (the coordinator, 24 Dec 2026, AI-CONTENT's finding, h2h M6-28): a Learn FAQ written for this very question (written_for:
+            # its heading is the question, word for word), found by the open search, leads the sections whatever picked them: "Which companies
+            # in the paints industry gained or lost market share ...?" read the paints report's "Scale and peers" lead while B89's answer,
+            # returned first, never reached the reply. Only the written-for pieces join the sections then; the rest stay out, as before.
             first = []
-            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+            by_word = got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"])
+            if got:
                 for n2, a2, t2 in reads:
                     e2 = _env(t2)
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
-                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        plain = plain_pieces(d2["learn"])
+                        mine = [x for x in plain if written_for(x, question)]      # none when no question is given
+                        if mine or by_word:
+                            first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
                             used.append((n2, a2))
                         break
@@ -3495,8 +3503,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
-            gap = unheld(question, lines)
-            kept = None if faq_answers(question, lines) else not_kept(question)
+            written = faq_answers(question, lines)        # a Learn FAQ written for this question is shown: FinLit holds the answer (M6-28)
+            gap = None if written else unheld(question, lines)
+            kept = None if written else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
