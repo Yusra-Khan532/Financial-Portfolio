@@ -1674,6 +1674,13 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Opti
         return None
 
 
+def _live_only(question: str) -> bool:
+    """A question only a live card answers, so no kept (nightly) card is read or made for it: a group's revenue growth in the latest quarter
+    (M6-10, ask/groupresults.py), whose kept document card was the industry's combined figure, never the companies' ranking."""
+    from .groupresults import asks_group_growth
+    return bool(asks_group_growth(question or ""))
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
                    sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
@@ -1683,7 +1690,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
     card: Optional[Dict[str, Any]] = None
     try:
-        raw = await store.redis.get(key)
+        # M6-10 (B3, 24 Dec 2026): a group's revenue growth in the latest quarter is the live ranking (groupresults); a kept document card (the
+        # industry's combined figure) never stands in for it
+        raw = None if _live_only(question) else await store.redis.get(key)
         card = json.loads(raw) if raw else None
     except Exception:
         card = None
@@ -1811,6 +1820,9 @@ async def precompute(store: Any, n: int = TOP, max_minutes: float = 20.0) -> Dic
         for q in questions:
             if time.monotonic() - started > max_minutes * 60:
                 break
+            if _live_only(q):                  # M6-10: answered live, never kept (card_for reads no kept card for it)
+                done += 1
+                continue
             for tier, levels in (("free", ["free"]), ("paid", ["free", "paid"])):
                 try:
                     card = await document_card(conn, q, levels)
