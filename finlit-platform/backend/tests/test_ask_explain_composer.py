@@ -140,3 +140,17 @@ def test_a_note_or_source_line_in_a_block_is_never_dropped(on):
     for x in lines:
         if x.strip() and x != "From FinLit Learn:":
             assert x in got["lines"], x
+
+
+def test_a_plain_sentence_from_the_answers_own_document_reads_it(on):
+    lines = ["From FinLit Learn:",
+             "- **How often does the market fall 10% or more in a year?** In 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%). "
+             "(FinLit Learn: How often the market falls 10% or more › Questions people ask › How often does the market fall 10% or more in a year? · 24 Dec 2026, finlitventures.com/learn/economy/x#faq)",
+             "- A count over five years shows what happened in those years only; it says nothing about how often falls will come. "
+             "(FinLit Learn: How often the market falls 10% or more › How the counts were made · 24 Dec 2026, finlitventures.com/learn/economy/x#read2)"]
+    got = explain.compose("How often does the market fall 10% or more in a year?", lines)
+    m = got["parts"]["meaning"][0]
+    assert m.startswith("A count over five years shows what happened in those years only") and "(FinLit Learn: How often the market falls" in m
+    assert m == lines[2][2:]                                      # the whole piece, verbatim, cite and all
+    assert "\n".join(got["lines"]).count("A count over five years") == 1     # said once: moved, never repeated
+    assert lines[1] in got["lines"] and lines[2] in got["lines"]  # every held line still there, word for word

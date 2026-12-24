@@ -35,7 +35,9 @@ WATCH_MAX = 2
 # a line that says what was not held or could not be read is never the answer (ladder._NOT_HELD_LINE, and the phrases every such line uses)
 _NOT_HELD = re.compile(r"\bnothing is guessed\b|\bcould not read\b|\bholds? no\b|\bdoes not hold\b|\bnot worked out\b", re.I)
 _CITE_HEAD = re.compile(r"\((?:FinLit Learn|FinLit)\s*:?\s*([^()]*)\)\s*\.?\s*$")
-_EXPLAINS = re.compile(r"›\s*(?:what (?:the |it |this |a |an )?[^›·]{0,60}\b(?:is|are|means?|measures?)|how to read[^›·]*)\s*·", re.I)
+_EXPLAINS = re.compile(r"›\s*(?:what (?:the |it |this |a |an )?[^›·]{0,60}\b(?:is|are|means?|measures?|shows?)|how to read[^›·]*|"
+                       r"why (?:it|this|they) matters?|the terms used here)\s*·", re.I)
+_DOC = re.compile(r"\((?:FinLit Learn|FinLit)\s*:?\s*([^›·()]+?)\s*›")
 _WATCH = re.compile(r"›\s*what to watch(?: next)?\s*·", re.I)
 _WRITTEN_FAQ = re.compile(r"^\*\*[^*]+\?\*\*")
 # words that give a reason: allowed in a sentence the composer writes only when a held line has the same word
@@ -108,6 +110,24 @@ def _meaning_of(answer: str, others: Sequence[str]) -> Tuple[List[str], Optional
     for line in others:
         if _EXPLAINS.search(line):
             return [line[2:].strip()], None
+    # a sentence with no figure from another held piece of the answer's own document, verbatim with that piece's cite ("A count over five
+    # years shows what happened in those years only; it says nothing about how often falls will come.")
+    doc = _DOC.search(answer)
+    if doc:
+        for line in others:
+            d = _DOC.search(line)
+            if not d or d.group(1).strip() != doc.group(1).strip():
+                continue
+            if _WRITTEN_FAQ.match(line[2:]):
+                continue                               # a FAQ answers its own question: context, never the reading of this one
+            cite = _CITE_HEAD.search(line)
+            body = line[2:cite.start()].strip() if cite else line[2:].strip()
+            first = (_sentences(body) or [""])[0].strip()
+            # the piece is the reading when it opens on a plain sentence with no figure; it moves whole (verbatim, cite and all), so nothing
+            # repeats and nothing is dropped
+            if (len(first.split()) >= 8 and not figures_in(first) and not first.endswith(("?", ":", "…")) and not CAUSE.search(first)
+                    and not re.match(r"^(?:it|its|they|their|these|those|this|that|and|but|so|also)\b", first, re.I)):
+                return [line[2:].strip()], None
     m = _CAGR.search(answer)
     if m:
         return [f"That is {m.group('all')} in all over {m.group('n')} years, about {m.group('rate')} compounded each year."], None
