@@ -141,8 +141,14 @@ with every question, and "what is in my portfolio and my watchlist" was answered
   Hinglish), or a chat where an earlier question or answer was about it, is answered on FinLit's own server (reason "own_data"), never by
   the writer (`ask/owndata.py`); "anything new in my holdings?" gets the same dated rows the writer used to be given, now as the answer itself
   (`whatsnew.answer`), kept in the question memory as before;
-- what is still sent: the question, the recent messages of that chat, the plan's name (it decides what FinLit data may be quoted), the page the
-  member asked from, and FinLit's own data read for the answer.
+- fail closed: every tool is classed public or account by name (`tools.PUBLIC`, `tools.ACCOUNT`); only a public tool is offered to or run
+  for the writer, so a tool added later and not classed never reaches it (a test fails until it is classed). The note with the question is
+  built from an allow-list of named blocks (`owndata.OUTSIDE_BLOCKS`); a block not listed is never sent. Our own templates that write a
+  member's own data (portfolio, watchlist, what's new, holdings, funds, alerts) are tested so a follow-up after any of them stays home;
+- not sent either: the member's plan (the tools apply it on FinLit's server), an account page they asked from (/portfolio, /watchlist,
+  /alerts, /account ...), and "since you last asked" (an earlier chat), which the member still sees on FinLit's server;
+- what is still sent: the question, the recent messages of that chat (with the figures its earlier answers read), the public FinLit page
+  asked from (a company, fund or Learn page), and FinLit's own data read for the answer.
 Tests at the network layer, on every byte of every request (first turn, follow-up, the portfolio page, an account tool the writer asks for):
 `backend/tests/test_writer_w1b.py`.
 

@@ -243,6 +243,21 @@ MINE = [
 # WRITER W1b (24 Dec 2026): the member's account tools. An outside writer never gets them (definitions(account=False)) and run_outside()
 # refuses them: account data stays on FinLit's own server (ask/owndata.py).
 ACCOUNT = frozenset(t.name for t in MINE)
+# Fail closed (the coordinator, 24 Dec 2026): every tool is classed here by name, public or account. Only PUBLIC is offered to or run for an
+# outside writer; a tool in neither class is neither offered nor run, and tests/test_writer_w1b.py fails until it is classed. Public means it
+# reads only FinLit's shared data: what it returns is the same for every member on the same plan (the gateway reads as the member only for the
+# plan's limits), never their lists, saved screens, alerts, notes, history or account. Checked route by route on 24 Dec 2026.
+PUBLIC = frozenset({
+    "get_batch_quotes", "get_bulk_block_deals", "get_company_brief", "get_company_card", "get_company_profile", "get_company_section",
+    "get_data_freshness", "get_discovery", "get_earnings_calls", "get_etf", "get_fii_dii_flows", "get_finance_framework", "get_financials",
+    "get_finlit_prism", "get_finlit_score", "get_fund_details", "get_global_links", "get_government_schemes", "get_india_economy",
+    "get_insider_trades", "get_insights_and_blogs", "get_ipo_calendar", "get_market_overview", "get_market_series", "get_news_and_filings",
+    "get_official_monthly_data", "get_price_history", "get_quarter_results", "get_ratios", "get_results_calendar", "get_sector_heat",
+    "get_sector_history", "get_sector_pulse", "get_sector_rotation", "get_shareholding", "get_stock_quote", "get_superinvestors", "get_trade_policy",
+    "get_unlisted_company", "get_world_analogs", "get_world_brief", "get_world_driver", "get_world_stories", "get_world_story", "list_etfs",
+    "lookup_glossary", "portfolio_risk", "read_company_document", "read_finlit_page", "screen_by_finlit_score", "screen_shareholding",
+    "screen_stocks", "search_company_filings", "search_documents", "search_funds", "search_stocks",
+})
 ACCOUNT_ARGS = {"portfolio_risk": "use_my_portfolio"}   # a tool's argument that reads the member's own lists: dropped and refused the same way
 ACCOUNT_WORDS = {"portfolio_risk": ", or the member's own portfolio (use_my_portfolio: its saved quantities x latest prices)"}   # and its words
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, TP.tool(), *R.TOOLS, SP.tool()]   # TP: trade policy (task #884; before the risk tools, whose place at the end is pinned); P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
@@ -286,10 +301,11 @@ def definitions(world: Optional[bool] = None, account: bool = True) -> List[Dict
     with the question (routing.note), after the cached part.
     Global Desk Part 20 (task #649, D121): while the desk is open to the member (`world`, else the ask route's W.OPEN for this answer) the desk's
     seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries.
-    WRITER W1b: `account=False` (every outside writer) leaves out the member's account tools (ACCOUNT); still one fixed list for every member."""
+    WRITER W1b: `account=False` (every outside writer) offers only the PUBLIC tools (never ACCOUNT, never one not classed yet); still one fixed
+    list for every member."""
     out: List[Dict[str, Any]] = []
     for t in TOOLS + (W.TOOLS if (W.OPEN.get() if world is None else world) else []):
-        if not account and t.name in ACCOUNT:
+        if not account and t.name not in PUBLIC:     # an account tool, or one not classed yet: never offered to the outside writer
             continue
         schema = t.listing()["inputSchema"]
         if not account and t.name in ACCOUNT_ARGS:
@@ -316,9 +332,9 @@ REFUSED_OUTSIDE = {"text": "The member's own lists are not read for this answer.
 
 
 async def run_outside(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:
-    """WRITER W1b: a tool call an outside writer asked for. The member's account tools (and an argument that reads their lists) are refused
+    """WRITER W1b: a tool call an outside writer asked for. Anything but a PUBLIC tool (and an argument that reads the member's lists) is refused
     without any read, as a second guard behind the list (definitions(account=False)); anything else is run() as usual."""
-    if name in ACCOUNT or (name in ACCOUNT_ARGS and isinstance(args, dict) and args.get(ACCOUNT_ARGS[name])):
+    if name not in PUBLIC or (name in ACCOUNT_ARGS and isinstance(args, dict) and args.get(ACCOUNT_ARGS[name])):
         return dict(REFUSED_OUTSIDE)
     return await run(gw, name, args)
 

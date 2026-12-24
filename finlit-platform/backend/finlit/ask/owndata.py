@@ -29,7 +29,10 @@ _I_OWN = re.compile(r"\bwhat (?:do|did) i (?:own|hold|have|buy|bought|ask)\b|\b(
                     r"|\bmere paas\b|\bmeri (?:holding|kamai)\b|\bwhat'?s new for me\b|\bwhat'?s new with me\b", re.I)
 # an answer FinLit wrote from the member's own lists (ladder.my_lines, whatsnew, mine): a chat that carries one stays home
 _OWN_ANSWER = re.compile(r"\byour (?:equity portfolio|watchlists?|mutual fund portfolio|holdings|portfolio) on finlit\b|\bon your equity portfolio\b"
-                         r"|\bof your companies\b|\bin \d+ of your (?:funds|etfs|watchlists)\b|\bin your (?:fund|etf)s?\b", re.I)
+                         r"|\bof your companies\b|\bin \d+ of your (?:funds|etfs|watchlists)\b|\bin your (?:fund|etf)s?\b"
+                         # ladder.MY_PLAN_LINE, whatsnew.NOTHING_KEPT, mine.lines (holding, buy price, funds, ETFs, watchlists, alerts)
+                         r"|\byour equity portfolio and watchlists\b|\bin your equity portfolio\b|\bequity portfolio: \d|\bthrough (?:funds|etfs): "
+                         r"|\bof your units\b|\bbuy price you entered\b|\byour statement's rate\b|\bwatchlists? '|(?:^|[\s.])alert: ", re.I)
 _YOU_HOLD = re.compile(r"\b[Yy]ou (?:hold|own|watch) (?:\d|[A-Z])")   # "You hold 40 shares", "you hold BSE": not "if you hold a share for a year"
 
 
@@ -51,3 +54,53 @@ def asks(question: str, history: Optional[Iterable[Any]] = None, whatsnew: Any =
         if (role == "user" and is_own(text)) or (role == "assistant" and (_OWN_ANSWER.search(text[:20000]) or _YOU_HOLD.search(text[:20000]))):
             return True
     return False
+
+
+# ------------------------------------------------------------------------------------------------------------------ fail closed: the note's blocks
+# The coordinator (24 Dec 2026): the note sent with the question to the outside writer is built from an allow-list of named blocks, so a block
+# added later is not sent until someone lists it here (and says why it carries no account data). Each is FinLit's own wording or data:
+OUTSIDE_BLOCKS = frozenset({
+    "route",       # routing.note: which FinLit tools and which sites this kind of question uses
+    "stance",      # service.stance_note: the describe-never-advise reminder for a stance question
+    "page",        # site_pages.page_note: the public FinLit page asked from (never an account page, see ACCOUNT_PAGE)
+    "own_report",  # ownreports.preread: FinLit's own industry report to read first
+    "demerger",    # companies.demerger_note: a name that is two listed companies
+    "world",       # world_ai.note: the Global Desk's tools and wording
+    "qbank",       # qbank.note: what this kind of question needs (intent, freshness, depth, sources)
+    "blueprint",   # blueprints.blueprint: the shape of the answer
+    "depth",       # depth.note: the level's shape and reading plan
+    "followup",    # followup.note: the figures the earlier answers OF THIS CHAT read, with their dates (the chat itself is sent)
+})
+# Never sent, listed so the reason stays written: "since" (memory.since_note: an earlier chat, which the notice does not mention), "relation"
+# (mine.note: the member's holdings, lists and alerts), "facts" (member_facts.note), "whatsnew" (the member's own companies).
+
+
+class Blocks:
+    """The note with the question, for the outside writer: add(name, text) keeps the text only when `name` is in OUTSIDE_BLOCKS; anything else
+    is dropped (and named in `dropped`, logged by the route), so nothing new goes out by default."""
+
+    def __init__(self) -> None:
+        self.kept: list = []
+        self.dropped: list = []
+
+    def add(self, name: str, text: str) -> None:
+        if not text:
+            return
+        if name in OUTSIDE_BLOCKS:
+            self.kept.append(text)
+        else:
+            self.dropped.append(name)
+
+    def text(self) -> str:
+        return "\n".join(self.kept)
+
+
+# The member's own pages: asked from one of them, the page is not named to the writer (the coordinator, 24 Dec 2026). A company's, fund's or
+# Learn page may be named.
+ACCOUNT_PAGE = re.compile(r"^/(?:holdings|portfolio|mf-portfolio|etf-portfolio|watchlists?|alerts|account|settings|profile|brief|research-reports"
+                          r"|billing|plans?/me|me|world/(?:alerts|digest))(?:[/?#]|$)", re.I)
+
+
+def public_page(path: Optional[str]) -> Optional[str]:
+    """The page to name to the writer: None for an account page."""
+    return None if not path or ACCOUNT_PAGE.match(path) else path

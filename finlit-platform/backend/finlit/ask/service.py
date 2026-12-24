@@ -584,8 +584,10 @@ def with_prefetches(messages: List[Dict[str, Any]], reads: List[Any]) -> List[Di
 
 
 def context_line(page_symbol: Optional[str], plan: str, page_is_subject: bool = True) -> str:
-    """The volatile part (today's date, the page the member is on, their plan) goes in the message, after the cached prefix. Task #279: the page is
-    where FinLit AI was opened, not what every question is about; when the question is about something else, the model is told so."""
+    """The volatile part (today's date, the page the member is on) goes in the message, after the cached prefix. Task #279: the page is
+    where FinLit AI was opened, not what every question is about; when the question is about something else, the model is told so.
+    WRITER W1b (24 Dec 2026): the member's plan is no longer named here. The tools run on FinLit's server and apply the plan themselves, so the
+    outside writer does not need it, and less is sent. `plan` is kept in the signature for the callers."""
     today = datetime.now(IST).strftime("%d %b %Y")
     page = ""
     if page_symbol and page_is_subject:
@@ -593,7 +595,7 @@ def context_line(page_symbol: Optional[str], plan: str, page_is_subject: bool = 
     elif page_symbol:
         page = (f" The member opened FinLit AI on the page of {page_symbol}, but this question is about something else: answer what it asks, and"
                 f" do not bring {page_symbol} into the answer.")
-    return f"[Today is {today} (India). The member's plan: {plan.title()}.{page}]"
+    return f"[Today is {today} (India).{page}]"
 
 
 def build_messages(history: List[Dict[str, str]], question: str, page_symbol: Optional[str], plan: str, card: Optional[str] = None,

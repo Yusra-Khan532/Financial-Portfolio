@@ -8,6 +8,7 @@ the writer asks for). A question about the member's own data, or a chat that car
 and no request is made at all."""
 
 import json
+import re
 from typing import Any, Dict, List
 
 import anthropic
@@ -167,8 +168,13 @@ def assert_clean(wire: Wire, uid: str, row: Dict[str, Any]) -> None:
     text = wire.everything
     leaked = [v for v in private_values(uid, row) if v in text]
     assert not leaked, f"account data in the request to the writer: {leaked}"
+    # the plan is not named (the coordinator: the tools apply it on FinLit's server), nor an earlier chat ("since you last asked")
+    assert "The member's plan: " not in text and "plan: Gold" not in text and '"plan": "gold"' not in text and '"plan":"gold"' not in text
+    assert "<since_last_asked" not in text and "<said_before>" not in text and "<whats_new_for_you>" not in text
     for body in wire.bodies:
         sent = json.loads(body)
+        last = next(m["content"] for m in reversed(sent["messages"]) if m["role"] == "user" and isinstance(m["content"], str))
+        assert re.match(r"\[Today is \d{2} \w{3} \d{4} \(India\)\.(?: The member (?:is on|opened FinLit AI on) the page of [A-Z0-9&-]+[^\]]*)?\]", last), last[:200]
         names = {t.get("name") for t in sent.get("tools", [])}
         assert not names & T.ACCOUNT and "metadata" not in sent
 
@@ -202,9 +208,25 @@ async def test_asked_from_the_portfolio_page_sends_no_account_data(app):
     m, uid, row = await holder(app, "w1b-page@example.com")
     wire = Wire([_sse([{"text": ANSWER}], "end_turn")])
     enable(app, wire.client)
-    r, ev = await asked(m, "how is reliance doing?", page="/portfolio")
+    r, ev = await asked(m, "what does this page show?", page="/portfolio")
     assert r.status_code == 200 and ev[-1][0] == "done" and len(wire.bodies) == 1
     assert_clean(wire, uid, row)
+    assert '"/portfolio' not in wire.everything and "/portfolio)" not in wire.everything and "asked from FinLit's" not in wire.everything
+
+
+@pg
+async def test_an_earlier_chat_is_shown_to_the_member_but_never_sent(app):
+    from test_ask import store_prism
+    from test_ask_since import earlier
+    await store_prism(app, final=71, label="Strong")
+    m, uid, row = await holder(app, "w1b-since@example.com")
+    await earlier(app, uid)                                            # "prism score?" on Reliance, two hours ago, Prism 68 then
+    wire = Wire([_sse([{"text": ANSWER}], "end_turn")])
+    enable(app, wire.client)
+    r, ev = await asked(m, "prism score?", symbol="RELIANCE")
+    assert r.status_code == 200 and ev[-1][0] == "done" and "since" in [e for e, _ in ev]   # the member still sees what changed
+    assert_clean(wire, uid, row)
+    assert "68" not in json.dumps([json.loads(b)["messages"][-1] for b in wire.bodies])     # the earlier figure is not in the question's turn
 
 
 @pg
@@ -255,3 +277,86 @@ async def test_the_members_own_portfolio_is_still_answered_from_their_lists(app)
     words = "".join(d["text"] for e, d in ev if e == "text")
     assert wire.bodies == [] and ev[-1][1]["reason"] == "own_data"
     assert "RELIANCE" in words or "Reliance" in words, words
+
+
+# ------------------------------------------------------------------------------------------------------------------ 3. fail closed
+
+def test_every_tool_is_classed_public_or_account_and_an_unclassed_one_never_reaches_the_writer(monkeypatch):
+    from finlit.ask import world as W
+    names = [t.name for t in T.TOOLS + W.TOOLS]
+    unclassed = sorted(set(names) - T.PUBLIC - T.ACCOUNT)
+    assert not unclassed, f"class these tools in ask/tools.py (PUBLIC or ACCOUNT) before they ship: {unclassed}"
+    assert not T.PUBLIC & T.ACCOUNT and T.PUBLIC | T.ACCOUNT == set(names)
+    # a tool added later and not classed: never offered to the outside writer, refused if asked, still offered to FinLit's own uses
+    new = T.Tool("get_member_notes", "Notes", "The member's notes.", {}, T.TOOLS[0].handler)
+    monkeypatch.setattr(T, "TOOLS", [*T.TOOLS, new])
+    assert "get_member_notes" in [d["name"] for d in T.definitions()]
+    assert "get_member_notes" not in [d["name"] for d in T.definitions(account=False)]
+
+
+async def test_an_unclassed_tool_is_refused_without_a_read():
+    class NoGateway:
+        async def json(self, *a, **k):
+            raise AssertionError("read")
+    out = await T.run_outside(NoGateway(), "get_member_notes", {})
+    assert out["error"] is True and "not read for this answer" in out["text"]
+
+
+def test_the_note_is_built_from_listed_blocks_only():
+    b = owndata.Blocks()
+    for name in ("route", "since", "relation", "facts", "whatsnew", "a_new_block_nobody_listed", "depth", "followup"):
+        b.add(name, f"<{name}>")
+    assert b.text() == "<route>\n<depth>\n<followup>"
+    assert b.dropped == ["since", "relation", "facts", "whatsnew", "a_new_block_nobody_listed"]
+    assert not {"since", "relation", "facts", "whatsnew"} & owndata.OUTSIDE_BLOCKS
+    b.add("page", "")                                   # an empty block adds nothing
+    assert b.text() == "<route>\n<depth>\n<followup>"
+
+
+@pytest.mark.parametrize("page,named", [("/portfolio", None), ("/holdings", None), ("/watchlist", None), ("/watchlists", None), ("/alerts", None),
+                                        ("/account/ai", None), ("/mf-portfolio", None), ("/world/alerts", None), ("/brief", None),
+                                        ("/stocks/RELIANCE", "/stocks/RELIANCE"), ("/learn/banks", "/learn/banks"), ("/funds/120503", "/funds/120503"),
+                                        ("/world", "/world"), (None, None)])
+def test_an_account_page_is_never_named_to_the_writer(page, named):
+    assert owndata.public_page(page) == named
+
+
+# ------------------------------------------------------------------------------------------------------------------ 4. our own templates stay home
+
+def _own_templates() -> List[str]:
+    """Every answer of ours that writes a member's own data, as the member gets it: the portfolio and watchlist answers (ladder.my_lines, all
+    their cases), what's new (whatsnew.answer), and the relation lines (mine.lines)."""
+    import datetime as dt
+    from finlit.ask import mine, whatsnew
+    held = {"holdings": [{"symbol": "RELIANCE", "quantity": 47, "figures": {"name": "Reliance Industries", "price": 2950.0, "changePct": 1.2,
+                                                                         "priceAsOf": "2026-12-24", "status": "ready"}},
+                         {"symbol": "TCS", "quantity": None, "figures": {"name": "TCS", "price": 3500.0, "status": "ready"}}]}
+    full = {"holdings": [dict(held["holdings"][0])]}
+    lists = {"lists": [{"name": "Quillfeather Picks", "companies": [{"symbol": "INFY", "name": "Infosys"}]}]}
+    out = ["\n".join(ladder.my_lines("portfolio", held)), "\n".join(ladder.my_lines("portfolio", full)),
+           "\n".join(ladder.my_lines("watchlist", lists)), "\n".join(ladder.my_lines("portfolio", {"holdings": []})),
+           "\n".join(ladder.my_lines("watchlist", {"lists": []})), "\n".join(ladder.my_lines("portfolio", held, plan="free")), whatsnew.NOTHING_KEPT]
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
+    for how, link in (("hold", "you hold 47 shares; 100.0% of your Equity portfolio by value, close 24 Dec 2026"),
+                      ("list", "on your Equity portfolio, no quantity saved"), ("watch", "on your watchlist 'IT'")):
+        plan = {"companies": [{"symbol": "TCS", "how": how, "link": link, "since": since, "row": None, "before": None, "now": None}]}
+        entries, _ = whatsnew.build(plan, [], "gold")
+        out.append(whatsnew.answer(entries))
+    eq = {"qty": 47, "value": 138650.0, "close": 2950.0, "closeOn": "2026-12-24", "weight": 62.0, "rank": 1, "of": 2}
+    fund = {"name": "Quill Flexi Cap", "pct": 4.2, "asOf": "2026-11-30", "amount": 21000.0, "navOn": "2026-12-23"}
+    for f in ({"equity": {**eq, "cost": {"kind": "entered", "avg": 2417.0, "invested": 113599.0}}},
+              {"equity": {**eq, "weight": None, "cost": {"kind": "statement", "avg": 2417.0, "on": "2026-03-31"}}},
+              {"equity": {"qty": None, "closeOn": "2026-12-24"}}, {"equity": {"qty": None, "sold": True, "closeOn": "2026-12-24"}},
+              {"funds": [fund]}, {"etfs": [{**fund, "priceOn": "2026-12-23"}]},
+              {"watchlists": ["Quillfeather Picks"]}, {"watchlists": ["A", "B"]},
+              {"alerts": [{"label": "Price", "op": "above", "value": 3123, "unit": "₹"}]},
+              {"alerts": [{"label": "Results", "op": "event", "value": None, "firedAt": "2026-12-20"}]}):
+        out.append(" ".join(mine.lines(f, "RELIANCE")))
+    return out
+
+
+def test_every_template_of_ours_that_writes_a_members_own_data_keeps_the_chat_home():
+    """A follow-up after any of these answers is answered at home: a changed template that stops matching fails here instead of leaking."""
+    for text in _own_templates():
+        assert text.strip(), "a template wrote nothing"
+        assert owndata.asks("and how is TCS doing?", [{"role": "user", "content": "tell me more"}, {"role": "assistant", "content": text}]), text

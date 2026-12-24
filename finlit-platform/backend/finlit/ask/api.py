@@ -874,10 +874,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra
             # Task #614: a question about the page the member asked from ("these results", "what does this page show") reads that page first.
-            pnote, here = site_pages.page_note(body.page, question) if kind == "question" else ("", None)
+            public_page = owndata.public_page(body.page)   # W1b: an account page (/portfolio, /watchlist ...) is never named to the writer
+            pnote, here = site_pages.page_note(public_page, question) if kind == "question" else ("", None)
             # Global Desk Part 20 (D121): a question about a desk story, driver, heat map, brief or a page's global links reads that desk
             # tool first (at most two), in place of the whole desk page.
-            wreads = world_ai.preread(question, body.page, named) if world_open else []
+            wreads = world_ai.preread(question, public_page, named) if world_open else []
             if wreads and here and here[0].startswith("world"):
                 here = None
             if here:
@@ -896,17 +897,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
                 log.warning("ask: %d of %d reads before the model were not finished in %ss", len(asked) - len(reads), len(asked), int(PREREAD_SECONDS))
-            note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
-            if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
-                note = (note + "\n" if note else "") + pnote
-            if own:                           # task #868: FinLit's own report first
-                note = (note + "\n" if note else "") + own[1]
-            dnote = companies.demerger_note(question) if kind == "question" else ""
-            if dnote:                         # task #867: a name that is two listed companies since a demerger (Tata Motors)
-                note = (note + "\n" if note else "") + dnote
-            wnote = world_ai.note(question, body.page) if world_open else ""
-            if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
-                note = (note + "\n" if note else "") + wnote
+            # WRITER W1b (24 Dec 2026): the note is built from named blocks; only those on owndata.OUTSIDE_BLOCKS go to the outside writer.
+            blocks = owndata.Blocks()
+            blocks.add("route", routing.note(kinds))
+            blocks.add("stance", service.stance_note(question) if kind == "question" else "")   # task #270
+            blocks.add("page", pnote)         # task #614: the page the member is on, and the FinLit pages the question points to
+            blocks.add("own_report", own[1] if own else "")   # task #868: FinLit's own report first
+            blocks.add("demerger", companies.demerger_note(question) if kind == "question" else "")   # task #867: two listed companies since a demerger
+            blocks.add("world", world_ai.note(question, public_page) if world_open else "")   # Part 20: the desk's tools, citations and wording
             shape_kind = blueprints.kind_of(question, kinds, bank=lens != question) if kind == "question" and wn is None else None
             # Task #538: the team's question bank. The question is labelled like the bank's 596 (bucket, intent, data code, user type, refusal) and
             # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.
@@ -921,11 +919,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                     await ownwriter.count_hit(store.redis, label, datetime.now(service.IST).date())
                 if prior:
                     label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
-                note = (note + "\n" if note else "") + qbank.note(label, kinds, question, level=level or "standard")
+                blocks.add("qbank", qbank.note(label, kinds, question, level=level or "standard"))
             if v2 and shape_kind:            # answer style v2: the shape of the answer for this kind of question (ask/blueprints.py)
-                note = (note + "\n" if note else "") + blueprints.blueprint(shape_kind, level or "standard")
+                blocks.add("blueprint", blueprints.blueprint(shape_kind, level or "standard"))
             if level:                        # the level's shape and reading plan, after the cached prefix (ask/depth.py)
-                note = (note + "\n" if note else "") + depth.note(level)
+                blocks.add("depth", depth.note(level))
             extra_reads = [("get_news_and_filings", feed_args, feed)] if feed and not feed.get("error") else []
             if prev:
                 # Task #349 PR 3: what changed since the earlier answer, worked out without a model from what was read just now (the cards, the
@@ -935,19 +933,21 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 facts = memory.diff(prev["figures"], memory.extract_figures(now), asked_at=prev["askedAt"], subject=subj,
                                     prev_plan=prev["plan"], now_plan=plan_key(ctx), locked=memory.locked_of(now))
                 items = memory.new_items(feed["text"], prev["askedAt"]) if extra_reads else []
-                await emit("since", memory.since_payload(prev, facts, items, subj))
-                note = (note + "\n" if note else "") + memory.since_note(prev, facts, items)
+                await emit("since", memory.since_payload(prev, facts, items, subj))   # shown to the member, from FinLit's server
+                blocks.add("since", memory.since_note(prev, facts, items))   # W1b: an earlier chat; never on the outside list
             # WRITER W1b (24 Dec 2026): the member's own link to the company (task #349 PR 4, mine.note) and their saved facts (task #781,
             # member_facts.note) are never added to a request for the writer: account data stays home. The tags on the answer stay (below).
-            if carried:                      # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
-                note = (note + "\n" if note else "") + carried
+            blocks.add("followup", carried)  # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
             wn_figures = None
             if wn is not None:               # task #349 PR 5: what is new in the member's own companies, worked out without a model
                 await emit("status", {"text": "Reading what is new in your companies"})
                 wn_asked = whatsnew.reads(wn)
                 got_wn = await within([tools.run(gw, n, a) for n, a in wn_asked], until)
                 entries, wn_figures = whatsnew.build(wn, [(n, a, x) for (n, a), x in zip(wn_asked, got_wn)], plan_key(ctx))
-                note = (note + "\n" if note else "") + whatsnew.note(entries)
+                blocks.add("whatsnew", whatsnew.note(entries))   # W1b: such a question stays home; never on the outside list
+            note = blocks.text()
+            if blocks.dropped:
+                log.info("ask: blocks kept from the outside writer: %s", ",".join(blocks.dropped))
             # task #349 PR 5: "what's new" is about all the member's companies, the page's company among them: the page is not named
             messages = service.build_messages([t.model_dump() for t in body.history], question, body.symbol if wn is None else None, plan_key(ctx), card, note,
                                               page_is_subject=bool(page) or kind != "question")
