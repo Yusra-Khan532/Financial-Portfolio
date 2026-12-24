@@ -24,6 +24,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B97": {"CUR-12": "What is the forward premium on dollar-rupee, and what does it cost to hedge?", "CUR-11": "How should an exporter hedge dollar receivables for the next six months?", "CUR-15": "How do I compare bank exchange-rate markups when sending money abroad?", "CUR-19": "How do interest-rate differences between India and the US affect the rupee?", "CUR-18": "What is the carry trade, and why does it unwind suddenly?"},
     "B96": {"PRT-07": "Am I over-concentrated if one stock is 30% of my portfolio?", "PRT-08": "How many stocks do I need for diversification?", "PRT-09": "Why do correlations rise in a crisis?", "ETF-02": "How does an ETF keep its price close to its NAV (creation and redemption)?", "ETF-04": "What are leveraged and inverse ETFs, and why do they lose value over time?"},
     "B95": {"EDU-09": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?", "EDU-11": "How does a discounted cash flow model work, step by step?", "EDU-12": "What is WACC, and how do you estimate the cost of equity with CAPM?", "EDU-13": "Why is free cash flow more important than accounting profit for valuation?", "COM-22": "What growth is built into the current share price (a reverse DCF)?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
@@ -133,6 +134,7 @@ NEXT_RELEASE = {
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
     "B95": date(2027, 1, 15),    # FinLit re-reads Hindustan Unilever's closing price and the 10-year G-sec yield monthly
     "B96": date(2027, 1, 15),    # FinLit re-reads the weekly prices and the ETF NAVs monthly
+    "B97": date(2027, 1, 15),    # FinLit re-reads FBIL's forward premia and reference rates monthly
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -142,10 +144,12 @@ GRACE = timedelta(days=14)
 # Germany's fiscal question shares "fiscal policy" and "growth" with India's budget and growth docs: its FAQ answer first, the Germany section second.
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
-                # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
-                "What happens to global markets if the yen carry trade unwinds?": 3,
-                # B42's own FAQ answer first and second; B81 (fiscal deficits and ratings) shares "fiscal", a rare word, and takes two places
-                "How does fiscal policy affect inflation and interest rates?": 3,
+                # "What happens ... if" matches company FAQs that ask "What happened to ...", and B97's carry-trade FAQ is on the same subject:
+                # B55's FAQ answer first and its carry section second
+                "What happens to global markets if the yen carry trade unwinds?": 2,
+                # B42's own FAQ answer first and second; B54 and B81 (fiscal deficits and ratings) share "fiscal", a rare word, and B97's
+                # rate-gap FAQ shares "interest rates": they take the next places
+                "How does fiscal policy affect inflation and interest rates?": 2,
                 # B90's own FAQ answer and At a glance first and second; B76's "How long a steady return takes" (doubling at 10%) is on the same
                 # subject and comes third; B90 has four sections, so it cannot fill four of six places
                 "Use the rule of 72: how long does money take to double at 9%?": 2,
@@ -172,7 +176,15 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # B96's FAQ answer and glance first; D15 (the correlation charts) is on the same subject, and B51 (the 1991 crisis) shares "crisis"
                 "Why do correlations rise in a crisis?": 3,
                 # B96's FAQ answer and sources first; B79 (smart-beta ETFs), B78 (leverage in ROE) and B58's ETF section share "ETFs" and "leverage"
-                "What are leveraged and inverse ETFs, and why do they lose value over time?": 2}
+                "What are leveraged and inverse ETFs, and why do they lose value over time?": 2,
+                # B97's markups FAQ and its carry FAQ first; B75 (purchasing power parity and the rupee) and the IT reports' notes on the rupee
+                # share "exchange rate" and take the next places
+                "How do I compare bank exchange-rate markups when sending money abroad?": 2,
+                # B97's FAQ answer and its forward curve first; the reports' method notes on rupee and interest costs share "interest" and "rupee"
+                "How do interest-rate differences between India and the US affect the rupee?": 2,
+                # B97's FAQ answer and its forward curve first; B55 (Japan, whose low rates fund the yen carry trade) and B61 (volatility spikes)
+                # are on the same subject and take the next places
+                "What is the carry trade, and why does it unwind suddenly?": 2}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],

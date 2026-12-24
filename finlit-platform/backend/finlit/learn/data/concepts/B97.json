@@ -1,0 +1,126 @@
+{
+ "doc_id": "B97",
+ "path": "/learn/economy/currency-hedging-and-rate-gaps",
+ "title": "Currency hedging: the forward premium, hedging receipts, bank markups and the carry trade",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Trade and the rupee",
+ "sub": "What a dollar-rupee hedge costs, the tools an exporter can use, how to compare banks' rates, and how interest-rate gaps bear on the rupee, on FBIL's figures.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FBIL forward premia of 16 Dec 2026; reference rate of 23 Dec 2026</b></span><span>Next release <b>FinLit re-reads FBIL's rates monthly</b></span><span>Source: FBIL; FinLit; Federal Reserve</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Trade and the rupee",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Forward premium": "How many more rupees a dollar costs for delivery on a future date than for delivery now.",
+  "Spot rate": "The exchange rate for delivery in two working days.",
+  "Covered interest parity": "The rule that a forward rate reflects the interest gap between two currencies, so a hedged rate gap earns nothing extra.",
+  "Reference rate": "FBIL's daily benchmark rate for the rupee against major currencies.",
+  "Carry trade": "Borrowing in a low-rate currency to hold assets in a higher-rate one."
+ },
+ "questions": [
+  "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
+  "How should an exporter hedge dollar receivables for the next six months?",
+  "How do I compare bank exchange-rate markups when sending money abroad?",
+  "How do interest-rate differences between India and the US affect the rupee?",
+  "What is the carry trade, and why does it unwind suddenly?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
+   "a": "The forward premium is how many more rupees a dollar costs for delivery on a later date than today; annualised, premium % = (forward − spot) ÷ spot × 365 ÷ days",
+   "src": "From Currency hedging › Questions people ask · FinLit"
+  },
+  {
+   "q": "How should an exporter hedge dollar receivables for the next six months?",
+   "a": "The choice depends on the business; these are the usual tools and what each does, worked on FBIL's figures of 16 Dec 2026.",
+   "src": "From Currency hedging › Questions people ask · FinLit"
+  },
+  {
+   "q": "How do I compare bank exchange-rate markups when sending money abroad?",
+   "a": "Compare each bank's total rupees for the same dollars against the day's reference rate.",
+   "src": "From Currency hedging › Questions people ask · FinLit"
+  },
+  {
+   "q": "How do interest-rate differences between India and the US affect the rupee?",
+   "a": "Two links. First, in forward prices: covered interest parity says forward = spot × (1 + rupee rate × t) ÷ (1 + dollar rate × t), so the currency with the higher rate trades at a forward discount",
+   "src": "From Currency hedging › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is the carry trade, and why does it unwind suddenly?",
+   "a": "A carry trade borrows in a low-rate currency and holds assets in a higher-rate one, to earn the gap. It pays only if the higher-rate currency falls by less than the gap; hedged with a forward, the gain largely disappears, because the forward premium prices the gap in (FBIL's twelve-month premium on ",
+   "src": "From Currency hedging › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "On FBIL's figures of 16 Dec 2026, a dollar for delivery in six months cost ₹94.3098 against ₹92.0348 at spot, a forward premium of 4.96% a year.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Spot</small><b>₹92.0348</b><span>FBIL, 16 Dec 2026</span></div><div class=\"kd-tile\"><small>6-month forward</small><b>₹94.3098</b><span>Premium 4.96% a year</span></div><div class=\"kd-tile\"><small>12-month premium</small><b>4.31%</b><span>A year</span></div><div class=\"kd-tile\"><small>Reference rate</small><b>₹92.9061</b><span>FBIL, 23 Dec 2026</span></div><div class=\"kd-tile\"><small>Rupee, 1 year</small><b>3.42%</b><span>More rupees a dollar, to 23 Dec 2026</span></div><div class=\"kd-tile\"><small>Largest 21-day fall</small><b>4.25%</b><span>23 Feb 2026 to 27 Mar 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 48
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "How the forward curve is read",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The forward premium is the extra rupees a dollar costs for later delivery; it mostly reflects the interest-rate gap between the two currencies.",
+   "body_html": "<p>The <span class=\"kd-term\">Forward premium</span><button type=\"button\" class=\"kd-i\" data-g=\"Forward premium\" aria-label=\"What is Forward premium?\">i</button> is added to the <span class=\"kd-term\">Spot rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Spot rate\" aria-label=\"What is Spot rate?\">i</button>; <span class=\"kd-term\">Covered interest parity</span><button type=\"button\" class=\"kd-i\" data-g=\"Covered interest parity\" aria-label=\"What is Covered interest parity?\">i</button> ties it to the rate gap. FBIL publishes both the curve and the daily <span class=\"kd-term\">Reference rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Reference rate\" aria-label=\"What is Reference rate?\">i</button>; a <span class=\"kd-term\">Carry trade</span><button type=\"button\" class=\"kd-i\" data-g=\"Carry trade\" aria-label=\"What is Carry trade?\">i</button> bets that the gap is not taken back by the currency's fall.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Tenor</th><th>Settles</th><th>Premium</th><th>A year</th><th>Forward rate</th></tr></thead><tbody><tr><td>1M</td><td>19 Jan 2027</td><td>₹0.3958</td><td>4.91%</td><td>₹92.4306</td></tr><tr><td>3M</td><td>18 Mar 2027</td><td>₹1.1263</td><td>4.96%</td><td>₹93.1611</td></tr><tr><td>6M</td><td>18 Jun 2027</td><td>₹2.2750</td><td>4.96%</td><td>₹94.3098</td></tr><tr><td>12M</td><td>20 Dec 2027</td><td>₹3.9883</td><td>4.31%</td><td>₹96.0231</td></tr></tbody></table></div><p>Bank rates, fees, option prices and interest rates in the worked lines are assumptions for the illustration; none of this is advice to hedge or not to hedge.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 113
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on currency hedging and rate gaps.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is the forward premium on dollar-rupee, and what does it cost to hedge?</summary><div><p>The forward premium is how many more rupees a dollar costs for delivery on a later date than today; annualised, premium % = (forward − spot) ÷ spot × 365 ÷ days. On FBIL's forward premia of 16 Dec 2026, with spot at ₹92.0348: one month (to 19 Jan 2027, 32 days) ₹0.3958, 4.91% a year; three months ₹1.1263, 4.96%; six months (to 18 Jun 2027, 182 days) ₹2.2750 ÷ ₹92.0348 × 365 ÷ 182 = 4.96% a year; twelve months ₹3.9883, 4.31%. So the six-month forward rate was ₹94.3098. An importer who must pay $1,00,000 in six months and fixes the rate pays ₹94,30,980, ₹2,27,500 more than at spot (₹92,03,480): that is the cost of the hedge. An exporter receiving dollars gets the premium instead. A bank's quote adds its own margin on top of FBIL's benchmark.</p></div></details><details class=\"kd-dd\"><summary>How should an exporter hedge dollar receivables for the next six months?</summary><div><p>The choice depends on the business; these are the usual tools and what each does, worked on FBIL's figures of 16 Dec 2026.\n1. Fix the amount and the date: say $1,00,000 due around 18 Jun 2027.\n2. Look up the forward rate for that date: spot ₹92.0348 + six-month premium ₹2.2750 = ₹94.3098 (FBIL, fbil.org.in; a bank quotes its own rate around it).\n3. A forward contract fixes the rupees: ₹94,30,980 whatever the rupee does. If the rupee were at ₹90.00 on the day (an assumption), unhedged dollars would bring ₹90,00,000; at ₹97.00, ₹97,00,000. The forward gives up the second to avoid the first.\n4. An option sets a floor and keeps the upside, for a price: an assumed put at ₹94.00 costing ₹1.00 a dollar gives at least ₹93.00 net, and ₹96.00 net if the rupee is at ₹97.00.\n5. Other ways: cover part of the amount, in steps, or match dollar receipts against dollar costs (a natural hedge).\nHedging removes the risk of the rupee strengthening, not the cost of the premium or the margin.</p></div></details><details class=\"kd-dd\"><summary>How do I compare bank exchange-rate markups when sending money abroad?</summary><div><p>Compare each bank's total rupees for the same dollars against the day's reference rate.\n1. Find the reference rate: FBIL's US dollar rate was ₹92.9061 on 23 Dec 2026 (fbil.org.in; FinLit shows it each day).\n2. Ask each bank or service for the rate it charges to send the same amount, on the same day, and its fees.\n3. Markup = bank rate ÷ reference rate − 1. With assumed quotes, Bank A at ₹93.80 is 0.96% above; Bank B at ₹93.50 is 0.64% above.\n4. Add the fees: to send $5,000, Bank A costs $5,000 × ₹93.80 + ₹500 = ₹4,69,500; Bank B costs ₹4,67,500 + ₹1,000 = ₹4,68,500.\n5. Compare totals against ₹4,64,530.5 at the reference rate: Bank A ₹4,969.5 more, Bank B ₹3,969.5 more, so the lower rate is cheaper here despite the higher fee.\nCharges by an intermediary bank abroad can come on top, so ask for the amount the receiver will get.</p></div></details><details class=\"kd-dd\"><summary>How do interest-rate differences between India and the US affect the rupee?</summary><div><p>Two links. First, in forward prices: covered interest parity says forward = spot × (1 + rupee rate × t) ÷ (1 + dollar rate × t), so the currency with the higher rate trades at a forward discount. As an illustration with assumed six-month rates of 9% and 4%, spot ₹92.0348 gives a forward of ₹94.2845; FBIL's six-month forward on 16 Dec 2026 was ₹94.3098, a premium of 4.96% a year. Second, in flows: a wider gap draws foreign money into Indian bonds, which buys rupees, and a narrower one, as when US rates rise, can pull it out. The gap is one force among several (trade, oil, capital flows, the RBI's operations). For scale: India's 10-year G-sec par yield was 7.34% (FBIL, 4 Dec 2026) and the US 10-year 5.02% (Federal Reserve H.15, 22 Dec 2026), a gap of 2.32 points; over the three years to 23 Dec 2026, a dollar went from ₹83.1703 to ₹92.9061 in FinLit's FBIL series, 11.71% more rupees.</p></div></details><details class=\"kd-dd\"><summary>What is the carry trade, and why does it unwind suddenly?</summary><div><p>A carry trade borrows in a low-rate currency and holds assets in a higher-rate one, to earn the gap. It pays only if the higher-rate currency falls by less than the gap; hedged with a forward, the gain largely disappears, because the forward premium prices the gap in (FBIL's twelve-month premium on 16 Dec 2026 was 4.31% a year). As an illustration with an assumed 4-point gap: from 23 Dec 2025 to 23 Dec 2026, the rupee went from ₹89.8314 to ₹92.9061 a dollar, 3.31% less in dollars, so a year's carry netted about 0.56%. It unwinds suddenly because many hold the same position with borrowed money: a fall in the high-rate currency forces sales, which push it down further. The largest 21-working-day fall of the rupee in FinLit's three years of data was 4.25%, from ₹90.7461 on 23 Feb 2026 to ₹94.5988 on 27 Mar 2026, more than a year's assumed gap. With borrowed money, losses can exceed the amount put in.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 861
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "FBIL's public forward premia of 16 Dec 2026 and reference rates; FinLit's FBIL rupee series to 23 Dec 2026; the Federal Reserve's H.15.",
+   "body_html": "<ol class=\"kd-src\"><li>FBIL: forward premia for US dollar-rupee, run of 16 Dec 2026, published 16:45 IST (spot, one to twelve months), fbil.org.in, read 24 Dec 2026</li><li>FBIL: reference rates, 17 Dec 2026 (₹92.1442 a dollar), fbil.org.in, read 24 Dec 2026</li><li>FinLit: the FBIL US dollar reference rate for every working day, 26 Dec 2023 to 23 Dec 2026, read 24 Dec 2026</li><li>Federal Reserve: H.15, US 10-year yield 5.02% on 22 Dec 2026, via FinLit's global markets page</li><li>FBIL: 10-year G-sec par yield 7.34% on 4 Dec 2026, as FinLit's Learn doc on interest rates reads it</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 95
+  }
+ ]
+}
