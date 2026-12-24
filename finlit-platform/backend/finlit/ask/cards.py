@@ -890,13 +890,17 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
         for k in ask.metrics:
             label, shown, period, src = r["figures"][k]
             lines.append(f"- {label}: {shown}" + (f" ({period})" if period and period not in src else "") + f" [{src}]")
-        if len(ask.metrics) == 1:
-            t = _gloss_for_metric(ask.metrics[0])
-            if t:
-                lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
-                pages.append(_gloss_link(t))
-        return {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
+        t = _gloss_for_metric(ask.metrics[0]) if len(ask.metrics) == 1 else None
+        if t:
+            lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
+            pages.append(_gloss_link(t))
+        card = {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
                 "shared": False, "subject": {"kind": "company", "id": r["symbol"]}}
+        from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: one company, one measure
+        if answershape.enabled() and t:
+            label, shown, period, src = r["figures"][ask.metrics[0]]
+            card = shapedcards.shaped(card, shapedcards.figures_parts(r["name"], label, shown, period, src, t, GLOSSARY_SOURCE))
+        return card
     syms = [r["symbol"] for r in rows]
     lines = [f"{', '.join(r['name'] for r in rows[:-1])} and {rows[-1]['name']}, side by side from their FinLit company reports:",
              "| Measure | " + " | ".join(syms) + " | Period |", "|---|" + "---|" * len(syms) + "---|"]

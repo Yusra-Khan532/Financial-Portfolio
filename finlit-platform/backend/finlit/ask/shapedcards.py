@@ -221,3 +221,27 @@ def group_parts(got: List[Dict[str, Any]], shrank: List[Dict[str, Any]], members
               f"How did {label}'s operating margins change in {span.split(' (')[0]}?",
               f"What was {nm(top)}'s revenue growth over the last four quarters?"]
     return A.Parts(lead=lead, meaning=[meaning], context=context[:3], followups=follow)
+
+
+# ------------------------------------------------------------------------------------------------ figures: one company, one measure
+def figures_parts(name: str, label: str, shown: str, period: str, src: str, t: Optional[Dict[str, Any]], source: str) -> Optional[A.Parts]:
+    """One company's one measure as Parts: the lead is the figure with its period and source; "What it means" says what the measure counts
+    (the Glossary's meaning, so nothing is said of the company that FinLit does not hold); Context is how the measure is read and the formula,
+    from the same entry; the follow-ups ask for the measure against the company's peers and for the measure's meaning. No entry: no shape."""
+    if not t or not shown:
+        return None
+    term = str(t.get("term") or "")
+    gsrc = f"[{source}: {term}]"
+    when = f" ({period})" if period and period not in src else ""
+    lead = f"{name}'s {label} is {shown}{when}. [{src}]"
+    meaning = f"{label} measures this: {' '.join(str(t.get('meaning') or '').split())}"
+    context = []
+    if t.get("how"):
+        context.append(f"How it is read: {' '.join(str(t['how']).split())} {gsrc}")
+    if t.get("formula"):
+        context.append(f"Formula: {' '.join(str(t['formula']).split())} {gsrc}")
+    if t.get("finlit"):
+        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {gsrc}")
+    short = _named(term)
+    return A.Parts(lead=lead, meaning=[meaning], context=context[:3], missing={} if context else {"context": "No reading of this measure is held."},
+                   followups=[f"How does {name}'s {label} compare with its peers?", f"What is {short}?"])

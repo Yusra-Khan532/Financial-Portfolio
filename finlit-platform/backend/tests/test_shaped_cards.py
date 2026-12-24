@@ -123,3 +123,23 @@ def test_the_card_routes_send_the_follow_ups():
     root = pathlib.Path(cards.__file__).resolve().parent
     assert '"followups": list(card["followups"])' in (root / "opencards.py").read_text(encoding="utf-8")
     assert (root / "api.py").read_text(encoding="utf-8").count('"followups": list(cd["followups"])') == 2
+
+
+async def test_on_one_companys_one_measure_explains(on):
+    from test_ask_cards_767 import FakeGateway, ratios, stock
+    gw = FakeGateway({"/api/stocks/TCS": stock("Tata Consultancy Services Ltd"), "/api/stocks/TCS/ratios": ratios(pe=(17.99, "x", "As of 16 Dec 2026"))})
+    rows = [await cards.company_figures(gw, "TCS", ["pe"])]
+    c = cards.figures_card(rows, cards.Ask(["TCS"], ["pe"], False))
+    _explains(c, "What is TCS's P/E?")
+    assert c["text"].split("\n")[0] == ("Tata Consultancy Services Ltd's P/E is 17.99× (As of 16 Dec 2026). "
+                                        "[FinLit company report, ratios · updated 17 Dec 2026]")
+    assert c["parts"]["meaning"][0].startswith("P/E measures this: Share price divided by earnings per share")
+    from finlit.ask import valuecards
+    assert valuecards.asks_value(c["followups"][0]) == "peers" and cards.define_term(c["followups"][1]) is not None
+
+
+async def test_off_and_several_measures_the_figures_card_is_as_before(off):
+    from test_ask_cards_767 import FakeGateway, ratios, stock
+    gw = FakeGateway({"/api/stocks/TCS": stock("Tata Consultancy Services Ltd"), "/api/stocks/TCS/ratios": ratios(pe=(17.99, "x", "As of 16 Dec 2026"))})
+    rows = [await cards.company_figures(gw, "TCS", ["pe"])]
+    assert "followups" not in cards.figures_card(rows, cards.Ask(["TCS"], ["pe"], False))
