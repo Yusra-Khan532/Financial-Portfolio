@@ -42,7 +42,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from ..kpireg import bank_results as BR
 
-READER = "results-pl-1"
+READER = "results-pl-2"        # 2: SME half-year tables (half_columns), stored as pl_halfyear (migration 342)
 
 # ------------------------------------------------------------------------------------------------ units
 _UNITS: Tuple[Tuple["re.Pattern[str]", float, str], ...] = (
