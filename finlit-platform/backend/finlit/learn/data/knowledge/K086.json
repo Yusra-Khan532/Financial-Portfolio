@@ -2013,10 +2013,10 @@
   },
   {
    "id": "c17",
-   "fn": "market_cap",
+   "fn": "amount_for",
    "args": {
-    "shares": 0.07,
-    "price": 14
+    "units": 0.07,
+    "per_unit": 14
    },
    "key": "",
    "result": 0.98,
@@ -2125,10 +2125,10 @@
   },
   {
    "id": "c25",
-   "fn": "market_cap",
+   "fn": "amount_for",
    "args": {
-    "shares": 2,
-    "price": 151
+    "units": 2,
+    "per_unit": 151
    },
    "key": "",
    "result": 302.0,

@@ -2264,10 +2264,10 @@
   },
   {
    "id": "c15",
-   "fn": "market_cap",
+   "fn": "amount_for",
    "args": {
-    "shares": 150,
-    "price": 20
+    "units": 150,
+    "per_unit": 20
    },
    "key": "",
    "result": 3000.0,
