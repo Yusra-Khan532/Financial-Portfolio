@@ -434,7 +434,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             fixed = advice.reply_for(sym)
             refusal_done = {"disclaimer": service.disclaimer_for(None), "sources": [], "pages": fixed["pages"], "engine": "refusal", "refusal": True,
                             "note": fixed["note"], "fixed": fixed["fixed"], "counted": False}
-            return _led_by(answered, nearest.not_advice_line(sym.upper()), fixed["text"], refusal_done)
+            return _led_by(answered, sym.upper(), fixed["text"], refusal_done)
         n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         fixed = advice.reply_for(sym)
         await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
@@ -1240,8 +1240,8 @@ def ist_today():
     return datetime.now(quota.IST).date()
 
 
-def _led_by(resp: Any, line: str, refusal_text: str, refusal_done: Dict[str, Any]) -> Any:
-    """The facts answer to an advice question, with the not-advice line first (after its "meta" event). When the facts could not be read (a
+def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any]) -> Any:
+    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice). When the facts could not be read (a
     have reply: FinLit holds no figure on it) the fixed refusal is given instead, as before this change: it says more than a bare list of pages.
     The answer is read whole before anything is sent (a no-model answer comes in one piece anyway). Any other response as it is."""
     if not isinstance(resp, StreamingResponse):
@@ -1260,15 +1260,16 @@ def _led_by(resp: Any, line: str, refusal_text: str, refusal_done: Dict[str, Any
             yield sse("text", {"text": refusal_text})
             yield sse("done", refusal_done)
             return
+        from .nearest import with_not_advice
+        whole = with_not_advice("".join(str(d.get("text") or "") for e, d in events if e == "text"), symbol)
         said = False
-        for raw in chunks:
-            if not said and not raw.startswith(b"event: meta"):
-                yield sse("text", {"text": line + "\n\n"})
-                said = True
-            yield raw
-            if not said and raw.startswith(b"event: meta"):
-                yield sse("text", {"text": line + "\n\n"})
-                said = True
+        for e, d in events:                       # the events in order, the text given once, where it first came
+            if e == "text":
+                if not said:
+                    yield sse("text", {**d, "text": whole})
+                    said = True
+                continue
+            yield sse(e, d)
     return StreamingResponse(led(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
 

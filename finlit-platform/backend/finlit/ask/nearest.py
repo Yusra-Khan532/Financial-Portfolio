@@ -206,7 +206,7 @@ async def read_blocks(gw: Any, lines: Any, question: str, until: float) -> List[
 # and what to watch) with one line saying it is not advice, instead of the fixed refusal. The serve-time gate asks it again in these words, so
 # every figure comes from the same reads as any answer, and the output advice guard and its graders run on it exactly as on any answer. With
 # no company named, or the switch off, the refusal stays.
-NOT_ADVICE = "FinLit AI describes; it does not advise. What FinLit's data shows on {sym} follows, for you to weigh yourself."
+NOT_ADVICE = "FinLit AI describes {sym}; it does not advise."
 
 
 def advice_facts_question(symbol: str) -> str:
@@ -217,3 +217,17 @@ def advice_facts_question(symbol: str) -> str:
 def not_advice_line(symbol: str) -> str:
     """The one line above the facts. Pure: tested (it never reads as advice itself)."""
     return NOT_ADVICE.format(sym=symbol)
+
+
+_FIGURE_LINE = re.compile(r"^- .*\d")
+
+
+def with_not_advice(text: str, symbol: str) -> str:
+    """The facts answer with the one not-advice line placed after its first figure (the coordinator, 24 Dec 2026: it must not read as a
+    refusal), or first when no line holds a figure. Pure: tested."""
+    line = not_advice_line(symbol)
+    rows = (text or "").split("\n")
+    for i, r in enumerate(rows):
+        if _FIGURE_LINE.match(r):
+            return "\n".join(rows[:i + 1] + [line] + rows[i + 1:])
+    return line + "\n\n" + (text or "")

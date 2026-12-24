@@ -48,10 +48,14 @@ async def test_switch_on_an_advice_question_on_a_company_gets_its_facts_and_one_
     assert r.status_code == 200, r.text
     text = _text(ev)
     done = [d for e, d in ev if e == "done"][0]
-    assert ev[0][0] == "meta" and text.startswith(nearest.not_advice_line("TCS")), text[:300]
+    line = nearest.not_advice_line("TCS")
+    assert ev[0][0] == "meta" and text.count(line) == 1, text[:300]
     assert done.get("engine") != "refusal" and not done.get("refusal")
-    body = text[len(nearest.not_advice_line("TCS")):]
-    assert "P/E 29.4x" in body and "₹4,124" in body, body[:600]          # (b) the facts follow, FinLit's own figures from its card
+    rows = text.split("\n")
+    k = rows.index(line)
+    assert k > 0 and "₹4,124" in rows[k - 1], rows[:k + 1]             # one short line, right after the answer's first figure
+    body = text
+    assert "P/E 29.4x" in body and "₹4,124" in body, body[:600]          # (b) the facts, FinLit's own figures from its card
     assert "finlitventures.com/stocks/TCS" in body
     assert not ADVICE_WORDS.search(text), ADVICE_WORDS.search(text)      # (a)
     assert not reads_like_advice(text)                                   # the output guard's own judgement
