@@ -8,6 +8,7 @@ once in the economy directory. The search test proves the question finds its own
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 from datetime import date, timedelta
@@ -23,6 +24,12 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
+    "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
+    "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
+    "B91": {"MFD-01": "What is a mutual fund, and how is it different from buying stocks directly?", "MFD-02": "What is the difference between direct and regular plans?", "MFD-04": "What is NAV, and does a low NAV make a fund cheap?", "MFD-05": "What is the difference between growth and IDCW options?", "MFD-13": "What is the difference between point-to-point and rolling returns?", "MFD-15": "What does the riskometer mean?", "MFD-22": "SIP or lump sum: which works better when markets are high?"},
+    "B90": {"EDU-01": "What is compounding, explained with a simple example?", "EDU-14": "What is the CAGR if \u20b91 lakh grew to \u20b93 lakh in 8 years?", "EDU-15": "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "EDU-16": "What is the present value of \u20b910 lakh received in 10 years at 7%?", "EDU-19": "Use the rule of 72: how long does money take to double at 9%?", "PFT-02": "How much do I need to save each month to have \u20b92 crore in 20 years?", "PFT-14": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?", "EDU-18": "What is the real return if my fund earned 12% and inflation was 6%?"},
+    "B89": {"M6-28": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?"},
     "B88": {"PRT-10": "What is my portfolio's XIRR, given these dated cash flows?"},
     "B87": {"CUR-03": "How has the rupee done against the dollar, euro and yuan over 10 years?"},
     "B86": {"NEW-10": "What did SEBI change at its latest board meeting?"},
@@ -121,8 +128,9 @@ NEXT_RELEASE = {
     "B85": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
     "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
+    "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
@@ -133,7 +141,21 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
                 "What happens to global markets if the yen carry trade unwinds?": 3,
                 # B42's own FAQ answer first and second; B81 (fiscal deficits and ratings) shares "fiscal", a rare word, and takes two places
-                "How does fiscal policy affect inflation and interest rates?": 3}
+                "How does fiscal policy affect inflation and interest rates?": 3,
+                # B90's own FAQ answer and At a glance first and second; B76's "How long a steady return takes" (doubling at 10%) is on the same
+                # subject and comes third; B90 has four sections, so it cannot fill four of six places
+                "Use the rule of 72: how long does money take to double at 9%?": 2,
+                # B90's own FAQ answer first; B69 and B63 (the money needed for retirement, spending at 50) are worked on the same future-value
+                # arithmetic and take the next places after B90's EMI answer
+                "How much do I need to save each month to have ₹2 crore in 20 years?": 2,
+                # B91's own FAQ answer and its rules section first and second; other docs' pieces on SIP flows (B82, the capital-markets
+                # industry FAQ, D08) share "SIP", a rare word, and take the next places
+                "SIP or lump sum: which works better when markets are high?": 2,
+                # B93's own FAQ answer and rules section first and second; D37 and B86's SME IPO section, both on IPOs, come next
+                "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
+                # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
+                # takes the next three places
+                "What do delta, gamma, theta and vega tell me about an option?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
@@ -144,7 +166,8 @@ MONTH = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), rang
 
 def _faq(doc):
     s = next(s for s in doc["sections"] if s["key"] == "faq")
-    return [re.sub(r"<[^>]+>", "", q) for q in re.findall(r"<summary>(.*?)</summary>", s["body_html"])]
+    # as a reader sees each heading: "F&amp;O" in the HTML is "F&O" (B94's REG-01)
+    return [html.unescape(re.sub(r"<[^>]+>", "", q)) for q in re.findall(r"<summary>(.*?)</summary>", s["body_html"])]
 
 
 def test_the_concept_docs_are_listed_published_and_never_clash_with_the_pack():
@@ -202,7 +225,8 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 top = await search.search(conn, q.replace("TCS", "tcs") if doc_id == "B47" else q, "free", limit=6)
                 # its own answer among the first three, and the doc holding most of the six places (measured 22 Dec 2026: first for three of
                 # the four; second for the Retail Direct question, after a Diversified Retail piece that shares "retail")
-                assert any(p["doc_id"] == doc_id and p["heading"] == q for p in top[:3]), (q, [p["piece"] for p in top])
+                # the heading as a reader sees it: the index keeps "F&amp;O" as the page writes it (B94's REG-01; reported for a search fix)
+                assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == q for p in top[:3]), (q, [p["piece"] for p in top])
                 assert sum(p["doc_id"] == doc_id for p in top) >= FEWER_PLACES.get(q, 4), (q, [p["piece"] for p in top])
 
 

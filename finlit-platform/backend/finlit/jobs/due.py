@@ -11,8 +11,8 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from .registry import Job, JobsConfig, disabled_reason
-from .schedule import (IST, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, market_open, next_active_start, next_window_start, night_shift, open_windows,
-                       session_ready_at, window_open)
+from .schedule import (IST, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, market_open, next_active_start, next_window_start, night_shift,
+                       open_windows, session_ready_at, shift_start, window_open)
 
 RETRY_STEPS_MIN = (30, 60, 120)        # after the 1st, 2nd, 3rd and later failure in a row; reset by a success
 HELD_RETRY_MIN = 120                   # a job held after max_attempts failures is still retried this often
@@ -143,7 +143,7 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
         # 24 Dec 2026: in market hours a run within market_hours of the later of the last success and today's open (the frozen listing, 07:48Z)
         from datetime import time as _time
         opened = datetime.combine(ist(now).date(), _time(9, 15), IST)
-        start = max(anchor, opened) if anchor.tzinfo else max(anchor.replace(tzinfo=opened.tzinfo), opened)
+        start = max(anchor, opened)     # stored times are timezone-aware UTC (as the age above needs); C2's review: no naive branch
         mdeadline = start + timedelta(hours=sla.market_hours)
         if mdeadline < deadline:
             deadline, span = mdeadline, sla.market_hours
@@ -197,6 +197,32 @@ def _window_hit(job: Job, st: JobState, ctx: Ctx) -> Optional[str]:
     return None
 
 
+def _night_carry(job: Job, st: JobState, ctx: Ctx) -> Optional[str]:
+    """23 Dec 2026 (for #899, the coordinator: learning-loop was due all through its NIGHT window behind run-alone turns, then read "up to date" at 05:00
+    IST with its last success 27 hours old): NIGHT and MORNING are one night shift (NIGHT_SHIFT). A job with a NIGHT window (and no MORNING window of its
+    own) that was due in tonight's NIGHT window and has not started since keeps its turn while the MORNING window of the same shift is open; never
+    into the day. A run started tonight (a failure follows the retry rule) or a job not yet old enough by the window's end does not carry."""
+    now = ctx.now
+    rules = [wr for wr in job.windows if wr.window == "NIGHT"]
+    if not rules or any(wr.window == "MORNING" for wr in job.windows) or job.sla.kind == "session" or not window_open("MORNING", now):
+        return None
+    start = shift_start(now)
+    if start is None or not _day_ok(job, start):
+        return None
+    end = start + timedelta(hours=6)                     # 05:00 IST, when NIGHT closes
+    if st.last_attempt_at is not None and st.last_attempt_at >= start:
+        return None
+    for wr in rules:
+        due_from = start
+        if wr.not_before:
+            due_from = max(due_from, start.replace(hour=wr.not_before[0], minute=wr.not_before[1]))
+        if st.last_success_at is not None:
+            due_from = max(due_from, st.last_success_at + timedelta(hours=wr.min_age_h))
+        if due_from < end:
+            return f"due in the night window from {fmt_ist(due_from)} and not started: its turn continues in the morning window of the same night shift"
+    return None
+
+
 # A late job waits for a quiet moment (no visitors) at most this long, then runs anyway: the screens job waited a whole day behind visitors on 13 Nov 2026,
 # so the 12 Nov lists were never stored (task #64, D-1). Jobs never stop: a wait is bounded.
 SOFT_WAIT_MAX_H = 2.0
@@ -213,6 +239,7 @@ def need(job: Job, st: JobState, ctx: Ctx) -> Tuple[bool, str, bool]:
     if st.last_success_at is None and job.catchup:
         return True, "has never succeeded: catching up", False
     w = _window_hit(job, st, ctx)
+    w = w or _night_carry(job, st, ctx)
     if w:
         return True, w, False
     age_min = _age_h(st, now) * 60

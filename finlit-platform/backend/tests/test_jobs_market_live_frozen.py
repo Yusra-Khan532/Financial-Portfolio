@@ -180,3 +180,58 @@ async def test_the_slice_rule_covers_every_run_alone_claimant_not_lab_rsi_by_nam
     plan.late_due = ["lab-scanner"]                   # past its session promise: members' live work (a market-facing promise)
     assert sup._member_live("lab-scanner", plan, LIVE)
     assert [r.job.name for r in sup._alone_yields(plan, LIVE)] == ["finedge-export"]
+
+
+# ---- C2's review of #2573 (24 Dec 2026, 08:27Z) ----
+async def test_a_failed_quotes_run_in_market_hours_is_tried_again_at_its_own_rhythm_not_30_to_120_minutes_later():
+    """BUG 1: "stored nothing newer" exits 1, and a failure took the generic ladder (30, 60, 120 minutes, held at 5): one frozen-feed minute would
+    have stopped quotes for half an hour or more. In market hours a market-interval job is retried at its slower interval at most, never held."""
+    quotes = light("quotes", 4, weight_mb=220, interval_min=1, interval_idle_min=15, interval_market=True, owns=("quotes",), catchup=False)
+    sup, clock = make([quotes], now=LIVE, free=900)
+    await sup.state.save(JobState(job="quotes", first_seen_at=LIVE - timedelta(days=30), last_success_at=LIVE - timedelta(minutes=5),
+                                  last_attempt_at=LIVE - timedelta(minutes=5)))
+    await settle(sup, clock, 0)
+    assert sup.runner.started == ["quotes"]
+    sup.runner.of("quotes").finish(1)
+    await sup.poll()
+    st = (await sup.state.load_all())["quotes"]
+    assert st.retry_at is not None and st.retry_at <= clock.now() + timedelta(minutes=15) and st.held_until is None
+    for _ in range(4):                                 # fail four more times: never held in market hours
+        clock.advance(minutes=16)
+        await sup.step()
+        if sup.runner.started[-1] == "quotes" and "quotes" in sup.running:
+            sup.runner.of("quotes").finish(1)
+            await sup.poll()
+    st = (await sup.state.load_all())["quotes"]
+    assert st.held_until is None and len(sup.runner.started) >= 4
+
+
+async def test_the_sector_build_retry_is_not_held_by_another_jobs_waiting_claim():
+    """BUG 2 (C2's probe): the retry gate held the sector build (#898) at 05:15 IST behind world-cluster's claim while world jobs started."""
+    from test_jobs_sector_deadline_first import _setup
+    sup, clock = await _setup()
+    st = (await sup.state.load_all())["sectors"]
+    st.last_status, st.consecutive_failures = "failed", 1
+    st.last_attempt_at, st.retry_at = clock.now() - timedelta(minutes=40), clock.now() - timedelta(minutes=5)
+    await sup.state.save(st)
+    sup._alone_claim = "world-cluster"
+    sup.resources.free_mb = 600
+    plan = await sup.plan()
+    assert "sectors" in [j.name for j in plan.start] or plan.alone == "sectors", plan.blocked.get("sectors")
+    assert "run-alone turn waits" not in plan.blocked.get("sectors", "")
+
+
+async def test_a_late_market_facing_retry_is_not_held_by_another_jobs_waiting_claim():
+    """BUG 2: a late market job's retry (#2535: candles, price-sections) is not held behind a waiting claim either."""
+    candles = light("candles", 9, weight_mb=120, sla=Sla("session", 2), owns=("daily_prices",), interval_min=60, catchup=False)
+    sup, clock = make([lab_rsi(), candles], now=LIVE, free=600)
+    _seen_idle(sup, LIVE)
+    await sup.state.save(JobState(job="candles", first_seen_at=LIVE - timedelta(days=30), last_success_at=LIVE - timedelta(days=3),
+                                  last_attempt_at=LIVE - timedelta(minutes=40), last_status="failed", consecutive_failures=1,
+                                  retry_at=LIVE - timedelta(minutes=5)))
+    await sup.state.save(JobState(job="lab-rsi", first_seen_at=LIVE - timedelta(days=30), last_success_at=LIVE - timedelta(hours=1)))
+    sup._alone_claim = "lab-rsi"
+    plan = await sup.plan()
+    assert "candles" in plan.late_due
+    assert "run-alone turn waits" not in plan.blocked.get("candles", "")
+

@@ -1,0 +1,120 @@
+{
+ "doc_id": "B94",
+ "path": "/learn/economy/options-payoffs-greeks-and-sebi-fo-rules",
+ "title": "Options arithmetic and SEBI's F&O rules: spreads, the iron condor, the Greeks and what changed",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "How a bull call spread and an iron condor pay at expiry, what delta, gamma, theta and vega measure, and what SEBI changed for equity derivatives traders and from when.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI's circulars</b> of 1 Oct 2024 and 26 May 2025; study of Aug 2026</span><span>Next release <b>Rules change only by SEBI circular</b></span><span>Source: SEBI; FinLit (arithmetic)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Bull call spread": "A long call with a short call at a higher strike on the same expiry: the loss and the gain are both capped.",
+  "Iron condor": "A short put and a short call with a long option beyond each: it gains if the price stays in a range, and the loss is capped.",
+  "Delta": "How much an option's price moves for a ₹1 move in its underlying.",
+  "Theta": "How much an option's price falls in a day with nothing else changing.",
+  "Vega": "How much an option's price moves for a 1-point change in implied volatility."
+ },
+ "questions": [
+  "Calculate the payoff of a bull call spread at expiry.",
+  "How does an iron condor work, and what is its maximum loss?",
+  "What do delta, gamma, theta and vega tell me about an option?",
+  "What changed in SEBI's F&O rules for individual traders, and when do they apply?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Calculate the payoff of a bull call spread at expiry.",
+   "a": "Payoff at expiry = max(S − K1, 0) − max(S − K2, 0) − net premium paid, where S is the index at expiry, K1 the lower strike of the long call and K2 the higher strike of the short call",
+   "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
+  },
+  {
+   "q": "How does an iron condor work, and what is its maximum loss?",
+   "a": "An iron condor is four options on one expiry: a short put and a short call around the current level, each with a long option further out. It gains the net premium received if the index ends between the two short strikes, and its maximum loss is the gap between the strikes on one side less that premi",
+   "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
+  },
+  {
+   "q": "What do delta, gamma, theta and vega tell me about an option?",
+   "a": "Delta is how much the option's price moves for a ₹1 move in the underlying; gamma, how much delta itself moves; theta, how much the price falls in a day with nothing else changing; vega, how much it moves for a 1-point change in implied volatility",
+   "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
+  },
+  {
+   "q": "What changed in SEBI's F&O rules for individual traders, and when do they apply?",
+   "a": "SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one benc",
+   "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A new index derivative contract is worth at least ₹15 lakh since 20 Nov 2024; in SEBI's study about 90% of options buyers made losses in FY25 and FY26.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Index contract size</small><b>₹15–20 lakh</b><span>From 20 Nov 2024</span></div><div class=\"kd-tile\"><small>Weekly expiries</small><b>1 index</b><span>Per exchange</span></div><div class=\"kd-tile\"><small>Extra margin on expiring shorts</small><b>2%</b><span>From 20 Nov 2024</span></div><div class=\"kd-tile\"><small>Option premium</small><b>Upfront</b><span>From 1 Feb 2025</span></div><div class=\"kd-tile\"><small>Options buyers with losses</small><b>≈ 90%</b><span>SEBI study, FY25–FY26</span></div><div class=\"kd-tile\"><small>Sellers' average loss per loss-maker</small><b>₹51.7 lakh</b><span>FY26, indicative</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 50
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The payoffs and SEBI's rules",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A bought option can lose at most its premium; a sold option can lose far more than the premium received, which is why SEBI's rules add margin on short options.",
+   "body_html": "<p>A <span class=\"kd-term\">Bull call spread</span><button type=\"button\" class=\"kd-i\" data-g=\"Bull call spread\" aria-label=\"What is Bull call spread?\">i</button> and an <span class=\"kd-term\">Iron condor</span><button type=\"button\" class=\"kd-i\" data-g=\"Iron condor\" aria-label=\"What is Iron condor?\">i</button> pair short options with long ones, so both have a maximum loss; a short option alone does not. <span class=\"kd-term\">Delta</span><button type=\"button\" class=\"kd-i\" data-g=\"Delta\" aria-label=\"What is Delta?\">i</button>, <span class=\"kd-term\">Theta</span><button type=\"button\" class=\"kd-i\" data-g=\"Theta\" aria-label=\"What is Theta?\">i</button> and <span class=\"kd-term\">Vega</span><button type=\"button\" class=\"kd-i\" data-g=\"Vega\" aria-label=\"What is Vega?\">i</button> describe how an option's price responds to the index, to time and to volatility.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>SEBI's rule</th><th>From</th></tr></thead><tbody><tr><td>Contract size</td><td>At least ₹15 lakh at introduction; within ₹15–20 lakh at each review</td><td>20 Nov 2024</td></tr><tr><td>Weekly expiries</td><td>One benchmark index per exchange</td><td>20 Nov 2024</td></tr><tr><td>Tail-risk margin</td><td>An extra 2% extreme loss margin on short options expiring that day</td><td>20 Nov 2024</td></tr><tr><td>Upfront premium</td><td>Option buyers' net premium collected upfront</td><td>1 Feb 2025</td></tr><tr><td>Calendar spreads</td><td>No margin offset on the expiry day for contracts expiring that day</td><td>1 Feb 2025</td></tr><tr><td>Position limits</td><td>Watched during the day, at least four snapshots</td><td>1 Apr 2025</td></tr><tr><td>Expiry day</td><td>All of an exchange's equity derivatives on one day, Tuesday or Thursday; others at least a month long</td><td>Circular of 26 May 2025</td></tr></tbody></table></div><p>SEBI's Annual Report 2025-26 adds a future-equivalent measure of open interest (delta-adjusted, across futures and options) and a pre-open session for current-month futures. Prices in the worked lines are assumptions for the illustration, not market prices.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 200
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on option payoffs and SEBI's rules.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Calculate the payoff of a bull call spread at expiry.</summary><div><p>Payoff at expiry = max(S − K1, 0) − max(S − K2, 0) − net premium paid, where S is the index at expiry, K1 the lower strike of the long call and K2 the higher strike of the short call. As an illustration on assumed prices, per unit of the index: long 24,000 call for ₹300 and short 24,500 call for ₹100, net ₹200 paid. At expiry the payoff is −₹200 with the index at 23,800 (the most it can lose), ₹0 at 24,200 (break-even), +₹200 at 24,400 and +₹300 at 24,800 (the most it can gain: the ₹500 gap less ₹200 paid). Multiply by the lot size for one contract; brokerage, taxes and charges come off.</p></div></details><details class=\"kd-dd\"><summary>How does an iron condor work, and what is its maximum loss?</summary><div><p>An iron condor is four options on one expiry: a short put and a short call around the current level, each with a long option further out. It gains the net premium received if the index ends between the two short strikes, and its maximum loss is the gap between the strikes on one side less that premium. As an illustration on assumed prices: short 23,500 put for ₹60, long 23,300 put for ₹30, short 24,500 call for ₹70 and long 24,700 call for ₹35 give ₹65 received; the most it can gain is ₹65, the most it can lose ₹200 − ₹65 = ₹135, and it breaks even at 23,435 and 24,565. The long options cap the loss: the short 24,500 call alone, with the index at 25,500, would lose ₹930 against the ₹70 received, and its loss has no limit as the index rises.</p></div></details><details class=\"kd-dd\"><summary>What do delta, gamma, theta and vega tell me about an option?</summary><div><p>Delta is how much the option's price moves for a ₹1 move in the underlying; gamma, how much delta itself moves; theta, how much the price falls in a day with nothing else changing; vega, how much it moves for a 1-point change in implied volatility. As an illustration, for an assumed call on an index at 24,000 with a 24,000 strike, 30 days left, 15% implied volatility and 6.5% interest, the Black-Scholes price is about ₹478: delta 0.56 (about ₹0.56 for each ₹1 the index moves), gamma 0.0004, theta −₹9.09 a day and vega ₹27.16 for each point of volatility. They change as the index, the days left and volatility change.</p></div></details><details class=\"kd-dd\"><summary>What changed in SEBI's F&amp;O rules for individual traders, and when do they apply?</summary><div><p>SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one benchmark index; and short options expiring that day carry an extra 2% margin. From 1 Feb 2025, an option buyer's premium is collected upfront and positions expiring that day lose the calendar-spread margin benefit; from 1 Apr 2025, position limits are watched during the day. SEBI's circular of 26 May 2025 put every exchange's equity derivatives expiries on one day, Tuesday or Thursday, with other contracts at least a month long. SEBI's study of FY25 and FY26 (Aug 2026) found about 90% of options buyers made losses; traders who mostly sold options made losses less often (44%) but lost about ₹51.7 lakh on average per loss-maker in FY26, a sample-based figure SEBI calls indicative.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 589
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "SEBI's circulars, annual report and study on sebi.gov.in, read 24 Dec 2026; the payoffs and Greeks are FinLit's arithmetic on assumed prices.",
+   "body_html": "<ol class=\"kd-src\"><li>SEBI: circular SEBI/HO/MRD/TPD-1/P/CIR/2024/132, \"Measures to Strengthen Equity Index Derivatives Framework\", 1 Oct 2024; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: circular SEBI/HO/MRD/MRD-TPD-1/P/CIR/2025/76, \"Final Settlement Day (Expiry Day) for Equity Derivatives Contracts\", 26 May 2025; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: Annual Report 2025-26, chapter 4 (Box 4.2), Aug 2026; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: \"Trading Behaviour of Individual Traders in the Equity Derivatives Segment\", FY25–FY26, Aug 2026, executive summary (its strategy figures from a sample of about 5,050 traders, called indicative); sebi.gov.in, read 24 Dec 2026</li><li>FinLit: payoffs and Black-Scholes Greeks on assumed prices, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 97
+  }
+ ]
+}

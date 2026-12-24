@@ -19,7 +19,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tupl
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
 from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, effective_retry_at, evaluate,
-                  retry_delay_min, sla_status)
+                  retry_delay_min, sla_status, RETRY_STEPS_MIN)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
@@ -368,8 +368,10 @@ class Supervisor:
             if job.name in self.jobs[name].prerequisites:
                 return f"waiting for {name} to finish first (it reads this job's output)"
         claim = self._alone_claim
+        # never the sector build inside its start hours (#898) nor a late market-facing job's retry (#2535: candles, price-sections): C2's review
         if (claim and claim != job.name and claim not in self.running and claim in plan.verdicts and plan.verdicts[claim].due
-                and not (market_open(now) and market_live(job))):
+                and not (market_open(now) and market_live(job)) and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
+                and not (job.name in plan.late_due and self._market_facing(job))):
             st = plan.states.get(job.name)
             retry_at = effective_retry_at(st, now) if st is not None else None
             if retry_at is not None and now >= retry_at:
@@ -1296,6 +1298,11 @@ class Supervisor:
         st.consecutive_failures += 1
         held = st.consecutive_failures >= job.max_attempts
         delay = HELD_RETRY_MIN if held else retry_delay_min(st.consecutive_failures)
+        if job.interval_market and market_open(now):
+            # 24 Dec 2026 (C2's review of the frozen-prices fix): a market-interval job (quotes, listing) that fails in market hours is tried again
+            # at its own slower rhythm at most, and never held there: one frozen-feed minute ("stored nothing newer") must not stop the prices for
+            # 30 to 120 minutes
+            delay, held = min(delay, job.interval_idle_min or job.interval_min or RETRY_STEPS_MIN[0]), False
         st.retry_at = now + timedelta(minutes=delay)
         if held:
             st.held_until, st.held_reason = st.retry_at, f"failed {st.consecutive_failures} times in a row; last: {reason or status}"[:300]

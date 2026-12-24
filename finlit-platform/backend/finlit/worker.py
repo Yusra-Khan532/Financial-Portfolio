@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import itertools
 import json
 import logging
 import os
@@ -1045,6 +1046,18 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     STEPPED_ASIDE.update(seconds=0.0, times=0)
+    gap_rows = await _learn_gap(store, statement, limit, pending)
+    gap = [s for s, _ in gap_rows]
+    if gap:
+        # the cited companies pending_symbols put first stay first ("before everything else"); the gap set's share comes right after them
+        lead = len(list(itertools.takewhile(set(first).__contains__, pending)))
+        pending = pending[:lead] + gap[:LEARN_GAP_PER_RUN] + pending[lead:] + gap[LEARN_GAP_PER_RUN:]
+        log.info("ingest-all: Learn gap set: %d companies with no stored report (%d named by a deep report, %d of Full-report groups, %d of A3-extra "
+                 "groups); the first %d go first this run", len(gap), sum(1 for _, k in gap_rows if k == "named"),
+                 sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
+                 min(len(gap), LEARN_GAP_PER_RUN))
+    gap_set = set(gap)
+    gap_out: Dict[str, List[str]] = {"ok": [], "notHeld": [], "failed": []}
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -1069,6 +1082,8 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
+            if r.get("symbol") in gap_set:
+                gap_out[learn_gap_outcome(r)].append(r["symbol"])
         tried += len(batch) - skipped
         log.info("ingest-all: %d / %d  %s  (%d upstream calls, %d throttled, pace %.1f s, stood aside for visitors %.0f s in %d waits)",
                  tried, len(pending), done, client.calls, getattr(client, "throttled", 0), getattr(client, "pace", 0.0) or 0.0,
@@ -1078,6 +1093,13 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     fin_after = await _count(store, "financials_missing", statement, limit)
     out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
            "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
+    if gap:
+        out["learnGap"] = {"queued": len(gap), **{k: len(v) for k, v in gap_out.items()}, "notHeldSymbols": gap_out["notHeld"]}
+        if gap_out["notHeld"]:
+            # for the gap notes (the coordinator, 22 Dec 2026): "not held: the provider has no figures for this BSE-only company"
+            log.warning("ingest-all: Learn gap set, not held (the provider has no figures for these BSE-only companies): %s", ", ".join(gap_out["notHeld"]))
+        if gap_out["failed"]:
+            log.warning("ingest-all: Learn gap set, not loaded this run (asked again after %d h): %s", Store.LEARN_GAP_RETRY_H, ", ".join(gap_out["failed"]))
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -1085,6 +1107,38 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
         log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
     return out
+
+
+# 22 Dec 2026 (the coordinator): the Learn gap set (Store.learn_gap_symbols, at most LEARN_GAP_LIMIT) gets the first LEARN_GAP_PER_RUN places of each
+# night's run, ahead of the top set (24 Dec 2026, the coordinator: right after the cited companies, which go before everything else). Strictly after the top set it would never start: the top set alone is more than a night's budget (ranks 1-500
+# were a median 46 h old on 21 Dec), so the run never reaches its end. The rest of the gap set follows the top set; the run's length and budget are
+# unchanged, the share only decides which companies the same budget loads first. 300 companies at 100 a night: three nights.
+LEARN_GAP_PER_RUN = int(os.environ.get("LEARN_GAP_PER_RUN") or 100)
+
+
+def learn_gap_outcome(r: dict) -> str:
+    """Which list a gap company's result goes to: "ok" (loaded, warnings included), "notHeld" (a numeric BSE-only code the provider refused or
+    has no figures for: the gap notes say "not held: the provider has no figures for this BSE-only company") or "failed" (anything else: asked
+    again after Store.LEARN_GAP_RETRY_H). Pure."""
+    if r.get("status") in ("ok", "warnings"):
+        return "ok"
+    if str(r.get("symbol") or "").isdigit() and r.get("status") in ("rejected", "failed"):
+        return "notHeld"
+    return "failed"
+
+
+async def _learn_gap(store, statement: str, limit: Optional[int], pending: List[str]) -> List[Tuple[str, str]]:
+    """The Learn gap set not already pending, as [(symbol, kind)] in load order; [] when the store cannot give it or there is no top-set limit.
+    Never raises."""
+    get = getattr(store, "learn_gap_symbols", None)
+    if get is None or limit is None:
+        return []
+    try:
+        have = set(pending)
+        return [(s, k) for s, k in await get(statement, limit) if s not in have]
+    except Exception:   # noqa: BLE001 - the gap set never stops the night's load
+        log.warning("ingest-all: Learn gap set not read", exc_info=True)
+        return []
 
 
 async def _count(store, name: str, statement: str, limit: Optional[int]) -> Optional[int]:
@@ -1552,11 +1606,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--final", action="store_true", help="with --all-tiers or --tier: the last export (final: true); a tier with anything pending is refused")
     p_fx.add_argument("--dry-run", action="store_true", help="print each tier's pending counts and what the export would be; writes nothing")
     p_aa = sub.add_parser("finedge-ask-again", help="put chosen FinEdge requests back to pending, asked once and first by the capture job at its normal pace (no call here)")
-    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all"])
+    p_aa.add_argument("sets", nargs="+", choices=["transcripts", "corporate-actions", "limits", "price-gaps", "all", "symbols"])
     g_aa = p_aa.add_mutually_exclusive_group(required=True)
     g_aa.add_argument("--dry-run", action="store_true", help="counts only; nothing is changed")
     g_aa.add_argument("--apply", action="store_true", help="put them back to pending")
     p_aa.add_argument("--again", action="store_true", help="also those this command already put back once")
+    p_aa.add_argument("--symbols", default="", help="with the set 'symbols': comma-separated NSE symbols or BSE codes (at most 50)")
+    p_aa.add_argument("--endpoint", default="", help="with the set 'symbols': the requests' endpoint, a LIKE pattern such as 'shareholdings:%%'")
     sub.add_parser("finedge-key-check", help="ONE call to FinEdge: is the key still accepted? Prints the HTTP status, never the key")
     p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
     p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
@@ -1954,6 +2010,18 @@ def resident(args: argparse.Namespace) -> Optional[str]:
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cmd == "finedge-ask-again":   # 24 Dec 2026 (for #899): the named set needs its choice, and the choice only goes with it
+        named, chose = "symbols" in args.sets, bool(args.symbols.strip() or args.endpoint.strip())
+        if named and not (args.symbols.strip() and args.endpoint.strip()):
+            parser.error("finedge-ask-again symbols needs --symbols and --endpoint")
+        if chose and not named:
+            parser.error("--symbols and --endpoint go only with the set 'symbols'")
+        if named:
+            from .finedge_ask_again import named_rows
+            try:
+                named_rows(args.symbols.split(","), args.endpoint, date.today())
+            except ValueError as exc:
+                parser.error(f"finedge-ask-again symbols: {exc}")
     label = resident(args)
     if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
         from . import memtrim
@@ -3394,8 +3462,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print("report pdfs: nothing queued")
             return 1 if any(d.get("error") for d in res["done"]) else 0
         if args.cmd == "finedge-ask-again":
-            from .finedge_ask_again import SETS, ask_again, lines as ask_lines
-            res = await ask_again(store, SETS if "all" in args.sets else args.sets, apply=args.apply, again=args.again)
+            from .finedge_ask_again import NAMED, SETS, ask_again, lines as ask_lines
+            names = [x for x in args.symbols.split(",") if x.strip()]
+            res = await ask_again(store, (*(SETS if "all" in args.sets else [s for s in args.sets if s != NAMED]), *([NAMED] if NAMED in args.sets else [])),
+                                  apply=args.apply, again=args.again, symbols=names, endpoint=args.endpoint)
             for text in ask_lines(res, args.apply):
                 print(text)
             return 0

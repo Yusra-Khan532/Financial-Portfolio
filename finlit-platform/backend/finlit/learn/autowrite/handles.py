@@ -455,6 +455,10 @@ class Registry:
             out.append("markup in the prose (the writer writes plain text)")
         out += [f"{i.rule}: {i.what}" for i in checks.check_words("prose", bare)]
         out += [f"judgement word: {m.group(0)!r} (describe, never advise)" for m in JUDGE.finditer(bare)]
+        if not any(o.startswith(("unknown handle", "unknown filter", "|signed on")) or "has no sign" in o for o in out):
+            from ...ask.consistency import unchanged_mismatch     # one rule with the answer check (#862, 24 Dec 2026: AI-CONTENT's scan)
+            shown = html.unescape(re.sub(r"<[^>]+>", "", self.render_text(re.sub(r"\n\s*\n", " ", prose or ""))))
+            out += [f"says unchanged (flat, steady, held) of two different figures: {pair}" for pair in unchanged_mismatch(shown)]
         return out
 
     def render_text(self, prose: str) -> str:
