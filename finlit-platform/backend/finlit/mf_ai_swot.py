@@ -34,6 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
+from .ai_modes import feature as _ai_feature   # OWN-AI (24 Dec 2026): the job's own AI mode, "mf_swot"
 from .swot import words as w
 
 log = logging.getLogger("finlit.mf_ai_swot")
@@ -51,6 +52,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 BLOCKS = ("s", "w", "o", "t")
 BLOCK_NAME = {"s": "Strengths", "w": "Weaknesses", "o": "Opportunities", "t": "Threats"}
 FOOTER = "AI-generated from fund data. Information only, not investment advice."
+RULES = "rules"                      # the model name of a summary written by the rules (the no-model way): cost 0
+RULES_FOOTER = "Written by FinLit's rules from fund data. Information only, not investment advice."
 NOT_WRITTEN = "No AI summary has been written for this fund yet."
 
 # Predictions are not allowed either (A1.9: "descriptive of past data only ... no predictions"); advice words come from swot/words.ADVICE.
@@ -228,6 +231,99 @@ async def write_one(client: Any, model: str, data: Dict[str, Any], pool: Any = N
     return "failed", None, {"dropped": dropped, "reason": "no line survived the checks in " + ", ".join(empty) if kept else "no usable reply"}, micro
 
 
+# ---------------------------------------------------------------------------------------------------- the no-model way (the rules)
+# OWN-AI (the coordinator, 24 Dec 2026): since 22 Dec the global switch ai_outside is off, and the job ran under no feature of its own, so every
+# fund's call was refused at the network guard and counted a failed try: no new card, and each fund given up after MAX_TRIES. The job now has
+# its own mode (ai_modes "mf_swot") and, in local mode or with no key, writes the four blocks by rules from the same input the model reads:
+# each line compares a figure with its similar-fund median where the page shows one, or states it, and passes the same guard as the model's.
+def _num(v: Any) -> Optional[float]:
+    try:
+        return float(str(v).replace("%", "").replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def rule_lines(data: Dict[str, Any]) -> Dict[str, List[str]]:
+    """The four blocks from the fund page's own figures, with no model: at most PER_BLOCK lines each, every figure quoted as the input writes it.
+    A block the figures cannot fill is left empty (the fund then has no card). Pure: tested."""
+    ret, med = data.get("returns") or {}, data.get("similarFundMedians") or {}
+    risk, cost, hold = data.get("risk") or {}, data.get("cost") or {}, data.get("holdings") or {}
+    out: Dict[str, List[str]] = {k: [] for k in BLOCKS}
+    for key, name in (("3 years, a year", "Three-year"), ("5 years, a year", "Five-year")):
+        mine, peer = ret.get(key), med.get(key)
+        if _num(mine) is not None and _num(peer) is not None and _num(mine) != _num(peer):
+            side = "s" if _num(mine) > _num(peer) else "w"
+            out[side].append(f"{name} return {mine} a year, {'above' if side == 's' else 'below'} the {peer} median")
+    ter, ter_med = cost.get("expense ratio, this plan"), med.get("expense ratio")
+    if _num(ter) is not None and _num(ter_med) is not None and _num(ter) != _num(ter_med):
+        side = "s" if _num(ter) < _num(ter_med) else "w"
+        out[side].append(f"Expense ratio {ter}, {'below' if side == 's' else 'above'} the {ter_med} median")
+        if side == "s":
+            out["o"].append(f"A low cost: expense ratio {ter} for this plan")
+    fall, fall_med = risk.get("largest month-end fall over 3 years"), med.get("largest month-end fall over 3 years")
+    if _num(fall) is not None and _num(fall_med) is not None and abs(_num(fall)) != abs(_num(fall_med)):
+        side = "s" if abs(_num(fall)) < abs(_num(fall_med)) else "w"
+        out[side].append(f"Largest 3-year month-end fall {fall.lstrip('-')}, {'smaller' if side == 's' else 'deeper'} than the median")
+    if ret.get("5 years, a year"):
+        out["o"].append("A record of returns over five years")
+    if _num(hold.get("count")) and _num(hold.get("count")) >= 30:
+        out["o"].append(f"Holdings spread over {hold['count']} securities")
+    top10 = hold.get("top10Share")
+    if _num(top10) is not None and _num(top10) < 40:
+        out["o"].append(f"Top 10 holdings make up {top10} of the fund")
+    elif _num(top10) is not None and _num(top10) >= 50:
+        out["t"].append(f"Top 10 holdings make up {top10} of the fund")
+    sectors = hold.get("largestSectors") or []
+    if sectors:
+        name, _, share = str(sectors[0]).rpartition(" ")
+        if _num(share) is not None and _num(share) >= 25:
+            out["t"].append(f"{name} makes up {share} of the portfolio")
+    if risk.get("largest fall"):
+        out["t"].append(f"Largest fall of {str(risk['largest fall']).lstrip('-')} from a peak")
+    if risk.get("volatility, 3 years"):
+        out["t"].append(f"Volatility of {risk['volatility, 3 years']} over three years")
+    load = str(cost.get("exit load") or "")
+    if load and not re.match(r"\s*(nil|none|0(\.0+)?%?)\b", load, re.I):
+        out["t"].append("An exit load applies on early redemption")
+    # with no similar-fund median (a category with too few funds, a new fund): the figures alone, as the page states them
+    size, crore = data.get("fundSize"), None
+    m = re.search(r"([\d,]+(?:\.\d+)?)\s*crore", str(size or ""), re.I)
+    if m:
+        crore = _num(m.group(1))
+    if not out["s"]:
+        for key, name, tail in (("5 years, a year", "Five-year", " a year"), ("3 years, a year", "Three-year", " a year"), ("1 year", "One-year", "")):
+            if _num(ret.get(key)) is not None and _num(ret.get(key)) > 0:
+                out["s"].append(f"{name} return of {ret[key]}{tail}")
+                break
+        if crore is not None and crore >= 5000:
+            out["s"].append(f"A large fund: {size} under management")
+    if not out["w"]:
+        if _num(ter) is not None and _num(ter) >= 1.5:
+            out["w"].append(f"Expense ratio of {ter} for this plan")
+        for key, name, tail in (("1 year", "One-year", ""), ("3 years, a year", "Three-year", " a year")):
+            if _num(ret.get(key)) is not None and _num(ret.get(key)) < 0:
+                out["w"].append(f"{name} return of {ret[key]}{tail}")
+        if not out["w"] and risk.get("largest fall"):          # the deepest past fall, as a weakness rather than a threat
+            line = f"Largest fall of {str(risk['largest fall']).lstrip('-')} from a peak"
+            out["w"].append(line)
+            out["t"] = [x for x in out["t"] if x != line]
+    if crore is not None and crore < 500:
+        out["t"].append(f"A small fund: {size} under management")
+    if not out["o"] and ret.get("3 years, a year"):
+        out["o"].append("A record of returns over three years")
+    return {k: v[:PER_BLOCK] for k, v in out.items()}
+
+
+def write_by_rules(data: Dict[str, Any]) -> Tuple[str, Optional[Dict[str, Any]], Dict[str, Any], int]:
+    """(status, body, checks, cost 0) for one fund with no model: the rule lines, through the same guard as a model's reply. Pure: tested."""
+    kept, problems = guard(rule_lines(data), data)
+    if all(kept[k] for k in BLOCKS):
+        return "ok", {**kept, "by": RULES, "asOf": (data.get("returns") or {}).get("asOf"), "holdingsAsOf": (data.get("holdings") or {}).get("asOf")}, \
+            {"dropped": problems, "tries": 1, "by": RULES}, 0
+    empty = [BLOCK_NAME[k] for k in BLOCKS if not kept[k]]
+    return "failed", None, {"dropped": problems, "by": RULES, "reason": "the figures fill no line in " + ", ".join(empty)}, 0
+
+
 # ---------------------------------------------------------------------------------------------------- the job
 FUNDS = """
 SELECT s.code, s.name, s.amc, s.category, s.plan, s.r1y, s.r3y, s.r5y, s.vol1y, s.vol3y, s.mdd, s.mdd3y_m, s.metrics_date, s.aum_lakh
@@ -288,14 +384,21 @@ def enough(data: Dict[str, Any]) -> bool:
     return bool(data.get("returns") or data.get("holdings"))
 
 
+@_ai_feature("mf_swot")
 async def run(store: Any, key: str, max_minutes: float = 20.0, limit: int = 200, env: Optional[Dict[str, str]] = None, client: Any = None) -> Dict[str, Any]:
-    """The mf-swot job: the largest funds first, each written when it has no current summary, within today's caps; resumable (each run continues)."""
+    """The mf-swot job: the largest funds first, each written when it has no current summary, within today's caps; resumable (each run continues).
+    Its AI mode (ai_modes "mf_swot"): outside, with a key, the model writes; local, or no key, the rules write (cost 0); off, nothing new is
+    written and the stored cards are still served. A summary current for either writer is kept: the rules never overwrite the model's card for
+    the same data."""
+    from . import ai_modes
     started = time.monotonic()
     s = settings_of(env)
-    res: Dict[str, Any] = {"model": s["model"], "written": 0, "failed": 0, "current": 0, "tooLittleData": 0, "costUsd": 0.0}
-    if not key:
-        return {**res, "status": "not_configured", "detail": "ANTHROPIC_API_KEY is empty: no summary is written and the cards stay hidden. Nothing was changed."}
-    if client is None:
+    mode = ai_modes.mode_of("mf_swot")
+    by_rules = mode != "outside" or not key
+    res: Dict[str, Any] = {"model": RULES if by_rules else s["model"], "mode": mode, "written": 0, "failed": 0, "current": 0, "tooLittleData": 0, "costUsd": 0.0}
+    if mode == "off":
+        return {**res, "status": "skipped", "detail": "The fund SWOT is switched off (Console > FinLit AI modes): no summary is written; the stored cards are still served."}
+    if not by_rules and client is None:
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=key, max_retries=2, timeout=60.0)
     from .mf import _meta
@@ -316,9 +419,9 @@ async def run(store: Any, key: str, max_minutes: float = 20.0, limit: int = 200,
         if not enough(data):
             res["tooLittleData"] += 1
             continue
-        fp = fingerprint(data, s["model"])
-        if not due(old.get(row["code"]), fp, now):
-            res["current"] += 1
+        fp = fingerprint(data, RULES if by_rules else s["model"])
+        if not due(old.get(row["code"]), fp, now) or (by_rules and not due(old.get(row["code"]), fingerprint(data, s["model"]), now)):
+            res["current"] += 1             # current for this writer, or (by the rules) the model's card for the same data is kept
             continue
         async with store.pool.acquire() as conn:
             n, c = await spent_today(conn)
@@ -326,7 +429,7 @@ async def run(store: Any, key: str, max_minutes: float = 20.0, limit: int = 200,
             res["stopped"] = f"today's cap ({n} funds, ${c / 1e6:.2f})"
             break
         try:
-            status, body, checks, micro = await write_one(client, s["model"], data, store.pool)
+            status, body, checks, micro = write_by_rules(data) if by_rules else await write_one(client, s["model"], data, store.pool)
         except Exception as exc:
             log.warning("fund summary failed for %s: %s", row["code"], type(exc).__name__)
             status, body, checks, micro = "failed", None, {"reason": type(exc).__name__}, 0
@@ -339,7 +442,7 @@ async def run(store: Any, key: str, max_minutes: float = 20.0, limit: int = 200,
                 "body = CASE WHEN EXCLUDED.status = 'ok' THEN EXCLUDED.body ELSE mf_ai_swot.body END, "
                 "checks = EXCLUDED.checks, model = EXCLUDED.model, prompt = EXCLUDED.prompt, cost_micro = mf_ai_swot.cost_micro + EXCLUDED.cost_micro, "
                 "made_at = now(), tries = CASE WHEN $9 THEN mf_ai_swot.tries + 1 ELSE 1 END",
-                row["code"], fp, status, json.dumps(body) if body else None, json.dumps(checks), s["model"], PROMPT_VERSION, micro, same)
+                row["code"], fp, status, json.dumps(body) if body else None, json.dumps(checks), res["model"], PROMPT_VERSION, micro, same)
         done += 1
         res["written" if status == "ok" else "failed"] += 1
         if status == "failed":           # why, counted: readable at /api/mf/status (run:write-mf-swot)
@@ -363,7 +466,7 @@ def view(r: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     if not body or not all(body.get(k) for k in BLOCKS):
         return {"unavailable": NOT_WRITTEN}
     return {"strengths": body["s"][:PER_BLOCK], "weaknesses": body["w"][:PER_BLOCK], "opportunities": body["o"][:PER_BLOCK], "threats": body["t"][:PER_BLOCK],
-            "asOf": body.get("asOf"), "holdingsAsOf": body.get("holdingsAsOf"), "footer": FOOTER}
+            "asOf": body.get("asOf"), "holdingsAsOf": body.get("holdingsAsOf"), "footer": RULES_FOOTER if body.get("by") == RULES else FOOTER}
 
 
 @router.get("/api/mf/{code}/ai-swot")

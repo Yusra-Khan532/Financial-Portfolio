@@ -17,6 +17,8 @@ export type AiSwot = {
 
 export const AI_SWOT_TITLE = "AI summary - SWOT";
 export const AI_SWOT_FOOTER = "AI-generated from fund data. Information only, not investment advice.";
+// OWN-AI (24 Dec 2026): the server names how the card was written (the model, or FinLit's rules when outside AI is off), so its footer is shown;
+// this one only when an older answer carries none.
 const BLOCKS = [
   { k: "strengths", label: "Strengths" }, { k: "weaknesses", label: "Weaknesses" },
   { k: "opportunities", label: "Opportunities" }, { k: "threats", label: "Threats" },
@@ -47,7 +49,7 @@ export function AiSwotCard({ code }: { code: number }) {
           </div>
         ))}
       </div>
-      <p className="cb-faint msw751-foot">{AI_SWOT_FOOTER}</p>
+      <p className="cb-faint msw751-foot">{s.footer || AI_SWOT_FOOTER}</p>
     </section>
   );
 }
