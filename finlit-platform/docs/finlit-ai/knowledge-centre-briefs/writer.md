@@ -101,3 +101,10 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
   (they refuse automated clients; finlit-platform/CLAUDE.md). The audit fails such a URL (`closed_site`). STT comes from the Finance Act, stamp
   duty from the Indian Stamp Act schedule, SEBI's fee from SEBI, settlement from SEBI's circulars; an exchange's own transaction charge that no
   other primary source prints is left out and said so (K190, 24 Dec 2026).
+- **A skipped guard is not a pass.** `tests/test_learn_concepts.py` skips its retrieval guard when it finds no database: "109 passed,
+  1 skipped" means DEA-06 and every other concept question went unchecked (K087 passed that way, then failed with a database). Start
+  PostgreSQL 16 (UTF-8) and Redis locally and set `TEST_DATABASE_URL` and `TEST_REDIS_URL` (not DATABASE_URL / REDIS_URL); the run must
+  show 0 skipped for `test_each_question_finds_its_own_answer_first_in_learn_search`. Parallel runs each need their own database name and
+  Redis number (KC-3, 24 Dec 2026).
+- **Rules tables are read for call phrases too.** "Promoters must hold at least 20%" is held by the publish check ("must hold" is a call
+  phrase); write "the minimum promoters' contribution is 20%". The audit now reads the built tables for this (KC-3, 24 Dec 2026).
