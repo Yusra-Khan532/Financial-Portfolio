@@ -152,6 +152,8 @@ def d5_sourced(text: str, m: Dict[str, Any]) -> tuple:
 
 
 def d6_current(p: A.Parts, text: str, m: Dict[str, Any]) -> tuple:
+    if re.search(r"from the figures in your question", p.lead or "", re.I):
+        return 5, "worked out from the question's own figures: no period to name"
     if A.DATE.search(p.lead or ""):
         return 5, "the lead names its period"
     if A.DATE.search(text or ""):

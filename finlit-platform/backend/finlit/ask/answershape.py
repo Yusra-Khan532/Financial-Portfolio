@@ -59,6 +59,8 @@ class Parts:
     # a list answer (holders, IPOs open, a category's funds): the lead is its header line ("Who owns RELIANCE, from its filing for Jun 2026:") and
     # these are its points, drawn as "- " lines straight under it, before "1. What it means" (B7, 24 Dec 2026)
     lead_points: List[str] = field(default_factory=list)
+    # a small table under the lead (a side-by-side of two Glossary entries; B3, 24 Dec 2026): its "| … |" lines, drawn as the house table
+    table: List[str] = field(default_factory=list)
     meaning: List[str] = field(default_factory=list)
     context: List[str] = field(default_factory=list)
     watch: List[str] = field(default_factory=list)
@@ -80,6 +82,8 @@ def render(p: Parts) -> str:
     if not lead or "\n" in lead:
         raise ValueError("the lead is one line")
     lines, n = [lead] + [f"- {x.strip()}" for x in p.lead_points if x and x.strip()], 0
+    if p.table:
+        lines += [x.strip() for x in p.table if x and x.strip()]
     for key, head in HEADS:
         items = [x.strip() for x in getattr(p, key) if x and x.strip()]
         reason = (p.missing.get(key) or "").strip()
@@ -101,6 +105,7 @@ def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
     A part whose one point is a reason line is read as missing, with that reason."""
     lead, cur = "", None
     lead_points: List[str] = []
+    table: List[str] = []
     got: Dict[str, List[str]] = {k: [] for k, _ in HEADS}
     for raw in (text or "").replace("\r", "").split("\n"):
         line = raw.strip()
@@ -115,12 +120,14 @@ def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
                 lead = line
             elif _POINT.match(line):
                 lead_points.append(_POINT.sub("", line, count=1).strip())
+            elif line.startswith("|") and line.endswith("|"):
+                table.append(line)
             continue
         if re.match(r"^(?:#{1,4}\s*)?\**\s*\d{1,2}[.)]\s+\S", line) and not _POINT.match(line):
             cur = None                                      # another numbered section: the parts end here
             continue
         got[cur].append(_POINT.sub("", line, count=1).strip())
-    p = Parts(lead=lead, lead_points=lead_points, followups=[str(q).strip() for q in (followups or []) if str(q).strip()])
+    p = Parts(lead=lead, lead_points=lead_points, table=table, followups=[str(q).strip() for q in (followups or []) if str(q).strip()])
     for key, _ in HEADS:
         items = got[key]
         if len(items) == 1 and REASON.match(items[0]):
@@ -172,7 +179,8 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
     return out
 
 
-def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None) -> List[str]:
+def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None,
+             undated: bool = False) -> List[str]:
     """What keeps an answer from explaining, in words (empty: it explains). The grader's "explains" check (P2) adds these to its notes; it never
     replaces a check that exists. Callers leave out the fixed advice reply, a clarify, a greeting, an error and a "not held" note."""
     p = parse(text, followups)
@@ -181,7 +189,7 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
         return ["no lead line"]
     if not _SOURCE.search(p.lead):
         out.append("the lead line names no source")
-    if _FIG.search(p.lead) and not DATE.search(p.lead):
+    if _FIG.search(p.lead) and not DATE.search(p.lead) and not undated:     # undated: a calculation on the member's own figures
         out.append("the lead line's figure has no date")
     for x in p.lead_points:
         if _advice(x, glossary_term):

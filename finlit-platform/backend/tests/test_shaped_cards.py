@@ -297,3 +297,47 @@ def test_an_entry_left_unshaped_is_byte_identical_with_the_switch_on_and_off(mon
             left += 1
             assert on_card == off_cards[str(t.get("id"))], t.get("term")
     assert 0 < left < 0.2 * len(entries)
+
+
+# ------------------------------------------------------------------ terms (two entries) and the calculator (the coordinator's next 23 bank answers)
+def test_on_two_terms_side_by_side_explain_and_keep_their_table(on):
+    c = cards.glossary_card("What is the difference between direct and regular plans?")
+    _explains(c, "What is the difference between direct and regular plans?")
+    lines = c["text"].split("\n")
+    assert lines[0].startswith("Direct plan: The version of a mutual fund you buy straight from the fund house") and lines[0].endswith("[FinLit Glossary]")
+    assert lines[1] == "| | Direct plan | Regular plan |" and lines[2] == "|---|---|---|"            # the side-by-side table stays, under the lead
+    assert c["followups"] == ["What is direct plan?", "What is regular plan?"]
+    assert all(cards.define_term(q) for q in c["followups"])
+    from finlit.ask import explainsgrade as G
+    assert G.grade(c["text"], {"followups": c["followups"]}, "What is the difference between direct and regular plans?")["D8"] == 5
+
+
+def test_on_three_terms_stay_as_today(on, monkeypatch):
+    c = cards.glossary_card("What is the difference between fiscal deficit, revenue deficit and primary deficit?")
+    monkeypatch.delenv("ASK_EXPLAIN")
+    assert c == cards.glossary_card("What is the difference between fiscal deficit, revenue deficit and primary deficit?")
+
+
+@pytest.mark.parametrize("q,term", [("What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?", "EMI"),
+                                    ("What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?", "CAGR"),
+                                    ("If yields fall 1%, how much does a bond with a duration of 7 years gain?", "duration"),
+                                    ("What is the real return if my fund earned 12% and inflation was 6%?", "real return")])
+def test_on_a_calculation_explains_with_its_own_lines_only(q, term, on, monkeypatch):
+    c = cards._calc_card(q)
+    assert A.problems(c["text"], c["followups"], q, undated=True) == [] and c["followups"] == [f"What is {term}?", f"How is {term} worked out?"]
+    assert all(cards.define_term(f) for f in c["followups"])
+    monkeypatch.delenv("ASK_EXPLAIN")
+    plain = cards._calc_card(q)["text"]
+    import re
+    def nums(t):                                             # the figures, without source brackets and without the section numbers ("1. What it means")
+        body = "\n".join(x for x in t.split("\n") if not re.match(r"^\d\. ", x))
+        return sorted(set(re.findall(r"\d[\d,]*(?:\.\d+)?", re.sub(r"\[[^\]]*\]", "", body))))
+    assert nums(c["text"]) == nums(plain)                    # the shape adds no figure: every number is the calculator's own
+    assert c["text"].split("\n")[0] == plain.split("\n")[0]
+
+
+def test_on_a_calculation_with_no_glossary_formula_stays_as_today(on, monkeypatch):
+    q = "Use the rule of 72: how long does money take to double at 9%?"
+    c = cards._calc_card(q)
+    monkeypatch.delenv("ASK_EXPLAIN")
+    assert c == cards._calc_card(q)
