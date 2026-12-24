@@ -105,11 +105,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how much term life cover a family would need.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much term life cover do I need?</summary><div><p>Cover needed = the family's future spending valued today + loans outstanding + future goals − savings − cover already held; the spending part is its yearly spending for the years it must be met, allowing for inflation and for what the money earns. It depends on your own household's figures, and FinLit recommends no amount. In FinLit's worked example (spending ₹6.0 lakh a year for 25 years, 6% inflation, 7% return, ₹30.0 lakh of loans, ₹25.0 lakh of goals, ₹15.0 lakh saved), that comes to about ₹1.74 crore.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much term life cover do I need?</summary><div><p>Cover needed = the family's future spending valued today + loans outstanding + future goals − savings − cover already held; the spending part is its yearly spending for the years it must be met, allowing for inflation and for what the money earns. It depends on your own household's figures, and FinLit recommends no amount. As an illustration only, on assumed figures (spending ₹6.0 lakh a year for 25 years, an assumed 6% inflation and 7% return, ₹30.0 lakh of loans, ₹25.0 lakh of goals, ₹15.0 lakh saved), the formula gives about ₹1.74 crore.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 97
+   "words": 103
   },
   {
    "no": 6,
