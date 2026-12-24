@@ -27,3 +27,8 @@ RULES
 - Commit with git -c user.name="Claude" -c user.email="noreply@anthropic.com" and the attribution trailers the system gives you.
 
 REPORT to the coordinator after your first three documents, then after every six: documents finished, words, sources, checker findings and rounds, measured minutes a document, anything blocked.
+
+FINISHED MEANS THE DATABASE TESTS RAN (the coordinator, 24 Dec 2026)
+- A document is finished only after the retrieval tests have run against PostgreSQL 16 (UTF-8) and Redis, with TEST_DATABASE_URL and
+  TEST_REDIS_URL set, and test_learn_concepts shows 0 skipped. A run that skipped them does not count (KC-2's and KC-3's first guard runs
+  had). Re-run any document already pushed on a skipped run.
