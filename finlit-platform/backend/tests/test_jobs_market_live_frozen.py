@@ -160,7 +160,7 @@ async def test_off_market_an_overdue_export_keeps_its_slice_against_a_run_alone_
 async def test_the_slice_rule_covers_every_run_alone_claimant_not_lab_rsi_by_name():
     """MEM's sample, 08:08:36Z: finedge-export paused "for lab-scanner, which needs the memory to itself". The rule goes by what the claimant
     is (members' live work or not, Supervisor._member_live), never by name: lab-scanner inside its session promise waits for the export's
-    slice, and past that promise too (the coordinator, 24 Dec: only members' live work stops an overdue export)."""
+    slice; past that market-facing promise it is members' live work and the export steps aside for it (MEM's rule)."""
     from finlit.jobs.registry import Sla
     from test_jobs_supervisor import bulk
     scanner = bulk("lab-scanner", 12, weight_mb=380, max_runtime_min=16, sla=Sla("session", 14), catchup=False, interval_min=60)
@@ -177,9 +177,9 @@ async def test_the_slice_rule_covers_every_run_alone_claimant_not_lab_rsi_by_nam
         plan.blocked.setdefault("lab-scanner", "waiting for memory")
     assert not sup._member_live("lab-scanner", plan, LIVE)
     assert sup._alone_yields(plan, LIVE) == []        # the export keeps its slice: the scanner runs right after it
-    plan.late_due = ["lab-scanner"]                   # past its session promise: since 24 Dec (the coordinator) still not members' live work
-    assert not sup._member_live("lab-scanner", plan, LIVE)
-    assert sup._alone_yields(plan, LIVE) == []        # the overdue export keeps its slice; the late scanner runs right after it
+    plan.late_due = ["lab-scanner"]                   # past its session promise: members' live work (a market-facing promise)
+    assert sup._member_live("lab-scanner", plan, LIVE)
+    assert [r.job.name for r in sup._alone_yields(plan, LIVE)] == ["finedge-export"]
 
 
 # ---- C2's review of #2573 (24 Dec 2026, 08:27Z) ----

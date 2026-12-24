@@ -693,19 +693,20 @@ class Supervisor:
     def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
         """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
         (MEMBER_LIVE_JOBS), a job owning a market-hours dataset (market_live: listing), a live-price job past its interval (market_stale_min), or
-        a late job with a work probe while it has work waiting (results with a declared result to read). Every other job, late or not, market-
-        facing or not (ingest, concalls, candles, lab-*, world-*), waits for an overdue job's slice and runs right after it. (MEM's rule, branch
-        claude/export-no-yield, narrowed by the coordinator on 24 Dec 2026.)"""
+        a job past a market-facing promise (_market_facing: candles, price-sections, lab-*), and results only while its work probe says a
+        declared result is waiting. A late job that is not market-facing (ingest, ingest-day, concalls, world-*) and lab-rsi's 15-minute heatmap
+        are not: they wait for an overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
         job = self.jobs.get(name) if name else None
         if job is None:
             return False
         if name in MEMBER_LIVE_JOBS or market_live(job) or self.market_stale_min(job, plan.states.get(name), now) is not None:
             return True
-        # 24 Dec 2026 (the coordinator, from 09:20:03Z and 09:52:48Z: the export paused for results, then for ingest, 12 times in 24 hours): past
-        # its bound the export gives way only to members' live work: the jobs above, and a late job with a work probe (results) only while its
-        # probe says work is waiting (a declared result not yet read; an unanswerable probe counts as waiting). Any other late job, market-facing
-        # or not (ingest, concalls, candles, lab-*, world-*, results-light), waits for the export's slice and runs right after it
-        return bool(job.work_probe and name in plan.late_due and plan.has_work.get(name) is not False)
+        if not (name in plan.late_due and self._market_facing(job)):
+            return False      # a late job that is not market-facing (ingest, ingest-day, concalls, world-*) never takes an overdue job's slice
+        # 24 Dec 2026 (09:20:03Z, the coordinator): a late market-facing job with a work probe (results) is members' live work only while it has
+        # work waiting (a declared result not yet read); nothing waiting, the overdue export keeps its slice. An unanswerable probe counts as
+        # waiting. A late market-facing job without one (candles, price-sections, lab-*: what members see) stays members' live work
+        return not (job.work_probe and plan.has_work.get(name) is False)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
