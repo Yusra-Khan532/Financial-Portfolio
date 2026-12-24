@@ -40,3 +40,8 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
   capital structure). The highest seller cost was first given as ₹178.58; it is ₹182.10 (K086).
 - Read what a total includes before tying it to one event: ₹1,346.4 crore was all of a company's exceptional items for the year, of which
   the combination itself was ₹68.1 crore (K085).
+- In a cloud container check `echo $ENVIRONMENT` before the tests: a value such as "staging" (CI sets none) makes create_app refuse the
+  test settings and gives about 15 false errors. Run with `env -u ENVIRONMENT`. The ladder timing tests fail falsely on a busy machine:
+  run them last, on their own (KC-2, 24 Dec 2026).
+- tests/test_learn_pieces_gold_873.py is a second retrieval guard: it asks bank questions such as MFD-17 ("Is there an exit load, and when
+  does it end?") and wants a named page in the first places. Run it with your document in place as well as test_learn_concepts.
