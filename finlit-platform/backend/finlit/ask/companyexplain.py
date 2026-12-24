@@ -284,15 +284,26 @@ def render(pack_: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
 # Reliance in the last month", "Explain HDFC Bank's latest results in simple words". A plain "What does TCS do?" stays with B3's profile card
 # (the company's own About lines and its revenue mix), which answers it. It sits in the card chain before the results card, behind
 # the explained-answer switch; a narrower ask (one figure, valuation alone, a comparison, advice) goes on to the card that answers it.
-BROAD = re.compile(r"\btell me about\b|\bhow has\b.{1,60}?\b(?:business|company)\b.{0,30}?\b(?:changed|grown|evolved|done)\b|"
-                   r"\bwhat happened (?:with|to|at)\b|\boverview of\b|\bin simple words\b|\bexplain\b.{1,60}?\bresults?\b", re.I)
+BROAD = re.compile(
+    r"\btell me about\b|\bwhat(?:'s| is) happening (?:with|at)\b|\bwhat happened (?:with|to|at)\b|\boverview of\b|"
+    r"\bhow has\b.{1,60}?\b(?:business|company)\b.{0,30}?\b(?:changed|grown|evolved|done)\b|"
+    # a quarter asked without the word "results" (the coordinator, 25 Dec 2026): "how did the quarter go", "how was Q2", "how did X do in the
+    # latest quarter"; a bare "last quarter" inside a one-figure question is never enough
+    r"\bhow (?:did|was|were|has)\b.{0,60}?\b(?:quarter|q[1-4](?:\s?fy\s?'?\d{2})?)\b|\bhow did\b.{1,60}?\bdo\b.{0,30}?\bquarter\b|"
+    r"\bin simple (?:words|terms|language)\b|\bexplain(?:ed)?\b.{0,80}?\bsimply\b|\bsimply explained\b|\bexplain\b.{1,60}?\b(?:results?|quarter)\b|"
+    # Hinglish (the run's habit 8): "kaisa raha quarter", "simple bhasha mein batao / samjhao"
+    r"\bkaisa (?:raha|rha|tha)\b|\bkaise (?:rahe|rhe)\b|\bsimple (?:bhasha|bhasa|shabdon)\b|\b(?:asaan|aasan) (?:bhasha|shabdon)\b",
+    re.I)
 
 
 def asks_company_explainer(question: str) -> bool:
     """A broad ask about a company (BROAD), never a comparison or an advice question (those have their own answers). Pure: tested."""
     from .advice import advice_intent
     from .blueprints import is_comparison
+    from .blueprints import kind_of
     q = question or ""
+    if kind_of(q) == "lookup":                   # one figure asked ("What is TCS's P/E?"): its short answer stays
+        return False
     return bool(BROAD.search(q)) and not is_comparison(q) and not advice_intent(q)
 
 

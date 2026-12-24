@@ -196,3 +196,38 @@ def test_a_long_glossary_meaning_is_kept_to_its_sentences_that_fit():
     assert got == ("Net income: Profit left after every expense, interest and tax. Often called PAT. "
                    "(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")
     assert len(got.split()) <= 45
+
+
+
+# the coordinator (25 Dec 2026): the general forms, written after the held-out check (its three questions are used up), with as many
+# narrow questions that must keep their short answer
+WIDE = [
+    "How did Infosys's quarter go?",
+    "How was Q2 for HDFC Bank?",
+    "How did Titan do in the latest quarter?",
+    "Explain Asian Paints' latest quarter simply.",
+    "Tell me about Bajaj Finance.",
+    "What's happening with Reliance Industries?",
+    "Infosys ka quarter kaisa raha?",
+    "HDFC Bank ke results simple bhasha mein batao.",
+]
+NARROW = [
+    "What is TCS's P/E?",
+    "What is Infosys's market cap?",
+    "What was HDFC Bank's net profit last quarter?",
+    "When are Infosys's next results?",
+    "What is the share price of Titan?",
+    "Compare TCS and Infosys on margins.",
+    "Should I buy Reliance now?",
+    "What does TCS do?",
+]
+
+
+@pytest.mark.parametrize("question", WIDE)
+def test_the_general_forms_open_the_card(question):
+    assert X.asks_company_explainer(question), question
+
+
+@pytest.mark.parametrize("question", NARROW)
+def test_a_narrow_question_keeps_its_short_answer(question):
+    assert not X.asks_company_explainer(question), question
