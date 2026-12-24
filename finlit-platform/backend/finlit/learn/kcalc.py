@@ -182,6 +182,12 @@ def charge_at(amount: float, rate: float) -> float:
     return amount * rate
 
 
+def amount_for(units: float, per_unit: float) -> float:
+    """A number of shares or units times a price or a per-share amount: sale proceeds (2 crore shares at ₹151), a discount over a number of
+    shares, a price gap over a lot. A document uses this, not market_cap(), which is only a company's market value (KC-3, 24 Dec 2026)."""
+    return units * per_unit
+
+
 def less(amount: float, minus: float) -> float:
     """`amount` less `minus`: a gain after a loss set off against it, a price less its cost. Used instead of nav(units=1) for a difference."""
     return amount - minus
@@ -368,7 +374,7 @@ def turnover(purchases: float, sales: float, avg_assets: float) -> float:
 FUNCS: Dict[str, Callable[..., object]] = {f.__name__: f for f in (
     lumpsum_fv, monthly_rate, sip_fv, step_up_sip_fv, invested, cagr, absolute_return, xirr, sip_xirr, units_bought, rupee_cost_average,
     expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe, period_rate, ratio,
-    after_charge, charge_at, less, swp_path, fifo_gain, swp_level, mean, stdev, annualised, period_returns, max_drawdown, beta_alpha_r2,
+    after_charge, charge_at, less, amount_for, swp_path, fifo_gain, swp_level, mean, stdev, annualised, period_returns, max_drawdown, beta_alpha_r2,
     tracking, information_ratio, sharpe, sortino, capture, rolling_cagr, overlap, hhi, top_n, turnover)}
 
 
