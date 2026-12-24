@@ -107,3 +107,13 @@ text now carrying it. The same holds for any rule restated in a new master circu
 
 **SEBI's listings: single pages only.** SEBI's site refused scripted paging of its circular listing as "unauthorized activity". Open single
 pages, at least 10 s apart, and state in the review note which months a search did not cover.
+
+**STT on mutual fund units (KC-2, 24 Dec 2026).** Section 98 of the Finance (No. 2) Act, 2004 on India Code is the 2004 text (0.15% for
+fund units), and section 159 of the Finance Act, 2026 changes only Sl. 4; neither proves today's 0.001% on a unit sold to the fund. Cite
+the Finance Bill, 2013 as passed (sansad.in; assented 10 May 2013), clause 135(v): 0.001% from 1 June 2013, together with the 2026 change
+for what it does change.
+
+**Fetching as ourselves.** Scripts and agents fetch with their own client's user agent (curl's or the fetch tool's), never a browser's,
+open single pages, and never retry a refused request with cookies, another agent string or another route. A refusal is a gap, stated.
+A rule restated in a NEW statute that repeals the old (the Income-tax Act, 2025) does start on that statute's commencement; say in the rule
+text which old provision it replaces and from when (K196's r4 and r5 are the model).
