@@ -154,14 +154,42 @@ FOLLOWUPS: Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...] = (
 )
 
 
-def followups_for(question: str) -> List[str]:
-    """Up to 3 follow-ups for the question's subject, never the question itself, never one inviting a judgement. Pure: tested."""
-    q = (question or "").strip().lower().rstrip("?")
+_FAQ_ASKED = re.compile(r"› Questions people ask › ([^·()\n]{8,140}\?) ·")
+
+
+def followups_for(question: str, shown: Sequence[str] = (), glossary_term: Optional[str] = None) -> List[str]:
+    """Two or three follow-ups a member can tap (the owner's D9; B3's chips, #2584), each one FinLit answers from what it holds:
+    the pinned questions for the subject (FOLLOWUPS), then the Learn FAQ questions the answer's own lines cite ("› Questions people ask ›
+    <question>", written questions FinLit's FAQ answers word for word), then "What is <term>?" for the Glossary term "What it means" used.
+    Never the member's question or one asking the same, never one asking for advice or inviting a judgement (B3's rules). Pure: tested."""
+    from .advice import advice_intent
+    from .answershape import _JUDGE
     out: List[str] = []
+    def add(x: str) -> None:
+        x = " ".join((x or "").split())
+        if not (x.endswith("?") and 8 <= len(x) <= 120) or JUDGEMENT.search(x) or _JUDGE.search(x) or advice_intent(x):
+            return
+        if _same_question(x, question) or any(_same_question(x, y) for y in out):
+            return
+        out.append(x)
     for rx, qs in FOLLOWUPS:
         if rx.search(question or ""):
-            out += [x for x in qs if x.lower().rstrip("?") != q and not JUDGEMENT.search(x) and x not in out]
+            for x in qs:
+                add(x)
+    for line in shown:
+        for m in _FAQ_ASKED.finditer(line or ""):
+            add(m.group(1))
+    if glossary_term:
+        add(f"What is {re.sub(r'\s*\([^)]*\)', '', glossary_term).strip()}?")
     return out[:3]
+
+
+def _same_question(a: str, b: str) -> bool:
+    """Two questions asking the same thing: at least 70% of the shorter one's content words are in the other (5-letter word stems)."""
+    def words(t: str) -> set:
+        return {w.lower()[:5] for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", t or "") if w.lower() not in _STOP}
+    x, y = words(a), words(b)
+    return bool(x and y) and len(x & y) >= 0.7 * min(len(x), len(y))
 
 
 # the coordinator's filters (24 Dec 2026): the shape makes whatever is in it look authoritative, so it carries nothing off the question's
@@ -307,6 +335,68 @@ def lead_line(line: str, question: str) -> str:
     return tidy(line, lead=True)
 
 
+DRIVERS_HEAD = "What moves it (FinLit Learn):"      # OWN-AI's drivers block (ladder.no_model, ASK_EXPLAIN on)
+WATCH_HEAD = "What to watch next (FinLit Learn):"   # OWN-AI's watch block
+_GLOSS_PHRASES: Dict[str, Any] = {}
+# words that may follow a measure's name without making it a longer term ("operating margin of Titan", "P/E for banks", "ROE was")
+_AFTER_TERM = set("was were has had have been be fell rose grew stood stands at by from versus vs compared against across between during "
+                  "since until per or but so if as with without mean means meaning tell tells say says".split())
+
+
+def _gloss_phrases() -> List[Tuple[str, Dict[str, Any]]]:
+    """FinLit's Glossary names and aliases as lower-case phrases of two words or more, or acronyms ("ROE", "P/E"), longest first, each with
+    whether it is an acronym."""
+    if "list" not in _GLOSS_PHRASES:
+        from .pages import glossary_terms
+        seen: Dict[str, Dict[str, Any]] = {}
+        for t in glossary_terms():
+            if not t.get("meaning"):
+                continue
+            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
+                for form in (name, re.sub(r"\s*\([^)]*\)\s*", " ", name)):
+                    k = " ".join(str(form).lower().split())
+                    acronym = bool(re.fullmatch(r"[A-Z][A-Z0-9&/-]{1,7}", str(form).strip())) or bool(re.fullmatch(r"[a-z]{1,4}/[a-z]{1,4}", k))
+                    if k and (" " in k or acronym):         # a measure of two words or more, or an acronym ("ROE", "NPA", "P/E")
+                        seen.setdefault(k, (t, acronym))
+        _GLOSS_PHRASES["list"] = sorted(((k, t, a) for k, (t, a) in seen.items()), key=lambda x: -len(x[0]))
+    return _GLOSS_PHRASES["list"]
+
+
+def glossary_meaning(question: str, answer: str) -> Optional[str]:
+    """What it means, from FinLit's own Glossary (the owner's D2, EXPLAINS): the entry for the measure the question names (two words or
+    more, or an acronym; measured on the 623 bank, a measure only the answer mentions, or one generic word, read off-point), its meaning and
+    why it matters, cited. Only text that describes: no figure (none
+    could be checked against the lines), no cause word, nothing the advice judge flags, never a term the guard holds by name (target price).
+    None: no such entry. Pure over the data file: tested."""
+    from .service import DEFINE_ONLY, reads_like_advice
+    cite = _CITE_HEAD.search(answer or "")
+    body = (answer or "")[:cite.start()] if cite else (answer or "")
+    def find(text: str) -> Optional[Dict[str, Any]]:
+        """The term the question names first (a longer name wins at the same place: "fiscal deficit" before "fiscal")."""
+        low = " " + " ".join(re.sub(r"[^a-z0-9%&/'-]+", " ", (text or "").lower()).split()) + " "
+        best: Optional[Tuple[int, int, Dict[str, Any]]] = None
+        for k, t, acronym in _gloss_phrases():
+            if " " not in k and not acronym:            # one generic word ("peers", "trend", "account") is no measure named
+                continue
+            i = low.find(f" {k} ")
+            while i >= 0:
+                nxt = low[i + len(k) + 2:].split(" ", 1)[0]
+                denominator = low[:i].endswith((" share of", " percent of", " per cent of", " % of", " proportion of"))   # "... as a share of GDP"
+                if not denominator and (not nxt or nxt in _STOP or nxt in _AFTER_TERM or nxt.endswith("ed")):   # the whole term, not the front of a longer one
+                    if best is None or (i, -len(k)) < (best[0], best[1]):
+                        best = (i, -len(k), t)
+                    break
+                i = low.find(f" {k} ", i + 1)
+        return best[2] if best else None
+    t = find(question)               # the question's own measure only: one the answer merely mentions read off-point on the bank
+    if not t or str(t.get("term") or "").lower() in DEFINE_ONLY:
+        return None
+    text = " ".join(f"{t.get('meaning') or ''} {t.get('why') or ''}".split())
+    if not text or figures_in(text) or CAUSE.search(text) or reads_like_advice(text):
+        return None
+    return f"{t.get('term')}: {text} (FinLit Glossary: {t.get('term')}, finlitventures.com/glossary#{t.get('id')})"
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
@@ -346,9 +436,21 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
             dropped |= {y for y in b if y.rstrip().endswith(":") and not any(y is z for z in lead_block)}
     rest = [y for y in rest if y not in dropped]
     others = [y for y in rest if y.startswith("- ")]
-    meaning, why_none = _meaning_of(answer, others)
+    # OWN-AI's blocks (24 Dec 2026): the points under "What moves it (FinLit Learn):" are Context, never a meaning or a watch line; the points
+    # under "What to watch next (FinLit Learn):" are What to watch; neither header is drawn inside a part
+    drivers = [y for b in blocks if b and b[0].strip() == DRIVERS_HEAD for y in b[1:] if y.startswith("- ") and y in rest]
+    watch_block = [y for b in blocks if b and b[0].strip() == WATCH_HEAD for y in b[1:] if y.startswith("- ") and y in rest]
+    rest = [y for y in rest if y.strip() not in (DRIVERS_HEAD, WATCH_HEAD)]
+    meaning, why_none = _meaning_of(answer, [y for y in others if y not in drivers and y not in watch_block])
+    gloss_term = None
+    if not meaning:                                    # the owner's D2: the Glossary's plain meaning of the measure asked, when no line reads it
+        g = glossary_meaning(question, answer)
+        if g:
+            meaning = [g]
+            gloss_term = g.split(":", 1)[0].strip()
     taken = {y for y in others if y[2:].strip() in meaning}
-    watch_lines = [y for y in others if _WATCH.search(y) and y not in taken][:WATCH_MAX]
+    watch_lines = (watch_block + [y for y in others if _WATCH.search(y) and y not in taken and y not in drivers
+                                  and y not in watch_block])[:WATCH_MAX]
     taken |= set(watch_lines)
     context_lines = [y for y in rest if y not in taken]
     # a block header left with no point of its own under it ("From FinLit Learn:") is dropped from the context
@@ -395,4 +497,5 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
            and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
-            "followups": followups_for(question)}
+            "followups": followups_for(question, [y for y in lead_block + context_lines + watch_lines if y not in dropped],
+                                       glossary_term=gloss_term)}
