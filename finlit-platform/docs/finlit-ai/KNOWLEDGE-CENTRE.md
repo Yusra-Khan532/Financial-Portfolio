@@ -172,6 +172,7 @@ The roadmap's waves name **NPS** and **REITs**, but neither has a document numbe
 | 24 Dec 2026 | The owner's roadmap received. Register K001-K184 written, K185 NPS and K186 REITs added, pipeline set, KC-PLAN started. |
 | 24 Dec 2026 | Stage P0 done (KC-PLAN): addresses for K001-K186, the overlap map (`knowledge-centre-overlap.csv`: 956 links, 273 primary and 218 background bank questions), gap research (`knowledge-centre-gaps.csv`: 31 candidates; 13 new documents K187-K199 proposed, for the coordinator) and the one-home rule for the roadmap's internal overlaps (section 8). |
 | 24 Dec 2026 | The coordinator's decisions on P0: all 13 gap documents accepted (K187-K199; register 199 rows; lanes and waves in sections 2 and 5); the 16 folds and 2 not-needed stand; migration 343 for family K; a tax or budget figure from a page that refuses us is confirmed from another primary source that answers (the Gazette, CBDT notifications, the Finance Act, the Parliament bill text) or left out with the gap stated, never shipped as "not verified". The overlap map now has 199 rows: 997 links, 290 primary and 529 background bank questions, 501 of the 623 touched; 12 primaries moved to the new documents (section 8c). |
+| 24 Dec 2026 | The P-build and the three pilots (KC-PLAN): the schema, Learn route, P5 audit, P6 bank check and migration 343 in #2575 (green); K039, K062 and K084 each researched, written and independently checked to a checker PASS (#2587, #2588, #2589); the measured times, the checkers' findings and the lessons in section 9; the role briefs in `knowledge-centre-briefs/`. |
 
 ## 8. Stage P0 results (KC-PLAN, 24 Dec 2026)
 
@@ -331,3 +332,53 @@ Rule: each core explanation (the definition, the formula and the one worked exam
 
 Note on the rule's figures: figures named above (for example the ICDR 120% band cap and the 1 Oct 2024 buyback tax change) are to be confirmed from the regulator's page by each document's researcher and checker; the table sets the angle only.
 
+## 9. The pilots (KC-PLAN, 24 Dec 2026): what they measured and what changed
+
+K039 Mutual Funds: Complete Introduction, K062 SIP, Lumpsum and Step-up SIP and K084 IPO: Complete Introduction went through every stage. RESEARCHER,
+WRITER and CHECKER were separate agents; the checker saw only the finished document and its overlap row, fetched every source fresh, recomputed
+every example in its own code and searched the regulators' releases to 24 Dec 2026 for what the document missed. Each is in its own pull request,
+post-launch: #2587, #2588, #2589, on top of #2575 (the code).
+
+| Doc | Words | Sources | Facts | Rules | Changes | Examples | Cases | Checker findings (error + fix level) | Rounds to PASS |
+|---|---|---|---|---|---|---|---|---|---|
+| K039 | 8,483 | 28 | 165 | 34 | 10 | 10 | 4 | 22, all fixed | 4 |
+| K062 | 7,517 | 21 | 104 | 16 | 4 | 57 | 5 | 18, all fixed | 3 |
+| K084 | 7,754 | 22 | 129 | 27 | 6 | 10 | 5 | 23, all fixed | 2 |
+
+**Measured time per stage** (agent-minutes, from the agents' own start and finish times):
+
+| Doc | P1 research | P3 write | P4 check | Fixes | Re-checks | Total | Elapsed |
+|---|---|---|---|---|---|---|---|
+| K039 | 20.9 | 6.6 | 15.3 | 15.8 | 4.0 | 62.6 | 69 min |
+| K062 | 21.8 | 8.6 | 18.2 | 12.1 | 6.2 | 66.9 | 74 min |
+| K084 | 21.5 | 7.6 | 21.7 | 14.2 | 8.5 | 73.5 | 80 min |
+
+Sizing for the lanes: about 68 agent-minutes a document as measured (fixes and re-checks are a third of it, expected to fall now that the briefs
+carry the lessons below; not yet measured). At 68 minutes: wave 1 (64 documents left) about 72 agent-hours, wave 2 (98) about 111, wave 3 (34)
+about 39. Six lanes each running three documents at once, as the pilots did, finish about 13 documents an hour.
+
+**What the checkers caught, and the rule each became** (now in `knowledge-centre-briefs/writer.md` and in the code):
+- A decision written backwards (K084: the 22 Dec 2026 SME change cuts the minimum application; the draft said it rises). Rule: re-read the
+  direction of every announced change against the release.
+- Rule dates taken from a consolidated text or a master circular's update date (seven in K084). Rule: a rule's date is the date it took effect,
+  from the amendment footnotes; a rule whose parts took effect on different dates is split.
+- Publication dates padded to a day the page does not print ("June 1979" as 1979-06-01). Rule and code: a source is dated as its page prints
+  it, a day, a month or a year (`knowledge._published`); a statistics page with only "data as on <date>" is dated by that date, labelled so.
+- Changes the research missed: SEBI circulars of 10 Jul, 18 Dec, 15 Dec, 5 Nov and 21 Jul 2026 and PRIM already notified (K039); two SEBI
+  consultations (K062); the monitoring-agency paper and the Innovators Growth Platform group (K084). Rule: the writer searches the last six
+  months of the regulator's releases before writing the India section.
+- A regulator's own arithmetic wrong (SEBI's FAQ prints 12,000/10 = 1,000). Rule: recompute before quoting, and say so when it is wrong.
+- SIP examples on a convention the FinLit calculator does not use by default. Code: `kcalc.period_rate`; examples use the calculator's default
+  (annual / 12, end of month) and name it.
+- Assumptions cited to a page that does not print them; internal words ("pack", "researcher") in the reader's text. Rule: an assumption is
+  labelled and cites FinLit's own method entry.
+
+**What publishing a K document needed in the code** (found by the tests once the pilots were written, all in #2575): the Learn hub and its
+crawler HTML list the written K documents; the rules tables are cut so no chunk passes 480 words; FinLit AI's page registry reads
+/learn/knowledge; each document's primary bank questions are in `knowledge_docs.csv` and the audit fails a document that does not claim one.
+
+**Open, stated in the documents:** the SEC page and NPCI refused (403), so the US summary page and NPCI's UPI fee on one-time purchases are not
+used; EUR-Lex and IOSCO refused, so the K039 comparison is with the US Act only (from the US Government Publishing Office compilation, which
+says it is not the official text).
+
+**P6 (live proof that FinLit AI answers three questions citing each document)** waits for the coordinator's merge after launch.
