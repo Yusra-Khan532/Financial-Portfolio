@@ -1,0 +1,3789 @@
+{
+ "schema": 1,
+ "doc_id": "K064",
+ "path": "/learn/knowledge/mutual-funds/direct-vs-regular-plans",
+ "title": "Direct vs Regular Plans",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "Two plans of one mutual fund scheme: what the distributor's commission costs, how the gap compounds, who may advise on which plan, and what a switch between them involves.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "SEBI has required a separate, commission-free direct plan in mutual fund schemes since 1 January 2013; across 518 equity schemes on 23 December 2026 the regular plan's yearly expenses were higher by a median of 1.20 percentage points.",
+   "body_html": "<p>Most mutual fund schemes in India have two doors. The regular plan is the door that runs through a distributor. The direct plan is the door for an investor who deals with the fund house, or with an adviser or platform that takes no commission from it. Behind both doors is one portfolio, one fund manager and one set of holdings. The two plans differ in what is charged each year, and so in the price of a unit. Exchange traded funds are the main exception: they are bought on an exchange, and AMFI's file shows a single expense ratio for each.</p><p>The charge that separates them is distribution cost, chiefly the commission a fund house pays a distributor for as long as the money stays. SEBI required the separate direct plan in a circular of 13 September 2012, for existing and new schemes, and it took effect on 1 January 2013. Since then the rules around it have tightened: since October 2018 commission has had to be all-trail and charged to the scheme, with a narrow exception for a first-time investor's SIP, and since 1 April 2026 the cap it falls under is that of the base expense ratio.</p><p>The size of the gap depends on the kind of scheme. On FinLit's calculation from AMFI's daily file for 23 December 2026, the median gap was 1.20 percentage points a year in equity schemes, 0.37 in corporate bond funds and 0.10 in liquid funds. A small yearly gap grows because it is charged on a rising balance. A flexi cap fund's two plans began within a paisa of each other on 2 January 2013; by 24 December 2026 the direct plan's net asset value (NAV, the price of one unit) was 10.33% higher. In an index fund, over the same years, it was 1.57% higher.</p><p>The commission is meant to pay for something: a person who helps with choosing schemes, paperwork and staying invested. A direct plan leaves that work with the investor, or with a registered adviser who charges a fee. The law keeps the two roles apart: one firm cannot take an advisory fee and a commission from the same client, with a waiver possible only for institutional clients and accredited investors.</p><p>Moving from a regular to a direct plan of the same scheme carries no exit load under SEBI's master circular. It is still a redemption and a fresh purchase. Stamp duty of 0.005% applies to the purchase, and AMFI's circular describes the switch as one with capital gains tax even though no cash reaches the investor. FinLit found no tax-department page that says so in terms.</p><p>In March 2026 direct plans held ₹33.28 lakh crore, 45.1% of the industry's assets. The questions beginners ask first, with one fund worked through in rupees, are on FinLit's <a href=\"/learn/economy/mutual-fund-basics\">mutual fund basics page</a>.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "SEBI's circular of 13 September 2012 defines a direct plan as a separate plan for \"investments not routed through a distributor\", with a lower expense ratio, no commission and its own NAV, required from 1 January 2013.",
+   "body_html": "<p>A direct plan is the plan of a mutual fund scheme for money that does not come through a distributor. A regular plan is the plan of the same scheme for money that does. The words describe the route of the investment and the cost that route carries. They say nothing about the quality of the scheme, its risk or its objective.</p><p>SEBI's circular CIR/IMD/DF/21/2012 set the terms. Fund houses had to provide a separate plan for direct investments \"in existing as well as new schemes\". That plan had to have a lower expense ratio \"excluding distribution expenses, commission, etc.\", with no commission paid from it, and a separate NAV. The master circular of 20 March 2026 carries the same rule in paras 3.4.1 and 3.4.2: the plan \"shall have a lower expense ratio as no distribution commission is paid under such plan\".</p><p>Three things follow. First, a plan is not a scheme: one scheme's offer document states that the two plans share a common portfolio and differ in their NAVs, as FinLit's page on <a href=\"/learn/economy/mutual-fund-basics\">mutual fund basics</a> shows with one fund. The schemes themselves are sorted by what they hold, which is the subject of the page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a>. Second, a plan is not an option. Growth and IDCW (income distribution cum capital withdrawal) are options that exist inside each plan; <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Mutual Fund Payouts: Growth and IDCW Compared</a> explains them. Third, a direct plan is not the same as doing without help. A registered investment adviser can recommend it and be paid by the client.</p><h3>The people and codes behind a regular plan</h3><p>A mutual fund distributor (MFD) sells and services fund units for fund houses. The distributor needs an AMFI Registration Number (ARN), which in turn needs a certification from NISM, the securities markets institute. The individual who actually deals with the investor carries an Employee Unique Identification Number (EUIN), created by the same 2012 circular so that the person who made a sale can be traced even after leaving the firm. Both are valid for 3 years and then need renewal. How distributors run as businesses is covered in FinLit's industry report on <a href=\"/learn/sectors/financial-services/capital-markets/financial-products-distributor\">financial products distributors</a>.</p><p>Trail commission is a yearly percentage of the money that stays invested, paid for as long as it stays. Upfront commission is a lump paid at the time of sale. Indian funds may now pay only trail, with one narrow exception for a first-time investor's small SIP.</p><h3>How the two plans came about</h3><p>Before 2008 a scheme could charge an entry load, a sum taken from the investment at purchase, even on an application made directly to the fund house. From 4 January 2008 SEBI waived it for direct applications. From 1 August 2009 entry loads ended for everyone. The commission did not disappear. It could still be paid out of a scheme's yearly expenses, and it was increasingly paid out of fund houses' own books, while an investor who came directly had no separate plan.</p><p>The memorandum put to SEBI's board in August 2012 carried an advisory committee's answer: \"To incentivize direct investments, there should be a separate plan for direct investments i.e. not through any distributor, with a lower expense ratio and no commission to be paid from those plans\". The board's press release of 16 August 2012 records the decision, taken \"to be fair to direct investors and promote direct investment\". The circular followed in September, and the plans opened on 1 January 2013.</p><p>This document covers the cost gap, how it compounds, who may advise on which plan and how a switch works. It does not repeat how a mutual fund is organised (<a href=\"/learn/knowledge/mutual-funds/mutual-funds-introduction\">Mutual Funds: Complete Introduction</a>) or how an expense ratio is built and charged (<a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>).</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A scheme with two plans has two NAVs struck from one portfolio each day; in one offer document's example, a 1.00% distribution expense plus levies left the regular plan ₹1,180 behind the direct plan on ₹1,00,000 after a year.",
+   "body_html": "<h3>Step 1: one portfolio, two expense accounts</h3><p>The scheme buys and holds one set of securities. The value of that pool is shared between the plans in proportion to their units. The plans part company only when expenses are charged. Costs that both use, such as fund management, custody and the registrar, go to both. Distribution expense goes to the regular plan alone.</p><p>SEBI polices the shared costs as well. Under para 11.3.5 of the master circular, no fee or expense head in the direct plan, the advisory fee included, may be charged at a higher percentage than the same head in the regular plan. The rule dates from October 2018. Without it, a fund house could advertise a commission-free plan and recover the difference through a higher management fee.</p><h3>Step 2: the gap reaches the NAV</h3><p>Expenses reduce the assets behind each unit, so the plan that is charged less has a NAV that grows slightly faster. One mid cap scheme's offer document of 19 November 2026 works it through on assumed figures. Both plans start with ₹1,00,000 and earn 9.25% before costs. Both bear 1.10% of other expenses, levies on those, and 8 basis points of brokerage and transaction cost (one basis point is 0.01 percentage point). The regular plan alone also bears a distribution expense of ₹1,000 and a levy of ₹180. The year ends at ₹1,06,692 in the regular plan and ₹1,07,872 in the direct plan, ₹1,180 apart, or 6.69% against 7.87%.</p><p>The levy line matters. The document's row for it mentions brokerage and transaction cost, but ₹180 is 18% of the ₹1,000 distribution expense and falls on the regular plan alone, so FinLit reads it as the levy on that expense. This is why the gap between total expense ratios is wider than the gap between base expense ratios; it was so in all eight schemes FinLit looked at one by one. In a flexi cap fund (HDFC) on 23 December 2026 the base ratios were 1.07% and 0.56%, 0.51 percentage point apart, while the totals were 1.33% and 0.74%, 0.59 point apart. The scheme names in this document are data examples only.</p><h3>Step 3: the commission reaches the distributor</h3><p>The fund house pays the distributor from the scheme's expenses, on the assets that remain under that distributor's code. If the investor redeems, the payment stops. If the units rise in value, it grows. No bill reaches the investor: the cost is already in the NAV. The half-yearly consolidated account statement is where it surfaces. It shows, in rupees, the commission actually paid against each of the investor's schemes over the half-year. It also shows the scheme's average total expense ratio split into advisory fee, commission and other expenses.</p><h3>Step 4: how a purchase lands in one plan or the other</h3><p>The application decides the plan through two entries: the distributor code and the plan name. SEBI gave all fund houses one table of eight combinations in an email of 28 April 2015, so that offer documents could disclose it uniformly; a fund house's Statement of Additional Information of 10 December 2026 still prints it. The pattern is simple, and the distributor code does most of the work.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Distributor code on the form</th><th>Plan written on the form</th><th>Plan allotted</th></tr></thead><tbody><tr><td>None</td><td>Not mentioned</td><td>Direct</td></tr><tr><td>None</td><td>Direct</td><td>Direct</td></tr><tr><td>None</td><td>Regular</td><td>Direct</td></tr><tr><td>Given</td><td>Direct</td><td>Direct</td></tr><tr><td>\"Direct\" in the code box</td><td>Not mentioned</td><td>Direct</td></tr><tr><td>\"Direct\" in the code box</td><td>Regular</td><td>Direct</td></tr><tr><td>Given</td><td>Regular</td><td>Regular</td></tr><tr><td>Given</td><td>Not mentioned</td><td>Regular</td></tr></tbody></table></div><p>The last row is the one to notice. A form that carries a distributor's code and leaves the plan blank goes to the regular plan. The table assumes that the code itself is good. Three further cases cover codes that are not.</p><ul><li><b>The distributor's registration has expired.</b> New business under that ARN is processed in the direct plan, and no commission is paid on it.</li><li><b>The code is wrong or incomplete.</b> SEBI's 2015 email says that the application goes to the regular plan. The fund house then has 30 calendar days to obtain the correct code. If none arrives, it reprocesses the purchase in the direct plan from the original date, without exit load. An AMFI guideline of 2 February 2024, as printed in the same Statement of Additional Information, sends a purchase under an invalid code to the direct plan. The two texts differ, and FinLit has found nothing that reconciles them.</li><li><b>The EUIN is missing or invalid.</b> The purchase is processed in the regular plan, and the distributor and investor have 30 days to correct it. If they do not, the distributor loses the commission on that purchase for good.</li></ul><h3>Step 5: moving existing units from regular to direct</h3><p>Existing units do not convert by themselves. The investor asks the fund house for a switch within the same scheme. The steps below follow one scheme's offer document, SEBI's master circular and AMFI's distributor circular; each fund house's own form and online route can differ in detail.</p><ul><li><b>The request.</b> It names the folio, the scheme and both plans. In the offer document read, a request that does not name the plan is processed from the regular plan when units are held in both. The minimum switch is ₹1,000.</li><li><b>No permission needed.</b> A fund house has to act on the investor's instruction to change distributor or move to a direct plan without asking for a no-objection certificate from the existing distributor. AMFI's circular traces this to a SEBI circular of 11 December 2009.</li><li><b>The price.</b> A request received up to 3:00 pm on a business day gets that day's closing NAV; a later one gets the next business day's.</li><li><b>Units that cannot move.</b> Pledged units cannot be switched until the lender releases them, and newly allotted units wait until the payment for them has cleared.</li><li><b>The load.</b> No exit load is charged between the plans of the same scheme, in either direction (master circular, para 11.7.3).</li><li><b>The duty.</b> Stamp duty of 0.005% is taken from the amount that goes into the direct plan.</li><li><b>The tax.</b> A gain on the regular units may be taxable in that year, as the India section explains.</li></ul><p>The result is fewer units at a higher price. As an illustration, take 100 regular-plan units of the flexi cap fund above on 24 December 2026, at a NAV of ₹2198.147. They are worth ₹2,19,814.70. Stamp duty takes ₹10.99. The rest, at the direct NAV of ₹2425.275, comes to 90.630 units. The offer document describes the same thing: the difference between the NAVs is reflected in the number of units allotted. The holding is worth what it was, less the duty; only its future yearly charge changes.</p><p>A switch to the direct plan of a different scheme is another matter. It is an ordinary redemption, so the first scheme's exit load applies if units are inside the load period, and the portfolio changes too. FinLit has not found an official source on how a running SIP is moved from one plan to the other, so this document does not describe it.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "An investor reaches a mutual fund by one of four routes: a distributor (regular plan, commission), a fund house (direct plan), an execution-only platform (direct plan, flat fee where charged) or a registered adviser (direct plan, client-paid fee capped by SEBI).",
+   "body_html": "<h3>By who carries the cost</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Route</th><th>Plan</th><th>Who is paid, and by whom</th><th>Advice given</th></tr></thead><tbody><tr><td>Fund house's own website or office</td><td>Direct</td><td>No commission</td><td>None</td></tr><tr><td>Execution-only platform, Category 1</td><td>Direct only</td><td>The fund house pays the platform's fee</td><td>None</td></tr><tr><td>Execution-only platform, Category 2</td><td>Direct only</td><td>The investor pays a flat fee, within the exchange's cap</td><td>None</td></tr><tr><td>Registered investment adviser</td><td>Direct, wherever available</td><td>The client pays a fee, capped for individuals and HUFs</td><td>Yes, as the main service</td></tr><tr><td>AMFI-registered distributor</td><td>Regular</td><td>The fund house pays commission from the scheme</td><td>Only what is incidental to distribution</td></tr></tbody></table></div><p><b>The fund house itself.</b> An application without a distributor code goes to the direct plan. The investor chooses the scheme, does the paperwork and keeps the records.</p><p><b>Execution-only platforms.</b> SEBI's framework of 13 June 2023, in force from 1 September 2023, licensed digital platforms that carry out direct-plan transactions. \"Execution only\" means that the platform processes an order and does not advise. It may not offer any service for regular plans. Both kinds must be bodies corporate. A Category 1 platform registers with AMFI and acts as an agent of fund houses, which pay it. A Category 2 platform is a stock broker acting for the investor, who pays its fee.</p><p><b>Registered investment advisers.</b> An adviser is paid by the client and must recommend direct plans wherever they are available. Which registrations exist, how they are checked and where complaints go is set out in <a href=\"/learn/knowledge/market-concepts/investor-protection-and-grievance-redress\">Investor Protection and Grievance Redress</a>.</p><p><b>Distributors.</b> A distributor registered with AMFI may give advice only when it is incidental to distribution, and for that needs no registration as an adviser. SEBI's master circular recognises only two kinds of distributor dealing, advisory and execution only, with no third category.</p><h3>By the kind of commission</h3><ul><li><b>Trail commission.</b> The standard form since October 2018: a yearly percentage on the assets that remain.</li><li><b>Advance trail on a first SIP.</b> The one exception. For someone investing in mutual funds for the first time, identified by PAN, a fund house may pay up to 1% a year in advance for at most three years, on a SIP of up to ₹3,000 a month per scheme. The fund house pays this advance from its own books and charges it to the scheme day by day. If the SIP stops early, the unearned part is recovered.</li><li><b>Additional commission for new investors.</b> Since 1 March 2026 a distributor who brings in a new individual investor from beyond the top 30 cities, or a new woman investor from any city, earns 1% of the first lump sum or of the first year's SIP money, up to ₹2,000. A first investment of ₹2,00,000 therefore reaches the ceiling. It is paid from the 2 basis points of net assets that fund houses set aside for investor education, not from the plan's own expenses. A lump sum has to stay for at least one year.</li><li><b>What no longer exists.</b> Entry loads (ended 2009), upfront commission on lump sums (2018) and the transaction charge on subscriptions of ₹10,000 and above (8 August 2025).</li></ul><h3>By the size of the gap</h3><p>Equity and hybrid schemes carry the widest gaps, corporate bond funds a fraction of that, and liquid funds the narrowest. The one index fund measured here is as narrow as the liquid funds. The metrics section gives the figures.</p><p>A direct plan is not unique to mutual funds. Alternative investment funds, which are private funds for larger investors, also have to offer one without a placement or distribution fee; that and the rest of their fee structure are on FinLit's page on <a href=\"/learn/economy/private-fund-fees-hurdle-and-carried-interest\">private fund fees</a>.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "At an assumed 10% a year, the 1.20-point median equity gap leaves ₹1,00,000 lower by 10.4% after 10 years and 19.7% after 20; in actual NAVs since January 2013 the direct plan ended ahead by 1.57% to 14.28%.",
+   "body_html": "<h3>Measure 1: the gap in the expense ratio</h3><p>The gap is the regular plan's total expense ratio less the direct plan's, in percentage points a year. AMFI publishes both, scheme by scheme, every day. FinLit took every open-ended scheme with both plans in the file for 23 December 2026 and calculated medians. Of 1,832 open-ended schemes in the file, 1,524 had both; 292 of the other 308 were exchange traded funds. A median is the middle value: half the schemes are above it and half below. Because the median gap is taken scheme by scheme, it need not equal the difference between the two median ratios.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Open-ended schemes, 23 December 2026</th><th>Number</th><th>Median regular</th><th>Median direct</th><th>Median gap (points)</th></tr></thead><tbody><tr><td>All equity</td><td>518</td><td>2.28%</td><td>1.085%</td><td>1.20</td></tr><tr><td>Large cap</td><td>32</td><td>2.175%</td><td>1.04%</td><td>1.115</td></tr><tr><td>Flexi cap</td><td>44</td><td>2.165%</td><td>0.955%</td><td>1.21</td></tr><tr><td>Small cap</td><td>34</td><td>2.02%</td><td>0.90%</td><td>1.195</td></tr><tr><td>Hybrid</td><td>178</td><td>2.15%</td><td>1.10%</td><td>1.085</td></tr><tr><td>Corporate bond</td><td>19</td><td>0.69%</td><td>0.33%</td><td>0.37</td></tr><tr><td>Liquid</td><td>41</td><td>0.25%</td><td>0.14%</td><td>0.10</td></tr></tbody></table></div><p>Set side by side, the median direct charge in equity schemes is 47.6% of the median regular charge. Individual schemes sit far from the median. A mid cap fund (Mahindra Manulife) showed 2.07% and 0.81%, a gap of 1.26 points; a large cap fund (SBI) showed 1.46% and 0.84%, a gap of 0.62; a Nifty 50 index fund (UTI) showed 0.32% and 0.22%, a gap of 0.10.</p><p>One caution applies to the date. The total expense ratio changed its make-up on 1 April 2026, so a total from before that day and one from after it do not measure the same thing. The gap between plans can be followed across the date: the median equity gap was 1.21 points on 31 March 2026 across 564 schemes, almost the same as in December. AMFI adds that brokerage, transaction cost and levies are shown as annualised averages, so a scheme's total can jump in a period of heavy trading. The base expense ratio is steadier. The parts of the ratio are explained in <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a>.</p><h3>Measure 2: what the gap did to real NAVs</h3><p>On 2 January 2013, the second day of direct plans, each pair in the table stood at practically the same NAV. Pairs of NAVs from AMFI's history therefore record the whole effect of the cost gap on one portfolio. The table uses growth options from 2 January 2013 to 24 December 2026, about 13.97 years. The yearly rate is the compound rate: (end NAV ÷ start NAV) raised to (1 ÷ years), minus 1.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme (data example)</th><th>Regular, a year</th><th>Direct, a year</th><th>Difference (points)</th><th>Direct NAV higher by</th></tr></thead><tbody><tr><td>Flexi cap fund (HDFC)</td><td>15.33%</td><td>16.14%</td><td>0.81</td><td>10.33%</td></tr><tr><td>Large cap fund (SBI)</td><td>13.33%</td><td>14.23%</td><td>0.90</td><td>11.82%</td></tr><tr><td>Large cap fund (ICICI Prudential)</td><td>13.68%</td><td>14.50%</td><td>0.82</td><td>10.65%</td></tr><tr><td>Large cap fund (Mirae Asset)</td><td>13.89%</td><td>14.98%</td><td>1.09</td><td>14.28%</td></tr><tr><td>Large cap fund (Nippon India)</td><td>14.19%</td><td>15.18%</td><td>0.99</td><td>12.83%</td></tr><tr><td>Nifty 50 index fund (UTI)</td><td>11.69%</td><td>11.81%</td><td>0.12</td><td>1.57%</td></tr><tr><td>Corporate bond fund (HDFC)</td><td>7.55%</td><td>7.74%</td><td>0.19</td><td>2.56%</td></tr></tbody></table></div><p>In the flexi cap fund the regular NAV multiplied 7.34 times and the direct NAV 8.09 times. ₹1 lakh became ₹7.34 lakh in one plan and ₹8.09 lakh in the other, before tax, a difference of ₹75,795. These seven schemes were chosen as examples with both plans running for the whole period; they are not a sample of the industry. Liquid funds are not in the table. Past figures describe what happened and are no guide to what will.</p><p>The gap also widens steadily, and the slope depends on the cost. The next table shows how far the direct NAV stood above the regular one at four dates.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date</th><th>Flexi cap fund (HDFC)</th><th>Nifty 50 index fund (UTI)</th></tr></thead><tbody><tr><td>31 December 2013</td><td>0.67%</td><td>0.22%</td></tr><tr><td>30 December 2016</td><td>3.07%</td><td>0.63%</td></tr><tr><td>31 December 2020</td><td>6.15%</td><td>0.91%</td></tr><tr><td>24 December 2026</td><td>10.33%</td><td>1.57%</td></tr></tbody></table></div><h3>Measure 3: the arithmetic of a constant gap</h3><p>To isolate cost, FinLit assumes a direct plan that grows at 10% a year after its own expenses, and a regular plan of the same scheme that grows at 10% less the gap. The 10% is an assumption for illustration, not a forecast, and it is held constant every year, which no market does. The formula is amount × (1 + rate) raised to the number of years. With the median equity gap of 1.20 points, the regular plan grows at 8.8%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>₹1,00,000 invested once, assumed 10%</th><th>Direct</th><th>Regular</th><th>Difference</th><th>Lower by</th></tr></thead><tbody><tr><td>10 years</td><td>₹2,59,374</td><td>₹2,32,428</td><td>₹26,946</td><td>10.4%</td></tr><tr><td>15 years</td><td>₹4,17,725</td><td>₹3,54,351</td><td>₹63,374</td><td>15.2%</td></tr><tr><td>20 years</td><td>₹6,72,750</td><td>₹5,40,229</td><td>₹1,32,521</td><td>19.7%</td></tr></tbody></table></div><p>The share lost does not double when the years double, but the rupees grow much faster than the years. After 10 years the difference is ₹26,946; after 20 it is ₹1,32,521, more than the original investment. The assumed return hardly alters the share: at 6% a year the regular plan ends 20.4% lower after 20 years, and at 12% it ends 19.4% lower. What changes the share is the gap and the time.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Median gap applied to the same assumed 10%</th><th>Gap (points)</th><th>Lower after 10 years</th><th>Lower after 20 years</th></tr></thead><tbody><tr><td>Equity schemes (518)</td><td>1.20</td><td>10.4%</td><td>19.7%</td></tr><tr><td>Large cap funds (32)</td><td>1.115</td><td>9.7%</td><td>18.4%</td></tr><tr><td>Hybrid schemes (178)</td><td>1.085</td><td>9.4%</td><td>18.0%</td></tr><tr><td>Corporate bond funds (19)</td><td>0.37</td><td>3.3%</td><td>6.5%</td></tr><tr><td>Liquid funds (41)</td><td>0.10</td><td>0.9%</td><td>1.8%</td></tr></tbody></table></div><p>The last two rows use the same 10% only to keep the comparison to cost. Bond and liquid funds are not assumed to earn it.</p><p>For a SIP the effect is smaller, because each instalment is exposed to the gap for a shorter time. ₹10,000 a month for 20 years, ₹24,00,000 in all, grows to ₹75,93,688 at the assumed 10% and to ₹65,11,677 at 8.8%. The difference is ₹10,82,011, or 14.2%. This uses the convention of FinLit's SIP calculator: the yearly rate divided by 12, with each instalment paid at the month's end.</p><h3>Measure 4: what commission comes to in rupees</h3><p>AMFI publishes each year what fund houses paid the larger distributors. It prints no total. Adding every line, FinLit gets ₹21,106.87 crore for 2024-25 across 3,158 distributors, against average assets of ₹25.35 lakh crore: 0.83% of those assets. The sum includes GST and other taxes. It covers only distributors that meet at least one of AMFI's disclosure tests, so it is not the industry's whole commission bill. The ten largest recipients took 44.1% of it. On the same basis the 2023-24 list adds up to ₹14,853.47 crore across 2,499 distributors. The rise of 42.1% partly reflects a longer list. AMFI had not published the 2025-26 list when FinLit looked for it on 24 December 2026.</p><h3>Measure 5: a fee against a gap</h3><p>A yearly rupee fee and a percentage gap can be put on one scale by dividing the fee by the gap. An assumed advisory fee of ₹12,000 a year equals a 1.20-point gap on ₹10,00,000 of equity fund assets. On a smaller sum the fee is the larger number; on a larger sum the gap is. SEBI's caps can be read the same way. The fixed-fee cap of ₹1,51,000 a year per family equals the other cap, 2.5% of assets under advice, at ₹60,40,000. These are ceilings, not typical fees; FinLit has not found official data on what advisers actually charge. The arithmetic compares prices and says nothing about the worth of either service.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI caps the base expense ratio at 2.10% on the first ₹500 crore of an equity scheme, commission included, bars exit load on a switch between one scheme's plans, and in general keeps advice and distribution to one client apart.",
+   "body_html": "<h3>The direct plan rule</h3><p>The separate plan began with SEBI circular CIR/IMD/DF/21/2012 of 13 September 2012. The circular took effect on 1 October 2012, but its direct-plan paragraph on 1 January 2013. The rule now sits in paras 3.4.1 and 3.4.2 of the Master Circular for Mutual Funds, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026, dated 20 March 2026. The SEBI (Mutual Funds) Regulations, 2026, in force from 1 April 2026, are the law above it.</p><h3>Commission inside the expense caps</h3><p>Under regulation 67 of the 2026 regulations, a scheme's total expense ratio is the sum of four things: the base expense ratio, brokerage, transaction cost and statutory levies. Apart from exit load, nothing else may be charged to the investor. Regulation 66 places distribution expense, including commission, inside the base expense ratio, so the cap limits commission as well as the fund house's own fee. What the change meant for fund houses' income is in FinLit's report on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">asset management companies</a>.</p><p>For an open-ended active scheme the cap falls as the scheme grows. For equity-oriented schemes it is 2.10% on the first ₹500 crore of daily net assets, then 1.90%, 1.60%, 1.50% and 1.40% on the next slabs, and 0.95% on the last. Other schemes run from 1.85% down to 0.70%. Index funds and exchange traded funds are capped at 0.90%. The cap applies to the plan that bears commission as much as to the one that does not. A direct plan therefore sits well below it, by the amount of distribution cost it does not carry.</p><p>The caps before and after 1 April 2026 are not like for like. SEBI's release of 17 December 2025 set the first equity slab at 2.10% without levies, against 2.25% with levies earlier. What left the capped figure was the statutory levies still counted inside it; GST on management fees was outside already. Brokerage and transaction cost did not move: they could be charged on top of the limit before the change as well, up to 0.12% of trade value in the cash market and 0.05% in derivatives, levies included. The review replaced those limits with one for brokerage alone, 0.06% and 0.02% with levies excluded; exchange, clearing and regulatory charges on trades are now charged separately.</p><p>A change in the base expense ratio needs notice to investors at least 3 working days ahead by email or SMS, with listed exceptions. Total expense ratios are published daily, plan by plan.</p><h3>How commission may be paid</h3><p>SEBI's board decided on 18 September 2018 that the industry had to adopt a full trail model and that all commission had to be paid from the scheme. The circular of 22 October 2018, SEBI/HO/IMD/DF2/CIR/P/2018/137, put this into force at once. It bars upfront commission in any form, in cash or kind. It bars payment from the books of the fund house or its sponsor. The first-SIP advance is the one exception to both. The second bar protects direct investors: a fund house that pays commission from its own pocket recovers it from management fees charged to every plan.</p><p>The exception for first SIPs was set at ₹5,000 a month per investor across a mutual fund's schemes in 2018. The circular of 25 March 2019, SEBI/HO/IMD/DF2/CIR/P/2019/42, changed it to ₹3,000 a month per scheme from 15 April 2019. Commission may not be passed back to an investor. The 2018 circular bars any pass back, direct or indirect, by mutual funds, fund houses and distributors, and AMFI's code repeats the bar for distributors. An offer of a rebate on a regular plan is therefore outside the rules.</p><p>The additional commission for new investors from smaller cities and for new women investors came through circulars of 27 November 2025 and 7 January 2026, the second moving the start from 1 February to 1 March 2026. It replaced an extra 30 basis points of expense that schemes could charge on money from beyond the top 30 cities. The memorandum put to SEBI's board in September 2025 projected its yearly cost at about ₹52 crore. It does not apply to ETFs, to overnight, liquid, ultra short and low duration funds, or to domestic funds of funds with more than 80% in domestic funds.</p><h3>What a distributor has to show</h3><p>Since SEBI's circular of 30 June 2009 a distributor has had to disclose the commissions it earns on the competing schemes from which it recommends one. AMFI's code adds that a distributor's digital platform has to say that the scheme offered is a regular plan that involves commission. The rupee amount appears in the half-yearly consolidated account statement, on or before the 21st day after the half-year ends. The figure there is gross: the master circular says a note may explain that it includes the distributor's own taxes and running costs.</p><p>Fund houses also publish commission for each distributor that has more than 20 locations, or over ₹100 crore of non-institutional assets, or commission above ₹1 crore a year across the industry, or above ₹50 lakh from one mutual fund.</p><h3>Advice and distribution kept apart</h3><p>The SEBI (Investment Advisers) Regulations, 2013 draw the line client by client, in regulation 22 as substituted from 30 September 2020. An individual adviser may not distribute at all, and the adviser's family may not distribute to a client the adviser advises. A firm may do both businesses, but not for the same client anywhere in its group: a client either pays for advice and no distributor payment is received, or is a distribution client and pays no advisory fee. SEBI's master circular for advisers makes one exception. An adviser who serves only institutional clients and accredited investors may be outside this separation, if the client signs a standard waiver saying so.</p><p>Regulation 22A lets an adviser help carry out the advice, through direct products only, without charging for that help. SEBI's master circular for advisers of 6 February 2026 requires advisers to recommend direct plans wherever available. A SEBI letter of September 2021 closes the loop from the other side: a distributor for a client cannot deal in direct plans for that client, and a broker, firm of advisers or portfolio manager that advises a client can use only direct plans for that client, with no payment from the fund house. Portfolio managers have had to use direct plans, with no distribution fee, since the SEBI (Portfolio Managers) Regulations, 2020, in force from 16 January 2020; the 2026 regulations repeat the rule from 1 April 2027.</p><p>Adviser fees for individuals and Hindu Undivided Families are capped at 2.5% of assets under advice a year per family, or a fixed ₹1,51,000 a year per family before statutory charges. Accredited investors and other clients negotiate their own terms. Fees can be taken for at most one year in advance. An adviser giving a second opinion on units already held through a distributor may charge up to 2.5% of them a year. That adviser has to disclose every year, and get consent, that the client is also bearing the distributor's cost. Execution-only platforms follow the same logic: a family, counted as investor, dependent spouse, children and parents, uses one group either for direct plans or for regular plans.</p><h3>Exit load, stamp duty and tax on a switch</h3><p><b>Exit load: firmly settled.</b> Para 11.7.3 of the master circular says exit load shall not be charged on a switch \"from regular plan to direct plan or vice-a-versa under the same scheme\". One scheme's offer document repeats it. How exit loads work otherwise, including the 3% ceiling, is in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><p><b>Stamp duty: settled, from offer documents.</b> Units issued on a switch-in attract duty of 0.005% of the value, in force since 1 July 2020. None is charged on redemption. FinLit read this in two fund houses' offer documents, one of which cites the Finance Act, 2019 and the Finance Ministry's notifications, not in the Stamp Act itself.</p><p><b>Capital gains tax: consistently described, but not by the tax department.</b> Four texts point the same way. AMFI's circular for distributors, dated 14 January 2026, carries a specimen letter to investors. It says that switching between the plans of one scheme is \"subjected to Capital Gains Tax, even though there is no cashflow involved\", under the income tax laws current at the time. The same circular speaks elsewhere of \"capital gain tax implications\" when investors of a terminated distributor switch to direct. SEBI's investor FAQ describes switching as redeeming one fund and purchasing another. And the Income-tax Act, 2025 defines a transfer to include the sale, exchange or relinquishment of an asset; its exemption for merging plans covers a consolidation by the fund, not a switch by an investor. FinLit found no page of the tax department that says in terms that a regular-to-direct switch is taxed. The point rests on the industry body's statement and on a reading of the Act.</p><p>On that reading the ordinary rates apply. For an equity-oriented fund, where securities transaction tax applies to the redemption, a gain on units held up to 12 months is taxed at 20%. A gain on units held longer is taxed at 12.5% on the part above ₹1,25,000 in a year. Surcharge and cess are extra. For a fund with more than 65% in debt and money market instruments, gains on units bought on or after 1 April 2023 are always short-term. The new direct units then start with the switch-date price as their cost and a fresh holding period. The full treatment is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><p>FinLit's illustration uses assumed figures. Regular units of an equity fund cost ₹5,00,000, are worth ₹8,00,000 and have been held for more than 12 months, and securities transaction tax applies. The gain is ₹3,00,000. After the ₹1,25,000 exemption, ₹1,75,000 is taxed at 12.5%: ₹21,875, before surcharge and cess. Stamp duty on ₹8,00,000 is ₹40. A yearly gap of 1.20 points on ₹8,00,000 is ₹9,600, so the tax equals about 2.3 years of the gap at that size. Part of that tax is only brought forward, because the higher cost of the new units lowers the gain when they are eventually sold. With a short-term gain of ₹50,000 instead, the tax at 20% would be ₹10,000. With a long-term gain inside ₹1,25,000 and no other such gains that year, it would be nil.</p><h3>Announced, not yet in force</h3><p><b>A portfolio route built on direct plans.</b> The SEBI (Portfolio Managers) Regulations, 2026 were gazetted on 8 October 2026 and take effect on 1 April 2027. They create the Portfolio Management Service Route for Investment in Mutual Fund units, called PRIM. A manager under it will invest client money only in direct plans of mutual funds, including index funds, ETFs and specialised investment funds, with at least ₹25 lakh from each client. The board's release of 24 September 2026 describes a management fee of at most 1% of the client's assets, with a performance fee also permitted, and distribution clients kept apart from PRIM clients except for accredited investors. The regulations leave fees and segregation for SEBI to specify. The route is not open today.</p><p><b>Commission paid in units.</b> A SEBI consultation paper of 20 May 2026 proposes to let fund houses pay a distributor's commission in fund units instead of cash. Comments closed on 10 June 2026, and FinLit found no final circular up to 24 December 2026. It would change the form of the payment, not the plan that bears it. SEBI's release on its board meeting of 22 December 2026 carries no decision on direct plans or distributors.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United Kingdom banned product commission on retail investment advice from December 2012 and Australia barred conflicted remuneration from July 2013; India kept commission and opened a commission-free plan beside it from January 2013.",
+   "body_html": "<p>Large markets have faced the same question: who pays for help in choosing a fund, and does the payment colour the help? The answers fall into three groups. Some countries banned commission on advice. Some capped or disclosed it. India caps it only inside the limit on a scheme's expenses: it left commission in place, made a second plan without it, and kept advisers and distributors apart.</p><h3>United Kingdom: a ban</h3><p>The Retail Distribution Review ended commission from product providers to advisers on retail investment advice from December 2012. Advisers have to agree their own charge with the client. From April 2014, payments from providers to platforms and cash rebates to consumers were banned for new business as well. A review for the regulator, published on 16 December 2014, found that product prices fell by at least the amount of commission earlier paid and that bias towards higher-paying products reduced. It also found evidence that the cost of advice rose, and drew no firm conclusion on total cost. About 8% of UK adults took regulated financial advice in the year covered by the regulator's 2020 evaluation. FinLit does not read that figure as a result of the ban, because the source does not present it as one.</p><h3>Australia: a ban by the effect of the payment</h3><p>Australia's 2012 reforms, applying from 1 July 2013 at the latest, stop licensees and their representatives who advise retail clients from accepting \"conflicted remuneration\". The law defines it as a benefit that could reasonably be expected to influence the product recommended or the advice given. Arrangements made earlier were largely left out. FinLit has not traced later changes to the Act.</p><h3>European Union: a ban for some advice</h3><p>Under Article 24 of MiFID II, the EU's markets directive of 2014, a firm that tells its client the advice is independent cannot accept and keep fees or commission from third parties. The same applies to a firm that manages portfolios. Other advice may still be paid for by commission, on conditions. FinLit read the text as held on the UK government's legislation site.</p><h3>United States: a cap and a label</h3><p>The rule of FINRA, the US brokers' self-regulator, bars its members from selling funds whose asset-based sales charge exceeds 0.75% a year of average net assets, or whose service fee exceeds 0.25%. It also bars them from describing a fund as \"no load\" if its sales and service charges against net assets exceed 0.25%. The rule carries an amendment effective 30 March 2026. FinLit could not open the US securities regulator's own rule on these fees, so it is not described here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Market</th><th>Approach</th><th>From</th></tr></thead><tbody><tr><td>India</td><td>Commission allowed as trail, inside an expense cap; separate commission-free plan in existing and new schemes</td><td>1 January 2013</td></tr><tr><td>United Kingdom</td><td>Commission on retail investment advice banned</td><td>December 2012</td></tr><tr><td>Australia</td><td>Conflicted remuneration banned for retail advice</td><td>1 July 2013 at the latest</td></tr><tr><td>European Union</td><td>Banned for independent advice and portfolio management</td><td>Directive of 2014</td></tr><tr><td>United States</td><td>Commission-like charges capped for brokers' sales</td><td>Rule as amended to 30 March 2026</td></tr></tbody></table></div><p>Seen beside these, India's design rests on choice and separation. The investor picks the plan. The regulator makes sure that whoever charges for advice is not also paid by the product. The price of that design is that the investor has to know the second plan exists.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five dated episodes, from the 2008 waiver to the 2026 expense rules, trace how distribution cost was separated from fund cost; in one fund the direct NAV was 10.33% above the regular NAV after almost 14 years.",
+   "body_html": "<h3>1. The end of the entry load (4 January 2008 to 1 August 2009)</h3><p>What happened: SEBI's press release of 31 December 2007 freed direct applications from entry load from 4 January 2008, additional purchases and direct switch-ins included. Its circular of 30 June 2009 then ended entry loads on all schemes for investments made from 1 August 2009. From then on, any upfront commission was to be paid by the investor to the distributor directly, on the investor's own judgement of the service.</p><p>Why: the circular says that investors paid for the distributor's service, yet the fund house set the payment, out of loads deducted from the investment or the redemption. SEBI wanted the investor to decide the commission in line with the service received, and wanted more transparency.</p><p>What changed after: the cost moved. The study placed before SEBI's board in September 2018 shows commission paid from fund houses' own books at 11% of the industry's revenue in 2009-10 and 22% in 2017-18. An investor who dealt directly had no plan of a different price to choose. That was the gap the next reform closed.</p><h3>2. Direct plans open (1 January 2013)</h3><p>What happened: SEBI's board decided on 16 August 2012 to require a separate plan for direct investments, the circular followed on 13 September 2012, and the rule applied from 1 January 2013 to existing and new schemes.</p><p>Why: the press release says the aim was \"to be fair to direct investors and promote direct investment\". The same decision ended several expense structures inside one scheme and put all new investors under one plan, with the direct plan as the exception.</p><p>What changed after: the NAVs drifted apart by the cost alone. In the flexi cap fund (HDFC), regular and direct NAVs were ₹299.598 and ₹299.604 on 2 January 2013 and ₹2198.147 and ₹2425.275 on 24 December 2026. That is 15.33% and 16.14% a year. Money followed too: by March 2026 direct plans held 45.1% of industry assets, and banks, companies and foreign institutions owned 57.2% of the money in them.</p><h3>3. SEBI's order on a bank distributor (28 July 2014)</h3><p>What happened: a client complained in January 2013 about a bank that had acted as her mutual fund distributor. SEBI investigated the period from June 2004 to February 2011. The order records what was observed in the investigation: money invested in 38 different schemes, \"excessive churning\" in the portfolio, a large number of investments redeemed in a short span of time, with the money on many instances put into similar schemes, and some investments not in line with the client's risk profile. The commission and charges earned on the client's transactions came to ₹27,93,844.60. SEBI issued a show cause notice in November 2013 that alleged breaches of its regulations and the distributors' code.</p><p>Why the bank disagreed: it replied that it had not invested on the client's behalf but had acted on her specific instructions, as a distributor and not a portfolio manager, and that risk profiling is a subjective assessment.</p><p>What changed after: both sides told SEBI that the matter had been settled. The order says the grievance \"has been redressed amicably\", that \"no further directions are required\", and that the show cause notice \"is disposed of without any further directions\". It contains no finding that the bank broke a rule. The period investigated came before the 2018 ban on upfront commission. Churning, meaning repeated selling and buying that earns new commission, is the practice SEBI named in 2018 when it moved the industry to trail.</p><h3>4. Upfront commission ends (22 October 2018)</h3><p>What happened: SEBI required an all-trail model, paid from the scheme and not from fund-house books, from 22 October 2018. One narrow exception remained, for first SIPs: there the fund house may pay in advance from its own books and charge the scheme day by day. Its limits were reset with effect from 15 April 2019.</p><p>Why: the memorandum before the board said that commission paid from fund-house books and charged back as management fees put that cost on direct investors, and that such practices had led to mis-selling and unnecessary churn. The board's release of 18 September 2018 cites lower cost, transparency and less mis-selling and churning.</p><p>What changed after: AMFI's list of distributor payments adds up to ₹8,549.75 crore for 2017-18 and ₹7,948.23 crore for 2018-19, a fall of ₹601.52 crore, or 7.0%, on FinLit's addition. As a share of the assets those distributors looked after, it went from 0.93% to 0.79%. The ban came in the middle of 2018-19, and the lists cover only distributors above the disclosure tests, so the fall cannot be put down to the ban alone. The later totals show that trail grows with assets: ₹21,106.87 crore in 2024-25, at about 0.83% of average assets.</p><h3>5. The base expense ratio arrives (1 April 2026)</h3><p>What happened: the SEBI (Mutual Funds) Regulations, 2026 capped a base expense ratio, commission included, and took the remaining statutory levies out of the cap. They also cut the brokerage that may be charged on top of it, and had each part shown separately.</p><p>Why: SEBI's release of 17 December 2025 lowered the caps along with the change in what they contain. The first equity slab went from 2.25% including levies to 2.10% excluding them. The extra 5 basis points for schemes with an exit load went as well.</p><p>What changed after: the distance between the plans hardly moved. The median equity gap was 1.21 points on 31 March 2026, the last day of the old rules, and 1.20 on 23 December 2026. The reform changed what is capped and what is shown. It did not reprice distribution, at least in its first nine months. The number of schemes counted differs between the two dates, 564 and 518, so the comparison is of medians, not of the same list.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "In March 2026 regular plans still held ₹40.46 lakh crore, 54.9% of industry assets, against ₹33.28 lakh crore in direct plans; corporates kept 72.2% of their fund money in direct plans.",
+   "body_html": "<h3>For investors</h3><p>The plan decides a cost that can be known in advance. Returns vary; the expense ratio is published daily. A lower charge does not make a scheme rise, and a direct plan falls in a bad year almost as much as its regular twin. What the lower charge does is leave a slightly larger share of whatever the portfolio earns. In one mid cap scheme, returns to 30 September 2026 were 14.12% and 15.75% a year over three years in the regular and direct plans, 1.63 points apart, and 14.79% and 16.54% over five, 1.75 points apart.</p><p>What a regular plan's cost buys is service, and service is hard to put in a table. What distributors may offer includes help with documents, nominations and choice of scheme, and a voice on staying invested through a fall. There is one official statistic near the subject. In March 2026, 34% of SIP assets in regular plans had been held for more than five years, against 20% in direct plans. That does not prove that distributors keep people invested. Direct plans have existed only since 2013, so they started with fewer old accounts, and the figures do not separate the two effects.</p><p>Comparing funds needs care as well. A direct plan of one scheme set against a regular plan of another mixes skill with cost. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> explains how it treats the two plans when it scores funds, and the <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> shows each plan's expense ratio beside its category's middle value.</p><h3>Who uses which plan</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Investor group</th><th>Share of own fund assets in direct plans, March 2021</th><th>March 2026</th></tr></thead><tbody><tr><td>Retail</td><td>21.4%</td><td>36.7%</td></tr><tr><td>High net worth individuals</td><td>28.8%</td><td>35.1%</td></tr><tr><td>Non-resident Indians</td><td>19.4%</td><td>27.3%</td></tr><tr><td>Corporates</td><td>78.0%</td><td>72.2%</td></tr><tr><td>Banks and financial institutions</td><td>89.1%</td><td>87.8%</td></tr></tbody></table></div><p>Companies and institutions already used direct plans for most of their money in 2021, and their share has slipped since. AMFI's Factbook puts their preference down to in-house treasury teams and attention to cost. Individuals' shares have risen, which it links to digital comfort, easier access to information and awareness of the cost difference; regular plans remain their larger route. AMFI's own reports do not agree on how far individuals have moved. The Factbook, the source of the table, puts retail at 36.7% in March 2026. A separate trends report puts it at 29.3% in June 2026, and high net worth investors at 28.9%. Neither explains the difference, so the two figures are not a fall between March and June and cannot be joined into one series. A SEBI whole-time member's speech of 13 August 2026 quotes about 71% of retail and high net worth assets as coming through distributors; the figure is from that same trends report.</p><p>The type of scheme shows the same split. In June 2026 direct plans held 29.0% of equity-oriented assets and 30.1% of hybrid, but 75.1% of debt-oriented assets. Geography has narrowed: states with less than 20% of assets in direct plans fell from 17 in March 2021 to 4 in March 2026.</p><h3>For distributors and fund houses</h3><p>Direct plans have grown without shrinking the distribution trade. Registered distributors rose from 1,78,289 in March 2025 to 1,98,873 in March 2026. With employees who carry an EUIN, the workforce was 3,41,043, up from 2,43,965 five years earlier. About 95% of ARN holders are individuals. Total assets grew fast enough for both routes to expand: the industry held ₹88.89 lakh crore in November 2026. Trail ties a distributor's income to assets that stay, and removes the upfront reward for moving a client from scheme to scheme. It also makes that income fall with the market.</p><h3>For the market</h3><p>Separate plans gave India a public, daily price for distribution, scheme by scheme: the difference between two published ratios. The daily file also splits each ratio into its parts, so a change in the base expense ratio can be told apart from a change in brokerage or levies.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The 1.20-point gap is a median, not every scheme's cost; it was 0.10 in one Nifty 50 index fund and 1.26 in one mid cap fund, and a lower charge does not reduce the risk of the portfolio itself.",
+   "body_html": "<ul><li><b>The portfolio risk is the same.</b> Both plans own the same securities. A direct plan of a volatile scheme is a volatile holding, and its lower charge cushions a fall by no more than the yearly gap.</li><li><b>A low cost is not a selection method.</b> The expense gap compares two plans of one scheme. It does not say whether the scheme suits a purpose, or how it compares with other schemes. The direct plan of an unsuitable scheme is still unsuitable.</li><li><b>Doing without a distributor has its own cost.</b> A direct investor alone looks after a lapsed bank mandate, a missing nominee or the urge to redeem in a fall. The cost of a slip there cannot be read from a NAV. FinLit has not found official data that measures them.</li><li><b>Paying twice.</b> A client who pays an adviser a fee on units that stay in regular plans bears the fee and the commission together. SEBI requires the adviser to disclose this and get consent each year. It is possible, and it is meant to be visible.</li><li><b>The switch has a price.</b> There is no exit load inside one scheme, but the gain built up so far may be taxed in the year of the switch. In FinLit's assumed example that came to ₹21,875, about 2.3 years of the cost gap. The holding period for tax starts again on that reading, so new units sold within 12 months would give a short-term gain. FinLit has not found the tax department's own statement on this kind of switch.</li><li><b>Mistaking a scheme change for a plan change.</b> The exit-load exemption covers the plans of one scheme. A move into the direct plan of another scheme is a redemption that can attract a load of up to 3%, and it changes the portfolio.</li><li><b>Platforms differ.</b> An execution-only platform may carry only direct plans, while a distributor's app offers regular plans. Both can look alike on a phone. AMFI's code requires a distributor's platform to state that the scheme is a regular plan with commission.</li><li><b>Wrong-plan purchases.</b> A form with a distributor's code and no plan named goes to the regular plan. A pre-printed form that carries a code leads there too, unless the direct plan is written on it.</li><li><b>Comparisons across 1 April 2026 mislead.</b> A lower base expense ratio after that date does not by itself mean a cheaper fund, because statutory levies were taken out of the capped ratio. The totals before and after are not alike either.</li><li><b>Past gaps are not promises.</b> A fund house can change the expenses of either plan, within the caps and with notice. The gap in a scheme can widen or narrow, and the 10% used in the arithmetic is an assumption held constant.</li><li><b>Data limits.</b> The commission totals are FinLit's additions of a list that covers only distributors above set thresholds and includes taxes. The NAV pairs are seven examples. The medians count schemes, not money, so a small scheme weighs as much as a large one.</li></ul>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "AMFI publishes both plans' expense ratios every day, and the portfolio managers' direct-plan route takes effect on 1 April 2027; those two, with the half-yearly account statement, show where distribution cost is heading.",
+   "body_html": "<ul><li><b>The daily expense-ratio file.</b> AMFI's site lists the base ratio, the other components and the total for each plan of each scheme. A change in the gap between two plans shows there first. FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> carries the expense data scheme by scheme.</li><li><b>Notices of a change in the base expense ratio.</b> They reach investors by email or SMS at least 3 working days ahead.</li><li><b>The half-yearly consolidated account statement.</b> Issued after the half-years that end in March and September, it shows commission in rupees and the split of the expense ratio.</li><li><b>AMFI's yearly commission list.</b> The list for 2025-26 was not on AMFI's site on 24 December 2026. When it appears, its total as a share of average assets can be set against about 0.83% for 2024-25.</li><li><b>The direct share of assets.</b> AMFI's Factbook and its trends report both give it, on bases that differ. A trend is safe to read only inside one of the two.</li><li><b>SEBI's follow-up on the portfolio managers' route.</b> Fees, client segregation and limits on related fund houses are still to be specified before 1 April 2027.</li><li><b>The consultation on commission in units.</b> A final circular, if one comes, would appear on SEBI's circulars page.</li><li><b>SEBI's board meetings.</b> Changes to commission, incentives and expense caps have come through board decisions: 2012, 2018, September 2025 and December 2025. The meeting of 22 December 2026 made none.</li><li><b>The Union Budget.</b> A change in capital gains rates or in the ₹1,25,000 exemption would alter the cost of a switch.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "A direct plan pays no commission and a regular plan does, a median difference of 1.20 percentage points a year in equity schemes on 23 December 2026; the answers below cover cost, switching, tax and advice.",
+   "body_html": "<details class=\"kd-dd\"><summary>Do the two plans of a scheme hold different investments?</summary><div><p>No, the portfolio is one. They differ in yearly charges and therefore in NAV. SEBI also bars any expense head in the direct plan from being charged at a higher rate than in the regular plan.</p></div></details><details class=\"kd-dd\"><summary>How big is the yearly cost gap?</summary><div><p>It depends on the category. FinLit's medians from AMFI's file of 23 December 2026 are 1.20 percentage points for equity schemes, 1.085 for hybrid, 0.37 for corporate bond funds and 0.10 for liquid funds. Single schemes range widely around these.</p></div></details><details class=\"kd-dd\"><summary>How does a gap of 1.20 points add up?</summary><div><p>At an assumed 10% a year, ₹1,00,000 becomes ₹6,72,750 in 20 years without the gap and ₹5,40,229 with it, which is 19.7% lower. After 10 years it is 10.4% lower. This is arithmetic on an assumed rate, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>How are existing units switched from a regular plan to a direct plan, and is the switch taxed?</summary><div><p>The investor gives the fund house a switch request that names the folio, the scheme and both plans; the old distributor's consent is not needed. Units move at the applicable NAV with no exit load and 0.005% stamp duty. AMFI's circular says such a switch is subject to capital gains tax even though no cash moves. FinLit found no tax-department page that states it outright.</p></div></details><details class=\"kd-dd\"><summary>Does the higher NAV of a direct plan mean fewer units and less value?</summary><div><p>Fewer units, the same value. In FinLit's illustration 100 regular units at ₹2198.147 become 90.630 direct units at ₹2425.275. The rupee value is unchanged apart from ₹10.99 of stamp duty.</p></div></details><details class=\"kd-dd\"><summary>Is changing the distributor the same as moving to a direct plan?</summary><div><p>No. A change of distributor leaves the units in the regular plan and links them to another distributor's code. Nothing is redeemed. The new distributor may be paid trail commission only after a cooling-off period of 12 months.</p></div></details><details class=\"kd-dd\"><summary>Can one firm advise a client and also earn commission from that client's funds?</summary><div><p>No, except where an adviser serves only institutional clients and accredited investors who sign a waiver. For everyone else SEBI's adviser regulations require one or the other for each client, across the firm's whole group. An individual adviser cannot distribute at all.</p></div></details><details class=\"kd-dd\"><summary>Where does an investor see what the distributor was paid?</summary><div><p>In the half-yearly consolidated account statement, which shows the commission in rupees for each scheme. A distributor also has to disclose its commission on the competing schemes it chose from.</p></div></details><details class=\"kd-dd\"><summary>Which plan is allotted if the form does not name one?</summary><div><p>With no distributor code on the form, the direct plan. With a valid distributor code and no plan named, the regular plan. This is SEBI's uniform table for all fund houses, set out in an email of 28 April 2015. An expired distributor registration sends the purchase to the direct plan.</p></div></details><details class=\"kd-dd\"><summary>Do advisers charge for direct plans?</summary><div><p>A registered adviser charges the client for advice, not for the plan. For individuals and HUFs the fee is capped at 2.5% of assets under advice, or ₹1,51,000 a year per family. The adviser receives nothing from the fund house.</p></div></details><details class=\"kd-dd\"><summary>Is there a direct plan in index funds and liquid funds too?</summary><div><p>Yes. SEBI's rule covers existing and new schemes, and AMFI's file for 23 December 2026 shows both plans in all 41 liquid funds and in 318 of 326 index funds. The gap is small there: 0.10 percentage point in a Nifty 50 index fund (UTI) and at the median of the liquid funds.</p></div></details><details class=\"kd-dd\"><summary>Is PRIM a way to hold direct plans today?</summary><div><p>Not yet. The regulations were gazetted on 8 October 2026 and take effect on 1 April 2027, with a minimum of ₹25 lakh for each client. SEBI still has to specify the fee and segregation conditions.</p></div></details><h3>Glossary</h3><ul><li><b>Direct plan:</b> The plan of a mutual fund scheme for money that does not come through a distributor; it pays no commission and has its own NAV.</li><li><b>Regular plan:</b> The plan of the same scheme for money that comes through a distributor; its expenses include the distributor's commission.</li><li><b>Trail commission:</b> A yearly percentage of the assets that remain invested, paid to the distributor for as long as they stay.</li><li><b>Upfront commission:</b> A lump paid to a distributor at the time of sale; barred in Indian mutual funds since 22 October 2018, except as advance trail on a first-time investor's small SIP.</li><li><b>Mutual fund distributor (MFD):</b> A person or firm registered with AMFI to sell and service fund units for commission.</li><li><b>ARN:</b> AMFI Registration Number, the code that identifies a distributor on an application.</li><li><b>EUIN:</b> Employee Unique Identification Number, the code of the individual who dealt with the investor.</li><li><b>Execution-only platform:</b> A digital platform that carries out direct-plan transactions and gives no advice.</li><li><b>Intra-scheme switch:</b> A move between plans or options of the same scheme, done as a redemption and a purchase at the NAVs of the day.</li><li><b>Churning:</b> Repeated selling and buying of schemes in a client's portfolio, which could earn fresh commission each time.</li><li><b>Client-level segregation:</b> The rule that one client of a firm is either an advisory client or a distribution client, except where an adviser serves only institutional clients and accredited investors who sign a waiver.</li><li><b>PRIM:</b> Portfolio Management Service Route for Investment in Mutual Fund units, a direct-plan-only portfolio service that takes effect on 1 April 2027.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "FinLit built this document on 24 December 2026 from 57 outside sources, led by SEBI, AMFI and the tax statute, and computed every worked example in code.",
+   "body_html": "<p>Rules come from SEBI's regulations, circulars, letters and board releases and from AMFI's circular for distributors. Expense ratios and NAVs come from AMFI's own files, read scheme by scheme. The medians, the growth rates, the additions of the commission lists and the illustrations are FinLit's calculations. The assumed returns, amounts and fees are FinLit's choices for the examples and are labelled so. The growth rates count 13.974 years between 2 January 2013 and 24 December 2026.</p><p>Three sources are undated memoranda to SEBI's board. Each is used only because a dated SEBI press release names the same agenda item, and each carries that meeting's date. They are cited for what was proposed and for the data in them; the decisions are cited to the press releases and circulars. AMFI's commission lists print only the financial year, so each carries its closing year. AMFI's expense-ratio page is dated by its data. The FINRA rule is dated by the latest amendment printed on its page.</p><p>The tax sections were read in the Income-tax Bill, 2025 as passed by both Houses, not in the Gazette copy of the Act. Two later documents, an offer document of 19 November 2026 and a Statement of Additional Information of 10 December 2026, print the same rates under the new Act, so they are in use today. The stamp duty was read in fund houses' offer documents, not in the Stamp Act. Where a rule was read only in a consolidated text, the table in the India section says that its start date is not verified. Where a circular took effect at once, the table gives the circular's own date and says so.</p><p>Not covered, and why: how a running SIP is moved between plans (no official source found); the fees advisers actually charge (no official data found); the commission list for 2025-26 (not published on the day of reading); the US securities regulator's own fee rule and Australia's later amendments (not read). Nothing here says which plan or scheme a reader ought to choose.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/21/2012, Steps to re-energise Mutual Fund Industry",
+   "section": "Paras A, C, D, E, F, M, N",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1347547815927.pdf",
+   "published": "2012-09-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Proposal for Amendments to regulatory framework related to Mutual Funds: undated memorandum, for the board meeting of 16 August 2012",
+   "section": "3.2.3; the memorandum's closing note ties it to SEBI's press release of 16 August 2012, which names the mutual fund item",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/1347620693431-a.pdf",
+   "published": "2012-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Press release PR 325/2007, Waiver of Entry Load for Direct Applications for Mutual Fund Investments",
+   "section": "whole release",
+   "url": "https://www.sebi.gov.in/media/press-releases/dec-2007/waiver-of-entry-load-for-direct-applications-for-mutual-fund-investments_8411.html",
+   "published": "2007-12-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/137, Total Expense Ratio (TER) and Performance Disclosure for Mutual Funds",
+   "section": "Paras A-D and commencement",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2018/1540211912091.pdf",
+   "published": "2018-10-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2019/42, Review of Commission, Expenses, Disclosure norms etc.",
+   "section": "Paras B, C, D, E",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553515852324.pdf",
+   "published": "2019-03-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "Proposal for review of Total Expense Ratio (TER) of Mutual Fund (MF) Schemes: undated memorandum, for the board meeting of 18 September 2018",
+   "section": "2.5, 3.2.7 and Table 5; its title is agenda item II of SEBI's press release of 18 September 2018",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/oct-2018/1539576106009_1.pdf",
+   "published": "2018-09-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "Amendments to the SEBI (Mutual Funds) Regulations, 1996 to facilitate enhanced investor protection and financial inclusion: undated memorandum, for the board meeting of 12 September 2025",
+   "section": "projected outflow; its title and its file in SEBI's September 2025 meeting folder match item 9 of the press release of 12 September 2025",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/sep-2025/1758696854726_1.pdf",
+   "published": "2025-09-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "SEBI",
+   "document": "Circular HO/(83)2025-IMD-POD-1/I/152/2025 (additional incentives to distributors for new B-30 and women investors)",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1764304839944.pdf",
+   "published": "2025-11-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Circular HO/(83)2025-IMD-POD-1/I/2027/2026 (extension of the start date of the distributor incentive)",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1767785053772.pdf",
+   "published": "2026-01-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/115 (transaction charges paid to distributors)",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2025/1754653881911.pdf",
+   "published": "2025-08-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026), F. No. SEBI/LAD-NRO/GN/2026/296",
+   "section": "Regs 1, 2, 34, 66, 67; first published in the Gazette on 15 January 2026, as printed in the endnotes",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-01-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "Paras 3.4, 6.7, 11.2-11.7, 15.7, 16, 17.2, Chapter 19",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "SEBI",
+   "document": "PR No.84/2025, SEBI Board Meeting (17 December 2025), review of MF Regulations",
+   "section": "item on MF Regulations and expense tables",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765977060104.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "PR No.59/2026, Key decisions taken in the SEBI Board Meeting dated 24 September 2026",
+   "section": "items on PRIM and associated persons certification",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790259036651.pdf",
+   "published": "2026-09-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "SEBI (Portfolio Managers) Regulations, 2026, F. No. SEBI/LAD-DOP/2026/322",
+   "section": "Regs 1(2), 2(1)(z), investment conditions clause (g), Chapter VI (Regs 29-34)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791802492923.pdf",
+   "published": "2026-10-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Draft Circular for Enabling Third Party Payments in Mutual Funds in certain scenarios",
+   "section": "Paras C.1.2, consultation no. 2, Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1779276447538.pdf",
+   "published": "2026-05-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 5 Fund Management Activities",
+   "section": "5.1.1, 5.1.2, Table 5.14; the chapter PDF prints no release date, year as printed",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "SEBI",
+   "document": "Whole-time member speech on mutual funds and distributors, 13 August 2026",
+   "section": "passages on distributors, mis-selling and holding periods",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786620729421.pdf",
+   "published": "2026-08-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "FAQs for Mutual Fund Investors",
+   "section": "Q24, Q28; contents updated as on August 31, 2024, as printed",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf",
+   "published": "2024-08-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "items 25.1 (email of 28 Apr 2015), 26.1-26.2 (letter of 20 Nov 2015), 64 (letter of 6 Sep 2021)",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86, Regulatory framework for Execution Only Platforms",
+   "section": "Paras 1-4, 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2023/1686652952650.pdf",
+   "published": "2023-06-13",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "SEBI",
+   "document": "SEBI (Investment Advisers) Regulations, 2013 (Amended upto November 25, 2025)",
+   "section": "Regs 4(d), 15A, 22, 22A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785912187595.pdf",
+   "published": "2025-11-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "SEBI",
+   "document": "Master Circular for Investment Advisers HO/38/12/11(2)2026-MIRSD-POD/I/4300/2026",
+   "section": "Chapter I: segregation, including item (j), and fees; para 11",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770375291405.pdf",
+   "published": "2026-02-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Research Analysts HO/38/12/11(1)2026-MIRSD-POD/I/4360/2026",
+   "section": "fees para and 1.10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770375507051.pdf",
+   "published": "2026-02-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "SEBI",
+   "document": "Order WTM/SR/IVD/ID-I/35/07/2014 in the matter of HSBC Mutual Fund Distributor",
+   "section": "paras 1-8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1406553192740.pdf",
+   "published": "2014-07-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "AMFI",
+   "document": "Master Circular for Mutual Fund Distributors, AMFI/MFD-CIR/32/2025-26",
+   "section": "Chapters 1, 5, 6, 9, 12; paras 1.10.1, 5.2.3, 5.3.2, 6.1, 12.4; specimen client letter (Annexure B, pages 65-66 as printed)",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Master_Cicular_for_MF_Ds_3c7f5ee44f.pdf",
+   "published": "2026-01-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "AMFI",
+   "document": "Consolidated data on Commission and Expenses paid to Distributors during FY 2024-2025",
+   "section": "full list; financial year as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/ACDVol-2024-2025.pdf",
+   "published": "2025",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s30",
+   "publisher": "AMFI",
+   "document": "Consolidated data on Commission and Expenses paid to Distributors during FY 2023-2024",
+   "section": "full list; financial year as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/ACDVol-2023-2024.pdf",
+   "published": "2024",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s31",
+   "publisher": "AMFI",
+   "document": "Consolidated data on Commission and Expenses paid to Distributors during FY 2018-2019",
+   "section": "full list; financial year as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/ACDVol-2018-2019.pdf",
+   "published": "2019",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s32",
+   "publisher": "AMFI",
+   "document": "Consolidated data on Commission and Expenses paid to Distributors during FY 2017-2018",
+   "section": "full list; financial year as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/ACDVol-2017-2018.pdf",
+   "published": "2018",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s33",
+   "publisher": "AMFI",
+   "document": "Consolidated data on Commission and Expenses paid to Distributors during FY 2012-2013",
+   "section": "full list; financial year as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/ACDVol-2012-2013.pdf",
+   "published": "2013",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s34",
+   "publisher": "AMFI",
+   "document": "AMFI - Crisil Factbook 2026",
+   "section": "direct/regular, investor split (page 18 as printed) and distributor pages; only the year is printed",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Factbook2026_14b34a6447.pdf",
+   "published": "2026",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s35",
+   "publisher": "AMFI",
+   "document": "Industry trends, June 2026 (investor trends report)",
+   "section": "pages 8-12; data as on 30 June 2026, as printed; no release date printed",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Investor_Trends_Jun2026_b746dacb72.pdf",
+   "published": "2026-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s36",
+   "publisher": "AMFI",
+   "document": "AMFI Annual Report, Fiscal 2026",
+   "section": "section on holding period of SIP AUM; data as of March 2026, as printed; no release date printed",
+   "url": "https://www.amfiindia.com/uploads/Annualreport_Mar26_efae8818ff.pdf",
+   "published": "2026-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s37",
+   "publisher": "AMFI",
+   "document": "Monthly note November 2026",
+   "section": "opening section; data for November 2026, as printed",
+   "url": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf",
+   "published": "2026-11",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s38",
+   "publisher": "AMFI",
+   "document": "Total Expense Ratio of Mutual Fund Schemes (daily disclosure)",
+   "section": "rows dated 31 Mar 2026 and 23 Dec 2026, scheme-wise, regular and direct; data as on 23 December 2026, as printed; no release date printed",
+   "url": "https://www.amfiindia.com/ter-of-mf-schemes",
+   "published": "2026-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s39",
+   "publisher": "AMFI",
+   "document": "NAV History Report, 2 January 2013",
+   "section": "all open-ended schemes, by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=02-Jan-2013&todt=02-Jan-2013",
+   "published": "2013-01-02",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s40",
+   "publisher": "AMFI",
+   "document": "NAV History Report, 30 December 2016",
+   "section": "all open-ended schemes, by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=30-Dec-2016&todt=30-Dec-2016",
+   "published": "2016-12-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s41",
+   "publisher": "AMFI",
+   "document": "NAV History Report, 24 December 2026",
+   "section": "all open-ended schemes, by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=24-Dec-2026&todt=24-Dec-2026",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s42",
+   "publisher": "Mutual fund offer document (AMFI portal)",
+   "document": "Scheme Information Document, a mid cap equity scheme, dated November 19, 2026",
+   "section": "load structure, switch, returns, expense illustration, transaction charges and stamp duty, taxation",
+   "url": "https://portal.amfiindia.com/spages/10984.pdf",
+   "published": "2026-11-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s43",
+   "publisher": "Mutual fund offer document (AMFI portal)",
+   "document": "Statement of Additional Information dated December 10, 2026",
+   "section": "plans and default-plan table, switch facility, stamp duty, taxation",
+   "url": "https://portal.amfiindia.com/spages/sai72.pdf",
+   "published": "2026-12-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s44",
+   "publisher": "Lok Sabha (sansad.in)",
+   "document": "Income-tax Bill, 2025, as passed by both Houses",
+   "section": "clauses/sections 2(109), 70(1)(zk), 76, 196, 198; the text read is the Bill as passed, not the Gazette copy of the Act",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s45",
+   "publisher": "Financial Conduct Authority, UK (study by Europe Economics)",
+   "document": "Retail Distribution Review Post Implementation Review",
+   "section": "sections 1.2, 2.1, 5.3, 6.1, 6.3",
+   "url": "https://www.fca.org.uk/publication/research/rdr-post-implementation-review-europe-economics.pdf",
+   "published": "2014-12-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s46",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "Evaluation of the impact of the Retail Distribution Review and the Financial Advice Market Review",
+   "section": "Annex 1, use of regulated advice",
+   "url": "https://www.fca.org.uk/publication/corporate/evaluation-of-the-impact-of-the-rdr-and-famr.pdf",
+   "published": "2020-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s47",
+   "publisher": "Australian Government, Federal Register of Legislation",
+   "document": "Corporations Amendment (Further Future of Financial Advice Measures) Act 2012 (No. 68, 2012)",
+   "section": "Schedule 1: ss 963A, 963B, 963E, 963G, 963K, 963L, 1528",
+   "url": "https://www.legislation.gov.au/C2012A00068/2012-07-01/2012-07-01/text/original/epub/OEBPS/document_1/document_1.html",
+   "published": "2012",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s48",
+   "publisher": "UK National Archives (legislation.gov.uk copy of EU law)",
+   "document": "Directive 2014/65/EU (MiFID II), Article 24",
+   "section": "Art 24(7)(b), 24(8), 24(9); text as held on legislation.gov.uk",
+   "url": "https://www.legislation.gov.uk/eudr/2014/65/article/24",
+   "published": "2014",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s49",
+   "publisher": "FINRA (US)",
+   "document": "Rule 2341, Investment Company Securities",
+   "section": "(d)(2)(E)(i), (d)(4), (d)(5); dated by the latest amendment printed on the page",
+   "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341",
+   "published": "2026-03-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s50",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/IMD/CIR No. 4/168230/09, Mutual Funds: Empowering investors through transparency in payment of commission and load structure",
+   "section": "paras 2, 4 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1289885073854.pdf",
+   "published": "2009-06-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s51",
+   "publisher": "SEBI",
+   "document": "PR No.77/2012, SEBI Board Meeting",
+   "section": "item A, Steps to Re-energise Mutual Fund Industry, part III",
+   "url": "https://www.sebi.gov.in/media/press-releases/aug-2012/sebi-board-meeting_23255.html",
+   "published": "2012-08-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s52",
+   "publisher": "SEBI",
+   "document": "PR No.41/2018, SEBI Board Meeting",
+   "section": "item II, Review of Total Expense Ratio (TER) of Mutual Fund Schemes",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2018/1537273303454.pdf",
+   "published": "2018-09-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s53",
+   "publisher": "SEBI",
+   "document": "PR No. 62/2025, SEBI Board Meeting",
+   "section": "item 9, enhanced investor protection and financial inclusion in the Mutual Fund space",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757682092074.pdf",
+   "published": "2025-09-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s54",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026, Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "whole release, searched for direct plans, distributors and commission",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s55",
+   "publisher": "AMFI",
+   "document": "NAV History Report, 31 December 2013",
+   "section": "all open-ended schemes, by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=31-Dec-2013&todt=31-Dec-2013",
+   "published": "2013-12-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s56",
+   "publisher": "AMFI",
+   "document": "NAV History Report, 31 December 2020",
+   "section": "all open-ended schemes, by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=31-Dec-2020&todt=31-Dec-2020",
+   "published": "2020-12-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s57",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "metrics section, worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/direct-vs-regular-plans",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s58",
+   "publisher": "SEBI",
+   "document": "SEBI (Portfolio Managers) Regulations, 2020, No. SEBI/LAD-NRO/GN/2020/03 (amended up to September 3, 2025)",
+   "section": "Regs 1(2), 24(5), 24(6); first published in the Gazette on 16 January 2020, as printed in the footnotes",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786956716890.pdf",
+   "published": "2020-01-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s59",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Comprehensive Review of SEBI (Mutual Funds) Regulations, 1996",
+   "section": "table of proposed changes, rows 2 and 3 (limits as they stood under Reg 52)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761660314120.pdf",
+   "published": "2025-10-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s60",
+   "publisher": "SEBI",
+   "document": "Master Circular for Alternative Investment Funds (AIFs) HO/19/34/11(6)2025-AFD-POD1/I/12928/2026 (last updated on November 05, 2026)",
+   "section": "Chapter 16, para 16.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793875212889.pdf",
+   "published": "2026-06-03",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "From 4 January 2008, before direct plans existed, SEBI ended the entry load on applications made directly with a fund house and not through any distributor, including additional purchases and switch-ins made directly.",
+   "value": "2008-01-04",
+   "unit": "date",
+   "source": "s4",
+   "locator": "whole release",
+   "as_of": "2007-12-31"
+  },
+  {
+   "id": "f2",
+   "text": "SEBI's circular of 30 June 2009 ended entry loads on all mutual fund schemes for investments made from 1 August 2009, additional purchases and switch-ins included, and for SIPs registered from that date.",
+   "value": "2009-08-01",
+   "unit": "date",
+   "source": "s50",
+   "locator": "paras 4(a), 5",
+   "as_of": "2009-08-01"
+  },
+  {
+   "id": "f3",
+   "text": "After the 2009 change, upfront commission to a distributor was to be paid by the investor directly to the distributor, based on the investor's own assessment of factors including the service rendered.",
+   "value": null,
+   "unit": null,
+   "source": "s50",
+   "locator": "para 4(b)",
+   "as_of": "2009-06-30"
+  },
+  {
+   "id": "f7",
+   "text": "The memorandum put to SEBI's board in August 2012 carried the advisory committee's recommendation: \"To incentivize direct investments, there should be a separate plan for direct investments i.e. not through any distributor, with a lower expense ratio and no commission to be paid from those plans\".",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "3.2.3",
+   "as_of": "2012-08-16"
+  },
+  {
+   "id": "f8",
+   "text": "The 2012 circular text: \"Mutual funds/AMCs shall provide a separate plan for direct investments, i.e., investments not routed through a distributor, in existing as well as new schemes.\"",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para D1",
+   "as_of": "2012-09-13"
+  },
+  {
+   "id": "f9",
+   "text": "The same circular required that the direct plan \"shall have a lower expense ratio excluding distribution expenses, commission, etc., and no commission shall be paid from such plans. The plan shall also have a separate NAV.\"",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para D2",
+   "as_of": "2012-09-13"
+  },
+  {
+   "id": "f10",
+   "text": "The direct-plan paragraph took effect on 1 January 2013; the rest of the circular took effect on 1 October 2012.",
+   "value": "2013-01-01",
+   "unit": "date",
+   "source": "s1",
+   "locator": "para N",
+   "as_of": "2013-01-01"
+  },
+  {
+   "id": "f11",
+   "text": "The 2012 circular also created the Employee Unique Identification Number (EUIN), so that the person who made the sale can be identified even if that person later leaves the distributor.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "para E5",
+   "as_of": "2012-09-13"
+  },
+  {
+   "id": "f12",
+   "text": "Today's text says the direct plan \"shall have a lower expense ratio as no distribution commission is paid under such plan\" and shall have a separate NAV.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "3.4.1-3.4.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "Under each cost head, including the investment and advisory fee, the percentage charged in the direct plan cannot exceed the percentage charged in the regular plan.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "11.3.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "The direct and regular plans of a scheme share a common portfolio and differ in their NAVs, as one scheme's offer document states.",
+   "value": null,
+   "unit": null,
+   "source": "s42",
+   "locator": "Plans and options section",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f15",
+   "text": "Since 1 April 2026 a scheme's total expense ratio is the sum of the base expense ratio, brokerage, transaction cost and statutory levies.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Reg 67(1)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f16",
+   "text": "Nothing else may be charged to the investor beyond those four items, except the exit load.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Reg 67(2)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f17",
+   "text": "Distribution expenses, including commission to distributors, are part of the base expense ratio, so the cap covers them.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Reg 66(5)(a), 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f18",
+   "text": "Base expense ratio cap, open-ended active schemes, first ₹500 crore of daily net assets: 2.10% for equity-oriented schemes and 1.85% for other schemes.",
+   "value": 2.1,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f19",
+   "text": "Base expense ratio cap, open-ended active schemes, next ₹250 crore of daily net assets: 1.90% for equity-oriented schemes and 1.65% for other schemes.",
+   "value": 1.9,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f20",
+   "text": "Base expense ratio cap, open-ended active schemes, next ₹1,250 crore of daily net assets: 1.60% for equity-oriented schemes and 1.40% for other schemes.",
+   "value": 1.6,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f21",
+   "text": "Base expense ratio cap, open-ended active schemes, next ₹3,000 crore of daily net assets: 1.50% for equity-oriented schemes and 1.25% for other schemes.",
+   "value": 1.5,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f22",
+   "text": "Base expense ratio cap, open-ended active schemes, next ₹5,000 crore of daily net assets: 1.40% for equity-oriented schemes and 1.15% for other schemes.",
+   "value": 1.4,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f23",
+   "text": "On the next ₹40,000 crore the base expense ratio cap falls by 0.05 percentage point for every ₹5,000 crore; above that it is 0.95% for equity-oriented and 0.70% for other schemes.",
+   "value": 0.95,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f24",
+   "text": "Base expense ratio cap for index funds and exchange traded funds: 0.90%.",
+   "value": 0.9,
+   "unit": "% a year",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f25",
+   "text": "Base expense ratio caps for funds of funds: 0.90% where they invest in liquid schemes, index funds or ETFs; 2.10% where at least 65% goes to equity-oriented schemes; 1.85% for others.",
+   "value": 2.1,
+   "unit": "% a year (equity FoF)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f26",
+   "text": "Base expense ratio caps for close-ended schemes: 1.00% for equity-oriented and 0.80% for others.",
+   "value": 1.0,
+   "unit": "% a year (equity-oriented)",
+   "source": "s13",
+   "locator": "Reg 66(7)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f27",
+   "text": "Brokerage charged to a scheme is capped at 0.06% of trade value in the cash market and 0.02% in derivatives; any excess has to fit inside the base expense ratio.",
+   "value": 0.06,
+   "unit": "% of trade value",
+   "source": "s13",
+   "locator": "Reg 66(9)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f28",
+   "text": "The earlier brokerage caps were 12 basis points for cash trades and 5 basis points for derivatives, inclusive of levies; SEBI put them at 8.59 and 3.89 basis points net of levies.",
+   "value": 8.59,
+   "unit": "basis points (cash, net of levies)",
+   "source": "s15",
+   "locator": "brokerage table",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f29",
+   "text": "For open-ended equity schemes the first-slab cap went from 2.25% (levies included) to 2.10% (levies excluded), and the last slab from 1.05% to 0.95%. The old and new caps do not measure the same thing.",
+   "value": 2.1,
+   "unit": "% a year",
+   "source": "s15",
+   "locator": "expense tables",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f30",
+   "text": "The extra 5 basis points allowed to schemes that charge an exit load was removed.",
+   "value": 5,
+   "unit": "basis points",
+   "source": "s15",
+   "locator": "expense item",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f31",
+   "text": "Costs of launching a new fund offer, up to allotment, are borne by the fund house and not by the scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Reg 66(3)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f32",
+   "text": "A change in the base expense ratio needs notice to investors at least 3 working days ahead, by email or SMS, with listed exceptions.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s14",
+   "locator": "11.4.1-11.4.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f33",
+   "text": "The total expense ratio of every scheme is published daily, plan by plan, on the fund house's site and on AMFI's site.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "11.2.2, Format 7E",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f34",
+   "text": "SEBI's October 2018 circular made the all-trail model mandatory: no upfront commission and no upfronting of trail commission, directly or indirectly, in cash or kind.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "para A",
+   "as_of": "2018-10-22"
+  },
+  {
+   "id": "f35",
+   "text": "It also required all scheme expenses, including distributor commission, to be paid from the scheme only, and not from the books of the fund house, its associates, sponsor or trustee.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "para A",
+   "as_of": "2018-10-22"
+  },
+  {
+   "id": "f36",
+   "text": "Commission paid out of fund houses' own books had risen from 11% of industry revenue in 2009-10 to 22% in 2017-18.",
+   "value": 22,
+   "unit": "% of industry revenue",
+   "source": "s8",
+   "locator": "commission table",
+   "as_of": "2018-03-31"
+  },
+  {
+   "id": "f37",
+   "text": "The memorandum put to SEBI's board in September 2018 said that paying commission from fund-house books, and charging it to the scheme as fund-house fees, put that cost on direct investors, and that such practices had led to mis-selling and unnecessary churn.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "2.5",
+   "as_of": "2018-03-31"
+  },
+  {
+   "id": "f38",
+   "text": "The one exception is a first-time mutual fund investor's first SIP: commission up to 1% may be paid yearly in advance for up to three years.",
+   "value": 1,
+   "unit": "% a year in advance",
+   "source": "s14",
+   "locator": "11.5.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f39",
+   "text": "The SIP exception is limited to ₹3,000 a month per scheme, is paid from the fund house's books and written off to the scheme daily, and is recovered pro rata if the SIP stops early.",
+   "value": 3000,
+   "unit": "₹ per month per scheme",
+   "source": "s14",
+   "locator": "11.5.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f40",
+   "text": "The SIP limit was first set in October 2018 at ₹5,000 a month per investor across all schemes of a mutual fund, as an interim measure; SEBI's circular of 25 March 2019 made it ₹3,000 a month per scheme, applicable from 15 April 2019.",
+   "value": 5000,
+   "unit": "₹ per month (2018)",
+   "source": "s6",
+   "locator": "para A(4)",
+   "as_of": "2018-10-22"
+  },
+  {
+   "id": "f41",
+   "text": "A distributor must disclose to the investor all commissions payable to it on the competing schemes from which the recommended scheme was chosen.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "11.5.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f42",
+   "text": "Passing commission back to investors is not allowed: distributors are not to rebate commission.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "Chapter 9",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f43",
+   "text": "Since 1 March 2026 fund houses pay an additional commission for bringing in new individual investors from beyond the top 30 cities, and new women investors from any city: 1% of the first lump sum application, or 1% of the first year's SIP amount, up to ₹2,000.",
+   "value": 2000,
+   "unit": "₹ maximum",
+   "source": "s14",
+   "locator": "11.6.1-11.6.2",
+   "as_of": "2026-03-01"
+  },
+  {
+   "id": "f44",
+   "text": "That incentive comes from the 2 basis points of net assets fund houses set aside for investor education, not from the investor's plan expenses, and is over and above trail commission.",
+   "value": 2,
+   "unit": "basis points of net assets",
+   "source": "s14",
+   "locator": "11.6.3-11.6.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f45",
+   "text": "The incentive for a lump sum needs the money to stay invested for at least one year, is subject to clawback, and cannot be paid twice for the same investor.",
+   "value": 1,
+   "unit": "year",
+   "source": "s14",
+   "locator": "11.6.2-11.6.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f46",
+   "text": "The incentive does not apply to ETFs, domestic funds of funds with more than 80% in domestic funds, or overnight, liquid, ultra short duration and low duration funds.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "11.6.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f47",
+   "text": "It was first due to start on 1 February 2026; SEBI moved the date to 1 March 2026.",
+   "value": "2026-03-01",
+   "unit": "date",
+   "source": "s11",
+   "locator": "whole circular",
+   "as_of": "2026-01-07"
+  },
+  {
+   "id": "f48",
+   "text": "It replaced the earlier 30 basis points of extra expense a scheme could charge on inflows from beyond the top 30 cities, a provision deleted by a Gazette notification of 31 October 2025.",
+   "value": 30,
+   "unit": "basis points",
+   "source": "s10",
+   "locator": "opening paras",
+   "as_of": "2025-11-27"
+  },
+  {
+   "id": "f49",
+   "text": "Transaction charges, which distributors could take on subscriptions of ₹10,000 and above, were ended with immediate effect on 8 August 2025.",
+   "value": "2025-08-08",
+   "unit": "date",
+   "source": "s12",
+   "locator": "whole circular",
+   "as_of": "2025-08-08"
+  },
+  {
+   "id": "f50",
+   "text": "Investors can see what their distributor earned: the half-yearly consolidated account statement shows the actual commission paid in absolute terms, along with the scheme's average total expense ratio split into advisory fee, commission and other costs.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "15.7.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f51",
+   "text": "Fund houses publish commission paid to distributors that meet any of these tests: more than 20 locations, over ₹100 crore of non-institutional assets, commission above ₹1 crore a year across the industry, or above ₹50 lakh from one mutual fund.",
+   "value": 1,
+   "unit": "₹ crore a year (industry test)",
+   "source": "s14",
+   "locator": "6.7",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f52",
+   "text": "AMFI's list for 2024-25 has 3,158 distributors; the amounts paid to them add up to ₹21,106.87 crore, inclusive of GST and other taxes. The total is our own addition of the list and covers only distributors that meet the disclosure tests.",
+   "value": 21106.87,
+   "unit": "₹ crore",
+   "source": "s29",
+   "locator": "column \"Gross Amount paid\", all rows added",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f53",
+   "text": "The same distributors looked after average assets of ₹25.35 lakh crore in 2024-25, so commission came to about 0.83% of those assets (own calculation).",
+   "value": 0.83,
+   "unit": "% of average assets",
+   "source": "s29",
+   "locator": "columns added",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f54",
+   "text": "The ten largest recipients took 44.1% of the 2024-25 total (own calculation).",
+   "value": 44.1,
+   "unit": "%",
+   "source": "s29",
+   "locator": "ten largest rows",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f55",
+   "text": "On the same basis the 2023-24 list adds up to ₹14,853.47 crore across 2,499 distributors, about 0.80% of average assets.",
+   "value": 14853.47,
+   "unit": "₹ crore",
+   "source": "s30",
+   "locator": "columns added",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f56",
+   "text": "The 2018-19 list, the first full year ending after the ban on upfront commission, adds up to ₹7,948.23 crore (0.79% of average assets), against ₹8,549.75 crore (0.93%) in 2017-18.",
+   "value": 7948.23,
+   "unit": "₹ crore",
+   "source": "s31",
+   "locator": "columns added",
+   "as_of": "2019-03-31"
+  },
+  {
+   "id": "f57",
+   "text": "The 2017-18 list adds up to ₹8,549.75 crore across 1,017 distributors.",
+   "value": 8549.75,
+   "unit": "₹ crore",
+   "source": "s32",
+   "locator": "columns added",
+   "as_of": "2018-03-31"
+  },
+  {
+   "id": "f58",
+   "text": "The 2012-13 list, the year direct plans began, adds up to ₹2,388.63 crore across 432 distributors, about 0.50% of average assets.",
+   "value": 2388.63,
+   "unit": "₹ crore",
+   "source": "s33",
+   "locator": "columns added",
+   "as_of": "2013-03-31"
+  },
+  {
+   "id": "f59",
+   "text": "The memorandum put to SEBI's board in September 2025 projected a yearly cost of about ₹52 crore for the new incentive, within a range of ₹46 crore to ₹60 crore.",
+   "value": 52,
+   "unit": "₹ crore a year",
+   "source": "s9",
+   "locator": "projected outflow",
+   "as_of": "2025-09-12"
+  },
+  {
+   "id": "f60",
+   "text": "A mutual fund distributor registered with AMFI may give advice only if it is incidental to distribution; for that it does not need registration as an investment adviser.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "Reg 4(d)",
+   "as_of": "2025-11-25"
+  },
+  {
+   "id": "f61",
+   "text": "To sell regular plans a person needs an AMFI Registration Number (ARN), which needs the relevant NISM certification; the ARN and EUIN are valid for 3 years and must be renewed.",
+   "value": 3,
+   "unit": "years",
+   "source": "s28",
+   "locator": "1.10.1",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f62",
+   "text": "If a distributor's ARN has expired, new business under it is processed in the direct plan and no commission is paid.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "5.3.2(iv)",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f63",
+   "text": "SEBI told the industry in September 2021 that an entity acting as distributor for a client cannot deal in direct plans for that same client.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "item 64.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f64",
+   "text": "Where a broker, non-individual adviser or portfolio manager is advising a client, it can use only direct plans for that client and gets no commission or compensation in any form from the fund house.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "item 64.2(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f65",
+   "text": "An individual investment adviser cannot provide distribution services at all, and the adviser's family cannot distribute to a client the adviser advises.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "Reg 22(1)-(2)",
+   "as_of": "2025-11-25"
+  },
+  {
+   "id": "f66",
+   "text": "A firm that does both must keep clients apart across its whole group: one client is either an advisory client, with no distributor payment received, or a distribution client, with no advisory fee charged.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "Reg 22(3)",
+   "as_of": "2025-11-25"
+  },
+  {
+   "id": "f67",
+   "text": "An adviser may help a client carry out the advice only through direct products, cannot charge for doing so, and the client is not bound to use the service.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "Reg 22A",
+   "as_of": "2025-11-25"
+  },
+  {
+   "id": "f68",
+   "text": "Advisers must recommend direct plans wherever available.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "Chapter I, (i)(h)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f69",
+   "text": "Investment adviser fee cap, assets-under-advice mode: 2.5% of those assets a year per family.",
+   "value": 2.5,
+   "unit": "% a year",
+   "source": "s25",
+   "locator": "Chapter I, (iii)(a)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f70",
+   "text": "Investment adviser fee cap, fixed-fee mode: ₹1,51,000 a year per family, excluding statutory charges; it was ₹1,25,000 earlier.",
+   "value": 151000,
+   "unit": "₹ a year per family",
+   "source": "s25",
+   "locator": "Chapter I, (iii)(a)-(d)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f71",
+   "text": "The adviser fee caps apply to individuals and Hindu Undivided Families who are not accredited investors; other clients negotiate terms.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "Chapter I, (iii)(i)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f72",
+   "text": "An adviser may take fees in advance for at most one year; on early exit the unexpired part is refunded, less a breakage fee of at most one quarter's fee.",
+   "value": 1,
+   "unit": "year",
+   "source": "s25",
+   "locator": "Chapter I, (iii)(h)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f73",
+   "text": "An adviser giving a second opinion on money already held through a distributor may charge up to 2.5% of it a year, but must disclose every year, and get consent, that the client is also bearing the distributor's cost.",
+   "value": 2.5,
+   "unit": "% a year",
+   "source": "s25",
+   "locator": "Chapter I, (iii)(f)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f74",
+   "text": "Research analysts face the same ₹1,51,000 yearly cap per family for individual and HUF clients, and must also keep research and distribution clients apart across the group.",
+   "value": 151000,
+   "unit": "₹ a year per family",
+   "source": "s26",
+   "locator": "fee para; 1.10",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f75",
+   "text": "Execution only platforms exist to carry out direct-plan transactions; they cannot offer services for regular plans.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "19.1.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f76",
+   "text": "The execution-only framework came into force on 1 September 2023.",
+   "value": "2023-09-01",
+   "unit": "date",
+   "source": "s23",
+   "locator": "para 8",
+   "as_of": "2023-09-01"
+  },
+  {
+   "id": "f77",
+   "text": "A Category 1 platform registers with AMFI and acts for fund houses, which pay its fee; a Category 2 platform is a stock broker acting for the investor, who pays its flat fee within the exchange's cap.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "Chapter 19",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f78",
+   "text": "An investor, with dependent spouse, children and parents counted together, can use one group either for direct plans on its execution platform or for regular plans through its distributor, not both.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "19.8.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f79",
+   "text": "Fund houses may sort distributor dealings into only two kinds, advisory and execution only; there is no third kind.",
+   "value": 2,
+   "unit": "categories",
+   "source": "s14",
+   "locator": "16.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f80",
+   "text": "A switch within a fund house is a redemption from one scheme and a purchase in another; SEBI's investor FAQ says \"Switching is the process of redeeming one fund and purchasing another within the same AMC\".",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "Q28",
+   "as_of": "2024-08-31"
+  },
+  {
+   "id": "f81",
+   "text": "No exit load can be charged on a switch from the regular plan to the direct plan, or the other way, within the same scheme.",
+   "value": 0,
+   "unit": "% exit load",
+   "source": "s14",
+   "locator": "11.7.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f82",
+   "text": "One scheme's offer document shows how it works: the switch is a redemption at the applicable NAV with the money reinvested, and \"There shall be no exit load levied in case of switch of investments i) between the Plans (i.e. Regular and Direct Plans)\".",
+   "value": 0,
+   "unit": "% exit load",
+   "source": "s42",
+   "locator": "switch and load sections",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f83",
+   "text": "Moving to the direct plan of a different scheme is an ordinary redemption, so that scheme's exit load applies. The ceiling on exit load fell from 5% to 3%.",
+   "value": 3,
+   "unit": "% maximum exit load",
+   "source": "s19",
+   "locator": "5.1.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f84",
+   "text": "Exit loads collected are credited back to the scheme.",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "11.7.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f85",
+   "text": "AMFI's circular says that when investors of a permanently terminated distributor switch from the regular to the direct plan, the switch has \"capital gain tax implications\".",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "12.4",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f86",
+   "text": "For tax, \"transfer\" of a capital asset includes its sale, exchange or relinquishment and the ending of any rights in it. The exemption for plan mergers covers a consolidation of plans by the fund, not an investor's own switch.",
+   "value": null,
+   "unit": null,
+   "source": "s44",
+   "locator": "s 2(109); s 70(1)(zk)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f87",
+   "text": "Short-term gain on equity-oriented fund units (held up to 12 months) on which securities transaction tax is paid is taxed at 20%, plus surcharge and cess. Two fund documents of 19 November and 10 December 2026 print the same rate as the one applied.",
+   "value": 20,
+   "unit": "%",
+   "source": "s44",
+   "locator": "s 196(1); 12-month holding period as stated in the SID tax table",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f88",
+   "text": "Long-term gain on equity-oriented fund units (held over 12 months) on whose transfer securities transaction tax is paid is taxed at 12.5% on the amount above ₹1,25,000 in a year, plus surcharge and cess. Two fund documents of 19 November and 10 December 2026 print the same rate and limit as those applied.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "s44",
+   "locator": "s 198(1)-(2); 12-month holding period as stated in the SID tax table",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f89",
+   "text": "For funds that keep more than 65% in debt and money market instruments, gains on units bought on or after 1 April 2023 are always treated as short-term, whatever the holding period, and are taxed at the investor's slab rate.",
+   "value": 65,
+   "unit": "% in debt instruments",
+   "source": "s44",
+   "locator": "s 76; the slab-rate wording is from the SAI taxation section",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f90",
+   "text": "Stamp duty of 0.005% applies when units are bought, including by a switch-in; none is charged on redemption.",
+   "value": 0.005,
+   "unit": "% of transaction value",
+   "source": "s42",
+   "locator": "Transaction charges and stamp duty",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f91",
+   "text": "Stamp duty on fund purchases has applied since 1 July 2020; it slightly reduces the units allotted.",
+   "value": "2020-07-01",
+   "unit": "date",
+   "source": "s43",
+   "locator": "Stamp Duty section",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f92",
+   "text": "An investor can change distributor, or move to a direct plan, without a no-objection certificate from the existing distributor. AMFI's circular traces this to SEBI's circular of 11 December 2009.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "6.1.1",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f93",
+   "text": "The plan captured depends on the form: with no distributor code the purchase goes to the direct plan even if \"regular\" is written; with a code and no plan mentioned it goes to the regular plan; with a code and \"direct\" written it goes to direct.",
+   "value": null,
+   "unit": null,
+   "source": "s43",
+   "locator": "Default plan table, scenarios 1-8",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f94",
+   "text": "In March 2026 direct plans held ₹33.28 lakh crore, 45.1% of industry assets, against 43.4% in March 2021; regular plans held ₹40.46 lakh crore, 54.9%.",
+   "value": 45.1,
+   "unit": "% of industry assets",
+   "source": "s34",
+   "locator": "direct vs regular section",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f95",
+   "text": "Retail investors held 36.7% of their fund assets in direct plans in March 2026, against 21.4% in March 2021.",
+   "value": 36.7,
+   "unit": "% in direct plans",
+   "source": "s34",
+   "locator": "Investor-wise split chart, p. 18",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f96",
+   "text": "High net worth individuals held 35.1% of their fund assets in direct plans in March 2026, against 28.8% in March 2021.",
+   "value": 35.1,
+   "unit": "% in direct plans",
+   "source": "s34",
+   "locator": "Investor-wise split chart, p. 18",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f97",
+   "text": "Non-resident Indians held 27.3% of their fund assets in direct plans in March 2026, against 19.4% in March 2021.",
+   "value": 27.3,
+   "unit": "% in direct plans",
+   "source": "s34",
+   "locator": "Investor-wise split chart, p. 18",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f98",
+   "text": "Corporates held 72.2% of their fund assets in direct plans in March 2026, against 78.0% in March 2021.",
+   "value": 72.2,
+   "unit": "% in direct plans",
+   "source": "s34",
+   "locator": "Investor-wise split chart, p. 18",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f99",
+   "text": "Banks and financial institutions held 87.8% of their fund assets in direct plans in March 2026, against 89.1% in March 2021.",
+   "value": 87.8,
+   "unit": "% in direct plans",
+   "source": "s34",
+   "locator": "Investor-wise split chart, p. 18",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f100",
+   "text": "AMFI's June 2026 trends report gives lower direct shares for the same groups: 29.3% for retail and 28.9% for high net worth investors, with the industry at 44.6%. The two AMFI reports do not explain the difference, so they should not be joined into one series.",
+   "value": 29.3,
+   "unit": "% of retail assets in direct plans",
+   "source": "s35",
+   "locator": "p. 8",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f101",
+   "text": "By type of scheme in June 2026, direct plans held 29.0% of equity-oriented assets, 30.1% of hybrid, 75.1% of debt-oriented and 60.2% of other schemes.",
+   "value": 29.0,
+   "unit": "% of equity-oriented assets",
+   "source": "s35",
+   "locator": "p. 9",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f102",
+   "text": "The number of states with less than 20% of assets in direct plans fell from 17 in March 2021 to 4 in March 2026.",
+   "value": 4,
+   "unit": "states",
+   "source": "s34",
+   "locator": "state section",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f103",
+   "text": "SIP money held for more than five years was 34% of regular-plan SIP assets and 20% of direct-plan SIP assets in March 2026. Direct plans have existed only since 2013, so they had fewer old accounts to begin with.",
+   "value": 20,
+   "unit": "% of direct SIP assets",
+   "source": "s36",
+   "locator": "Holding period of SIP AUM",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f104",
+   "text": "Industry assets were ₹88.89 lakh crore in November 2026.",
+   "value": 88.89,
+   "unit": "₹ lakh crore",
+   "source": "s37",
+   "locator": "opening section",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "Registered mutual fund distributors rose from 1,78,289 in March 2025 to 1,98,873 in March 2026.",
+   "value": 198873,
+   "unit": "distributors",
+   "source": "s19",
+   "locator": "Table 5.14",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f106",
+   "text": "Counting employees with an EUIN as well, the distribution workforce was 3,41,043 in March 2026, up from 2,43,965 in March 2021.",
+   "value": 341043,
+   "unit": "people",
+   "source": "s34",
+   "locator": "distributor section",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f107",
+   "text": "About 95% of ARN holders are individuals: 1.88 lakh of 1.99 lakh in March 2026, with 10,790 corporate holders.",
+   "value": 188000,
+   "unit": "individual ARN holders",
+   "source": "s34",
+   "locator": "distributor section",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f108",
+   "text": "A SEBI whole-time member said in August 2026 that active AMFI-registered distributors rose from 2.4 lakh to 3.4 lakh in the five years to March 2026, and that about 71% of retail and HNI assets come through distributors.",
+   "value": 71,
+   "unit": "% of retail and HNI assets",
+   "source": "s20",
+   "locator": "distributor passages",
+   "as_of": "2026-08-13"
+  },
+  {
+   "id": "f109",
+   "text": "A flexi cap fund (HDFC): total expense ratio 1.33% in the regular plan and 0.74% in the direct plan, a gap of 0.59 percentage point; base expense ratio 1.07% and 0.56%. Data example only.",
+   "value": 0.59,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f110",
+   "text": "A large cap fund (SBI): total expense ratio 1.46% in the regular plan and 0.84% in the direct plan, a gap of 0.62 percentage point; base expense ratio 1.20% and 0.67%. Data example only.",
+   "value": 0.62,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f111",
+   "text": "A large cap fund (Mirae Asset): total expense ratio 1.65% in the regular plan and 0.75% in the direct plan, a gap of 0.90 percentage point; base expense ratio 1.30% and 0.52%. Data example only.",
+   "value": 0.9,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f112",
+   "text": "A large cap fund (Nippon India): total expense ratio 1.57% in the regular plan and 0.81% in the direct plan, a gap of 0.76 percentage point; base expense ratio 1.20% and 0.55%. Data example only.",
+   "value": 0.76,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f113",
+   "text": "A mid cap fund (Mahindra Manulife): total expense ratio 2.07% in the regular plan and 0.81% in the direct plan, a gap of 1.26 percentage point; base expense ratio 1.59% and 0.49%. Data example only.",
+   "value": 1.26,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f114",
+   "text": "A Nifty 50 index fund (UTI): total expense ratio 0.32% in the regular plan and 0.22% in the direct plan, a gap of 0.10 percentage point; base expense ratio 0.25% and 0.16%. Data example only.",
+   "value": 0.1,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f115",
+   "text": "A corporate bond fund (HDFC): total expense ratio 0.63% in the regular plan and 0.38% in the direct plan, a gap of 0.25 percentage point; base expense ratio 0.53% and 0.32%. Data example only.",
+   "value": 0.25,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f116",
+   "text": "A liquid fund (HDFC): total expense ratio 0.30% in the regular plan and 0.20% in the direct plan, a gap of 0.10 percentage point; base expense ratio 0.25% and 0.17%. Data example only.",
+   "value": 0.1,
+   "unit": "percentage point gap",
+   "source": "s38",
+   "locator": "scheme row, 23 Dec 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f117",
+   "text": "Across 518 open-ended equity schemes with both plans on 23 December 2026, the median total expense ratio was 2.28% regular and 1.085% direct; the median gap was 1.2 percentage point (own calculation from AMFI's file).",
+   "value": 1.2,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f118",
+   "text": "Across 32 open-ended large cap funds with both plans on 23 December 2026, the median total expense ratio was 2.175% regular and 1.04% direct; the median gap was 1.115 percentage point (own calculation from AMFI's file).",
+   "value": 1.115,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f119",
+   "text": "Across 44 open-ended flexi cap funds with both plans on 23 December 2026, the median total expense ratio was 2.165% regular and 0.955% direct; the median gap was 1.21 percentage point (own calculation from AMFI's file).",
+   "value": 1.21,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f120",
+   "text": "Across 34 open-ended small cap funds with both plans on 23 December 2026, the median total expense ratio was 2.02% regular and 0.9% direct; the median gap was 1.195 percentage point (own calculation from AMFI's file).",
+   "value": 1.195,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f121",
+   "text": "Across 178 open-ended hybrid schemes with both plans on 23 December 2026, the median total expense ratio was 2.15% regular and 1.1% direct; the median gap was 1.085 percentage point (own calculation from AMFI's file).",
+   "value": 1.085,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f122",
+   "text": "Across 19 open-ended corporate bond funds with both plans on 23 December 2026, the median total expense ratio was 0.69% regular and 0.33% direct; the median gap was 0.37 percentage point (own calculation from AMFI's file).",
+   "value": 0.37,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f123",
+   "text": "Across 41 open-ended liquid funds with both plans on 23 December 2026, the median total expense ratio was 0.25% regular and 0.14% direct; the median gap was 0.1 percentage point (own calculation from AMFI's file).",
+   "value": 0.1,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "all open-ended rows with both plans, both old and new category labels",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f124",
+   "text": "On 31 March 2026, the last day of the old regime, 564 open-ended equity schemes had a median gap of 1.21 percentage points (own calculation). The gap barely moved with the new rules; the levels are not comparable because their components changed.",
+   "value": 1.21,
+   "unit": "percentage point, median gap",
+   "source": "s38",
+   "locator": "rows dated 31 Mar 2026",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f125",
+   "text": "AMFI notes that brokerage, transaction cost and levies are shown as annualised averages for the period, so the disclosed total can jump when a scheme trades heavily. The base expense ratio is the steadier figure to compare.",
+   "value": null,
+   "unit": null,
+   "source": "s38",
+   "locator": "page disclaimer",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f126",
+   "text": "In a SID illustration on assumed figures, ₹1,00,000 grew to ₹1,06,692 (6.69%) in the regular plan and ₹1,07,872 (7.87%) in the direct plan over a year, from the same 9.25% before expenses; the difference is a distribution expense of 1.00% (₹1,000) plus levies of ₹180. Both plans also bear 1.10% of other expenses (₹1,100), ₹198 of levies on them and ₹80 (8 basis points) of brokerage and transaction cost.",
+   "value": 1180,
+   "unit": "₹ difference on ₹1,00,000",
+   "source": "s42",
+   "locator": "expense illustration",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f127",
+   "text": "The same scheme's returns to 30 September 2026, regular and direct: 14.12% and 15.75% a year over three years; 14.79% and 16.54% over five.",
+   "value": 1.75,
+   "unit": "percentage points a year (5 years)",
+   "source": "s42",
+   "locator": "performance table",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f128",
+   "text": "Flexi cap fund (HDFC), growth option, codes 101762 regular and 118955 direct: NAV ₹299.598 and ₹299.604 on 2 January 2013; ₹2198.147 and ₹2425.275 on 24 December 2026. That is 15.33% and 16.14% a year, leaving the direct NAV 10.33% higher.",
+   "value": 10.33,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 101762, 118955; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f129",
+   "text": "Large cap fund (SBI), growth option, codes 103504 regular and 119598 direct: NAV ₹16.82 and ₹16.83 on 2 January 2013; ₹96.6187 and ₹108.0422 on 24 December 2026. That is 13.33% and 14.23% a year, leaving the direct NAV 11.82% higher.",
+   "value": 11.82,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 103504, 119598; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f130",
+   "text": "Large cap fund (ICICI Prudential), growth option, codes 108466 regular and 120586 direct: NAV ₹18.66 and ₹18.66 on 2 January 2013; ₹111.91 and ₹123.83 on 24 December 2026. That is 13.68% and 14.50% a year, leaving the direct NAV 10.65% higher.",
+   "value": 10.65,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 108466, 120586; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f131",
+   "text": "Large cap fund (Mirae Asset), growth option, codes 107578 regular and 118825 direct: NAV ₹18.971 and ₹18.972 on 2 January 2013; ₹116.751 and ₹133.420 on 24 December 2026. That is 13.89% and 14.98% a year, leaving the direct NAV 14.28% higher.",
+   "value": 14.28,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 107578, 118825; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f132",
+   "text": "Large cap fund (Nippon India), growth option, codes 106235 regular and 118632 direct: NAV ₹14.6964 and ₹14.6967 on 2 January 2013; ₹93.8923 and ₹105.9344 on 24 December 2026. That is 14.19% and 15.18% a year, leaving the direct NAV 12.83% higher.",
+   "value": 12.83,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 106235, 118632; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f133",
+   "text": "Nifty 50 index fund (UTI), growth option, codes 100822 regular and 120716 direct: NAV ₹37.4038 and ₹37.4040 on 2 January 2013; ₹175.3211 and ₹178.0805 on 24 December 2026. That is 11.69% and 11.81% a year, leaving the direct NAV 1.57% higher.",
+   "value": 1.57,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 100822, 120716; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f134",
+   "text": "Corporate bond fund (HDFC), growth option, codes 113070 regular and 118987 direct: NAV ₹12.4584 and ₹12.4584 on 2 January 2013; ₹34.4486 and ₹35.3320 on 24 December 2026. That is 7.55% and 7.74% a year, leaving the direct NAV 2.56% higher.",
+   "value": 2.56,
+   "unit": "% by which direct NAV is higher",
+   "source": "s41",
+   "locator": "scheme codes 113070, 118987; start NAVs from s39",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f135",
+   "text": "For the flexi cap example, ₹1 lakh put in on 2 January 2013 became ₹7.34 lakh in the regular plan and ₹8.09 lakh in the direct plan by 24 December 2026, before tax (own calculation).",
+   "value": 75795,
+   "unit": "₹ difference",
+   "source": "s41",
+   "locator": "codes 101762, 118955",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f136",
+   "text": "The gap builds with time. For the same scheme the direct NAV was 0.67% above the regular NAV at the end of 2013, 3.07% at the end of 2016, 6.15% at the end of 2020 and 10.33% on 24 December 2026.",
+   "value": 3.07,
+   "unit": "% at end 2016",
+   "source": "s40",
+   "locator": "codes 101762, 118955; other dates from the same AMFI report",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f137",
+   "text": "Arithmetic only: ₹1 lakh growing at 10% a year becomes ₹2,59,374 in 10 years and ₹6,72,750 in 20. At 8.8%, that is with the 1.20 point median equity gap taken off, it becomes ₹2,32,428 and ₹5,40,229: lower by 10.4% and 19.7%.",
+   "value": 19.7,
+   "unit": "% lower after 20 years",
+   "source": "s38",
+   "locator": "own calculation using the median gap on 23 Dec 2026; the 10% rate is an assumption, not a forecast",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f138",
+   "text": "PRIM as approved by SEBI's board on 24 September 2026: distribution clients and PRIM clients are to be kept apart, except accredited investors, and the manager needs net worth of ₹2 crore.",
+   "value": 2,
+   "unit": "₹ crore net worth",
+   "source": "s16",
+   "locator": "PRIM item",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f139",
+   "text": "The portfolio managers' route for mutual funds (PRIM), in regulations gazetted on 8 October 2026, may invest only in direct plans and needs at least ₹25 lakh per client.",
+   "value": 25,
+   "unit": "₹ lakh minimum",
+   "source": "s17",
+   "locator": "Regs 32-33",
+   "as_of": "2026-10-08"
+  },
+  {
+   "id": "f140",
+   "text": "Those regulations take effect on 1 April 2027, so PRIM is not open yet.",
+   "value": "2027-04-01",
+   "unit": "date",
+   "source": "s17",
+   "locator": "Reg 1(2)",
+   "as_of": "2026-10-08"
+  },
+  {
+   "id": "f141",
+   "text": "United Kingdom: commission from product providers to advisers on retail investment advice was banned from December 2012; advisers must agree their own charges with the client.",
+   "value": "2012-12",
+   "unit": "month",
+   "source": "s45",
+   "locator": "section 2.1; 6.1",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f142",
+   "text": "United Kingdom: payments by providers to platforms, and cash rebates to consumers, were banned for new business from April 2014.",
+   "value": "2014-04",
+   "unit": "month",
+   "source": "s45",
+   "locator": "section 2.1",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f143",
+   "text": "The review done for the UK regulator found that product prices fell by at least the commission earlier paid and product bias reduced, but there was evidence that the cost of advice rose; it drew no firm conclusion on total cost.",
+   "value": null,
+   "unit": null,
+   "source": "s45",
+   "locator": "section 1.2",
+   "as_of": "2014-12-16"
+  },
+  {
+   "id": "f144",
+   "text": "About 8% of UK adults took regulated financial advice in the year covered by the regulator's 2020 survey.",
+   "value": 8,
+   "unit": "% of adults",
+   "source": "s46",
+   "locator": "Annex 1; the report is dated December 2020",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f145",
+   "text": "Australia: from 1 July 2013 at the latest, licensees and representatives advising retail clients cannot accept \"conflicted remuneration\", meaning a benefit that could reasonably be expected to influence the product recommended or the advice. Arrangements made earlier were largely left out.",
+   "value": "2013-07-01",
+   "unit": "date",
+   "source": "s47",
+   "locator": "ss 963A, 963E, 963G, 1528",
+   "as_of": "2012-07-01"
+  },
+  {
+   "id": "f146",
+   "text": "European Union: a firm that tells the client its advice is independent, or that manages portfolios, cannot accept and keep fees or commissions from third parties. Other advice may still be paid for by commission, with conditions.",
+   "value": null,
+   "unit": null,
+   "source": "s48",
+   "locator": "Art 24(7)(b), 24(8), 24(9), as held on the day of reading",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f147",
+   "text": "United States: FINRA bars its members from selling funds whose asset-based sales charge exceeds 0.75% a year, or whose service fee exceeds 0.25% a year, of average net assets.",
+   "value": 0.75,
+   "unit": "% a year",
+   "source": "s49",
+   "locator": "Rule 2341(d)(2)(E)(i), (d)(5)",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f148",
+   "text": "SEBI's 2014 order on a bank distributor records what its investigation observed: one client's money placed in 38 schemes, excessive churning, and ₹27,93,844.60 earned in commission and charges.",
+   "value": 2793844.6,
+   "unit": "₹",
+   "source": "s27",
+   "locator": "paras 3-4",
+   "as_of": "2014-07-28"
+  },
+  {
+   "id": "f149",
+   "text": "The show cause notice was disposed of without directions, because both sides said the matter was settled and the notice rested solely on the complaint. No breach was found in the order.",
+   "value": null,
+   "unit": null,
+   "source": "s27",
+   "locator": "paras 7-8",
+   "as_of": "2014-07-28"
+  },
+  {
+   "id": "f150",
+   "text": "SEBI's board decided on 16 August 2012 to have a separate plan for direct investments, with a lower expense ratio, \"to be fair to direct investors and promote direct investment\".",
+   "value": "2012-08-16",
+   "unit": "date",
+   "source": "s51",
+   "locator": "item A, III.2",
+   "as_of": "2012-08-16"
+  },
+  {
+   "id": "f151",
+   "text": "SEBI's board decided on 18 September 2018 that all commission and expenses must be paid from the scheme only and that the industry must adopt the full trail model, with a carve-out for SIPs; it cited lower cost for investors, transparency and less mis-selling and churning.",
+   "value": "2018-09-18",
+   "unit": "date",
+   "source": "s52",
+   "locator": "item II",
+   "as_of": "2018-09-18"
+  },
+  {
+   "id": "f152",
+   "text": "SEBI's board approved on 12 September 2025 a cut in the maximum exit load from 5% to 3% and an incentive for new investors from beyond the top 30 cities and new women investors of 1%, up to ₹2,000; its release says funds generally charge exit loads of 1% to 2%.",
+   "value": 3,
+   "unit": "% maximum exit load",
+   "source": "s53",
+   "locator": "item 9",
+   "as_of": "2025-09-12"
+  },
+  {
+   "id": "f153",
+   "text": "SEBI's release on its board meeting of 22 December 2026 carries no decision on direct plans, distributors or commission.",
+   "value": null,
+   "unit": null,
+   "source": "s54",
+   "locator": "whole release",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f154",
+   "text": "NAV history of two plan pairs. Flexi cap fund (HDFC), regular and direct: ₹304.632 and ₹306.670 on 31 December 2013. Nifty 50 index fund (UTI): ₹39.3889 and ₹39.4744.",
+   "value": 306.67,
+   "unit": "₹ NAV (direct)",
+   "source": "s55",
+   "locator": "scheme codes 101762, 118955, 100822, 120716",
+   "as_of": "2013-12-31"
+  },
+  {
+   "id": "f155",
+   "text": "The same pairs on 30 December 2016. Flexi cap fund (HDFC), regular and direct: ₹476.907 and ₹491.564. Nifty 50 index fund (UTI): ₹52.1732 and ₹52.4998.",
+   "value": 491.564,
+   "unit": "₹ NAV (direct)",
+   "source": "s40",
+   "locator": "scheme codes 101762, 118955, 100822, 120716",
+   "as_of": "2016-12-30"
+  },
+  {
+   "id": "f156",
+   "text": "The same pairs on 31 December 2020. Flexi cap fund (HDFC), regular and direct: ₹715.916 and ₹759.919. Nifty 50 index fund (UTI): ₹92.2614 and ₹93.1025.",
+   "value": 759.919,
+   "unit": "₹ NAV (direct)",
+   "source": "s56",
+   "locator": "scheme codes 101762, 118955, 100822, 120716",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f157",
+   "text": "One scheme's offer document says a switch between its plans or options is done at the applicable NAV, and the difference between the two NAVs is reflected in the number of units allotted.",
+   "value": null,
+   "unit": null,
+   "source": "s42",
+   "locator": "Switching options, intra-scheme",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f158",
+   "text": "In the same offer document a request that does not name the plan is processed from the regular plan where units are held in both plans; the minimum switch is ₹1,000; requests received up to 3:00 pm get that business day's closing NAV; units that are pledged cannot be switched until the pledge is removed. Newly allotted units are not available for a switch until the payment for them is realised.",
+   "value": 1000,
+   "unit": "₹ minimum switch-in",
+   "source": "s42",
+   "locator": "How to apply; cut-off timing; pledge",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f159",
+   "text": "AMFI's specimen letter to distributors' clients says that, under the income tax laws current at its date, switching units from a regular plan to a direct plan, or the reverse, within the same scheme is \"subjected to Capital Gains Tax, even though there is no cashflow involved\".",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "Annexure B, specimen letter, page 66 as printed",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f160",
+   "text": "When an investor changes distributor, units stay in the regular plan under the new distributor's code; the change is made on the 11th day after the request if the investor raises no complaint, and the new distributor may be paid trail commission only after a cooling-off period of 12 months.",
+   "value": 12,
+   "unit": "months",
+   "source": "s28",
+   "locator": "6.1.2, 6.1.3, 6.1.6",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f161",
+   "text": "PRIM as approved by SEBI's board on 24 September 2026 also has a fixed management fee of at most 1% of the client's assets (a performance fee is also permitted), a limit of 25% in schemes of related fund houses, and a waiver of exit load provisions; the gazetted regulations leave fees and client segregation for SEBI to specify.",
+   "value": 1,
+   "unit": "% of client assets",
+   "source": "s16",
+   "locator": "1.2.1.5",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f162",
+   "text": "SEBI's 2009 circular requires distributors to disclose all commissions, trail or other, payable to them for the competing schemes from which the recommended scheme is chosen.",
+   "value": null,
+   "unit": null,
+   "source": "s50",
+   "locator": "para 4(d)",
+   "as_of": "2009-06-30"
+  },
+  {
+   "id": "f163",
+   "text": "FINRA also bars its members from describing a fund as \"no load\" if its total charges for sales expenses and service fees exceed 0.25% a year of average net assets.",
+   "value": 0.25,
+   "unit": "% a year",
+   "source": "s49",
+   "locator": "Rule 2341(d)(4)",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f170",
+   "text": "Assumptions chosen by FinLit for the examples, not forecasts: a direct plan that grows 10% a year after its costs (with 6% and 12% as alternatives), held constant every year; amounts of ₹1,00,000 in one sum and ₹10,000 a month.",
+   "value": 10,
+   "unit": "% a year (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f171",
+   "text": "Assumptions chosen by FinLit for the switch example: regular-plan units of an equity-oriented fund bought for ₹5,00,000, worth ₹8,00,000 and held for more than 12 months, with no other gains in the year; a second case with a short-term gain of ₹50,000; and 100 units for the unit count.",
+   "value": 800000,
+   "unit": "₹ (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f172",
+   "text": "Assumption chosen by FinLit for the fee example: a fixed advisory fee of ₹12,000 a year, not any adviser's actual fee.",
+   "value": 12000,
+   "unit": "₹ a year (assumed)",
+   "source": "s57",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f164",
+   "text": "The half-yearly consolidated account statement is issued on or before the 21st day after the half-year ends; the commission shown is gross and includes the distributor's own taxes and running costs.",
+   "value": 21,
+   "unit": "day of the month",
+   "source": "s14",
+   "locator": "15.7.4(b), (e)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f165",
+   "text": "Start NAVs of the seven plan pairs, regular and direct, on 2 January 2013: HDFC flexi cap ₹299.598 and ₹299.604; SBI large cap ₹16.82 and ₹16.83; ICICI Prudential large cap ₹18.66 and ₹18.66; Mirae Asset large cap ₹18.971 and ₹18.972; Nippon India large cap ₹14.6964 and ₹14.6967; UTI Nifty 50 index ₹37.4038 and ₹37.4040; HDFC corporate bond ₹12.4584 and ₹12.4584.",
+   "value": null,
+   "unit": null,
+   "source": "s39",
+   "locator": "scheme codes as in the pairs' own facts",
+   "as_of": "2013-01-02"
+  },
+  {
+   "id": "f166",
+   "text": "AMFI's circular requires a distributor's digital platform to state that the scheme is of the regular plan, which involves payment of commission to the distributor, and to link the commission rates of competing schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "suggestions to investors, item f",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f167",
+   "text": "AMFI's file for the 2025-26 commission list was not on its site on 24 December 2026; 2024-25 was the latest list published.",
+   "value": null,
+   "unit": null,
+   "source": "s29",
+   "locator": "the 2025-26 file address in the same series returned 'not found'",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f168",
+   "text": "AMFI's Factbook links institutions' use of direct plans to in-house treasury capabilities and sensitivity to cost, and the rise among individuals to digital comfort, access to information and awareness of cost differences; it adds that regular plans remain the larger route for individuals.",
+   "value": null,
+   "unit": null,
+   "source": "s34",
+   "locator": "direct vs regular section, investor segments",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f169",
+   "text": "By March 2026 banks and financial institutions, corporates and foreign institutional investors together held ₹19.05 lakh crore through direct plans, out of the ₹33.28 lakh crore held in direct plans by all investors.",
+   "value": 19.05,
+   "unit": "₹ lakh crore",
+   "source": "s34",
+   "locator": "direct vs regular section, page 17 as printed",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f173",
+   "text": "SEBI's email of 28 April 2015 gave all fund houses one table of eight combinations of distributor code and plan name, for uniform disclosure. It adds that an application with a wrong, invalid or incomplete distributor code is processed in the regular plan; the fund house has 30 calendar days to obtain the correct code, failing which it reprocesses the transaction in the direct plan from the application date without exit load.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "s22",
+   "locator": "item 25.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f174",
+   "text": "If the EUIN is missing or invalid, the transaction is processed in the regular plan and the distributor and investor have 30 days to correct it; if it is not corrected, the commission on that transaction is forfeited for good.",
+   "value": 30,
+   "unit": "days",
+   "source": "s28",
+   "locator": "5.2.3",
+   "as_of": "2026-01-14"
+  },
+  {
+   "id": "f175",
+   "text": "One fund house's Statement of Additional Information prints a table, taken from an AMFI guideline of 2 February 2024, in which a purchase under an invalid distributor code goes to the direct plan.",
+   "value": null,
+   "unit": null,
+   "source": "s43",
+   "locator": "Default Plan, page 47 as printed",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "f176",
+   "text": "SEBI's master circular for advisers makes an exception to the separation of advice and distribution: advisers who serve exclusively institutional clients and accredited investors may be outside it, provided the client signs a standard waiver.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "Chapter I, (i)(j)",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f177",
+   "text": "Since the 2020 regulations portfolio managers may invest client money in mutual funds only through the direct plan, and may not charge the client any distribution-related fee.",
+   "value": "2020-01-16",
+   "unit": "date",
+   "source": "s58",
+   "locator": "Reg 24(5)-(6)",
+   "as_of": "2020-01-16"
+  },
+  {
+   "id": "f178",
+   "text": "Under the earlier regulations brokerage and transaction cost of up to 0.12% of trade value in the cash market and 0.05% in derivatives, and GST on management fees, could already be charged over and above the expense limit; the other statutory levies were part of the limit.",
+   "value": 0.12,
+   "unit": "% of trade value (cash)",
+   "source": "s59",
+   "locator": "table of proposed changes, rows 2 and 3",
+   "as_of": "2025-10-28"
+  },
+  {
+   "id": "f179",
+   "text": "SEBI's circular of 22 October 2018 says that no pass back, direct or indirect, shall be given by mutual funds, fund houses or distributors to investors.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "para A(7)",
+   "as_of": "2018-10-22"
+  },
+  {
+   "id": "f180",
+   "text": "Schemes of alternative investment funds have to offer investors a direct plan option that carries no distribution or placement fee.",
+   "value": null,
+   "unit": null,
+   "source": "s60",
+   "locator": "16.1.1",
+   "as_of": "2026-06-03"
+  },
+  {
+   "id": "f181",
+   "text": "AMFI's file for 23 December 2026 lists 1,832 open-ended schemes, of which 1,524 show an expense ratio for both plans; 292 of the other 308 are exchange traded funds, and none of the 292 shows two. All 41 liquid funds and 318 of 326 index funds show both.",
+   "value": 1524,
+   "unit": "schemes with both plans",
+   "source": "s38",
+   "locator": "count by FinLit, open-ended schemes",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "nav0r",
+   "fn": "cagr",
+   "args": {
+    "start": 299.598,
+    "end": 2198.147,
+    "years": 13.974
+   },
+   "result": 0.153288,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.33%"
+  },
+  {
+   "id": "nav0d",
+   "fn": "cagr",
+   "args": {
+    "start": 299.604,
+    "end": 2425.275,
+    "years": 13.974
+   },
+   "result": 0.16143,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.14%"
+  },
+  {
+   "id": "nav0g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 2198.147,
+    "end": 2425.275
+   },
+   "result": 0.103327,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.33%"
+  },
+  {
+   "id": "nav0x",
+   "fn": "less",
+   "args": {
+    "amount": 16.14,
+    "minus": 15.33
+   },
+   "result": 0.81,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.81"
+  },
+  {
+   "id": "nav1r",
+   "fn": "cagr",
+   "args": {
+    "start": 16.82,
+    "end": 96.6187,
+    "years": 13.974
+   },
+   "result": 0.133266,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.33%"
+  },
+  {
+   "id": "nav1d",
+   "fn": "cagr",
+   "args": {
+    "start": 16.83,
+    "end": 108.0422,
+    "years": 13.974
+   },
+   "result": 0.142317,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.23%"
+  },
+  {
+   "id": "nav1g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 96.6187,
+    "end": 108.0422
+   },
+   "result": 0.118233,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.82%"
+  },
+  {
+   "id": "nav1x",
+   "fn": "less",
+   "args": {
+    "amount": 14.23,
+    "minus": 13.33
+   },
+   "result": 0.9,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.90"
+  },
+  {
+   "id": "nav2r",
+   "fn": "cagr",
+   "args": {
+    "start": 18.66,
+    "end": 111.91,
+    "years": 13.974
+   },
+   "result": 0.136768,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.68%"
+  },
+  {
+   "id": "nav2d",
+   "fn": "cagr",
+   "args": {
+    "start": 18.66,
+    "end": 123.83,
+    "years": 13.974
+   },
+   "result": 0.145031,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.50%"
+  },
+  {
+   "id": "nav2g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 111.91,
+    "end": 123.83
+   },
+   "result": 0.106514,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.65%"
+  },
+  {
+   "id": "nav2x",
+   "fn": "less",
+   "args": {
+    "amount": 14.5,
+    "minus": 13.68
+   },
+   "result": 0.82,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.82"
+  },
+  {
+   "id": "nav3r",
+   "fn": "cagr",
+   "args": {
+    "start": 18.971,
+    "end": 116.751,
+    "years": 13.974
+   },
+   "result": 0.13887,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.89%"
+  },
+  {
+   "id": "nav3d",
+   "fn": "cagr",
+   "args": {
+    "start": 18.972,
+    "end": 133.42,
+    "years": 13.974
+   },
+   "result": 0.149795,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.98%"
+  },
+  {
+   "id": "nav3g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 116.751,
+    "end": 133.42
+   },
+   "result": 0.142774,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.28%"
+  },
+  {
+   "id": "nav3x",
+   "fn": "less",
+   "args": {
+    "amount": 14.98,
+    "minus": 13.89
+   },
+   "result": 1.09,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.09"
+  },
+  {
+   "id": "nav4r",
+   "fn": "cagr",
+   "args": {
+    "start": 14.6964,
+    "end": 93.8923,
+    "years": 13.974
+   },
+   "result": 0.141923,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.19%"
+  },
+  {
+   "id": "nav4d",
+   "fn": "cagr",
+   "args": {
+    "start": 14.6967,
+    "end": 105.9344,
+    "years": 13.974
+   },
+   "result": 0.151825,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.18%"
+  },
+  {
+   "id": "nav4g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 93.8923,
+    "end": 105.9344
+   },
+   "result": 0.128254,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "12.83%"
+  },
+  {
+   "id": "nav4x",
+   "fn": "less",
+   "args": {
+    "amount": 15.18,
+    "minus": 14.19
+   },
+   "result": 0.99,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.99"
+  },
+  {
+   "id": "nav5r",
+   "fn": "cagr",
+   "args": {
+    "start": 37.4038,
+    "end": 175.3211,
+    "years": 13.974
+   },
+   "result": 0.116894,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.69%"
+  },
+  {
+   "id": "nav5d",
+   "fn": "cagr",
+   "args": {
+    "start": 37.404,
+    "end": 178.0805,
+    "years": 13.974
+   },
+   "result": 0.118142,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.81%"
+  },
+  {
+   "id": "nav5g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 175.3211,
+    "end": 178.0805
+   },
+   "result": 0.015739,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.57%"
+  },
+  {
+   "id": "nav5x",
+   "fn": "less",
+   "args": {
+    "amount": 11.81,
+    "minus": 11.69
+   },
+   "result": 0.12,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.12"
+  },
+  {
+   "id": "nav6r",
+   "fn": "cagr",
+   "args": {
+    "start": 12.4584,
+    "end": 34.4486,
+    "years": 13.974
+   },
+   "result": 0.075497,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.55%"
+  },
+  {
+   "id": "nav6d",
+   "fn": "cagr",
+   "args": {
+    "start": 12.4584,
+    "end": 35.332,
+    "years": 13.974
+   },
+   "result": 0.077448,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.74%"
+  },
+  {
+   "id": "nav6g",
+   "fn": "absolute_return",
+   "args": {
+    "start": 34.4486,
+    "end": 35.332
+   },
+   "result": 0.025644,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.56%"
+  },
+  {
+   "id": "nav6x",
+   "fn": "less",
+   "args": {
+    "amount": 7.74,
+    "minus": 7.55
+   },
+   "result": 0.19,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.19"
+  },
+  {
+   "id": "mulr",
+   "fn": "ratio",
+   "args": {
+    "part": 2198.147,
+    "whole": 299.598
+   },
+   "result": 7.337,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.34"
+  },
+  {
+   "id": "muld",
+   "fn": "ratio",
+   "args": {
+    "part": 2425.275,
+    "whole": 299.604
+   },
+   "result": 8.0949,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "8.09"
+  },
+  {
+   "id": "gf0",
+   "fn": "absolute_return",
+   "args": {
+    "start": 304.632,
+    "end": 306.67
+   },
+   "result": 0.00669,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.67%"
+  },
+  {
+   "id": "gi0",
+   "fn": "absolute_return",
+   "args": {
+    "start": 39.3889,
+    "end": 39.4744
+   },
+   "result": 0.002171,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.22%"
+  },
+  {
+   "id": "gf1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 476.907,
+    "end": 491.564
+   },
+   "result": 0.030733,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.07%"
+  },
+  {
+   "id": "gi1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 52.1732,
+    "end": 52.4998
+   },
+   "result": 0.00626,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.63%"
+  },
+  {
+   "id": "gf2",
+   "fn": "absolute_return",
+   "args": {
+    "start": 715.916,
+    "end": 759.919
+   },
+   "result": 0.061464,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.15%"
+  },
+  {
+   "id": "gi2",
+   "fn": "absolute_return",
+   "args": {
+    "start": 92.2614,
+    "end": 93.1025
+   },
+   "result": 0.009116,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.91%"
+  },
+  {
+   "id": "gf3",
+   "fn": "absolute_return",
+   "args": {
+    "start": 2198.147,
+    "end": 2425.275
+   },
+   "result": 0.103327,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.33%"
+  },
+  {
+   "id": "gi3",
+   "fn": "absolute_return",
+   "args": {
+    "start": 175.3211,
+    "end": 178.0805
+   },
+   "result": 0.015739,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.57%"
+  },
+  {
+   "id": "e10a",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 259374.25,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,59,374",
+   "key": "value_a"
+  },
+  {
+   "id": "e10b",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 232428.27,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,32,428",
+   "key": "value_b"
+  },
+  {
+   "id": "e10g",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 26945.97,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹26,946",
+   "key": "gap"
+  },
+  {
+   "id": "e10s",
+   "fn": "ratio",
+   "args": {
+    "part": 26945.97,
+    "whole": 259374.25
+   },
+   "result": 0.10389,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.4%"
+  },
+  {
+   "id": "e15a",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 15,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 417724.82,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,17,725",
+   "key": "value_a"
+  },
+  {
+   "id": "e15b",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 15,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 354350.81,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,54,351",
+   "key": "value_b"
+  },
+  {
+   "id": "e15g",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 15,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 63374.01,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹63,374",
+   "key": "gap"
+  },
+  {
+   "id": "e15s",
+   "fn": "ratio",
+   "args": {
+    "part": 63374.01,
+    "whole": 417724.82
+   },
+   "result": 0.15171,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.2%"
+  },
+  {
+   "id": "e20a",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 672749.99,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,72,750",
+   "key": "value_a"
+  },
+  {
+   "id": "e20b",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 540229.02,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,40,229",
+   "key": "value_b"
+  },
+  {
+   "id": "e20g",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 20,
+    "ter_a": 0,
+    "ter_b": 0.012
+   },
+   "result": 132520.98,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,32,521",
+   "key": "gap"
+  },
+  {
+   "id": "e20s",
+   "fn": "ratio",
+   "args": {
+    "part": 132520.98,
+    "whole": 672749.99
+   },
+   "result": 0.19698,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.7%"
+  },
+  {
+   "id": "c0t",
+   "fn": "ratio",
+   "args": {
+    "part": 26945.97,
+    "whole": 259374.25
+   },
+   "result": 0.10389,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.4%"
+  },
+  {
+   "id": "c0w",
+   "fn": "ratio",
+   "args": {
+    "part": 132520.98,
+    "whole": 672749.99
+   },
+   "result": 0.19698,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.7%"
+  },
+  {
+   "id": "c1t",
+   "fn": "ratio",
+   "args": {
+    "part": 25123.73,
+    "whole": 259374.25
+   },
+   "result": 0.09686,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.7%"
+  },
+  {
+   "id": "c1w",
+   "fn": "ratio",
+   "args": {
+    "part": 124016.96,
+    "whole": 672749.99
+   },
+   "result": 0.18434,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "18.4%"
+  },
+  {
+   "id": "c2t",
+   "fn": "ratio",
+   "args": {
+    "part": 24477.52,
+    "whole": 259374.25
+   },
+   "result": 0.09437,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.4%"
+  },
+  {
+   "id": "c2w",
+   "fn": "ratio",
+   "args": {
+    "part": 120985.29,
+    "whole": 672749.99
+   },
+   "result": 0.17984,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "18.0%"
+  },
+  {
+   "id": "c3t",
+   "fn": "ratio",
+   "args": {
+    "part": 8593.53,
+    "whole": 259374.25
+   },
+   "result": 0.03313,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "3.3%"
+  },
+  {
+   "id": "c3w",
+   "fn": "ratio",
+   "args": {
+    "part": 43840.31,
+    "whole": 672749.99
+   },
+   "result": 0.06517,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "6.5%"
+  },
+  {
+   "id": "c4t",
+   "fn": "ratio",
+   "args": {
+    "part": 2348.32,
+    "whole": 259374.25
+   },
+   "result": 0.00905,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "0.9%"
+  },
+  {
+   "id": "c4w",
+   "fn": "ratio",
+   "args": {
+    "part": 12126.75,
+    "whole": 672749.99
+   },
+   "result": 0.01803,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "1.8%"
+  },
+  {
+   "id": "r6",
+   "fn": "ratio",
+   "args": {
+    "part": 65310.75,
+    "whole": 320713.55
+   },
+   "result": 0.20364,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "20.4%"
+  },
+  {
+   "id": "r12",
+   "fn": "ratio",
+   "args": {
+    "part": 186959.56,
+    "whole": 964629.31
+   },
+   "result": 0.19381,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.4%"
+  },
+  {
+   "id": "sipd",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.1,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 7593688.36,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,93,688"
+  },
+  {
+   "id": "sipr",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.088,
+    "months": 240,
+    "at_start": false,
+    "compounding": "monthly"
+   },
+   "result": 6511676.97,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹65,11,677"
+  },
+  {
+   "id": "sipg",
+   "fn": "less",
+   "args": {
+    "amount": 7593688,
+    "minus": 6511677
+   },
+   "result": 1082011.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,82,011"
+  },
+  {
+   "id": "sips",
+   "fn": "ratio",
+   "args": {
+    "part": 1082011,
+    "whole": 7593688
+   },
+   "result": 0.14249,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "14.2%"
+  },
+  {
+   "id": "sipi",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20
+   },
+   "result": 2400000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹24,00,000"
+  },
+  {
+   "id": "half",
+   "fn": "ratio",
+   "args": {
+    "part": 1.085,
+    "whole": 2.28
+   },
+   "result": 0.47588,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "47.6%"
+  },
+  {
+   "id": "levy",
+   "fn": "ratio",
+   "args": {
+    "part": 180,
+    "whole": 1000
+   },
+   "result": 0.18,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "18%"
+  },
+  {
+   "id": "sid",
+   "fn": "less",
+   "args": {
+    "amount": 107872,
+    "minus": 106692
+   },
+   "result": 1180.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,180"
+  },
+  {
+   "id": "sid5",
+   "fn": "less",
+   "args": {
+    "amount": 16.54,
+    "minus": 14.79
+   },
+   "result": 1.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.75"
+  },
+  {
+   "id": "sid3",
+   "fn": "less",
+   "args": {
+    "amount": 15.75,
+    "minus": 14.12
+   },
+   "result": 1.63,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.63"
+  },
+  {
+   "id": "un",
+   "fn": "units_bought",
+   "args": {
+    "amount": 219814.7,
+    "nav": 2425.275,
+    "stamp_duty": 5e-05
+   },
+   "result": 90.63043,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "90.630"
+  },
+  {
+   "id": "sd",
+   "fn": "charge_at",
+   "args": {
+    "amount": 219814.7,
+    "rate": 5e-05
+   },
+   "result": 10.9907,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹10.99"
+  },
+  {
+   "id": "gain",
+   "fn": "less",
+   "args": {
+    "amount": 800000,
+    "minus": 500000
+   },
+   "result": 300000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,00,000"
+  },
+  {
+   "id": "txg",
+   "fn": "less",
+   "args": {
+    "amount": 300000,
+    "minus": 125000
+   },
+   "result": 175000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,75,000"
+  },
+  {
+   "id": "tax",
+   "fn": "charge_at",
+   "args": {
+    "amount": 175000,
+    "rate": 0.125
+   },
+   "result": 21875.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹21,875"
+  },
+  {
+   "id": "st",
+   "fn": "charge_at",
+   "args": {
+    "amount": 800000,
+    "rate": 5e-05
+   },
+   "result": 40.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹40"
+  },
+  {
+   "id": "stcg",
+   "fn": "charge_at",
+   "args": {
+    "amount": 50000,
+    "rate": 0.2
+   },
+   "result": 10000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,000"
+  },
+  {
+   "id": "yr",
+   "fn": "charge_at",
+   "args": {
+    "amount": 800000,
+    "rate": 0.012
+   },
+   "result": 9600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,600"
+  },
+  {
+   "id": "yrs",
+   "fn": "ratio",
+   "args": {
+    "part": 21875,
+    "whole": 9600
+   },
+   "result": 2.279,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.3"
+  },
+  {
+   "id": "fx",
+   "fn": "ratio",
+   "args": {
+    "part": 151000,
+    "whole": 0.025
+   },
+   "result": 6040000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹60,40,000"
+  },
+  {
+   "id": "f12",
+   "fn": "ratio",
+   "args": {
+    "part": 12000,
+    "whole": 0.012
+   },
+   "result": 1000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,00,000"
+  },
+  {
+   "id": "com",
+   "fn": "ratio",
+   "args": {
+    "part": 21106.87,
+    "whole": 2535000
+   },
+   "result": 0.008326,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.83%"
+  },
+  {
+   "id": "cg",
+   "fn": "absolute_return",
+   "args": {
+    "start": 14853.47,
+    "end": 21106.87
+   },
+   "result": 0.42101,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "42.1%"
+  },
+  {
+   "id": "cdl",
+   "fn": "less",
+   "args": {
+    "amount": 8549.75,
+    "minus": 7948.23
+   },
+   "result": 601.52,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹601.52"
+  },
+  {
+   "id": "cd",
+   "fn": "ratio",
+   "args": {
+    "part": 601.52,
+    "whole": 8549.75
+   },
+   "result": 0.07036,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.0%"
+  },
+  {
+   "id": "bg",
+   "fn": "less",
+   "args": {
+    "amount": 1.07,
+    "minus": 0.56
+   },
+   "result": 0.51,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.51"
+  },
+  {
+   "id": "inc",
+   "fn": "ratio",
+   "args": {
+    "part": 2000,
+    "whole": 0.01
+   },
+   "result": 200000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,00,000"
+  },
+  {
+   "id": "inst",
+   "fn": "ratio",
+   "args": {
+    "part": 19.05,
+    "whole": 33.28
+   },
+   "result": 0.57242,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "57.2%"
+  },
+  {
+   "id": "dsh",
+   "fn": "ratio",
+   "args": {
+    "part": 33.28,
+    "whole": 73.74
+   },
+   "result": 0.45132,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "45.1%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A separate plan, in existing and new schemes, for investments not routed through a distributor, with a lower expense ratio, no commission and its own NAV.",
+   "instrument": "SEBI circular CIR/IMD/DF/21/2012 para D; now master circular paras 3.4.1-3.4.2",
+   "effective": "2013-01-01",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "No entry load on any mutual fund scheme.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.4/168230/09 of 30 June 2009; now master circular para 11.7.1",
+   "effective": "2009-08-01",
+   "source": "s50"
+  },
+  {
+   "id": "r3",
+   "rule": "All-trail commission; no upfront commission; commission paid from the scheme and not from fund-house books, with one exception for a first-time investor's SIP.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/137 para A; now master circular paras 11.3.3, 11.5.1",
+   "effective": "2018-10-22",
+   "source": "s6",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r4",
+   "rule": "SIP exception for first-time investors: up to 1% a year in advance for at most three years, SIP up to ₹3,000 a month per scheme.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/42 para B; now master circular paras 11.5.2-11.5.3",
+   "effective": "2019-04-15",
+   "source": "s7"
+  },
+  {
+   "id": "r5",
+   "rule": "Base expense ratio caps; total expense ratio is base plus brokerage, transaction cost and levies.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, Regs 66-67",
+   "effective": "2026-04-01",
+   "source": "s13"
+  },
+  {
+   "id": "r6",
+   "rule": "Brokerage limit of 0.06% (cash) and 0.02% (derivatives) of trade value.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, Reg 66(9)",
+   "effective": "2026-04-01",
+   "source": "s13"
+  },
+  {
+   "id": "r7",
+   "rule": "Cost heads in the direct plan cannot exceed those in the regular plan.",
+   "instrument": "Master circular para 11.3.5 (first in circular 2018/137)",
+   "effective": "2018-10-22",
+   "source": "s14",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r8",
+   "rule": "Additional commission for new individual investors from beyond the top 30 cities and new women investors: 1%, up to ₹2,000, from the investor-education money.",
+   "instrument": "SEBI circulars of 27 Nov 2025 and 7 Jan 2026; now master circular para 11.6",
+   "effective": "2026-03-01",
+   "source": "s11"
+  },
+  {
+   "id": "r9",
+   "rule": "No transaction charge payable to distributors.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/115",
+   "effective": "2025-08-08",
+   "source": "s12",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r10",
+   "rule": "No exit load on a switch between the regular and direct plans of the same scheme.",
+   "instrument": "Master circular para 11.7.3",
+   "effective": "2026-03-20",
+   "source": "s14",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r11",
+   "rule": "Commission shown to each investor in the half-yearly consolidated account statement.",
+   "instrument": "Master circular para 15.7.4; MF Regulations 2026, Reg 34",
+   "effective": "2026-03-20",
+   "source": "s14",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r12",
+   "rule": "Distributor must disclose commissions on competing schemes.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.4/168230/09 of 30 June 2009, para 4(d); now master circular para 11.5.6",
+   "effective": "2009-08-01",
+   "source": "s50"
+  },
+  {
+   "id": "r13",
+   "rule": "Execution only platforms: direct plans only, registration needed, investors kept apart from the distribution business.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86; now master circular chapter 19",
+   "effective": "2023-09-01",
+   "source": "s23"
+  },
+  {
+   "id": "r14",
+   "rule": "Client-level separation of advice and distribution; an individual adviser cannot distribute. Advisers serving only institutional and accredited investors may be outside it with a signed waiver (master circular for advisers, 6 Feb 2026, Chapter I, item (j)).",
+   "instrument": "SEBI (Investment Advisers) Regulations, 2013, Regs 22 and 22A (substituted/inserted 2020)",
+   "effective": "2020-09-30",
+   "source": "s24"
+  },
+  {
+   "id": "r15",
+   "rule": "AMFI-registered distributor exempt from adviser registration for advice incidental to distribution.",
+   "instrument": "SEBI (Investment Advisers) Regulations, 2013, Reg 4(d)",
+   "effective": "2025-11-25",
+   "source": "s24",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r16",
+   "rule": "Adviser fee caps: 2.5% of assets under advice, or ₹1,51,000 fixed, a year per family.",
+   "instrument": "Master Circular for Investment Advisers, 6 Feb 2026, Chapter I",
+   "effective": "2026-02-06",
+   "source": "s25",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r17",
+   "rule": "Tax on equity-oriented fund units where securities transaction tax is paid on the sale: 20% short-term; 12.5% long-term above ₹1,25,000.",
+   "instrument": "Income-tax Act, 2025, ss 196 and 198 (read in the Bill as passed by both Houses)",
+   "effective": "2026-04-01",
+   "source": "s44"
+  },
+  {
+   "id": "r18",
+   "rule": "Units of debt-heavy funds bought on or after 1 April 2023: gain always short-term.",
+   "instrument": "Income-tax Act, 2025, s 76 (read in the Bill as passed by both Houses)",
+   "effective": "2026-04-01",
+   "source": "s44"
+  },
+  {
+   "id": "r19",
+   "rule": "Stamp duty of 0.005% on purchase of units, including switch-in.",
+   "instrument": "Indian Stamp Act as amended by the Finance Act, 2019 (as described in offer documents)",
+   "effective": "2020-07-01",
+   "source": "s43"
+  },
+  {
+   "id": "r20",
+   "rule": "Portfolio managers use mutual funds only through direct plans and charge no distribution-related fee.",
+   "instrument": "SEBI (Portfolio Managers) Regulations, 2020, Reg 24(5)-(6)",
+   "effective": "2020-01-16",
+   "source": "s58"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Portfolio managers' route for mutual funds (PRIM): portfolios built only from direct plans, ETFs, index funds and specialised investment funds, with a ₹25 lakh minimum and ₹2 crore net worth.",
+   "stage": "Approved by SEBI's board on 24 September 2026; gazetted 8 October 2026; not yet in force. SEBI still to specify fees and client segregation",
+   "announced": "2026-10-08",
+   "expected": "2027-04-01",
+   "source": "s17"
+  },
+  {
+   "id": "a3",
+   "change": "Letting fund houses pay distributors' commission in mutual fund units instead of cash.",
+   "stage": "Consultation paper with draft circular; comments closed 10 June 2026; no final circular found up to 24 December 2026",
+   "announced": "2026-05-20",
+   "expected": null,
+   "source": "s18"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How do the direct and the regular plan of one mutual fund scheme differ?",
+   "bank_ids": [
+    "MFD-02"
+   ]
+  },
+  {
+   "q": "How are existing units switched from a regular plan to a direct plan, and is the switch taxed?",
+   "bank_ids": [
+    "MFD-24"
+   ]
+  },
+  {
+   "q": "How big is the yearly cost gap between the two plans, by type of scheme?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does a yearly gap of 1.20 percentage points add up over 10 and 20 years?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can one firm advise a client and also earn commission from that client's funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Where does an investor see what the distributor was paid?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which plan is allotted if the application form does not name one?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/mutual-fund-score",
+   "/learn/economy/mutual-fund-categories",
+   "/learn/sectors/financial-services/capital-markets/financial-products-distributor",
+   "/learn/economy/private-fund-fees-hurdle-and-carried-interest",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A direct plan is the plan of a mutual fund scheme for money that does not come through a distributor"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 2: the gap reaches the NAV"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By who carries the cost"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "The formula is amount × (1 + rate) raised to the number of years"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "CIR/IMD/DF/21/2012 of 13 September 2012"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "were gazetted on 8 October 2026 and take effect on 1 April 2027"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Capital gains tax: consistently described, but not by the tax department."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The Retail Distribution Review ended commission"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "SEBI's order on a bank distributor (28 July 2014)"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The plan decides a cost that can be known in advance"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "The switch has a price."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The daily expense-ratio file."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "carries the expense data scheme by scheme"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's expense-ratio file and recompute the medians each quarter; re-read AMFI's yearly commission list, Factbook and trends report when published; re-read SEBI circulars, board releases and the portfolio managers' follow-up each quarter; re-read the tax sections after each Union Budget.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "AMFI daily total expense ratio file",
+   "AMFI commission list for 2025-26",
+   "SEBI conditions for PRIM (in force 1 April 2027)",
+   "SEBI final circular on commission in units",
+   "SEBI Master Circular for Mutual Funds",
+   "Union Budget 2027 capital gains proposals"
+  ]
+ },
+ "glossary": {
+  "Direct plan": "The plan of a mutual fund scheme for money that does not come through a distributor; it pays no commission and has its own NAV.",
+  "Regular plan": "The plan of the same scheme for money that comes through a distributor; its expenses include the distributor's commission.",
+  "Trail commission": "A yearly percentage of the assets that remain invested, paid to the distributor for as long as they stay.",
+  "Upfront commission": "A lump paid to a distributor at the time of sale; barred in Indian mutual funds since 22 October 2018, except as advance trail on a first-time investor's small SIP.",
+  "Mutual fund distributor (MFD)": "A person or firm registered with AMFI to sell and service fund units for commission.",
+  "ARN": "AMFI Registration Number, the code that identifies a distributor on an application.",
+  "EUIN": "Employee Unique Identification Number, the code of the individual who dealt with the investor.",
+  "Execution-only platform": "A digital platform that carries out direct-plan transactions and gives no advice.",
+  "Intra-scheme switch": "A move between plans or options of the same scheme, done as a redemption and a purchase at the NAVs of the day.",
+  "Churning": "Repeated selling and buying of schemes in a client's portfolio, which could earn fresh commission each time.",
+  "Client-level segregation": "The rule that one client of a firm is either an advisory client or a distribution client, except where an adviser serves only institutional clients and accredited investors who sign a waiver.",
+  "PRIM": "Portfolio Management Service Route for Investment in Mutual Fund units, a direct-plan-only portfolio service that takes effect on 1 April 2027."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 57,
+  "calcs_recomputed": 91,
+  "findings": 12,
+  "fixed": 12,
+  "notes": 14,
+  "notes_open": [
+   "Some linked Knowledge Centre pages are not published yet."
+  ]
+ }
+}
