@@ -357,6 +357,31 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     return bare
 
 
+_LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
+
+
+def drop_asked(question: str, text: str) -> str:
+    """The reply without the bold FAQ question a Learn line is led by when it is the member's own question (learn.search.is_asked): the member
+    just asked it, so it only repeats. It stays when the reply would not read as on the question without it (ontopic.on_topic on the visible
+    text, against the member's own question: B7 and the coordinator, 24 Dec 2026, never a hidden heading), and a FAQ question that is not the
+    member's always stays (the line needs it). Pure: tested."""
+    from ..learn.search import is_asked
+    from .ontopic import ON_TOPIC, on_topic
+    dropped = _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), text or "")
+    if dropped == text:
+        return text
+    return dropped if on_topic(question, dropped) >= ON_TOPIC else text
+
+
+def _drop_in_parts(question: str, parts: Any) -> Any:
+    """The shaped parts with the same questions dropped as the reply (once the reply was found on topic without them)."""
+    from ..learn.search import is_asked
+    cut = lambda x: _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), x) if isinstance(x, str) else x   # noqa: E731
+    if not isinstance(parts, dict):
+        return parts
+    return {k: ([cut(y) for y in v] if isinstance(v, list) else cut(v)) for k, v in parts.items()}
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
@@ -3553,6 +3578,12 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                     if reshaped:
                         shaped = reshaped
                         text = "\n".join(head + shaped["lines"]).strip()
+                if explain.on():          # judged as written; shown without a FAQ question that only repeats the member's (OWN-AI, 24 Dec 2026)
+                    shown = drop_asked(question, text)
+                    if shown != text:
+                        text = shown
+                        if shaped:
+                            shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
