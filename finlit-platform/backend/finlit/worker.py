@@ -1188,39 +1188,10 @@ async def score_all(client: FinEdgeClient, store: Store, limit: int = 1500, days
 
 
 async def results_candidates(store: Store, today: Optional[date] = None, max_age_days: int = 4, with_dates: bool = False) -> List:
-    """Companies that have declared quarterly results (a filing, or a board-meeting date that has passed) within the last `max_age_days`
-    and whose stored report is still on an older quarter: biggest first. Only companies the site keeps in full (the top INGEST_LIMIT
-    set, or any with a stored report) are returned. With `with_dates`, (symbol, declaration date) pairs."""
+    """Companies that have declared quarterly results within the last `max_age_days` and whose stored report is still on an older quarter (the
+    results job's own work). The rule lives in results.candidates (24 Dec 2026), so the supervisor's work probe reads exactly the same rule."""
     from . import results
-    today = today or results.today_ist()
-    decls = await results.get_declarations(store, force=True)
-    recent: Dict[str, date] = {}
-    for qk, by_sym in decls.items():
-        for sym, d in by_sym.items():
-            if d.date <= today and (today - d.date).days <= max_age_days:
-                recent[sym] = max(d.date, recent.get(sym, d.date))
-    if not recent:
-        return []
-    async with store.pool.acquire() as conn:
-        rows = await conn.fetch(
-            f"WITH ranked AS ({store.RANKED}) "  # nosec B608 - fixed SQL
-            "SELECT x.symbol, r.rn, (SELECT s.metrics->>'q_period_end' FROM scores s WHERE s.symbol = x.symbol AND s.model = 'v1' ORDER BY (s.statement = 'consolidated') DESC, s.updated_at DESC LIMIT 1) AS qpe, "
-            "EXISTS (SELECT 1 FROM snapshots n WHERE n.symbol = x.symbol) AS held "
-            "FROM unnest($1::text[]) AS x(symbol) LEFT JOIN ranked r ON r.symbol = x.symbol", sorted(recent))
-    out = []
-    for r in rows:
-        d = recent[r["symbol"]]
-        e = results.quarter_end_before(d)
-        try:
-            have = results.ymd_to_date(float(r["qpe"])) if r["qpe"] else None
-        except ValueError:
-            have = None
-        if have is not None and have >= e - timedelta(days=10):
-            continue                                  # the stored report already holds this quarter
-        rn = int(r["rn"]) if r["rn"] is not None else 10 ** 9
-        if r["held"] or rn <= (int(os.getenv("INGEST_LIMIT") or 0) or 100000):
-            out.append((rn, r["symbol"]))
-    return [(sym, recent[sym]) if with_dates else sym for _, sym in sorted(out)]
+    return await results.candidates(store, today=today, max_age_days=max_age_days, with_dates=with_dates, refresh=True)
 
 
 RESULTS_BATCH = 3            # companies rebuilt at a time (the time budget, the stop request and the progress note are looked at between batches)
