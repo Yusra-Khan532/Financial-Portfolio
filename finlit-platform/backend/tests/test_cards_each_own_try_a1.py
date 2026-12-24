@@ -68,12 +68,13 @@ async def test_one_card_failing_never_sinks_the_cards_after_it(chain, caplog):
                       "ask cards: the live card failed (RuntimeError); the next card is tried"]
 
 
-async def test_a_slow_card_is_logged_with_its_time(chain, caplog, monkeypatch):
-    clock = iter([100.0, 101.6] + [102.0] * 50)
-    monkeypatch.setattr(cards.time, "monotonic", lambda: next(clock))
+async def test_a_slow_card_is_logged_with_its_time(chain, caplog):
+    async def slow_versus(gw, question):
+        await asyncio.sleep(1.1)
+    chain.setattr(cards, "versus_card", slow_versus)
     with caplog.at_level(logging.INFO, logger="finlit.ask.cards"):
         await cards.card_for(_Store(), object(), Q2, ["free"])
-    assert "ask cards: the calc card took 1.6 s" in [r.getMessage() for r in caplog.records]
+    assert any(r.getMessage().startswith("ask cards: the versus card took 1.") for r in caplog.records)
 
 
 async def test_a_timeout_still_ends_the_lookup(chain):
@@ -133,16 +134,46 @@ def test_the_runs_names(q, want):
     assert C.find(q, NAMES, SYMBOLS, limit=2) == want
 
 
-async def test_a_stalled_card_gives_way_to_the_next_inside_the_lookup_limit(chain, caplog, monkeypatch):
-    monkeypatch.setattr(cards, "CARD_SECONDS", 0.05)
+def _scaled(monkeypatch):
+    """The lookup's time scaled down tenfold (6 s -> 0.6 s, 1.5 s kept for the explainer -> 0.15 s, at most 4 s a card -> 0.4 s)."""
+    monkeypatch.setattr(cards, "LOOKUP_SECONDS", 0.6)
+    monkeypatch.setattr(cards, "EXPLAINER_SECONDS", 0.15)
+    monkeypatch.setattr(cards, "CARD_MAX_SECONDS", 0.4)
+
+
+async def test_a_card_that_takes_3_s_and_answers_is_still_served(chain, monkeypatch):
+    _scaled(monkeypatch)
+    async def slow_results(gw, store, question, page_symbol):
+        await asyncio.sleep(0.3)                                        # 3 s in life: a card reading several routes on a busy server
+        return CARD
+    chain.setattr(cards, "results_card", slow_results)
+    assert await asyncio.wait_for(cards.card_for(_Store(), object(), Q2, ["free"]), 0.6) is CARD
+
+
+async def test_a_stalled_card_leaves_the_explainer_its_time(chain, caplog, monkeypatch):
+    _scaled(monkeypatch)
     async def stalled(gw, question):
         await asyncio.sleep(5)
     chain.setattr(cards, "holders_card", stalled)
+    chain.setattr(cards, "results_card", _none)
+    chain.setattr(cards, "value_card", _none)
+
+    class Pool:
+        def acquire(self):
+            raise OSError("the pool, not reached in this test")
+
+    class Store(_Store):
+        pool = Pool()
+    from finlit.ask import companyexplain
+    async def explainer(gw, store, question, page_symbol):
+        await asyncio.sleep(0.1)                                        # 1 s in life, inside the 1.5 s kept back for it
+        return dict(CARD, kind="company")
+    monkeypatch.setattr(companyexplain, "company_card", explainer)
     with caplog.at_level(logging.WARNING, logger="finlit.ask.cards"):
-        got = await asyncio.wait_for(cards.card_for(_Store(), object(), Q2, ["free"]), 1.0)
-    assert got is CARD                                                  # the results card still answers, well inside the lookup's limit
-    assert "ask cards: the holders card took longer than 0.05 s; the next card is tried" in [r.getMessage() for r in caplog.records]
+        got = await asyncio.wait_for(cards.card_for(Store(), object(), Q2, ["free"]), 0.6)
+    assert got["kind"] == "company"
+    assert any(r.getMessage().startswith("ask cards: the holders card took longer than its 0.4 s") for r in caplog.records)
 
 
 def test_the_lookup_limit_is_shared_out():
-    assert cards.CARD_SECONDS * 2 < cards.LOOKUP_SECONDS               # one stalled card leaves time for the cards after it
+    assert cards.CARD_MAX_SECONDS + cards.EXPLAINER_SECONDS < cards.LOOKUP_SECONDS   # a stalled card still leaves the explainer its time
