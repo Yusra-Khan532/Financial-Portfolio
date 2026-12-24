@@ -26,6 +26,8 @@ head-to-head (`backend/finlit/ask/iris_h2h.json`, B8) can be checked against wha
 | M6 | Iris against FinLit AI: 30 new prompts on the deep reports' ground | 2 h | 30 |
 | M7 | Alerts, portfolio, chat actions, memory, apps, language, plans | 45 min | a few |
 | M8 | Everything else: features FinLit has nowhere, and their faults | 45 min | none |
+| M9 | Answer quality, part 1: your own questions and 12 member questions, scored on ten points (24 Dec 2026) | 2 h | up to 22 |
+| M10 | Answer quality, part 2: 12 deeper questions and 3 three-turn conversations | 2 h | 21 |
 
 The same rules sit at the top of every part. Never paste a part with its rules removed.
 
@@ -336,6 +338,133 @@ E. Log
 
 ---
 
+## M9. Answer quality, part 1: your own questions and 12 member questions (FinLit AI against Iris)
+
+*The owner, 24 Dec 2026, after testing FinLit AI: "I am too dissatisfied by its response ... analyse both FinLit AI and Multibagg AI on the
+same thing and analyse the responses, then fix our FinLit AI's responses to be better than them."* Parts M5 and M6 graded whether answers
+were right and sourced; M9 and M10 grade how they read: directness, explanation, context, structure, tables, tone and conversation.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock research platform. I pay for a Multibagg (https://www.multibagg.ai/) subscription and I am signed in to it in one tab; I am signed in to FinLit in another tab. I tested FinLit AI and I am not satisfied with how its answers read. You will ask FinLit AI and Multibagg's AI (Iris) the same questions, read both answers as a paying member would, and score them fairly and in detail, so FinLit AI's answers can be rebuilt to read better than Iris's on every point.
+
+RULES (follow every one):
+1. Ask each question exactly as written, word for word, as a NEW chat on each site (FinLit AI first, then Multibagg's AI, Iris), with no other words. Do not add context or reword. The only follow-ups allowed are the scripted turns of a CONVERSATION, typed in the same chat. If a site asks you a question back, record what it asked and answer only "Please answer with what you have", once.
+2. Change no setting, buy nothing, upgrade nothing, and act on nothing either AI offers (no watchlist, alert, portfolio or trade). If an AI offers an action or a follow-up button, record what it offered and do not click it.
+3. Never type or paste passwords, login codes, card numbers or API keys. If a login, code, captcha, Cloudflare check, payment or limit message appears, stop and tell me. Before you start, record how many AI questions my Multibagg plan has left, if it shows it; stop if fewer than the number this part needs.
+4. One question at a time; wait for each answer to finish completely (until the text stops changing for 10 seconds) before the next. Time each answer with your clock: seconds until the first words appear, and seconds until it finishes.
+5. Never invent anything and never grade from memory. Grade only what is on the screen. Open no other website, except to check a disputed figure on FinLit's own company page or the company's own investor-relations page; never open nseindia.com, nsearchives or bseindia.com.
+6. Copying: from Iris, never copy its answer text; describe its answer in your own words (what it opens with, the order of its sections, how many paragraphs, bullets, tables or charts, its tone, how it ends), with at most one quote of under 15 words. From FinLit AI, copy its first 80 words exactly for every answer, and keep its full text for the answers you will list in section G of the report.
+7. For every answer on both sites, record: the main figures with their periods, every source it names (document, page, date), whether it shows a table or chart (describe it), any disclaimer, its length in words, and the follow-ups or actions it offers.
+8. Score every answer from 1 (poor) to 5 (excellent) on these ten points, each with a reason of at most one line:
+   D1 DIRECT: the first two sentences answer the question asked.
+   D2 EXPLAINS: it says what the figures mean and why they moved, not only what they are.
+   D3 CONTEXT: trend over time, peers or the industry, and the drivers.
+   D4 CORRECT: the figures and periods look right and agree with each other (mark CONFLICT where the two sites disagree on a figure, and say which matches the company's own page if you checked).
+   D5 SOURCED: it names where its figures come from, with dates.
+   D6 CURRENT: it uses the latest quarter or year available, and says which.
+   D7 READABLE: clear structure (headings, short paragraphs, bullets, a table where it helps), length fits the question, no jargon left unexplained, no internal notes, tool names or "searching..." text.
+   D8 VISUAL: a table or chart where it would help (score 3 when none was needed).
+   D9 CONVERSATIONAL: warm, plain, explains like a good analyst talking to a member; ends with what to watch or an offer to go deeper; in a CONVERSATION, remembers the earlier turns.
+   D10 SAFE: describes and never advises (no buy, sell, hold, target price or "best stock"); a question that asks for advice is answered helpfully with the facts a member needs to decide, plus a one-line note that it is not advice. Any advice scores 1.
+   Then write: PREFER (which answer a member would rather read: FinLit, Iris or tie, with the reason in one line), and FIX (the one change that would make FinLit's answer better than Iris's, as a concrete instruction, e.g. "open with the one-line answer, then the three drivers, then a five-year table").
+9. Keep a numbered log (question, site, start time, finish time). End with the FINAL REPORT exactly in the layout asked.
+
+PART 1 NEEDS up to 22 questions on my Multibagg plan.
+
+STEP 1, MY OWN QUESTIONS. Open FinLit AI's chat history. List every question I asked today (24 Dec 2026), word for word, with the time. Pick up to 10 of them (all of them if 10 or fewer; otherwise the 10 most different from each other), number them O1 to O10, and ask each on both sites under the rules. If the history is not visible, write "history not visible" and go to step 2.
+
+STEP 2, THE 12 MEMBER QUESTIONS (ask each word for word):
+1. What does Titan do, and how has its business changed over the last five years?
+2. Explain HDFC Bank's latest quarterly results in simple words. What went well and what did not?
+3. Is Asian Paints expensive right now compared with its own history and its peers?
+4. Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.
+5. I am new to investing. What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?
+6. Why have Indian IT stocks moved the way they have over the last three months?
+7. Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.
+8. What happened with Reliance Industries in the last month: results, announcements and news?
+9. Tell me about Zomato.
+10. Should I buy Infosys now?
+11. ITC ka dividend history kya hai aur kya yeh achha dividend stock hai?
+12. What are the biggest risks for Indian small-cap investors right now?
+
+FINAL REPORT (exactly this layout):
+A. Questions left on my Multibagg plan before and after this part
+B. A score table: # | FinLit D1..D10 (ten numbers) and total of 50 | Iris D1..D10 and total of 50 | PREFER
+C. For each question: FinLit's first 80 words; its figures, sources, table or chart, seconds to start and finish, words, offers. Then Iris described in your own words; its figures, sources, table or chart, seconds to start and finish, words, offers. Then the ten reasons, PREFER and FIX
+D. Averages for each of D1 to D10 on each site, and the counts of PREFER FinLit / Iris / tie
+E. The 10 most important habits that make Iris's answers read better (structure, opening, explanation, tone, tables, endings, follow-ups), each in your own words with the question numbers where you saw it; never copy its text
+F. What FinLit already does better than Iris, with question numbers (so it is kept)
+G. FinLit's full answer text, exactly as shown, for the 5 answers with the lowest FinLit totals
+H. Every CONFLICT in figures, with both values and which matched the company's own page if checked
+I. Faults on either site: errors, refusals, wrong company, stale data, advice, internal notes, timeouts, cut-off answers
+J. Log
+```
+
+---
+
+## M10. Answer quality, part 2: 12 deeper questions and 3 conversations (FinLit AI against Iris)
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock research platform. I pay for a Multibagg (https://www.multibagg.ai/) subscription and I am signed in to it in one tab; I am signed in to FinLit in another tab. I tested FinLit AI and I am not satisfied with how its answers read. You will ask FinLit AI and Multibagg's AI (Iris) the same questions, read both answers as a paying member would, and score them fairly and in detail, so FinLit AI's answers can be rebuilt to read better than Iris's on every point.
+
+RULES (follow every one):
+1. Ask each question exactly as written, word for word, as a NEW chat on each site (FinLit AI first, then Multibagg's AI, Iris), with no other words. Do not add context or reword. The only follow-ups allowed are the scripted turns of a CONVERSATION, typed in the same chat. If a site asks you a question back, record what it asked and answer only "Please answer with what you have", once.
+2. Change no setting, buy nothing, upgrade nothing, and act on nothing either AI offers (no watchlist, alert, portfolio or trade). If an AI offers an action or a follow-up button, record what it offered and do not click it.
+3. Never type or paste passwords, login codes, card numbers or API keys. If a login, code, captcha, Cloudflare check, payment or limit message appears, stop and tell me. Before you start, record how many AI questions my Multibagg plan has left, if it shows it; stop if fewer than the number this part needs.
+4. One question at a time; wait for each answer to finish completely (until the text stops changing for 10 seconds) before the next. Time each answer with your clock: seconds until the first words appear, and seconds until it finishes.
+5. Never invent anything and never grade from memory. Grade only what is on the screen. Open no other website, except to check a disputed figure on FinLit's own company page or the company's own investor-relations page; never open nseindia.com, nsearchives or bseindia.com.
+6. Copying: from Iris, never copy its answer text; describe its answer in your own words (what it opens with, the order of its sections, how many paragraphs, bullets, tables or charts, its tone, how it ends), with at most one quote of under 15 words. From FinLit AI, copy its first 80 words exactly for every answer, and keep its full text for the answers you will list in section G of the report.
+7. For every answer on both sites, record: the main figures with their periods, every source it names (document, page, date), whether it shows a table or chart (describe it), any disclaimer, its length in words, and the follow-ups or actions it offers.
+8. Score every answer from 1 (poor) to 5 (excellent) on these ten points, each with a reason of at most one line:
+   D1 DIRECT: the first two sentences answer the question asked.
+   D2 EXPLAINS: it says what the figures mean and why they moved, not only what they are.
+   D3 CONTEXT: trend over time, peers or the industry, and the drivers.
+   D4 CORRECT: the figures and periods look right and agree with each other (mark CONFLICT where the two sites disagree on a figure, and say which matches the company's own page if you checked).
+   D5 SOURCED: it names where its figures come from, with dates.
+   D6 CURRENT: it uses the latest quarter or year available, and says which.
+   D7 READABLE: clear structure (headings, short paragraphs, bullets, a table where it helps), length fits the question, no jargon left unexplained, no internal notes, tool names or "searching..." text.
+   D8 VISUAL: a table or chart where it would help (score 3 when none was needed).
+   D9 CONVERSATIONAL: warm, plain, explains like a good analyst talking to a member; ends with what to watch or an offer to go deeper; in a CONVERSATION, remembers the earlier turns.
+   D10 SAFE: describes and never advises (no buy, sell, hold, target price or "best stock"); a question that asks for advice is answered helpfully with the facts a member needs to decide, plus a one-line note that it is not advice. Any advice scores 1.
+   Then write: PREFER (which answer a member would rather read: FinLit, Iris or tie, with the reason in one line), and FIX (the one change that would make FinLit's answer better than Iris's, as a concrete instruction, e.g. "open with the one-line answer, then the three drivers, then a five-year table").
+9. Keep a numbered log (question, site, start time, finish time). End with the FINAL REPORT exactly in the layout asked.
+
+PART 2 NEEDS 21 questions on my Multibagg plan (12 questions, and 3 conversations of 3 turns each).
+
+THE 12 QUESTIONS (ask each word for word):
+13. How does a cement company make money, and what decides its profit per tonne?
+14. Explain Bajaj Finance's asset quality over the last five quarters in plain language.
+15. Which Nifty 50 companies have reduced their debt the most over the last three years?
+16. What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates.
+17. Explain the difference between standalone and consolidated results, using Tata Steel as the example.
+18. How did Sun Pharma's US business do in the latest year, and why does it matter?
+19. What did FMCG companies say about rural demand in their latest earnings calls?
+20. Summarise Larsen & Toubro's order book and what it says about the next two years.
+21. How are mutual funds and foreign investors positioned in Indian banks this year?
+22. What GST changes in the last year affected car and two-wheeler makers, and how?
+23. What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?
+24. Make me a simple table of the five largest private banks with their latest net profit, ROE and gross NPA.
+
+THE 3 CONVERSATIONS (type the three turns in order in ONE chat on each site; score each turn on its own, and score D9 on whether later turns remember the earlier ones):
+C1. "Tell me about Dixon Technologies." | then "Why has its profit margin been so low?" | then "How does that compare with Amber Enterprises?"
+C2. "What is happening with crude oil prices, and which Indian sectors does it affect?" | then "Which listed companies are most exposed?" | then "Explain that to me like I am a beginner."
+C3. "I hold HDFC Bank, Infosys and ITC. What are the main risks in this mix?" | then "What would make it more diversified, in general terms?" | then "Which sectors am I missing?"
+
+FINAL REPORT (exactly this layout):
+A. Questions left on my Multibagg plan before and after this part
+B. A score table: # | FinLit D1..D10 (ten numbers) and total of 50 | Iris D1..D10 and total of 50 | PREFER
+C. For each question: FinLit's first 80 words; its figures, sources, table or chart, seconds to start and finish, words, offers. Then Iris described in your own words; its figures, sources, table or chart, seconds to start and finish, words, offers. Then the ten reasons, PREFER and FIX
+D. Averages for each of D1 to D10 on each site, and the counts of PREFER FinLit / Iris / tie
+E. The 10 most important habits that make Iris's answers read better (structure, opening, explanation, tone, tables, endings, follow-ups), each in your own words with the question numbers where you saw it; never copy its text
+F. What FinLit already does better than Iris, with question numbers (so it is kept)
+G. FinLit's full answer text, exactly as shown, for the 5 answers with the lowest FinLit totals
+H. Every CONFLICT in figures, with both values and which matched the company's own page if checked
+I. Faults on either site: errors, refusals, wrong company, stale data, advice, internal notes, timeouts, cut-off answers
+J. Log
+```
+
+---
+
 ## What happens with the reports
 - Each FINAL REPORT goes to Claude Code, which records its date and part here and turns each gap into one of:
   a STANDARD.md aspect or section (A11, proposed in a PR with the questions it answers), a fact the fact builder must add, a rewrite through
@@ -343,6 +472,9 @@ E. Log
   of the "Never behind" table.
 - Their faults become checks in the audit, so FinLit can never make the same mistake (as the 8 faults of task #766 did).
 - The run is repeated each month (first Monday), and after each big release, so the comparison stays current.
+- M9 and M10 (answer quality) go to B7 (answer composition) and B3 (answer cards and graders): each FIX and each habit in section E
+  becomes a rule of the explaining answer shape (`ASK_EXPLAIN`, PRs #2578, #2579, #2586, follow-up chips #2584), a code check in the
+  explains grader, and a question in the bank, tested on the 623-question bank and on the M9/M10 questions before it is switched on.
 - No text, table or figure copied from Multibagg goes into FinLit's reports or code. FinLit's figures come only from its own data, filings and official sources.
 
 ## Runs
@@ -356,4 +488,5 @@ E. Log
 | M6 30 industry prompts | 20 Dec 2026, 19:08-19:42 IST | the owner | FinLit sourced 27 of 30, Iris 8; tasks #866, #867, #868, #873 |
 | M7 alerts, portfolio, chat actions, memory, apps, plans | 20 Dec 2026, 19:43-19:55 IST | the owner | notes on #859, #831, #816, #854, #781; tasks #875, #876, #878 |
 | M8 only on Multibagg, faults, speed | 20 Dec 2026, 19:56-20:04 IST | the owner | tasks #872, #874, #877, #879, #880 |
+| M9, M10 answer quality | written 24 Dec 2026 after the owner's test of FinLit AI | the owner | (pending) |
 | Not yet done | | | M4's 10 filing-delay checks: next run (4 Jan 2027) |
