@@ -24,6 +24,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B96": {"PRT-07": "Am I over-concentrated if one stock is 30% of my portfolio?", "PRT-08": "How many stocks do I need for diversification?", "PRT-09": "Why do correlations rise in a crisis?", "ETF-02": "How does an ETF keep its price close to its NAV (creation and redemption)?", "ETF-04": "What are leveraged and inverse ETFs, and why do they lose value over time?"},
     "B95": {"EDU-09": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?", "EDU-11": "How does a discounted cash flow model work, step by step?", "EDU-12": "What is WACC, and how do you estimate the cost of equity with CAPM?", "EDU-13": "Why is free cash flow more important than accounting profit for valuation?", "COM-22": "What growth is built into the current share price (a reverse DCF)?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
@@ -131,6 +132,7 @@ NEXT_RELEASE = {
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
     "B95": date(2027, 1, 15),    # FinLit re-reads Hindustan Unilever's closing price and the 10-year G-sec yield monthly
+    "B96": date(2027, 1, 15),    # FinLit re-reads the weekly prices and the ETF NAVs monthly
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -163,7 +165,14 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?": 2,
                 # B95's FAQ answer, its free cash flow FAQ and its formulas first; B88 (XIRR, a dated-cash-flow method) and a report's method
                 # note share "cash flow" and take the next places
-                "How does a discounted cash flow model work, step by step?": 3}
+                "How does a discounted cash flow model work, step by step?": 3,
+                # B96's FAQ answer and its figures first; the portfolio pages (D25 equity, D26 funds, D05 superinvestors) share
+                # "portfolio" and "stock" and take the next places
+                "Am I over-concentrated if one stock is 30% of my portfolio?": 2,
+                # B96's FAQ answer and glance first; D15 (the correlation charts) is on the same subject, and B51 (the 1991 crisis) shares "crisis"
+                "Why do correlations rise in a crisis?": 3,
+                # B96's FAQ answer and sources first; B79 (smart-beta ETFs), B78 (leverage in ROE) and B58's ETF section share "ETFs" and "leverage"
+                "What are leveraged and inverse ETFs, and why do they lose value over time?": 2}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],

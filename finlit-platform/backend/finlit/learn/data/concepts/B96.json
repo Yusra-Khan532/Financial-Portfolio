@@ -1,0 +1,126 @@
+{
+ "doc_id": "B96",
+ "path": "/learn/economy/diversification-and-etfs",
+ "title": "Diversification, correlation and how ETFs track their NAV",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "What a 30% holding, a basket of many stocks and a crisis do to a portfolio's swings, and how ETFs stay near their NAV, on FinLit's own prices.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>weekly closes to 18 Dec 2026; ETF NAVs of 23 Dec 2026</b></span><span>Next release <b>FinLit re-reads the prices monthly</b></span><span>Source: FinLit price and ETF data; SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Diversification": "Spreading money across holdings whose prices do not all move together, so one holding's fall weighs less.",
+  "Correlation": "How closely two prices move together, from −1 (always opposite) to +1 (always together).",
+  "Volatility": "How much a price swings, measured as the standard deviation of its returns, here annualised.",
+  "NAV": "Net asset value: the value of a fund's holdings less its costs, per unit.",
+  "Authorised participant": "A large participant that can create or redeem an ETF's units directly with the fund."
+ },
+ "questions": [
+  "Am I over-concentrated if one stock is 30% of my portfolio?",
+  "How many stocks do I need for diversification?",
+  "Why do correlations rise in a crisis?",
+  "How does an ETF keep its price close to its NAV (creation and redemption)?",
+  "What are leveraged and inverse ETFs, and why do they lose value over time?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Am I over-concentrated if one stock is 30% of my portfolio?",
+   "a": "No rule fixes a limit for an individual; what a 30% holding does can be measured. On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, a portfolio with one of them at 30% and the other 23 in equal parts took, on average, 38.8% of its weekly swings from that o",
+   "src": "From Diversification and ETFs › Questions people ask · FinLit"
+  },
+  {
+   "q": "How many stocks do I need for diversification?",
+   "a": "There is no fixed number; the gain from each extra stock shrinks. On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, one stock alone moved 27.6% a year on average (annualised volatility of weekly returns); an equal-weight basket of 2 moved 22.4%, 5 moved 18",
+   "src": "From Diversification and ETFs › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why do correlations rise in a crisis?",
+   "a": "In a crisis, one shared cause, such as a recession scare, a liquidity squeeze or forced selling, drives most prices at once and outweighs what is specific to each company; investors cutting risk reduce holdings across the board, and margin calls force sales of whatever can be sold. On weekly closes ",
+   "src": "From Diversification and ETFs › Questions people ask · FinLit"
+  },
+  {
+   "q": "How does an ETF keep its price close to its NAV (creation and redemption)?",
+   "a": "Under the SEBI (Mutual Funds) Regulations, 2026, an exchange traded fund invests in the securities of an index in the same proportion (regulation 2(p)) and its units are listed on a stock exchange (regulation 29(3)). SEBI's FAQs explain that the fund issues units to a few large participants called a",
+   "src": "From Diversification and ETFs › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are leveraged and inverse ETFs, and why do they lose value over time?",
+   "a": "A leveraged ETF aims for a multiple, such as 2×, of an index's return for one period, usually a day; an inverse ETF aims for the opposite (−1×). They reset each period, so over longer spells the result is not the multiple of the index's return: after a 10% rise and then a 10% fall, an index is at 0.",
+   "src": "From Diversification and ETFs › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, one stock swung 27.6% a year on average and all 24 together 16.6%; their average correlation rose to 0.53 in the 2020 crash.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>One stock</small><b>27.6%</b><span>Average annualised volatility</span></div><div class=\"kd-tile\"><small>24 stocks</small><b>16.6%</b><span>Equal-weight basket</span></div><div class=\"kd-tile\"><small>Correlation, crash</small><b>0.53</b><span>14 Feb to 29 May 2020</span></div><div class=\"kd-tile\"><small>Correlation, 2025</small><b>0.27</b><span>Calendar year</span></div><div class=\"kd-tile\"><small>One stock at 30%</small><b>38.8%</b><span>Its average share of the swings</span></div><div class=\"kd-tile\"><small>ETFs within ±0.5%</small><b>283 of 355</b><span>Price against NAV, 23 Dec 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 48
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What the figures show",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Adding stocks lowers a portfolio's swings quickly at first and slowly after; the part that stays is the market's own movement.",
+   "body_html": "<p><span class=\"kd-term\">Diversification</span><button type=\"button\" class=\"kd-i\" data-g=\"Diversification\" aria-label=\"What is Diversification?\">i</button> works because of <span class=\"kd-term\">Correlation</span><button type=\"button\" class=\"kd-i\" data-g=\"Correlation\" aria-label=\"What is Correlation?\">i</button>: shares that do not move together offset each other's swings, measured as <span class=\"kd-term\">Volatility</span><button type=\"button\" class=\"kd-i\" data-g=\"Volatility\" aria-label=\"What is Volatility?\">i</button>. The figures are weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026: Asian Paints, Axis Bank, Bajaj Finance, Bharti Airtel, HCL Technologies, HDFC Bank, Hindustan Unilever, ICICI Bank, Infosys, ITC, Kotak Mahindra Bank, Larsen & Toubro, Maruti Suzuki, Nestlé India, NTPC, ONGC, Power Grid, Reliance Industries, State Bank of India, Sun Pharmaceutical, Tata Steel, TCS, Titan, UltraTech Cement.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Stocks in an equal-weight basket</th><th>Average annualised volatility</th></tr></thead><tbody><tr><td>1</td><td>27.6%</td></tr><tr><td>2</td><td>22.4%</td></tr><tr><td>5</td><td>18.9%</td></tr><tr><td>10</td><td>17.4%</td></tr><tr><td>20</td><td>16.8%</td></tr><tr><td>24</td><td>16.6%</td></tr></tbody></table></div><p>An ETF's price stays near its <span class=\"kd-term\">NAV</span><button type=\"button\" class=\"kd-i\" data-g=\"NAV\" aria-label=\"What is NAV?\">i</button> because an <span class=\"kd-term\">Authorised participant</span><button type=\"button\" class=\"kd-i\" data-g=\"Authorised participant\" aria-label=\"What is Authorised participant?\">i</button> can create or redeem units with the fund. These are past figures, not a guide to future ones, and none of them is advice on what to own.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 151
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on spreading risk and on how ETFs track.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Am I over-concentrated if one stock is 30% of my portfolio?</summary><div><p>No rule fixes a limit for an individual; what a 30% holding does can be measured. On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, a portfolio with one of them at 30% and the other 23 in equal parts took, on average, 38.8% of its weekly swings from that one stock (28.8% to 48.6%, depending on the stock), against 4.2% for an equal 1/24 share. In a fall the arithmetic is direct: from its highest weekly close before 21 Feb 2020 to 27 Mar 2020, Axis Bank fell 51.9%, so a 30% holding of it alone took 15.6 percentage points off the portfolio; the 24 stocks fell 29.8% on average. FinLit does not say what share is too large: that depends on a person's own circumstances, which a SEBI-registered investment adviser can assess.</p></div></details><details class=\"kd-dd\"><summary>How many stocks do I need for diversification?</summary><div><p>There is no fixed number; the gain from each extra stock shrinks. On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, one stock alone moved 27.6% a year on average (annualised volatility of weekly returns); an equal-weight basket of 2 moved 22.4%, 5 moved 18.9%, 10 moved 17.4%, 20 moved 16.8%, and all 24 moved 16.6%. Most of the reduction came with the first ten. What stays is market risk, shared by all the stocks, since they moved together: their average pairwise correlation over the period was 0.32. Stocks from different industries, or other assets, reduce it further; more stocks from the same industry reduce it less.</p></div></details><details class=\"kd-dd\"><summary>Why do correlations rise in a crisis?</summary><div><p>In a crisis, one shared cause, such as a recession scare, a liquidity squeeze or forced selling, drives most prices at once and outweighs what is specific to each company; investors cutting risk reduce holdings across the board, and margin calls force sales of whatever can be sold. On weekly closes of 24 large NSE companies in FinLit's price data, 3 Jan 2020 to 18 Dec 2026, the average pairwise correlation of weekly returns was 0.53 over the 16 weeks from 14 Feb to 29 May 2020, against 0.20 in 2023, 0.25 in 2024 and 0.27 in 2025. So a basket spread across many shares falls further in a crisis than its calm-year correlations suggest; holdings whose prices are driven by different causes, such as government bonds or gold, have at times moved differently in such periods.</p></div></details><details class=\"kd-dd\"><summary>How does an ETF keep its price close to its NAV (creation and redemption)?</summary><div><p>Under the SEBI (Mutual Funds) Regulations, 2026, an exchange traded fund invests in the securities of an index in the same proportion (regulation 2(p)) and its units are listed on a stock exchange (regulation 29(3)). SEBI's FAQs explain that the fund issues units to a few large participants called authorised participants (APs), who quote prices on the exchange. When the price runs above the value of the holdings (the NAV), an AP can deliver the index shares to the fund for new units and offer them on the exchange, which pulls the price down; when it runs below, an AP can gather units on the exchange and redeem them with the fund for the shares, which pulls it up. On 23 Dec 2026, of the 355 ETFs with Indian holdings that FinLit shows with a price and NAV of that day, the median gap was −0.27%, 283 were within ±0.5% and 347 within ±1%; Nippon India ETF Nifty 50 BeES (NIFTYBEES) closed at ₹290.38 against a NAV of ₹291.3309 (−0.33%). Gaps are wider where creation is harder or the NAV is older: for 4 of FinLit's 6 international ETFs the latest NAV was a day older than the price, and Nippon India ETF Hang Seng BeES (HNGSNGBEES) closed 6.16% above its NAV.</p></div></details><details class=\"kd-dd\"><summary>What are leveraged and inverse ETFs, and why do they lose value over time?</summary><div><p>A leveraged ETF aims for a multiple, such as 2×, of an index's return for one period, usually a day; an inverse ETF aims for the opposite (−1×). They reset each period, so over longer spells the result is not the multiple of the index's return: after a 10% rise and then a 10% fall, an index is at 0.99 of where it began, a 2× fund at 1.2 × 0.8 = 0.96 and a −1× fund at 0.9 × 1.1 = 0.99. The more prices swing, the larger this drift. On FinLit's prices, an equal-weight basket of 24 large NSE companies ended the 26 weeks to 27 May 2022 0.31% lower; reset each week, 2× of it ended 1.98% lower and −1× ended 1.07% lower, both losing although the basket barely moved. Funds that reset daily drift more in swinging markets. FinLit's list of 369 ETFs listed in India, on 23 Dec 2026, holds none that is leveraged or inverse. With leverage, losses can be larger than the index's fall.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 835
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "FinLit's price data to 18 Dec 2026 and ETF data of 23 Dec 2026, read 24 Dec 2026; SEBI's rules and investor FAQs.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: weekly closing prices, adjusted for splits and bonuses, of 24 large NSE companies from NSE, 3 Jan 2020 to 18 Dec 2026, read 24 Dec 2026</li><li>FinLit: price, NAV and premium or discount of the 369 ETFs it lists, 23 Dec 2026, read 24 Dec 2026</li><li>SEBI: SEBI (Mutual Funds) Regulations, 2026, as amended up to 7 Jul 2026, regulation 2(p) (exchange traded fund) and regulation 29(3) (listing), sebi.gov.in</li><li>SEBI: FAQs for mutual fund investors, updated as on 31 Aug 2024 (exchange traded funds and authorised participants), sebi.gov.in</li><li>FinLit: the volatility, correlation, concentration and leveraged-return arithmetic on the prices above, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 104
+  }
+ ]
+}
