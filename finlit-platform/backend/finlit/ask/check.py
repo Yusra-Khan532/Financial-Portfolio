@@ -363,7 +363,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members", "recheck") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}),
-                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}), **extra}),
+                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}),
+                                    # the qualitative shape's follow-ups, kept so the ten-point grade (ask/explainsgrade.py) reads them later
+                                    **({"followups": list(info.get("followups"))[:3]} if isinstance(info.get("followups"), list) else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
                     if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
                         qbank_pair(qset, qid, question, got["text"], score, info)
