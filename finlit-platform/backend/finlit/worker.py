@@ -1596,7 +1596,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rr.add_argument("--quarters", type=int, default=4, help="newest stored quarters compared per company")
     p_rr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
     p_rr.add_argument("--show", type=int, default=200, help="differences printed")
-    p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
+    p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first; then the geography note of the annual reports")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
     p_br = sub.add_parser("brsr", help="a company's ESG figures from the BRSR in its annual report (task #888; finlit/kpireg/brsr.py): kept annual reports read by rules, no model, newest first")

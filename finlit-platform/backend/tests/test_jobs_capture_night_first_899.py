@@ -31,7 +31,7 @@ def test_the_hours_are_15_45_to_09_00_every_day_until_finedge_ends():
     assert not f(j, ist(2027, 1, 23, 0, 0)) and not f(j, ist(2027, 1, 24, 2, 0))                   # FinEdge has ended: gone, no switch
     live = {x.name: x for x in build_jobs()}
     assert live["finedge-capture"].first_off_market and live["finedge-capture"].due_by == FINEDGE_ENDS == "2027-01-22T23:59:00+05:30"
-    assert [n for n, x in live.items() if x.first_off_market] == ["finedge-capture"]
+    assert [n for n, x in live.items() if x.first_off_market] == ["finedge-capture", "finedge-export"]   # the export too since 23 Dec (#899: 62 h unrun)
     from finlit.jobs.supervisor import CAPTURE_GIVES_WAY, CAPTURE_YIELDS_TO
     assert set(CAPTURE_YIELDS_TO) <= set(live) and set(CAPTURE_GIVES_WAY) <= set(live)                # every name is a real job
     assert CAPTURE_YIELDS_TO == ("ingest", "score", "prism", "portfolios", "presets", "score-mf", "mf", "indices", "macro", "flows",
