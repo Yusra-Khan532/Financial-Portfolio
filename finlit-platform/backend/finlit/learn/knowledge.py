@@ -601,6 +601,17 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
             if n not in known and n.rstrip("0").rstrip(".") not in known:
                 err.append(f"figure: {s.get('key')}: {tok.strip()!r} is not in the fact file (…{t[max(0, m.start() - 50):m.end() + 20]}…)")
 
+    # ids: each id is used once within its list (a repeated id makes a fact, a calc or a rule ambiguous; KC-1, 24 Dec 2026)
+    for part in ("sources", "facts", "calcs", "rules", "announced_changes", "cases"):
+        seen: Set[str] = set()
+        for item in doc.get(part) or []:
+            i = item.get("id") if isinstance(item, dict) else None
+            if i is None:
+                continue
+            if i in seen:
+                err.append(f"ids: {part}: the id {i} is used more than once")
+            seen.add(i)
+
     # rules in force and announced changes
     rules = doc.get("rules") or []
     if not rules:

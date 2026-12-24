@@ -366,6 +366,11 @@ def test_kcalc_examples_match_hand_checked_values():
     assert round(kcalc.dilution(900, 100), 2) == 0.1
     assert round(kcalc.ratio(54.64, 100), 4) == 0.5464 and kcalc.after_charge(50000, 0.01) == 49500
     assert kcalc.charge_at(100000, 0.125) == 12500 and kcalc.less(25000, 3125) == 21875
+    r = kcalc.slab_charge(2000, [[500, 0.02], [250, 0.015], [None, 0.01]])   # 10 + 3.75 + 12.5 = 26.25 on 2,000: 1.3125%
+    assert round(r["charge"], 6) == 26.25 and round(r["rate"], 6) == 0.013125
+    assert kcalc.slab_charge(300, [[500, 0.02], [None, 0.01]])["charge"] == 6 and kcalc.total([1.5, 2.5, 6]) == 10
+    with pytest.raises(ValueError):
+        kcalc.slab_charge(1000, [[500, 0.02]])
     assert kcalc.amount_for(150, 20) == 3000 and kcalc.amount_for(2, 151) == 302 and round(kcalc.amount_for(0.07, 14), 2) == 0.98
 
 
@@ -466,3 +471,12 @@ def test_finlit_ai_reads_a_knowledge_centre_page_as_a_learn_doc_by_its_address()
     page, args = SP.page_for_path("/learn/knowledge/mutual-funds/mutual-funds-introduction")
     assert page.key == "learn_docs" and args == {"id": "/learn/knowledge/mutual-funds/mutual-funds-introduction"}
     assert any(p.key == "learn_docs" for p in SP.pages_for("What does the Knowledge Centre say about SIPs?"))
+
+
+def test_a_repeated_id_within_a_list_fails_the_audit():
+    """Two facts (or sources, calcs, rules, changes, cases) with one id make a citation ambiguous: the audit fails it (KC-1, 24 Dec 2026)."""
+    assert not errors_with(good(), "ids")
+    for part in ("facts", "sources", "calcs", "rules"):
+        d = good()
+        d[part].append(dict(d[part][0]))
+        assert any(e.startswith(f"ids: {part}:") for e in errors_with(d, "ids")), part
