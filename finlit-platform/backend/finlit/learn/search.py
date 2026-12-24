@@ -16,6 +16,8 @@ import os
 import re
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from . import chunker
+
 RRF_K = 60
 CANDIDATES = 60
 MAX_PER_SECTION = 2
@@ -348,7 +350,7 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
             continue
         section = r["section_title"] or r["section_key"]
         out.append({"piece": ref, "doc": r["title"], "doc_id": r["doc_id"], "view": r["view"], "access": r["access"], "section": section, "heading": r["heading"],
-                    "as_of": r["as_of"].isoformat() if r["as_of"] else None, "text": " ".join((r["text"] or "").split()[:TEXT_WORDS]),
+                    "as_of": r["as_of"].isoformat() if r["as_of"] else None, "text": chunker.first_words(r["text"] or "", TEXT_WORDS),
                     "rows": list(r["table_rows"] or [])[:13], "symbols": list(r["symbols"] or []),
                     "cite": cite_of(r["title"], section, r["heading"], r["as_of"]), "link": link_of(r["slug"], r["view"], r["section_key"])})
     return out
