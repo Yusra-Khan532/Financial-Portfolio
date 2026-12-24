@@ -18,7 +18,7 @@ def etf(sym, name, **kw):
 
 @pytest.mark.parametrize("q, want", [
     (SIX, {"category": "nifty50", "q": "", "label": "Nifty 50", "sort": "ter", "order": "asc", "years": 1, "tracking": True}),
-    (TEN, {"category": "intl", "q": "nasdaq", "label": "Nasdaq 100", "sort": "turnover", "order": "desc", "years": 1, "tracking": False}),
+    (TEN, {"category": "intl", "q": "nasdaq 100", "label": "Nasdaq 100", "sort": "turnover", "order": "desc", "years": 1, "tracking": False}),
     ("Which gold ETFs are most traded?", {"category": "gold", "q": "", "label": "Gold", "sort": "turnover", "order": "desc", "years": 1, "tracking": False}),
     ("Top Nifty Bank ETFs by 3 year return", {"category": "bank", "q": "", "label": "Bank", "sort": "cagr3y", "order": "desc", "years": 3, "tracking": False}),
     ("Which Nifty Next 50 ETFs are cheapest?", {"category": "next50", "q": "", "label": "Nifty Next 50", "sort": "ter", "order": "asc", "years": 1,
@@ -56,9 +56,27 @@ def test_words_within_international_keep_only_etfs_whose_name_carries_them_and_n
     got = ladder.etf_lines(ask_, rows)
     assert [x.split(" (")[0] for x in got[1:]] == ["- Motilal Oswal Nasdaq 100 ETF"]
     assert [x.split(" (")[0] for x in ladder.etf_lines(ladder.etf_ask("Which S&P 500 ETFs are listed in India?"), rows)[1:]] == ["- Mirae Asset S&P 500 Top 50 ETF"]
-    assert ladder.etf_lines(ask_, {"items": rows["items"][1:]}) == [
-        "- FinLit's ETF list holds no Nasdaq 100 ETF with this figure; nothing is guessed (finlitventures.com/etfs)."]
+    assert ladder.etf_lines(ask_, {"items": rows["items"][1:], "universe": 369}) == [
+        "- FinLit's ETF list holds no ETF named for the Nasdaq 100 among the 2 it gave in this group (names and symbols checked); nothing is "
+        "guessed (finlitventures.com/etfs)."]
     assert ladder.etf_lines(ask_, None)[0].startswith("- FinLit could not read its ETF data right now")
+
+
+def test_etf10_the_nasdaq_q50_is_said_as_a_different_index_and_an_empty_read_never_says_none_exists():
+    """ETF-10 (the coordinator, 23 Dec 2026): the rung said "holds no Nasdaq 100 ETF" while Learn's B58 names MON100. The dry run's list was
+    empty (no ETFs loaded): that is said as this read, never as no such ETF. MONQ50 tracks the Nasdaq Q-50 (B58): said, not listed as a
+    Nasdaq 100 ETF. A short display name without the index is found by its symbol."""
+    ask_ = ladder.etf_ask(TEN)
+    rows = {"universe": 369, "items": [etf("MONQ50", "Motilal Oswal Nasdaq Q 50 ETF"), etf("MON100", "MOTILAL OS N100 ETF"),
+                                       etf("MAFANG", "Mirae Asset NYSE FANG+ ETF")]}
+    got = ladder.etf_lines(ask_, rows)
+    assert [x.split(" (")[0] for x in got[1:-1]] == ["- MOTILAL OS N100 ETF"]                       # by its symbol, MON100
+    assert got[-1] == "- Motilal Oswal Nasdaq Q 50 ETF (MONQ50) tracks the Nasdaq Q-50, a different index from the Nasdaq 100; it is left out."
+    empty = ladder.etf_lines(ask_, {"items": [], "universe": 0})
+    assert empty == ["- FinLit's ETF list holds no ETFs in this read (the list may still be loading), so none is listed here; nothing is "
+                     "guessed. The full list is at finlitventures.com/etfs."]
+    assert all(ladder._NOT_HELD_LINE.match(x) for x in empty)
+    assert "holds no Nasdaq 100 ETF" not in " ".join(empty)
 
 
 # ------------------------------------------------------------------------------------------------ against the real list route

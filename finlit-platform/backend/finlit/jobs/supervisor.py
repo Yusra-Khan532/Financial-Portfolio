@@ -772,8 +772,11 @@ class Supervisor:
         rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in night else 3 if n in demoted else 4)
                 if demoted or first or night else (lambda n: 0))
         # a due_by job keeps its own bound (DUE_BY_PASSED_MAX_S) and stays after the market-facing late jobs (#2155)
+        # 23 Dec 2026 (for #899, the coordinator: finedge-export starved 62 hours): a due_by job was left out of this bound altogether, so behind a
+        # run-alone claim and the late jobs it could wait for ever. It keeps its own bound (DUE_BY_PASSED_MAX_S, after the market-facing late
+        # jobs, #2155) for a day; past DAILY_TURN_H it counts like any other starved job (every job runs every day)
         starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H
-                         and not self.jobs[n].due_by}
+                         and (not self.jobs[n].due_by or w >= DAILY_TURN_H)}
         if claim and starved_first and claim not in starved_first and claim not in night:
             claim = None              # the claim goes back to the queue behind a job starved past the bound (STARVED_FIRST_EXTRA_H)
         # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)

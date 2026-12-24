@@ -829,6 +829,86 @@ def insider_of(base: str, level: str, name: str, days: int = 90) -> Dict[str, An
     return {"status": "ok" if got.get("trades") else "no insider or SAST trade read for these companies in the period", "source": base + path, **got}
 
 
+# ---------------------------------------------------------------------------------------------------- task #889: the companies' revenue mix
+MIX_TOP = 10          # the group's largest companies by market value (one GET each, paced like every other call)
+MIX_RULE = ("Each share is the company's own, from the document and page given with it (its quarterly results' segment table, or for geography "
+            "its annual report, a full year at a time); shares are of the sum of the company's segments. Quote a share with its period and "
+            "document; a company with no figure keeps its reason.")
+
+
+def _newest(table: Dict[str, Any], columns: str) -> Optional[Tuple[str, Dict[str, Dict[str, Any]]]]:
+    """The newest column of a mix table that holds a share, and each segment's cell in it. Pure."""
+    labels = table.get(columns) or []
+    for i, label in enumerate(labels):
+        cells = {s["segment"]: (s.get(columns) or [])[i] for s in table.get("segments") or [] if i < len(s.get(columns) or [])}
+        if any(c.get("share") is not None for c in cells.values()):
+            return label, cells
+    return None
+
+
+def _shares_at(table: Dict[str, Any], columns: str, label: str) -> Optional[Dict[str, float]]:
+    labels = table.get(columns) or []
+    if label not in labels:
+        return None
+    i = labels.index(label)
+    got = {s["segment"]: s[columns][i]["share"] for s in table.get("segments") or []
+           if i < len(s.get(columns) or []) and s[columns][i].get("share") is not None}
+    return got or None
+
+
+def mix_summary(answer: Dict[str, Any]) -> Dict[str, Any]:
+    """One company's newest mix from /api/company-mix/<symbol>: per kind, the newest period with a share (a quarter, else a full year), each
+    segment's share with its document, largest first; for a quarter the same quarter a year ago when the table holds it, for a year the year
+    before; the kinds with no table keep their reason. Pure: tested."""
+    out: Dict[str, Any] = {"symbol": answer.get("symbol"), "name": answer.get("name"), "missing": answer.get("missing") or {}}
+    for kind in ("business", "geography"):
+        table = (answer.get("mix") or {}).get(kind)
+        if not table:
+            out[kind] = None
+            continue
+        got = _newest(table, "quarters")
+        columns = "quarters"
+        if got is None:
+            got, columns = _newest(table, "years"), "years"
+        if got is None:
+            out[kind] = None
+            continue
+        label, cells = got
+        segs = sorted(({"segment": name, "share": c["share"], "document": c.get("document")} for name, c in cells.items() if c.get("share") is not None),
+                      key=lambda x: -x["share"])
+        block: Dict[str, Any] = {"period": label, "segments": segs, **({"source": table["source"]} if table.get("source") else {})}
+        if columns == "quarters":
+            q, fy = label.split(" ")
+            ago = f"{q} FY{int(fy[2:]) - 1:02d}"
+            shares = _shares_at(table, "quarters", ago)
+            block["yearAgo"] = {"period": ago, "shares": shares} if shares else None
+        else:
+            prev = f"FY{int(label[2:]) - 1:02d}"
+            shares = _shares_at(table, "years", prev)
+            block["previous"] = {"period": prev, "shares": shares} if shares else None
+        out[kind] = block
+    return out
+
+
+def mix_of(base: str, companies: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Task #889: the revenue mix of the group's MIX_TOP largest companies (/api/company-mix/<symbol>), each summarised by mix_summary; a company
+    the route cannot answer is named with why; when the route answers none, the reason is recorded so the writer says so."""
+    if not companies:
+        return {"status": "no companies in the fact file", "companies": []}
+    top = sorted(companies, key=lambda c: -(c.get("market_cap") or 0))[:MIX_TOP]
+    rows: List[Dict[str, Any]] = []
+    failed: List[Dict[str, str]] = []
+    for c in top:
+        path = f"/api/company-mix/{urllib.parse.quote(c['symbol'])}"
+        try:
+            rows.append(mix_summary(get(base, path, tries=1)))
+        except urllib.error.HTTPError as exc:
+            failed.append({"symbol": c["symbol"], "why": f"{path} answered {exc.code}"})
+        except Exception as exc:   # noqa: BLE001
+            failed.append({"symbol": c["symbol"], "why": f"not available: {type(exc).__name__}"})
+    if not rows:
+        return {"status": "not available: " + (failed[0]["why"] if failed else "no answer"), "companies": [], "notFetched": failed}
+    return {"status": "ok", "source": base + "/api/company-mix/<symbol>", "companies": rows, "notFetched": failed, "rule": MIX_RULE}
 def guidance_of(base: str, level: str, name: Optional[str]) -> Dict[str, Any]:
     """Task #888 (UPGRADE-PLAN.md L1), step e: the group's guidance in its calls against what followed (/api/industry-facts/guidance, from the
     promise tracker's claims): counts by verdict and measure, each claim with its call date, page and quote. When FinLit cannot give it, the
@@ -1092,10 +1172,11 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "insider": insider_of(base, g["level"], g["value"]),
             "esg": esg_of(base, g["level"], g["value"]),
             "guidance": guidance_of(base, g["level"], g["value"]),
+            "mix": mix_of(base, companies),
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes", "fpi_flows", "insider", "esg", "guidance")
+REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes", "fpi_flows", "insider", "esg", "guidance", "mix")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -1122,6 +1203,8 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
             facts["esg"] = esg_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
         elif key == "guidance":            # task #888 e: the group's guidance in its calls against what followed
             facts["guidance"] = guidance_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
+        elif key == "mix":                 # task #889: the largest companies' revenue mix by segment and geography
+            facts["mix"] = mix_of(base, facts.get("companies") or [])
         elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
             tops = facts.get("results_top") or []
             fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
