@@ -511,7 +511,7 @@ def test_full_edition_is_for_gold_platinum_and_administrators():
 # ------------------------------------------------------------------------------------------------ the job
 def test_the_world_brief_job_is_declared_light_and_after_the_sector_jobs_last_start():
     job = next(j for j in build_jobs({}) if j.name == "world-brief")
-    assert job.args == ("refresh-world-brief", "--max-minutes", "3") and job.max_runtime_min == 8 and job.weight_mb <= 200
+    assert job.args == ("refresh-world-brief", "--max-minutes", "3") and job.max_runtime_min == 8 and job.weight_mb == 220   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert [(w.window, w.not_before) for w in job.windows] == [("MORNING", (7, 50)), ("AFTER_CLOSE", (20, 30))]
     assert job.probe == "world-brief" and job.owns == ("world_brief",) and job.sla.hours == 14
     assert LIMIT_POLICY["world-brief"].startswith("deadline:")

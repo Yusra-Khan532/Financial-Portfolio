@@ -139,7 +139,7 @@ def test_the_words_describe_and_never_advise():
 # ------------------------------------------------------------------------------------------------ the job and its datasets
 def test_the_world_markets_job_is_declared():
     job = next(j for j in build_jobs({}) if j.name == "world-markets")
-    assert job.args == ("refresh-world-markets", "--max-minutes", "2") and job.cls == "light" and job.max_runtime_min == 5 and job.weight_mb == 60
+    assert job.args == ("refresh-world-markets", "--max-minutes", "2") and job.cls == "light" and job.max_runtime_min == 5 and job.weight_mb == 100   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert job.interval_min == 60 and job.sla.kind == "hours" and job.sla.hours == 3
     assert job.owns == ("world_rates", "world_crude", "world_indices") and LIMIT_POLICY["world-markets"].startswith("deadline")
     assert next(j for j in build_jobs({}) if j.name == "global-cues").args == ("refresh-global-cues", "--max-minutes", "2")   # the Lab's job unchanged
