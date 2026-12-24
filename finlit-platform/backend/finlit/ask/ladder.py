@@ -396,7 +396,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2872,6 +2872,110 @@ async def policy_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
         return policy_lines(ask, None, str(e))
 
 
+# OWN-AI (train 25, 23 Dec 2026): one named economic release from the Global Desk's economic calendar (/api/world/calendar, behind the desk
+# switch). "What did the latest US jobs report show (payrolls, unemployment, wages)?" (ECO-12), "What were India's manufacturing and services
+# PMIs this month?" (ECO-16), "When is the next US CPI release, and at what time in India?" (NEW-15) and "How are US crude inventories and rig
+# counts trending?" (CMD-06) were "not held" with no model, though the calendar holds each release's IST time, actual, published forecast and
+# prior. The latest reading against its forecast and prior, the next date, or the recent readings for a trend; what the calendar does not
+# carry (rig counts) is said as not held; causes and forecasts of the figures are not given.
+RELEASES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
+    (r"\b(?:us |u\.s\. |american )?jobs report\b|\bnon-?farm payrolls?\b|\bus payrolls?\b", ("us-payrolls", "us-unemployment", "us-earnings"),
+     "US jobs report"),
+    (r"\b(?:us|u\.s\.|american) (?:cpi|consumer price index|consumer prices)\b", ("us-cpi",), "US CPI"),
+    (r"\bindia'?s? (?:hsbc )?(?:manufacturing|services|composite|flash)?(?: and (?:manufacturing|services))?\s*pmis?\b|"
+     r"\bindian? (?:manufacturing|services) pmis?\b", ("in-pmi-mfg", "in-pmi-svc"), "India PMIs (HSBC)"),
+    (r"\b(?:us )?crude (?:oil )?(?:inventories|stocks|stockpiles)\b", ("us-crude-stocks",), "US crude oil inventories (EIA)"),
+)
+_RELEASE_NOT = re.compile(r"\bwhy\b|\bwhat drove\b|\bdrivers?\b|\bdifference between\b|\bwhat is (?:us |the )?(?:core )?pce\b|\bshould\b|\bbuy\b|"
+                          r"\bsell\b|\bwill\b|\bwould\b|\bif\b|\bexpect\w*\b|\baffect\w*\b|\bimpact\w*\b|\brevis\w*\b|\bhow (?:is|are) .{0,20} calculated\b", re.I)
+RELEASE_TREND_N = 6
+
+
+def release_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"codes", "label", "mode": "last" | "next" | "trend", "rigs"} for one named release's latest reading, next date or recent readings;
+    None for a cause, a concept, a revision, a forecast or advice. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _RELEASE_NOT.search(q):
+        return None
+    hit = next(((codes, label) for rx, codes, label in RELEASES if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    if re.search(r"\bnext\b|\bwhen is\b|\bwhen does\b|\bupcoming\b|\bdue\b", q, re.I):
+        mode = "next"
+    elif re.search(r"\btrend\w*\b|\bover the (?:last|past)\b|\brecent (?:weeks|months)\b|\blast (?:few|\d+) (?:weeks|months|readings)\b", q, re.I):
+        mode = "trend"
+    elif re.search(r"\blatest\b|\blast\b|\bthis month\b|\bshow(?:ed)?\b|\bwhat (?:was|were|is|are)\b|\bnow\b", q, re.I):
+        mode = "last"
+    else:
+        return None
+    return {"codes": list(hit[0]), "label": hit[1], "mode": mode, "rigs": bool(re.search(r"\brigs?\b|\brig counts?\b", q, re.I))}
+
+
+def release_span(mode: str, today: _dt.date) -> Tuple[str, str]:
+    """The calendar days to read: ahead for the next date, behind for a reading or a trend (the route serves at most 62 days)."""
+    return ((today.isoformat(), (today + _dt.timedelta(days=62)).isoformat()) if mode == "next" else
+            ((today - _dt.timedelta(days=62)).isoformat(), today.isoformat()))
+
+
+def release_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], why: str = "", now_iso: str = "") -> List[str]:
+    """The release's latest reading (actual, published forecast with its source, prior), its next date, or its recent readings, from the
+    calendar rows. Pure: tested."""
+    from .world import CLOSED
+    if why.startswith(CLOSED):
+        return [f"- {why} (finlitventures.com/world/calendar)"]
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        return ["- FinLit could not read its economic calendar right now, so no release is given; nothing is guessed. Ask again in a few minutes."]
+    now = now_iso or _dt.datetime.now(_dt.timezone.utc).isoformat()
+    rows = sorted((e for e in data["events"] if isinstance(e, dict) and e.get("code") in ask["codes"] and e.get("at")), key=lambda e: str(e["at"]))
+    out = [f"- {ask['label']}, from the Global Desk's economic calendar (finlitventures.com/world/calendar), times in IST; figures as released, "
+           "forecasts as their sources publish them, not FinLit's view:"]
+    for code in ask["codes"]:
+        mine = [e for e in rows if e["code"] == code]
+        if ask["mode"] == "next":
+            ahead = [e for e in mine if str(e["at"]) >= now]
+            if not ahead:
+                out.append(f"- FinLit's economic calendar holds no coming {code_title(mine, code)} in the next 62 days; nothing is guessed.")
+                continue
+            e = ahead[0]
+            fc = e.get("forecast") if isinstance(e.get("forecast"), dict) else None
+            out.append(f"- Next {e.get('title')} ({e.get('countryName')}): {e.get('ist')}" + (f"; {fc.get('label')} ({fc.get('source')}) {fc['value']}"
+                       if fc and fc.get("value") not in (None, "") else "") + (f"; prior {e['prior']}" if e.get("prior") not in (None, "") else "") + ".")
+            continue
+        done = [e for e in mine if str(e["at"]) < now and e.get("actual") not in (None, "")]
+        if not done:
+            out.append(f"- FinLit's economic calendar holds no released {code_title(mine, code)} in the last 62 days; nothing is guessed.")
+            continue
+        if ask["mode"] == "trend":
+            pts = done[-RELEASE_TREND_N:]
+            out.append(f"- {pts[-1].get('title')}, the last {len(pts)} releases: " + "; ".join(f"{e.get('ist', '').split(',')[0]} {e['actual']}" for e in pts) + ".")
+            continue
+        e = done[-1]
+        fc = e.get("forecast") if isinstance(e.get("forecast"), dict) else None
+        bits = [f"actual {e['actual']}"] + ([f"{fc.get('label')} ({fc.get('source')}) {fc['value']}"] if fc and fc.get("value") not in (None, "") else []) + \
+            ([f"prior {e['prior']}"] if e.get("prior") not in (None, "") else [])
+        out.append(f"- {e.get('title')} ({e.get('ist')}): " + "; ".join(bits) + ".")
+    if ask.get("rigs"):
+        out.append("- Rig counts: FinLit's calendar does not hold the weekly rig count; nothing is guessed.")
+    return out
+
+
+def code_title(rows: List[Dict[str, Any]], code: str) -> str:
+    return str(rows[-1].get("title")) if rows else {"us-payrolls": "US nonfarm payrolls", "us-unemployment": "US unemployment rate",
+                                                     "us-earnings": "US average hourly earnings", "us-cpi": "US CPI",
+                                                     "in-pmi-mfg": "India manufacturing PMI", "in-pmi-svc": "India services PMI",
+                                                     "us-crude-stocks": "US crude oil inventories"}.get(code, code)
+
+
+async def release_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The calendar over the span the mode needs, then release_lines; the desk closed is said in its words."""
+    a, b = release_span(ask["mode"], _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30))).date())
+    try:
+        data = await gw.json("/api/world/calendar", {"from": a, "to": b}, subject="The Global Desk's economic calendar")
+        return release_lines(ask, data if isinstance(data, dict) else None)
+    except Exception as e:
+        return release_lines(ask, None, str(e))
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2950,6 +3054,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    release = release_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def release_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_release", "data": {"lines": await release_read(gw, release)}}),   # type: ignore[arg-type]
+                "error": False}
+    if release:
+        jobs.insert(0, ("get_release", {"codes": release["codes"], "mode": release["mode"]}, release_job()))
     policy = policy_ask(question) if hasattr(gw, "json") and not named else None
 
     async def policy_job() -> Dict[str, Any]:
