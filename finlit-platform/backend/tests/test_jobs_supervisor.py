@@ -510,7 +510,7 @@ async def test_overdue_failing_and_stale_data_alerts_are_sent_once_per_six_hours
     assert notifier.sent[0][1] == "FinLit job overdue: score"
 
 
-async def test_a_stale_dataset_forces_its_owner_job_now_and_alerts_if_it_stays_stale_after_two_attempts():
+async def test_a_stale_dataset_alerts_at_once_forces_its_owner_job_and_says_so_if_it_stays_stale_after_two_attempts():   # task #928: at once
     notifier = FakeNotifier()
     report = {"datasets": [{"key": "technicals", "label": "Technical views", "status": "stale", "jobs": ["tech"], "expected": "2026-10-30", "actual": "2026-10-12", "detail": "506 of 510"}]}
 
@@ -520,6 +520,8 @@ async def test_a_stale_dataset_forces_its_owner_job_now_and_alerts_if_it_stays_s
     sup, clock = make([j], notifier=notifier, freshness=fresh)
     await sup.state.save(JobState(job="tech", first_seen_at=NOON - timedelta(days=30), last_success_at=NOON - timedelta(hours=3)))   # a "successful" job and still stale data
     await sup.step()                                                     # decide + freshness check: forced
+    first = [(k, b) for k, _, b in notifier.sent if k == "stale:technicals"]
+    assert first and "asked to run again now" in first[0][1]             # task #928: the alert is raised the moment the data is seen stale
     await sup.step()
     clock.advance(seconds=61)
     await sup.step()
@@ -536,9 +538,9 @@ async def test_a_stale_dataset_forces_its_owner_job_now_and_alerts_if_it_stays_s
     clock.advance(minutes=11)
     await sup.step()                                                     # no third forced run: the alert says so
     assert sup.runner.started == ["tech", "tech"]
-    sent = [k for k, _, _ in notifier.sent]                              # the step itself raised it
-    assert "stale:technicals" in sent
-    assert "even after the job was run again twice" in [b for k, s, b in notifier.sent if k == "stale:technicals"][0]
+    notifier.seen.clear()                                                # (the fake keeps 6 hours between repeats; the real one sends a changed text as an update)
+    await sup.check_alerts(await sup.plan(), clock.now())
+    assert "even after the job was run again twice" in [b for k, s, b in notifier.sent if k == "stale:technicals"][-1]
 
 
 async def test_a_dataset_that_becomes_fresh_clears_the_forcing():
