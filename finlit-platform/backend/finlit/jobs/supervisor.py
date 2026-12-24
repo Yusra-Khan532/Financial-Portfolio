@@ -18,7 +18,8 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
-from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
+from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, effective_retry_at, evaluate,
+                  retry_delay_min, sla_status)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
@@ -152,6 +153,21 @@ STOP_TEXT = "the supervisor was stopped"
 
 class LockHeld(RuntimeError):
     pass
+
+
+# 24 Dec 2026 (the coordinator, member-visible, from the live table at 07:48-07:51 UTC): prices stood at 10:31 IST for 2 h 50 min with the market
+# open. listing (it alone writes the screener's and the ticker's prices) waited behind lab-rsi's run-alone turn, which waited for finedge-export,
+# and finedge-export was started again ("retrying after killed") inside that waiting turn, so the turn never came and nothing behind it moved.
+# In market hours a run-alone turn never holds a job that owns one of these datasets: it starts beside the waiting turn when the memory gate lets it
+# (_blocker). A job's retry does not start while another job's run-alone turn waits for the lane to empty, so the turn comes (_blocker). A running
+# job with a date to finish by, overdue or behind its pace, keeps its slice against a run-alone claimant in market hours; a late job waiting for
+# memory still gets it first (_alone_yields).
+MARKET_LIVE_OWNS = frozenset({"quotes", "ticker"})
+
+
+def market_live(job: Job) -> bool:
+    """A job that owns a dataset members see move through the trading day (listing, quotes). Pure: tested."""
+    return bool(MARKET_LIVE_OWNS & set(job.owns or ()))
 
 
 @dataclass
@@ -350,6 +366,14 @@ class Supervisor:
         for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
             if job.name in self.jobs[name].prerequisites:
                 return f"waiting for {name} to finish first (it reads this job's output)"
+        claim = self._alone_claim
+        if (claim and claim != job.name and claim not in self.running and claim in plan.verdicts and plan.verdicts[claim].due
+                and not (market_open(now) and market_live(job))):
+            st = plan.states.get(job.name)
+            retry_at = effective_retry_at(st, now) if st is not None else None
+            if retry_at is not None and now >= retry_at:
+                return (f"waiting: {claim}'s run-alone turn waits for the jobs running to finish; this retry starts after that turn "
+                        "(24 Dec 2026: a retry started inside the waiting turn kept it from ever coming)")
         if plan.first and plan.first != job.name and job.cls in LONG_CLASSES:
             return f"waiting: the {plan.first} job has this time to itself (owner, 21 Nov 2026); this one starts when it has finished"
         if plan.deploy_hold and job.cls in LONG_CLASSES and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
@@ -388,7 +412,7 @@ class Supervisor:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
             return f"waiting: {late} is late and needs the memory first (this job has no time promise; it starts once {late} has started)"
-        if plan.alone and plan.alone != job.name:
+        if plan.alone and plan.alone != job.name and not (market_open(now) and market_live(job)):
             why = self._between_ok(job, plan, free_mb, reserved, now)
             if why:
                 return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first{why}"
@@ -632,6 +656,9 @@ class Supervisor:
         steps aside the same way for a job that must run alone and is not such a job itself, only when it is all that job still waits for among the
         long jobs (light jobs are short). It continues once the job that runs alone has started."""
         alone = self.jobs.get(plan.alone) if plan.alone and plan.alone in plan.blocked and plan.alone not in self.running else None
+        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        if alone is not None and not yields_to_move(alone) and any(self._keeps_slice(r, plan, now) for r in live):
+            alone = None      # 24 Dec 2026 (MEM): the claimant waits for the running slice; only a late job waiting for memory goes first
         if alone is None or yields_to_move(alone):
             late = self._late_memory_wait(plan, now)      # the same for a late job with a promise that waits for memory (see _blocker)
             if late is None:
@@ -639,12 +666,18 @@ class Supervisor:
             plan.yield_for = late
         else:
             plan.yield_for = alone.name
-        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
                                and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
                                         and r.job.name not in plan.idle) for r in live):
             return []
         return live
+
+    def _keeps_slice(self, r: Running, plan: Plan, now: datetime) -> bool:
+        """24 Dec 2026 (MEM, for the frozen prices): in market hours a running job with a date to finish by (finedge-export), overdue or behind
+        its pace line, is not stopped for a run-alone claimant; the claimant waits for its slice (max_runtime_min). Pure: tested."""
+        if not market_open(now) or not r.job.due_by:
+            return False
+        return r.job.name in plan.behind or self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) is not None
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
