@@ -65,8 +65,8 @@ async def test_a_late_job_whose_promise_is_not_market_facing_keeps_the_old_wait(
 async def test_the_market_job_goes_before_the_world_job():
     sup, clock = await _setup([technicals(), world()])
     plan = await sup.plan()
-    assert plan.alone == "technicals" and [j.name for j in plan.start] == []        # the market job holds the turn; the world job waits too
-    assert plan.blocked["world-wire"].startswith("waiting for memory: 0 MB free")
+    assert plan.alone == "technicals" and [j.name for j in plan.start] == []        # the market job holds the turn; the world job waits for it
+    assert plan.blocked["world-wire"].startswith("waiting: technicals needs the memory to itself")
 
 
 def candles():
@@ -119,3 +119,40 @@ async def test_a_late_light_market_job_keeps_its_old_wait():
     sup, clock = await _setup([listing])
     plan = await sup.plan()
     assert "listing" in plan.late_due and plan.alone is None and plan.blocked["listing"].startswith("waiting for memory: 0 MB free")
+
+
+async def test_after_a_run_alone_job_the_late_market_job_goes_before_a_starved_one():
+    """The live order of 24 Dec 02:21 UTC: basket-changes (starved 28.6 h, a probe job) would have taken the next turn before technicals."""
+    basket = light("basket-changes", 45, weight_mb=400, sla=Sla("hours", 30), probe="w", min_gap_min=5, catchup=False, max_runtime_min=15)
+    sup, clock = await _setup([technicals(), basket])
+    await sup.state.save(JobState(job="basket-changes", first_seen_at=NOON - timedelta(days=10), last_attempt_at=NOON - timedelta(hours=28.6),
+                                  last_success_at=NOON - timedelta(hours=28.6)))
+    sup.probes["w"] = _yes
+    for n in ("technicals", "basket-changes"):
+        sup._due_since[n] = (NOON - timedelta(hours=2)).timestamp()
+    plan = await sup.plan()
+    assert "basket-changes" in plan.starved and plan.alone == "technicals", plan.blocked
+    assert "technicals needs the memory to itself" in plan.blocked["basket-changes"]
+
+
+async def test_once_no_market_job_is_late_the_starved_jobs_keep_their_old_order():
+    """The #2155 bound: with technicals on time, the starved jobs take the turn as before, the longest wait first."""
+    basket = light("basket-changes", 45, weight_mb=400, sla=Sla("hours", 30), probe="w", min_gap_min=5, catchup=False, max_runtime_min=15)
+    loop = light("learning-loop", 63, weight_mb=200, sla=Sla("hours", 30), interval_min=24 * 60, catchup=False, max_runtime_min=10)
+    sup, clock = await _setup([technicals(), basket, loop])
+    await sup.state.save(JobState(job="technicals", first_seen_at=NOON - timedelta(days=10), last_attempt_at=NOON - timedelta(hours=2),
+                                  last_success_at=NOON - timedelta(hours=2)))                     # on time: not late, not due
+    await sup.state.save(JobState(job="basket-changes", first_seen_at=NOON - timedelta(days=10), last_attempt_at=NOON - timedelta(hours=28.6),
+                                  last_success_at=NOON - timedelta(hours=28.6)))
+    await sup.state.save(JobState(job="learning-loop", first_seen_at=NOON - timedelta(days=10), last_attempt_at=NOON - timedelta(hours=30),
+                                  last_success_at=NOON - timedelta(hours=30)))
+    sup.probes["w"] = _yes
+    for n in ("basket-changes", "learning-loop"):
+        sup._due_since[n] = (NOON - timedelta(hours=2)).timestamp()
+    plan = await sup.plan()
+    assert "technicals" not in plan.late_due and plan.starved[:2] == ["learning-loop", "basket-changes"]
+    assert plan.alone == "learning-loop", plan.blocked                            # the longest wait first, as before
+
+
+async def _yes():
+    return True
