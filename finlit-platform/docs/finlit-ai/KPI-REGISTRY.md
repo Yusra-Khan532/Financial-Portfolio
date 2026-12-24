@@ -257,6 +257,34 @@ results filings (`bank-results-3`) were not reached: one bank filing read in two
 `READERS` order. The banks', insurers' and lenders' formats come first. Nothing is skipped; only the order changes. The number of documents a
 run reads, and so its memory and time, is the same.
 
+## KPIs worked out from the results filing (24 Dec 2026, the coordinator: L1a, the Banks pattern; `kpireg/results_derived.py`)
+
+RESULTS-READER's reader keeps every company's quarterly profit and loss from its own results filing (`filing_statement_rows`, Schedule III
+Division II lines, each column tied to the filing's totals). These KPIs are formulas over one filing's one column, and the formula is the
+KPI's definition in the registry:
+
+| Industry | KPI | Formula |
+|---|---|---|
+| Fast Moving Consumer Goods | gross margin (when the company prints none) | 100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / revenue from operations |
+| IT - Software | employee cost, % of revenue (new) | 100 x employee benefits expense / revenue from operations |
+| Automobiles | material cost, % of revenue (new) | 100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations |
+| Capital Goods, Construction, Cement & Cement Products, Ferrous Metals, Non - Ferrous Metals | EBITDA margin (new, second batch) | 100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations |
+| Pharmaceuticals & Biotechnology | gross margin (new, third batch) | 100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / revenue from operations |
+| Pharmaceuticals & Biotechnology, Power, Telecom - Services | EBITDA margin (new, third batch) | as above |
+
+- **Missing lines:** every line the formula uses must be in the filing's column. A line printed as zero counts as zero, and the basis says
+  so. A line not in the column gives a gap with its reason, never a nil: a guess would understate EBITDA for capital-heavy companies (the
+  coordinator, 24 Dec 2026). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so that is a gap too. Each industry table
+  counts what the formulas gave and why the rest did not (`derived: {values, gaps}`).
+- **EBITDA margin:** leaves out other income and exceptional items. A loss-making quarter keeps its negative margin (range -60 to 80%).
+- **Which column:** consolidated before standalone; the filing's own quarter before the same quarter printed as a comparative; a restated
+  column is never used. A value outside the KPI's plausible range is dropped.
+- **Recomputable:** the figure is worked out from the lines as quoted, in Rs crore to two decimals, so it recomputes from its own quote (a
+  test does it for every derived KPI). It keeps the filing's link, page and date, `source: "derived"`, and the formula in its basis.
+- **Printed wins, alone:** a figure the company prints itself for the quarter always wins (`service.pick`: printed before worked out,
+  whatever the document), and the table shows it alone, one cell a quarter, never the worked-out figure beside it (tested). The table's rule
+  says which figures are worked out.
+
 ## The deck readers' first live run (23 Dec 2026, 10:03Z, A13's samples)
 
 `it-deck-1` read 69 files and kept 2 values, `pharma-deck-1` 75 and 13, `cement-deck-1` 16 and 0. Most of the dropped counts are documents

@@ -218,20 +218,24 @@ WEB_COMMAND_TIMEOUT_S = 10.0
 JOB_COMMAND_TIMEOUT_S = 120.0
 WEB_CONNECT_TIMEOUT_S = 15.0
 JOB_CONNECT_TIMEOUT_S = 60.0
+# A command an operator runs by hand (docker exec, no FINLIT_JOB_NAME) got the website's 10 s: finedge-ask-again's dry run ended on a TimeoutError on the
+# live server (23 Dec 2026, for #899). The worker commands that read the whole FinEdge capture ask for this instead (worker.BY_HAND_LONG).
+BY_HAND_COMMAND_TIMEOUT_S = 300.0
 
 
 def is_job_process() -> bool:
     return bool(os.getenv("FINLIT_JOB_NAME", "").strip())
 
 
-def command_timeout() -> float:
+def command_timeout(by_hand: Optional[float] = None) -> float:
+    """`by_hand`: the limit of a command run by hand (not by the job runner). The setting overrides it, and a job process keeps its own."""
     raw = os.getenv("FINLIT_DB_COMMAND_TIMEOUT", "").strip()
     try:
         if raw and float(raw) > 0:
             return float(raw)
     except ValueError:
         pass
-    return JOB_COMMAND_TIMEOUT_S if is_job_process() else WEB_COMMAND_TIMEOUT_S
+    return JOB_COMMAND_TIMEOUT_S if is_job_process() else by_hand or WEB_COMMAND_TIMEOUT_S
 
 
 def connect_timeout() -> float:
@@ -412,16 +416,17 @@ class Store:
 
     @classmethod
     async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS,
-                      patient: bool = False) -> "Store":
+                      patient: bool = False, by_hand_timeout: Optional[float] = None) -> "Store":
         """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed.
-        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S)."""
+        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S).
+        `by_hand_timeout`: the statement limit of a long command run by hand (see command_timeout)."""
         settings = settings or get_settings()
         dsn, extra = prepare_dsn(settings.database_url)
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
         pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(by_hand_timeout), timeout=connect_timeout(),
                      server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         pool.patient = patient
@@ -1430,6 +1435,48 @@ class Store:
     PRUNE_KEEP_RESULTS_DAYS = 30
     PRUNE_COPY_ENDPOINT = "financials:pl:annual"   # the capture's statement answer a dropped company must have (prune_guard, "no-copy")
     PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
+
+    # 22 Dec 2026 (the coordinator, from A3-odd-2's gap notes: Rajesh Power, the only company in Multi Utilities; 4 of the 5 Jute companies; 9 of the
+    # 12 in Road Transport had no stored results): the companies of Learn's industry docs that have no stored report, outside the top set, judged by
+    # their own doc (learn/gapset.py): those whose doc has a Full report first, then those of the A3-extra docs, each by rank, at most
+    # LEARN_GAP_LIMIT. ingest-all gives them a share of each run (worker.LEARN_GAP_PER_RUN); prune's guard (iii) above already keeps every company
+    # of a Full-report doc's group, the macro and sector docs included, so a loaded one stays. A company whose last attempt failed or was refused (a
+    # BSE-only code the provider does not hold) waits LEARN_GAP_RETRY_H before it is asked again, so it never takes the share night after night.
+    LEARN_GAP_LIMIT = int(os.getenv("LEARN_GAP_LIMIT") or 300)
+    LEARN_GAP_RETRY_H = 72
+
+    async def learn_gap_symbols(self, statement: str = "consolidated", limit: Optional[int] = None, cap: Optional[int] = None) -> List[Tuple[str, str]]:
+        """[(symbol, kind)] of the Learn gap set, in load order: kind "named" (a deep report named it, gapset.named(); any rank) first, then
+        "report" (its own doc has a Full report) before "extra" (its own doc is an A3-extra doc), each by rank, those only outside the top `limit`;
+        every one with no stored summary and not refused within LEARN_GAP_RETRY_H; at most `cap` (LEARN_GAP_LIMIT)."""
+        cap = self.LEARN_GAP_LIMIT if cap is None else cap
+        if cap <= 0:
+            return []
+        from .learn import gapset
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(
+                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                "SELECT r.symbol, r.rn, c.macro_sector, c.sector, c.industry, c.basic_industry FROM ranked r "
+                "JOIN company_classification c ON c.symbol = r.symbol "
+                "LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "
+                "WHERE r.rn > $2 AND s.symbol IS NULL "
+                "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
+                "ORDER BY r.rn", statement, limit or 0, self.LEARN_GAP_RETRY_H)
+            # the named companies (gapset.named(): refills a deep report asked for), at any rank, while they have no stored summary
+            named = await conn.fetch(
+                "SELECT n.symbol FROM unnest($2::text[]) WITH ORDINALITY AS n(symbol, i) "
+                "LEFT JOIN snapshots s ON s.symbol = n.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = n.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "
+                "WHERE s.symbol IS NULL "
+                "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
+                "ORDER BY n.i", statement, gapset.named(), self.LEARN_GAP_RETRY_H)
+        first = [(r["symbol"], gapset.NAMED) for r in named]
+        seen = {s for s, _ in first}
+        picked = [(r["symbol"], gapset.kind_of(dict(r))) for r in rows if r["symbol"] not in seen]
+        return (first + [(s, k) for s, k in picked if k == gapset.REPORT] + [(s, k) for s, k in picked if k == gapset.EXTRA])[:cap]
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
         """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results",

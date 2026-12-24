@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import time
 from datetime import datetime, timezone
@@ -21,6 +22,7 @@ from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
 from .alerts import HEARTBEAT_STALE_S
 
 router = APIRouter(prefix="/api/jobs")
+log = logging.getLogger("finlit.jobs.status")
 _cache: Dict[str, Any] = {"t": 0.0, "body": None}
 
 
@@ -346,6 +348,12 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     # only, like the disk figures above, so a slow minute can be told apart from the website's own holds by anyone checking the site's health
     from .. import hostwatch
     out["host"] = hostwatch.public(await hostwatch.recent(redis, 60))
+    # 24 Dec 2026 (for #899): captured shareholding answers the batch read could not use (finlit/holdings_screen.py), counted, never silent
+    try:
+        from ..holdings_screen import capture_unreadable
+        out["ownershipCapture"] = capture_unreadable()
+    except Exception:   # noqa: BLE001 - a count for the status page never breaks the status page
+        log.warning("ownership capture count not read", exc_info=True)
     # 18 Dec 2026: what in the website holds the most, hourly (finlit/webmem.py): code names and estimated MB only, to see which one grows
     from .. import webmem
     out["webMemory"] = {"snapshots": await webmem.recent(redis, 12),

@@ -146,8 +146,10 @@ async def run(settings: Any, store: Any, gap: float = 0.0, only: Optional[List[s
                     break
                 took = time.monotonic() - t0
                 calls = sum(ai_modes.blocked.values()) - before
+                from .answershape import report as explains     # P2 (24 Dec 2026): the "explains" check, reported, never a problem yet
                 records.append({"id": r["id"], "rung": rung_of(got), "seconds": round(took, 1),
-                                "problems": problems(r, got, took, calls, bound, held), "words": len(str(got.get("text") or "").split())})
+                                "problems": problems(r, got, took, calls, bound, held), "words": len(str(got.get("text") or "").split()),
+                                "explains": explains(str(got.get("text") or ""), got.get("done"), str(r["question"]))})
                 if gap and i + 1 < len(todo):
                     await asyncio.sleep(max(0.0, gap - took))
     finally:

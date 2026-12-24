@@ -55,8 +55,8 @@
   "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
   "level": "basic_industry",
   "name": "Railway Wagons",
-  "from": "Mar 2026",
-  "to": "Jun 2026",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
   "readAt": "2026-12-23",
   "companies": [
    {
@@ -64,28 +64,24 @@
     "name": "Jupiter Wagons Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 68.31,
+      "to": 68.31,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 3.47,
+      "to": 3.02,
+      "change": -0.45
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.8,
+      "to": 0.8,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 27.43,
+      "to": 27.87,
+      "change": 0.44
      },
      "pledge": {
       "from": 0.0,
@@ -99,29 +95,34 @@
     "name": "Oriental Rail Infrastructure Ltd",
     "holders": {
      "promoter": {
-      "from": 57.69,
-      "to": 57.69,
-      "change": 0.0
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "fii": {
-      "from": 0.15,
-      "to": 0.11,
-      "change": -0.04
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "dii": {
-      "from": 0.0,
-      "to": 0.0,
-      "change": 0.0
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "public": {
-      "from": 42.16,
-      "to": 42.2,
-      "change": 0.04
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "pledge": {
-      "from": 0.0,
-      "to": 0.0,
-      "change": 0.0
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
      }
     }
    },
@@ -130,28 +131,24 @@
     "name": "Titagarh Rail Systems Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 40.46,
+      "to": 40.46,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 10.87,
+      "to": 11.38,
+      "change": 0.51
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 15.39,
+      "to": 15.95,
+      "change": 0.56
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 33.27,
+      "to": 32.2,
+      "change": -1.07
      },
      "pledge": {
       "from": 0.06,
@@ -164,50 +161,50 @@
   "summary": {
    "promoter": {
     "label": "Promoters",
-    "companies": 1,
+    "companies": 2,
     "rose": 0,
     "fell": 0,
-    "held": 1,
+    "held": 2,
     "medianChange": 0.0,
-    "noData": 2
+    "noData": 1
    },
    "fii": {
     "label": "Foreign institutions (FII/FPI)",
-    "companies": 1,
-    "rose": 0,
+    "companies": 2,
+    "rose": 1,
     "fell": 1,
     "held": 0,
-    "medianChange": -0.04,
-    "noData": 2
+    "medianChange": 0.03,
+    "noData": 1
    },
    "dii": {
     "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
-    "companies": 1,
-    "rose": 0,
+    "companies": 2,
+    "rose": 1,
     "fell": 0,
     "held": 1,
-    "medianChange": 0.0,
-    "noData": 2
+    "medianChange": 0.28,
+    "noData": 1
    },
    "public": {
     "label": "Retail & others",
-    "companies": 1,
+    "companies": 2,
     "rose": 1,
-    "fell": 0,
+    "fell": 1,
     "held": 0,
-    "medianChange": 0.04,
-    "noData": 2
+    "medianChange": -0.32,
+    "noData": 1
    },
    "pledge": {
     "label": "Promoter shares pledged (% of promoter shares)",
-    "companies": 3,
+    "companies": 2,
     "rose": 0,
     "fell": 0,
-    "held": 3,
+    "held": 2,
     "medianChange": 0.0,
-    "noData": 0,
+    "noData": 1,
     "withPledge": 1,
-    "ofWithFigures": 3,
+    "ofWithFigures": 2,
     "medianPledgeAmongPledged": 0.06,
     "largest": [
      {
@@ -227,31 +224,31 @@
   "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
   "weighted": {
    "basis": "weighted by market value at the prices of 2026-12-23 (the same weights for both quarters), over the companies with both quarters' figures",
-   "from": "Mar 2026",
-   "to": "Jun 2026",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
    "promoter": {
-    "from": 57.69,
-    "to": 57.69,
+    "from": 53.67,
+    "to": 53.67,
     "change": 0.0,
-    "companies": 1
+    "companies": 2
    },
    "fii": {
-    "from": 0.15,
-    "to": 0.11,
-    "change": -0.04,
-    "companies": 1
+    "from": 7.36,
+    "to": 7.41,
+    "change": 0.05,
+    "companies": 2
    },
    "dii": {
-    "from": 0.0,
-    "to": 0.0,
-    "change": 0.0,
-    "companies": 1
+    "from": 8.47,
+    "to": 8.76,
+    "change": 0.29,
+    "companies": 2
    },
    "public": {
-    "from": 42.16,
-    "to": 42.2,
-    "change": 0.04,
-    "companies": 1
+    "from": 30.5,
+    "to": 30.15,
+    "change": -0.35,
+    "companies": 2
    }
   }
  },
@@ -1212,5 +1209,8 @@
     }
    ]
   }
+ },
+ "refreshed": {
+  "ownership": "2026-12-24T07:58:12+00:00"
  }
 }

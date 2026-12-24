@@ -399,6 +399,16 @@ def bare_figures(text: str, label_texts: List[str]) -> List[str]:
     return out
 
 
+def unchanged(text: str, slot: Dict[str, Any]) -> List[str]:
+    """"Unchanged" (flat, steady, held at ...) said of a figure and the different figure it is compared with: "margin held at {{a}} against
+    {{b}}" with 23.7% and 25.8% holds the slot, so the writer tries again (#862, 24 Dec 2026, AI-CONTENT's scan of the deep reports). The
+    same rule as the answer check and the server (ask/consistency.py, standard library only)."""
+    from ...ask.consistency import unchanged_mismatch
+    byid = {h["id"]: h for h in slot.get("handles") or []}
+    shown = HANDLE.sub(lambda m: byid[m.group(1)]["text"] if m.group(1) in byid else m.group(0), text or "")
+    return [f"says unchanged (flat, steady, held) of two different figures: {pair}; say how it moved" for pair in unchanged_mismatch(shown)]
+
+
 def check(text: str, slot: Dict[str, Any]) -> List[str]:
     """The runner's own check of one slot (the server checks again, in full)."""
     allowed = {h["id"] for h in slot.get("handles") or []}
@@ -657,7 +667,7 @@ def compute(export: Dict[str, Any], writer: Optional[Writer] = None,
                     continue
                 gen_s, toks, res["tokens"] = gen_s + (clock() - t1), toks + n, res["tokens"] + n
                 text, bad = bind(capitalise(clean(raw)), slot)
-                why = bad + check(text, slot) + attribution(text, slot) + superlatives(text, slot) + comparisons(text, slot)
+                why = bad + check(text, slot) + attribution(text, slot) + superlatives(text, slot) + comparisons(text, slot) + unchanged(text, slot)
                 if not why:
                     res["slots"][slot["id"]] = text
                     res["first_try" if attempt == 0 else "retried"] += 1

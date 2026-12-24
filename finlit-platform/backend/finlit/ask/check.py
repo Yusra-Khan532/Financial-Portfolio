@@ -39,7 +39,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import bankcheck, irischeck, qbank, recheck867, shape
+from . import answershape, bankcheck, irischeck, qbank, recheck867, shape
 from .service import ADVICE, glossary_term_of, reads_like_advice  # noqa: F401  (ADVICE kept for callers)
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
@@ -320,6 +320,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     row = by_id[qid]
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"), await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     if qset == "iris":
                         fixed = irischeck.adjust(fixed, got["text"], row)
                     g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
@@ -341,6 +342,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
                                         await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
+                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     if g is None and got["text"] and client is None:
                         from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code

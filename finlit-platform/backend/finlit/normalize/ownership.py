@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from typing import Any, Dict, List, Optional, Tuple
 
 from .common import parse_date, rnd
@@ -18,6 +20,19 @@ CATEGORY_BUCKET = {
 BUCKETS = ["promoters", "fii", "dii", "public", "government", "others"]
 LABELS = {"promoters": "Promoters", "fii": "Foreign institutions (FII)", "dii": "Domestic institutions (DII)",
           "public": "Retail & others", "government": "Government", "others": "Non-promoter non-public"}
+
+
+def _figure(value: Any) -> Optional[float]:
+    """A holding as a number, or None when it is not one (24 Dec 2026, for #899, hardening: a provider answer read with Python's
+    json can carry NaN, as the capture stores it, and float() kept it as NaN and raised on "-"). NaN, infinity, text such as "-" and booleans are missing figures.
+    Pure: tested."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
 
 
 def _quarter_key(label: str):
@@ -57,10 +72,10 @@ def shareholding(payload: Any, limit: Optional[int] = None) -> dict:
             continue
         data = row.get("data") or {}
         for i, col in enumerate(columns):
-            value = data.get(col)
+            value = _figure(data.get(col))
             if value is None:
                 continue
-            series[bucket][i] = round((series[bucket][i] or 0) + float(value), 2)
+            series[bucket][i] = round((series[bucket][i] or 0) + value, 2)
     return finish(columns, series)
 
 

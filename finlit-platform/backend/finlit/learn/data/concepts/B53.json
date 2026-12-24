@@ -60,7 +60,7 @@
    "short": null,
    "access": "free",
    "layer": "live",
-   "lead": "US GDP grew at a 4.3% annual rate in Jul–Sep 2026; payrolls were flat in November, unemployment 4.0%, and consumer prices rose 3.7% on a year.",
+   "lead": "US GDP grew at a 4.3% annual rate in Jul–Sep 2026; payrolls were flat in November; unemployment was 4.0%, and consumer prices rose 3.7% on a year.",
    "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Real GDP growth</small><b>4.3%</b><span>Jul–Sep 2026, annual rate · BEA</span></div><div class=\"kd-tile\"><small>Payrolls</small><b>−6,000</b><span>Nov 2026 · BLS</span></div><div class=\"kd-tile\"><small>Unemployment</small><b>4.0%</b><span>Nov 2026 · BLS</span></div><div class=\"kd-tile\"><small>CPI inflation</small><b>3.7%</b><span>Nov 2026, on a year · BLS</span></div><div class=\"kd-tile\"><small>Core CPI</small><b>2.9%</b><span>Nov 2026, on a year · BLS</span></div><div class=\"kd-tile\"><small>New-home sales</small><b>701,000</b><span>Oct 2026, annual rate · Census</span></div></div>",
    "blocks": [],
    "lenses": null,
@@ -75,11 +75,11 @@
    "access": "free",
    "layer": "event",
    "lead": "The BEA's third estimate left Jul–Sep growth at 4.3%; November's jobs report showed flat payrolls, and November's prices fell 0.1% in the month.",
-   "body_html": "<ul class=\"kd-chg\"><li><time>23 Dec 2026</time><span>GDP for Jul–Sep 2026, third estimate: 4.3% annual rate, unchanged from the second estimate, after 2.2% in Apr–Jun. <a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a></span></li><li><time>10 Dec 2026</time><span>CPI for November: −0.1% in the month, 3.7% on a year; core 2.9%. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>4 Dec 2026</time><span>Jobs for November: payrolls −6,000; September and October revised down by 78,000; unemployment 4.0%; hourly earnings +3.0% on a year. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/empsit.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>25 Nov 2026</time><span>New-home sales for October: 701,000 annual rate; median price $391,300. <a class=\"kd-lk2\" href=\"https://www.census.gov/construction/nrs/current/index.html\" target=\"_blank\" rel=\"noopener\">Census Bureau</a></span></li></ul>",
+   "body_html": "<ul class=\"kd-chg\"><li><time>23 Dec 2026</time><span>GDP for Jul–Sep 2026, third estimate: 4.3% annual rate, as in the second estimate; Apr–Jun grew 2.2%. <a class=\"kd-lk2\" href=\"https://www.bea.gov/data/gdp/gross-domestic-product\" target=\"_blank\" rel=\"noopener\">BEA</a></span></li><li><time>10 Dec 2026</time><span>CPI for November: −0.1% in the month, 3.7% on a year; core 2.9%. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/cpi.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>4 Dec 2026</time><span>Jobs for November: payrolls −6,000; September and October revised down by 78,000; unemployment 4.0%; hourly earnings +3.0% on a year. <a class=\"kd-lk2\" href=\"https://www.bls.gov/news.release/empsit.nr0.htm\" target=\"_blank\" rel=\"noopener\">BLS</a></span></li><li><time>25 Nov 2026</time><span>New-home sales for October: 701,000 annual rate; median price $391,300. <a class=\"kd-lk2\" href=\"https://www.census.gov/construction/nrs/current/index.html\" target=\"_blank\" rel=\"noopener\">Census Bureau</a></span></li></ul>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 78
+   "words": 77
   },
   {
    "no": 3,

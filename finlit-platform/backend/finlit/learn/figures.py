@@ -333,8 +333,10 @@ def fill(h: str, figs: Optional[Dict[str, Any]], written_on: Optional[str] = Non
             note = f"As written on {day(written_on)}" if written_on else "As written"
             return f'<span class="lv lv-old" title="{html.escape(note, quote=True)}">{was}</span>'
         note = f"{SOURCE}, {day(figs['as_of'])}" if figs and figs.get("as_of") else SOURCE
-        return f'<span class="lv" title="{html.escape(note, quote=True)}">{html.escape(now, quote=False)}</span>'
-    from . import onedate               # task #890 step e: "(prices of <date>)" beside filled figures says their date (learn/onedate.py)
+        # data-w: the written text, for onedate.align alone (a sentence that keeps a written price date shows it); align always removes it
+        return (f'<span class="lv" data-w="{html.escape(was, quote=True)}" title="{html.escape(note, quote=True)}">'
+                f'{html.escape(now, quote=False)}</span>')
+    from . import onedate               # task #890 step e: one day per sentence under "(prices of <date>)" (learn/onedate.py)
     return onedate.align(MARK.sub(one, h), (figs or {}).get("as_of"))
 
 
