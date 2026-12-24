@@ -334,7 +334,8 @@ def fill(h: str, figs: Optional[Dict[str, Any]], written_on: Optional[str] = Non
             return f'<span class="lv lv-old" title="{html.escape(note, quote=True)}">{was}</span>'
         note = f"{SOURCE}, {day(figs['as_of'])}" if figs and figs.get("as_of") else SOURCE
         return f'<span class="lv" title="{html.escape(note, quote=True)}">{html.escape(now, quote=False)}</span>'
-    return MARK.sub(one, h)
+    from . import onedate               # task #890 step e: "(prices of <date>)" beside filled figures says their date (learn/onedate.py)
+    return onedate.align(MARK.sub(one, h), (figs or {}).get("as_of"))
 
 
 def marks(h: str) -> List[Tuple[str, str]]:

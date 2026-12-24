@@ -409,6 +409,12 @@ class Supervisor:
             # after its settle whatever was free. A job whose promise runs in active hours (results, results-light, calendars, market-mood: what
             # members see through the day) and is past it takes the run-alone turn itself, as a raised job does.
             raised = raised or (job.sla.kind == "active" and job.name in plan.late_due)
+            # 24 Dec 2026 (for #899, the live table at 02:05 UTC, before the open): after the jobs move nothing ran and the gate read 0 MB free for
+            # hours (the new processes resident); candles, technicals (a session promise) and price-sections were late and each waited for its
+            # weight to be free at that moment, as only a late ACTIVE job took the turn. A late job with a market-facing promise (_market_facing:
+            # active or session, or a short promise on a dataset members see) takes the run-alone turn itself the same way; long jobs only (bulk
+            # and audit: candles, technicals, price-sections, lab-scanner, sectors), light jobs as before (the coordinator, 24 Dec 02:03 UTC)
+            raised = raised or (job.cls in LONG_CLASSES and job.name in plan.late_due and self._market_facing(job))
             # #898: a job inside its own start hours with a hard end (the sector build) takes the run-alone turn itself, as a raised job does
             raised = raised or job.name in plan.deadline
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
@@ -745,6 +751,11 @@ class Supervisor:
         # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
         # goes before the run-alone claim and the starved jobs, right after the live prices
         active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}
+        # 24 Dec 2026 (for #899, the coordinator at 02:21 UTC): a late long job with a market-facing promise (candles, technicals,
+        # price-sections, lab-scanner, sectors: the pre-open chain) is looked at before the starved jobs, so it takes the next run-alone turn
+        # (_blocker) ahead of them; one at a time, and the starved jobs come right after it. The dependency rule keeps its say, as for the
+        # starved jobs: a prerequisite its due dependent goes without (yields: technicals while the morning sector build continues) is not moved up
+        market_late_long = {n for n in plan.late_due if self.jobs[n].cls in LONG_CLASSES and self._market_facing(self.jobs[n]) and n not in yields}
         # for #898 (22 Dec 2026, 05:15 IST, the live table): the sector build may START only 03:30-07:30 IST and needs about 1 h 50 min before the
         # 09:15 open, but it waited behind world-cluster's run-alone claim and, being inside its own promise, would give way to every late job
         # waiting for memory (eight world jobs were overdue), so the board would open on the last session's figures. A due job inside its own
@@ -772,15 +783,18 @@ class Supervisor:
         rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in night else 3 if n in demoted else 4)
                 if demoted or first or night else (lambda n: 0))
         # a due_by job keeps its own bound (DUE_BY_PASSED_MAX_S) and stays after the market-facing late jobs (#2155)
+        # 23 Dec 2026 (for #899, the coordinator: finedge-export starved 62 hours): a due_by job was left out of this bound altogether, so behind a
+        # run-alone claim and the late jobs it could wait for ever. It keeps its own bound (DUE_BY_PASSED_MAX_S, after the market-facing late
+        # jobs, #2155) for a day; past DAILY_TURN_H it counts like any other starved job (every job runs every day)
         starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H
-                         and not self.jobs[n].due_by}
+                         and (not self.jobs[n].due_by or w >= DAILY_TURN_H)}
         if claim and starved_first and claim not in starved_first and claim not in night:
             claim = None              # the claim goes back to the queue behind a job starved past the bound (STARVED_FIRST_EXTRA_H)
         # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)
         # inside the capture-first hours the capture also goes before a job starved past the bound (#2160): night holds it only when no
         # market-facing job is late (else it is demoted), and the starved job gets its turn once the capture is done or at 09:00 IST
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
-                                                     j.name not in night, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+                                                     j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
