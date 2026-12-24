@@ -1,0 +1,33 @@
+ABC POWER SYSTEMS LIMITED
+CIN: L00000GJ2010PLC000000
+(Listed on the SME platform)
+STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE HALF YEAR ENDED 30 SEPTEMBER 2026
+(₹ in lakhs, except per share data)
+                                         Half year ended                          Year ended
+Sr.  Particulars                  30.09.2026   31.03.2026   30.09.2025   31.03.2026
+No.                               (Unaudited)  (Audited)  (Unaudited)  (Audited)
+I    Revenue from operations                      6,412.35     5,890.60     5,104.25    10,994.85
+II   Other income                                    41.20        38.75        30.10        68.85
+III  Total income (I+II)                          6,453.55     5,929.35     5,134.35    11,063.70
+IV   Expenses
+     (a) Cost of materials consumed               3,820.10     3,512.40     3,060.75     6,573.15
+     (b) Purchases of stock-in-trade                210.45       198.20       180.60       378.80
+     (c) Changes in inventories of finished goods, work-in-progress and stock-in-trade      (64.30)        22.10      (12.40)         9.70
+     (d) Employee benefits expense                  612.80       590.35       540.20     1,130.55
+     (e) Finance costs                               88.15        91.30        95.60       186.90
+     (f) Depreciation and amortisation expense       120.40       116.85       110.30       227.15
+     (g) Other expenses                             704.25       650.40       590.15     1,240.55
+     Total expenses (IV)                          5,491.85     5,181.60     4,565.20     9,746.80
+V    Profit before exceptional and extraordinary items and tax (III-IV)       961.70       747.75       569.15     1,316.90
+VI   Exceptional items                                   -      (15.00)            -      (15.00)
+VII  Extraordinary items                                 -            -            -            -
+VIII Profit before tax (V+VI-VII)                   961.70       732.75       569.15     1,301.90
+IX   Tax expense
+     (1) Current tax                                228.10       180.20       140.35       320.55
+     (2) Deferred tax                                 6.35         4.10         3.05         7.15
+     Total tax expense                              234.45       184.30       143.40       327.70
+X    Profit for the period (VIII-IX)                727.25       548.45       425.75       974.20
+XI   Paid-up equity share capital (Face value of ₹ 10 each)     1,250.00     1,250.00     1,250.00     1,250.00
+XII  Earnings per equity share (not annualised for half years)
+     (1) Basic (₹)                                    5.82         4.39         3.41         7.79
+     (2) Diluted (₹)                                  5.82         4.39         3.41         7.79

@@ -8,7 +8,7 @@ scripts/export_embed_model.py): no outside service, no key, no cost per word. Pe
 retrieval test shows ours find the right page as often (docs/finlit-ai/PLAN.md, B1); then the live search switches (B1b).
 
 Measured on 18 Dec 2026 with the image's own model file (one thread): loading it takes the process from 41 to 121 MB; a question (at most 64
-tokens) takes 8 ms; passages of 512 tokens take about 263 ms each, 312 MB at the peak in batches of 4 (587 MB in batches of 8, so 4 it is). The
+tokens) takes 8 ms; passages of 512 tokens take about 263 ms each, 312 MB at the peak in batches of 4 (587 MB in batches of 8; 2 since 24 Dec, BATCH). The
 server had 122 MB free at that hour (task #542), so the vectors are made by a job in the jobs container, in the night shift, under the supervisor's
 memory gate, and a run pauses and then stops (to continue the next night) whenever the host's free memory falls below OWN_EMBED_MIN_FREE_MB.
 
@@ -40,7 +40,20 @@ MODEL_DIR = Path(os.environ.get("EMBED_MODEL_DIR", "/app/models/embed"))
 DIMS = 384
 WINDOW = 512                 # the model's own limit, [CLS] and [SEP] included
 OVERLAP = 64                 # tokens shared by two windows of one text
-BATCH = 4                    # windows a model call: 312 MB at the peak (measured), 8 would be 587 MB
+
+
+def batch_from(env: Any) -> int:
+    """Windows per model call: OWN_EMBED_BATCH, default 2, never below 1. Measured 18 Dec 2026 (one thread, the arena off): 312 MB at the peak in
+    batches of 4, 587 MB in batches of 8, so about 69 MB a window over about 37 MB; 2 is about 175 MB. 24 Dec 2026 (for #899, the coordinator: on
+    the 2 GB host every MB a job really holds is the website's to lose): 2. The same windows, the same vectors (the attention mask makes the batch
+    invisible), about the same time per window on one thread, so a run's box and limit do the same work. MEM measures the first runs."""
+    try:
+        return max(1, int(env.get("OWN_EMBED_BATCH", "2")))
+    except (TypeError, ValueError):
+        return 2
+
+
+BATCH = batch_from(os.environ)
 MAX_WINDOWS = 6              # a passage is at most 3,000 characters (passages.PART_CHARS), about 2 windows; a Learn piece is about 1 (task #760)
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 QUERY_TOKENS = 64

@@ -292,7 +292,7 @@ def test_the_job_is_registered_after_the_sector_job_without_changing_any_other_j
     s = jobs["sectors"]
     assert (s.priority, s.max_runtime_min, s.weight_mb, s.stall_min, s.prerequisites, s.max_attempts) == (13, 90, 450, 45, ("technicals",), 5)
     b = jobs["breadth"]
-    assert (b.priority, b.max_runtime_min, b.weight_mb, b.prerequisites) == (16, 30, 400, ("sectors",))
+    assert (b.priority, b.max_runtime_min, b.weight_mb, b.prerequisites) == (16, 30, 490, ("sectors",))   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
 
 
 def test_the_probe_is_wired():
