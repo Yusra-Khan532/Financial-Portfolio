@@ -1,0 +1,2298 @@
+{
+ "schema": 1,
+ "doc_id": "K190",
+ "path": "/learn/knowledge/market-concepts/demat-depositories-and-settlement",
+ "title": "Demat Accounts, Depositories and How a Share Trade Settles",
+ "category": "Financial Glossary & Market Concepts",
+ "sub": "How shares are held with NSDL and CDSL, who does what in a trade, how T+1 settlement works hour by hour, what a trade costs, and the rules that protect client securities.",
+ "as_of": "2026-12-23",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Listed shares in India are transferred only as electronic entries with NSDL or CDSL, save on death or a change in joint names, and a share bought reaches the buyer's demat account by 3:30 PM the next working day under T+1.",
+   "body_html": "<p>A share in an Indian listed company no longer exists as a paper certificate for most investors. It exists as an entry in a demat account, a record kept by one of two depositories, NSDL and CDSL, through an agent called a depository participant (DP). SEBI describes the demat account as working like a bank account or a locker for securities: shares, bonds, mutual fund units and exchange-traded funds sit in it in electronic form. The person whose name is recorded is the beneficial owner, and the Depositories Act, 1996 gives that person every right in the shares, while the depository is the registered owner only so that transfers can be made.</p> <p>Buying a share involves four separate institutions, each with one job. The stock exchange is where orders meet and trades are made. The broker is a SEBI-registered trading member who holds the client's trading account and sends orders. The clearing corporation steps in after the trade, works out what each side owes, collects shares and money (pay-in) and hands them over (pay-out). The depository moves the shares between accounts. A trading account is for transacting; the demat account is for holding. SEBI's December 2026 consultation paper records that around 93% of demat accounts had at least one trading account mapped to them on 31 August 2026.</p> <p>India has settled every stock on T+1 since 27 January 2023: a trade made on day T settles on the next working day. On T+1, pay-in is due by 11:00 AM, the clearing corporation pays out funds by 1:30 PM and securities by 3:30 PM, and since 14 October 2024 the securities go straight into the client's own demat account rather than through the broker's account. An optional same-day cycle, T+0, runs alongside: from 31 January 2025 it was extended beyond its 25 beta stocks to the top 500 by market capitalisation, added 100 at a time each month. The United States reached T+1 only in May 2024.</p> <p>The document also sets out the costs a trade carries (securities transaction tax, stamp duty, exchange charges, SEBI's fee and GST on the broker's services) with a worked example computed in FinLit's calculation, the rules on demat charges and the Basic Services Demat Account, the safeguards built after the Karvy Stock Broking case of 2019, and the changes SEBI has announced and not yet put into force.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A demat account holds securities in electronic form with NSDL or CDSL through a depository participant, and since 1 April 2019 a listed share can be transferred only in that form, except on death or a change in the order of joint names.",
+   "body_html": "<p><b>Dematerialisation</b> is the conversion of a paper share certificate into an electronic balance. The Depositories Act, 1996 says that all securities held by a depository are dematerialised and fungible. <b>Fungible</b> means that one share of a company in the depository is interchangeable with any other share of the same company: the system tracks how many shares each owner has, not which numbered certificate. The reverse step, turning an electronic balance back into a certificate, is <b>rematerialisation</b>. Section 14 of the Act lets a beneficial owner opt out of the depository for a security, and the issuer then has thirty days from the depository's intimation to issue the certificate.</p> <p>A <b>depository</b> is the institution that keeps the electronic record. India has two, NSDL and CDSL. A depository does not deal with investors one by one; it acts through <b>depository participants</b> (DPs), which are registered with it and open and run the accounts. The <b>beneficial owner</b>, in the words of the Act, is the person whose name is recorded as such with a depository. Section 10 sets out the split that makes the system work: the depository is deemed to be the registered owner only for effecting transfers of ownership, it has no voting rights or other rights in the securities, and the beneficial owner is entitled to all the rights and benefits and carries all the liabilities. Dividends, bonus shares and votes therefore belong to the account holder, not to NSDL or CDSL.</p> <p>A <b>trading account</b> is different. It is opened with a SEBI-registered stock broker (a trading member of an exchange). Each trading account has a Unique Client Code (UCC) and is linked to the client's demat account through PAN. SEBI's own summary is that the demat account is meant for holding securities, while the trading account is used for active transactions, that is buying and selling. A person can hold shares in a demat account with no trading account at all, but cannot place an order on the exchange without a trading account. Stock exchanges send UCC data (PAN, segment, broker codes and UCC) to the depositories every day, though not the status of the trading account.</p> <h3>Why demat became the only way to transfer</h3> <p>The Act of 1996 gave every subscriber to a new issue the choice of certificates or a depository holding. Paper was never abolished outright. What changed was transfer. SEBI announced in December 2018 that, except for transmission (passing shares on after a death) or transposition (changing the order of names in a joint holding), requests to transfer listed securities would not be processed unless the securities were dematerialised, with effect from 1 April 2019; the earlier date of 5 December 2018 had been extended. SEBI clarified in March 2019 that investors may still hold physical certificates after that date, but must dematerialise them before any transfer. Dematerialising old certificates follows fixed steps: the DP sends the certificate and details to the issuer within seven days, and the issuer has fifteen days to confirm to the depository, cancel the certificate and put the depository's name in its register.</p> <p>The context matters for how settlement works. Because every listed share that changes hands now passes through a depository, the clearing corporation can deliver shares by an electronic debit and credit, the depository can check each delivery against what the client actually owes, and a client can see every movement in a single consolidated statement. The business side of the two depositories, including how many accounts they hold, is covered on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">depositories, clearing houses and other intermediaries</a> page, which tracks NSDL and CDSL as companies.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Under T+1, obligations are downloaded by 9:00 AM on the day after the trade, shares and money are paid in by 11:00 AM, funds are paid out by 1:30 PM and shares are credited to the buyer's own demat account by 3:30 PM.",
+   "body_html": "<p>This section follows one equity delivery trade from order to settlement. The timings are SEBI's activity schedule for T+1 rolling settlement, consolidated in the master circular for stock exchanges and clearing corporations of 30 December 2024. \"T\" is the trade day; \"T+1\" is the next working day.</p> <h3>Step 1: the order and the trade (day T)</h3> <p>The buyer places an order through a broker, using a trading account identified by its UCC. Before the order goes to the exchange, the broker collects upfront margin: SEBI's rules require brokers in the cash segment to collect the upfront margins from clients before the trade, and other margins by the settlement day. How margins are sized is explained in FinLit's <a href=\"/learn/knowledge/market-concepts/leverage-margin-and-short-selling\">leverage, margin and short selling</a> document; for settlement, what matters is that the broker needs enough from the client to cover the risk until pay-in. The exchange matches the buy order against a sell order. The broker must send a contract note, the record of the trade, within 24 hours of execution.</p> <h3>Step 2: clearing (night of T, morning of T+1)</h3> <p>Clearing is the calculation of who owes what. The clearing corporation works out each client's net delivery obligation and produces final obligations: how many shares each clearing member must deliver and how much money each must pay. Behind this sits a guarantee. SEBI's rules require each clearing corporation to keep a Core Settlement Guarantee Fund for each segment of each exchange, to guarantee the settlement of trades made there; if a clearing member fails to honour its settlement commitments, the fund meets that member's obligations and settlement goes on as normal. On the morning of T+1, trades of clients with custodians must be confirmed to the clearing corporation by 7:30 AM; for ordinary clients this step does not apply. Final obligations are downloaded to custodians and brokers by 9:00 AM on T+1. This document does not describe the individual clearing corporations, because FinLit has not verified them from primary sources.</p> <h3>Step 3: pay-in (by 11:00 AM on T+1)</h3> <p>Pay-in is the delivery of shares and money to the clearing corporation. The seller's shares leave the seller's demat account for the broker's pool account, then go on to the clearing member's pool account and to the clearing corporation. Securities in a broker's pool account can move only to the mapped clearing member's pool account; no other pool-to-pool transfer is allowed. Two safeguards run at this stage. First, the depository checks every transfer from a client's demat account against the client-wise delivery obligation sent by the clearing corporation (UCC, broker and clearing member codes, the security and the quantity); a transfer whose codes do not match is rejected, and any excess quantity is moved only up to the obligation. Second, the move needs the client's authority: a delivery instruction or a DDPI, described in step 6. The buyer's broker pays in the money for the purchase.</p> <h3>Step 4: pay-out of funds (by 1:30 PM on T+1)</h3> <p>The clearing corporation pays the sale proceeds to the seller's clearing member and broker. Unless the client has agreed otherwise, the broker must settle the money with the client within 24 hours of pay-out. Many clients instead authorise a running account; the broker then keeps the balance and settles it monthly or quarterly on dates the exchanges announce, which SEBI's timeline table describes as the first Friday or Saturday of the month or quarter. A client can ask for money lying with the broker at any time; the broker has one working day to transfer it if it holds the funds, and three working days if they sit with the clearing member or clearing corporation. At the end of each day brokers must pass clients' clear credit balances up to the clearing corporation, held only as cash, a lien on fixed deposits made from client funds or a pledge of overnight mutual fund units.</p> <h3>Step 5: pay-out of securities (by 3:30 PM on T+1)</h3> <p>Since 14 October 2024 the clearing corporation credits bought shares directly into each client's demat account, except for clients with custodians. To make this possible, securities pay-out moved from 1:30 PM to 3:30 PM, and shares now reach the client on settlement day itself rather than one working day after the broker received them. If a buyer has not paid in full, the shares still go into the buyer's demat account, but with an automatic pledge marked \"unpaid\" in favour of the broker's client unpaid securities pledgee account. If the client pays within five trading days after pay-out, the pledge is released. If not, the broker must dispose of the shares in the market within five trading days after pay-out, after telling the client by email or SMS one trading day before the sale; any profit or loss on that sale is passed to the client's account. A pledge neither invoked nor released within seven trading days is released automatically.</p> <h3>Step 6: the authority to move a client's shares</h3> <p>A DP may move securities out of an account only on the beneficial owner's instructions. Clients give these one at a time, or through a standing authority. Until 2022 that authority was usually a power of attorney (PoA). SEBI replaced it with the <b>Demat Debit and Pledge Instruction</b> (DDPI) for settlement deliveries and margin pledges from 1 September 2022, and for mutual fund transactions on exchange platforms and open-offer tendering from 18 November 2022. A DDPI can be used only for those four purposes: delivering shares for settlement through the same broker, pledging and re-pledging for margin, mutual fund transactions on the exchange platform, and tendering in open offers. It needs the client's explicit consent, must be stamped (it can be signed digitally), and a broker may not force a client to sign it or refuse service if the client declines. A PoA signed earlier stays valid until revoked, and SMS alerts are compulsory for accounts run under one (except non-individuals, foreign nationals and NRIs).</p> <h3>Step 7: early pay-in and the block mechanism</h3> <p>A seller can also hand over shares before the obligation falls due. Under the <b>block mechanism</b>, the shares are blocked in the client's own demat account in favour of the clearing corporation rather than moved to the broker; if the sale is not executed, they are unblocked at the end of day T. Blocking became mandatory for all early pay-in transactions from 14 November 2022. When shares are blocked or paid in early, all margins on the sale are treated as collected. From four months after SEBI's circular of 22 October 2026, an accepted early pay-in will also free the client from margin on subsequent buy or sell positions up to its value (the lower of the early pay-in value and the value sold).</p> <h3>Margin by pledge, not by transfer</h3> <p>A client who wants to use shares as margin no longer hands them over. From 1 June 2020, brokers accept client securities as collateral only through a \"margin pledge\" created in the depository system, and transferring title to the broker for margin is prohibited. The client pledges to the broker, the broker re-pledges to the clearing member, the clearing member re-pledges to the clearing corporation, and the whole chain shows in the client's own demat account. Re-pledged securities give exposure only to that client. An off-market transfer changes ownership and cannot be treated as a pledge.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "India has two depositories, a regular demat account and a Basic Services Demat Account for holdings up to ₹10 lakh, and two equity settlement cycles: T+1 for all stocks and optional T+0, extended from 31 January 2025 to the top 500 in monthly batches.",
+   "body_html": "<h3>Depositories and participants</h3> <p>The two depositories, NSDL and CDSL, run the same legal model under the same Act and the SEBI (Depositories and Participants) Regulations, 2018. An investor chooses a DP, and the DP's depository decides where the account sits. Every DP must open a separate account for each beneficial owner and keep each owner's securities segregated, never mixed with other clients' securities or the DP's own. Where an investor has accounts in both depositories, the one with the earlier-opened account is the default for the consolidated account statement.</p> <h3>Regular demat account and Basic Services Demat Account</h3> <p>The <b>Basic Services Demat Account</b> (BSDA) is a lower-cost account for small holdings, set by SEBI's circular of 28 June 2024, which took effect from 1 September 2024. An individual qualifies when he or she has, or proposes to have, only one demat account as sole or first holder, holds only one BSDA across both depositories, and the value of securities in it does not exceed ₹10 lakh at any time, counting debt and other securities together. Maximum annual maintenance charges are tiered: nil for holdings up to ₹4 lakh, ₹100 for holdings above ₹4 lakh and up to ₹10 lakh; above ₹10 lakh the account is no longer a BSDA and regular charges may apply. Electronic statements are free; a physical statement may cost at most ₹25. DPs may not charge a BSDA more than a regular account for other services. From 31 March 2026, Zero Coupon Zero Principal bonds and delisted securities are left out when the ₹10 lakh limit is counted, illiquid securities are valued at the last closing price, DPs must reassess eligibility every quarter, and a holder's consent to move to a regular account must come through an authenticated and verifiable channel. Every other demat account is a regular account, whose charges each DP sets within SEBI's rules (described in the India section).</p> <h3>Account status: active, inactive and dormant</h3> <p>Demat and trading accounts are classified separately. A demat account is inactive (dormant) when no transaction has taken place for 12 continuous months; credits from purchases or voluntary corporate actions count as transactions, credits from involuntary ones such as bonus shares or splits do not. A trading account is inactive when, over 24 months, there has been no trading, no participation in an offer for sale, buy-back or open offer, no successful IPO, sovereign gold bond or mutual fund subscription on the exchange platform, and no KYC change uploaded to the KYC registration agency through that broker. SEBI proposed in December 2026 to align the two at 24 months, as the India section explains. How bonus issues, splits and other corporate actions reach a demat account is covered in FinLit's <a href=\"/learn/knowledge/market-concepts/corporate-actions-record-date\">corporate actions and record date</a> document.</p> <h3>Delivery and intraday trades</h3> <p>A <b>delivery</b> trade ends with shares moving into or out of a demat account at settlement. An <b>intraday</b> (non-delivery) trade is bought and sold on the same day, so the positions net to nothing and no shares move. The difference drives the cost: securities transaction tax (STT) and stamp duty are charged at lower rates on non-delivery trades, as the metrics section shows. Institutional investors may not day trade at all; their cash market trades are delivery-based and settled gross.</p> <h3>Settlement cycles</h3> <p><b>T+1</b> is the standard cycle for every stock. <b>T+0</b> is an optional same-day cycle introduced as a beta on 28 March 2024 for 25 scrips and a limited number of brokers, with one continuous session from 9:15 AM to 1:30 PM and a price band of 100 basis points around the T+1 price, re-calibrated after every 50 basis points of movement. There is no netting between the two cycles: a buy in T+0 and a sale in T+1 of the same stock are settled separately. From 31 January 2025, T+0 extended to the top 500 scrips by market capitalisation (as on 31 December 2024), added from the bottom 100 every month, in addition to the 25 beta scrips, and all brokers may offer it, charging a different brokerage for T+0 and T+1 within the regulatory limit. A T+0 block deal window runs from 8:45 AM to 9:00 AM. FinLit has not verified from an exchange source the date on which the last batch of the top 500 was added.</p> <h3>Pledge types</h3> <p>Depositories record different pledge types. A <b>margin pledge</b> is the separate type for client securities given to a broker as margin. For a pledge under regulation 79, within fifteen days of a pledge application, the depository creates and records it after the pledgee agrees, and on invocation the depository registers the pledgee as the beneficial owner. The \"unpaid\" auto-pledge on shares not paid for is a third case, described in the how-it-works section.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "On FinLit's illustration of ₹1 lakh bought and sold intraday on NSE, STT, stamp duty, NSE's charge and SEBI's fee come to ₹34.34, before brokerage and before any GST; the same round trip held for delivery comes to ₹221.34.",
+   "body_html": "<p>The costs of a share trade in India fall into two groups. The first is set by law or by the market's institutions and is the same at every broker: securities transaction tax, stamp duty, exchange transaction charges and SEBI's turnover fee. The second is the broker's own brokerage, which each broker sets. GST comes on top: NSE's levies page lists GST at 18% on stock brokers' services, payable by brokers and collected from their clients, but it does not state the base on which GST is charged, nor whether GST also applies to the exchange and SEBI charges. FinLit has not verified either point, or any general cap on brokerage, so the worked examples below exclude brokerage and all GST.</p> <h3>The rates</h3> <div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Item</th><th>Rate</th><th>Who pays</th><th>Source</th></tr></thead><tbody> <tr><td>STT, delivery purchase of equity shares</td><td>0.1%</td><td>Buyer</td><td>NSE circular, 31 March 2026</td></tr> <tr><td>STT, delivery sale of equity shares</td><td>0.1%</td><td>Seller</td><td>NSE circular, 31 March 2026</td></tr> <tr><td>STT, intraday (non-delivery) sale</td><td>0.025%</td><td>Seller</td><td>NSE circular, 31 March 2026</td></tr> <tr><td>Stamp duty, delivery</td><td>0.015%</td><td>Buyer</td><td>NSE levies page</td></tr> <tr><td>Stamp duty, non-delivery</td><td>0.003%</td><td>Buyer</td><td>NSE levies page</td></tr> <tr><td>NSE transaction charge, cash market</td><td>₹307 per crore</td><td>Each side</td><td>NSE circular, 27 February 2026</td></tr> <tr><td>SEBI turnover fee</td><td>₹10 per crore (0.0001%)</td><td>Each side</td><td>Stock Brokers Regulations, 2026</td></tr> <tr><td>GST on broker services</td><td>18%</td><td>Client, via broker</td><td>NSE levies page</td></tr> </tbody></table></div> <p>Two of these need a note. NSE's charge from 1 March 2026 is ₹306.99 per crore of traded value on each side plus a contribution of ₹0.01 to NSE IPFT, ₹307 in total. Since 1 October 2024, under SEBI's circular of 1 July 2024, exchange charges have been the same for all members and must be passed to clients \"true to label\", that is at the rate the exchange actually charges. Stamp duty, under the Indian Stamp Act as amended by the Finance Act, 2019, has been levied and collected by clearing corporations since 1 July 2020, and is paid by the buyer.</p> <h3>Worked example 1: an intraday round trip</h3> <p>The formula for each item is simply traded value × rate. FinLit's illustration assumes ₹1,00,000 bought and ₹1,00,000 sold on NSE on the same day, which is a trade size chosen for the example, not a typical one. It excludes brokerage and all GST.</p> <ul> <li>STT at 0.025% on the sale of ₹1,00,000: ₹25.00.</li> <li>Stamp duty at 0.003% on the purchase of ₹1,00,000: ₹3.00.</li> <li>NSE's charge at ₹307 per crore on each side: ₹3.07 a side, ₹6.14 on the ₹2,00,000 traded across both sides.</li> <li>SEBI's fee at ₹10 per crore on each side: ₹0.20 across both sides.</li> </ul> <p>Together these four items come to ₹34.34 on ₹1 lakh traded each way. STT is the largest of them, and it falls entirely on the sale. Brokerage and any GST come on top of this figure; the contract note lists each item separately.</p> <h3>Worked example 2: the same round trip held for delivery</h3> <p>If the same ₹1,00,000 is bought and later sold as a delivery trade, the rates change. STT at 0.1% applies on both sides, ₹100.00 on the purchase and ₹100.00 on the sale. Stamp duty at 0.015% on the purchase is ₹15.00. NSE's charge and SEBI's fee are the same as in the intraday case. The total of the statutory and exchange items is ₹221.34, again before brokerage and any GST. The delivery STT rate is 4 times the intraday rate and applies on both sides instead of one, which is where most of the difference comes from. Tax on any gain from the trade is a separate matter, covered in FinLit's <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a> document; the derivative STT rates that changed on 1 April 2026 are on FinLit's <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains</a> page, which also explains how capital gains are taxed.</p> <h3>Measures of settlement time</h3> <p>Settlement speed is counted in working days after the trade. Under T+1, a seller's money reaches the broker with the funds pay-out at 1:30 PM on T+1; whether it reaches the seller's bank that day depends on whether the client has a running account. A buyer's shares are in the demat account by 3:30 PM on T+1. Under T+0, both legs settle on the trade day. The consolidated account statement (CAS), which combines every demat account and mutual fund folio under one PAN, is generated monthly. Since 14 May 2025 the fund houses and their registrars send data within 5 days of the month end, and the depositories dispatch the statement within 12 days of the month end by email and within 15 days by post.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's settlement rules sit in the Depositories Act, 1996, the D&P Regulations, 2018 and three SEBI master circulars; T+1 for all stocks has applied since 27 January 2023 and direct pay-out to clients since 14 October 2024.",
+   "body_html": "<p>The legal base is the Depositories Act, 1996, which creates the beneficial owner and the fungible, dematerialised holding, and the SEBI (Depositories and Participants) Regulations, 2018, which set out what DPs and issuers must do. The Act, printed with the date 10 August 1996, is deemed to have come into force on 20 September 1995. The day-to-day rules sit in three SEBI master circulars, each of which consolidates many older circulars: the master circular for depositories of 3 December 2024, the master circular for stock brokers of 17 June 2025 and the master circular for stock exchanges and clearing corporations of 30 December 2024. Where a rule below carries only a master circular's date, the rule is in force under that master circular; FinLit has not verified the date the original circular took effect, and the master circular's date is not that date. Broker conduct is now governed by the SEBI (Stock Brokers) Regulations, 2026, which came into force on publication in the Gazette on 7 January 2026 and repealed the regulations of 1992.</p> <h3>Charges on demat accounts</h3> <p>In force under the master circular for depositories of 3 December 2024, no investor pays to open a demat account except statutory charges, nothing is charged for crediting securities into the account, no custody charge is levied on opening, and no account closure charge is allowed. If a holder has paid an annual maintenance charge (AMC) upfront and closes or shifts the account in the first quarter of the account year, three-quarters of it is refunded; in the third quarter, one quarter. This does not apply to DPs that collect AMC monthly or quarterly. DPs must file their tariffs with their depository each year by 30 April, for publication on the depository's website. FinLit has not verified the actual DP charges or AMC rates for regular accounts: the depositories' tariff pages could not be read for this document. For the BSDA, the limits are SEBI's own: nil AMC up to ₹4 lakh, at most ₹100 up to ₹10 lakh, and at most ₹25 for a physical statement.</p> <h3>Settlement</h3> <p>SEBI moved the market from T+3 to T+2 from 1 April 2003. Its circular SEBI/HO/MRD2/DCAP/P/CIR/2021/628 of 7 September 2021 let exchanges offer T+1 on any scrip after at least one month's notice, with a stay of at least six months before switching back, from 1 January 2022. The move then went stock by stock and was complete on 27 January 2023, after which T+2 was discontinued. The T+1 timetable (pay-in by 11:00 AM, funds pay-out by 1:30 PM, securities pay-out by 3:30 PM) is in force under the master circular for stock exchanges and clearing corporations of 30 December 2024, which consolidates a circular of 10 October 2024. Direct pay-out of securities to client demat accounts became mandatory on 14 October 2024 under SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/75, which SEBI said was to protect clients' securities from misuse. Optional T+0 began on 28 March 2024 under SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20 and was extended from 31 January 2025 under SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/172 to the top 500 stocks, added 100 at a time each month, in addition to the 25 beta scrips.</p> <h3>Safeguards for client securities</h3> <p>Four rules work together. Margin may be given only by margin pledge, with title transfer banned, from 1 June 2020 (SEBI/HO/MIRSD/DOP/CIR/P/2020/28). DDPI replaced the power of attorney from 1 September 2022 for settlement and pledges, and from 18 November 2022 for mutual fund and open-offer use. The block mechanism became mandatory for early pay-in from 14 November 2022 (SEBI/HO/MIRSD/DoP/P/CIR/2022/109). Depository validation of every pay-in against the clearing corporation's client-level obligation has applied since 25 November 2022 under SEBI/HO/MIRSD/DoP/P/CIR/2022/119, now consolidated in the master circular for stock brokers. Brokers must pass clients' clear credit balances up to the clearing corporation at the end of each day, as cash, a lien on fixed deposits or a pledge of overnight fund units, under SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2023/187, which came into force with immediate effect on 12 December 2023. Clearing members, clearing corporations and other intermediaries have no voting rights on securities in pool accounts, and corporate benefits on them are held in trust for the beneficial owners. Since 17 April 2026 brokers no longer report their own demat accounts to the exchanges; the depositories send the exchanges details of the demat accounts opened or closed by each broker instead. This concerns the accounts brokers keep for themselves, not clients' demat accounts. Pledge forms must carry the parties' undertakings under sections 176 and 177 of the Indian Contract Act, 1872, which require reasonable notice before a pledged security is sold, and depositories must notify both parties on invocation; this was to be in place on or before 6 April 2026.</p> <h3>Statements, dormancy, nomination and transmission</h3> <p>The CAS goes out by email every month when an account or folio has a transaction, and half-yearly with holdings otherwise; it began in March 2015 for February 2015 transactions. Under SEBI/HO/MRD/PoD1/CIR/P/2025/16 of 14 February 2025, in force from 14 May 2025, the monthly statement goes out by the 12th day after the month end by email and by the 15th day by post, and the half-yearly statement by 18 April and 18 October by email and by 21 April and 21 October by post. The 12-month dormancy rule, in force since 1 April 2024 under SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/18 of 20 March 2024 and now consolidated in the master circular for depositories, adds checks before a DP acts on an instruction slip in a dormant account: the slip booklet goes to the registered address and the DP must confirm with the holder on a recorded call. For active accounts, the DP must verify an instruction only when the account holds 5 or more securities and all of them are transferred at once, and no holder may receive more than 10 loose slips in a financial year. From 1 September 2026, a single-holder account opened after implementation must have a nominee unless the holder opts out, with up to 3 nominees allowed; the transmission framework revised on 23 July 2026 set quick processing up to ₹30 thousand and simplified documents up to ₹30 lakh for demat holdings. Both topics are explained in full in FinLit's <a href=\"/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments\">nomination, transmission and unclaimed investments</a> document.</p> <h3>Tax and levies on trades</h3> <p>STT on equity is charged under the Finance (No. 2) Act, 2004 as amended; NSE's circular of 31 March 2026 tabulates the rates from 1 April 2026 as 0.1% on each side of a delivery trade, 0.025% on an intraday sale and 0.001% on the sale of an equity-oriented fund unit. Stamp duty is charged under the Indian Stamp Act, collected by the clearing corporation. SEBI's fee is ₹10 per crore under regulation 41(1) of the Stock Brokers Regulations, 2026. Capital gains tax is outside this document; see <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p> <h3>What the announced changes would do</h3> <p>SEBI's consultation paper of 14 December 2026 proposes to lengthen the dormancy period for demat accounts from 12 to 24 months, matching trading accounts, and to count more activities as transactions; to freeze debits (while allowing credits) after five years of inactivity unless a mapped trading account is active; and to close zero-balance accounts with no trading account mapped after seven years. The paper's data, as on 31 August 2026, show around 11% of demat accounts with no transactions and zero balance for more than seven years, around 3% inactive with zero balance and no UCC for more than seven years, and reactivations after seven years forming less than around 2% of dormant accounts reactivated. It also notes that banks treat an account as inoperative after 24 months without a customer-induced transaction. Comments close on 4 January 2027. If adopted, fewer accounts would count as dormant at 12 months, and long-abandoned empty accounts would be shut.</p> <p>The rest are smaller or institutional. An accepted early pay-in will waive margin on later positions up to its value from four months after 22 October 2026. Foreign portfolio investors' outright cash market trades move to net settlement of funds, with shares still settled gross, on or before 31 December 2026; SEBI's illustration is an FPI buying ₹100 crore of one stock and selling ₹100 crore of another, which after netting delivers the stock sold but pays nothing for the one bought, with STT and stamp duty still charged on a delivery basis. Mutual fund schemes follow on 1 April 2027 (see <a href=\"/learn/knowledge/market-concepts/fii-fpi-and-dii-flows\">FII, FPI and DII flows</a> for who these investors are). A framework for how clearing corporations deploy funds comes into force within 90 days of 23 December 2026. The board meeting of 22 December 2026 approved changes to the governance of exchanges, clearing corporations and depositories, and let exchanges and depositories take up related activities without prior approval while keeping clearing corporations out because of their systemic role. SEBI's master circular review proposes a single master circular for exchanges, with about 50% fewer pages, and a separate master circular for clearing corporations, to be issued after consultation; its August 2026 consultation would delete the old T+1/T+2 switching provisions. The deadline for qualified stock brokers to build T+0 systems, already moved once to 1 November 2025, was extended again with no new date. SEBI's circular of 25 November 2026, addressed to registered intermediaries, exchanges, clearing corporations and depositories, simplifies client onboarding at the KYC registration agencies (KRAs): supplementary information from the account opening form that is common across intermediaries will be held centrally at the KRA, and intermediaries will also upload the client's CKYC ID and DIGIPIN where available and the expiry date of the officially valid document. SEBI says this eases onboarding when a client goes to another intermediary. It came into force on 24 December 2026, the date the circular itself prints. SEBI's board decisions are tracked on FinLit's <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a> page.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States moved from T+2 to T+1 under an SEC rule that took effect on 5 May 2023, with compliance required from 28 May 2024, more than a year after India completed T+1 on 27 January 2023.",
+   "body_html": "<p>The US Securities and Exchange Commission adopted rules dated 15 February 2023, published in the Federal Register on 6 March 2023, to shorten the standard settlement cycle for most broker-dealer transactions from T+2 to T+1. The rule took effect on 5 May 2023, and compliance was required from 28 May 2024. The rule describes a shorter cycle as a way to protect investors, reduce risk in the financial system and increase operational efficiency, and says T+1 should reduce the central counterparty's exposure to credit, market and liquidity risk: the shorter the gap between trade and settlement, the less time there is for one side to fail or for prices to move against an unsettled position, and the less collateral the system has to hold against that risk.</p> <p>The US path was gradual. Its own rule records that the SEC first took steps in 1993 to establish T+3, replacing the prevailing practice of settling within five business days (T+5), and that it shortened the cycle from T+3 to T+2 in 2017, a change that became effective in September 2017. No primary source FinLit could open gives the date on which T+3 itself took effect, so this document does not give it. India went from T+3 to T+2 in April 2003 and from T+2 to T+1 between February 2022 and January 2023, completing the last move more than a year before the US compliance date. India also runs an optional same-day T+0 cycle, extended from 31 January 2025 in monthly batches of 100 stocks towards the top 500, which the US rules read for this document do not have. FinLit has not verified settlement cycles in other markets from primary sources, so this document does not compare them.</p> <p>The holding model also differs in emphasis. In India, the client's own demat account is the place where shares are held, and since October 2024 bought shares are credited there directly by the clearing corporation. A single statement, consolidated by PAN, shows all holdings across both depositories. The structure of US markets, including how its intermediaries hold securities for clients, is covered in FinLit's <a href=\"/learn/knowledge/global-markets/united-states-financial-markets\">United States financial markets</a> document.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Karvy Stock Broking pledged clients' securities without authority, and under SEBI's orders of 22 and 29 November 2019 NSDL moved shares to 82,559 fully paid clients; about ₹2,300 crore of 2.35 lakh investors' assets had been settled by November 2020.",
+   "body_html": "<h3>Karvy Stock Broking, 2019 to 2020: client shares pledged without authority</h3> <p><b>What happened.</b> On 22 November 2019 SEBI passed an ex parte interim order barring Karvy Stock Broking Limited (KSBL) from taking new clients and directing NSDL and CDSL not to act on instructions given by KSBL under its clients' powers of attorney. Under SEBI's orders of 22 and 29 November 2019, NSDL then transferred securities from KSBL's account to 82,559 clients who had paid in full, as its press release of 2 December 2019 recorded. On 17 November 2020 NSE told SEBI that funds and securities worth ₹2,300 crore belonging to about 2.35 lakh KSBL investors had been settled. A committee of NSE (the MCSGFC) expelled KSBL from membership by an order of 23 November 2020.</p> <p><b>Why.</b> SEBI's confirmatory order of 24 November 2020 records that the interim order was passed because KSBL had pledged clients' securities without authority. SEBI's first step, in the interim order, was to stop NSDL and CDSL from acting on instructions KSBL gave under its clients' powers of attorney.</p> <p><b>What changed after.</b> A series of rules closed each route. From 1 June 2020 client securities could be given as margin only by a margin pledge that stays visible in the client's account, and title transfer to the broker was banned. The power of attorney was replaced by the narrower DDPI from 1 September 2022. The block mechanism for early pay-in became mandatory from 14 November 2022, so shares sold early stay in the client's account until settlement. From 25 November 2022 depositories began checking every pay-in against the clearing corporation's client-level obligation. From 14 October 2024 shares bought are paid out directly into the client's demat account. The circulars read for this document do not themselves name the Karvy case as their reason, so the link is the order of events, not a stated cause.</p> <h3>India completes T+1, 27 January 2023</h3> <p><b>What happened.</b> SEBI's circular of 7 September 2021 allowed exchanges to offer T+1 on any scrip from 1 January 2022. The exchanges, clearing corporations and depositories agreed a joint roadmap, announced on 8 November 2021, under which the bottom 100 stocks by market capitalisation moved to T+1 from 25 February 2022, followed by the rest in batches. The move was fully implemented on 27 January 2023.</p> <p><b>Why.</b> SEBI's circular of 7 September 2021, as consolidated in the master circular for depositories, records that SEBI had been receiving requests from various stakeholders to shorten the settlement cycle further; after discussions with the exchanges, clearing corporations and depositories it let exchanges offer either T+1 or T+2. The market institutions then agreed a joint roadmap to move stocks in batches.</p> <p><b>What changed after.</b> Pay-in and pay-out both now fall on T+1. The T+2 cycle was discontinued, and SEBI's consultation of 6 August 2026 proposes deleting the switching provisions that the transition needed. An optional T+0 cycle followed on 28 March 2024.</p> <h3>Optional T+0, March 2024 onward: a slow expansion</h3> <p><b>What happened.</b> T+0 began as a beta on 28 March 2024 for 25 scrips and a limited number of brokers, open only to clients without custodians. From 31 January 2025 it was extended to the top 500 scrips, added 100 at a time each month on top of the 25 beta scrips, and opened to all brokers. SEBI then required qualified stock brokers to build T+0 systems; that deadline moved to 1 November 2025 and, by a circular of 30 October 2025, was extended again with further guidance to come.</p> <p><b>Why.</b> SEBI cited cost and time efficiency, transparency of charges and stronger risk management at clearing corporations.</p> <p><b>What changed after.</b> T+0 remains optional, alongside T+1, with no netting between the two. FinLit found no circular on instant settlement.</p> <h3>Direct pay-out of securities, 14 October 2024</h3> <p><b>What happened.</b> Clearing corporations began crediting bought shares straight into each client's demat account. Securities pay-out moved from 1:30 PM to 3:30 PM so that clients receive shares on settlement day itself, instead of one working day after the broker received them.</p> <p><b>Why.</b> SEBI's circular of 5 June 2024 states the purpose as protecting clients' securities from misuse.</p> <p><b>What changed after.</b> Broker pool accounts no longer hold pay-out shares overnight. Shares not paid for still go to the client's account, under an \"unpaid\" pledge in the broker's favour, released on payment within five trading days or sold after notice.</p> <h3>The United States moves to T+1, 28 May 2024</h3> <p><b>What happened.</b> The SEC's rule of 15 February 2023, effective 5 May 2023, required compliance with T+1 from 28 May 2024. <b>Why.</b> The rule says a shorter cycle should reduce exposure to credit, market and liquidity risk. <b>What changed after.</b> The world's largest equity market now settles on the same cycle that India had completed more than a year earlier, after its own steps towards T+3, begun in 1993, and to T+2 in 2017.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Since 14 October 2024 a buyer's shares go straight into the buyer's own demat account on T+1, and around 93% of demat accounts are linked to at least one trading account, so most investors depend on both the depository and the broker.",
+   "body_html": "<p><b>Faster access to money and shares.</b> Under T+1, a seller's proceeds reach the broker on the next working day, and a buyer's shares are in the demat account by 3:30 PM that day. Whether the seller's bank account receives the money that day depends on the running account choice: a client who has authorised one leaves balances with the broker until the monthly or quarterly settlement or until he or she asks for the money, which the broker must transfer within one working day if it holds it. A client without a running account is paid within 24 hours of pay-out.</p> <p><b>Less exposure to the broker.</b> The combined effect of margin pledges, DDPI, the block mechanism, pay-in validation and direct pay-out is that an investor's shares spend very little time outside the investor's own account. Shares bought arrive directly; shares sold early stay blocked in the investor's account until the trade settles; shares used as margin are pledged, not transferred. The Karvy case shows the risk these rules were built against.</p> <p><b>Cost.</b> On FinLit's illustration, the fixed statutory and exchange items on ₹1 lakh traded intraday each way are ₹34.34, and on the same round trip held for delivery, ₹221.34. Brokerage and any GST come on top. Small, frequent trades therefore carry costs that the contract note breaks down item by item. A BSDA carries no AMC on holdings up to ₹4 lakh and at most ₹100 a year on holdings up to ₹10 lakh. The rules for derivatives, which carry different rates and margin rules, are in FinLit's <a href=\"/learn/knowledge/financial-instruments/equity-derivatives-rules-for-individuals\">equity derivatives rules for individuals</a> document.</p> <p><b>Markets and institutions.</b> The SEC's rule for its own move to T+1 says a shorter cycle should reduce exposure to credit, market and liquidity risk; a shorter cycle leaves less time between trade and settlement for those risks to build. For the institutions, the depositories, exchanges, clearing corporations and brokers are businesses in their own right; FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/exchange-and-data-platform\">exchange and data platform</a> page covers the exchanges as businesses, and the <a href=\"/learn/sectors/financial-services/capital-markets/stockbroking-allied\">stockbroking and allied services</a> page covers brokers' revenue and the margin trading facility rules. The coming net settlement of funds for FPIs and mutual funds would reduce the money these investors must pay in for trades that offset each other, while leaving shares settled gross.</p> <p><b>Ownership and records.</b> Because the beneficial owner holds all the rights, corporate actions such as dividends and votes flow to the demat holder. E-voting can be done with a single login through the depository or DP, under SEBI's circular of 9 December 2020, with alerts sent at least 2 days before voting opens.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Around 11% of demat accounts had no transactions and zero balance for more than seven years on 31 August 2026, and the rules leave real gaps: running-account money stays with the broker, and unpaid shares must be sold within five trading days of pay-out.",
+   "body_html": "<p><b>Money left with the broker.</b> Direct pay-out protects shares, not cash. A client with a running account leaves funds with the broker between settlements. The rules limit the risk (brokers must pass clear credit balances up to the clearing corporation each day, and no inter-client adjustment is allowed) but the money is still not in the client's bank account. Clients have thirty working days to dispute the running account statement.</p> <p><b>Unpaid purchases.</b> A buyer who does not pay in full receives the shares under an \"unpaid\" pledge. If payment is not made, the broker must dispose of them in the market within five trading days after pay-out, after one trading day's notice, at whatever the market price then is, with any profit or loss passed to the client's account.</p> <p><b>Standing authorities.</b> A DDPI is narrower than the old power of attorney, but it still lets the broker move shares for settlement and pledge them for margin. Old powers of attorney remain valid until revoked. A client who signs neither must give each instruction separately.</p> <p><b>Dormant and forgotten accounts.</b> A dormant account faces extra checks before any instruction is acted on. SEBI's December 2026 data show around 11% of demat accounts with no transactions and zero balance for more than seven years. Its proposal would freeze debits after five years of inactivity and close empty unlinked accounts after seven.</p> <p><b>Charges FinLit has not verified.</b> AMC and transaction charges on regular demat accounts vary by DP; this document gives only SEBI's rules and the BSDA limits. Brokerage varies by broker. The GST base, including whether GST applies to the exchange and SEBI charges, is not set out on the pages read.</p> <p><b>Paper certificates.</b> Shares held in paper can still be held, but cannot be transferred until dematerialised; the process for heirs is in FinLit's <a href=\"/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments\">nomination, transmission and unclaimed investments</a> document.</p> <p><b>Limits of this document.</b> It describes the equity cash market. It does not describe the individual clearing corporations, because FinLit has not verified them from primary sources. Exchange charges are from NSE's circular of 27 February 2026; FinLit found no later revision but could not search every NSE circular. Several rules carry only the date of a master circular; their original start dates have not been verified. If something goes wrong with a broker or DP, the routes for complaints are in FinLit's <a href=\"/learn/knowledge/market-concepts/investor-protection-and-grievance-redress\">investor protection and grievance redress</a> document. NRIs face added rules described in <a href=\"/learn/knowledge/market-concepts/investing-in-india-as-an-nri\">investing in India as an NRI</a>.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The dates to watch are the close of comments on SEBI's dormant-account paper on 4 January 2027, net settlement of funds for FPIs by 31 December 2026 and for mutual funds from 1 April 2027, and the clearing corporation fund framework within 90 days.",
+   "body_html": "<ul> <li><b>SEBI's dormant demat account paper.</b> Comments close on 4 January 2027; watch for a board decision and a circular on the 24-month definition, the five-year debit freeze and the seven-year closure.</li> <li><b>Net settlement of funds.</b> For FPIs, implementation on or before 31 December 2026; for mutual fund schemes, 1 April 2027.</li> <li><b>Early pay-in margin waiver.</b> Applies four months from SEBI's circular of 22 October 2026.</li> <li><b>Clearing corporation fund deployment framework.</b> In force within 90 days of 23 December 2026.</li> <li><b>Master circular review.</b> The separate master circular for clearing corporations, and the deletion of the T+1/T+2 switching provisions proposed on 6 August 2026.</li> <li><b>T+0.</b> Any new date for qualified stock brokers' T+0 systems, and any change in the number of scrips eligible for T+0.</li> <li><b>KYC onboarding.</b> SEBI's circular of 25 November 2026 on client onboarding at the KRAs came into force on 24 December 2026; how intermediaries and KRAs apply it, and any SEBI clarification, shows in SEBI's circulars.</li> <li><b>Board decisions of 22 December 2026.</b> The notification of the amended regulations for exchange, clearing corporation and depository governance.</li> <li><b>Charges.</b> NSE circulars on transaction charges; the Finance Act each year for STT; the DP tariff filings due each 30 April.</li> <li><b>Live data.</b> Demat account counts and the depositories' results are tracked on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">depositories page</a>, which holds demat account counts.</li> </ul> <p>This section lists releases and dates; it makes no forecast of what SEBI will decide.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "All Indian stocks settle on T+1, with pay-out of shares by 3:30 PM on the next working day, and a BSDA carries no annual maintenance charge on holdings up to ₹4 lakh.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is the difference between a stock exchange, a broker and a depository?</summary><div><p>A stock exchange is the market where buy and sell orders meet and trades are made. A broker is a SEBI-registered trading member of the exchange: it opens the client's trading account (with a Unique Client Code), takes orders, collects margin and settles with the clearing corporation. A depository (NSDL or CDSL) holds the shares themselves as electronic, fungible balances, through a depository participant. Between the trade and the depository sits the clearing corporation, which guarantees and settles the trade, collects pay-in and makes pay-out, and since 14 October 2024 credits bought shares directly into the client's demat account. The depository is the registered owner only to make transfers; the investor, as beneficial owner, keeps every right in the shares.</p></div></details><details class=\"kd-dd\"><summary>What is T+1 settlement, and how does it affect when I get my money?</summary><div><p>T+1 means a trade settles on the next working day after the trade day. All Indian stocks have settled on T+1 since 27 January 2023. On T+1, shares and money are paid in by 11:00 AM, the clearing corporation pays out funds by 1:30 PM and shares by 3:30 PM, directly into the buyer's demat account. A seller's proceeds reach the broker with the 1:30 PM funds pay-out. The broker then pays the client within 24 hours of pay-out, unless the client has authorised a running account, in which case the money stays with the broker until the monthly or quarterly settlement on exchange-set dates, or until the client asks for it (one working day if the broker holds it). An optional T+0 cycle, extended from 31 January 2025 to the top 500 stocks in monthly batches of 100, settles the same day.</p></div></details><details class=\"kd-dd\"><summary>What do brokerage, STT and exchange charges add up to on an intraday trade?</summary><div><p>On FinLit's illustration of ₹1,00,000 bought and sold intraday on NSE, STT at 0.025% on the sale is ₹25.00, stamp duty at 0.003% on the purchase is ₹3.00, NSE's charge of ₹307 per crore on each side is ₹6.14 and SEBI's fee of ₹10 per crore on each side is ₹0.20: ₹34.34 in all. Brokerage is set by each broker and is added according to that broker's tariff. NSE lists GST at 18% on brokers' services but does not state the base it applies to. Both come on top: the illustration excludes brokerage and all GST. The contract note, due within 24 hours of the trade, lists every item.</p></div></details><details class=\"kd-dd\"><summary>Do I need both a demat account and a trading account?</summary><div><p>To place orders on an exchange, yes: the trading account, opened with a broker, carries the orders, and the demat account, opened with a DP, holds the shares. The two are linked through PAN. A demat account alone can hold shares but cannot be used to place orders.</p></div></details><details class=\"kd-dd\"><summary>Who owns the shares in my demat account: me, the DP or the depository?</summary><div><p>The account holder. Under the Depositories Act, 1996, the depository is the registered owner only to effect transfers, has no voting or other rights, and the beneficial owner holds all the rights, benefits and liabilities. The DP must keep each client's securities in a separate account, never mixed with others or with its own.</p></div></details><details class=\"kd-dd\"><summary>What is a Basic Services Demat Account?</summary><div><p>A lower-cost demat account for an individual with only one demat account and holdings of no more than ₹10 lakh. The annual maintenance charge is nil up to ₹4 lakh and at most ₹100 between ₹4 lakh and ₹10 lakh; electronic statements are free and a physical one costs at most ₹25. DPs reassess eligibility every quarter from 31 March 2026.</p></div></details><details class=\"kd-dd\"><summary>What does it cost to open or close a demat account?</summary><div><p>SEBI's rules allow no charge for opening (except statutory charges), for crediting securities or for closing the account. An upfront annual maintenance charge is refunded in part on closure: three-quarters in the first quarter of the account year, one quarter in the third. FinLit has not verified the AMC and transaction charges that individual DPs levy on regular accounts.</p></div></details><details class=\"kd-dd\"><summary>What is DDPI and does a broker require it?</summary><div><p>The Demat Debit and Pledge Instruction lets a broker move a client's shares only for settlement through that broker, pledge them for margin, process exchange-platform mutual fund transactions and tender shares in open offers. It replaced the power of attorney from 1 September 2022. A broker may not force a client to sign one or refuse service without it; the client can instead approve each instruction.</p></div></details><details class=\"kd-dd\"><summary>What happens if I buy shares and do not pay in full?</summary><div><p>The shares are still credited to the buyer's demat account at pay-out, but with an automatic 'unpaid' pledge in the broker's favour. Payment within five trading days releases the pledge; otherwise the broker must dispose of the shares in the market within five trading days after pay-out, after one trading day's notice. A pledge neither released nor invoked within seven trading days is released automatically.</p></div></details><details class=\"kd-dd\"><summary>When does a demat account become dormant?</summary><div><p>Under the current rule, after 12 continuous months with no transaction; bonus or split credits do not count as transactions, purchases do. SEBI's consultation of 14 December 2026 proposes to lengthen this to 24 months, matching trading accounts, with a debit freeze after five years and closure of empty accounts with no trading account after seven.</p></div></details><details class=\"kd-dd\"><summary>Can I still hold shares as paper certificates?</summary><div><p>Yes, but they cannot be transferred until they are dematerialised: since 1 April 2019 listed shares move only in demat form, except on transmission after a death or transposition of joint names. Dematerialisation takes the DP up to seven days to forward the certificate and the issuer up to fifteen days to confirm.</p></div></details><h3>Glossary</h3><ul><li><b>Demat account</b>: An account that holds securities in electronic form with NSDL or CDSL, opened through a depository participant.</li><li><b>Depository</b>: The institution (NSDL or CDSL) that records who owns which dematerialised securities and moves them between accounts.</li><li><b>Depository participant (DP)</b>: An agent registered with a depository that opens and runs demat accounts for investors.</li><li><b>Beneficial owner</b>: The person whose name is recorded as such with a depository, who holds every right in the securities.</li><li><b>Dematerialisation</b>: Converting a paper certificate into an electronic balance in a demat account.</li><li><b>Rematerialisation</b>: Converting an electronic balance back into a paper certificate.</li><li><b>Fungible</b>: Interchangeable: any share of a company in the depository is the same as any other share of it.</li><li><b>Trading account</b>: The account with a broker, identified by a Unique Client Code, through which orders are placed.</li><li><b>Clearing corporation</b>: The institution that guarantees and settles trades, works out obligations, collects pay-in and makes pay-out.</li><li><b>Pay-in</b>: The delivery of shares and money to the clearing corporation, due by 11:00 AM on T+1.</li><li><b>Pay-out</b>: The clearing corporation's delivery of money (by 1:30 PM) and shares (by 3:30 PM) on T+1.</li><li><b>T+1</b>: Settlement on the next working day after the trade day.</li><li><b>T+0</b>: Optional same-day settlement, extended from 31 January 2025 to the top 500 stocks in monthly batches.</li><li><b>Pool account</b>: A broker's or clearing member's account through which securities pass during settlement.</li><li><b>DDPI</b>: Demat Debit and Pledge Instruction: a client's limited standing authority for settlement, margin pledges, exchange mutual fund transactions and open offers.</li><li><b>Margin pledge</b>: The pledge type through which a client gives shares to a broker as margin without transferring ownership.</li><li><b>Block mechanism</b>: Blocking shares in the seller's own demat account in favour of the clearing corporation for an early pay-in.</li><li><b>Running account</b>: An arrangement in which a broker keeps a client's funds and settles them monthly or quarterly.</li><li><b>BSDA</b>: Basic Services Demat Account, a lower-cost account for holdings up to ₹10 lakh.</li><li><b>CAS</b>: Consolidated account statement: one statement of all demat accounts and mutual fund folios under a PAN.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document was built only from primary sources read on 24 December 2026: the Depositories Act, SEBI's regulations, master circulars, circulars, orders and board releases, NSE's circulars and levies page, and the US SEC's final rule.",
+   "body_html": "<p>Every fact, rule and date in this document comes from a primary source: the Depositories Act, 1996 and the D&P Regulations, 2018 as published by SEBI, SEBI's master circulars, circulars, consultation papers, orders and board press releases, NSE's circulars and its page on levies, and the US SEC's final rule as published in the Federal Register. All were read on 24 December 2026, and each source below carries the date its page prints. The worked examples were computed in FinLit's calculation from the cited rates; the trade size of ₹1 lakh each way is FinLit's assumption, and the examples leave out brokerage and all GST. Where a rule is known only through a master circular, the document says so and gives no original start date. Not covered, and why: DP charges and AMC rates on regular demat accounts (the depositories' tariff pages could not be read); the individual clearing corporations (not verified from primary sources); the date the US T+3 cycle took effect (no primary source that loads confirmed it); demat account counts and the depositories as businesses (on FinLit's sector pages); derivative STT rates and capital gains tax (on FinLit's tax pages).</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "SEBI (Depositories and Participants) Regulations, 2018, consolidated text 'Amended Upto November 22, 2025'",
+   "section": "Regs 56, 58, 59, 60, 60A, 61, 74, 76, 79 and amendment footnotes 73, 75, 76",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786957172778.pdf",
+   "published": "2025-11-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for Depositories, SEBI/HO/MRD/MRD-PoD-1/P/CIR/2024/168",
+   "section": "Paras 1.8, 1.10, 1.11, 1.12, 1.14, 1.15, 1.18-1.25 (CAS basis only: 1.24.3, 1.24.4, 1.24.9; the CAS timelines in 1.24.5 and 1.24.12 were revised by s47), 2.23, 2.24, 4.3 (incl. 4.3.2), 4.13, 4.14, 4.36, 4.37",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733233982158.pdf",
+   "published": "2024-12-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "Master Circular for Stock Brokers, SEBI/HO/MIRSD/MIRSD-PoD/P/CIR/2025/90",
+   "section": "Paras 15.10, 23.1, 37, 40, 42, 45, 46 (incl. 46.1.5 'shall dispose off', 46.1.6), 47, 51, 97; Annexure table 'Various activities of Stock Brokers with timelines'",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750158789381.pdf",
+   "published": "2025-06-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Master Circular for Stock Exchanges and Clearing Corporations, SEBI/HO/MRD-PoD2/CIR/P/2024/00181 (cover letter) with its Chapter 3: Settlement",
+   "section": "Cover paras 1-2; Chapter 3 paras 1.3, 1.4 (Activity Schedule for T+1 Rolling Settlement, page 4: row 1 day T 'Trade Day'; row 2 day T+1 from 'By 07:30 AM' custodial confirmation to 'By 03.30 pm' pay-out of securities), 1.4.3, 4.2, 4.3, 6.1.1 (Core SGF, page 16). Chapter file: https://www.sebi.gov.in/sebi_data/commondocs/dec-2024/RE_Chapter%203%20-%20Settlement%20FINAL_p.pdf (the chapter file prints no date; date taken from the master circular cover)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1736760771912.pdf",
+   "published": "2024-12-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20: Introduction of Beta version of T+0 rolling settlement cycle on optional basis in addition to the existing T+1 settlement cycle in Equity Cash Markets",
+   "section": "Paras 1, 5, 6, 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2024/1711019839112.pdf",
+   "published": "2024-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/172: Enhancement in the scope of optional T+0 rolling settlement cycle in addition to the existing T+1 settlement cycle in Equity Cash Markets",
+   "section": "Paras 1-3, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733829354031.pdf",
+   "published": "2024-12-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/12(1)2025-MRD-POD3 I/72/2025: Further extension of timeline for mandatory implementation of systems and processes by Qualified Stock Brokers (QSBs) with respect to T+0 settlement cycle",
+   "section": "Paras 2-5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761825190101.pdf",
+   "published": "2025-10-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/91: Facility for Basic Services Demat Account (BSDA) for Financial Inclusion and Ease of Investing",
+   "section": "Paras 2.1-2.4, 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719572630913.pdf",
+   "published": "2024-06-28",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/11/11(3)2025-MIRSD-POD/I/1101/2025: Ease of investments and ease of doing business measures - enhancing the 'Facility for Basic Services Demat Account (BSDA)'",
+   "section": "Paras 2-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1766582690382.pdf",
+   "published": "2025-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/DoP/P/CIR/2022/91: Implementation of Circular on DDPI - Extension",
+   "section": "Paras 1-2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2022/1656569275163.PDF",
+   "published": "2022-06-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2022/137: Execution of DDPI - Clarification",
+   "section": "Paras 3 (9.1, 9.2), 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2022/1665040457517.pdf",
+   "published": "2022-10-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/DOP/CIR/P/2020/28: Margin obligations to be given by way of Pledge/ Re-pledge in the Depository System",
+   "section": "Paras 2, 12, 13",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2020/1582630451055.pdf",
+   "published": "2020-02-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/DoP/P/CIR/2022/109: Block Mechanism in demat account of clients undertaking sale transactions",
+   "section": "Paras 2, 3, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2022/1660879904338.pdf",
+   "published": "2022-08-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/75: Enhancement of operational efficiency and Risk Reduction - Pay-out of securities directly to client demat account",
+   "section": "Paras 3, 6, 7, 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1717580920027.pdf",
+   "published": "2024-06-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/CMD/CIR/P/2020/242: e-Voting Facility Provided by Listed Entities",
+   "section": "Para 3 (Phase 1), Phase 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2020/1607519662893.pdf",
+   "published": "2020-12-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676: Ease of doing investments - Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios",
+   "section": "Paras 1, 4, 5, 6, 10, 13, 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780397706130.pdf",
+   "published": "2026-05-29",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/14/12(1)2026-MRD-POD2/I/4229/2026: Creation/Invocation of pledge of securities through depository system",
+   "section": "Paras 1-4, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770291682029.pdf",
+   "published": "2026-02-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/11/(1)2026-MIRSD-POD/I/7656/2026: Ease of doing business measures - Relaxations in certain reporting requirements for certain Stock Brokers and doing away with the requirement of reporting of demat account",
+   "section": "Paras 4-6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774264133189.pdf",
+   "published": "2026-03-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "SEBI",
+   "document": "Circular HO/(320)2026-MRD-POD2/I/24141/2026: Margin Waiver on Subsequent Buy/Sell Transactions Post Early Pay-In (EPI) in Cash Segment",
+   "section": "Paras 2-5, 7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792668596460.pdf",
+   "published": "2026-10-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "SEBI",
+   "document": "Circular HO/(1)2026-AFD-POD2/I/10157/2026: Framework for net settlement of funds for transactions done by Foreign Portfolio Investors (FPIs) in cash market",
+   "section": "Paras 2-3, 9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1777030013013.pdf",
+   "published": "2026-04-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/(1)2026-IMD-POD-2/I/25242/2026: Framework for net settlement of funds for transactions undertaken by mutual fund schemes in cash market",
+   "section": "Paras 1-4, 14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793874209372.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/ 15(1)2025-MRD-POD3/I/28675/2026: Framework for deployment of funds by Clearing Corporations",
+   "section": "Para 6 (applicability)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798026685295.pdf",
+   "published": "2026-12-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/13/11(14)2026-MIRSD-POD/I/17111/2026: Simplification and standardisation of the framework for transmission of securities",
+   "section": "Paras 3.2, 4 and Annexure para 3.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784869499027.pdf",
+   "published": "2026-07-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s26",
+   "publisher": "SEBI",
+   "document": "Consultation paper on Enhanced Safeguards for Dormant Demat Accounts and Harmonisation of Dormancy Criteria for Demat and Trading Accounts",
+   "section": "Paras 1.2-1.6, 2.1-2.4, 3.3-3.5, 4, 5.1-5.4, 6.2; 'Issued on: December 14, 2026'",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797415402502.pdf",
+   "published": "2026-12-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Settlement and Risk Management (Measures for ease of doing business for MIIs - modifications to Master Circular for Stock Exchanges and Clearing Corporations)",
+   "section": "Paras 1.1-1.3, rows 2.12-2.14; 'Issued on: August 06, 2026'",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786016613321.pdf",
+   "published": "2026-08-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 85/2026: Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "Items E and F",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "SEBI",
+   "document": "Press release: Key decisions taken in the SEBI Board Meeting dated 23rd March, 2026",
+   "section": "Item 2 (net settlement of funds for FPIs)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774268916433.pdf",
+   "published": "2026-03-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s30",
+   "publisher": "SEBI",
+   "document": "Press release: Key decisions taken in the SEBI Board Meeting dated 19th June, 2026",
+   "section": "Item 1 (transmission of securities)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781871483886.pdf",
+   "published": "2026-06-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s31",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 35/2026: Ease of doing business - Comprehensive review of Master Circular for Stock Exchanges & Clearing Corporations and the Master Circular for Commodity Derivatives",
+   "section": "Whole release; 'Key Proposals' bullets: Single Master Circular for Exchanges; Separate Master Circular for Clearing Corporations; 'Reduction (approximately 50%) in number of pages of Master Circular for Exchanges'; closing paragraph on issue after consultation",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1782141721189.pdf",
+   "published": "2026-06-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s32",
+   "publisher": "SEBI (Gazette of India, Extraordinary, Part III Section 4)",
+   "document": "SEBI (Stock Brokers) Regulations, 2026, No. SEBI/LAD-NRO/GN/2026/291, 'Mumbai, the 07th January, 2026'",
+   "section": "Regs 1(2), 41(1) fee table, 51(1)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1767852346757.pdf",
+   "published": "2026-01-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s33",
+   "publisher": "SEBI (copy of the Act)",
+   "document": "Depositories Act, 1996 [22 of 1996] [10th August, 1996], as amended",
+   "section": "Sections 1(3) (commencement), 2(1)(a), 8, 9, 10, 14; the date under the title, '[10th August, 1996]', is the date printed with the Act",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2024/1708418233857.pdf",
+   "published": "1996-08-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s34",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 49/2018: Transfer of securities only in demat form - Deadline extended till April 1, 2019",
+   "section": "Whole release",
+   "url": "https://www.sebi.gov.in/media/press-releases/dec-2018/transfer-of-securities-only-in-demat-form-deadline-extended-till-april-1-2019_41214.html",
+   "published": "2018-12-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s35",
+   "publisher": "SEBI",
+   "document": "Confirmatory order in the matter of Karvy Stock Broking Limited, WTM/AB/SEBI/MIRSD/HO/17/2020",
+   "section": "Paras 1, 3, 5, 26, 27, 28; 'Date: November 24, 2020'",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1606225007513.pdf",
+   "published": "2020-11-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s36",
+   "publisher": "SEBI",
+   "document": "Board memorandum: Review of provisions related to Preferential Issues under Chapter V of the SEBI (ICDR) Regulations, 2018 (cites the T+1 roadmap)",
+   "section": "Para c on settlement cycle; 'Date: December 16, 2021'",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/jan-2022/1642414627550_1.pdf",
+   "published": "2021-12-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s37",
+   "publisher": "NSE",
+   "document": "Circular NSE/FATAX/73524 (Circular Ref. No. 02/2026): Changes in relation to rates of Securities Transaction Tax",
+   "section": "STT table, rows 1-4",
+   "url": "https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf",
+   "published": "2026-03-31",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s38",
+   "publisher": "NSE",
+   "document": "Circular NSE/FATAX/63809 (Circular Ref. No. 2/2024): Changes in relation to rates of Securities Transaction Tax",
+   "section": "Opening para and STT table",
+   "url": "https://nsearchives.nseindia.com/content/circulars/FATAX63809.pdf",
+   "published": "2024-09-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s39",
+   "publisher": "NSE",
+   "document": "Web page: SEBI Turnover Fees, STT and Other levies",
+   "section": "Tables: SEBI Turnover fees, Stamp Duty, GST, STT; 'Updated on: 17/04/2026'",
+   "url": "https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies",
+   "published": "2026-04-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s40",
+   "publisher": "NSE",
+   "document": "Circular NSE/FA/73061 (Circular Ref. No. 1): Revision in Transaction Charges",
+   "section": "Whole circular and table",
+   "url": "https://nsearchives.nseindia.com/content/circulars/FA73061.pdf",
+   "published": "2026-02-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s41",
+   "publisher": "NSE",
+   "document": "Circular NSE/FA/64232 (Circular Ref. No. 5/2024): Revision in Transaction Charges",
+   "section": "Whole circular",
+   "url": "https://nsearchives.nseindia.com/content/circulars/FA64232.pdf",
+   "published": "2024-09-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s42",
+   "publisher": "NSE",
+   "document": "Circular NSE/INSP/64718 (Circular Ref. No. 80/2024): Treatment of Inactive Trading Account",
+   "section": "Paras 1-2",
+   "url": "https://nsearchives.nseindia.com/content/circulars/INSP64718.pdf",
+   "published": "2024-10-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s44",
+   "publisher": "US SEC (Federal Register, Vol. 88, No. 43, official copy on govinfo.gov)",
+   "document": "Final rule: Shortening the Securities Transaction Settlement Cycle, Release Nos. 34-96930, IA-6239; File No. S7-05-22; 88 FR 13872, FR Doc. 2023-03566",
+   "section": "SUMMARY and DATES (p. 13872); Part I Introduction (p. 13873); Part II.C (p. 13880); Part VII.A compliance date (p. 13917); Part VIII economic analysis (p. 13925); 'Dated: February 15, 2023'",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-03-06/pdf/2023-03566.pdf",
+   "published": "2023-03-06",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s45",
+   "publisher": "SEBI",
+   "document": "Press release PR No. 12/2019: Transfer of securities held in physical mode - clarification",
+   "section": "Paras 1-3 and last para",
+   "url": "https://www.sebi.gov.in/media/press-releases/mar-2019/transfer-of-securities-held-in-physical-mode-clarification_42503.html",
+   "published": "2019-03-27",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s46",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "metrics section, worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/market-concepts/demat-depositories-and-settlement",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s47",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MRD/PoD1/CIR/P/2025/16: Revised timelines for issuance of Consolidated Account Statement (CAS) by Depositories",
+   "section": "Paras 2-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1739532222801.pdf",
+   "published": "2025-02-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s48",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/18: Safeguards to address the concerns of the investors on transfer of securities in dematerialized mode",
+   "section": "Para 2 (revised paras 1.12.4 Explanation, 1.12.8), para 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2024/1710934761978.pdf",
+   "published": "2024-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s49",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/DoP/P/CIR/2022/119: Validation of Instructions for Pay-In of Securities from Client demat account to Trading Member (TM) Pool Account against obligations received from the Clearing Corporations",
+   "section": "Paras 3.1, 4.2, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1663582106179.pdf",
+   "published": "2022-09-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s50",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2023/187: Upstreaming of clients' funds by Stock Brokers (SBs) / Clearing Members (CMs) to Clearing Corporations (CCs)",
+   "section": "Paras 4, 12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2023/1702378601453.pdf",
+   "published": "2023-12-12",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s51",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(25)2026-MIRSD-POD3: Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
+   "section": "Addressees; paras 3.1, 6, 7 (page 10)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795605346389.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A demat account is like a bank account or locker that holds financial securities - such as stocks, bonds, mutual funds, exchange-traded funds (ETFs), etc., in electronic form. It is opened through a Depository Participant ('DP') registered with a Depository (NSDL or CDSL). The account holder is referred to as the Beneficial Owner ('BO').",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "para 1.2",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "f2",
+   "text": "A trading account is opened with a SEBI registered stock broker/trading member; each trading account has a Unique Client Code (UCC) and it is linked/mapped to the BO's demat account through PAN. 'In short a demat account is meant for holding of securities, whereas a trading account is used for carrying out active transactions i.e. buy/sell of securities.'",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "paras 1.3-1.4",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "f3",
+   "text": "Data across Depositories as on August 31, 2026 suggests that around 93% of the total demat account have one or more trading accounts mapped to it.",
+   "value": 93,
+   "unit": "% of demat accounts",
+   "source": "s26",
+   "locator": "para 1.6",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f4",
+   "text": "'Beneficial owner' means a person whose name is recorded as such with a depository.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "section 2(1)(a)",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f5",
+   "text": "All securities held by a depository shall be dematerialised and shall be in a fungible form.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "section 9(1)",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f6",
+   "text": "A depository shall be deemed to be the registered owner for the purposes of effecting transfer of ownership of security on behalf of a beneficial owner; the depository as registered owner shall not have any voting rights or any other rights in respect of securities held by it; the beneficial owner shall be entitled to all the rights and benefits and be subjected to all the liabilities in respect of his securities held by a depository.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "section 10(1)-(3)",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f7",
+   "text": "Every person subscribing to securities offered by an issuer shall have the option either to receive the security certificates or hold securities with a depository.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "section 8(1)",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f8",
+   "text": "Rematerialisation (opting out): if a beneficial owner seeks to opt out of a depository in respect of any security he shall inform the depository; every issuer shall, within thirty days of the receipt of intimation from the depository, issue the certificate of securities to the beneficial owner or the transferee.",
+   "value": 30,
+   "unit": "days",
+   "source": "s33",
+   "locator": "section 14(1)-(3)",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f9",
+   "text": "Separate accounts shall be opened by every participant in the name of each of the beneficial owners and the securities of each beneficial owner shall be segregated, and shall not be mixed up with the securities of other beneficial owners or with the participant's own securities.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "reg 59(1)",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f10",
+   "text": "A participant shall register the transfer of securities to or from a beneficial owner's account only on receipt of instructions from the beneficial owner.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "reg 59(2)",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f11",
+   "text": "Dematerialisation: the participant shall, within seven days of the receipt of certificate of security, furnish to the issuer the details along with the certificate; within fifteen days of receipt of the certificate from the participant the issuer shall confirm to the depository, mutilate and cancel the certificate and substitute the name of the depository as the registered owner.",
+   "value": 15,
+   "unit": "days",
+   "source": "s1",
+   "locator": "reg 74(4)-(5)",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f12",
+   "text": "The issuer's quarterly audit report must confirm that securities have been dematerialized as per requests within twenty one days from the date of receipt of requests by the issuer.",
+   "value": 21,
+   "unit": "days",
+   "source": "s1",
+   "locator": "reg 76(2)",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f13",
+   "text": "Within fifteen days of receipt of a pledge application, the depository shall, after concurrence of the pledgee through its participant, create and record the pledge; on invocation the depository shall register the pledgee as beneficial owner of such securities.",
+   "value": 15,
+   "unit": "days",
+   "source": "s1",
+   "locator": "reg 79(3), 79(8)",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f14",
+   "text": "'Pledge' includes re-pledge of securities for margin and / or settlement obligations of the client (Explanation inserted w.e.f. 21-02-2020).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "reg 79 Explanation; footnote 76",
+   "as_of": "2020-02-21"
+  },
+  {
+   "id": "f15",
+   "text": "Every participant shall provide an option to the beneficial owner to nominate a person to whom the securities shall vest in the event of his death, and a person authorised to conduct transactions in the event of incapacitation (regulation 60A inserted w.e.f. 02-12-2024).",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "reg 60A; footnote 73",
+   "as_of": "2024-12-02"
+  },
+  {
+   "id": "f16",
+   "text": "The depository shall enter into necessary agreements for sharing information to enable generation of a consolidated account statement for all demat assets held by a beneficial owner.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "reg 56",
+   "as_of": "2025-11-22"
+  },
+  {
+   "id": "f17",
+   "text": "No investor shall pay any charge towards opening of a Beneficial Owner (BO) Account except for statutory charges as applicable; no charge for credit of securities into the BO account; no custody charge on any investor opening a BO account.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.10.1",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f18",
+   "text": "No account closure charges shall be levied on BO on the closure of any account.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.10.2",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f19",
+   "text": "If annual AMC has been paid upfront and the BO closes/shifts the account in the first quarter, 3/4th of the AMC is refunded; if in the third quarter, 1/4th of the AMC (year begins from the date of opening, in quarterly rests); not applicable to DPs who collect quarterly/monthly AMC.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.10.4",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f20",
+   "text": "DPs shall submit to their depository the tariff/charge structure every year, latest by 30th April, for dissemination on depository websites for comparative analysis.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.10.5",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f21",
+   "text": "BSDA eligibility: the individual has or proposes to have only one demat account where he/she is the sole or first holder; only one BSDA across all depositories; value of securities held shall not exceed Rs 10 Lakhs for debt and other than debt securities combined at any point of time.",
+   "value": 1000000,
+   "unit": "₹",
+   "source": "s8",
+   "locator": "para 2.1",
+   "as_of": "2024-06-28"
+  },
+  {
+   "id": "f22",
+   "text": "BSDA maximum annual maintenance charges: holdings up to Rs 4 lakhs - NIL; more than Rs 4 lakhs but up to Rs 10 lakhs - Rs 100; more than Rs 10 lakhs - not a BSDA, regular AMC may be levied.",
+   "value": 100,
+   "unit": "₹ per year",
+   "source": "s8",
+   "locator": "para 2.3(a) table",
+   "as_of": "2024-06-28"
+  },
+  {
+   "id": "f23",
+   "text": "BSDA: electronic statements free of cost; physical statement may be charged at a fee not exceeding Rs 25 per statement; DPs shall not levy higher charges to BSDA for other services.",
+   "value": 25,
+   "unit": "₹ per statement",
+   "source": "s8",
+   "locator": "paras 2.3(b), 2.4",
+   "as_of": "2024-06-28"
+  },
+  {
+   "id": "f24",
+   "text": "The June 28, 2024 BSDA circular came into effect from September 01, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s8",
+   "locator": "para 3",
+   "as_of": "2024-06-28"
+  },
+  {
+   "id": "f25",
+   "text": "From March 31, 2026: Zero Coupon Zero Principal bonds and delisted securities are excluded when reckoning the BSDA threshold; illiquid securities are valued at last closing price; DPs must reassess BSDA eligibility every quarter; consent for a regular account must be given through an authenticated and verifiable channel.",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "paras 2-7",
+   "as_of": "2025-12-24"
+  },
+  {
+   "id": "f26",
+   "text": "From May 14, 2025: AMCs/MF-RTAs provide common-PAN data to the depositories within five (5) days from the month end; the depositories consolidate and dispatch the monthly CAS within twelve (12) days from the month end to investors who opted for electronic delivery and within fifteen (15) days to those who opted for physical delivery (revising para 1.24.5 of the master circular, where the earlier timelines were three and ten days).",
+   "value": 12,
+   "unit": "days from month end (e-CAS)",
+   "source": "s47",
+   "locator": "paras 2, 3, 5, 7",
+   "as_of": "2025-05-14"
+  },
+  {
+   "id": "f27",
+   "text": "CAS is sent by email monthly if there is any transaction in any demat account or MF folio, and half-yearly with holding details otherwise; for the half-yearly CAS, data by the 8th day of April and October, e-CAS on or before the eighteenth (18th) and physical CAS on or before the twenty-first (21st) day of April and October; physical CAS on request (revised para 1.24.12, effective May 14, 2025).",
+   "value": null,
+   "unit": null,
+   "source": "s47",
+   "locator": "paras 4, 6, 7",
+   "as_of": "2025-05-14"
+  },
+  {
+   "id": "f28",
+   "text": "Where an investor has accounts in both depositories, the depository with the earlier-opened demat account is the default depository that consolidates and dispatches CAS.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.24.4",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f29",
+   "text": "CAS was implemented from the month of March 2015 for transactions carried out during February 2015.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.24.9",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f30",
+   "text": "For regular demat accounts with credit balance but no transactions during the year, a half yearly statement of holding is sent by email; for zero-balance, nil-transaction accounts, at least one annual statement of holding by email.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.8.6",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f31",
+   "text": "Current rule: an inactive/dormant demat account is one where no transaction has taken place for a continuous period of 12 months; credits through purchase or voluntary corporate action count as transactions; credits from involuntary corporate action (bonus, split) do not.",
+   "value": 12,
+   "unit": "months",
+   "source": "s2",
+   "locator": "para 1.12.4 Explanation (ref. circular SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/18 dated March 20, 2024)",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f32",
+   "text": "In an inactive/dormant account, the DIS booklet is delivered at the BO's registered address and the DP must verify with the BO by a recorded phone call before acting on a DIS, authorised by the Compliance Officer or a designated senior official.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "paras 1.12.4, 1.12.8",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f33",
+   "text": "For active accounts, DP verification of a DIS is mandatory only if the account has 5 or more ISINs and all such ISIN balances are transferred at a time; DPs shall not issue more than 10 loose DIS to one account holder in a financial year.",
+   "value": 5,
+   "unit": "ISINs",
+   "source": "s2",
+   "locator": "paras 1.12.5, 1.12.8",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f34",
+   "text": "A trading account is classified as inactive if none of trading/OFS/buy-back/open offer participation, successful IPO/SGB/MF subscriptions on the exchange platform, or KYC email/mobile/address updates uploaded to KRA has occurred through the member in the last 24 months.",
+   "value": 24,
+   "unit": "months",
+   "source": "s42",
+   "locator": "para 1",
+   "as_of": "2024-10-25"
+  },
+  {
+   "id": "f35",
+   "text": "Data as on August 31, 2026: around 11% of total demat accounts have no transactions and zero balance for more than seven years since last transaction; zero-balance dormant accounts reactivated after seven years are less than around 2% of total dormant accounts reactivated.",
+   "value": 11,
+   "unit": "% of demat accounts",
+   "source": "s26",
+   "locator": "para 3.3",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f36",
+   "text": "Data as on August 31, 2026: around 3% of total demat accounts are inactive with zero balance and no UCC mapped for more than seven years.",
+   "value": 3,
+   "unit": "% of demat accounts",
+   "source": "s26",
+   "locator": "para 5.3.1",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f37",
+   "text": "RBI guidelines classify a bank account as inoperative if there are no customer-induced transactions for a continuous period of 24 months (as described in the SEBI paper).",
+   "value": 24,
+   "unit": "months",
+   "source": "s26",
+   "locator": "para 2.4",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "f39",
+   "text": "From September 01, 2026: for single accounts opened on or after implementation, nomination is mandatory unless an opt-out declaration is submitted; nomination is optional for jointly held accounts; investors can provide up to 3 nominees; nominations can be changed any number of times.",
+   "value": 3,
+   "unit": "nominees",
+   "source": "s17",
+   "locator": "paras 4, 5, 9, 13",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f40",
+   "text": "The May 29, 2026 nomination circular supersedes earlier nomination circulars including those of January 10, 2025, February 28, 2025, July 30, 2025 and December 11, 2025.",
+   "value": null,
+   "unit": null,
+   "source": "s17",
+   "locator": "paras 1, 15",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f41",
+   "text": "Quick Transmission Processing thresholds: Rs 10 thousand for physical holdings and Rs 30 thousand for demat holdings; simplified documentation thresholds Rs 10 lakh (physical) and Rs 30 lakh (demat); provisions in force 30 days from July 23, 2026.",
+   "value": 30,
+   "unit": "₹ lakh (demat, simplified documentation)",
+   "source": "s24",
+   "locator": "para 3.2; Annexure para 3.1; para 4",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f42",
+   "text": "The SEBI Board on June 19, 2026 doubled simplified-documentation limits from Rs 5 lakh to Rs 10 lakh for physical holdings per listed company and from Rs 15 lakh to Rs 30 lakh for dematerialised holdings per beneficial owner.",
+   "value": null,
+   "unit": null,
+   "source": "s30",
+   "locator": "item 1.3",
+   "as_of": "2026-06-19"
+  },
+  {
+   "id": "f43",
+   "text": "Except for transmission or transposition, requests for transfer of securities shall not be processed unless the securities are held in dematerialised form; requirement in force from April 1, 2019 (earlier date December 5, 2018 was extended).",
+   "value": null,
+   "unit": null,
+   "source": "s34",
+   "locator": "whole release",
+   "as_of": "2018-12-03"
+  },
+  {
+   "id": "f44",
+   "text": "Investors may continue to hold shares in physical form after April 01, 2019; transfer of physical shares is possible only after they are dematerialised; the decision does not apply to demat requests, transmission and transposition.",
+   "value": null,
+   "unit": null,
+   "source": "s45",
+   "locator": "paras 1-3",
+   "as_of": "2019-03-27"
+  },
+  {
+   "id": "f45",
+   "text": "SEBI shortened the settlement cycle from T+3 rolling settlement to T+2 w.e.f. April 01, 2003 (circular SMD/POLICY/Cir-/03 dated February 6, 2003).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 4.3.1",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f46",
+   "text": "SEBI circular SEBI/HO/MRD2/DCAP/P/CIR/2021/628 dated September 07, 2021 allowed stock exchanges to offer T+1 on any scrip after at least one month's advance notice, with a minimum of 6 months before switching back; provisions in force from January 01, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "paras 4.3.2-4.3.8",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f47",
+   "text": "MIIs, in a joint press release dated November 08, 2021, finalised the roadmap: bottom 100 stocks by market capitalisation available for T+1 settlement from February 25, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s36",
+   "locator": "para c",
+   "as_of": "2021-12-16"
+  },
+  {
+   "id": "f48",
+   "text": "All MIIs jointly shifted to T+1 settlement in a phased manner, fully implemented w.e.f. January 27, 2023.",
+   "value": null,
+   "unit": null,
+   "source": "s5",
+   "locator": "para 1",
+   "as_of": "2024-03-21"
+  },
+  {
+   "id": "f49",
+   "text": "Following full implementation of T+1, the T+2 rolling settlement cycle has been discontinued; SEBI proposes deleting the obsolete T+1/T+2 switching provisions from the master circular.",
+   "value": null,
+   "unit": null,
+   "source": "s27",
+   "locator": "rows 2.12, 2.14",
+   "as_of": "2026-08-06"
+  },
+  {
+   "id": "f50",
+   "text": "T+1 activity schedule: day T is 'Trade Day'; on T+1, completion of custodial confirmation of trades to the CC by 07:30 AM, download of final obligations to custodians and members by 09:00 AM, pay-in of securities and funds by 11:00 AM, pay-out of funds by 01.30 PM, pay-out of securities by 03.30 PM.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "Chapter 3 para 1.4 table (page 4)",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f51",
+   "text": "Under direct pay-out, pay-out of securities moved from 1:30 PM to 3:30 PM and securities are credited to the clients' demat account on the same settlement day instead of one working day from receipt of pay-out from the Clearing Corporation.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "Chapter 3 para 1.4.3",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f52",
+   "text": "From October 14, 2024, securities pay-out is credited directly to the respective client's demat account by the Clearing Corporations (mandatory), except for clients with custodian arrangements.",
+   "value": null,
+   "unit": null,
+   "source": "s15",
+   "locator": "paras 3, 6, 7",
+   "as_of": "2024-06-05"
+  },
+  {
+   "id": "f53",
+   "text": "All securities received in pay-out (where not paid directly) must be transferred to clients' demat accounts within one working day; unpaid securities are credited to the client's demat account with an auto-pledge marked 'unpaid' in favour of a 'client unpaid securities pledgee account'.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 46.1.1-46.1.2",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f54",
+   "text": "If the client meets the funds obligation within five trading days after pay-out, the pledge on unpaid securities is released; if not, the TM/CM 'shall dispose off such unpaid securities in the market within five trading days after the pay-out', after an email/SMS intimation one trading day before the sale; profit/loss on the sale is transferred to/adjusted from the client's account; a pledge neither invoked nor released within seven trading days after pay-out is auto-released.",
+   "value": 5,
+   "unit": "trading days",
+   "source": "s3",
+   "locator": "paras 46.1.4-46.1.9",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f55",
+   "text": "Beta optional T+0 settlement: limited set of 25 scrips and limited number of brokers; one continuous trading session from 09:15 AM to 1:30 PM; price band of +100 basis points from the T+1 market price, re-calibrated after every 50 basis points movement; no netting between T+1 and T+0; in force from March 28, 2024.",
+   "value": 25,
+   "unit": "scrips",
+   "source": "s5",
+   "locator": "paras 5, 6, 10",
+   "as_of": "2024-03-21"
+  },
+  {
+   "id": "f56",
+   "text": "T+0 beta was enabled only for non-custodian clients with effect from March 28, 2024.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "para 2",
+   "as_of": "2024-12-10"
+  },
+  {
+   "id": "f57",
+   "text": "Optional T+0 extended to top 500 scrips by market capitalisation as on December 31, 2024, added from the bottom 100 every month; all stock brokers may participate and may charge differential brokerage for T+0 and T+1 within the regulatory limit; applicable from January 31, 2025.",
+   "value": 500,
+   "unit": "scrips",
+   "source": "s6",
+   "locator": "paras 3.1, 3.2, 6.1",
+   "as_of": "2024-12-10"
+  },
+  {
+   "id": "f58",
+   "text": "T+0 block deal window 8:45 am to 9:00 am (morning only); QSB, custodian and block-window provisions applicable from May 01, 2025.",
+   "value": null,
+   "unit": null,
+   "source": "s6",
+   "locator": "paras 3.5, 6.2",
+   "as_of": "2024-12-10"
+  },
+  {
+   "id": "f59",
+   "text": "QSB deadline for T+0 systems was extended to November 01, 2025 (circular dated April 29, 2025) and then extended again without a new date: 'Further guidance with regard to the same shall be intimated at a later date.'",
+   "value": null,
+   "unit": null,
+   "source": "s7",
+   "locator": "paras 3-4",
+   "as_of": "2025-10-30"
+  },
+  {
+   "id": "f60",
+   "text": "TMs/CMs in the cash segment must collect upfront VaR margins and ELM from clients; other margins may be collected by settlement day; if pay-in is made by settlement day, other margins are deemed collected; if early pay-in of securities is made, all margins are deemed collected.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 40.1.2-40.1.4",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f61",
+   "text": "No penalty for short-collection applies if the TM/CM collects minimum 20% upfront margin in lieu of VaR and ELM; TMs/CMs report short/non-collection on T+5.",
+   "value": 20,
+   "unit": "%",
+   "source": "s3",
+   "locator": "paras 40.1.8, 40.3.2",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f62",
+   "text": "Block mechanism: shares are blocked in the client's demat account in favour of the Clearing Corporation; if the sale is not executed they are unblocked at end of T day; if blocked, all margin is deemed collected.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 45.1, 45.2.12-45.2.13",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f63",
+   "text": "Block mechanism made mandatory for all Early Pay-In transactions with effect from November 14, 2022 (earlier optional under circular dated July 16, 2021).",
+   "value": null,
+   "unit": null,
+   "source": "s14",
+   "locator": "paras 2, 3, 6",
+   "as_of": "2022-08-18"
+  },
+  {
+   "id": "f64",
+   "text": "Depositories validate every pay-in transfer from client demat account to TM pool account against client-wise net delivery obligations from CCs (UCC, TM ID, CM ID, ISIN, quantity); mismatched IDs are rejected; excess quantity is processed only up to the obligation.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 47",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f65",
+   "text": "From four months after October 22, 2026, where a client's EPI for sold securities is accepted, the CC shall not collect margin on the client's subsequent buy/sell positions up to the accepted EPI value (lower of EPI value or value sold).",
+   "value": null,
+   "unit": null,
+   "source": "s20",
+   "locator": "paras 3, 4.1, 7",
+   "as_of": "2026-10-22"
+  },
+  {
+   "id": "f66",
+   "text": "Pool accounts: clearing members, clearing corporations and intermediaries cannot have voting rights in respect of securities held in the pool account; corporate benefits are held in trust for beneficial owners.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 4.36",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f67",
+   "text": "With effect from June 01, 2020, TM/CM accept client securities collateral only by 'margin pledge' created in the depository system; title transfer of client securities to TM/CM for margin is prohibited; client margin/collateral accounts had to be closed by June 30, 2020.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "paras 2, 12",
+   "as_of": "2020-02-25"
+  },
+  {
+   "id": "f68",
+   "text": "Client pledges to TM, TM re-pledges to CM, CM re-pledges to CC; the complete trail is reflected in the pledgor's demat account; re-pledged securities give exposure only to that client.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 42.5-42.7",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f69",
+   "text": "Depositories provide a separate pledge type, 'margin pledge', for client securities pledged as margin to TM/CM.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 4.14",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f70",
+   "text": "Pledge request forms must carry pledger/pledgee undertakings to comply with Sections 176 and 177 of the Indian Contract Act, 1872 (reasonable notice before sale); on invocation, depositories notify both parties; to be implemented on or before April 6, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s18",
+   "locator": "paras 3-4, 6",
+   "as_of": "2026-02-05"
+  },
+  {
+   "id": "f71",
+   "text": "DDPI limited to: transfer of securities for exchange settlement obligations through the same broker; pledging/re-pledging for margin; MF transactions on exchange platforms; tendering shares in open offers.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 37.1",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f72",
+   "text": "DDPI is executed only with explicit client consent, must be adequately stamped, can be digitally signed; brokers shall not compel clients to execute PoA or DDPI or deny services if refused; existing PoAs remain valid until revoked.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 37.3-37.5",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f73",
+   "text": "DDPI circular was originally to take effect from July 01, 2022; implementation extended to September 01, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s11",
+   "locator": "paras 1-2",
+   "as_of": "2022-06-30"
+  },
+  {
+   "id": "f74",
+   "text": "PoA replaced by DDPI for settlement and pledge purposes w.e.f. September 1, 2022, and for MF transactions and open-offer tendering w.e.f. November 18, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s12",
+   "locator": "para 3 (9.1, 9.2), para 5",
+   "as_of": "2022-10-06"
+  },
+  {
+   "id": "f75",
+   "text": "Subscription to SMS alerts is mandatory for depository accounts operated through PoA, except non-individuals, foreign nationals and NRIs.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.20",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f76",
+   "text": "Unless the client agrees otherwise, funds are settled within twenty-four hours of pay-out; a client may authorise a running account, which the TM settles on quarterly or monthly basis on dates stipulated by the exchanges; no inter-client adjustments.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 23.1.1(c), (j)",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f77",
+   "text": "Settlement of client funds: First Friday/Saturday of the month / quarter as per Exchange pre-announced schedule; retention statement within 5 days of settlement.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Annexure table, rows 9 and 11",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f78",
+   "text": "Funds/securities lying to the client's credit are transferred within one working day of request if with the broker, and within three working days if with the CM/CC; clients raise disputes on the running account statement within thirty working days.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 23.1.1(g), (i)",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f79",
+   "text": "SBs/CMs upstream all clients' clear credit balances to CCs on End of Day basis, only as cash, lien on FDRs created out of clients' funds, or pledge of units of Mutual Fund Overnight Schemes.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "para 97.1",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f80",
+   "text": "Contract notes issued within 24 hours of execution; upfront margin collected before initiation of trade.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "Annexure table, rows 6-7",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f81",
+   "text": "E-voting via single login through demat accounts/websites of depositories/DPs without registering with each e-voting service provider; depositories send SMS/email alerts at least 2 days before e-voting starts; phase 1 within 6 months of December 09, 2020; phase 2 (OTP validation) within 12 months of phase 1.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "para 3, Phase 1, Phase 2",
+   "as_of": "2020-12-09"
+  },
+  {
+   "id": "f82",
+   "text": "STT from April 1, 2026: delivery purchase of equity share 0.1 per cent (purchaser); delivery sale 0.1 per cent (seller); sale of equity-oriented fund unit 0.001 per cent (seller); non-delivery (intraday) sale 0.025 per cent (seller).",
+   "value": 0.025,
+   "unit": "% (intraday sale)",
+   "source": "s37",
+   "locator": "table rows 1-3",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f83",
+   "text": "Finance Act, 2026 (assent March 30, 2026) revised STT from April 1, 2026: sale of option 0.15% (was 0.10%), exercised option 0.15% (was 0.125%), sale of futures 0.05% (was 0.02%).",
+   "value": 0.05,
+   "unit": "% (futures sale)",
+   "source": "s37",
+   "locator": "opening para",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f84",
+   "text": "Finance Act, 2024 (assent August 16, 2024) revised STT from October 1, 2024: options 0.10% (was 0.0625%), futures 0.02% (was 0.0125%).",
+   "value": null,
+   "unit": null,
+   "source": "s38",
+   "locator": "opening para",
+   "as_of": "2024-09-09"
+  },
+  {
+   "id": "f85",
+   "text": "Stamp duty: transfer of security other than debenture on delivery basis 0.015% (buyer); non-delivery basis 0.003% (buyer); equity futures 0.002%; equity options 0.003% (buyer).",
+   "value": 0.015,
+   "unit": "% (delivery, buyer)",
+   "source": "s39",
+   "locator": "Stamp Duty table",
+   "as_of": "2026-04-17"
+  },
+  {
+   "id": "f86",
+   "text": "Finance Act, 2019 amended the Indian Stamp Act, 1899; with effect from July 1, 2020, stamp duty on exchange transactions in securities is levied and collected by Clearing Corporations.",
+   "value": null,
+   "unit": null,
+   "source": "s39",
+   "locator": "note below Stamp Duty table",
+   "as_of": "2026-04-17"
+  },
+  {
+   "id": "f87",
+   "text": "GST: stock brokers services 18.00%, payable by brokers and collected from their clients.",
+   "value": 18,
+   "unit": "%",
+   "source": "s39",
+   "locator": "GST table",
+   "as_of": "2026-04-17"
+  },
+  {
+   "id": "f88",
+   "text": "SEBI turnover fee: 0.0001 per cent of the price at which securities (other than debt) are purchased or sold (Rs.10 per crore); debt securities 0.000025 per cent (Rs.2.5 per crore).",
+   "value": 10,
+   "unit": "₹ per crore",
+   "source": "s39",
+   "locator": "SEBI Turnover fees table",
+   "as_of": "2026-04-17"
+  },
+  {
+   "id": "f89",
+   "text": "SEBI (Stock Brokers) Regulations, 2026: fee for cash segment 0.00010 per cent of turnover (Rs. 10 per crore) on all sale and purchase transactions in securities other than debt; equity derivatives 0.00010 per cent (Rs. 10 per crore).",
+   "value": 10,
+   "unit": "₹ per crore",
+   "source": "s32",
+   "locator": "reg 41(1) table",
+   "as_of": "2026-01-07"
+  },
+  {
+   "id": "f90",
+   "text": "SEBI (Stock Brokers) Regulations, 2026 came into force on publication in the Official Gazette (Mumbai, 07th January, 2026) and repealed the SEBI (Stock Brokers) Regulations, 1992.",
+   "value": null,
+   "unit": null,
+   "source": "s32",
+   "locator": "regs 1(2), 51(1)",
+   "as_of": "2026-01-07"
+  },
+  {
+   "id": "f91",
+   "text": "NSE transaction charges from October 1, 2024: Cash Market Rs. 2.97 each side per lakh of traded value (uniform, replacing slab-wise charges per SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/92 dated July 1, 2024, which also requires 'True to Label' recovery from clients).",
+   "value": 2.97,
+   "unit": "₹ per lakh each side",
+   "source": "s41",
+   "locator": "whole circular",
+   "as_of": "2024-09-27"
+  },
+  {
+   "id": "f92",
+   "text": "NSE from March 1, 2026: cash market transaction charges Rs. 306.99 per crore each side plus Rs. 0.01 contribution to NSE IPFT, total Rs. 307 each side per crore (unchanged total outflow); equity futures total Rs. 183; equity options Rs. 3,553 per crore of premium.",
+   "value": 307,
+   "unit": "₹ per crore each side",
+   "source": "s40",
+   "locator": "table",
+   "as_of": "2026-02-27"
+  },
+  {
+   "id": "f93",
+   "text": "NSE's February 27, 2026 circular cites its September 27, 2024 circular as 'NSE/FA/64323', while the circular itself carries Download Ref No NSE/FA/64232 (reference mismatch as printed).",
+   "value": null,
+   "unit": null,
+   "source": "s40",
+   "locator": "para 2",
+   "as_of": "2026-02-27"
+  },
+  {
+   "id": "f95",
+   "text": "Recognised clearing corporations are kept outside the automatic approval route for related activities because of their systemic role (stock exchanges and depositories get the route).",
+   "value": null,
+   "unit": null,
+   "source": "s28",
+   "locator": "item F.4",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "f96",
+   "text": "Securities held in a TM pool account move only to the mapped CM pool account; pool-to-pool transfers other than TM pool to CM pool are not permitted; securities in the CM pool account are delivered on pay-in date.",
+   "value": null,
+   "unit": null,
+   "source": "s3",
+   "locator": "paras 45.2.5-45.2.8",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f97",
+   "text": "Stock exchanges share UCC data (PAN, segment, TM/CM code and UCC) with depositories daily; the status of the trading account is not shared.",
+   "value": null,
+   "unit": null,
+   "source": "s26",
+   "locator": "para 2.3",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "f98",
+   "text": "Pledge procedure: an off-market transfer of shares leads to change in ownership and cannot be treated as pledge.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 4.13.2",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f99",
+   "text": "Framework for automated deactivation of trading and demat accounts in cases of inadequate KYCs: where MIIs are instructed to serve a SEBI notice and it remains unserved, the framework applies (circular SEBI/HO/EFD1/EFD1_DRA4/P/CIR/2022/104 dated July 29, 2022).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.11",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f100",
+   "text": "SEBI's ex parte ad interim order dated November 22, 2019 barred Karvy Stock Broking Limited from taking new clients and directed NSDL and CDSL not to act on instructions given by KSBL under clients' powers of attorney.",
+   "value": null,
+   "unit": null,
+   "source": "s35",
+   "locator": "para 1",
+   "as_of": "2020-11-24"
+  },
+  {
+   "id": "f101",
+   "text": "Pursuant to SEBI's orders dated November 22, 2019 and November 29, 2019, NSDL transferred securities from KSBL's account to 82,559 clients who had paid in full (NSDL press release of December 02, 2019, as recorded in the SEBI order).",
+   "value": 82559,
+   "unit": "clients",
+   "source": "s35",
+   "locator": "para 5",
+   "as_of": "2019-12-02"
+  },
+  {
+   "id": "f102",
+   "text": "NSE informed SEBI (email of November 17, 2020) that funds and securities worth Rs. 2,300 crore belonging to about 2.35 lakh investors of KSBL had been settled.",
+   "value": 2300,
+   "unit": "₹ crore",
+   "source": "s35",
+   "locator": "para 26",
+   "as_of": "2020-11-17"
+  },
+  {
+   "id": "f103",
+   "text": "NSE's MCSGFC by order dated November 23, 2020 expelled KSBL from NSE membership; SEBI's November 24, 2020 order records that the ex parte order was passed because KSBL had unauthorisedly pledged clients' securities.",
+   "value": null,
+   "unit": null,
+   "source": "s35",
+   "locator": "paras 27-28",
+   "as_of": "2020-11-24"
+  },
+  {
+   "id": "f104",
+   "text": "The SEC adopted rule amendments to shorten the standard settlement cycle for most broker-dealer transactions from T+2 to T+1; the release is dated February 15, 2023 and was published in the Federal Register on March 6, 2023.",
+   "value": null,
+   "unit": null,
+   "source": "s44",
+   "locator": "SUMMARY (p. 13872); 'Dated: February 15, 2023'",
+   "as_of": "2023-03-06"
+  },
+  {
+   "id": "f105",
+   "text": "US T+1 rule: 'Effective date: May 5, 2023'; the Commission adopted a compliance date of May 28, 2024 for the amendment to Rule 15c6-1(a).",
+   "value": null,
+   "unit": null,
+   "source": "s44",
+   "locator": "DATES (p. 13872); Part VII.A (p. 13917)",
+   "as_of": "2023-03-06"
+  },
+  {
+   "id": "f106",
+   "text": "The Commission first took steps in 1993 to establish a standard settlement cycle of three business days (T+3), shortening the prevailing practice of settling within five business days (T+5); in 2017 it shortened the cycle from T+3 to T+2, a change that became effective in September 2017. The rule does not state in this passage when T+3 took effect.",
+   "value": null,
+   "unit": null,
+   "source": "s44",
+   "locator": "Part I Introduction (p. 13873); Part VIII (p. 13925)",
+   "as_of": "2023-03-06"
+  },
+  {
+   "id": "f107",
+   "text": "Shortening the settlement cycle can protect investors, reduce risk in the financial system and increase operational efficiency; shortening to T+1 should also reduce CCP exposure to credit, market, and liquidity risk.",
+   "value": null,
+   "unit": null,
+   "source": "s44",
+   "locator": "Part I Introduction (p. 13873); Part II.C (p. 13880)",
+   "as_of": "2023-03-06"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's master circular review: key proposals include a single Master Circular for Exchanges, a separate Master Circular for Clearing Corporations, and a reduction (approximately 50%) in the number of pages of the Master Circular for Exchanges; the Clearing Corporations circular is to be issued after consultation.",
+   "value": 50,
+   "unit": "% page reduction (approx.)",
+   "source": "s31",
+   "locator": "'Key Proposals' bullets and closing paragraph",
+   "as_of": "2026-06-22"
+  },
+  {
+   "id": "f109",
+   "text": "Net settlement of funds (securities still gross) for outright FPI cash market transactions to be implemented on or before December 31, 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s21",
+   "locator": "paras 3, 9",
+   "as_of": "2026-04-24"
+  },
+  {
+   "id": "f110",
+   "text": "Net settlement of funds at scheme level for outright mutual fund cash market transactions comes into force on April 1, 2027; institutional investors may not day trade and their cash market trades are delivery-based and settled gross.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "paras 1-4, 14",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f111",
+   "text": "SEBI's March 23, 2026 Board illustration: an FPI buying stock A of Rs.100 crore and selling stock B of Rs.100 crore would, after netting, need to deliver stock B but not pay Rs.100 crore for A; STT and stamp duty continue on delivery basis.",
+   "value": 100,
+   "unit": "₹ crore",
+   "source": "s29",
+   "locator": "items 2.4-2.5",
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "f112",
+   "text": "From April 17, 2026, the requirement for stock brokers to inform the exchanges of their existing and new demat accounts (the demat accounts maintained by stock brokers, para 15.3) is removed (para 15.4.2 deleted); depositories provide details of all demat accounts opened/closed by a stock broker to the stock exchanges (para 15.4.3.6).",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "paras 2-4 (15.3.4, 15.4.2, 15.4.3.6), 6",
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "f113",
+   "text": "Framework for deployment of funds by Clearing Corporations comes into force within 90 days from December 23, 2026.",
+   "value": 90,
+   "unit": "days",
+   "source": "s23",
+   "locator": "para 6",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f114",
+   "text": "A trade of ₹1,00,000 on each side (₹1 lakh bought and ₹1 lakh sold, on NSE, the same day or held for delivery): an assumed trade size chosen by FinLit for the illustration. The illustration excludes brokerage, which each broker sets, and all GST, whose base FinLit has not verified.",
+   "value": 100000,
+   "unit": "₹ (assumed)",
+   "source": "s46",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f115",
+   "text": "Consolidation of the account statement shall be done on the basis of PAN; in case of multiple holding, the PAN of the first holder and the pattern of holding.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 1.24.3",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f116",
+   "text": "The March 20, 2024 circular amended para 1.12 (inactive/dormant account: no transaction for a continuous period of 12 months; DIS booklet to the registered address; mandatory verification by recorded phone call before acting on a DIS in a dormant account); its provisions came into effect from April 1, 2024.",
+   "value": 12,
+   "unit": "months",
+   "source": "s48",
+   "locator": "para 2 (1.12.4 Explanation, 1.12.8), para 4",
+   "as_of": "2024-04-01"
+  },
+  {
+   "id": "f117",
+   "text": "Depositories, before executing a pay-in transfer from a client demat account to the TM pool account, validate the instruction against the client-wise net delivery obligation received from the CCs; the circular is applicable with effect from November 25, 2022.",
+   "value": null,
+   "unit": null,
+   "source": "s49",
+   "locator": "paras 3.1, 4.2, 6",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f118",
+   "text": "SBs/CMs shall upstream all clients' clear credit balances to CCs on End of Day basis, only as cash, lien on FDRs created out of clients' funds, or pledge of units of Mutual Fund Overnight Schemes; the provisions came into force with immediate effect (circular dated December 12, 2023).",
+   "value": null,
+   "unit": null,
+   "source": "s50",
+   "locator": "paras 4, 12",
+   "as_of": "2023-12-12"
+  },
+  {
+   "id": "f119",
+   "text": "CCs shall have a fund called Core SGF for each segment of each SE to guarantee the settlement of trades executed in that segment; if a CM fails to honour settlement commitments, the Core SGF is used to fulfil that member's obligations and complete the settlement without affecting the normal settlement process.",
+   "value": null,
+   "unit": null,
+   "source": "s4",
+   "locator": "Chapter 3 para 6.1.1 (page 16)",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f120",
+   "text": "'SEBI has been receiving request from various stakeholders to further shorten the settlement cycle'; based on discussions with MIIs (stock exchanges, clearing corporations and depositories), SEBI decided to give exchanges the flexibility to offer either T+1 or T+2 (circular of September 07, 2021, as consolidated).",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "para 4.3.2",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f121",
+   "text": "The Depositories Act, 1996 'shall be deemed to have come into force on the 20th day of September, 1995'; the Act is printed with the date 10th August, 1996.",
+   "value": null,
+   "unit": null,
+   "source": "s33",
+   "locator": "section 1(3); title",
+   "as_of": "1996-08-10"
+  },
+  {
+   "id": "f122",
+   "text": "Supplementary client information in Part II of the account opening form that is common across intermediaries is centralised at KRA level, easing onboarding when the client approaches another intermediary; CKYC ID and DIGIPIN (if available) and the OVD expiry/validity date are also uploaded to the KRA system. The provisions come into force thirty (30) days from the date of issue of the circular, printed as 'i.e. December 24, 2026'; KRAs issue an SOP within thirty (30) days of issue. Addressed to intermediaries registered under section 12 of the SEBI Act, recognised stock exchanges, recognised clearing corporations and all depositories.",
+   "value": 30,
+   "unit": "days from issue",
+   "source": "s51",
+   "locator": "addressees; paras 3.1, 6, 7 (page 10)",
+   "as_of": "2026-11-25"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.00025
+   },
+   "key": "",
+   "result": 25.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "25.00"
+  },
+  {
+   "id": "c2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 3e-05
+   },
+   "key": "",
+   "result": 3.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3.00"
+  },
+  {
+   "id": "c3",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 3.07e-05
+   },
+   "key": "",
+   "result": 6.14,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "6.14"
+  },
+  {
+   "id": "c4",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 1e-06
+   },
+   "key": "",
+   "result": 0.2,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "0.20"
+  },
+  {
+   "id": "c5",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0003434
+   },
+   "key": "",
+   "result": 34.34,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "34.34"
+  },
+  {
+   "id": "c6",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.001
+   },
+   "key": "",
+   "result": 100.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "100.00"
+  },
+  {
+   "id": "c7",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.00015
+   },
+   "key": "",
+   "result": 15.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "15.00"
+  },
+  {
+   "id": "c8",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0022134
+   },
+   "key": "",
+   "result": 221.34,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "221.34"
+  },
+  {
+   "id": "c9",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 3.07e-05
+   },
+   "key": "",
+   "result": 3.07,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "3.07"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 0.001,
+    "whole": 0.00025
+   },
+   "key": "",
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A depository is the registered owner only to effect transfers; the beneficial owner keeps all rights and liabilities; securities held in a depository are dematerialised and fungible. The Act is deemed to have come into force on 20 September 1995.",
+   "instrument": "Depositories Act, 1996, sections 9 and 10 (commencement: section 1(3))",
+   "effective": "1995-09-20",
+   "source": "s33"
+  },
+  {
+   "id": "r2",
+   "rule": "A beneficial owner may opt out of the depository (rematerialisation); the issuer issues certificates within thirty days.",
+   "instrument": "Depositories Act, 1996, section 14 (commencement: section 1(3))",
+   "effective": "1995-09-20",
+   "source": "s33"
+  },
+  {
+   "id": "r3",
+   "rule": "In force under the D&P Regulations as consolidated up to 22 November 2025: a DP keeps each beneficial owner's securities in a separate, segregated account and moves them only on that owner's instructions. The regulation's own start date is not printed in the text read.",
+   "instrument": "SEBI (Depositories and Participants) Regulations, 2018, regulation 59",
+   "effective": "2025-11-22",
+   "source": "s1",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r4",
+   "rule": "Pledge and hypothecation of demat securities only through the depository's procedure; 'pledge' includes re-pledge for margin or settlement obligations.",
+   "instrument": "SEBI (Depositories and Participants) Regulations, 2018, regulation 79 and its Explanation",
+   "effective": "2020-02-21",
+   "source": "s1"
+  },
+  {
+   "id": "r5",
+   "rule": "A DP offers nomination for death and a nominee for incapacitation.",
+   "instrument": "SEBI (Depositories and Participants) Regulations, 2018, regulation 60A",
+   "effective": "2024-12-02",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "In force under the D&P Regulations as consolidated up to 22 November 2025: the DP forwards certificates for dematerialisation to the issuer within seven days and the issuer confirms within fifteen days. The regulation's own start date is not printed in the text read.",
+   "instrument": "SEBI (Depositories and Participants) Regulations, 2018, regulation 74",
+   "effective": "2025-11-22",
+   "source": "s1",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r7",
+   "rule": "In force under the master circular for depositories of 3 December 2024: no charge for opening a demat account (except statutory charges), for crediting securities, for custody on opening or for closing the account; part of an upfront annual maintenance charge is refunded on closure or shift; FinLit has not verified the date the underlying circular took effect.",
+   "instrument": "Master Circular for Depositories SEBI/HO/MRD/MRD-PoD-1/P/CIR/2024/168, paras 1.10.1-1.10.4",
+   "effective": "2024-12-03",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r8",
+   "rule": "Basic Services Demat Account: one account, holdings up to ₹10 lakh; maintenance charge nil up to ₹4 lakh and at most ₹100 a year from ₹4 lakh to ₹10 lakh; opened by default for eligible holders.",
+   "instrument": "SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/91, paras 2.1-2.4",
+   "effective": "2024-09-01",
+   "source": "s8"
+  },
+  {
+   "id": "r9",
+   "rule": "BSDA threshold excludes Zero Coupon Zero Principal bonds and delisted securities; eligibility reassessed every quarter; consent for a regular account through a verifiable channel.",
+   "instrument": "HO/38/11/11(3)2025-MIRSD-POD/I/1101/2025",
+   "effective": "2026-03-31",
+   "source": "s9"
+  },
+  {
+   "id": "r10",
+   "rule": "Consolidated account statement by PAN: monthly by email when there is a transaction, half-yearly otherwise; data from fund registrars within 5 days of the month end; monthly CAS dispatched within 12 days by email and 15 days by post; half-yearly CAS by 18 April/October by email and 21 April/October by post.",
+   "instrument": "SEBI/HO/MRD/PoD1/CIR/P/2025/16, revising Master Circular for Depositories paras 1.24.5 and 1.24.12",
+   "effective": "2025-05-14",
+   "source": "s47"
+  },
+  {
+   "id": "r11",
+   "rule": "A demat account with no transaction for 12 continuous months is inactive (dormant), with extra checks before a DP acts on an instruction slip in it; now consolidated in the master circular for depositories para 1.12.",
+   "instrument": "SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/18, para 2 (amending para 1.12)",
+   "effective": "2024-04-01",
+   "source": "s48"
+  },
+  {
+   "id": "r12",
+   "rule": "A trading account is inactive after 24 months without any of the listed activities, and reactivation needs re-verification; NSE asked members to comply with immediate effect from its circular of 25 October 2024.",
+   "instrument": "NSE circular NSE/INSP/64718",
+   "effective": "2024-10-25",
+   "source": "s42"
+  },
+  {
+   "id": "r13",
+   "rule": "Nomination mandatory for single-holder accounts opened from this date unless the holder opts out; up to three nominees; optional for joint accounts.",
+   "instrument": "SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676",
+   "effective": "2026-09-01",
+   "source": "s17"
+  },
+  {
+   "id": "r14",
+   "rule": "Revised transmission framework: quick processing up to ₹30 thousand of demat holdings and simplified documents up to ₹30 lakh; in force 30 days from 23 July 2026.",
+   "instrument": "HO/38/13/11(14)2026-MIRSD-POD/I/17111/2026",
+   "effective": "2026-08-22",
+   "source": "s24"
+  },
+  {
+   "id": "r15",
+   "rule": "Transfer of listed securities only in demat form, except transmission and transposition.",
+   "instrument": "SEBI Board decision of 28 March 2018 (announced in PR No. 49/2018), in force 1 April 2019",
+   "effective": "2019-04-01",
+   "source": "s34"
+  },
+  {
+   "id": "r16",
+   "rule": "Stock exchanges may offer T+1 settlement on any scrip, with notice, on an optional basis.",
+   "instrument": "SEBI/HO/MRD2/DCAP/P/CIR/2021/628 (Master Circular for Depositories para 4.3)",
+   "effective": "2022-01-01",
+   "source": "s2"
+  },
+  {
+   "id": "r17",
+   "rule": "T+1 rolling settlement applies to all scrips; the phased move is complete.",
+   "instrument": "Joint roadmap of the exchanges, clearing corporations and depositories under the circular of 7 September 2021",
+   "effective": "2023-01-27",
+   "source": "s5"
+  },
+  {
+   "id": "r18",
+   "rule": "Optional T+0 beta: a limited set of scrips and brokers, one session from 9:15 AM to 1:30 PM, a band around the T+1 price, no netting with T+1.",
+   "instrument": "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/20",
+   "effective": "2024-03-28",
+   "source": "s5"
+  },
+  {
+   "id": "r19",
+   "rule": "Optional T+0 extended to the top 500 scrips by market capitalisation, added in monthly steps, open to all brokers, with differential brokerage allowed.",
+   "instrument": "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/172, paras 3.1, 3.2",
+   "effective": "2025-01-31",
+   "source": "s6"
+  },
+  {
+   "id": "r20",
+   "rule": "T+0 for custodian clients and a T+0 block deal window from 8:45 AM to 9:00 AM (the separate deadline for qualified stock brokers is listed under announced changes).",
+   "instrument": "SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/172, paras 3.4-3.5",
+   "effective": "2025-05-01",
+   "source": "s6"
+  },
+  {
+   "id": "r21",
+   "rule": "In force under the master circular for stock exchanges and clearing corporations of 30 December 2024: custodial confirmation by 7:30 AM, obligations by 9:00 AM, pay-in by 11:00 AM on T+1, funds pay-out by 1:30 PM and securities pay-out by 3:30 PM; the 3:30 PM securities pay-out comes from a circular of 10 October 2024, which prints no start date of its own and follows direct pay-out from 14 October 2024.",
+   "instrument": "Master Circular for Stock Exchanges and Clearing Corporations, Chapter 3 para 1.4 (circular SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/137)",
+   "effective": "2024-12-30",
+   "source": "s4",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r22",
+   "rule": "Clearing corporations credit securities pay-out directly to the client's demat account (except custodian clients).",
+   "instrument": "SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/75",
+   "effective": "2024-10-14",
+   "source": "s15"
+  },
+  {
+   "id": "r23",
+   "rule": "In force under the master circular for stock brokers of 17 June 2025: unpaid securities are credited to the client's demat account under an 'unpaid' auto-pledge, released on payment within five trading days after pay-out or else disposed of in the market by the broker within those five trading days, and auto-released after seven if neither; FinLit has not verified the dates the underlying circulars of 2019 and 2022 took effect.",
+   "instrument": "Master Circular for Stock Brokers para 46",
+   "effective": "2025-06-17",
+   "source": "s3",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r24",
+   "rule": "In force under the master circular for stock brokers of 17 June 2025: upfront margins in the cash segment collected before the trade; an early pay-in deems all margins collected; no penalty where at least 20% is collected upfront; FinLit has not verified the dates the underlying circulars of 2019 to 2025 took effect.",
+   "instrument": "Master Circular for Stock Brokers para 40",
+   "effective": "2025-06-17",
+   "source": "s3",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r25",
+   "rule": "Client securities given as margin only by 'margin pledge' in the depository system; title transfer to the broker is prohibited.",
+   "instrument": "SEBI/HO/MIRSD/DOP/CIR/P/2020/28, para 2",
+   "effective": "2020-06-01",
+   "source": "s13"
+  },
+  {
+   "id": "r26",
+   "rule": "Block mechanism mandatory for all early pay-in transactions.",
+   "instrument": "SEBI/HO/MIRSD/DoP/P/CIR/2022/109",
+   "effective": "2022-11-14",
+   "source": "s14"
+  },
+  {
+   "id": "r27",
+   "rule": "Depositories check every pay-in transfer from a client's demat account to the broker's pool account against the clearing corporation's client-level obligations; now consolidated in the master circular for stock brokers para 47.",
+   "instrument": "SEBI/HO/MIRSD/DoP/P/CIR/2022/119",
+   "effective": "2022-11-25",
+   "source": "s49"
+  },
+  {
+   "id": "r28",
+   "rule": "Power of attorney replaced by DDPI for settlement deliveries and margin pledges.",
+   "instrument": "SEBI/HO/MIRSD/DoP/P/CIR/2022/44 read with 2022/91 and 2022/137 (para 9.1)",
+   "effective": "2022-09-01",
+   "source": "s12"
+  },
+  {
+   "id": "r29",
+   "rule": "Power of attorney replaced by DDPI for mutual fund transactions on exchange platforms and open-offer tendering.",
+   "instrument": "SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2022/137 (para 9.2, para 5)",
+   "effective": "2022-11-18",
+   "source": "s12"
+  },
+  {
+   "id": "r30",
+   "rule": "Pledge forms carry the Indian Contract Act sections 176-177 undertakings; depositories notify both parties on invocation (to be implemented on or before this date).",
+   "instrument": "HO/47/14/12(1)2026-MRD-POD2/I/4229/2026",
+   "effective": "2026-04-06",
+   "source": "s18"
+  },
+  {
+   "id": "r31",
+   "rule": "In force under the master circular for stock brokers of 17 June 2025: client funds are settled within 24 hours of pay-out unless the client authorises a running account, settled monthly or quarterly on exchange-set dates, with no inter-client adjustment; FinLit has not verified the dates the underlying circulars of 2021, 2022 and 2023 took effect.",
+   "instrument": "Master Circular for Stock Brokers paras 15.10, 23.1",
+   "effective": "2025-06-17",
+   "source": "s3",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r32",
+   "rule": "Clients' clear credit balances go to the clearing corporation at the end of each day as cash, a lien on fixed deposits or a pledge of overnight fund units; now consolidated in the master circular for stock brokers para 97.",
+   "instrument": "SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2023/187",
+   "effective": "2023-12-12",
+   "source": "s50"
+  },
+  {
+   "id": "r33",
+   "rule": "In force under the master circular for depositories of 3 December 2024: clearing members, clearing corporations and intermediaries have no voting rights on securities in pool accounts; the underlying instruction is a SEBI letter of 10 April 2001.",
+   "instrument": "Master Circular for Depositories para 4.36",
+   "effective": "2024-12-03",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r34",
+   "rule": "In force under SEBI's circular of 9 December 2020, phase 1 within six months of it: e-voting through a single login via the depository or DP for individual demat holders.",
+   "instrument": "SEBI/HO/CFD/CMD/CIR/P/2020/242",
+   "effective": "2020-12-09",
+   "source": "s16"
+  },
+  {
+   "id": "r35",
+   "rule": "STT on equity shares: 0.1% on each side of a delivery trade, 0.025% on the sale side of an intraday trade, as tabulated from this date by NSE (the Finance Act, 2026 changed only the derivative rates).",
+   "instrument": "Finance (No. 2) Act, 2004 Chapter VII as amended, as reported by NSE circular NSE/FATAX/73524",
+   "effective": "2026-04-01",
+   "source": "s37"
+  },
+  {
+   "id": "r36",
+   "rule": "Stamp duty collected by clearing corporations: 0.015% on delivery and 0.003% on non-delivery, paid by the buyer.",
+   "instrument": "Indian Stamp Act, 1899 as amended by Finance Act, 2019 (as reported on NSE's levies page)",
+   "effective": "2020-07-01",
+   "source": "s39"
+  },
+  {
+   "id": "r37",
+   "rule": "SEBI fee of ₹10 per crore of cash segment turnover.",
+   "instrument": "SEBI (Stock Brokers) Regulations, 2026, regulation 41(1)",
+   "effective": "2026-01-07",
+   "source": "s32"
+  },
+  {
+   "id": "r38",
+   "rule": "Exchange and other MII charges uniform for all members and recovered from clients 'true to label'.",
+   "instrument": "SEBI/HO/MRD/TPD-1/P/CIR/2024/92 (as cited by NSE circular NSE/FA/64232)",
+   "effective": "2024-10-01",
+   "source": "s41"
+  },
+  {
+   "id": "r39",
+   "rule": "Brokers stop reporting their own demat accounts to exchanges; depositories send the exchanges details of demat accounts opened or closed by each broker.",
+   "instrument": "HO/38/11/(1)2026-MIRSD-POD/I/7656/2026",
+   "effective": "2026-04-17",
+   "source": "s19"
+  },
+  {
+   "id": "r40",
+   "rule": "Client onboarding at KYC registration agencies simplified: common supplementary account-opening information centralised at the KRA; CKYC ID, DIGIPIN (if available) and the OVD expiry date uploaded. In force from 24 December 2026, the date the circular prints.",
+   "instrument": "SEBI circular HO/38/14/(25)2026-MIRSD-POD3, para 6",
+   "effective": "2026-12-24",
+   "source": "s51"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Dormant demat definition to lengthen from 12 to 24 months (harmonised with trading accounts), with more activities counted; debit freeze after five years of inactivity (credits allowed) unless a mapped UCC is active; closure of zero-balance accounts with no UCC after seven years; comments by January 04, 2027.",
+   "stage": "consultation paper",
+   "announced": "2026-12-14",
+   "expected": "not announced",
+   "source": "s26"
+  },
+  {
+   "id": "a2",
+   "change": "Amendments to SECC Regulations and D&P Regulations: PID age limit cut from 75 to 70 and maximum terms from three to two; MD terms capped at five years, eight years in one MII and twelve years across MIIs; PIDs on at most four statutory committees (from five).",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s28"
+  },
+  {
+   "id": "a3",
+   "change": "Stock exchanges and depositories may undertake related or incidental activities without prior SEBI approval (clearing corporations excluded).",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s28"
+  },
+  {
+   "id": "a4",
+   "change": "Margin waiver on subsequent buy/sell positions up to accepted early pay-in value. Applies four months from the circular of 22 October 2026 (date computed by FinLit).",
+   "stage": "notified, effective later",
+   "announced": "2026-10-22",
+   "expected": "2027-02-22",
+   "source": "s20"
+  },
+  {
+   "id": "a5",
+   "change": "Net settlement of funds for outright FPI cash market transactions. To be implemented on or before the expected date.",
+   "stage": "notified, effective later",
+   "announced": "2026-04-24",
+   "expected": "2026-12-31",
+   "source": "s21"
+  },
+  {
+   "id": "a6",
+   "change": "Net settlement of funds for outright mutual fund scheme cash market transactions.",
+   "stage": "notified, effective later",
+   "announced": "2026-11-05",
+   "expected": "2027-04-01",
+   "source": "s22"
+  },
+  {
+   "id": "a7",
+   "change": "Framework for deployment of funds by clearing corporations. Comes into force within 90 days of 23 December 2026 (latest date computed by FinLit).",
+   "stage": "notified, effective later",
+   "announced": "2026-12-23",
+   "expected": "2027-03-23",
+   "source": "s23"
+  },
+  {
+   "id": "a8",
+   "change": "Consolidation of settlement and risk-management provisions into a separate Master Circular for Clearing Corporations; deletion of obsolete T+1/T+2 switching provisions; T+1 activity schedule paras merged.",
+   "stage": "consultation paper",
+   "announced": "2026-08-06",
+   "expected": "not announced",
+   "source": "s27"
+  },
+  {
+   "id": "a9",
+   "change": "Single Master Circular for Exchanges (about 50% fewer pages) and a separate Master Circular for Clearing Corporations, to be issued after consultation.",
+   "stage": "SEBI press release on ongoing review",
+   "announced": "2026-06-22",
+   "expected": "not announced",
+   "source": "s31"
+  },
+  {
+   "id": "a10",
+   "change": "QSB obligation to provide T+0 systems: timeline extended again; further guidance to come.",
+   "stage": "notified, effective later",
+   "announced": "2025-10-30",
+   "expected": "not announced",
+   "source": "s7"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between a stock exchange, a broker and a depository?",
+   "bank_ids": [
+    "EDU-07"
+   ]
+  },
+  {
+   "q": "What is T+1 settlement, and how does it affect when I get my money?",
+   "bank_ids": [
+    "REG-02"
+   ]
+  },
+  {
+   "q": "What do brokerage, STT and exchange charges add up to on an intraday trade?",
+   "bank_ids": [
+    "TRD-19"
+   ]
+  },
+  {
+   "q": "What is a demat account, and how is it different from a trading account?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is a Basic Services Demat Account and what does it cost?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is DDPI and how did it replace the power of attorney?",
+   "bank_ids": []
+  },
+  {
+   "q": "What changed after the Karvy Stock Broking case?",
+   "bank_ids": []
+  },
+  {
+   "q": "When does a demat account become dormant, and what is SEBI proposing?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries",
+   "/learn/sectors/financial-services/capital-markets/stockbroking-allied",
+   "/learn/sectors/financial-services/capital-markets/exchange-and-data-platform",
+   "/learn/economy/income-tax-and-capital-gains"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Dematerialisation is the conversion of a paper share certificate into an electronic balance"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 3: pay-in (by 11:00 AM on T+1)"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Regular demat account and Basic Services Demat Account"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "The formula for each item is simply traded value × rate"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI/HO/MIRSD/MIRSD-PoD1/P/CIR/2024/75"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What the announced changes would do"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Tax and levies on trades"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The rule took effect on 5 May 2023, and compliance was required from 28 May 2024"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Karvy Stock Broking, 2019 to 2020"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Less exposure to the broker"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Money left with the broker"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "SEBI's dormant demat account paper"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "holds demat account counts"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 41,
+  "calcs_recomputed": 10,
+  "findings": 11,
+  "fixed": 11,
+  "notes": 17,
+  "notes_open": [
+   "F18: no 2018 Gazette date read for r3 and r6 (dated by the consolidated regulations, marked so)",
+   "F19: the underlying circulars of r7, r23, r24, r31 and r33 not dated (dated by their master circulars, marked so)",
+   "F25: SEBI's November 2024 board memo on instant settlement not read"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read SEBI's circulars and board releases each quarter, NSE's charges circulars and the Finance Act each year; update the announced changes when the dormant-account paper, the net settlement frameworks and the 22 December 2026 board decisions take effect.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI consultation on dormant demat accounts (comments by 4 January 2027)",
+   "SEBI circulars on settlement and depositories",
+   "SEBI board meeting press releases",
+   "NSE transaction charges circulars",
+   "Finance Act STT rates",
+   "Master circular for clearing corporations",
+   "T+0 timeline for qualified stock brokers",
+   "KYC onboarding circular of 25 November 2026 (in force from 24 December 2026)"
+  ]
+ },
+ "glossary": {
+  "Demat account": "An account that holds securities in electronic form with NSDL or CDSL, opened through a depository participant.",
+  "Depository": "The institution (NSDL or CDSL) that records who owns which dematerialised securities and moves them between accounts.",
+  "Depository participant (DP)": "An agent registered with a depository that opens and runs demat accounts for investors.",
+  "Beneficial owner": "The person whose name is recorded as such with a depository, who holds every right in the securities.",
+  "Dematerialisation": "Converting a paper certificate into an electronic balance in a demat account.",
+  "Rematerialisation": "Converting an electronic balance back into a paper certificate.",
+  "Fungible": "Interchangeable: any share of a company in the depository is the same as any other share of it.",
+  "Trading account": "The account with a broker, identified by a Unique Client Code, through which orders are placed.",
+  "Clearing corporation": "The institution that guarantees and settles trades, works out obligations, collects pay-in and makes pay-out.",
+  "Pay-in": "The delivery of shares and money to the clearing corporation, due by 11:00 AM on T+1.",
+  "Pay-out": "The clearing corporation's delivery of money (by 1:30 PM) and shares (by 3:30 PM) on T+1.",
+  "T+1": "Settlement on the next working day after the trade day.",
+  "T+0": "Optional same-day settlement, extended from 31 January 2025 to the top 500 stocks in monthly batches.",
+  "Pool account": "A broker's or clearing member's account through which securities pass during settlement.",
+  "DDPI": "Demat Debit and Pledge Instruction: a client's limited standing authority for settlement, margin pledges, exchange mutual fund transactions and open offers.",
+  "Margin pledge": "The pledge type through which a client gives shares to a broker as margin without transferring ownership.",
+  "Block mechanism": "Blocking shares in the seller's own demat account in favour of the clearing corporation for an early pay-in.",
+  "Running account": "An arrangement in which a broker keeps a client's funds and settles them monthly or quarterly.",
+  "BSDA": "Basic Services Demat Account, a lower-cost account for holdings up to ₹10 lakh.",
+  "CAS": "Consolidated account statement: one statement of all demat accounts and mutual fund folios under a PAN."
+ }
+}
