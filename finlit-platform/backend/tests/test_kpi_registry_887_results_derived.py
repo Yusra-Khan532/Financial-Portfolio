@@ -95,7 +95,7 @@ def test_the_derived_kpis_are_registry_kpis_with_their_formula_and_one_vocabular
         assert set(ind.kpi_ids) == {m.key for m in K.MEASURES[key]}, key
         assert RD.FORMULAS[(key, kpi)].text in k.definition                                              # the formula is the definition
     assert {("fmcg", "gross_margin"), ("it", "employee_cost_pct"), ("autos", "material_cost_pct")} <= set(RD.FORMULAS)     # and the EBITDA margins (_2)
-    assert {k for k, kpi in RD.FORMULAS if kpi == "ebitda_margin"} == {"capgoods", "construction", "cement", "steel", "nonferrous"}
+    assert {k for k, kpi in RD.FORMULAS if kpi == "ebitda_margin"} == {"capgoods", "construction", "cement", "steel", "nonferrous", "pharma", "power", "telecom"}
 
 
 def test_a_figure_the_company_prints_wins_over_the_worked_out_one_for_the_same_quarter():

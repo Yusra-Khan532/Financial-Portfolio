@@ -169,6 +169,23 @@ IT = Industry(
     ),
 )
 
+# A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern, second batch): the EBITDA margin worked out from the results filing's own lines,
+# the same formula for every company (kpireg/results_derived.py); in capital goods, construction, cement, steel and non-ferrous metals
+EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+                    "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
+                    "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
+                    "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line "
+                    "printed as zero counts as zero, a line not printed (finance costs or depreciation included) leaves no figure, never a guess. "
+                    "A figure the company prints itself for the quarter is shown first.",
+                    sources=("ebitda_margin",))
+
+# A13 (24 Dec 2026, the third batch): pharma's gross margin, worked out from the results filing's own lines, the same formula for every company
+PHARMA_GROSS_MARGIN = Kpi("gross_margin", "Gross margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+                          "100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / "
+                          "revenue from operations.", "%", (RESULTS,), "What is left of revenue after the cost of materials and bought-in goods.",
+                          "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a "
+                          "line printed as zero counts as zero, a line not printed leaves no figure, never a guess.", sources=("gross_margin",))
+
 PHARMA = Industry(
     key="pharma", name="Pharmaceuticals & Biotechnology",
     levels=(("industry", "Pharmaceuticals & Biotechnology"), ("basic_industry", "Pharmaceuticals"), ("basic_industry", "Biotechnology")),
@@ -188,18 +205,10 @@ PHARMA = Industry(
             sources=("anda_filed",), comparable=False),
         Kpi("anda_pending", "ANDAs pending approval", "ANDAs awaiting US FDA approval at the end of the quarter.", "count", (DECK,),
             "US products still to be approved.", _OWN + " Only companies selling generics in the US file ANDAs.", sources=("anda_pending",)),
+        PHARMA_GROSS_MARGIN,
+        EBITDA_MARGIN,
     ),
 )
-
-# A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern, second batch): the EBITDA margin worked out from the results filing's own lines,
-# the same formula for every company (kpireg/results_derived.py); in capital goods, construction, cement, steel and non-ferrous metals
-EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
-                    "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
-                    "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
-                    "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line "
-                    "printed as zero counts as zero, a line not printed (finance costs or depreciation included) leaves no figure, never a guess. "
-                    "A figure the company prints itself for the quarter is shown first.",
-                    sources=("ebitda_margin",))
 
 CEMENT = Industry(
     key="cement", name="Cement & Cement Products",
@@ -387,7 +396,8 @@ POWER = Industry(
           _k("generation_mu", "Electricity generated", "Electricity generated in the quarter, million units (MU).", "mu", "The power actually produced.",
              "A company without generation has none."),
           _k("renewable_share", "Renewable share of capacity", "Solar, wind and hydro capacity as a % of total capacity.", "%",
-             "How much of the capacity is renewable.")),
+             "How much of the capacity is renewable."),
+          EBITDA_MARGIN),
 )
 TELECOM = Industry(
     key="telecom", name="Telecom - Services", note="Telecom companies print customers and revenue per user in the quarterly fact sheet; tower companies print towers.",
@@ -395,7 +405,9 @@ TELECOM = Industry(
     kpis=(_k("subscribers", "Subscribers", "Customers at the end of the quarter.", "count", "The size of the customer base.", "A tower company has none."),
           _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none.", comparable=False),
           _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it.", comparable=False),
-          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count", "The size of a tower company's network.", "Only tower companies print it.")),
+          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count",
+             "The size of a tower company's network.", "Only tower companies print it."),
+          EBITDA_MARGIN),
 )
 STEEL = Industry(
     key="steel", name="Ferrous Metals", note="Steel makers print production, sales and EBITDA per tonne in the quarterly presentation or production update.",
@@ -678,7 +690,7 @@ def find(name_or_slug: str) -> Optional[Tuple[Industry, str, str]]:
     "banks"). None when the registry does not cover it yet. Pure."""
     want = slug(name_or_slug)
     for ind in INDUSTRIES:
-        if want == ind.key:
+        if want in (ind.key, slug(ind.key)):              # "transport_infra" and "transport-infra" alike
             return ind, ind.levels[0][0], ind.levels[0][1]
         for level, nse in ind.levels:
             if want == slug(nse):
