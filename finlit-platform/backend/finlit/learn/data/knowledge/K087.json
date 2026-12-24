@@ -1,0 +1,2884 @@
+{
+ "schema": 1,
+ "doc_id": "K087",
+ "path": "/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end",
+ "title": "IPO Process in India: End to End",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "Every step from appointing the lead manager to the first trade on T+3: who acts, the rule and the day count, with the closing schedule hour by hour and five dated cases.",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "In 2025-26 the median publicly filed IPO draft waited 118.5 calendar days for SEBI's observations (FinLit's count of SEBI's archive), while the stretch from the close of the issue to the first trade is fixed at three working days.",
+   "body_html": "<p>An Indian IPO runs on two clocks. The first is slow and has no fixed length: the company appoints its lead managers, writes a draft offer document, answers questions from SEBI and the stock exchanges, and then waits for a moment to open. The second clock is short and runs by the hour. Once the issue closes, on a day the rules call T, the money, the shares and the listing papers all move to a printed schedule that ends with trading on T+3.</p><p>This document follows one issue along that whole line and says, at each step, who acts, which rule governs and how many days are allowed. The rules come from the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, called the ICDR here, as amended up to 21 March 2026, and from SEBI's master circular on them of 9 February 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Phase</th><th>Starts with</th><th>Ends with</th><th>How long</th></tr></thead><tbody><tr><td>1. Preparation</td><td>Lead managers appointed</td><td>Draft offer document filed</td><td>No limit; accounts at most six months old when the issue opens</td></tr><tr><td>2. Review</td><td>Draft received by SEBI</td><td>Observation letter</td><td>Median 118.5 calendar days in 2025-26 (IPO drafts filed in public)</td></tr><tr><td>3. The company's choice of date</td><td>Observation letter</td><td>Issue opens</td><td>Up to 12 months; 18 months after a pre-filed draft</td></tr><tr><td>4. Launch</td><td>Red herring prospectus filed</td><td>Issue opens</td><td>At least three working days</td></tr><tr><td>5. Offer</td><td>Issue opens</td><td>Issue closes (T)</td><td>Three to ten working days</td></tr><tr><td>6. Completion</td><td>T</td><td>Trading starts</td><td>T+3</td></tr></tbody></table></div><p>The slow phase varies widely. Among the issues in this document, one reached observations in 84 days and another took 397. Svatantra Microfin opened 19 days after its observation letter; Innovision opened 363 days after, two days before the twelve months ran out. The fast phase does not vary by design: every prospectus read for this document prints the same T+3 timetable.</p><p>Not every draft reaches the end. FinLit counted 14 withdrawn and 4 returned among the 239 rows of SEBI's processing archive for 2025-26, all of them drafts for IPOs. An issue can also stop later than that: Trafiksol's was halted after its shares had already reached investors' accounts.</p><p>What an IPO is, and who receives the money, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to IPOs</a>. Issues that are open, upcoming, closed or listed, with their application windows, are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "The IPO process is the legal sequence that turns a private company's shares into traded ones: a reviewed draft, a red herring prospectus, an offer of three to ten working days, and trading on T+3.",
+   "body_html": "<p>The IPO process is the ordered set of filings, reviews, offers and settlements by which a company comes to sell shares to the public for the first time and have them listed. Each step has a named party and most have a day count. The order matters because each step unlocks the next: the red herring prospectus follows SEBI's review, shares are given out after a finished check of the bids, and the money is released only after the exchanges approve listing and trading.</p><p>The same company document changes its name as it moves. The <b>draft red herring prospectus</b> (DRHP), or draft offer document, is the first version, sent to SEBI and the exchanges for review. The <b>red herring prospectus</b> (RHP) is the version filed with the Registrar of Companies before the issue opens; it does not yet have complete particulars of the price and the size. The <b>prospectus</b> is the final version, dated after the price is known. The Oravel Stays prospectus, for example, carries the date its issue closed, 15 December 2026.</p><h3>Who the parties are</h3><p>The <b>issuer</b> is the company. The <b>lead manager</b> is a SEBI-registered merchant banker that runs the issue and answers to SEBI for the document; how these firms earn their fees is on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/other-capital-market-related-services\">capital-market services page</a>, and their underwriting duty is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-underwriting-and-merchant-bankers\">IPO underwriting and merchant bankers</a>. The <b>registrar to the issue</b> checks each bid against demat and bank records and helps to settle who receives shares. The <b>syndicate members</b> and brokers take bids. <b>Self-certified syndicate banks</b> are the banks allowed to block bid money in a customer's own account, and the <b>sponsor bank</b> is the one that passes blocking requests between the exchanges and the payments network. The <b>depositories</b> credit the shares; FinLit's page on <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">depositories, clearing houses and registrars</a> describes these businesses.</p><p>SEBI and the stock exchanges review from two sides. SEBI reads the draft for disclosure and issues observations. Each exchange on which the company wants to list judges separately whether it would admit the shares; that early yes is the <b>in-principle approval</b>.</p><h3>What the days mean</h3><p><b>T</b> is the day the issue closes. T+1, T+2 and T+3 are the working days that follow. For this stretch SEBI's master circular defines a working day as a trading day of the exchanges, leaving out Sundays and bank holidays. So an issue that closes on a Friday lists the next Wednesday if no holiday falls in between: Svatantra closed on Friday 18 December 2026 and its prospectus indicated trading on Wednesday 23 December.</p><p>Earlier parts of the process mix units, and the difference matters when counting. Public comment on the draft is measured in plain days, the price band notice and the offer period in working days, and the life of SEBI's observations in months.</p><h3>What SEBI's review is not</h3><p>SEBI's observations are comments, not a permission slip and not a judgement on price. An issuer's own notice in March 2026 stated that SEBI only gives its observations on the offer documents and that this does not amount to approval of the offer. The Bombay High Court dismissed petitions on one company's IPO on the same footing, recording that SEBI does not approve offers on merit, as SEBI's 2025-26 annual report notes; one of the petitions was dismissed with costs of ₹1 lakh. The review tests whether the facts an investor would need are in the document; it does not test whether the shares are worth the price.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "The process has twenty-two steps, from appointing a lead manager to releasing the money; the last stretch, T to T+3, is printed by SEBI hour by hour, from 12 pm on closing day to trading on the third working day.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>No.</th><th>Step</th><th>Who acts</th><th>Rule</th><th>Day count</th></tr></thead><tbody><tr><td>1</td><td>Lead managers, registrar, syndicate and bankers appointed</td><td>Issuer</td><td>Regulation 23; Schedule II</td><td>Before the draft; no day count</td></tr><tr><td>2</td><td>Due diligence and restated accounts</td><td>Lead manager, auditors</td><td>Regulation 24(5); Schedule V, Form A</td><td>Accounts and information at most six months old at opening</td></tr><tr><td>3</td><td>Draft filed with SEBI and the exchanges, with the fee</td><td>Lead manager for the issuer</td><td>Regulation 25(1)-(3); Schedule III</td><td>Day 0 of the review</td></tr><tr><td>4</td><td>Public announcement of the filing</td><td>Issuer</td><td>Regulation 26(2)</td><td>Within two working days of filing</td></tr><tr><td>5</td><td>Audiovisual on the draft published</td><td>Issuer</td><td>Master circular, Chapter 4</td><td>Within 5 working days of filing</td></tr><tr><td>6</td><td>Public comments</td><td>Anyone</td><td>Regulation 26(1)</td><td>At least 21 days from the announcement</td></tr><tr><td>7</td><td>In-principle approval</td><td>Each stock exchange</td><td>Schedule XIX</td><td>Within thirty days of the application or a satisfactory reply</td></tr><tr><td>8</td><td>Observations</td><td>SEBI</td><td>Regulation 25(4)</td><td>Within thirty days of the latest of four dates; six if pre-filed</td></tr><tr><td>9</td><td>Updated draft carrying out the observations</td><td>Lead manager, to SEBI</td><td>Regulation 25(5); 59C(7) if pre-filed</td><td>Before the red herring prospectus is filed</td></tr><tr><td>10</td><td>Red herring prospectus filed</td><td>Issuer, with the Registrar of Companies</td><td>Regulation 44(2)</td><td>At least three working days before opening</td></tr><tr><td>11</td><td>Price band advertised</td><td>Issuer</td><td>Regulation 29(4), 43(1)</td><td>At least two working days before opening</td></tr><tr><td>12</td><td>Anchor investors bid and are allocated shares</td><td>Anchors, lead manager</td><td>Schedule XIII, para 10</td><td>One day before opening</td></tr><tr><td>13</td><td>Issue opens</td><td>Issuer</td><td>Regulation 44(1), 59E(4)</td><td>Within 12 months of observations; 18 if pre-filed</td></tr><tr><td>14</td><td>Applications taken, money blocked</td><td>Applicants, brokers, banks</td><td>Regulation 35, 46</td><td>Three to ten working days</td></tr><tr><td>15</td><td>Issue closes</td><td>Exchanges</td><td>Annexure XXIII</td><td>T: 4 pm or 5 pm, by category</td></tr><tr><td>16</td><td>Price fixed; prospectus filed</td><td>Issuer, with the Registrar of Companies</td><td>Schedule XIII, paras 13-14; Regulation 25(7)</td><td>After closing; no day count in the ICDR</td></tr><tr><td>17</td><td>Basis of allotment finalised and approved</td><td>Registrar, lead manager, exchange</td><td>Regulation 49; Annexure XXIII</td><td>T+1: before 6 pm and before 9 pm</td></tr><tr><td>18</td><td>Money moved or unblocked; shares credited</td><td>Banks, depositories</td><td>Annexure XXIII</td><td>T+2: unblocking before 4 pm, credit before 6 pm</td></tr><tr><td>19</td><td>Listing application and trading notice</td><td>Issuer, exchange</td><td>Annexure XXIII</td><td>T+2: before 7:30 pm</td></tr><tr><td>20</td><td>Trading starts</td><td>Exchange</td><td>Annexure XXIII</td><td>T+3</td></tr><tr><td>21</td><td>Final post-issue report</td><td>Lead manager</td><td>Regulation 55</td><td>Within seven days of finalising the allotment basis</td></tr><tr><td>22</td><td>Money released to the company</td><td>Bankers, on the lead manager's confirmation</td><td>Regulation 53(1)</td><td>After listing and trading approvals</td></tr></tbody></table></div><h3>Steps 1 and 2: the team and the checks</h3><p>The issuer appoints one or more merchant bankers as lead managers. Where there is more than one, their duties are divided beforehand and the split is printed in the offer document. At least one lead manager has to be independent of the company; one that is an associate of the issuer may only market the issue. The lead manager then assesses the other intermediaries before the issuer appoints them. A book-built issue needs syndicate members; any other issue needs bankers to the issue. The registrar has to be connected to all the depositories and cannot be the issuer itself or a lead manager with post-issue duties. The company also names a compliance officer who, since 8 March 2025, has to be qualified as a company secretary.</p><p>Due diligence is the lead manager's own check of the company's claims: licences, contracts, court cases, accounts. It ends in a signed certificate, Form A, in which the lead manager says it examined the documents, including litigation papers, that the disclosures are true and adequate for a well-informed decision, and that every intermediary named holds a valid SEBI registration. The papers behind that certificate go into the exchanges' document repository within 10 days of filing the draft, and again within 10 days of listing.</p><p>The accounts put a deadline on everything that follows. The offer document has to carry information and restated audited figures no older than six months on the day the issue opens. A company whose review runs long therefore has to update its accounts before it can launch.</p><h3>Steps 3 to 6: the draft goes out</h3><p>The lead manager files the draft with SEBI together with the fee, a certificate that the agreement between issuer and lead manager is signed, the Form A certificate and, since 21 March 2026, a draft abridged prospectus, the short version of the document. The same draft goes to each exchange where the company wants to list. Within two working days the company announces the filing in one English and one Hindi national daily and one regional newspaper.</p><p>From that announcement the draft stays open to the public for at least 21 days. Anyone can write in. When the window ends, the lead manager reports to SEBI what was said and what was changed because of it. Within five working days of filing, the company also publishes an audiovisual on the draft in two languages, about 10 minutes in each. The rule covers main board issues, has been compulsory since 1 October 2024, and has the recording updated when the price band is advertised.</p><p>The draft is the longest look the public gets at the company before any money is asked for. How to read it is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">DRHP analysis</a>.</p><h3>Steps 7 and 8: the review, and why thirty days is not a month</h3><p>The regulation says SEBI may issue observations within thirty days. In the ordinary route the thirty days run from the <i>latest</i> of four dates: receipt of the draft, a satisfactory reply from the lead manager, clarification from any other regulator SEBI has asked, and receipt of the exchange's in-principle approval. A pre-filed draft adds two more: the end of the company's contact with institutional buyers and the conversion of any outstanding convertible securities. Every question that needs a reply moves the starting line. The exchange has its own thirty days, counted from the later of the application or a satisfactory reply, and approval is needed from every exchange named in the document.</p><p>SEBI publishes a weekly report that shows where each draft is stuck. On 24 December 2026 it listed 92 drafts awaiting observations: 42 under process at SEBI, 40 waiting for the lead manager's reply, 8 waiting for in-principle approval, one with another regulator and one in abeyance.</p><p>Plans can change while the review runs, but the ICDR draws lines. A change of promoter, of more than half of the board or of the main objects is among the triggers for a fresh filing. For a fresh issue, a change of more than 20% in rupee value sends the company back to a fresh filing with a new fee. A change in objects that moves the size by more than 10% and up to 20% needs an updated document, also with a fee. For an offer for sale the fresh-filing line is a change of more than 50% in the number of shares or the size.</p><h3>Steps 9 to 13: from observations to opening day</h3><p>With the observation letter in hand, the company chooses its date. It has twelve months. First the lead manager sends SEBI an updated draft that carries out the observations, with every change highlighted, and a statement certifying that all of them are in. The company then files the red herring prospectus with the Registrar of Companies, and the issue can open no sooner than three working days later. Copies go to SEBI and the exchanges.</p><p>The price band, the floor and cap within which bids are made, comes out at least two working days before opening, in one advertisement that also serves as the pre-issue notice. The rules on the band are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">IPO price band and cut-off price</a>. On the day before opening, anchor investors, large institutions that commit early, bid; their allocation is completed the same day and published before opening. Their role is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors and institutional demand</a>.</p><h3>Step 14: the offer period</h3><p>The issue stays open for at least three working days and at most ten, with extensions counted inside the ten. If the price band is revised, bidding is extended by at least three working days. If something unforeseen intervenes, such as a banking strike, the extension is at least one working day, with the reasons put in writing. The institutional book may close one day before the rest if the red herring prospectus said so and bidding is open at least three days for every category. How bids turn into a price is explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building and price discovery</a>.</p><p>Every applicant other than an anchor uses ASBA, application supported by blocked amount: the full sum is blocked in the applicant's own bank account and leaves it only on allotment. ASBA has been in use in public issues since 1 September 2008. An individual who applies for up to ₹5 lakh through an intermediary uses UPI, by giving a UPI ID on the form and approving the block in the UPI app. The applicant's side of these steps, and the minimum and maximum amounts, are on FinLit's page on <a href=\"/learn/economy/ipo-open-offer-delisting-qip-bonus\">IPOs and other company events</a>.</p><p>One check decides which applications survive. The bank matches the PAN on the application with the PAN of the account, and the registrar matches both with the demat account. Money from someone else's account makes the application invalid. Retail applicants may change or withdraw a bid until the issue closes. Institutions and non-institutional applicants may not withdraw or lower theirs at any stage. When a bid is cancelled, the details go to the bank within 60 minutes of the end of that day's bidding and the money is unblocked by the close of that bank day.</p><p>The exchanges show demand on their websites during bidding, updated every hour, and keep it on display for at least three days after closing. The company, for its part, may not advertise that its issue is fully subscribed or oversubscribed while it is open.</p><h3>Steps 15 to 20: T to T+3, hour by hour</h3><p>SEBI prints the closing schedule as an annexure to the master circular. It is headed an indicative timeline, but trading on T+3 has been compulsory for issues opening on or after 1 December 2023.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Day</th><th>Time</th><th>What happens</th></tr></thead><tbody><tr><td>T</td><td>Up to 12 pm</td><td>Physical forms of institutions and large investors through the syndicate</td></tr><tr><td>T</td><td>Up to 1 pm</td><td>Physical forms given to a bank</td></tr><tr><td>T</td><td>Up to 3 pm</td><td>Electronic syndicate applications of non-retail, non-individual investors</td></tr><tr><td>T</td><td>Up to 4 pm</td><td>Net banking, mobile banking and UPI applications through the syndicate; the issue closes for QIBs and NIIs</td></tr><tr><td>T</td><td>Up to 5 pm</td><td>Online applications through 3-in-1 accounts; changes to bids; acceptance of UPI mandates; the issue closes for retail and other reserved categories</td></tr><tr><td>T</td><td>Before 7:30 pm</td><td>Banks send their final certificates of money blocked</td></tr><tr><td>T</td><td>Before 9:30 pm</td><td>The sponsor bank sends the certificate for UPI applications</td></tr><tr><td>T+1</td><td>Before 9:30 am</td><td>Third-party check on UPI applications ends</td></tr><tr><td>T+1</td><td>Before 1 pm</td><td>Third-party check on all other applications ends</td></tr><tr><td>T+1</td><td>Before 6 pm</td><td>Rejections and the basis of allotment are finalised</td></tr><tr><td>T+1</td><td>Before 9 pm</td><td>The stock exchange approves the basis</td></tr><tr><td>T+2</td><td>By 9:30 am</td><td>Fund transfer instructions go out</td></tr><tr><td>T+2</td><td>Before 2 pm</td><td>Fund transfers finish; the credit of shares has started</td></tr><tr><td>T+2</td><td>Before 4 pm</td><td>Money of unsuccessful applicants is unblocked</td></tr><tr><td>T+2</td><td>Before 6 pm</td><td>Credit of shares to demat accounts finishes</td></tr><tr><td>T+2</td><td>Before 7:30 pm</td><td>Listing application filed and trading notice issued</td></tr><tr><td>T+2</td><td>Before 9 pm</td><td>Allotment advertisement on the websites of the issuer, lead manager and registrar</td></tr><tr><td>T+3</td><td>9:00 am to 10:00 am</td><td>Special pre-open session, then normal trading</td></tr><tr><td>T+3</td><td>During the day</td><td>Allotment advertisement in newspapers (T+4 at the latest)</td></tr></tbody></table></div><p>The hours for T to T+2 are the annexure's; the listing-day session comes from SEBI's circular of 20 June 2024. On closing day the cut-offs run from paper, which stops first, to online applications through a 3-in-1 account, which joins a bank, demat and trading account. A UPI application has two parts, the bid and the approval of the mandate, and the approval has to be given by 5 pm on T.</p><p>The evening of T belongs to the banks: they certify how much money is actually blocked. Once bidding is over the company, with the lead manager, fixes the price and files the prospectus, now with the price and the number of shares, with the Registrar of Companies; SEBI and the exchanges get copies. Oravel's is dated the day its issue closed. The third-party check, which drops applications paid from someone else's account, runs daily during bidding and is completed on the morning of T+1. Only then is there a clean list to allot from. The registrar and lead manager finalise the basis by 6 pm and the exchange approves it by 9 pm. No allotment is allowed if there are fewer than 1,000 prospective allottees. The method that decides who gets how many shares is set out in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>.</p><p>On T+2 money and shares cross. Instructions go out by 9:30 am, transfers finish by 2 pm, unsuccessful applicants' money is unblocked by 4 pm and the shares reach demat accounts by 6 pm. The listing application goes in by 7:30 pm. How a demat credit works, and how trades settle afterwards, is in <a href=\"/learn/knowledge/market-concepts/demat-depositories-and-settlement\">demat accounts, depositories and settlement</a>.</p><h3>Step 20: the first hour of trading</h3><p>On listing day a special pre-open session runs from 9:00 am to 10:00 am: 45 minutes to enter orders, 10 minutes to match them and 5 minutes as a buffer. Order entry ends at a random moment between the 35th and 45th minute, so that nobody can time a last-second order. No price band applies by rule, though the exchanges run a working band from 50% below the issue price to 100% above it. Market orders, which name no price, are not allowed. The opening price is the one at which the most shares can change hands. If no such price is found, normal trading opens with the issue price as the base.</p><p>The exchanges as businesses are described on FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/exchange-and-data-platform\">exchange and data platform page</a>, and how shares behave after the first day is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-listing-and-post-listing-performance\">IPO listing and post-listing performance</a>.</p><h3>Steps 21 and 22: closing the file</h3><p>The money does not reach the company on allotment. It is released only after the lead manager confirms that the listing and trading approvals are in place. The lead manager sends SEBI a final report with a Form F certificate within seven days of the basis of allotment being finalised, or of the refund if the issue failed. An advertisement on subscription and allotment is due within ten days of the work being complete, although on the T+3 timetable it appears much sooner.</p><p>From here the listed-company rules take over. The company files its shareholding pattern one day before listing and then within 21 days of each quarter end. Its first results after listing are due by the normal date or within 21 days of listing, whichever is later; the normal date is 45 days after the quarter end, except for the last quarter. How the use of the money is monitored is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "There are two filing routes: the ordinary one, where the draft is public from the start and lasts 12 months after observations, and the pre-filing one, where the public sees it only after SEBI's observations and has 18 months.",
+   "body_html": "<h3>By filing route: public draft or pre-filed draft</h3><p>In the ordinary route, the draft is public within days of filing and the comments come in while SEBI is still reading. Since 21 November 2022 the ICDR has offered a second route in Chapter IIA. The company <b>pre-files</b> its draft: SEBI and the exchanges receive it, but the public does not. A notice within two working days states only the fact of pre-filing.</p><p>The order of events then reverses. SEBI gives its observations first. The company builds them into a new document, the <b>updated draft red herring prospectus I</b> (UDRHP-I), and that is what the public sees, for at least 21 days. Until observations arrive, the company may talk only to qualified institutional buyers, and only about what is in the pre-filed draft. UDRHP-I may be filed no sooner than seven working days after SEBI is told that this contact has ended. After the 21 days the company works the public's comments into an <b>updated draft red herring prospectus II</b> (UDRHP-II), which goes to SEBI before the red herring prospectus is filed.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Feature</th><th>Ordinary route</th><th>Pre-filing route</th></tr></thead><tbody><tr><td>Public sees the first draft</td><td>On filing</td><td>No; only the fact of pre-filing is announced</td></tr><tr><td>Public comments</td><td>At least 21 days, before observations</td><td>At least 21 days, after observations, on UDRHP-I</td></tr><tr><td>Contact with institutions before observations</td><td>The publicity rules of Schedule IX apply from filing</td><td>Allowed, limited to the pre-filed draft</td></tr><tr><td>Last draft sent to SEBI before the red herring prospectus</td><td>Updated draft carrying out the observations</td><td>UDRHP-II, after the public comments</td></tr><tr><td>Issue must open within</td><td>12 months of observations</td><td>18 months of observations</td></tr><tr><td>Public draft due within</td><td>Not applicable</td><td>16 months of observations (UDRHP-I)</td></tr><tr><td>Fresh filing if the fresh issue size changes by</td><td>More than 20%</td><td>More than 50% from observations up to UDRHP-I; more than 20% after that; none needed before observations</td></tr></tbody></table></div><p>A company that pre-files can drop its plan without having shown competitors its accounts, and until UDRHP-I it can resize its fresh issue more freely. The public's look comes later: it reads a document SEBI has already commented on. On 24 December 2026, 13 of the 92 drafts awaiting observations were pre-filed ones, by FinLit's count.</p><h3>By outcome of the review: observed, returned or withdrawn</h3><p>A draft leaves SEBI's list in one of three ways. Most get observations. Some are <b>returned</b>: SEBI sends the document back without observations. The archive does not say why in any one case, but SEBI has published its general grounds: disclosures that are unclear or inconsistent, a need for substantial revision, a material concern raised by another regulator, and pending litigation that bears on eligibility. A returned draft may be filed again without a fresh fee, though fees for changes under Schedule XVI still apply, and the company announces the resubmission within two days, saying that it is one. If the company never resubmits, the fee is not refunded. Some are <b>withdrawn</b> by the company.</p><p>An observation letter that is left to expire is a fourth, quieter ending. The company can start again, and a new draft filed within one year of the expiry pays half the filing fee.</p><h3>By the point at which an issue stops</h3><ul><li>Before the red herring prospectus: only the company's own costs are lost. An earlier Oravel draft ended this way, with ₹57.40 crore of expenses written off.</li><li>After opening and before allotment: applicants' money is blocked. Oravel's 2026 prospectus describes the terms: a public notice within two days of the closing date, money unblocked within one working day of the banks being notified, and a fresh draft if the company later decides to go ahead.</li><li>For want of applications: an issue other than an offer for sale has to receive at least 90% of the offer. If it does not, the application money goes back within four days of closing.</li><li>After allotment and before trading: if an exchange refuses listing, money is refunded within four days of the refusal, and after a further four days the company and its officers in default owe interest at 15% a year. Trafiksol, in the case studies, was stopped by a different route at the same point.</li></ul><h3>By board and by pricing method</h3><p>This document follows a main board issue sold through book building. An SME issue uses its own chapter of the ICDR and its own numbers for allottees, lots and underwriting; the present rules are in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a> and the two boards are compared in <a href=\"/learn/knowledge/ipo-and-capital-raising/mainboard-vs-sme-ipos\">main board versus SME IPOs</a>. SEBI's board approved a new SME framework on 22 December 2026, which is set out on the <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions page</a> and not repeated here. An issue at a fixed price has no price band and no bidding for a price; <a href=\"/learn/knowledge/ipo-and-capital-raising/fixed-price-ipos\">fixed-price IPOs</a> covers it.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Four numbers describe how an issue moved: days to observations (median 118.5 in 2025-26), share of SEBI's 12-month window used, the filing fee of 0.1% of the issue, and the cost of any delay at ₹100 a day or 15% a year.",
+   "body_html": "<p>Each measure below is computed in code from dates and amounts in SEBI's reports and the prospectuses.</p><h3>Days from draft to observations</h3><p>Days to observations = date of the observation letter − date the draft was received. FinLit computed this for every row of SEBI's processing archives marked as an IPO with observations issued. For 2025-26 the median over 200 rows was 118.5 calendar days, with a range from 59 to 290. For the 21 pre-filed drafts with observations in the same archive it was 102 days, from 66 to 207. A year earlier, over 115 IPO rows, the median was 102 days.</p><p>SEBI's annual report gives a much smaller number, and both are right. It counts working days and leaves out the time a draft spends waiting for the lead manager or another regulator. On that measure the median in 2025-26 was 25 working days, and the average 27, against 26 and 28 a year earlier. Counting the waiting time as well, SEBI's own median was 84 working days and its average 86. The ratio of the two medians, 25 ÷ 84, is 29.76%. It compares two medians, so it is not the share of any one issue's time.</p><h3>Share of the observation window used</h3><p>Window used = days from observations to opening ÷ days the observations remain valid. Sillverton opened 338 days after its letter, which is 92.60% of a 365-day window. Innovision used 99.45%. Svatantra used 5.21%. Oravel, on the pre-filing route, opened 192 days into a window of eighteen months, or 548 days: 35.04%. A high figure means the accounts and the business may have moved on since the draft first went out.</p><h3>Filing fee</h3><p>The fee depends on size. Up to ₹10 crore it is a flat ₹1,00,000. Above that and up to ₹5,000 crore it is 0.1% of the issue. Above ₹5,000 crore it is ₹5 crore plus 0.025% of the part above ₹5,000 crore. At the 0.1% rate, an issue of Oravel's final size, ₹3,350 crore, works out to ₹3.35 crore. For an assumed issue of ₹7,000 crore the part above the line is ₹2,000 crore and 0.025% of it is ₹0.5 crore, so the fee is ₹5 crore plus ₹0.5 crore. The fee is paid when the draft is filed, on the size estimated then, so the amount a company actually paid can differ from one computed on its final size.</p><h3>Minimum subscription in rupees</h3><p>Minimum subscription = 90% × offer. For Oravel's issue, all of it fresh shares, 90% of ₹3,350 crore is ₹3,015 crore. Below that the issue would have failed and the money gone back. The test does not apply to an offer for sale, so an issue such as Carlsberg India's, which was entirely an offer for sale, is outside it. How demand is counted in each category is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">IPO subscription: QIB, NII and retail</a>.</p><h3>What a late unblocking costs the bank</h3><p>Compensation per day = the higher of ₹100 and 15% × amount ÷ 365. On an application of ₹15,000, 15% a year is ₹2,250, or ₹6.16 a day, so the flat ₹100 applies. The two are equal at an amount of ₹2,43,333. Above that the percentage is higher: on an assumed ₹5,00,000, 15% is ₹75,000 a year, or ₹205.48 a day. For an application that received no shares or only some, the days are counted from T+3. If the lead manager in charge after the issue is slow to resolve the complaint, it owes the same rate for its own delay.</p><h3>What a bank's mistake costs when it loses an allotment</h3><p>Sometimes the failure comes earlier: the bank does not process a valid application and a retail applicant never enters the allotment. SEBI sets a minimum compensation: (listing price − issue price) × shares that would have been allotted × probability of allotment. The listing price here is the highest opening price across the exchanges on the listing day. In an issue subscribed between 90% and 100%, all the shares that would have been allotted count. Assume an issue price of ₹100, a listing price of ₹120, a lot of 150 shares and one lot for every two applicants, a probability of 0.5. The gap is ₹20 a share, or ₹3,000 on the lot, and half of that, at least ₹1,500, is owed. If the share lists below its issue price the formula gives nothing. The complaint has to reach the bank within three months of listing, and the bank has 15 days to settle it before interest at 15% a year starts.</p><h3>How many drafts do not finish</h3><p>FinLit counted the outcomes in SEBI's two latest yearly archives. The 2025-26 archive holds only IPO drafts, 216 public and 23 pre-filed. The 2024-25 one also has 12 rights issues, 2 of them returned, so the middle row leaves them out to put the two years on one basis.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>SEBI archive</th><th>Rows</th><th>Observations issued</th><th>Withdrawn</th><th>Returned</th><th>Withdrawn or returned</th></tr></thead><tbody><tr><td>April 2024 to March 2025</td><td>164</td><td>127</td><td>17 (10.37%)</td><td>20 (12.20%)</td><td>22.56%</td></tr><tr><td>April 2024 to March 2025, without rights issues</td><td>152</td><td>117</td><td>17 (11.18%)</td><td>18 (11.84%)</td><td>23.03%</td></tr><tr><td>April 2025 to March 2026</td><td>239</td><td>221</td><td>14 (5.86%)</td><td>4 (1.67%)</td><td>7.53%</td></tr></tbody></table></div><p>The 2025-26 count of 239 rows differs from the 247 applications that SEBI's annual report says it processed that year, and FinLit found no explanation for the gap. For 2024-25 both sources give 164.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "T+3 rests on SEBI's circular of 9 August 2023, compulsory for issues opening on or after 1 December 2023; the steps before it rest on the ICDR Regulations, in force since 10 November 2018 and last amended on 21 March 2026.",
+   "body_html": "<p>Three layers of rules govern the process. The ICDR Regulations set the steps and most of the day counts. SEBI's master circular on them (HO/49/14/14(2)2026-CFD-POD2/I/4518/2026, 9 February 2026) sets the operating detail: ASBA, UPI, compensation and the closing timetable. The SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, take over from the day before listing. Beneath them is the Companies Act, 2013, to which the ICDR refers, for instance when it lets an issue open subject to that Act. FinLit could not open the Act's official text for this document and so states only what SEBI's rules and the prospectuses say.</p><h3>How the closing stretch became T+3</h3><p>Until 2023 a public issue listed six working days after closing. SEBI's circular SEBI/HO/CFD/TPD1/CIR/P/2023/140 of 9 August 2023 halved that. Companies could choose the shorter timetable for issues opening on or after 1 September 2023 and had to use it from 1 December 2023. The same circular moved the start of compensation for late unblocking to T+3.</p><p>One older number is still in print. The investor charter inside SEBI's master circular for merchant bankers, dated 14 July 2026, continues to say that trading begins within six working days and that compensation starts after a delay of more than four working days. The issue timetable that applies is the T+3 one in the ICDR master circular.</p><h3>How applications moved to UPI</h3><p>From 1 July 2019 retail applications made through intermediaries had to use UPI to block the money. By circular SEBI/HO/CFD/DIL2/CIR/P/2022/45 of 5 April 2022, for issues opening on or after 1 May 2022, individual investors applying through intermediaries for up to ₹5 lakh use UPI.</p><h3>What changed in the steps in 2024, 2025 and 2026</h3><ul><li>From 18 May 2024 the company no longer places a deposit of one per cent of the issue with the exchange, and an extension for unforeseen events needs only one working day, down from three.</li><li>From 18 September 2024, by FinLit's count of the ninetieth day after the circular of 20 June 2024, the random close of the listing-day session falls between the 35th and 45th minute. Before that, under the 2012 circular, it fell between the 44th and 45th, which left almost nothing to chance.</li><li>From 1 October 2024 the audiovisual on the draft became compulsory.</li><li>From 8 March 2025 the 21 days for comments run from the public announcement instead of from filing, the announcement is due within two <i>working</i> days, the price band advertisement was merged with the pre-issue one, and a pre-IPO placement, a private sale of shares before the issue, has to be reported to the exchanges within 24 hours.</li><li>From 1 April 2025 the due diligence papers go to the exchanges' repository within 10 days. For the first three months of that year the limit was 20.</li><li>From 21 March 2026 a draft abridged prospectus goes to SEBI with the draft, and the application form carries a QR code and a link to the red herring prospectus, the abridged prospectus and the price band advertisement.</li></ul><p>SEBI also gave a one-time extension in 2026. By a circular of 7 April 2026, observation letters due to expire between 1 April and 30 September 2026 stayed valid till 30 September, if the lead manager gave an undertaking. That relief has ended.</p><h3>Interest, refunds and who is liable</h3><p>Money held too long costs the holder 15% a year. The company owes it where shares are not allotted or money is not refunded or unblocked in the period SEBI sets. If an exchange refuses listing, the refund is due within four days; from the end of a further four days the company and its officers in default owe the interest together. Schedule XIX of the same regulations words it differently, with interest from the date of allotment. If the minimum subscription is not reached, the refund is due within four days of closing. The four-day limits date from 14 January 2022; before that they were longer, fifteen days for a failed issue and seven for a refused listing.</p><h3>After listing</h3><p>On listing the company begins a different set of clocks. Decisions that matter to the share price reach the exchanges within 30 minutes of the board meeting closing, within 12 hours if the event arises inside the company and within 24 hours if it does not. A board meeting that ends after trading hours, with more than three hours before the next session, has three hours, a relaxation in force since 13 December 2024. Each quarter the company reports any gap between how it said it would use the issue money and how it did, until the money is spent. The filings themselves are collected in FinLit's <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations tool</a>. Who may not sell, and until when, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-lock-in-and-shareholding-changes\">IPO lock-in and shareholding changes</a>.</p><h3>What the announced changes would do</h3><p>Three of the changes in the table at the end of this section were approved by SEBI's board on 22 December 2026 and concern the agency that monitors how fresh money is used; today's rule and what would change are told in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>. The SME decisions of the same day are on the <a href=\"/learn/economy/sebi-board-meeting-decisions\">board meeting page</a>.</p><p>Two more come from a consultation paper of 21 May 2026 on the first hour of trading. A discovered price would need orders from at least five separate buyers and five separate sellers, told apart by PAN, so that a handful of orders could not set the opening price. The working band can already be widened by 10%, but where orders stand on one side only this is done by hand, and not during the random close. The paper would make that widening automatic once such orders come from at least five separate PANs, and let it run during the random close too. The move to normal trading at the issue price when no price is found is already the rule and would stay. Comments closed on 11 June 2026 and FinLit found no final circular.</p><p>The last is a review, not a proposal: on 16 November 2026 SEBI formed a sub-group of its Primary Market Advisory Committee to look again at the ICDR chapters on eligibility, lock-in, application and allotment, disclosure, pricing and due diligence certificates. None of these changes any step until it is notified.</p><p>The wider rulebook is mapped in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-regulatory-framework\">the IPO regulatory framework</a>. The process itself sets no tax rule for an applicant; tax on a later sale is in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States starts a 20-day statutory clock on filing, the UK regulator decides on a first-time issuer's prospectus in up to 20 working days, and India allows SEBI thirty days from the latest of four dates in the ordinary route.",
+   "body_html": "<p>Each market compared here puts a regulator between the draft and the sale, but they differ in what starts the clock and what ends it. The comparison below uses only the texts FinLit could read: the US statute, the UK regulator's rules of 2025 and the Hong Kong regulator's own page on filing.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Market</th><th>What starts the clock</th><th>Time set</th><th>Public notice before the sale ends</th></tr></thead><tbody><tr><td>India</td><td>The latest of four dates: draft, reply, other regulator, exchange approval; six for a pre-filed draft</td><td>Thirty days for observations</td><td>Comments for at least 21 days; red herring prospectus three working days before opening</td></tr><tr><td>United States</td><td>Filing of the registration statement</td><td>Takes effect on the twentieth day, or an earlier date the Commission sets</td><td>Not compared</td></tr><tr><td>United Kingdom</td><td>Submission of the prospectus</td><td>By guidance, 10 working days; may be 20 for an issuer with nothing yet admitted to trading</td><td>Prospectus public for at least three working days, down from six</td></tr><tr><td>Hong Kong</td><td>Application to the exchange, which passes it to the securities regulator</td><td>Not stated in the page read</td><td>Not compared</td></tr></tbody></table></div><p>In the United States the law bars the sale of a security through interstate commerce unless a registration statement is in effect. The statement takes effect on the twentieth day after filing, or on an earlier date the Commission sets. An amendment filed before then restarts the count, unless it is filed with the Commission's consent or on its order. The effect resembles India's rule that a satisfactory reply restarts the thirty days. FinLit could not open the US regulator's own pages, so its review practice, including comment letters and confidential drafts, is not described here.</p><p>The United Kingdom's regulator approves the prospectus itself, which SEBI does not do. Its guidance restarts the clock in the same way when a revised draft is sent. From 19 January 2026 an IPO prospectus there has to be public for at least three working days before the offer ends, down from six. India has a similar three-working-day gap, but it falls <i>before</i> the offer opens, and the offer then runs for at least three working days more.</p><p>Hong Kong uses dual filing. Since 1 April 2003 a listing application made to the exchange also reaches the securities regulator, which may object to it. India's two reviews are separate as well, but the order is tied together: SEBI's thirty days cannot start until the exchange's in-principle approval has arrived.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five sets of dates show the range: Oravel listed 353 days after pre-filing, Sillverton opened 537 days after its draft, Innovision opened two days inside its limit, EbixCash withdrew, and Trafiksol was stopped on its listing day.",
+   "body_html": "<p>The first table lines up five issues of 2026. The dates come from their prospectuses and SEBI's archive, and the day counts are FinLit's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Issue</th><th>Route</th><th>Draft to observations</th><th>Observations to opening</th><th>Open</th><th>Trading</th></tr></thead><tbody><tr><td>Oravel Stays</td><td>Pre-filed</td><td>154 days</td><td>192 days</td><td>11 to 15 December 2026</td><td>Listed 18 December 2026</td></tr><tr><td>Svatantra Microfin</td><td>Ordinary</td><td>106 days</td><td>19 days</td><td>16 to 18 December 2026</td><td>Indicative: 23 December 2026</td></tr><tr><td>Carlsberg India</td><td>Pre-filed</td><td>92 days</td><td>77 days</td><td>17 to 21 December 2026</td><td>Indicative: 24 December 2026</td></tr><tr><td>Sillverton Industries</td><td>Ordinary</td><td>194 days</td><td>338 days</td><td>16 to 18 December 2026</td><td>Indicative: 23 December 2026</td></tr><tr><td>Innovision</td><td>Ordinary, second draft</td><td>84 days</td><td>363 days</td><td>10 to 17 March 2026</td><td>Indicative: 23 March 2026</td></tr></tbody></table></div><p>Only Oravel's listing is confirmed from a later document. For the other four, the last column is the date the prospectus printed as indicative. Draft to observations runs from SEBI's recorded receipt for Innovision and Sillverton, and from the filing date in the prospectus for the other three, which the yearly archives do not yet cover.</p><h3>Oravel Stays, 2023 to 2026: a withdrawn draft, then the pre-filing route to the end</h3><p>What happened. SEBI received a first pre-filed draft on 31 March 2023. The company withdrew it by a resolution of 21 April 2024 and told SEBI on 17 May 2024, 413 days after SEBI had received it. It wrote off ₹57.40 crore of issue expenses. A new draft was pre-filed on 30 December 2025. In-principle approvals came on 17 February 2026 and the final observation letter on 2 June, 154 days after filing. The public draft, UDRHP-I, followed 27 days later, on 29 June, with an addendum on 21 October. The red herring prospectus was filed on 5 December 2026, anchors bid on 10 December and the issue was open from 11 to 15 December.</p><p>Why it matters. The case shows the reversed order of Chapter IIA. The public saw nothing of the new draft for the 181 days between pre-filing and UDRHP-I, and then had 159 days with the public draft before the red herring prospectus. The 2023 draft shows the other side: a pre-filed draft is by rule not in the public domain, so a company can step back quietly, though not without cost.</p><p>What changed after. The issue raised ₹3,350 crore in fresh shares at ₹13. The shares listed on 18 December 2026, three working days after closing and 353 days after pre-filing, and opened at ₹13.50.</p><h3>Svatantra Microfin and Sillverton, December 2026: the same three days, very different roads</h3><p>What happened. Both issues opened on 16 December 2026 and closed on 18 December. Svatantra had filed its draft on 13 August 2026, received in-principle approval on 27 October and observations on 27 November, and opened 125 days after filing. Sillverton's draft was dated 27 June 2025 and reached SEBI on 2 July; observations came on 12 January 2026, and the issue opened 537 days after the date on the draft. Both filed the red herring prospectus on 10 December.</p><p>Why it matters. The gap between them has two parts. Sillverton's review took 194 days from receipt against 106. It then waited 338 days before opening, where Svatantra waited 19. The first part depends on questions and replies; the second is the company's own choice of date, allowed by the twelve-month rule. During its wait Sillverton filed three addenda to the draft, on 3 February, 13 August and 6 November 2026; FinLit has not verified the reason for the wait.</p><p>What changed after. Each prospectus indicates allotment on 21 December, unblocking and credit on 22 December and trading on 23 December 2026.</p><h3>Innovision, 2024 to 2026: returned, refiled, nearly expired, extended</h3><p>What happened. SEBI received Innovision's first draft on 20 August 2024 and returned it 38 days later, on 27 September. The archive gives no reason. A second draft, dated 13 December 2024, was received on 18 December. In-principle approvals came on 11 February 2025 and observations on 12 March 2025, 84 days after receipt. The company filed its red herring prospectus on 2 March 2026 and opened on 10 March, day 363 of its window and 567 days after the first draft reached SEBI.</p><p>Why it matters. Three dates met in one week. The twelve months from the observations ran out on 12 March 2026. The red herring prospectus had to be on file at least three working days earlier. And on 7 March, between the two dates, the company published a corrigendum that put right six places where the document said \"not less than\" or \"not more than\" about the size of an investor category.</p><p>What changed after. The issue was due to close on 12 March. The bidding period was extended by three working days to 17 March. The two documents also show different bands: the notice of 7 March puts the upper end at ₹548, while the prospectus gives a band of ₹494 to ₹519. A revised band extends bidding by at least three working days, so FinLit infers that the revision led to the extension; neither document says so in the passages read. T moved with it. The new timetable indicated allotment on 18 March, unblocking and credit on 20 March and trading on 23 March 2026; it skips 19 March, and FinLit has not verified the reason. The final issue was ₹319.25 crore at ₹519 a share, ₹255 crore of it fresh and ₹64.25 crore sold by promoters.</p><h3>EbixCash, 2022 to 2024: withdrawn after observations</h3><p>What happened. EbixCash filed its draft on 9 March 2022. Observations came on 10 April 2023, 397 days later. The company filed an addendum on 1 June and an updated draft on 31 July 2023. During the process SEBI received references about press releases and a media article, and examined them against the publicity rules in Schedule IX of the ICDR. It issued a show cause notice on 15 December 2023. Seven days later, on 22 December, the company withdrew its draft, 256 days after the observations.</p><p>Why it matters. From the filing of a draft, what a company says in public is part of the process. The order does not record why EbixCash withdrew, and nothing here should be read as saying that the notice was the cause.</p><p>What changed after. SEBI's adjudicating officer held in an order of 19 December 2024 that a later withdrawal does not remove SEBI's jurisdiction, and that the publicity rules apply from filing even if no share is ever offered. The penalty was ₹6 lakh, imposed jointly and severally on the company and its parent.</p><h3>Trafiksol, September to December 2024: stopped between credit and trading</h3><p>What happened. This SME issue was open from 10 to 12 September 2024. The basis of allotment was finalised on 13 September and the shares were credited on 16 September. Trading was set for 17 September. It was put off after a complaint, and an interim order followed on 11 October. On 3 December 2024, 77 days after the planned listing, SEBI directed the company to refund the allottees within one week, with the exchange overseeing it, and to cancel the shares.</p><p>Why it matters. The dates show that credited shares are not yet listed shares, and that the money can still be sent back at that stage. Here it was kept in an interest-bearing account while SEBI investigated, and the interest went back with the refund.</p><p>What changed after. The complaint, the findings and SEBI's later final order are told in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to IPOs</a>, and the warning signs in such documents are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-risk-factors-and-governance-red-flags\">IPO risk factors and governance red flags</a>.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Moving from six working days to three means an applicant's money is blocked for less time and trading starts sooner, while the 21-day comment window and the three-working-day gap before opening give the reading time.",
+   "body_html": "<h3>For applicants</h3><p>The main effect of T+3 is on blocked money, which its owner cannot use. The release is due by 4 pm on the second working day after closing, and a bank that misses it owes compensation counted from T+3, where the older text counted from a delay of more than four working days. The amount stays in the applicant's own bank account throughout.</p><p>The process also fixes when information arrives. The draft is public for weeks, often months, before the offer. The red herring prospectus is out at least three working days before opening and the price band at least two. What changes between the versions is explained in <a href=\"/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis\">RHP and final offer document analysis</a>.</p><h3>For companies</h3><p>The company carries the uncertainty of the slow phase. It pays its advisers, keeps its accounts fresh and limits what it says in public, without knowing the date. The twelve or eighteen months after observations are the one part it controls, and the cases show how differently it is used. Oravel's written-off ₹57.40 crore is the cost of an attempt that did not reach the market. </p><h3>For the market</h3><p>Volume shows in the queue. SEBI received 244 public issue applications in 2025-26 and processed 247, against 164 processed the year before. It began the year with 61 pending and ended with 58. SEBI's median time on its own clock barely moved, from 26 working days to 25. On FinLit's calendar-day count, the median gap for IPO drafts lengthened from 102 days to 118.5. Neither source explains the difference.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "An issue can fail at every stage: FinLit counted 18 withdrawn or returned rows among 239 in SEBI's 2025-26 archive, and an exchange can still decline to start trading after the shares are credited.",
+   "body_html": "<h3>Risks for someone who applies</h3><ul><li>A rejected application. A PAN that does not match, a bank account that belongs to someone else, or a UPI mandate not approved by 5 pm on T leaves the application out. The registrar's check comes after the issue has closed.</li><li>Money blocked for longer than planned. An extension of the offer period moves T and everything after it. Innovision's applicants from the first days had their money blocked for three more working days. Retail applicants may withdraw while the issue is open; larger applicants may not.</li><li>Demand figures that change. The hourly figures on the exchange websites count bids, and some bids are later rejected or, in the retail part, withdrawn.</li><li>Prices quoted before listing. SEBI cautioned on 23 November 2026 that pre-listing premium figures are unofficial, unverified and unregulated, and advised registered intermediaries not to publish them. They are no part of the process described here; <a href=\"/learn/knowledge/ipo-and-capital-raising/grey-market-premium-gmp\">grey market premium</a> explains them.</li><li>The first price. The opening price on T+3 is whatever balances the most orders in one hour. The issue price sets no floor under it.</li></ul><h3>Risks in the process itself</h3><p>The review tests disclosure. It relies on what the lead manager certifies and on what the public and other regulators point out. Observations are therefore not proof that a statement in the document is true, and Trafiksol's case shows a problem surfacing after the whole sequence had run. The compensation rules cover delay and bank error. They do not cover a fall in price.</p><p>Old information is a quieter risk. A company may open its issue up to a year after the observations, and the draft that people read and commented on may have been filed long before that. After a wide gap the red herring prospectus can differ a good deal from that draft.</p><p>A complaint has a set path. The lead manager's investor charter aims to settle a grievance within 30 calendar days of receiving it. Beyond the lead manager, the routes are in <a href=\"/learn/knowledge/market-concepts/investor-protection-and-grievance-redress\">investor protection and grievance redress</a>.</p><h3>Limits of the numbers here</h3><p>The counts of withdrawn and returned drafts, and the median days to observations, are FinLit's own work on the rows of SEBI's archives. They depend on how SEBI labelled each row, and the 2024-25 totals include 12 rights issues. Medians describe a crowd and say nothing about when a particular draft will be cleared. The five issues of 2026 were chosen because their full dates could be read, not because they are typical.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "SEBI's weekly processing report is the live view of the queue: on 24 December 2026 it showed 92 drafts awaiting observations and 4 observation letters issued that week.",
+   "body_html": "<ul><li>SEBI's processing status report, updated weekly. It names every draft awaiting observations and says whether the next move is SEBI's, the lead manager's, an exchange's or another regulator's. A draft that leaves the list has received observations, been withdrawn or been returned; the last section says which.</li><li>The date of a company's observation letter, printed in the \"Material Contracts and Documents\" part of its prospectus. Adding twelve months, or eighteen for a pre-filed draft, gives the last day the issue can open.</li><li>The gap between draft and red herring prospectus, and any corrigendum or addendum in between. Innovision's was dated three days before its opening.</li><li>Notices during the offer period: a revised price band adds at least three working days, and an extension for unforeseen events adds at least one. Each moves T.</li><li>The application window and status of current issues, on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which shows open, upcoming, closed and listed issues from exchange data.</li><li>Notification of the 22 December 2026 decisions on monitoring agencies and SME issues. The <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions page</a> tracks them.</li><li>A final circular on the listing-day session, following the consultation paper of 21 May 2026, and any paper from the sub-group formed on 16 November 2026.</li><li>SEBI's next annual report. It holds the table of applications received, processed and pending, with the median time taken.</li><li>An update of the merchant bankers' investor charter, which still prints the six-working-day listing time.</li><li>After listing: the shareholding pattern, the first results within 21 days if the normal date has passed, and the quarterly statement on how the issue money was used.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "From draft to first trade, the issues traced here took between about four months and a year and a half; the only fixed stretch is the last one, three working days from closing to trading.",
+   "body_html": "<details class=\"kd-dd\"><summary>How long does an Indian IPO take from the first draft to the first trade?</summary><div><p>There is no fixed total. In 2025-26 the median wait from draft to SEBI's observations was 118.5 calendar days by FinLit's count, with a range from 59 to 290. After that the company chooses its date within twelve months. Svatantra Microfin opened 125 days after filing its draft and Sillverton 537 days after. The end is fixed: at least three working days between the red herring prospectus and opening, three to ten working days open, and trading three working days after closing.</p></div></details><details class=\"kd-dd\"><summary>Does an observation letter mean that SEBI has approved the issue?</summary><div><p>No. The letter holds SEBI's comments on the disclosures in the draft. It does not approve the offer, the price or the business. SEBI's 2025-26 annual report records a Bombay High Court ruling to the same effect.</p></div></details><details class=\"kd-dd\"><summary>How long do SEBI's observations stay valid?</summary><div><p>Twelve months from the date of the letter in the ordinary route and eighteen months in the pre-filing route. The issue has to open within that time. If the period runs out, the company files a new draft; within one year of the expiry the fee is half. A one-time extension for letters expiring between April and September 2026 ended on 30 September 2026.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a public draft and a confidential pre-filed draft?</summary><div><p>A public draft is open to everyone from the start, with at least 21 days for comments while SEBI reviews it. A pre-filed draft goes only to SEBI and the exchanges. The public learns that it was filed, but sees the contents only after SEBI's observations, in an updated draft that is then open for at least 21 days.</p></div></details><details class=\"kd-dd\"><summary>Can a company change the size of its issue after filing the draft?</summary><div><p>Yes, within limits. In the ordinary route a change of more than 20% in the rupee value of a fresh issue means filing again with a new fee. For an offer for sale the line is more than 50% in shares or size, in both routes. In the pre-filing route a fresh issue has more room for a time: a change made before SEBI's observations needs no new filing, and from then until UDRHP-I the line is 50%. After UDRHP-I it is 20% again.</p></div></details><details class=\"kd-dd\"><summary>Which days count between closing and listing?</summary><div><p>Trading days of the exchanges, leaving out Sundays and bank holidays. An issue that closes on a Friday, with no holiday in the way, lists on the following Wednesday.</p></div></details><details class=\"kd-dd\"><summary>Can the closing date of an issue be moved after it opens?</summary><div><p>Yes. A revised price band adds at least three working days, and an unforeseen event such as a banking strike adds at least one, with written reasons. The total may not pass ten working days. Innovision's closing date moved from 12 to 17 March 2026. The top of its band was ₹548 in a notice of 7 March and ₹519 in the prospectus, and FinLit infers that the two are linked.</p></div></details><details class=\"kd-dd\"><summary>When does blocked money come back, and what is owed for a delay?</summary><div><p>For an application that gets no shares, the money is unblocked before 4 pm on the second working day after closing. A bank that is late owes the higher of ₹100 a day and 15% a year on the amount, counted from T+3.</p></div></details><details class=\"kd-dd\"><summary>Can a bid be withdrawn once it is made?</summary><div><p>A retail applicant may change or withdraw it until the issue closes. Institutions and non-institutional applicants may not withdraw or lower a bid at any stage. A cancelled bid's money is unblocked by the close of the same bank day.</p></div></details><details class=\"kd-dd\"><summary>What does it mean when SEBI returns a draft?</summary><div><p>SEBI has sent the document back without giving observations. SEBI's published grounds include unclear or inconsistent disclosures, a need for substantial revision, another regulator's material concern and litigation that bears on eligibility. The company may file again without a new fee, except for fees that certain changes carry, and has to announce the resubmission. FinLit counted 4 returned drafts in SEBI's archive for 2025-26, and 18 in 2024-25 with rights issues left out. The archive gives no reason for any one of them.</p></div></details><details class=\"kd-dd\"><summary>Can an IPO be stopped after shares have been credited?</summary><div><p>Yes. Shares are credited on T+2 and trade on T+3, and the exchange has to permit trading in between. Trafiksol's shares were credited on 16 September 2024 and its listing on 17 September was put off. In December SEBI ordered the money refunded and the shares cancelled.</p></div></details><h3>Glossary</h3><ul><li><b>Audiovisual (AV)</b>: a bilingual recording of about 10 minutes per language on the draft, published within five working days of filing.</li><li><b>Corrigendum</b>: a published correction to an offer document after it has been filed.</li><li><b>Final certificate</b>: a bank's statement, sent on the evening of T, of the application money it has blocked.</li><li><b>Form A certificate</b>: the lead manager's signed due diligence certificate, filed with the draft.</li><li><b>In-principle approval</b>: a stock exchange's early decision that it would admit the shares, needed before SEBI's thirty days can run.</li><li><b>Observation letter</b>: SEBI's comments on a draft; the issue has to open within 12 months of it, or 18 in the pre-filing route.</li><li><b>Pre-filing</b>: sending the first draft to SEBI and the exchanges without making it public, under Chapter IIA of the ICDR.</li><li><b>Returned draft</b>: a draft SEBI sends back without observations; it may be filed again without a fresh fee.</li><li><b>Sponsor bank</b>: the bank that passes blocking requests between the exchanges and the payments network.</li><li><b>T</b>: the day the issue closes; T+1 to T+3 are the working days after it.</li><li><b>UDRHP-I</b>: updated draft red herring prospectus I, the first public draft in the pre-filing route.</li><li><b>UDRHP-II</b>: updated draft red herring prospectus II, which takes in the public comments on UDRHP-I and goes to SEBI before the red herring prospectus.</li><li><b>Working day (after closing)</b>: a trading day of the exchanges, leaving out Sundays and bank holidays.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on thirty primary sources read on 24 December 2026: SEBI's regulations, circulars, reports, archives and orders, six company filings, and official texts from the US, the UK and Hong Kong.",
+   "body_html": "<p>FinLit built this document from primary sources only. The rules come from the consolidated ICDR text as amended up to 21 March 2026, the ICDR master circular of 9 February 2026, the listing regulations as amended up to 15 October 2026 and SEBI's individual circulars. The dates of the case studies come from prospectuses, one corrigendum, SEBI's processing archives and SEBI's orders. FinLit found no amendment to the ICDR after 21 March 2026 in SEBI's listing up to 24 December 2026.</p><p>Day counts between two dates, medians over the archive rows and the counts of withdrawn and returned drafts are FinLit's calculations. The filing fee, window share, minimum subscription and compensation examples were computed in code. The ₹7,000 crore issue, the blocked sum of ₹5,00,000 and the figures in the example of a bank's mistake are assumptions chosen to show the method, and the source list marks them as FinLit's own.</p><p>Not covered, because no primary source could be read: the text of the Companies Act, 2013, the US regulator's review practice, and the actual listing dates of Svatantra, Sillverton, Carlsberg India and Innovision. The day the ₹100-a-day compensation first took effect is not in the pages read, so the rules table gives the date of the master circular that carries it. SEBI's ICDR regulation on intermediaries does not name a legal adviser, although offer documents list one, so none appears in the steps.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 March 2026",
+   "section": "Regs 7, 23-29, 34-56, 59B-59E; Schedules II, III, V, IX, XIII, XIV, XVI, XVI-A, XVII, XIX",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "publisher": "SEBI",
+   "document": "Master Circular for the ICDR Regulations (HO/49/14/14(2)2026-CFD-POD2/I/4518/2026)",
+   "section": "Chapters 4, 5, 9, 10, 11; Annexures IIIA, XXI, XXII, XXIII",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140: Reduction of timeline for listing of shares in Public Issue from existing T+6 days to T+3 days",
+   "section": "Paras 1-10",
+   "url": "https://www.sebi.gov.in/legal/circulars/aug-2023/reduction-of-timeline-for-listing-of-shares-in-public-issue-from-existing-t-6-days-to-t-3-days_75122.html",
+   "published": "2023-08-09",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/DIL2/CIR/P/2022/45: Revision of UPI limits in Public Issue of Equity Shares and convertibles",
+   "section": "Paras 1-5",
+   "url": "https://www.sebi.gov.in/legal/circulars/apr-2022/revision-of-upi-limits-in-public-issue-of-equity-shares-and-convertibles_57589.html",
+   "published": "2022-04-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26",
+   "section": "Table 3.6 (p. 33); litigation chapter (p. 164)",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+   "published": "2026-08",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Processing Status: Issues, as on 24 December 2026 (weekly report)",
+   "section": "Sections I to VI",
+   "url": "https://www.sebi.gov.in/filings/processing-status/dec-2026/processing-status-issues_96940.html",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "publisher": "SEBI",
+   "document": "Archives of processing status: April 2025 to March 2026",
+   "section": "whole table, rows 1-239",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/jul-2026/April%202025-%20March%202026_p.pdf",
+   "published": "2026-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "publisher": "SEBI",
+   "document": "Archives of processing status: April 2024 to March 2025",
+   "section": "whole table, rows 1-164",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/jul-2026/April%202024-%20March%202025_p.pdf",
+   "published": "2026-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "publisher": "SEBI",
+   "document": "Circular HO/49/11/11(123)2026-CFD-RAC-DIL2/I/8760/2026: One-time relaxation with respect to validity of SEBI observations",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/legal/circulars/apr-2026/one-time-relaxation-with-respect-to-validity-of-sebi-observations_100786.html",
+   "published": "2026-04-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/85: Modification in duration for call auction in pre-open session for IPO and relisted scrips",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/legal/circulars/jun-2024/modification-in-duration-for-call-auction-in-pre-open-session-for-initial-public-offer-ipo-and-relisted-scrips_84317.html",
+   "published": "2024-06-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "publisher": "SEBI",
+   "document": "Circular CIR/MRD/DP/01/2012: Call auction in pre-open session for IPO and other category of scrips",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/legal/circulars/jan-2012/call-auction-in-pre-open-session-for-initial-public-offering-ipo-and-other-category-of-scrips_22000.html",
+   "published": "2012-01-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/CFD/CFD-TPD-1/P/CIR/2024/170: Repository of documents relied upon by merchant bankers during due diligence",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2024/repository-of-documents-relied-upon-by-merchant-bankers-during-due-diligence-process-in-public-issues_89321.html",
+   "published": "2024-12-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "publisher": "SEBI",
+   "document": "Consultation paper on review of price discovery mechanism through pre-open call auction session for IPO and re-listed scrips",
+   "section": "existing practice and proposals",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/may-2026/consultation-paper-on-review-of-price-discovery-mechanism-through-pre-open-call-auction-session-for-ipo-and-re-listed-scrips_101548.html",
+   "published": "2026-05-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s14",
+   "publisher": "SEBI",
+   "document": "PR No. 85/2026: Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "section": "Item B (monitoring agency), paras 2-3",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s15",
+   "publisher": "SEBI",
+   "document": "PR No. 73/2026: SEBI Constitutes a Sub-Group of PMAC to Review Specified Provisions of the SEBI (ICDR) Regulations, 2018",
+   "section": "Terms of reference 1-9",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/sebi-constitutes-a-sub-group-of-pmac-to-review-specified-provisions-of-the-sebi-icdr-regulations-2018_105790.html",
+   "published": "2026-11-16",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s16",
+   "publisher": "SEBI",
+   "document": "PR No. 75/2026: Advisory Regarding Unregulated Pre-listing Premium often called as Grey Market Premium (GMP)",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/nov-2026/advisory-regarding-unregulated-pre-listing-premium-often-called-as-grey-market-premium-gmp-for-upcoming-initial-public-offers-ipos-_105942.html",
+   "published": "2026-11-23",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s17",
+   "publisher": "SEBI",
+   "document": "Master Circular for Merchant Bankers Registered with SEBI (HO/49/14/15(3)2026-CFD-POD1/I/16178/2026)",
+   "section": "Investor charter, pp. 48-52",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784029390357.pdf",
+   "published": "2026-07-14",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s18",
+   "publisher": "SEBI",
+   "document": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, amended up to 15 October 2026",
+   "section": "Regs 1, 30(6), 31, 32, 33(3), 47",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s19",
+   "publisher": "Oravel Stays Limited (filed with SEBI)",
+   "document": "Prospectus dated 15 December 2026",
+   "section": "Cover; Bid/Issue Programme and Withdrawal of the Issue (Terms of the Issue); Material Contracts and Documents",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-prospectus_106310.html",
+   "published": "2026-12-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s20",
+   "publisher": "Svatantra Microfin Limited (filed with SEBI)",
+   "document": "Prospectus dated 18 December 2026",
+   "section": "Cover; Bid/Offer Programme; price information of past issues; Material Contracts and Documents",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-prospectus_106385.html",
+   "published": "2026-12-18",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s21",
+   "publisher": "Carlsberg India Limited (filed with SEBI)",
+   "document": "Prospectus dated 21 December 2026",
+   "section": "Bid/Offer Programme; price information of past issues; Material Contracts and Documents",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/carlsberg-india-limited-prospectus_106410.html",
+   "published": "2026-12-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s22",
+   "publisher": "Sillverton Industries Limited (filed with SEBI)",
+   "document": "Prospectus dated 21 December 2026",
+   "section": "Cover; Bid/Offer Programme; Capital Structure; Material Contracts and Documents",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-prospectus_106404.html",
+   "published": "2026-12-21",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s23",
+   "publisher": "Innovision Limited (filed with SEBI)",
+   "document": "Prospectus dated 17 March 2026",
+   "section": "Cover; definitions; Bid/Offer Program (p. 428); Material Contracts and Documents",
+   "url": "https://www.sebi.gov.in/filings/public-issues/mar-2026/innovision-limited-prospectus_100489.html",
+   "published": "2026-03-17",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s24",
+   "publisher": "Innovision Limited (filed with SEBI)",
+   "document": "Corrigendum to the Red Herring Prospectus dated March 2, 2026 (notice dated 7 March 2026)",
+   "section": "whole (one page, read as an image)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1773123105242.pdf",
+   "published": "2026-03-07",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s25",
+   "publisher": "SEBI",
+   "document": "Order in the matter of Trafiksol ITS Technologies Ltd (3 December 2024)",
+   "section": "Paras 2-10, 48-50",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733225149153.pdf",
+   "published": "2024-12-03",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s27",
+   "publisher": "SEBI",
+   "document": "Adjudication Order in the matter of proposed IPO of EbixCash Limited",
+   "section": "Paras 5-20, 138-143, 233-240",
+   "url": "https://www.sebi.gov.in/enforcement/orders/dec-2024/adjudication-order-in-the-matter-of-proposed-of-ipo-of-ebixcash-limited_90063.html",
+   "published": "2024-12-19",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s28",
+   "publisher": "U.S. Government Publishing Office",
+   "document": "United States Code, 2023 edition, Title 15: Securities Act of 1933, section 77h",
+   "section": "(a), (b)",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2A-subchapI-sec77h.htm",
+   "published": "2023",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s29",
+   "publisher": "U.S. Government Publishing Office",
+   "document": "United States Code, 2023 edition, Title 15: Securities Act of 1933, section 77e",
+   "section": "(a), (c)",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2A-subchapI-sec77e.htm",
+   "published": "2023",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s30",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "PS25/9: New rules for the public offers and admissions to trading regime",
+   "section": "Paras 2.77-2.83; PRM 9.3.1G, 9.3.2G, 9.5.2R; web page for the in-force date",
+   "url": "https://www.fca.org.uk/publications/policy-statements/ps25-9-new-rules-public-offers-admissions-trading-regime",
+   "published": "2025-07-15",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s31",
+   "publisher": "Securities and Futures Commission, Hong Kong",
+   "document": "Dual filing",
+   "section": "whole",
+   "url": "https://www.sfc.hk/en/Regulatory-functions/Corporates/Dual-filing",
+   "published": "2021-11-05",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "s32",
+   "publisher": "FinLit",
+   "document": "This document's own worked-example assumptions (chosen by FinLit for the examples; not taken from any outside source)",
+   "section": "metrics section, worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end",
+   "published": "2026-12-24",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "An issuer appoints one or more SEBI-registered merchant bankers as lead managers; where there is more than one, their duties are fixed beforehand and disclosed in the offer documents.",
+   "value": 1,
+   "unit": "lead manager minimum",
+   "source": "s1",
+   "locator": "Reg 23(1)-(2), Schedule I",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f2",
+   "text": "At least one lead manager must not be an associate of the issuer; an associate lead manager is limited to marketing the issue.",
+   "value": 1,
+   "unit": "non-associate lead manager",
+   "source": "s1",
+   "locator": "Reg 23(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f3",
+   "text": "Other intermediaries are appointed after the lead manager independently assesses their capability; syndicate members are needed for a book-built issue and bankers to the issue otherwise.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 23(4), (6)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f4",
+   "text": "The registrar to the issue must be connected with all depositories; the issuer cannot act as its own registrar, and a lead manager with post-issue duties cannot be the registrar.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 23(7)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f6",
+   "text": "The offer document must carry information and restated audited financials not older than six months from the date the issue opens.",
+   "value": 6,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 24(5)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f7",
+   "text": "In the Form A certificate the lead manager confirms it examined the documents, including litigation papers, and that disclosures are true and adequate for a well informed investment decision.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule V, Form A, paras 1-2",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f8",
+   "text": "Form A also confirms that every intermediary named in the draft is registered with SEBI and that the registration is valid to date.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule V, Form A, para 3",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f9",
+   "text": "Filing fee for a public issue up to ₹10 crore: a flat ₹1,00,000.",
+   "value": 100000,
+   "unit": "Rs",
+   "source": "s1",
+   "locator": "Schedule III",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f10",
+   "text": "Filing fee for an issue above ₹10 crore and up to ₹5,000 crore: 0.1% of the issue size.",
+   "value": 0.1,
+   "unit": "% of issue size",
+   "source": "s1",
+   "locator": "Schedule III",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f11",
+   "text": "Filing fee for an issue above ₹5,000 crore: ₹5 crore plus 0.025% of the part above ₹5,000 crore.",
+   "value": 0.025,
+   "unit": "% of the excess",
+   "source": "s1",
+   "locator": "Schedule III",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f12",
+   "text": "A draft filed again within one year after the observation letter expired pays half the filing fee.",
+   "value": 50,
+   "unit": "% of fee",
+   "source": "s1",
+   "locator": "Schedule III",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f13",
+   "text": "The draft offer document goes to SEBI through the lead manager with the fee, the agreement certificate, the Form A certificate and a draft abridged prospectus, and also to the exchanges where listing is proposed.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 25(1)-(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f14",
+   "text": "The issuer publishes a bilingual audiovisual of about 10 minutes per language on the draft.",
+   "value": 10,
+   "unit": "minutes per language",
+   "source": "s2",
+   "locator": "Chapter 4",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f15",
+   "text": "The audiovisual is due within 5 working days of filing the draft (or the first updated draft in the pre-filing route).",
+   "value": 5,
+   "unit": "working days",
+   "source": "s2",
+   "locator": "Chapter 4",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f16",
+   "text": "The public draft stays open for comments for at least 21 days from the public announcement.",
+   "value": 21,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 26(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f17",
+   "text": "The announcement of the filing is made within two working days in one English and one Hindi national daily and one regional newspaper.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 26(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f18",
+   "text": "After the comment period the lead manager gives SEBI the comments received and the changes made to the draft because of them.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 26(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f19",
+   "text": "When SEBI returns a draft, no fresh fee is paid on resubmission; the resubmission is announced within two days, saying it is a resubmission; the fee is not refunded if the draft is not resubmitted.",
+   "value": 2,
+   "unit": "days to announce",
+   "source": "s2",
+   "locator": "Annexure IIIA, pp. 60-62",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f20",
+   "text": "SEBI may issue observations within thirty days from the latest of four dates: receipt of the draft, a satisfactory reply from the lead manager, clarification from another regulator, and receipt of the exchange in-principle approval.",
+   "value": 30,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 25(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f21",
+   "text": "An exchange decides an in-principle application within thirty days of the later of the application or a satisfactory reply, and approval is needed from every exchange on which listing is proposed.",
+   "value": 30,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Schedule XIX",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f22",
+   "text": "Changes after the draft are tested against Schedule XVI: for a fresh issue, a change of more than 20% in rupee value needs a fresh filing with fees; an addition or deletion of objects that changes the issue size by more than 10% and up to 20% needs an updated document with fees.",
+   "value": 20,
+   "unit": "% of issue size",
+   "source": "s1",
+   "locator": "Schedule XVI",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f23",
+   "text": "For an offer for sale the fresh-filing trigger is a change of more than 50% in the number of shares or the size.",
+   "value": 50,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Schedule XVI",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f24",
+   "text": "The issue may open within twelve months from the date of SEBI observations in the ordinary route.",
+   "value": 12,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 44(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f25",
+   "text": "SEBI observations are not approval: an issuer notice states that SEBI only gives its observations on the offer documents and that this does not constitute approval of the offer.",
+   "value": null,
+   "unit": null,
+   "source": "s24",
+   "locator": "Disclaimer clause",
+   "as_of": "2026-03-07"
+  },
+  {
+   "id": "f26",
+   "text": "The Bombay High Court dismissed petitions on one company's IPO, recording that SEBI does not approve offers on merit; one of the petitions was dismissed with costs of ₹1 lakh.",
+   "value": 1,
+   "unit": "Rs lakh",
+   "source": "s5",
+   "locator": "pp. 164-165",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f27",
+   "text": "In the pre-filing route the first draft is given to SEBI and the exchanges but not made public; a public announcement within two working days states only the fact of pre-filing.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 59C(1)-(5)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f28",
+   "text": "The issue must open within eighteen months of observations in the pre-filing route.",
+   "value": 18,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 59E(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f29",
+   "text": "The first updated draft (UDRHP-I) must be filed within sixteen months of observations.",
+   "value": 16,
+   "unit": "months",
+   "source": "s1",
+   "locator": "Reg 59E(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f30",
+   "text": "UDRHP-I is public for comments for at least 21 days, so public comment comes after SEBI observations and not before them.",
+   "value": 21,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 59C(9)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f31",
+   "text": "Between pre-filing and observations the issuer may interact only with qualified institutional buyers, limited to the contents of the pre-filed draft.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 59D",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f32",
+   "text": "UDRHP-I is filed at least seven working days after the closure of the QIB interaction is intimated.",
+   "value": 7,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 59C(7)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f33",
+   "text": "In the pre-filing route a change in the size of the fresh issue made after observations needs a fresh filing when it exceeds 50% instead of 20%; a change made before observations needs none, and after UDRHP-I the 20% line of Schedule XVI is back.",
+   "value": 50,
+   "unit": "% of issue size",
+   "source": "s1",
+   "locator": "Reg 59E(2) and Explanation, 59E(3); Schedule XVI-A",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f34",
+   "text": "An issue opens at least three working days after the red herring prospectus is filed with the Registrar of Companies.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 44(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f35",
+   "text": "The price band is announced at least two working days before opening, in the pre-issue and price band advertisement.",
+   "value": 2,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 29(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f36",
+   "text": "Anchor investors bid one day before the issue opens, allocation is completed the same day and is published before opening.",
+   "value": 1,
+   "unit": "day before opening",
+   "source": "s1",
+   "locator": "Schedule XIII, para 10(e)-(i)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f37",
+   "text": "An IPO is kept open for at least three working days.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 46(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f38",
+   "text": "An IPO is kept open for not more than ten working days, extensions included.",
+   "value": 10,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 46(1)-(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f39",
+   "text": "A price band revision extends the bidding period by at least three working days.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s1",
+   "locator": "Reg 46(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f40",
+   "text": "Force majeure, a banking strike or similar unforeseen circumstances allow an extension of at least one working day, with reasons recorded in writing.",
+   "value": 1,
+   "unit": "working day",
+   "source": "s1",
+   "locator": "Reg 46(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f41",
+   "text": "The QIB book may close one day earlier than the rest if bidding is open at least three days for every category and the red herring prospectus says so.",
+   "value": 1,
+   "unit": "day",
+   "source": "s1",
+   "locator": "Schedule XIII, Part A, para 12(m)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f42",
+   "text": "For the period between closing and listing, a working day means a trading day of the exchanges, excluding Sundays and bank holidays.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 11, para 10",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f43",
+   "text": "While the issue is open no advertisement may give the impression that it is fully subscribed or oversubscribed.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 43(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f44",
+   "text": "Demand is shown on the exchange websites during bidding, updated hourly, and stays displayed for at least three days after closing.",
+   "value": 3,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Schedule XIII, para 12(g), (p); Schedule XIII Part B",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f45",
+   "text": "Every applicant other than an anchor investor applies through ASBA: the money is blocked in the applicant's own bank account and debited only on allotment.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 35",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f46",
+   "text": "ASBA has been in use in public issues since 1 September 2008.",
+   "value": "2008-09-01",
+   "unit": "date",
+   "source": "s2",
+   "locator": "Chapter 9",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f47",
+   "text": "Individual investors applying through intermediaries for amounts up to ₹5 lakh use UPI and give their UPI ID in the form.",
+   "value": 5,
+   "unit": "Rs lakh",
+   "source": "s4",
+   "locator": "Para 4",
+   "as_of": "2022-04-05"
+  },
+  {
+   "id": "f48",
+   "text": "A UPI application can go through four kinds of intermediary: a syndicate member, a stock broker, a depository participant or a registrar and share transfer agent.",
+   "value": 4,
+   "unit": "channels",
+   "source": "s4",
+   "locator": "Para 4(i)-(iv)",
+   "as_of": "2022-04-05"
+  },
+  {
+   "id": "f49",
+   "text": "An application must be paid from the applicant's own bank account; the bank matches the PAN in the application with the account PAN, the registrar matches the demat PAN with it, and a mismatch makes the application invalid.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 11, paras 5-6; Chapter 10",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f50",
+   "text": "Applications cancelled during the day are sent to banks within 60 minutes of the close of daily bidding and unblocked by the close of that bank day.",
+   "value": 60,
+   "unit": "minutes",
+   "source": "s2",
+   "locator": "Chapter 10",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f51",
+   "text": "Retail applicants may revise or withdraw until the issue closes; QIBs and non-institutional applicants may not withdraw or lower a bid at any stage.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule XIII, para 12(h)-(i)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f52",
+   "text": "The full application money is taken as margin when the bid is made.",
+   "value": 100,
+   "unit": "% of application money",
+   "source": "s1",
+   "locator": "Schedule XIII, para 11(a)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f53",
+   "text": "Closing day (T): online applications through 3-in-1 accounts are accepted up to 5 pm.",
+   "value": "17:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f54",
+   "text": "Closing day (T): net banking, mobile banking and syndicate UPI applications are accepted up to 4 pm.",
+   "value": "16:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f55",
+   "text": "Closing day (T): electronic syndicate applications of non-retail, non-individual investors are accepted up to 3 pm.",
+   "value": "15:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f56",
+   "text": "Closing day (T): physical bank ASBA forms are accepted up to 1 pm, and physical syndicate forms of QIBs and NIIs up to 12 pm.",
+   "value": "13:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f57",
+   "text": "Closing day (T): UPI mandates must be accepted by 5 pm.",
+   "value": "17:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f58",
+   "text": "Closing day (T): the issue closes at 4 pm for QIBs and NIIs and at 5 pm for retail and other reserved categories.",
+   "value": "16:00 / 17:00",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f59",
+   "text": "Closing day (T): banks send final certificates before 7:30 pm and the sponsor bank sends the UPI certificate before 9:30 pm.",
+   "value": "19:30 / 21:30",
+   "unit": "T day",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f60",
+   "text": "The third-party check runs daily; on T+1 it is completed before 9:30 am for UPI applications and before 1 pm for other applications.",
+   "value": "09:30 / 13:00",
+   "unit": "T+1",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f61",
+   "text": "T+1: rejections and the basis of allotment are finalised before 6 pm.",
+   "value": "18:00",
+   "unit": "T+1",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f62",
+   "text": "T+1: the stock exchange approves the basis of allotment before 9 pm.",
+   "value": "21:00",
+   "unit": "T+1",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f63",
+   "text": "T+2: fund transfer instructions go out by 9:30 am and transfers finish before 2 pm.",
+   "value": "09:30 / 14:00",
+   "unit": "T+2",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f64",
+   "text": "T+2: money of unsuccessful applicants is unblocked before 4 pm.",
+   "value": "16:00",
+   "unit": "T+2",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f65",
+   "text": "T+2: shares are credited to demat accounts, starting before 2 pm and finishing before 6 pm.",
+   "value": "14:00 / 18:00",
+   "unit": "T+2",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f66",
+   "text": "T+2: the listing application is filed and the trading notice issued before 7:30 pm.",
+   "value": "19:30",
+   "unit": "T+2",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f67",
+   "text": "T+2: the allotment advertisement is on the websites of the issuer, lead manager and registrar before 9 pm.",
+   "value": "21:00",
+   "unit": "T+2",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f68",
+   "text": "T+3: trading starts.",
+   "value": 3,
+   "unit": "working days after closing",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f69",
+   "text": "The allotment advertisement appears in newspapers on T+3 and not later than T+4.",
+   "value": 4,
+   "unit": "working days after closing (latest)",
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f70",
+   "text": "Before the change the listing timeline was six working days after closing.",
+   "value": 6,
+   "unit": "working days",
+   "source": "s3",
+   "locator": "Para 1",
+   "as_of": "2023-08-09"
+  },
+  {
+   "id": "f71",
+   "text": "An issuer cannot make an allotment if the number of prospective allottees is less than one thousand.",
+   "value": 1000,
+   "unit": "allottees",
+   "source": "s1",
+   "locator": "Reg 49(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f72",
+   "text": "Minimum subscription is 90% of the offer, except for an offer for sale.",
+   "value": 90,
+   "unit": "% of the offer",
+   "source": "s1",
+   "locator": "Reg 45(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f73",
+   "text": "If the minimum is not received, application money is refunded within four days of closing.",
+   "value": 4,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 45(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f74",
+   "text": "Every retail applicant is allotted at least one minimum lot, subject to availability; the rest is shared proportionately.",
+   "value": 1,
+   "unit": "lot",
+   "source": "s1",
+   "locator": "Reg 49(4)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f77",
+   "text": "Where allotment, credit or refund is late, 15% a year interest is payable for the delay.",
+   "value": 15,
+   "unit": "% per annum",
+   "source": "s1",
+   "locator": "Reg 50(3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f78",
+   "text": "If an exchange refuses listing, money is refunded within four days of the intimation; after a further four days the issuer and officers in default owe 15% a year.",
+   "value": 4,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 53(2)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f79",
+   "text": "Issue money is released to the company only after the lead manager confirms that listing and trading approvals from the exchanges are in place.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 53(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f80",
+   "text": "A bank that unblocks late pays the applicant ₹100 a day or 15% a year of the application amount, whichever is higher; for a non-allotted or partly allotted bid the delay is counted from T+3.",
+   "value": 100,
+   "unit": "Rs per day",
+   "source": "s2",
+   "locator": "Annexure XXI; Chapter 11, para 8",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f81",
+   "text": "FinLit's calculation on an application of ₹15,000: 15% a year is about ₹6.16 a day (15,000 x 0.15 / 365), so the ₹100 a day rate is the higher one. The two rates cross at an amount of about ₹2,43,333.",
+   "value": 243333,
+   "unit": "Rs (crossover, computed)",
+   "source": "s2",
+   "locator": "Annexure XXI (rate); FinLit's arithmetic",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f82",
+   "text": "The post-issue lead manager pays the same rate to the investor for its own delay in resolving such a complaint.",
+   "value": 100,
+   "unit": "Rs per day",
+   "source": "s2",
+   "locator": "Annexure XXII",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f83",
+   "text": "If a bank failure cost a retail applicant an allotment, the minimum compensation is (listing price minus issue price) x shares that would have been allotted x probability of allotment. The listing price is the highest opening price across the exchanges on the listing day. In an issue subscribed 90% to 100% all the shares that would have been allotted count. Nothing is payable if the listing price is below the issue price.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 5",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f84",
+   "text": "That complaint must reach the bank within three months of listing, and the bank resolves it within 15 days, after which 15% a year interest runs.",
+   "value": 3,
+   "unit": "months",
+   "source": "s2",
+   "locator": "Chapter 5",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f85",
+   "text": "The investor charter in the merchant bankers' master circular still prints trading within six working days and compensation after a delay of more than four working days, although the issue process rules moved to T+3 for issues opening from 1 December 2023. The issue timetable in the ICDR master circular is the T+3 one.",
+   "value": 6,
+   "unit": "working days (as printed)",
+   "source": "s17",
+   "locator": "pp. 48-50, Timelines table rows 10-11",
+   "as_of": "2026-07-14"
+  },
+  {
+   "id": "f86",
+   "text": "The charter sets best efforts to resolve an investor grievance within 30 calendar days of receipt by the lead manager.",
+   "value": 30,
+   "unit": "calendar days",
+   "source": "s17",
+   "locator": "Investor charter, grievance timelines, p. 52",
+   "as_of": "2026-07-14"
+  },
+  {
+   "id": "f87",
+   "text": "The special IPO pre-open session runs from 9:00 am to 10:00 am on the first day: 45 minutes for orders, 10 minutes for matching and 5 minutes as a buffer.",
+   "value": 60,
+   "unit": "minutes",
+   "source": "s10",
+   "locator": "Modified session timings",
+   "as_of": "2024-06-20"
+  },
+  {
+   "id": "f88",
+   "text": "SEBI introduced the call auction in the pre-open session for IPO shares by a circular of 20 January 2012.",
+   "value": "2012-01-20",
+   "unit": "date",
+   "source": "s11",
+   "locator": "whole",
+   "as_of": "2012-01-20"
+  },
+  {
+   "id": "f89",
+   "text": "Order entry closes at a random moment between the 35th and 45th minute.",
+   "value": 35,
+   "unit": "minute (earliest close)",
+   "source": "s10",
+   "locator": "Random closure",
+   "as_of": "2024-06-20"
+  },
+  {
+   "id": "f90",
+   "text": "No price band applies in the session and market orders are not allowed.",
+   "value": null,
+   "unit": null,
+   "source": "s10",
+   "locator": "Session features",
+   "as_of": "2024-06-20"
+  },
+  {
+   "id": "f91",
+   "text": "The opening price is the equilibrium price, the one at which the largest volume can be executed; if none is found, normal trading opens with the issue price as the base.",
+   "value": null,
+   "unit": null,
+   "source": "s13",
+   "locator": "Paras 6.1, 6.3.1 (existing practice)",
+   "as_of": "2026-05-21"
+  },
+  {
+   "id": "f92",
+   "text": "In existing practice the main board session uses a dummy band from 50% below to 100% above the issue price.",
+   "value": "-50 to +100",
+   "unit": "% of issue price",
+   "source": "s13",
+   "locator": "Existing practice",
+   "as_of": "2026-05-21"
+  },
+  {
+   "id": "f93",
+   "text": "A monitoring agency tracks use of money where the issue, excluding the offer for sale, exceeds ₹100 crore, with quarterly reports until 100% is used; issues by banks, public financial institutions and insurers are exempt.",
+   "value": 100,
+   "unit": "Rs crore",
+   "source": "s1",
+   "locator": "Reg 41",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f94",
+   "text": "The company files its shareholding pattern one day before listing, and then within twenty one days of each quarter end.",
+   "value": 21,
+   "unit": "days",
+   "source": "s18",
+   "locator": "Reg 31(1)(a)-(b)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f95",
+   "text": "A newly listed company files results for the period right after the one in its offer document by the normal due date or within 21 days of listing, whichever is later.",
+   "value": 21,
+   "unit": "days from listing",
+   "source": "s18",
+   "locator": "Reg 33(3)(j)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f96",
+   "text": "Quarterly results are due within forty-five days of the quarter end, other than the last quarter.",
+   "value": 45,
+   "unit": "days",
+   "source": "s18",
+   "locator": "Reg 33(3)(a)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f97",
+   "text": "Material events reach the exchanges within 30 minutes of a board meeting closing, 12 hours if the event arises within the company and 24 hours if it does not.",
+   "value": "30 min / 12 h / 24 h",
+   "unit": "time limits",
+   "source": "s18",
+   "locator": "Reg 30(6)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f98",
+   "text": "Each quarter the company reports any deviation between how the issue money was used and the objects in the offer document, until the money is fully used.",
+   "value": null,
+   "unit": null,
+   "source": "s18",
+   "locator": "Reg 32(1)-(2)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f99",
+   "text": "The post-issue advertisement on subscription and allotment is released within ten days of completing the activities.",
+   "value": 10,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 51(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f100",
+   "text": "The lead manager files a final post-issue report with a Form F certificate within seven days of finalising the basis of allotment, or of the refund if the issue fails.",
+   "value": 7,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 55",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f101",
+   "text": "SEBI cautioned investors that pre-listing premium figures are unofficial, unverified and unregulated, and advised registered intermediaries not to publish them.",
+   "value": null,
+   "unit": null,
+   "source": "s16",
+   "locator": "whole",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "f102",
+   "text": "SEBI received 244 public issue applications in 2025-26.",
+   "value": 244,
+   "unit": "applications",
+   "source": "s5",
+   "locator": "Table 3.6, p. 33",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f103",
+   "text": "SEBI processed 247 public issue applications in 2025-26, against 164 in 2024-25.",
+   "value": 247,
+   "unit": "applications",
+   "source": "s5",
+   "locator": "Table 3.6, p. 33",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f104",
+   "text": "58 public issue applications were pending at the end of 2025-26 (61 + 244 - 247 = 58, recomputed).",
+   "value": 58,
+   "unit": "applications",
+   "source": "s5",
+   "locator": "Table 3.6, p. 33",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f105",
+   "text": "Median processing time in 2025-26 was 25 working days (average 27), leaving out time spent with the intermediary or another regulator.",
+   "value": 25,
+   "unit": "working days (median)",
+   "source": "s5",
+   "locator": "Table 3.6 and notes, p. 33",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f106",
+   "text": "Counting the time with the intermediary and other regulators, the median in 2025-26 was 84 working days (average 86).",
+   "value": 84,
+   "unit": "working days (median)",
+   "source": "s5",
+   "locator": "Table 3.6 notes, p. 33",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f107",
+   "text": "In 2024-25 the median was 26 working days (average 28) on the shorter measure.",
+   "value": 26,
+   "unit": "working days (median)",
+   "source": "s5",
+   "locator": "Table 3.6, p. 33",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f108",
+   "text": "SEBI's processing archive for April 2025 to March 2026 lists 239 drafts, all of them for IPOs: 216 labelled IPO and 23 labelled pre-filing. Observations were issued on 221, 14 were withdrawn and 4 returned (FinLit's count of its rows).",
+   "value": 221,
+   "unit": "issues with observations",
+   "source": "s7",
+   "locator": "rows 1-239, type and status columns",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f109",
+   "text": "Of the 239 issues in the 2025-26 archive, 14 were withdrawn (FinLit's count).",
+   "value": 14,
+   "unit": "issues withdrawn",
+   "source": "s7",
+   "locator": "rows 1-239, status column",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f110",
+   "text": "Of the 239 issues in the 2025-26 archive, 4 were returned (FinLit's count).",
+   "value": 4,
+   "unit": "issues returned",
+   "source": "s7",
+   "locator": "rows 1-239, status column",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f111",
+   "text": "The archive for April 2024 to March 2025 lists 164 drafts, 12 of them rights issues: observations issued on 127, 17 withdrawn and 20 returned (FinLit's count).",
+   "value": 20,
+   "unit": "issues returned",
+   "source": "s8",
+   "locator": "rows 1-164, type and status columns",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f112",
+   "text": "Of the 164 issues in the 2024-25 archive, 17 were withdrawn (FinLit's count).",
+   "value": 17,
+   "unit": "issues withdrawn",
+   "source": "s8",
+   "locator": "rows 1-164, status column",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f113",
+   "text": "For the 200 rows the 2025-26 archive marks as an IPO with observations issued, the median gap from receipt of the draft to observations was 118.5 calendar days, from 59 to 290 (FinLit's calculation; pre-filed drafts excluded).",
+   "value": 118.5,
+   "unit": "calendar days (median, computed)",
+   "source": "s7",
+   "locator": "receipt and status dates",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f114",
+   "text": "For the 21 pre-filed drafts with observations in 2025-26 the median gap was 102 calendar days, from 66 to 207 (FinLit's calculation; two more pre-filed drafts were withdrawn).",
+   "value": 102,
+   "unit": "calendar days (median, computed)",
+   "source": "s7",
+   "locator": "receipt and status dates",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "For the 115 IPO rows with observations in 2024-25 the median gap was 102 calendar days (FinLit's calculation).",
+   "value": 102,
+   "unit": "calendar days (median, computed)",
+   "source": "s8",
+   "locator": "receipt and status dates",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f116",
+   "text": "On 24 December 2026 SEBI's weekly report listed 92 drafts awaiting observations: 42 under process, 40 awaiting the lead manager's reply, 8 awaiting in-principle approval, 1 with another regulator and 1 in abeyance (42 + 40 + 8 + 1 + 1 = 92, FinLit's sum).",
+   "value": 92,
+   "unit": "drafts",
+   "source": "s6",
+   "locator": "Sections I-V",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f117",
+   "text": "13 of those 92 drafts were pre-filed drafts (FinLit's count: 3 + 9 + 1).",
+   "value": 13,
+   "unit": "pre-filed drafts",
+   "source": "s6",
+   "locator": "Sections I-V, type of issue",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f118",
+   "text": "Observations were issued on 4 drafts in the week to 24 December 2026; none was withdrawn or returned.",
+   "value": 4,
+   "unit": "drafts",
+   "source": "s6",
+   "locator": "Section VI",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f119",
+   "text": "Oravel Stays withdrew an earlier pre-filed draft by a resolution of 21 April 2024 and told SEBI on 17 May 2024; ₹573.96 million (₹57.40 crore) of issue expenses were written off.",
+   "value": 573.96,
+   "unit": "Rs million",
+   "source": "s19",
+   "locator": "Prospectus, earlier pre-filed draft",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f120",
+   "text": "SEBI's archive records that earlier draft as received on 31 March 2023 and withdrawn on 17 May 2024.",
+   "value": "2024-05-17",
+   "unit": "date",
+   "source": "s8",
+   "locator": "row 14",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f121",
+   "text": "Oravel pre-filed a new draft on 30 December 2025; in-principle approvals came on 17 February 2026 and SEBI's final observation letter on 2 June 2026, 154 days after pre-filing (computed).",
+   "value": 154,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Material Contracts and Documents",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f122",
+   "text": "Oravel filed its first public draft (UDRHP-I) on 29 June 2026, 27 days after the observation letter (computed).",
+   "value": 27,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Definitions, Updated Draft Red Herring Prospectus - I",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f123",
+   "text": "Oravel filed its red herring prospectus on 5 December 2026, took anchor bids on 10 December and was open from 11 to 15 December 2026.",
+   "value": "2026-12-15",
+   "unit": "date closed",
+   "source": "s19",
+   "locator": "Bid/Issue Programme",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f124",
+   "text": "Oravel's issue was ₹33,500 million (₹3,350 crore), all fresh shares, at ₹13 a share.",
+   "value": 33500,
+   "unit": "Rs million",
+   "source": "s19",
+   "locator": "Cover; Issue Structure",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f125",
+   "text": "Oravel's shares listed on 18 December 2026, three working days after closing, and opened at ₹13.50 against the issue price of ₹13.",
+   "value": 13.5,
+   "unit": "Rs, opening price",
+   "source": "s21",
+   "locator": "Price information of past issues, p. 449",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f126",
+   "text": "Oravel's prospectus says that an issue withdrawn after opening needs a public notice within two days of the closing date, unblocking within one working day of notification, and a fresh draft if the company later goes ahead.",
+   "value": 1,
+   "unit": "working day to unblock",
+   "source": "s19",
+   "locator": "Withdrawal of the Issue, p. 1133",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f127",
+   "text": "Svatantra Microfin filed its draft on 13 August 2026, had in-principle approval on 27 October and SEBI observations on 27 November 2026: 106 days from draft to observations (computed).",
+   "value": 106,
+   "unit": "calendar days",
+   "source": "s20",
+   "locator": "Material Contracts and Documents",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f128",
+   "text": "Svatantra filed its red herring prospectus on 10 December 2026, took anchor bids on 15 December and was open 16 to 18 December 2026; its indicative dates were allotment on 21 December, unblocking and credit on 22 December and trading on 23 December.",
+   "value": "2026-12-23",
+   "unit": "indicative trading date",
+   "source": "s20",
+   "locator": "Cover; Bid/Offer Programme",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f129",
+   "text": "Carlsberg India pre-filed on 1 July 2026, got observations on 1 October 2026 (92 days, computed) and filed UDRHP-I on 27 October 2026.",
+   "value": 92,
+   "unit": "calendar days",
+   "source": "s21",
+   "locator": "Material Contracts and Documents",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f130",
+   "text": "Carlsberg India's offer was entirely an offer for sale, of ₹36,728.03 million (₹3,672.80 crore) at ₹425 a share, open 17 to 21 December 2026 with trading indicated for 24 December 2026.",
+   "value": 36728.03,
+   "unit": "Rs million",
+   "source": "s21",
+   "locator": "Definitions; Bid/Offer Programme",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f131",
+   "text": "Sillverton's draft is dated 27 June 2025 and SEBI issued observations on 12 January 2026, 199 days after that date (computed).",
+   "value": 199,
+   "unit": "calendar days",
+   "source": "s22",
+   "locator": "Material Contracts and Documents",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f132",
+   "text": "Sillverton filed its red herring prospectus on 10 December 2026 and opened on 16 December 2026, 338 days after observations and inside the twelve-month limit (computed).",
+   "value": 338,
+   "unit": "calendar days",
+   "source": "s22",
+   "locator": "Cover; Bid/Offer Programme",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f133",
+   "text": "Innovision's first draft, received on 20 August 2024, was returned on 27 September 2024 (38 days, computed). SEBI's archive does not give the reason.",
+   "value": 38,
+   "unit": "calendar days",
+   "source": "s8",
+   "locator": "row 68",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f134",
+   "text": "Innovision filed again with a draft dated 13 December 2024, received 18 December 2024; observations came on 12 March 2025.",
+   "value": "2025-03-12",
+   "unit": "date",
+   "source": "s8",
+   "locator": "row 152; also the prospectus, Material Contracts item 22",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f135",
+   "text": "Innovision opened on 10 March 2026, 363 days after observations and two days before twelve months would have passed (computed).",
+   "value": 363,
+   "unit": "calendar days",
+   "source": "s23",
+   "locator": "Cover; Material Contracts",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f136",
+   "text": "Innovision was to close on 12 March 2026; the bidding period was extended by three working days and closed on 17 March 2026. The passages FinLit read give no reason.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s23",
+   "locator": "Cover and p. 428",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f137",
+   "text": "Innovision's final issue was ₹3,192.52 million (₹319.25 crore) at ₹519 a share: ₹2,550.00 million (₹255 crore) fresh and ₹642.52 million (₹64.25 crore) offered by promoters (sum checked).",
+   "value": 3192.52,
+   "unit": "Rs million",
+   "source": "s23",
+   "locator": "Cover",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f138",
+   "text": "Innovision published a corrigendum dated 7 March 2026, after the red herring prospectus and before opening, correcting \"not less than\" and \"not more than\" in the category sizes.",
+   "value": 6,
+   "unit": "corrections",
+   "source": "s24",
+   "locator": "items 1-6",
+   "as_of": "2026-03-07"
+  },
+  {
+   "id": "f140",
+   "text": "Trafiksol closed on 12 September 2024, finalised allotment on 13 September and credited shares on 16 September; the listing set for 17 September 2024 was put off after a complaint.",
+   "value": "2024-09-17",
+   "unit": "scheduled listing date",
+   "source": "s25",
+   "locator": "Paras 4-5",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f141",
+   "text": "On 3 December 2024 SEBI directed Trafiksol to refund the allottees within one week, with the exchange overseeing it, and to cancel the shares; that was 77 days after the scheduled listing (computed).",
+   "value": 77,
+   "unit": "calendar days",
+   "source": "s25",
+   "locator": "Para 48(a)-(d)",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "f143",
+   "text": "EbixCash filed its draft on 9 March 2022 and received SEBI's final observation letter on 10 April 2023, 397 days later (computed).",
+   "value": 397,
+   "unit": "calendar days",
+   "source": "s27",
+   "locator": "Para 5",
+   "as_of": "2024-12-19"
+  },
+  {
+   "id": "f144",
+   "text": "EbixCash withdrew its draft on 22 December 2023, seven days after SEBI's show cause notice of 15 December 2023 on its public communications.",
+   "value": 7,
+   "unit": "days",
+   "source": "s27",
+   "locator": "Paras 139, 143",
+   "as_of": "2024-12-19"
+  },
+  {
+   "id": "f145",
+   "text": "SEBI's adjudicating officer held that a later withdrawal does not remove SEBI's jurisdiction and imposed ₹6 lakh on EbixCash and its parent, jointly and severally.",
+   "value": 6,
+   "unit": "Rs lakh",
+   "source": "s27",
+   "locator": "Paras 143, 237",
+   "as_of": "2024-12-19"
+  },
+  {
+   "id": "f146",
+   "text": "In the United States a registration statement takes effect on the twentieth day after filing, or an earlier date the Commission sets; an amendment filed before that restarts the count, unless filed with the Commission's consent or under its order.",
+   "value": 20,
+   "unit": "days",
+   "source": "s28",
+   "locator": "section 77h(a)",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f147",
+   "text": "US law bars the sale of a security through interstate commerce unless a registration statement is in effect.",
+   "value": null,
+   "unit": null,
+   "source": "s29",
+   "locator": "section 77e(a)",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f148",
+   "text": "In the United Kingdom the FCA decides on a prospectus within 10 working days of submission, which may be 20 working days for an issuer with no securities yet admitted to trading.",
+   "value": 20,
+   "unit": "working days (first-time issuer)",
+   "source": "s30",
+   "locator": "PRM 9.3.1G-9.3.2G",
+   "as_of": "2026-01-19"
+  },
+  {
+   "id": "f149",
+   "text": "From 19 January 2026 a UK IPO prospectus must be public for at least 3 working days before the offer ends, down from 6.",
+   "value": 3,
+   "unit": "working days",
+   "source": "s30",
+   "locator": "Para 2.77-2.79; PRM 9.5.2R",
+   "as_of": "2026-01-19"
+  },
+  {
+   "id": "f150",
+   "text": "In Hong Kong listing applications reach the securities regulator through the exchange under a dual filing arrangement in effect since 1 April 2003, and the regulator may object to an application.",
+   "value": "2003-04-01",
+   "unit": "date in effect",
+   "source": "s31",
+   "locator": "whole",
+   "as_of": "2021-11-05"
+  },
+  {
+   "id": "g1",
+   "text": "FinLit's calculation: Oravel, pre-filing to listing, 2025-12-30 to 2026-12-18, is 353 calendar days.",
+   "value": 353,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Material Contracts; listing date from s21",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "g2",
+   "text": "FinLit's calculation: Oravel, observations to opening, 2026-06-02 to 2026-12-11, is 192 calendar days.",
+   "value": 192,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Material Contracts; Bid/Issue Programme",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "g3",
+   "text": "FinLit's calculation: Oravel, first public draft to red herring prospectus, 2026-06-29 to 2026-12-05, is 159 calendar days.",
+   "value": 159,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Material Contracts; Bid/Issue Programme",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "g4",
+   "text": "FinLit's calculation: Oravel, first pre-filed draft received to withdrawal, 2023-03-31 to 2024-05-17, is 413 calendar days.",
+   "value": 413,
+   "unit": "calendar days",
+   "source": "s8",
+   "locator": "row 14",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "g5",
+   "text": "FinLit's calculation: Svatantra, draft to opening, 2026-08-13 to 2026-12-16, is 125 calendar days.",
+   "value": 125,
+   "unit": "calendar days",
+   "source": "s20",
+   "locator": "Material Contracts; Bid/Offer Programme",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "g6",
+   "text": "FinLit's calculation: Svatantra, observations to opening, 2026-11-27 to 2026-12-16, is 19 calendar days.",
+   "value": 19,
+   "unit": "calendar days",
+   "source": "s20",
+   "locator": "Material Contracts; Bid/Offer Programme",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "g7",
+   "text": "FinLit's calculation: Sillverton, draft to opening, 2025-06-27 to 2026-12-16, is 537 calendar days.",
+   "value": 537,
+   "unit": "calendar days",
+   "source": "s22",
+   "locator": "Material Contracts; Bid/Offer Programme",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "g8",
+   "text": "FinLit's calculation: Carlsberg India, observations to opening, 2026-10-01 to 2026-12-17, is 77 calendar days.",
+   "value": 77,
+   "unit": "calendar days",
+   "source": "s21",
+   "locator": "Material Contracts; Bid/Offer Programme",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "g9",
+   "text": "FinLit's calculation: Innovision, second draft received to observations, 2024-12-18 to 2025-03-12, is 84 calendar days.",
+   "value": 84,
+   "unit": "calendar days",
+   "source": "s8",
+   "locator": "row 152",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "g10",
+   "text": "FinLit's calculation: Innovision, first draft received to opening, 2024-08-20 to 2026-03-10, is 567 calendar days.",
+   "value": 567,
+   "unit": "calendar days",
+   "source": "s23",
+   "locator": "Cover; first receipt date from s8, row 68",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "g11",
+   "text": "FinLit's calculation: twelve months from Sillverton's observations of 12 January 2026, 2026-01-12 to 2027-01-12, is 365 calendar days.",
+   "value": 365,
+   "unit": "calendar days",
+   "source": "s1",
+   "locator": "Reg 44(1) applied to the date in s22",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "g12",
+   "text": "FinLit's calculation: eighteen months from Oravel's observations of 2 June 2026, 2026-06-02 to 2027-12-02, is 548 calendar days.",
+   "value": 548,
+   "unit": "calendar days",
+   "source": "s1",
+   "locator": "Reg 59E(4) applied to the date in s19",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "g13",
+   "text": "FinLit's calculation: EbixCash, observations to withdrawal, 2023-04-10 to 2023-12-22, is 256 calendar days.",
+   "value": 256,
+   "unit": "calendar days",
+   "source": "s27",
+   "locator": "Paras 5, 143",
+   "as_of": "2024-12-19"
+  },
+  {
+   "id": "h1",
+   "text": "Oravel's timetable after closing on 15 December 2026: allotment on or about 16 December and credit on or about 17 December (indicative); listed on 18 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Bid/Issue Programme",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "h2",
+   "text": "Sillverton's prospectus gives the same indicative dates as Svatantra's: allotment 21 December, unblocking and credit 22 December, trading 23 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "Bid/Offer Programme",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "h3",
+   "text": "Innovision: in-principle approvals 11 February 2025; red herring prospectus 2 March 2026; indicative dates after the extended close: allotment 18 March, unblocking and credit 20 March, trading 23 March 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s23",
+   "locator": "Bid/Offer Program; Material Contracts and Documents",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "h4",
+   "text": "EbixCash: addendum 1 June 2023; updated draft 31 July 2023; show cause notice 15 December 2023; draft withdrawn 22 December 2023; penalty order 19 December 2024. SEBI examined press releases and a media article against Schedule IX. The order does not record why the company withdrew.",
+   "value": null,
+   "unit": null,
+   "source": "s27",
+   "locator": "Paras 5-20, 138-143",
+   "as_of": "2024-12-19"
+  },
+  {
+   "id": "h5",
+   "text": "Trafiksol: draft filed with the exchange 31 May 2024; open 10 to 12 September 2024; interim order 11 October; investigation report 11 November; refund order 3 December 2024, with interest earned on the money while it was kept in an interest-bearing account.",
+   "value": null,
+   "unit": null,
+   "source": "s25",
+   "locator": "Paras 2-10, 48",
+   "as_of": "2024-12-03"
+  },
+  {
+   "id": "h6",
+   "text": "SEBI's Annexure XXIII is headed an indicative timeline of activities for listing of shares through public issues on T+3; bids can be modified up to 5 pm on T.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Annexure XXIII, pp. 138-139",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "h7",
+   "text": "Observation letters expiring from 1 April to 30 September 2026 stayed valid till 30 September 2026 on a lead manager undertaking; the relaxation has ended.",
+   "value": null,
+   "unit": null,
+   "source": "s9",
+   "locator": "whole",
+   "as_of": "2026-04-07"
+  },
+  {
+   "id": "h8",
+   "text": "FinLit's calculation: 14 withdrawn plus 4 returned is 18 of 239 archive rows in 2025-26; 17 withdrawn plus 20 returned is 37 of 164 rows in 2024-25.",
+   "value": 37,
+   "unit": "rows",
+   "source": "s8",
+   "locator": "status column; 2025-26 from s7",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "h9",
+   "text": "The due diligence documents a merchant banker relied on are uploaded to the exchange repository within 10 days of filing the draft and of listing (20 days from 1 January to 31 March 2025).",
+   "value": 10,
+   "unit": "days",
+   "source": "s12",
+   "locator": "whole",
+   "as_of": "2024-12-05"
+  },
+  {
+   "id": "h10",
+   "text": "Assumptions chosen for the examples, not data: an issue of ₹7,000 crore; a blocked application of ₹5,00,000; an issue price of ₹100, a listing price of ₹120, a lot of 150 shares and an allotment probability of 0.5.",
+   "value": null,
+   "unit": null,
+   "source": "s32",
+   "locator": "FinLit's worked examples",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "g15",
+   "text": "FinLit's calculation: Sillverton, draft received to observations, 2025-07-02 to 2026-01-12, is 194 calendar days.",
+   "value": 194,
+   "unit": "calendar days",
+   "source": "s7",
+   "locator": "row 178",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "h11",
+   "text": "Oravel's prospectus describes the red herring prospectus as one that did not have complete particulars of the issue price and the size of the issue.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Definitions, Red Herring Prospectus",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "h12",
+   "text": "Innovision's notice of 7 March 2026 gives the offer price at the upper end of the band as ₹548.",
+   "value": 548,
+   "unit": "₹ a share",
+   "source": "s24",
+   "locator": "Notice, box above the bidding dates",
+   "as_of": "2026-03-07"
+  },
+  {
+   "id": "h13",
+   "text": "Innovision's prospectus gives a price band of ₹494 to ₹519, including revisions, and an offer price of ₹519.",
+   "value": 519,
+   "unit": "₹ a share",
+   "source": "s23",
+   "locator": "Definitions: Cap Price, Floor Price, Offer Price, Price Band",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "h14",
+   "text": "Under the 2012 circular the random close fell between the 44th and 45th minute of order entry.",
+   "value": null,
+   "unit": null,
+   "source": "s11",
+   "locator": "Random closure",
+   "as_of": "2012-01-20"
+  },
+  {
+   "id": "h15",
+   "text": "Schedule XIX states the interest for a failed listing as 15% a year from the date of allotment.",
+   "value": 15,
+   "unit": "%",
+   "source": "s1",
+   "locator": "Schedule XIX, Application for listing, para (3)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h16",
+   "text": "In the UK the regulator's guidance restarts the 10-working-day limit when a revised draft or the missing information is submitted.",
+   "value": 10,
+   "unit": "working days",
+   "source": "s30",
+   "locator": "PRM 9.3.4G",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "h17",
+   "text": "In existing practice the working band is already widened by 10% when the indicative price nears its edge, by hand when orders stand on one side only, and not in the random-close window; an IPO share with no discovered price already moves to normal trading at the issue price.",
+   "value": 10,
+   "unit": "%",
+   "source": "s13",
+   "locator": "Paras 5.3-5.5, 6.3.1",
+   "as_of": "2026-05-21"
+  },
+  {
+   "id": "h18",
+   "text": "A change of promoter, of more than half of the board or of the main objects also needs a fresh filing.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule XVI, para (1)(a)-(c)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h19",
+   "text": "Leaving out its 12 rights issues, the 2024-25 archive has 152 rows: observations issued on 117, 17 withdrawn and 18 returned, so 35 did not get observations (FinLit's count).",
+   "value": 152,
+   "unit": "rows",
+   "source": "s8",
+   "locator": "type and status columns",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "h20",
+   "text": "After observations the lead manager sends SEBI an updated draft carrying them out, before the offer document is filed with the Registrar of Companies; copies of the filed document go to SEBI and the exchanges.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 25(5), 25(7), 25(9)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h21",
+   "text": "After bidding the issuer fixes the price with the lead manager and files the prospectus, with the price and number of shares, with the Registrar of Companies.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Schedule XIII, Part A, paras 13-14",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h22",
+   "text": "UDRHP-II, which takes in the public comments on UDRHP-I, goes to SEBI before the offer document is filed with the Registrar of Companies.",
+   "value": null,
+   "unit": null,
+   "source": "s1",
+   "locator": "Reg 59A(d), 59C(12)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h23",
+   "text": "For a pre-filed draft the thirty days run from the latest of six dates: the four of the ordinary route, the end of the interaction with qualified institutional buyers and the conversion of outstanding convertible securities.",
+   "value": 30,
+   "unit": "days",
+   "source": "s1",
+   "locator": "Reg 59C(6)(a)-(f)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "h24",
+   "text": "SEBI's grounds for returning a draft: disclosures that are unclear or inconsistent, a need for substantial revision, a material concern of another regulator, and pending litigation bearing on eligibility. Resubmission is free, but fees for changes under Schedule XVI still apply.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Annexure IIIA, paras 1.1-1.5, 2.1",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "h25",
+   "text": "Sillverton filed addenda to its draft on 3 February, 13 August and 6 November 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s22",
+   "locator": "Definitions, Draft Red Herring Prospectus",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "h26",
+   "text": "Oravel filed an addendum to UDRHP-I dated 21 October 2026.",
+   "value": null,
+   "unit": null,
+   "source": "s19",
+   "locator": "Definitions, Updated Draft Red Herring Prospectus - I",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "h27",
+   "text": "The audiovisual rule covers main board public issues, and the recording is updated when the price band is advertised.",
+   "value": null,
+   "unit": null,
+   "source": "s2",
+   "locator": "Chapter 4, paras 3.1, 3.5",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "g14",
+   "text": "FinLit's calculation: Oravel, pre-filing to the first public draft, 2025-12-30 to 2026-06-29, is 181 calendar days.",
+   "value": 181,
+   "unit": "calendar days",
+   "source": "s19",
+   "locator": "Material Contracts and Documents",
+   "as_of": "2026-12-15"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "ratio",
+   "args": {
+    "part": 338,
+    "whole": 365
+   },
+   "key": "",
+   "result": 0.9260273972602739,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "92.60"
+  },
+  {
+   "id": "c2",
+   "fn": "ratio",
+   "args": {
+    "part": 363,
+    "whole": 365
+   },
+   "key": "",
+   "result": 0.9945205479452055,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "99.45"
+  },
+  {
+   "id": "c3",
+   "fn": "ratio",
+   "args": {
+    "part": 19,
+    "whole": 365
+   },
+   "key": "",
+   "result": 0.052054794520547946,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.21"
+  },
+  {
+   "id": "c4",
+   "fn": "ratio",
+   "args": {
+    "part": 192,
+    "whole": 548
+   },
+   "key": "",
+   "result": 0.35036496350364965,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "35.04"
+  },
+  {
+   "id": "c5",
+   "fn": "ratio",
+   "args": {
+    "part": 25,
+    "whole": 84
+   },
+   "key": "",
+   "result": 0.2976190476190476,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "29.76"
+  },
+  {
+   "id": "c6",
+   "fn": "charge_at",
+   "args": {
+    "amount": 3350,
+    "rate": 0.001
+   },
+   "key": "",
+   "result": 3.35,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.35"
+  },
+  {
+   "id": "c7",
+   "fn": "charge_at",
+   "args": {
+    "amount": 2000,
+    "rate": 0.00025
+   },
+   "key": "",
+   "result": 0.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "0.5"
+  },
+  {
+   "id": "c8",
+   "fn": "charge_at",
+   "args": {
+    "amount": 3350,
+    "rate": 0.9
+   },
+   "key": "",
+   "result": 3015.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,015"
+  },
+  {
+   "id": "c9",
+   "fn": "charge_at",
+   "args": {
+    "amount": 15000,
+    "rate": 0.15
+   },
+   "key": "",
+   "result": 2250.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,250"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 2250,
+    "whole": 365
+   },
+   "key": "",
+   "result": 6.164383561643835,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.16"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 36500,
+    "whole": 0.15
+   },
+   "key": "",
+   "result": 243333.33333333334,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,43,333"
+  },
+  {
+   "id": "c12",
+   "fn": "charge_at",
+   "args": {
+    "amount": 500000,
+    "rate": 0.15
+   },
+   "key": "",
+   "result": 75000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "75,000"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 75000,
+    "whole": 365
+   },
+   "key": "",
+   "result": 205.4794520547945,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "205.48"
+  },
+  {
+   "id": "c14",
+   "fn": "less",
+   "args": {
+    "amount": 120,
+    "minus": 100
+   },
+   "key": "",
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "20"
+  },
+  {
+   "id": "c15",
+   "fn": "market_cap",
+   "args": {
+    "shares": 150,
+    "price": 20
+   },
+   "key": "",
+   "result": 3000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,000"
+  },
+  {
+   "id": "c16",
+   "fn": "charge_at",
+   "args": {
+    "amount": 3000,
+    "rate": 0.5
+   },
+   "key": "",
+   "result": 1500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,500"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 14,
+    "whole": 239
+   },
+   "key": "",
+   "result": 0.058577405857740586,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.86"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 4,
+    "whole": 239
+   },
+   "key": "",
+   "result": 0.016736401673640166,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.67"
+  },
+  {
+   "id": "c19",
+   "fn": "ratio",
+   "args": {
+    "part": 17,
+    "whole": 164
+   },
+   "key": "",
+   "result": 0.10365853658536585,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.37"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 20,
+    "whole": 164
+   },
+   "key": "",
+   "result": 0.12195121951219512,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "12.20"
+  },
+  {
+   "id": "c21",
+   "fn": "ratio",
+   "args": {
+    "part": 18,
+    "whole": 239
+   },
+   "key": "",
+   "result": 0.07531380753138076,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.53"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 37,
+    "whole": 164
+   },
+   "key": "",
+   "result": 0.22560975609756098,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "22.56"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 17,
+    "whole": 152
+   },
+   "key": "",
+   "result": 0.1118421052631579,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.18"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 18,
+    "whole": 152
+   },
+   "key": "",
+   "result": 0.11842105263157894,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.84"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 35,
+    "whole": 152
+   },
+   "key": "",
+   "result": 0.23026315789473684,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "23.03"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Lead managers, registrar, syndicate members and bankers are appointed before the draft is filed, under agreements in the set format.",
+   "instrument": "ICDR Regulations 2018, Reg 23(1)-(7), Schedule II",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r2",
+   "rule": "The compliance officer must be qualified as a company secretary.",
+   "instrument": "ICDR Regulations 2018, Reg 23(8)",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r3",
+   "rule": "SEBI may issue observations within thirty days from the latest of four listed dates (six for a pre-filed draft, Reg 59C(6)).",
+   "instrument": "ICDR Regulations 2018, Reg 25(4)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r4",
+   "rule": "A draft abridged prospectus goes to SEBI with the draft offer document.",
+   "instrument": "ICDR Regulations 2018, Reg 25(2)(d)",
+   "effective": "2026-03-21",
+   "source": "s1"
+  },
+  {
+   "id": "r5",
+   "rule": "The 21-day comment period is counted from the public announcement (earlier, from filing).",
+   "instrument": "ICDR Regulations 2018, Reg 26(1)",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r6",
+   "rule": "The filing is announced within two working days (the word \"working\" was added).",
+   "instrument": "ICDR Regulations 2018, Reg 26(2)",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r7",
+   "rule": "An issuer may pre-file a draft that is not made public, in place of the ordinary route.",
+   "instrument": "ICDR Regulations 2018, Chapter IIA, Regs 59B-59E",
+   "effective": "2022-11-21",
+   "source": "s1"
+  },
+  {
+   "id": "r8",
+   "rule": "The issue opens within twelve months of SEBI observations.",
+   "instrument": "ICDR Regulations 2018, Reg 44(1)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r9",
+   "rule": "In the pre-filing route the issue opens within eighteen months of observations.",
+   "instrument": "ICDR Regulations 2018, Reg 59E(4)",
+   "effective": "2022-11-21",
+   "source": "s1"
+  },
+  {
+   "id": "r10",
+   "rule": "The issue opens at least three working days after the red herring prospectus is filed with the Registrar of Companies (the word \"filing\" replaced \"registering\" from 1 January 2020).",
+   "instrument": "ICDR Regulations 2018, Reg 44(2)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r11",
+   "rule": "The price band is announced at least two working days before opening, in the combined pre-issue and price band advertisement.",
+   "instrument": "ICDR Regulations 2018, Reg 29(4), 43(1)",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r12",
+   "rule": "The issue stays open for three to ten working days.",
+   "instrument": "ICDR Regulations 2018, Reg 46(1)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r13",
+   "rule": "A price band revision extends bidding by at least three working days.",
+   "instrument": "ICDR Regulations 2018, Reg 46(2)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r14",
+   "rule": "In unforeseen circumstances the bidding period may be extended by at least one working day (earlier three).",
+   "instrument": "ICDR Regulations 2018, Reg 46(3); Schedule XIII, para 9(ii)",
+   "effective": "2024-05-18",
+   "source": "s1"
+  },
+  {
+   "id": "r15",
+   "rule": "The one per cent security deposit with the exchange was removed.",
+   "instrument": "ICDR Regulations 2018, Reg 38 (omitted)",
+   "effective": "2024-05-18",
+   "source": "s1"
+  },
+  {
+   "id": "r16",
+   "rule": "The application form carries a QR code and link to the red herring prospectus, abridged prospectus and price band advertisement.",
+   "instrument": "ICDR Regulations 2018, Reg 34(2)",
+   "effective": "2026-03-21",
+   "source": "s1"
+  },
+  {
+   "id": "r17",
+   "rule": "Money is refunded within four days of closing if minimum subscription is not received (earlier fifteen).",
+   "instrument": "ICDR Regulations 2018, Reg 45(2)",
+   "effective": "2022-01-14",
+   "source": "s1"
+  },
+  {
+   "id": "r18",
+   "rule": "Money is refunded within four days if listing is refused (earlier seven); interest runs after a further four days (earlier eight).",
+   "instrument": "ICDR Regulations 2018, Reg 53(2)",
+   "effective": "2022-01-14",
+   "source": "s1"
+  },
+  {
+   "id": "r19",
+   "rule": "No allotment with fewer than one thousand prospective allottees.",
+   "instrument": "ICDR Regulations 2018, Reg 49(1)",
+   "effective": "2018-11-10",
+   "source": "s1"
+  },
+  {
+   "id": "r20",
+   "rule": "Pre-IPO placements are reported to the exchanges within 24 hours.",
+   "instrument": "ICDR Regulations 2018, Reg 54",
+   "effective": "2025-03-08",
+   "source": "s1"
+  },
+  {
+   "id": "r21",
+   "rule": "UPI became compulsory for retail applications made through intermediaries.",
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2019/76, as recited in the circular of 5 April 2022",
+   "effective": "2019-07-01",
+   "source": "s4"
+  },
+  {
+   "id": "r22",
+   "rule": "Individual investors applying for up to ₹5 lakh through intermediaries use UPI (issues opening on or after this date).",
+   "instrument": "Circular SEBI/HO/CFD/DIL2/CIR/P/2022/45, paras 4-5",
+   "effective": "2022-05-01",
+   "source": "s4"
+  },
+  {
+   "id": "r23",
+   "rule": "Listing within three working days of closing: voluntary phase (issues opening on or after this date).",
+   "instrument": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140, para 9",
+   "effective": "2023-09-01",
+   "source": "s3"
+  },
+  {
+   "id": "r24",
+   "rule": "Listing within three working days of closing: mandatory (issues opening on or after this date).",
+   "instrument": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140, para 9",
+   "effective": "2023-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r25",
+   "rule": "Compensation for delay in unblocking is counted from T+3 (mandatory date; voluntary from 1 September 2023).",
+   "instrument": "Circular SEBI/HO/CFD/TPD1/CIR/P/2023/140, para 8",
+   "effective": "2023-12-01",
+   "source": "s3"
+  },
+  {
+   "id": "r26",
+   "rule": "A bank pays ₹100 a day or 15% a year, whichever is higher, for late unblocking.",
+   "instrument": "ICDR Master Circular, Annexure XXI",
+   "effective": "2026-02-09",
+   "source": "s2",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r27",
+   "rule": "An audiovisual on the draft is compulsory (voluntary till 30 September 2024).",
+   "instrument": "ICDR Master Circular, Chapter 4",
+   "effective": "2024-10-01",
+   "source": "s2"
+  },
+  {
+   "id": "r28",
+   "rule": "The special pre-open session for IPO shares lasts one hour, with a random close between the 35th and 45th minute (the circular says the 90th day of issuance; the date is FinLit's count from 20 June 2024).",
+   "instrument": "Circular SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/85, para 8",
+   "effective": "2024-09-18",
+   "source": "s10"
+  },
+  {
+   "id": "r29",
+   "rule": "Due diligence documents are uploaded to the exchange repository within 20 days of filing the draft and of listing.",
+   "instrument": "Circular SEBI/HO/CFD/CFD-TPD-1/P/CIR/2024/170",
+   "effective": "2025-01-01",
+   "source": "s12"
+  },
+  {
+   "id": "r30",
+   "rule": "The repository upload time falls to 10 days.",
+   "instrument": "Circular SEBI/HO/CFD/CFD-TPD-1/P/CIR/2024/170",
+   "effective": "2025-04-01",
+   "source": "s12"
+  },
+  {
+   "id": "r32",
+   "rule": "Shareholding pattern filed one day before listing, then within twenty-one days of each quarter end (ninetieth day from publication; the date is FinLit's count).",
+   "instrument": "LODR Regulations 2015, Reg 31(1)",
+   "effective": "2015-12-01",
+   "source": "s18"
+  },
+  {
+   "id": "r33",
+   "rule": "First results after listing are due by the normal date or within 21 days of listing, whichever is later (issues opening on or after this date).",
+   "instrument": "LODR Regulations 2015, Reg 33(3)(j)",
+   "effective": "2023-07-15",
+   "source": "s18"
+  },
+  {
+   "id": "r34",
+   "rule": "Material events are disclosed within 30 minutes, 12 hours or 24 hours, by type.",
+   "instrument": "LODR Regulations 2015, Reg 30(6)",
+   "effective": "2023-07-15",
+   "source": "s18"
+  },
+  {
+   "id": "r35",
+   "rule": "A board decision taken after trading hours, more than three hours before the next session, is disclosed within three hours.",
+   "instrument": "LODR Regulations 2015, Reg 30(6)(i), proviso",
+   "effective": "2024-12-13",
+   "source": "s18"
+  },
+  {
+   "id": "r36",
+   "rule": "Results advertisement, now with a QR code, appears in newspapers within forty eight hours of the board meeting (present wording; the forty-eight-hour limit is older).",
+   "instrument": "LODR Regulations 2015, Reg 47(1)",
+   "effective": "2024-12-13",
+   "source": "s18"
+  },
+  {
+   "id": "r37",
+   "rule": "The monitoring agency's report goes to the exchanges within forty-five days of each quarter end.",
+   "instrument": "LODR Regulations 2015, Reg 32(6)",
+   "effective": "2021-05-05",
+   "source": "s18"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A monitoring agency would be compulsory for every issue whatever its size, except the offer for sale part (today above ₹100 crore for a main board IPO).",
+   "stage": "approved by the SEBI Board; FinLit found no notified amendment by 24 December 2026",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s14"
+  },
+  {
+   "id": "a2",
+   "change": "The monitoring agency would send its report straight to the exchanges within 45 days of each quarter end (60 days for the last quarter), instead of through the company.",
+   "stage": "approved by the SEBI Board; FinLit found no notified amendment by 24 December 2026",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s14"
+  },
+  {
+   "id": "a3",
+   "change": "Exchanges would levy a fine of ₹50,000 for each instance of non-cooperation the monitoring agency reports in a quarter.",
+   "stage": "approved by the SEBI Board; FinLit found no notified amendment by 24 December 2026",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s14"
+  },
+  {
+   "id": "a4",
+   "change": "Changes to the SME issue framework were approved on the same day; FinLit's page on SEBI board meeting decisions sets them out.",
+   "stage": "approved by the SEBI Board; FinLit found no notified amendment by 24 December 2026",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "s14"
+  },
+  {
+   "id": "a5",
+   "change": "For the IPO pre-open session SEBI proposed that a discovered price should need orders from at least 5 PAN-based unique buyers and 5 sellers.",
+   "stage": "consultation paper; comments closed 11 June 2026; no final circular found",
+   "announced": "2026-05-21",
+   "expected": "not announced",
+   "source": "s13"
+  },
+  {
+   "id": "a6",
+   "change": "SEBI proposed that the working price band widen by 10% automatically where orders stand on one side only, once they come from at least 5 PAN-based investors, and that widening continue in the random-close window.",
+   "stage": "consultation paper; comments closed 11 June 2026; no final circular found",
+   "announced": "2026-05-21",
+   "expected": "not announced",
+   "source": "s13"
+  },
+  {
+   "id": "a7",
+   "change": "A sub-group of the Primary Market Advisory Committee will review Chapters II, IIA, IV, V and VI of the ICDR Regulations, covering eligibility, lock-in, application and allotment, disclosures, pricing and due diligence certificates.",
+   "stage": "review started; no proposals yet",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "s15"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How long does an Indian IPO take from the first draft to the first trade?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does an observation letter mean that SEBI has approved the issue?",
+   "bank_ids": []
+  },
+  {
+   "q": "How long do SEBI's observations stay valid?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between a public draft and a confidential pre-filed draft?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a company change the size of its issue after filing the draft?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which days count between closing and listing?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can the closing date of an issue be moved after it opens?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can an IPO be stopped after shares have been credited?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/sectors/financial-services/capital-markets/other-capital-market-related-services",
+   "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries",
+   "/learn/tools/annual-reports-presentations",
+   "/learn/sectors/financial-services/capital-markets/exchange-and-data-platform",
+   "/learn/economy/ipo-open-offer-delisting-qip-bonus"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The IPO process is the ordered set of filings"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Steps 15 to 20: T to T+3, hour by hour"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "By filing route: public draft or pre-filed draft"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Compensation per day = the higher of ₹100 and 15% × amount ÷ 365"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI/HO/CFD/TPD1/CIR/P/2023/140"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What the announced changes would do"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "The issue process sets no tax rule for an applicant; tax on a later sale has its own document (taxing your investments), which the India section links."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The statement takes effect on the twentieth day after filing"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Innovision, 2024 to 2026: returned, refiled, nearly expired, extended"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For applicants"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Risks in the process itself"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "SEBI's processing status report, updated weekly"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "which shows open, upcoming, closed and listed issues from exchange data"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-24",
+  "sources_reread": 30,
+  "calcs_recomputed": 25,
+  "findings": 13,
+  "fixed": 13,
+  "notes": 15,
+  "notes_open": [
+   "the Oravel case does not mention the corrigendum of 10 December 2026 to its red herring prospectus (optional)"
+  ]
+ },
+ "refresh": {
+  "rule": "Re-read the ICDR consolidated text, the ICDR master circular (Annexure XXIII) and SEBI's circulars each quarter; replace the indicative trading dates when a later document confirms them; recount the archives when SEBI adds a year; move the 22 December 2026 decisions into the rules once notified.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations (consolidated text)",
+   "SEBI ICDR Master Circular, Annexure XXIII",
+   "SEBI processing status report and yearly archives",
+   "SEBI Annual Report, Table 3.6",
+   "Circular following the 21 May 2026 paper on the IPO pre-open session",
+   "Notification of the monitoring agency and SME decisions of 22 December 2026"
+  ]
+ },
+ "glossary": {
+  "Audiovisual (AV)": "A bilingual recording of about 10 minutes per language on the draft, published within five working days of filing.",
+  "Corrigendum": "A published correction to an offer document after it has been filed.",
+  "Final certificate": "A bank's statement, sent on the evening of T, of the application money it has blocked.",
+  "Form A certificate": "The lead manager's signed due diligence certificate, filed with the draft.",
+  "In-principle approval": "A stock exchange's early decision that it would admit the shares, needed before SEBI's thirty days can run.",
+  "Observation letter": "SEBI's comments on a draft; the issue has to open within 12 months of it, or 18 in the pre-filing route.",
+  "Pre-filing": "Sending the first draft to SEBI and the exchanges without making it public, under Chapter IIA of the ICDR.",
+  "Returned draft": "A draft SEBI sends back without observations; it may be filed again without a fresh fee.",
+  "Sponsor bank": "The bank that passes blocking requests between the exchanges and the payments network.",
+  "T": "The day the issue closes; T+1 to T+3 are the working days after it.",
+  "UDRHP-I": "Updated draft red herring prospectus I, the first public draft in the pre-filing route.",
+  "UDRHP-II": "Updated draft red herring prospectus II, which takes in the public comments on UDRHP-I and goes to SEBI before the red herring prospectus.",
+  "Working day (after closing)": "A trading day of the exchanges, leaving out Sundays and bank holidays."
+ }
+}
