@@ -128,7 +128,26 @@ turning the global switch `ai_outside` on lets only the answers reach an outside
 own data (the ladder's data rung, and the composer once it is on) until midnight, India time (`engine.capped`, reason "budget" in the
 unanswered counts). Tests: `backend/tests/test_writer_w1.py`.
 
+**Account data stays home (W1b, PR "FinLit AI W1b").** The outside writer never receives the member's account data. Measured on the full
+request before the change (24 Dec 2026): no name, email, phone or member id was sent, but the plan was in the context line, five account tools
+were offered (get_my_portfolio, get_my_funds, get_my_watchlists, get_my_past_chats, get_my_exposure), a `<member_relation>` block (quantity,
+value, weight, buy price, gain, alert) went with any question on a company the member holds, watches or has an alert on, the saved facts went
+with every question, and "what is in my portfolio and my watchlist" was answered by the writer from the account tools. Since W1b:
+- every outside writer gets the tool list without the account tools (`tools.definitions(account=False)`; portfolio_risk without
+  `use_my_portfolio`), and the tool runner refuses them if asked anyway (`tools.run_outside`);
+- no relation block, no saved facts and no what's-new entries are added to a request for the writer; the member still sees their own tags
+  ("You hold this", "On your watchlist", "Alert set"), built on FinLit's server;
+- a question about the member's own data (their portfolio, holdings, funds, watchlists, alerts, past chats, saved facts, account; English and
+  Hinglish), or a chat where an earlier question or answer was about it, is answered on FinLit's own server (reason "own_data"), never by
+  the writer (`ask/owndata.py`); "anything new in my holdings?" gets the same dated rows the writer used to be given, now as the answer itself
+  (`whatsnew.answer`), kept in the question memory as before;
+- what is still sent: the question, the recent messages of that chat, the plan's name (it decides what FinLit data may be quoted), the page the
+  member asked from, and FinLit's own data read for the answer.
+Tests at the network layer, on every byte of every request (first turn, follow-up, the portfolio page, an account tool the writer asks for):
+`backend/tests/test_writer_w1b.py`.
+
 **Before step 1:**
+- W1b is live (above);
 - this PR is live: Console > Data health > FinLit AI modes shows every row except "FinLit AI answers" as **Local**, "changed by migration 345";
 - the Privacy notice and the research Disclosures no longer say that a question is "handled on FinLit's own server". The Console asks about
   this when the switch goes on (`AI_OUTSIDE_WARNING`). The wording is the owner's to approve, in its own PR; until it is merged, do not switch on.

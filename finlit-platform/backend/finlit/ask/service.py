@@ -168,8 +168,7 @@ FinLit's pages (task #218: answer as the website does, from the page that shows 
 - Company report and FinLit Prism report: get_company_card, get_finlit_prism, get_company_section.
 - Stock screener: screen_stocks. Advanced stock screener (FinLit Prism): screen_by_finlit_score.
 - Superinvestor portfolios (named investors holding 1% or more): get_superinvestors.
-- Equity portfolio, mutual fund portfolio, watchlists (the member's own): get_my_portfolio, get_my_funds, get_my_watchlists.
-- The member's own past FinLit AI questions ("what did I ask about HDFC Bank", "find my chat on cement"): get_my_past_chats searches them, as Chat History does. Never say you cannot see or search past chats.
+- The member's own Equity portfolio, mutual funds, watchlists, alerts and past FinLit AI questions are never read here: FinLit answers questions about them on its own server. Never ask the member for them and never guess them; if one comes up, say FinLit answers it from their own pages (Equity portfolio, Watchlist, Chat History).
 - India economy (inflation, GDP, IIP, jobs, RBI rates, rupee, reserves, crude): get_india_economy.
 - FII & DII flows: get_fii_dii_flows. Quote its month and period totals as given, each with its source (NSE provisional or NSDL), 'cash market only' and its dates; never add up the days yourself. Results calendar and quarter results: get_results_calendar, get_quarter_results.
 - Glossary (what a term means, in FinLit's words): lookup_glossary. Insights & blog: get_insights_and_blogs.
@@ -669,7 +668,7 @@ async def bounded(coro: Any, sink: List[str], had: int, left: float, extra: floa
 
 async def _run_tools(gw, calls: List[Any], timeout: float) -> List[Dict[str, Any]]:
     """The tools of one round, together, each given at most `timeout` seconds (task #349: a round never runs past the time left to write)."""
-    tasks = [asyncio.ensure_future(T.run(gw, c.name, c.input)) for c in calls]
+    tasks = [asyncio.ensure_future(T.run_outside(gw, c.name, c.input)) for c in calls]   # W1b: an outside writer never reads account data
     done, pending = await asyncio.wait(tasks, timeout=max(0.5, timeout))
     for p in pending:
         p.cancel()
@@ -705,7 +704,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
     rounds = pauses = requests = 0
     rescue = False                    # the next request writes from what was read, with no tools (after a round ran out of room)
     rescued = False
-    defs = T.definitions()            # one fixed list for every question: the cached prefix (tools, then system) stays warm
+    defs = T.definitions(account=False)   # one fixed list for every question: the cached prefix (tools, then system) stays warm; W1b: no account tools
     system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]   # tools + system: the same for every member
 
     async def clear_lead_in() -> None:

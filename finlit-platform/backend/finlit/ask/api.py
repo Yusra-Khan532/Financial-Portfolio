@@ -53,6 +53,7 @@ from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the f
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
+from . import owndata   # WRITER W1b: account data stays home
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
@@ -506,12 +507,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
     # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
     # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
-    if no_key or local or over_cap or cap <= 0:
+    # WRITER W1b (24 Dec 2026): account data stays home. A question about the member's own data (their lists, alerts, past chats, saved facts,
+    # account), or a chat that carries one, is answered here from FinLit's own data; it never goes to the outside writer (ask/owndata.py).
+    own = kind == "question" and owndata.asks(question, body.history, wn)
+    if no_key or local or over_cap or own or cap <= 0:
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
         return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
-                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "budget",
-                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0)
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else "budget",
+                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0,
+                           whats_new=wn if wn and wn.get("companies") and cap > 0 else None)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))
     # Task #349 PR 4: how the member is linked to the companies the question is about (their shares, funds, ETFs, watchlists, alerts). Only for a
@@ -932,10 +937,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 items = memory.new_items(feed["text"], prev["askedAt"]) if extra_reads else []
                 await emit("since", memory.since_payload(prev, facts, items, subj))
                 note = (note + "\n" if note else "") + memory.since_note(prev, facts, items)
-            if rel_on:                       # task #349 PR 4: the member's own link to the company, in the note with the question
-                note = (note + "\n" if note else "") + mine.note(rel["rel"])
-            if facts_on:                     # task #781 (D18): the member's own facts, in their words, after the cached prefix
-                note = (note + "\n" if note else "") + member_facts.note(kept_facts)
+            # WRITER W1b (24 Dec 2026): the member's own link to the company (task #349 PR 4, mine.note) and their saved facts (task #781,
+            # member_facts.note) are never added to a request for the writer: account data stays home. The tags on the answer stay (below).
             if carried:                      # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
                 note = (note + "\n" if note else "") + carried
             wn_figures = None
@@ -1294,21 +1297,31 @@ DATA_NAMED_SECONDS = 3.0      # task #771: finding the companies a question name
 
 
 def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, kind: str, cap: int, n_used: int, month, reason: str, note: str,
-                checking: bool = False, upgrade: bool = False, count: bool = False) -> StreamingResponse:
+                checking: bool = False, upgrade: bool = False, count: bool = False, whats_new: Optional[Dict[str, Any]] = None) -> StreamingResponse:
     """Task #771 (FinLit AI B7, ask/ladder.py rungs 3 and 4): an answer from FinLit's own data, without any model, for a member who cannot have a
     written answer now (no engine key, the Free plan, the month's questions used, both stores down). Read as the member (their plan, as on the
     website); `note` (why, and when the questions renew) comes first; not cached, not kept in the question memory.
     Counted (task #875, the coordinator for the owner, 22 Dec 2026) only with `count` (a plan with questions, answered without a key or in local
     mode) and only when it carries FinLit's figures (rung "data"): the links-only "what FinLit has" (rung "have") is never counted; a used-up month
-    still gets the answer, with the renew note, uncounted."""
+    still gets the answer, with the renew note, uncounted.
+    WRITER W1b: `whats_new` (whatsnew.lookup's plan, with companies) answers "anything new in my holdings?" from the member's own companies, worked
+    out here without a model (whatsnew.build, whatsnew.answer), as the writer used to be told: account data stays home. It is kept in the
+    question memory as before, so the next one starts from it."""
     store = request.app.state.store
 
     async def gen() -> AsyncIterator[bytes]:
-        yield sse("meta", {**quota.status(cap, n_used, month), "cached": False})
-        yield sse("status", {"text": "Reading FinLit's data"})
+        wn_figures: Dict[str, Any] = {}
+        yield sse("meta", {**quota.status(cap, n_used, month), "cached": False, **({"subject": dict(MINE)} if whats_new else {})})
+        yield sse("status", {"text": "Reading what is new in your companies" if whats_new else "Reading FinLit's data"})
         gw = gateway_of(request, st, ctx)
         try:
-            if kind == "summary":
+            if whats_new:
+                named = []
+                wn_asked = whatsnew.reads(whats_new)
+                got_wn = await within([tools.run(gw, n, a) for n, a in wn_asked], time.monotonic() + PREREAD_SECONDS)
+                entries, wn_figures = whatsnew.build(whats_new, [(n, a, x) for (n, a), x in zip(wn_asked, got_wn)], plan_key(ctx))
+                fb = {"rung": "data", "text": whatsnew.answer(entries), "tools": [n for n, _ in wn_asked], "pages": whatsnew.NOTHING_PAGES}
+            elif kind == "summary":
                 named = [body.symbol] if body.symbol else []
             else:
                 try:
@@ -1318,8 +1331,10 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
-            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history else None
-            if phrase:      # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
+            phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
+            if whats_new:
+                pass        # answered above, from the member's own companies
+            elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
@@ -1338,7 +1353,10 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 lead = used_up_note(ctx, cap, kind, month) + " This answer did not use one."
         # nothing waits between the count and the text: once counted, the next step hands the text out (delivered)
         yield sse("text", {"text": (lead + "\n\n" if lead else "") + fb["text"]})
-        yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
+        if whats_new and not checking:   # task #349 PR 5: the figures compared are kept, so the next "what's new" starts from them (as before W1b)
+            memory.after_answer(store.pool, ctx, kind="question", question=question, result={"text": fb["text"], "stop": "end_turn"}, named=[],
+                                page=None, kinds=[], messages=[], figures=wn_figures)
+        yield sse("done", {"disclaimer": service.disclaimer_for("mine" if whats_new else "company" if named else "general"), "sources": sorted(set(fb["tools"])),
                            "pages": fb["pages"], "engine": "clarify" if fb["rung"] == "clarify" else ladder.engine_of(fb["rung"]),
                            "fallback": fb["rung"], "reason": reason, "counted": counted,
                            # the Answer check reads the engine from done.check, as on every other path (the clarify rule needs it, #873)

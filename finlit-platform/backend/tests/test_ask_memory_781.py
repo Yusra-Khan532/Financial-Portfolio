@@ -82,13 +82,15 @@ async def test_facts_are_kept_shown_edited_and_deleted_only_by_their_member(app)
 
 
 @pytest.mark.integration
-async def test_the_facts_go_with_the_members_own_answer_and_such_an_answer_is_never_cached(app):  # noqa: F811
+async def test_the_facts_never_go_to_the_writer_and_such_an_answer_is_never_cached(app):  # noqa: F811
     client = FakeClient([{"text": ["Over 15 years, TCS's revenue grew 12% a year."]}, {"text": ["Second answer."]}, {"text": ["Other member."]}])
     enable(app, client)
     m = await signed_in(app, "facts781c@example.com", plan="gold")
     assert (await m.post("/api/ask/facts", json={"text": "I invest for 15 years"})).status_code == 201
     await ask(m, "What is a P/E ratio of a bank?")
-    assert "I invest for 15 years" in json.dumps(client.calls[0]["messages"])
+    # WRITER W1b (24 Dec 2026): account data stays home. The facts went in the note with the question (task #781); they never reach the outside
+    # writer now, anywhere in the request. They are still kept, shown and editable (above), and such an answer is still never cached (below).
+    assert "15 years" not in json.dumps(client.calls[0], default=str) and "asked FinLit AI to remember" not in json.dumps(client.calls[0], default=str)
     await ask(m, "What is a P/E ratio of a bank?")
     assert len(client.calls) == 2                                                   # not served from the cache
     other = await signed_in(app, "facts781d@example.com", plan="gold")

@@ -240,6 +240,11 @@ MINE = [
           "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8}}, get_my_past_chats),
     MX.tool(),       # task #769: exposure answers ("how much of my money is in companies whose profit fell", "which of my holdings depend on US sales")
 ]
+# WRITER W1b (24 Dec 2026): the member's account tools. An outside writer never gets them (definitions(account=False)) and run_outside()
+# refuses them: account data stays on FinLit's own server (ask/owndata.py).
+ACCOUNT = frozenset(t.name for t in MINE)
+ACCOUNT_ARGS = {"portfolio_risk": "use_my_portfolio"}   # a tool's argument that reads the member's own lists: dropped and refused the same way
+ACCOUNT_WORDS = {"portfolio_risk": ", or the member's own portfolio (use_my_portfolio: its saved quantities x latest prices)"}   # and its words
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, TP.tool(), *R.TOOLS, SP.tool()]   # TP: trade policy (task #884; before the risk tools, whose place at the end is pinned); P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
@@ -274,17 +279,25 @@ WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2
               "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}, "blocked_domains": COMPETITOR_DOMAINS}
 
 
-def definitions(world: Optional[bool] = None) -> List[Dict[str, Any]]:
+def definitions(world: Optional[bool] = None, account: bool = True) -> List[Dict[str, Any]]:
     """The tool list sent to Claude: byte for byte the same for every question, member and plan, so the cached prompt prefix (tools come before
     the instructions) is one entry for all. FinLit's tools first, the web last. Task #349: the web search used to carry the question type's
     `allowed_domains` (task #253), which made one cache entry per type and re-sent the whole prefix uncached; the type's sites now go in the note
     with the question (routing.note), after the cached part.
     Global Desk Part 20 (task #649, D121): while the desk is open to the member (`world`, else the ask route's W.OPEN for this answer) the desk's
-    seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries."""
+    seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries.
+    WRITER W1b: `account=False` (every outside writer) leaves out the member's account tools (ACCOUNT); still one fixed list for every member."""
     out: List[Dict[str, Any]] = []
     for t in TOOLS + (W.TOOLS if (W.OPEN.get() if world is None else world) else []):
+        if not account and t.name in ACCOUNT:
+            continue
         schema = t.listing()["inputSchema"]
-        out.append({"name": t.name, "description": DESCRIBE.get(t.name, t.description), "input_schema": schema})
+        if not account and t.name in ACCOUNT_ARGS:
+            schema = {**schema, "properties": {k: v for k, v in schema.get("properties", {}).items() if k != ACCOUNT_ARGS[t.name]}}
+        words = DESCRIBE.get(t.name, t.description)
+        if not account and t.name in ACCOUNT_WORDS:
+            words = words.replace(ACCOUNT_WORDS[t.name], "")
+        out.append({"name": t.name, "description": words, "input_schema": schema})
     out.append(dict(WEB_SEARCH))
     return out
 
@@ -297,6 +310,17 @@ def label(name: str, args: Dict[str, Any]) -> str:
         what = f"Reading the {P.DOC_KINDS[args['document']].lower()}"
     sym = args.get("symbol") if isinstance(args, dict) else None
     return f"{what} ({str(sym).upper()[:20]})" if isinstance(sym, str) and sym else what
+
+
+REFUSED_OUTSIDE = {"text": "The member's own lists are not read for this answer.", "error": True}
+
+
+async def run_outside(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:
+    """WRITER W1b: a tool call an outside writer asked for. The member's account tools (and an argument that reads their lists) are refused
+    without any read, as a second guard behind the list (definitions(account=False)); anything else is run() as usual."""
+    if name in ACCOUNT or (name in ACCOUNT_ARGS and isinstance(args, dict) and args.get(ACCOUNT_ARGS[name])):
+        return dict(REFUSED_OUTSIDE)
+    return await run(gw, name, args)
 
 
 async def run(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:
