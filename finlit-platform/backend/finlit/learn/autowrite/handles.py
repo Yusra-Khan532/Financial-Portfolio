@@ -42,6 +42,12 @@ FREEZE = re.compile(r"\b(?:highest|lowest|cheapest|dearest|most expensive|least 
 COMPARE = re.compile(r"\b(highest|lowest|largest|smallest|biggest|most|least|fastest|slowest|cheapest|dearest|only|second|third|top|bottom|"
                      r"below (?:their |its )?book|above (?:their |its )?book|more than|less than|half|twice|double|range|runs from|led by|"
                      r"in order|ahead of|behind|premium|discount)\b", re.I)
+def _esc(t: str) -> str:
+    """Text as HTML, escaped once: a name or a writer's text that arrives already escaped ("&amp;") is read back first, so the page never
+    shows a literal entity (AI-CONTENT, 24 Dec 2026: the refineries report showed "Mangalore Refinery &amp;amp; Petrochemicals")."""
+    return html.escape(html.unescape(t or ""), quote=False)
+
+
 _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"      # as scripts/deep_report_audit.py's MONTH
 # STANDARD.md "Valuation in context" and the working rules: describe, never advise (checks.CALLS covers the calls themselves)
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
@@ -129,9 +135,9 @@ class Handle:
                             f'{html.escape(self.fmt_suffix)}')
             return html.escape(_signed(self.text, self.value))
         if self.mark and not freeze and flt != "fixed":
-            return (f'{html.escape(self.fmt_prefix)}<span class="lv" data-lv="{html.escape(self.mark, quote=True)}">{html.escape(self.body)}</span>'
+            return (f'{html.escape(self.fmt_prefix)}<span class="lv" data-lv="{html.escape(self.mark, quote=True)}">{_esc(self.body)}</span>'
                     f'{html.escape(self.fmt_suffix)}')
-        return html.escape(self.text)
+        return _esc(self.text)
 
 
 KIND_OF = {"Results filing": "results", "Investor presentation": "presentation", "Call transcript": "call", "Annual report": "annual_report"}
@@ -479,13 +485,13 @@ class Registry:
             parts = []
             for piece in re.split(r"(\x00\d+\x00)", sent):
                 if not (piece.startswith("\x00") and piece.endswith("\x00") and len(piece) > 2):
-                    parts.append(html.escape(piece, quote=False))
+                    parts.append(_esc(piece))
                     continue
                 m = found[int(piece.strip("\x00"))]
                 h = self.handles[m.group(1)]
                 if freeze and h.mark and h.mark != "d":
                     froze = True
-                parts.append(html.escape(h.text) if (freeze and h.mark == "d") else
+                parts.append(_esc(h.text) if (freeze and h.mark == "d") else
                              h.html(m.group(2), freeze=freeze or (m.group(2) == "fixed")))
             s = "".join(parts)
             if froze and self.day not in html.unescape(re.sub(r"<[^>]+>", "", s)):
