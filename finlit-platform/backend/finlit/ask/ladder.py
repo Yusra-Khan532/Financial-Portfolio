@@ -3544,6 +3544,13 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
             score = topic_score(question, text, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
+                if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
+                    from . import nearest
+                    extra = await nearest.read_blocks(gw, lines, question, until)
+                    reshaped = explain.compose(question, lines + extra) if extra else None
+                    if reshaped:
+                        shaped = reshaped
+                        text = "\n".join(head + shaped["lines"]).strip()
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
