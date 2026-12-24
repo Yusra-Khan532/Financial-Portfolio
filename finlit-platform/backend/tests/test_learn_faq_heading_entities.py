@@ -4,8 +4,12 @@ and the search's FAQ-first lead (search._asked_faq_first) compare with the quest
 2026, the coordinator's ask; 37 drop-down and 298 sub-headings across the library changed, none now carries an entity)."""
 import re
 
+import pytest
+
 from finlit.ask import ladder
 from finlit.learn import chunker, content, loader, search
+from test_integration import ingested, store  # noqa: F401
+from test_learn_640 import _seed
 
 Q = "What does the Metals & Mining sector include?"
 ENTITY = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);")
@@ -43,3 +47,15 @@ def test_the_content_hash_moves_so_the_pieces_are_written_again():
     # loader.sync writes again only when content.content_hash() changes; "v5" carries this change to every stored heading on the next sync
     import inspect
     assert 'h.update(b"v5")' in inspect.getsource(content.content_hash)
+
+
+@pytest.mark.integration
+async def test_learn_search_leads_with_the_faq_asked_word_for_word(store):  # noqa: F811
+    """The whole path: the loader stores the pieces, search._asked_faq_first reads ai_piece.heading, and the FAQ asked word for word comes first."""
+    await _seed(store)
+    async with store.pool.acquire() as conn:
+        stored = await conn.fetchval("SELECT heading FROM ai_piece WHERE doc_id = 'A-S-metals-mining' AND view = 'quick' AND section_key = 'faq' "
+                                     "AND heading LIKE 'What does the Metals%'")
+        top = await search.search(conn, Q, "free", limit=6)
+    assert stored == Q
+    assert top[0]["doc_id"] == "A-S-metals-mining" and top[0]["heading"] == Q, [p["piece"] for p in top]
