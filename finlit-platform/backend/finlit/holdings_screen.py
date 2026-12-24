@@ -336,6 +336,34 @@ def guard_own(body: dict) -> dict:
     return guard_stored(body)[0]
 
 
+async def captured_shareholding(conn, syms: Sequence[str]) -> Dict[str, Tuple[dict, Any]]:
+    """23 Dec 2026 (A3-auto's report 235: JWL and TITAGARH read as "no shareholding filing" while both file every quarter): a company whose report
+    was pruned (21 Dec) or never built has no stored ownership section, but the FinEdge capture keeps its shareholding-pattern answer
+    (finedge_raw, the same answer a report is built from). symbol -> (that answer normalised exactly as the report's section, with `capturedAt`;
+    the time it was fetched) for each of `syms` with an answered pattern that has filings. Never raises: the screen goes on without them."""
+    if not syms:
+        return {}
+    import gzip
+    from .normalize import ownership
+    out: Dict[str, Tuple[dict, Any]] = {}
+    try:
+        rows = await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body_gz, fetched_at FROM finedge_raw WHERE endpoint = 'shareholdings:pattern' "
+                                "AND http_status = 200 AND (rows IS NULL OR rows > 0) AND symbol = ANY($1::text[]) ORDER BY symbol, fetched_at DESC",
+                                [s.upper() for s in syms])
+    except Exception as exc:
+        log.warning("captured shareholding not read: %s", type(exc).__name__)
+        return out
+    for r in rows:
+        try:
+            body = ownership.shareholding(jsonx.loads(gzip.decompress(bytes(r["body_gz"]))))
+        except Exception:   # nosec B112 - one unreadable answer never stops the others
+            continue
+        if body.get("periods"):
+            body["capturedAt"] = r["fetched_at"].isoformat(timespec="seconds")
+            out[r["symbol"]] = (body, r["fetched_at"])
+    return out
+
+
 async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[Any]]:
     """(stored ownership by symbol, (pledge/lock-in structure, why missing) by symbol, the newest shareholding read time) for any list of
     companies: the index screen's reads, shared with the industry facts (task #888, finlit/industry_facts.py)."""
@@ -351,6 +379,10 @@ async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict
             owns[r["symbol"]] = guard_own(body)
             if newest is None or r["generated_at"] > newest:
                 newest = r["generated_at"]
+    for sym, (body, at) in (await captured_shareholding(conn, [s for s in syms if s not in owns])).items():
+        owns[sym] = body
+        if newest is None or at > newest:
+            newest = at
     structs: Dict[str, Tuple[Optional[dict], Optional[str]]] = {}
     try:
         for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, extra->'structure' AS st, premium_state, premium_reason FROM ownership_insights "

@@ -3,10 +3,15 @@ year-ago filing is found by date) acted only when a company's ownership section 
 its all-zero June 2026 filing (promoters 0 -> 56.11) to the industry facts. The same rules now apply when a stored section is READ, through ONE
 function shared with the build (normalize/ownership.finish), so the two cannot drift apart: the report API (Store.get_section), the industry
 facts and the index screen (holdings_screen.load_symbols) and the ownership insights (ownership_insights.parse_body)."""
+import gzip
+import hashlib
 import json
+
+import pytest
 
 from finlit import holdings_screen as H, ownership_insights as OI
 from finlit.normalize import ownership
+from test_integration import store  # noqa: F401
 
 # Venky's as stored on 23 Dec 2026 06:24 UTC (built before #2457): the June 2026 filing zero in every category, compared with "four columns back"
 VENKYS = {"meta": {"symbol": "VENKEYS", "statement": "consolidated", "version": 6},
@@ -68,3 +73,35 @@ def test_the_insights_and_the_industry_facts_read_through_the_guard():
     assert own["series"]["promoters"][4] is None
     pair, why = H.series_pair(H.guard_own(VENKYS), "promoters", (2026, 6), (2026, 9))
     assert pair is None and "Jun 2026" in why                                                  # no promoter figure in the June filing: not 0 -> 56.11
+
+
+# 24 Dec 2026 (the coordinator, merging A12b's #2498): a company with no stored report is read from the capture's shareholding pattern
+# (holdings_screen.captured_shareholding). That path normalises the answer with ownership.shareholding, which ends in the same finish(): the
+# all-zero filing reads as missing there too, never as 0.
+ZERO_JUNE = {"stock_symbol": "ZZVNK", "company_name": "Zz Venky Ltd", "status": "Success", "columns": ["Sep 2025", "Mar 2026", "Jun 2026", "Sep 2026"],
+             "rows": [{"catagory": "Indian", "name": "Indian", "data": {"Sep 2025": 56.11, "Mar 2026": 56.11, "Jun 2026": 0.0, "Sep 2026": 56.11}},
+                      {"catagory": "InstitutionsForeign", "name": "Foreign institutions", "data": {"Sep 2025": 1.3, "Mar 2026": 1.14, "Jun 2026": 0.0, "Sep 2026": 2.02}},
+                      {"catagory": "NonInstitutions", "name": "Non-institutions", "data": {"Sep 2025": 42.59, "Mar 2026": 42.75, "Jun 2026": 0.0, "Sep 2026": 41.87}}]}
+
+
+@pytest.mark.integration
+async def test_the_captured_shareholding_fallback_passes_through_the_same_rules(store):  # noqa: F811
+    raw = json.dumps(ZERO_JUNE).encode()
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM snapshots WHERE symbol = 'ZZVNK'")
+        await conn.execute("DELETE FROM finedge_raw WHERE symbol = 'ZZVNK'")
+        await conn.execute("INSERT INTO finedge_raw (req_key, endpoint, path, params, symbol, http_status, bytes, sha256, body_gz, rows) "
+                           "VALUES ('zz|ZZVNK|pattern', 'shareholdings:pattern', '/shareholdings/pattern/ZZVNK', '{}'::jsonb, 'ZZVNK', 200, $1, $2, $3, 1)",
+                           len(raw), hashlib.sha256(raw).hexdigest(), gzip.compress(raw))
+        try:
+            owns, _structs, _newest = await H.load_symbols(conn, ["ZZVNK"])
+            own = owns["ZZVNK"]
+            assert own["capturedAt"] and own["periods"][2] == "Jun 2026"
+            assert own["series"]["promoters"][2] is None                                    # the all-zero June filing is missing, not 0
+            assert own == {**ownership.shareholding(ZERO_JUNE), "capturedAt": own["capturedAt"]}   # the build's own function
+            pair, why = H.series_pair(own, "promoters", (2026, 6), (2026, 9))
+            assert pair is None and "Jun 2026" in why
+            pair, why = H.series_pair(own, "promoters", (2025, 9), (2026, 9))               # the year-ago filing by date
+            assert pair == (56.11, 56.11) and why is None
+        finally:
+            await conn.execute("DELETE FROM finedge_raw WHERE symbol = 'ZZVNK'")
