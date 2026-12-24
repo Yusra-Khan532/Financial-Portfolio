@@ -46,7 +46,8 @@ def test_no_half_year_column_is_a_quarter_so_what_takes_quarters_is_unchanged():
     for name in ("abc_sme_h1fy27_standalone_SYNTHETIC.txt", "abc_sme_h2fy26_standalone_SYNTHETIC.txt"):
         (tab,) = _read(name)
         assert not [c for c in tab["columns"] if c["kind"] == "Q"]
-        assert store.plan([tab], {"standalone": None, "consolidated": None}) == ([], [])
+        rows, changes = store.plan([tab], {"standalone": None, "consolidated": None})
+        assert changes == [] and rows and {r["statement"] for r in rows} == {"pl_halfyear"}      # kept as half years (342), never a quarter
         res = proof.compare("ABC", [{"link": "x", "filed": "", "tables": [tab]}], {"quarterly": []}, quarters=4)
         assert res["lines"] == []
 
