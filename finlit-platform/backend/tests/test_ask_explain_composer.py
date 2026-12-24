@@ -298,3 +298,13 @@ def test_k_the_real_glance_lines_xim_03_and_bnd_01(on):
     assert "G-sec 7.34% 4 Dec ·" not in text
     assert ("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. "
             "(FinLit Learn: Interest rates and bond yields › At a glance") in text
+
+
+def test_l_a_glance_pieces_plain_sentence_is_kept_as_its_meaning_without_the_strip(on):
+    # REG-06 on the 623 bank: the glance piece's sentence is a plain reading; its strip (no "·") repeats the lead's counts
+    got = explain.compose(REAL["REG-06"]["question"], REAL["REG-06"]["lines"])
+    meaning = got["parts"]["meaning"]
+    assert meaning and meaning[0].startswith("In India only SEBI-registered investment advisers and research analysts may give investment advice")
+    assert "Registered investment advisers 1,119 SEBI list" not in "\n".join(got["lines"])
+    lead = [x for x in got["lines"] if x.startswith("- Check it against SEBI's list")]
+    assert lead and "1,119 investment advisers and 2,510 research analysts" in lead[0]          # the lead keeps its figures

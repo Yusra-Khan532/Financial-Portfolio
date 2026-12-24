@@ -250,26 +250,28 @@ def trim_cut(line: str) -> str:
     return kept + (" " + cite.group(0).strip() if cite else "")
 
 
-def strip_glance(line: str) -> str:
+def strip_glance(line: str, lead: bool = False) -> str:
     """An "At a glance" piece (cite anchor #glance) ends at its last full sentence when what follows is the page's figure strip run together
-    as text ("10-year G-sec 7.34% 4 Dec · FBIL Repo rate 6.00% ..."), its cite kept; unchanged when the sentences before the strip hold no
-    figure. Removes words only. Pure: tested."""
+    as text: two or more figures after the last full sentence with no sentence of their own ("10-year G-sec 7.34% 4 Dec · FBIL Repo rate
+    6.00% ...", "Registered investment advisers 1,119 SEBI list, as on 23 Dec 2026 ..."), its cite kept. As the lead it is unchanged when
+    the sentences before the strip hold no figure (the answer keeps its figure); elsewhere the plain sentences are what the part needs.
+    Removes words only. Pure: tested."""
     cite = _CITE_HEAD.search(line or "")
     if not cite or "#glance" not in cite.group(0):
         return line
     body = line[:cite.start()].rstrip()
     stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", body)]
-    if not stops or "·" not in body[stops[-1]:] or len(figures_in(body[stops[-1]:])) < 2:
+    if not stops or len(figures_in(body[stops[-1]:])) < 2:
         return line
     kept = body[:stops[-1]]
-    if not figures_in(kept[2:]):
+    if lead and not figures_in(kept[2:]):
         return line
     return kept + " " + cite.group(0).strip()
 
 
-def tidy(line: str) -> str:
+def tidy(line: str, lead: bool = False) -> str:
     """A held line as the shape shows it: a cut piece ended at a sentence (trim_cut), a glance strip left off (strip_glance)."""
-    return strip_glance(trim_cut(line))
+    return strip_glance(trim_cut(line), lead)
 
 
 def repeats_lead(line: str, answer: str) -> bool:
@@ -362,7 +364,7 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
         missing["context"] = "No earlier period, peer or driver is held beside this figure."         # said once, never per dropped line
     if not watch:
         missing["watch"] = "No dated event to watch is held for this."
-    out: List[str] = [tidy(y) for y in lead_block] + [""]
+    out: List[str] = [tidy(y, lead=True) for y in lead_block] + [""]
     out += [HEADINGS[0]] + ([tidy(f"- {p}") for p in meaning] if meaning else [missing["meaning"]]) + [""]
     out += [HEADINGS[1]] + ([tidy(y) for y in context_lines] if context else [missing["context"]]) + [""]
     out += [HEADINGS[2]] + ([tidy(y) for y in watch_lines] if watch else [missing["watch"]])
@@ -370,7 +372,7 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     # left off), unless a named filter left it out: a line off the question's subject, a "not stored yet" line, a line repeating only the
     # lead's figures, or a header with nothing left under it
     kept = set(out)
-    if any(x.strip() and x not in kept and tidy(x) not in kept and x not in dropped and x not in lead_block
+    if any(x.strip() and x not in kept and tidy(x) not in kept and tidy(x, lead=True) not in kept and x not in dropped and x not in lead_block
            and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
