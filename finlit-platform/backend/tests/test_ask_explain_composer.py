@@ -232,3 +232,13 @@ def test_g_a_one_word_name_in_the_question_keeps_its_learn_lines(on):
     got = explain.compose("How much has the Nifty returned this year, and over 3, 5 and 10 years?", NIFTY)
     assert "the Nifty 50 rose 50.2%" in "\n".join(got["lines"])
     assert explain.off_subject(NIFTY[-1], "Where is the Sensex today?", "") is True
+
+
+def test_h_a_shared_time_or_measure_word_is_not_a_shared_subject(on):
+    # ECO-03 on the 623 bank: the company snapshot shares only "quarter" with the question, which every report uses
+    snapshot = ("- Atlanta Electricals makes power and distribution transformers for utilities, renewable projects and industry. Worth ₹ 10,349 Cr "
+                "on 20 Dec 2026. Its revenue was ₹748 Cr in Jan–Mar 2026, its largest quarter, against ₹390 Cr in Jul–Sep 2026. (FinLit Learn: "
+                "Heavy Electrical Equipment › Company snapshots › Atlanta Electricals · 24 Dec 2026, finlitventures.com/learn/sectors/capital-goods/x#cos)")
+    got = explain.compose(Q_GDPNOW, GDPNOW[:3] + [snapshot])
+    assert "Atlanta Electricals" not in "\n".join(got["lines"])
+    assert explain.off_subject(snapshot, "Which heavy electrical equipment companies make transformers?", "") is False

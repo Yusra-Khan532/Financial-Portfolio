@@ -169,6 +169,14 @@ _STOP = set("what which when where does about with from that this have will ther
             "today latest now last next india indian finlit learn the and for are how why who is it its of to in on a an".split())
 
 
+# words for time, measure and saying that every report uses ("this quarter", "an estimate", "the data show"): sharing one says nothing about the
+# subject (ECO-03: a heavy-electricals company snapshot's "its largest quarter" is not the GDPNow "estimate for this quarter"); compared as
+# the same 5-letter stems _topic_words keeps
+_GENERIC = {w[:5] for w in "quarter quarterly month monthly week weekly daily estimate estimated estimates figure figures data number numbers "
+            "show shows showed shown says said report reports reported period current recent latest value values level levels total "
+            "change changes changed compared compares against".split()}
+
+
 _SYN = {"fiis": "fii", "fpis": "fii", "fii": "fii", "fpi": "fii", "foreign": "fii", "diis": "dii", "domestic": "dii", "sold": "sell",
         "selling": "sell", "sellers": "sell", "seller": "sell", "bought": "buy", "buying": "buy", "buyers": "buy", "buyer": "buy"}
 
@@ -181,7 +189,7 @@ def _topic_words(text: str) -> set:
         low = w.lower()
         if low in _SYN:
             out.add(_SYN[low])
-        elif w[0].islower() and len(low) >= 4 and low not in _STOP:
+        elif w[0].islower() and len(low) >= 4 and low not in _STOP and low[:5] not in _GENERIC:
             out.add(low[:5])
     return out
 
