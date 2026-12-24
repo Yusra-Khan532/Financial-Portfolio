@@ -85,3 +85,15 @@ def test_merge_keeps_shard_0_times_at_the_other_shards_speed(tmp_path):
     (tmp_path / "timings-1.json").write_text(json.dumps({"tests/test_b.py": 100.0}))
     merged = ci_shards.merge([str(tmp_path / "timings-0.json"), str(tmp_path / "timings-1.json")], ["tests/test_a.py", "tests/test_b.py"], {})
     assert merged == {"tests/test_a.py": round(120.0 / ci_shards.SHARD0_SLOWER, 1), "tests/test_b.py": 100.0}
+
+
+def test_a_file_that_uses_ingested_counts_more_on_shard_0():
+    """Since #2536, shard 0 (verify mode) gives every `ingested` test a fresh ingest while shards 1 to 3 copy the ingested template."""
+    assert ci_shards.uses_ingested("tests/test_auth.py") and not ci_shards.uses_ingested("tests/test_ci_shards.py")
+    assert ci_shards.shard0_factor("tests/test_auth.py") == ci_shards.SHARD0_SLOWER_INGESTED > ci_shards.SHARD0_SLOWER
+    assert ci_shards.shard0_factor("tests/test_ci_shards.py") == ci_shards.SHARD0_SLOWER
+    assert ci_shards.shard0_factor("tests/test_auth.py", slow0=1.0) == 1.0
+    files = ["tests/test_auth.py", "tests/test_ci_shards.py"]
+    timings = {f: 100.0 for f in files}
+    s0 = ci_shards.shard_seconds([files, []], timings)[0]
+    assert s0 == 100.0 * ci_shards.SHARD0_SLOWER_INGESTED + 100.0 * ci_shards.SHARD0_SLOWER

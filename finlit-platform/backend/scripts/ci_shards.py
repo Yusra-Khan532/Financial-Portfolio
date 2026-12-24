@@ -21,8 +21,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parent.parent
@@ -30,11 +32,13 @@ TESTS = BACKEND / "tests"
 TIMINGS = TESTS / "ci_timings.json"
 SHARDS = 4
 # Shard 0 runs in verify mode (LEARN_CLEAN_VERIFY=all and LEARN_MEMO_VERIFY=all, .github/workflows/platform-ci.yml): it works out afresh every
-# Learn answer the other shards take from memory, so the same file runs slower there. Measured on 24 Dec 2026 over 8 CI runs, on the 46 files that
-# ran on shard 0 in some runs and on another shard in others: median 1.15 to 1.21 (Learn and FinLit AI files 1.36, the rest 1.17). The plan
-# therefore counts each file SHARD0_SLOWER times on shard 0, and tests/ci_timings.json holds the seconds of the other shards (a time measured on
-# shard 0 is divided by it before it is kept: merge and from_runs).
-SHARD0_SLOWER = 1.2
+# Learn answer the other shards take from memory and, since #2536, gives every test that uses `ingested` a fresh ingest instead of the ingested
+# template's copy (tests/test_integration.py). The same file therefore runs slower there, and by how much depends on the file: measured on
+# 24 Dec 2026 in the runs with the template, a file that uses `ingested` took SHARD0_SLOWER_INGESTED times as long on shard 0 and any other file
+# SHARD0_SLOWER times. The plan counts each file that much on shard 0, and tests/ci_timings.json holds the seconds of the other shards (a time
+# measured on shard 0 is divided by the file's factor before it is kept: merge).
+SHARD0_SLOWER = 1.12
+SHARD0_SLOWER_INGESTED = 1.45
 
 
 def test_files(tests_dir: Path = TESTS) -> list[str]:
@@ -48,25 +52,44 @@ def load_timings(path: Path = TIMINGS) -> dict[str, float]:
     return {name: float(sec) for name, sec in json.loads(path.read_text()).items()}
 
 
-def plan(files: list[str], timings: dict[str, float], shards: int = SHARDS, slow0: float = SHARD0_SLOWER) -> list[list[str]]:
-    """Greedy bin packing (longest first), each file into the shard that would then have the least work, a file counting `slow0` times on
-    shard 0 (verify mode, see SHARD0_SLOWER). Ties are broken by file name and by shard number, so the plan is the same on every run."""
+_INGESTED = re.compile(r"^from test_integration import [^\n]*\bingested\b", re.M)
+
+
+@lru_cache(maxsize=None)
+def uses_ingested(f: str) -> bool:
+    """Whether the test file takes the `ingested` fixture from test_integration (read from its text: the same answer for the same commit)."""
+    path = BACKEND / f
+    return f == "tests/test_integration.py" or (path.is_file() and bool(_INGESTED.search(path.read_text(encoding="utf-8", errors="replace"))))
+
+
+def shard0_factor(f: str, slow0: float | None = None) -> float:
+    """How many times as long the file takes on shard 0 (verify mode); `slow0` overrides it for every file."""
+    if slow0 is not None:
+        return slow0
+    return SHARD0_SLOWER_INGESTED if uses_ingested(f) else SHARD0_SLOWER
+
+
+def plan(files: list[str], timings: dict[str, float], shards: int = SHARDS, slow0: float | None = None) -> list[list[str]]:
+    """Greedy bin packing (longest first), each file into the shard that would then have the least work, a file counting its shard0_factor
+    times on shard 0 (verify mode). Ties are broken by file name and by shard number, so the plan is the same on every run."""
     known = [timings[f] for f in files if f in timings]
     fallback = statistics.median(known) if known else 1.0
     cost = {f: timings.get(f, fallback) for f in files}
-    weight = [slow0 if i == 0 else 1.0 for i in range(shards)]
     bins: list[list[str]] = [[] for _ in range(shards)]
     load = [0.0] * shards
     for f in sorted(files, key=lambda f: (-cost[f], f)):
-        i = min(range(shards), key=lambda i: (load[i] + cost[f] * weight[i], i))
+        w = [shard0_factor(f, slow0) if i == 0 else 1.0 for i in range(shards)]
+        i = min(range(shards), key=lambda i: (load[i] + cost[f] * w[i], i))
         bins[i].append(f)
-        load[i] += cost[f] * weight[i]
+        load[i] += cost[f] * w[i]
     return [sorted(b) for b in bins]
 
 
-def shard_seconds(shards: list[list[str]], timings: dict[str, float], slow0: float = SHARD0_SLOWER) -> list[float]:
-    """Each shard's planned seconds, shard 0's counted at its verify-mode speed."""
-    return [planned_seconds(s, timings) * (slow0 if i == 0 else 1.0) for i, s in enumerate(shards)]
+def shard_seconds(shards: list[list[str]], timings: dict[str, float], slow0: float | None = None) -> list[float]:
+    """Each shard's planned seconds, shard 0's files counted at their verify-mode speed."""
+    known = [t for t in timings.values()]
+    fallback = statistics.median(known) if known else 1.0
+    return [sum(timings.get(f, fallback) * (shard0_factor(f, slow0) if i == 0 else 1.0) for f in s) for i, s in enumerate(shards)]
 
 
 def planned_seconds(files: list[str], timings: dict[str, float]) -> float:
@@ -82,7 +105,7 @@ def merge(paths: list[str], files: list[str], old: dict[str, float], weight: flo
     fresh: dict[str, float] = {}
     for p in paths:
         on0 = Path(p).stem.endswith("-0")              # timings-0.json: measured on shard 0, at its verify-mode speed
-        fresh.update({f: sec / SHARD0_SLOWER if on0 else sec for f, sec in json.loads(Path(p).read_text()).items()})
+        fresh.update({f: sec / shard0_factor(f) if on0 else sec for f, sec in json.loads(Path(p).read_text()).items()})
     merged = dict(old)
     for f, sec in fresh.items():
         merged[f] = (1 - weight) * old[f] + weight * sec if f in old else sec
