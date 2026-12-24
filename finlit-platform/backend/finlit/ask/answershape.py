@@ -271,8 +271,16 @@ CAUSE = re.compile(r"\b(?:because|due to|driven by|owing to|thanks to|as a resul
 
 
 def _fall_before(text: str, fig: str) -> bool:
+    """A fall word just before the figure ("fell 0.4%") or just after it ("0.4% lower", "4.2% down on a year earlier"): it reads as negative."""
     i = (text or "").find(fig)
-    return i > 0 and bool(re.search(r"\b(?:fell|down|lost|lower|declined|dropped|shrank|minus)\s*(?:by\s*)?$", text[max(0, i - 14):i], re.I))
+    if i < 0:
+        return False
+    before = i > 0 and bool(re.search(r"\b(?:fell|down|lost|lower|declined|dropped|shrank|minus)\s*(?:by\s*)?$", text[max(0, i - 14):i], re.I))
+    j = i + len(fig)
+    return before or bool(re.match(r"\s*(?:lower|down|less|smaller|below)\b", text[j:j + 14], re.I))
+
+
+_BRACKET = re.compile(r"\[[^\]]*\]")         # a source bracket ("[results filing, 16 Oct 2026, p.3]"): its page and date are not claims
 
 
 def _figs(text: str) -> List[tuple]:
@@ -287,8 +295,9 @@ def _figs(text: str) -> List[tuple]:
 
 def figures_held(text: str, facts: Sequence[str], derived: Sequence[str] = ()) -> List[str]:
     """The figures and dates in `text` that no held fact carries (a figure with the other sign counts as not held), as written; empty: every
-    one is held. `derived`: phrases derived() wrote from held figures ("about 20 times"), whose figures are not looked up. Pure: tested."""
-    body = text or ""
+    one is held. A source bracket [ … ] is read in neither the text nor the facts. `derived`: phrases derived() wrote from held figures ("about 20 times"), whose figures are not looked up. Pure: tested."""
+    body = _BRACKET.sub(" ", text or "")
+    facts = [_BRACKET.sub(" ", str(x)) for x in facts]
     for phrase in derived:
         body = body.replace(phrase, " ")
     pool = {(k, neg) for line in facts for k, neg, _ in _figs(line)}
@@ -300,7 +309,7 @@ def figures_held(text: str, facts: Sequence[str], derived: Sequence[str] = ()) -
 
 def derived(a: float, b: float, kind: str = "ratio") -> Optional[str]:
     """A comparison of two held figures in plain words, checked here: "about twice", "about half", "about N times" (3 or more; to the
-    nearest whole number under 10, to the nearest 5 from 10);
+    nearest whole number under 10, to the nearest 5 from 10, a half rounding up);
     None when there is nothing worth saying (b zero, or the two within a third of each other). Pure: tested."""
     if kind != "ratio" or not b or a <= 0 or b <= 0:
         return None
@@ -310,12 +319,12 @@ def derived(a: float, b: float, kind: str = "ratio") -> Optional[str]:
     if 1.75 <= r < 2.5:
         return "about twice"
     if r >= 2.5:
-        n = int(round(r)) if r < 10 else int(round(r / 5.0)) * 5       # a rough comparison stays rough: "about 20 times", never "about 21"
+        n = int(r + 0.5) if r < 10 else int(r / 5.0 + 0.5) * 5         # half rounds up (2.5 -> 3, 12.5 -> 15); "about 20 times", never "about 21"
         return f"about {n} times"
     return None
 
 
 def causes_not_held(text: str, facts: Sequence[str]) -> List[str]:
-    """The cause words in `text` that no held fact uses (OWN-AI: "yields rose as ..." invents a reason unless a held line gives it). Pure."""
+    """The cause words in `text` that no held fact uses (OWN-AI: "yields rose as ..." invents a reason unless a held line gives it). The word, not the claim, is checked: a cause word is accepted if any held line uses it anywhere. Pure."""
     held = " ".join(facts)
     return [m.group(0).lower() for m in CAUSE.finditer(text or "") if not re.search(r"\b" + re.escape(m.group(0)) + r"\b", held, re.I)]

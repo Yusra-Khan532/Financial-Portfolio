@@ -50,3 +50,31 @@ def test_cause_words_only_when_a_held_fact_gives_one():
     assert S.causes_not_held("They sold because of the rupee.", FLOWS) == ["because"]
     held = FLOWS + ["- Yields rose as the RBI raised the repo rate, driven by inflation above 6%. (FinLit Learn: Interest rates · 24 Dec 2026)"]
     assert S.causes_not_held("Yields rose, driven by inflation.", held) == []
+
+
+# B3's review (24 Dec 2026): a half rounds up, a source bracket is not a claim, and a fall written after the figure reads as negative
+def test_a_half_rounds_up_in_both_bands():
+    assert S.derived(5, 2, "ratio") == "about 3 times"          # 2.5: Python's round() would give 2, under the "about twice" band
+    assert S.derived(25, 2, "ratio") == "about 15 times"        # 12.5
+    assert S.derived(35, 10, "ratio") == "about 4 times"        # 3.5
+
+
+def test_a_source_bracket_is_read_in_neither_the_text_nor_the_facts():
+    facts = ["- Revenue rose 12.4% to ₹4,210 Cr in Jul–Sep 2026 (FinLit's results data)."]
+    text = "Revenue rose 12.4% to ₹4,210 Cr in Jul–Sep 2026 [results filing, 16 Oct 2026, p.3]."
+    assert S.figures_held(text, facts) == []
+    cited = ["- Revenue rose 12.4% [results filing, 16 Oct 2026, p.3]."]
+    assert S.figures_held("Revenue rose 12.4%.", cited) == []
+    assert S.figures_held("Revenue rose 12.9% [results filing, 16 Oct 2026, p.3].", facts) == ["12.9%"]
+
+
+@pytest.mark.parametrize("text, facts, bad", [
+    ("The Nifty closed 0.4% lower on 23 Dec 2026.", NIFTY, []),
+    ("Sales were 4.2% down on a year earlier.", ["- Sales fell 4.2% on a year earlier (FinLit's results data)."], []),
+    ("Sales were 4.2% below a year earlier.", ["- Sales fell 4.2% on a year earlier (FinLit's results data)."], []),
+    ("The Nifty closed 0.4% higher on 23 Dec 2026.", NIFTY, ["0.4%"]),            # the held line says it fell
+    ("Sales fell 4.2% on a year earlier.", ["- Sales were 4.2% higher than a year earlier (FinLit's results data)."], ["4.2%"]),
+    ("Sales were 4.2% lower than a year earlier.", ["- Sales grew 4.2% on a year earlier (FinLit's results data)."], ["4.2%"]),
+])
+def test_a_fall_word_after_the_figure_reads_as_negative_both_ways(text, facts, bad):
+    assert S.figures_held(text, facts) == bad
