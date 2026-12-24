@@ -52,6 +52,12 @@ async def test_switch_off_the_have_reply_is_unchanged(monkeypatch):
     assert got["rung"] == "have" and got["text"].startswith(ladder.HAVE_INTRO)
 
 
+@pytest.mark.parametrize("q", ["TCS P/E against its peers", "What is the P/E of TCS?", "What is P/E?"])
+def test_p_e_is_the_price_to_earnings_ratio_never_a_term_that_only_contains_it(q):
+    assert nearest.glossary_term(q)["term"] == "Price-to-earnings ratio (P/E)"          # not "Cyclically adjusted P/E (CAPE)"
+    assert nearest.glossary_term("What is the Shiller P/E of the Nifty?")["term"] == "Cyclically adjusted P/E (CAPE)"
+
+
 @pytest.mark.parametrize("q,leads", [
     ("What is a reverse DCF?", True), ("How does carried interest work?", True), ("Explain drawdown in plain words", True),
     ("What is T+1 settlement, and how does it affect when I get my money?", True),
