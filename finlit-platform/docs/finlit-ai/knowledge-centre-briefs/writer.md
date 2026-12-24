@@ -93,3 +93,7 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
 - **Tax and levy examples** use `kcalc.charge_at(amount, rate)` and `kcalc.less(amount, minus)`, never `market_cap` or `nav`.
 - **Case studies use the order's own words**: "till further orders" is not "until a final order"; an interim order's restraints end where the
   order says they end; a person is called what the order calls them.
+- **Run the guards with your document alone in place**, not only beside the others: K190's FAQ passed `test_learn_concepts.py` with six
+  documents written and failed CI on its own pull request, because other documents' pieces had masked it.
+- **FAQ headings avoid the "What happens ... if" form**: they match the guard's "What happens to global markets if the yen carry trade
+  unwinds?" and take B55's places (K062 and K190, 24 Dec 2026).
