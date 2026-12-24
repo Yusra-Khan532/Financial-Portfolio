@@ -104,12 +104,12 @@
    "short": null,
    "access": "free",
    "layer": "live",
-   "lead": "The rates are the Federal Reserve's H.10 noon buying rates in New York, to 18 Dec 2026, read 24 Dec 2026.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Indian rupee (rupees per dollar), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, euro (dollars per euro), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Chinese yuan (yuan per dollar), to 18 Dec 2026, read 24 Dec 2026</li></ol>",
+   "lead": "The rates are the Federal Reserve's H.10 noon buying rates in New York, to 18 Dec 2026, read 24 Dec 2026; the euro and yuan rates in rupees are FinLit's calculation from them.",
+   "body_html": "<p>Why the Federal Reserve: FBIL's reference rates for the rupee start only in July 2018, and RBI's archive of earlier rates is closed to FinLit's reader, so ten years come from the Fed's H.10. H.10 rates are New York noon buying rates and can differ slightly from FBIL's Mumbai reference rate. The rupee's euro and yuan rates are FinLit's calculation from H.10, not published rates.</p><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Indian rupee (rupees per dollar), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, euro (dollars per euro), to 18 Dec 2026, read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/releases/h10/hist/dat00_ch.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: H.10 historical rates, Chinese yuan (yuan per dollar), to 18 Dec 2026, read 24 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 56
+   "words": 121
   }
  ]
 }
