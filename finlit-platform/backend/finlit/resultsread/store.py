@@ -5,6 +5,7 @@
   own column gives differently (overrides, each also a change logged). EPS is never an override: the company's reported EPS is shown beside the
   provider's by task #896 (the store divides the same profit by its own share count, see the proof).
 - keep(): the rows into filing_statement_rows (migration 333): never updated in place; a current reading is never replaced by a comparative one.
+  An SME filing's half years are kept as statement pl_halfyear (migration 342), never pl_quarterly, so the quarterly merge never takes one.
 - merge() (pure) and supplement(): at every build of a company's report (worker._build_sections), a quarter the provider copy lacks is filled
   whole from the filing; a quarter it holds changes only in its logged overrides. The summary's dataQuality.filingQuarters names them.
 - run(): the job `results-reader`: the kept results filings not read by this reader version, newest first, a few at a time, one filing's pages in
@@ -35,6 +36,7 @@ JOB = "results-reader"
 JOB_READER = f"{PL.READER}+{BS.READER}+{CF.READER}"
 KIND = "Results filing"
 STATEMENT = "pl_quarterly"
+HALF_STATEMENT = "pl_halfyear"        # an SME filing's H1 / H2 columns (migration 342); never read as a quarter
 # task #923 step 1b (A13): a bank's and a lender's results filing print RBI's bank format or Schedule III Division III, not the
 # Division II statement pl.read reads, so their profit and loss is read by kpireg/bank_pl.py and kpireg/nbfc_pl.py (the same table shape).
 # Their documents carry their own reader version, so a lender reader's new version reads only the lenders' filings again.
@@ -79,6 +81,13 @@ def _end(iso: str) -> date:
     return date.fromisoformat(iso)
 
 
+def _half_table(tab: Dict[str, Any]) -> bool:
+    """A half-year table (an SME filing, pl.half_columns): its first column is a half year. A quarterly filing's six-month column (kind H1
+    after three quarters) is not one. Pure."""
+    cols = tab.get("columns") or []
+    return bool(cols) and cols[0].get("kind") in ("H1", "H2")
+
+
 def plan(tables: Sequence[Dict[str, Any]], sections: Dict[str, Optional[Dict[str, Any]]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """(rows, changes) from one filing's tables (pl.read) against the stored financials sections by basis ({"consolidated": section or None,
     ...}). Pure."""
@@ -91,7 +100,13 @@ def plan(tables: Sequence[Dict[str, Any]], sections: Dict[str, Optional[Dict[str
         blanked: Dict[str, str] = {}
         if sec and proof.stored_table(sec)[0] == basis:
             _b, stored, blanked = proof.stored_table(sec)
+        half = _half_table(tab)
         for j, col in enumerate(tab.get("columns") or []):
+            if half and col.get("kind") in ("H1", "H2") and col.get("row"):
+                # an SME filing's half years: kept as they are, with no override of a provider quarter (there is none to compare)
+                rows.append({"statement": HALF_STATEMENT, "basis": basis, "period_end": _end(col["periodEnd"]), "row": dict(col["row"]),
+                             "overrides": [], "role": "current" if j == 0 else "comparative", "page": tab.get("page")})
+                continue
             if col.get("kind") != "Q" or not col.get("row"):
                 continue
             row = dict(col["row"])
@@ -115,7 +130,7 @@ def plan(tables: Sequence[Dict[str, Any]], sections: Dict[str, Optional[Dict[str
                         have = have[:1]          # the line the site's net profit reads: owners' share first
                     overrides.extend(have)
                     changes.append({"basis": basis, "period_end": _end(col["periodEnd"]), "field": have[0], "stored": s, "filing": o})
-            rows.append({"basis": basis, "period_end": _end(col["periodEnd"]), "row": row, "overrides": overrides, "role": role,
+            rows.append({"statement": STATEMENT, "basis": basis, "period_end": _end(col["periodEnd"]), "row": row, "overrides": overrides, "role": role,
                          "page": tab.get("page")})
     return rows, changes
 
@@ -206,8 +221,9 @@ async def keep(conn: Any, symbol: str, link: str, filed: Optional[date], rows: S
     comparative one, nor a comparative one by an older filing's. Every change against the provider copy is logged once. Returns rows added."""
     added = 0
     for r in rows:
+        statement = r.get("statement") or STATEMENT
         held = await conn.fetchrow("SELECT id, row, overrides, role, filed FROM filing_statement_rows WHERE symbol = $1 AND basis = $2 "
-                                   "AND statement = $3 AND period_end = $4 AND superseded_at IS NULL", symbol, r["basis"], STATEMENT, r["period_end"])
+                                   "AND statement = $3 AND period_end = $4 AND superseded_at IS NULL", symbol, r["basis"], statement, r["period_end"])
         if held is not None:
             hrow = json.loads(held["row"]) if isinstance(held["row"], str) else dict(held["row"])
             if hrow == r["row"]:
@@ -225,7 +241,7 @@ async def keep(conn: Any, symbol: str, link: str, filed: Optional[date], rows: S
         await conn.execute(
             "INSERT INTO filing_statement_rows (symbol, basis, statement, period_end, row, overrides, role, source_link, filed, page, reader) "
             "VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, $11)",
-            symbol, r["basis"], STATEMENT, r["period_end"], json.dumps(r["row"]), list(r["overrides"]), r["role"], link, filed, r.get("page"),
+            symbol, r["basis"], statement, r["period_end"], json.dumps(r["row"]), list(r["overrides"]), r["role"], link, filed, r.get("page"),
             PL.READER)
         added += 1
     for c in changes:
