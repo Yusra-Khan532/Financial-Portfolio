@@ -197,3 +197,23 @@ async def test_switch_off_no_doc_is_read_and_the_answer_is_as_before(monkeypatch
     gw = _LearnGW()
     got = await ladder.no_model(gw, "How is cement demand doing?", intro=ladder.DATA_INTRO_NO_MODEL)
     assert gw.calls.count("/api/learn/ai") == 1 and "Housing and road building" not in got["text"]      # only the section read, as today
+
+
+# ------------------------------------------------------------------------------------------------ an advice question, answered with facts
+from finlit.ask import advice as _advice  # noqa: E402
+from finlit.ask import nodata as _nodata  # noqa: E402
+from finlit.ask.service import reads_like_advice as _rla  # noqa: E402
+
+
+@pytest.mark.parametrize("sym", ["INFY", "TCS", "HDFCBANK", "M&M"])
+def test_the_describing_question_is_not_itself_advice_or_a_question_finlit_turns_away(sym):
+    q = nearest.advice_facts_question(sym)
+    assert _advice.advice_intent(q) is None and not _nodata.asks_estimates(q)
+    assert sym in q and not _rla(q)
+
+
+def test_the_not_advice_line_names_the_company_and_carries_no_advice_wording():
+    line = nearest.not_advice_line("INFY")
+    assert "INFY" in line and "does not advise" in line and not _rla(line)
+    import re
+    assert not re.search(r"\b(?:buy|sell|hold|target|best stock|accumulate|exit)\b", line, re.I)
