@@ -712,6 +712,9 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
+        if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
+            from .livequote import keep_change
+            keep_change(summary["quote"], old, live)
         one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
