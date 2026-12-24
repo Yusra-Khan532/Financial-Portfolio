@@ -32,3 +32,11 @@ FINISHED MEANS THE DATABASE TESTS RAN (the coordinator, 24 Dec 2026)
 - A document is finished only after the retrieval tests have run against PostgreSQL 16 (UTF-8) and Redis, with TEST_DATABASE_URL and
   TEST_REDIS_URL set, and test_learn_concepts shows 0 skipped. A run that skipped them does not count (KC-2's and KC-3's first guard runs
   had). Re-run any document already pushed on a skipped run.
+
+LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
+- Counting rows in a regulator's list: print every distinct label first. SEBI's archive spells "pre-filing" three ways ("Pre-filing",
+  "Pre-Filing", "Pre filing"); the first count found 16 drafts where there were 21 (K087).
+- An offer document's cover may name only the ten largest sellers: take ranges and maximums from the full list inside ("The Offer", the
+  capital structure). The highest seller cost was first given as ₹178.58; it is ₹182.10 (K086).
+- Read what a total includes before tying it to one event: ₹1,346.4 crore was all of a company's exceptional items for the year, of which
+  the combination itself was ₹68.1 crore (K085).
