@@ -235,6 +235,17 @@ def test_the_switch_is_checked_before_it_is_saved():
     assert engines.problems(engines.EngineIn(mode="claude", budgets={"claude": 20000}), have)[1]["status"] == "bad_budget"
 
 
+@pytest.mark.parametrize("mtd,today,want", [
+    (0.004, date(2026, 12, 25), 0.005),            # 0.00496: rounded to 2 places it was 0.0, below the 0.004 already spent
+    (0.00412345, date(2026, 12, 31), 0.00412345),   # the last day of a 31-day month: the month to date itself, never rounded below it
+    (0.00412345, date(2026, 2, 28), 0.00412345),    # and of a 28-day month
+    (0.004, date(2026, 12, 1), 0.124),              # day 1: the day's pace for 31 days
+    (0.0, date(2026, 12, 25), 0.0)])
+def test_the_projection_is_never_below_the_month_to_date(mtd, today, want):
+    got = engines.project_month(mtd, today)
+    assert got == pytest.approx(want) and got >= mtd
+
+
 def test_the_months_projection_and_the_csv():
     assert engines.project_month(10.0, date(2026, 12, 10)) == 31.0
     assert engines.project_month(3.0, date(2026, 2, 28)) == 3.0
