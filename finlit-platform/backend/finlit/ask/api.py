@@ -51,6 +51,7 @@ from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import mine     # task #349 PR 4: how the member is linked to the company (holdings, funds, ETFs, watchlists, alerts)
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
@@ -1033,7 +1034,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
-                fb = await ladder.no_model(gw, question, named=who, reads=reads)
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one
+                asked, back = await carryover.carry_in(gw, question, body.history)
+                fb = ({"rung": "clarify", "text": back, "calls": [], "tools": [], "pages": []} if back
+                      else await ladder.no_model(gw, asked, named=who, reads=reads))
             finally:
                 await gw.aclose()
             rung = fb["rung"]
@@ -1314,21 +1318,26 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         yield sse("status", {"text": "Reading FinLit's data"})
         gw = gateway_of(request, st, ctx)
         try:
+            back = None
             if kind == "summary":
                 named = [body.symbol] if body.symbol else []
             else:
+                # OWN-AI (M9/M10 C1 to C3; behind ASK_EXPLAIN): a follow-up with no subject of its own takes the member's last one, in brackets
+                asked, back = await carryover.carry_in(gw, question, body.history) if kind == "question" else (question, None)
                 try:
                     # every company named, up to the ladder's card reads (OWN-AI, #873 M6-04: 2 left the third of three out)
-                    named = list(await asyncio.wait_for(companies.named_in(gw, question, ladder.CARD_READS), DATA_NAMED_SECONDS))
+                    named = list(await asyncio.wait_for(companies.named_in(gw, asked, ladder.CARD_READS), DATA_NAMED_SECONDS))
                 except Exception:
                     named = []
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history else None
-            if phrase:      # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
+            if back:        # two companies the member's last question named, and "its": asked back once, never guessed
+                fb = {"rung": "clarify", "text": back, "pages": [], "tools": []}
+            elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
-                fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
