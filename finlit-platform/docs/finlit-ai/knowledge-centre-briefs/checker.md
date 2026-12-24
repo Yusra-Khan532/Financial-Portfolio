@@ -30,3 +30,12 @@ by that date, labelled so); recompute any new or changed calc; read the changed 
 recheck_<id>.json: {"doc_id","checked","verdict":"PASS"|"FAIL","findings_total","findings_fixed","per_finding":[{"id","fixed","note"}],
 "new_findings":[{"id","severity","where","what","correct"}],"pages_fetched_today":N}. PASS = every error- and fix-level finding fixed and no new
 one at those levels; notes may stay open when listed. The coordinator then fills the document's "reviewed" from your files.
+
+## Standing rule: announced changes are swept on the day the document is finished (the coordinator, 24 Dec 2026)
+- On the day you check a document, search every entry in `announced_changes` (and every rule a recent circular may have replaced) for a
+  later final circular, regulation, notification or withdrawal up to that day: SEBI's circulars, master circulars and press releases, the
+  RBI, the Gazette. A consultation that has become a circular is an **error**: K062 and K039 still called SEBI's SWP/STP-in-demat proposal of
+  5 Feb 2026 a consultation, though the final circular was issued on 17 Jul 2026.
+- Report each entry as "unchanged (searched where, on what date)" or "moved (the new source)".
+- **A rate or limit used in a worked example must be confirmed as in force today**: from the Act that set it plus each later amending Act,
+  or the department's current table. A table in an older paper is not enough; if neither answers, the figure comes out with the gap stated.
