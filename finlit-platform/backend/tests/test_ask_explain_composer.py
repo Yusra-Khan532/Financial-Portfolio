@@ -360,3 +360,33 @@ def test_q_the_lead_opens_with_the_answer_block_not_a_header(on):
                           "different directions: GDP grew 4.3% a year in Jul–Sep 2026. (FinLit Learn: The US economy › Questions people ask › Is the "
                           "US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)"])
     assert got["lines"][0].startswith("- **Is the US economy slowing?** The US figures point in different directions: GDP grew 4.3%")
+
+
+# the owner's D2 EXPLAINS: when no held line reads the figure, the Glossary's plain meaning of the measure asked (FinLit's own text, cited)
+def test_s_the_glossarys_meaning_of_the_measure_asked_fills_what_it_means(on):
+    lines = ["- TITAN operating margin: 12.1% in Jul–Sep 2026, against 11.4% a year earlier (FinLit's results data, finlitventures.com/stocks/TITAN)"]
+    got = explain.compose("What is Titan's operating margin?", lines)
+    m = got["parts"]["meaning"]
+    assert m and m[0].startswith("Operating margin (OPM): The share of revenue left after operating costs")
+    assert "(FinLit Glossary: Operating margin (OPM), finlitventures.com/glossary#operating-margin-opm)" in m[0]
+    assert explain.figures_not_held(m[0], lines) == []            # no figure the lines do not hold
+
+
+@pytest.mark.parametrize("question", [
+    "What is India's current account deficit as a share of GDP?",       # "current account" (a bank deposit) is the front of a longer term
+    "What do promoter pledging and promoter selling tell an investor?",  # "promoter" is the front of "promoter pledging"
+    "Is the stock market open on this holiday?",                        # no measure named
+])
+def test_t_no_glossary_meaning_for_the_front_of_a_longer_term_or_no_measure(question):
+    assert explain.glossary_meaning(question, "- x (FinLit Learn: X · 24 Dec 2026, finlitventures.com/learn/x)") is None
+
+
+def test_u_a_glossary_meaning_is_never_the_guarded_target_price_and_never_a_figure_or_a_cause(monkeypatch):
+    from finlit.ask import pages
+    fake = [{"term": "Target price", "meaning": "An analyst's estimate of a share's future price.", "why": "It is an opinion.", "id": "tp"},
+            {"term": "Book value", "meaning": "Assets less liabilities, about 120 crore here.", "why": "x", "id": "bv"},
+            {"term": "Gross margin", "meaning": "Revenue less the cost of goods sold.", "why": "It falls because of input costs.", "id": "gm"}]
+    monkeypatch.setattr(pages, "glossary_terms", lambda: fake)
+    monkeypatch.setattr(explain, "_GLOSS_PHRASES", {})
+    for q in ("What is the target price of TCS?", "What is the book value of TCS?", "What is the gross margin of TCS?"):
+        assert explain.glossary_meaning(q, "- x") is None, q

@@ -306,6 +306,60 @@ def lead_line(line: str, question: str) -> str:
     return tidy(line, lead=True)
 
 
+_GLOSS_PHRASES: Dict[str, Any] = {}
+# words that may follow a measure's name without making it a longer term ("operating margin of Titan", "P/E for banks", "ROE was")
+_AFTER_TERM = set("was were has had have been be fell rose grew stood stands at by from versus vs compared against across between during "
+                  "since until per or but so if as with without mean means meaning tell tells say says".split())
+
+
+def _gloss_phrases() -> List[Tuple[str, Dict[str, Any]]]:
+    """FinLit's Glossary names and aliases as lower-case phrases, longest first; a one-word name only of five letters or more, or an acronym
+    ("ROE", "P/E"), which is only ever matched in the question."""
+    if "list" not in _GLOSS_PHRASES:
+        from .pages import glossary_terms
+        seen: Dict[str, Dict[str, Any]] = {}
+        for t in glossary_terms():
+            if not t.get("meaning"):
+                continue
+            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
+                for form in (name, re.sub(r"\s*\([^)]*\)\s*", " ", name)):
+                    k = " ".join(str(form).lower().split())
+                    acronym = bool(re.fullmatch(r"[A-Z][A-Z0-9&/-]{1,7}", str(form).strip())) or bool(re.fullmatch(r"[a-z]{1,4}/[a-z]{1,4}", k))
+                    if k and (" " in k or len(k) >= 5 or acronym):     # "ROE", "NPA", "P/E": a short name only when it is an acronym
+                        seen.setdefault(k, t)
+        _GLOSS_PHRASES["list"] = sorted(seen.items(), key=lambda kv: -len(kv[0]))
+    return _GLOSS_PHRASES["list"]
+
+
+def glossary_meaning(question: str, answer: str) -> Optional[str]:
+    """What it means, from FinLit's own Glossary (the owner's D2, EXPLAINS): the entry for the measure the question names (or, if it names
+    none, a measure of two words or more the answer names), its meaning and why it matters, cited. Only text that describes: no figure (none
+    could be checked against the lines), no cause word, nothing the advice judge flags, never a term the guard holds by name (target price).
+    None: no such entry. Pure over the data file: tested."""
+    from .service import DEFINE_ONLY, reads_like_advice
+    cite = _CITE_HEAD.search(answer or "")
+    body = (answer or "")[:cite.start()] if cite else (answer or "")
+    def find(text: str, multi_only: bool) -> Optional[Dict[str, Any]]:
+        low = " " + " ".join(re.sub(r"[^a-z0-9%&/'-]+", " ", (text or "").lower()).split()) + " "
+        for k, t in _gloss_phrases():
+            if multi_only and " " not in k:
+                continue
+            i = low.find(f" {k} ")
+            while i >= 0:
+                nxt = low[i + len(k) + 2:].split(" ", 1)[0]
+                if not nxt or nxt in _STOP or nxt in _AFTER_TERM or nxt.endswith("ed"):   # the whole term, not the front of a longer one ("current account deficit")
+                    return t
+                i = low.find(f" {k} ", i + 1)
+        return None
+    t = find(question, False) or find(body, True)
+    if not t or str(t.get("term") or "").lower() in DEFINE_ONLY:
+        return None
+    text = " ".join(f"{t.get('meaning') or ''} {t.get('why') or ''}".split())
+    if not text or figures_in(text) or CAUSE.search(text) or reads_like_advice(text):
+        return None
+    return f"{t.get('term')}: {text} (FinLit Glossary: {t.get('term')}, finlitventures.com/glossary#{t.get('id')})"
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
@@ -346,6 +400,10 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     rest = [y for y in rest if y not in dropped]
     others = [y for y in rest if y.startswith("- ")]
     meaning, why_none = _meaning_of(answer, others)
+    if not meaning:                                    # the owner's D2: the Glossary's plain meaning of the measure asked, when no line reads it
+        g = glossary_meaning(question, answer)
+        if g:
+            meaning = [g]
     taken = {y for y in others if y[2:].strip() in meaning}
     watch_lines = [y for y in others if _WATCH.search(y) and y not in taken][:WATCH_MAX]
     taken |= set(watch_lines)
