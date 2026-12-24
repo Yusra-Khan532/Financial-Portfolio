@@ -168,3 +168,136 @@ The roadmap's waves name **NPS** and **REITs**, but neither has a document numbe
 | Date | What changed |
 |---|---|
 | 24 Dec 2026 | The owner's roadmap received. Register K001-K184 written, K185 NPS and K186 REITs added, pipeline set, KC-PLAN started. |
+| 24 Dec 2026 | Stage P0 done (KC-PLAN): addresses for K001-K186, the overlap map (`knowledge-centre-overlap.csv`: 956 links, 273 primary and 218 background bank questions), gap research (`knowledge-centre-gaps.csv`: 31 candidates; 13 new documents K187-K199 proposed, for the coordinator) and the one-home rule for the roadmap's internal overlaps (section 8). |
+
+## 8. Stage P0 results (KC-PLAN, 24 Dec 2026)
+
+Files: `knowledge-centre-overlap.csv` (one row per K document: path, the pages it must link, the points it must not repeat, the bank questions it answers, its angle) and `knowledge-centre-gaps.csv` (one row per gap candidate, with evidence). The address list is also `backend/finlit/learn/data/knowledge_docs.csv` in the schema pull request.
+
+### 8a. Addresses: /learn/knowledge/<category>/<slug>
+
+| # | Category | Category slug | Example |
+|---|---|---|---|
+| 1 | Macroeconomics & Economic Indicators | `macroeconomics` | K001 `/learn/knowledge/macroeconomics/gdp` |
+| 2 | Global Economy, Institutions & Financial Markets | `global-markets` | K030 `/learn/knowledge/global-markets/imf` |
+| 3 | Mutual Funds, ETFs & Fund Investing (and K185 NPS) | `mutual-funds` | K039 `/learn/knowledge/mutual-funds/mutual-funds-introduction` |
+| 4 | IPO, Primary Markets & Capital Raising | `ipo-and-capital-raising` | K084 `/learn/knowledge/ipo-and-capital-raising/ipo-introduction` |
+| 5 | Alternative Investments & Private Capital (and K186 REITs) | `alternative-investments` | K186 `/learn/knowledge/alternative-investments/reits` |
+| 6 | Financial Instruments & Structured Products | `financial-instruments` | K133 `/learn/knowledge/financial-instruments/treasury-bills` |
+| 7 | Corporate Finance, Investment Banking & Portfolio Strategy | `corporate-finance` | K155 `/learn/knowledge/corporate-finance/discounted-cash-flow-valuation` |
+| 8 | Financial Glossary & Market Concepts | `market-concepts` | K175 `/learn/knowledge/market-concepts/duration-and-convexity` |
+
+- The rule: the title in lower case, `&` as "and", other characters as `-`, and a trailing "complete guide / introduction / overview" dropped. Twenty-one titles that read long were set by hand (for example K001 `gdp`, K030 `imf`, K186 `reits`).
+- All 186 are unique and at most 60 characters long. None holds a year or a month, so an address never goes stale.
+- `knowledge` is added to the Learn reserved names, so no sector slug can take it.
+
+### 8b. Overlap map: 186 documents against the library and the bank
+
+- **Measured against:** 430 Learn pages, which hold the 610 docs (both views of each page) plus the 47 concept docs B42-B88. They are the 268 deep reports and other sector pages, 41 economy pages, 7 index pages and 45 tool guides. Also measured against the 623-question bank (`ask/qbank.json` 596 plus `ask/smoke.json` 27).
+- **Method:** a word-weight match first proposed candidate pages and questions for each K document. Four lane agents (K001-K038, K039-K083 with K185, K084-K131 with K186, K132-K184) then read every candidate's section leads and body text and decided each row. Every path and bank id was checked to exist.
+- **Results:**
+  - 956 must-link pages, 2 to 8 per document.
+  - Every document has its must-not-repeat points: the concrete figures, rules, worked examples and definitions the linked pages already give. Where no page overlaps, the row says "none found" and names what was searched.
+  - **273 bank questions** have exactly one K document as their main answer. A further 218 are background only (504 background links).
+  - So 491 of the 623 questions are touched by the register.
+- **Six questions were claimed as primary by two lanes.** Each went to its most specific document, and the other keeps it as background:
+  - CUR-12 to K027;
+  - EDU-07 to K084;
+  - CUR-11 to K145;
+  - BND-18 to K049;
+  - PRT-03 to K060;
+  - PEQ-14 to K116, the home of IRR and MOIC.
+- **Questions passed between lanes:** 25 questions one lane passed to another were placed where no other document had claimed them.
+- **The 132 untouched questions are mostly live-figure or single-company asks** that a K document cannot answer:
+  - COM 20 and EST 17 (one company's figures, estimates);
+  - BNK 12 (one bank's NPAs);
+  - NEW 10;
+  - the 27 smoke questions;
+  - the 5 advice asks the gate refuses.
+  - Ten of them (ALT-06 to ALT-09, PFT-10, PFT-11, PFT-25, REG-04 to REG-06) are answered by the gap proposals in 8c. BNK-20 (credit scores) is left to a short library page (8c, not needed).
+- **Topics with almost nothing in the library** (so their documents have little to avoid repeating):
+  - IMF lending, World Bank institutions, WTO rules, Basel and the BIS, sovereign ratings, swap lines, MSCI classification, the 2008 and Asian crises;
+  - NPS, SWP/STP, exit loads, KYC, fund managers, rolling returns, tracking error, SID/KIM, turnover;
+  - green shoe, anchors, fixed-price issues, family offices, endowments;
+  - MBS, ABS, CDOs, CDS, swaps, SPVs, AT1 and the IBC.
+- **The heaviest overlaps,** where a K document must link and not re-explain:
+  - K146 with B61 (the SEBI loss study, the straddle example);
+  - K154 with B77 (the L&T and ITC bridges);
+  - K155 with the DCF and reverse-valuation guides;
+  - K168 with B79;
+  - K172 with the two ratio calculators;
+  - K173 with B76 and B67;
+  - K181 and K182 with the flows and FDI pages;
+  - K184 with B44;
+  - K062 with the SIP calculator guide (its formula and step-up arithmetic stay there).
+
+### 8c. Gap research: proposed for the coordinator's decision
+
+- **What was tested:** 31 candidates. Each was checked against the register's scope lines, the library's text and the bank, and the rule in force was read on the regulator's own page.
+- **Pages that refused the fetch (403):** rbiretaildirect.org.in, incometaxindia.gov.in, indiabudget.gov.in, the pib.gov.in release pages, iepf.gov.in, mca.gov.in and one CDSL notice. They were not worked around. The figures they hold are marked "not verified" in the CSV, and each document's researcher confirms them at P1 from another primary source.
+- **Recommendation:** 13 new documents, 16 folds, 2 not needed.
+
+| Proposed | Title | Cat. | Wave | Why (evidence in the CSV) |
+|---|---|---|---|---|
+| K187 | Small savings schemes: PPF, EPF, NSC, SCSS, Sukanya Samriddhi and Post Office deposits | 6 | 3 | No register or library coverage; bank asks; the rates are reset every quarter by the Ministry of Finance (the NSI table read today: PPF 7.1%, SCSS 8.2%, NSC 7.7%) |
+| K188 | Sovereign Gold Bonds and exchange gold routes (SGBs, EGRs, digital gold compared) | 6 | 3 | No coverage; premature redemptions are still running (RBI release, 4 Dec 2026); Budget 2026-27 narrowed the SGB exemption; SEBI's caution that digital gold is outside its purview (PR 70/2025) |
+| K189 | Insurance and investing: term cover, ULIPs and endowment plans | 6 | 3 | No coverage beyond B69; IRDAI rules; the emergency fund folds in here |
+| K190 | Demat accounts, depositories and how a trade settles (T+1, T+0, costs, CAS) | 8 | 1 | The depositories appear only as an industry; T+1, optional T+0, STT and stamp duty, and CAS fold in |
+| K191 | Corporate actions for shareholders: record date, ex-date and entitlements | 8 | 3 | No coverage of the mechanics; needed by K106, K110 and K111 |
+| K192 | Equity derivatives in India: SEBI's rules for individual traders, costs and tax | 6 | 3 | SEBI circular 2024/132 (six measures from 20 Nov 2024 to 1 Apr 2025) and 2025/76 (expiry days); Budget 2026-27 raises STT; K145 and K146 explain the instruments, not the participation rules |
+| K193 | Crypto and virtual digital assets in India: tax, reporting and status | 5 | 3 | Bank ALT-07 to ALT-09; no coverage |
+| K194 | Investor protection and grievance redress: SCORES, SMART ODR, ombudsmen, who may advise | 8 | 1 | No coverage; advisers vs research analysts and finfluencers fold in; supports the advice gate's B84 answer |
+| K195 | Fixed deposits: bank FDs, corporate and NBFC deposits, deposit insurance | 6 | 3 | DICGC cover of Rs 5 lakh per depositor per bank; RBI's NBFC deposit rules (FAQ of 11 Nov 2026) |
+| K196 | Taxing your investments in India: capital gains, dividends, interest, losses and the Income-tax Act 2025 | 8 | 1 | K068 covers funds only; the economy page is a quick rates page; the new Act's start date makes this urgent |
+| K197 | Nomination, transmission and unclaimed investments (IEPF) | 8 | 3 | SEBI circular of 29 May 2026 (up to 3 nominees, from 1 Sep 2026); IEPF folds in |
+| K198 | Portfolio Management Services and the MF-SIF-PMS-AIF ladder | 5 | 4 | No PMS document; bank ALT-13 (now with K039 as stop-gap); a SEBI draft of July 2026 proposes a lower minimum, its status to be confirmed |
+| K199 | Investing in India as an NRI: accounts, routes, repatriation and tax | 8 | 3 | No coverage; bank asks |
+
+- **Folds into documents already in the register:**
+  - ASBA/UPI and the T+3 listing timeline go into K087 (applying and paying).
+  - RBI Retail Direct and the online bond platforms go into K132 (how individuals buy bonds).
+  - Specialised Investment Funds and MF Lite go into K040, with one line in K057.
+  - Direct investing abroad under the LRS goes into K060.
+- **Not needed:**
+  - Peer-to-peer lending: concept B45 covers it; K119 links it.
+  - Credit scores: borrower-side; a short library page could answer BNK-20.
+- **Ids and lanes:** if accepted, K187-K199 join the register with their own rows, and the lanes are KC-5 (K187-K189, K192, K193, K195, K198) and KC-6 (K190, K191, K194, K196, K197, K199). Wave 1 takes K190, K194 and K196, because every wave-1 fund and IPO document needs them to link.
+
+### 8d. Overlaps inside the roadmap: one home for each core explanation
+
+Rule: each core explanation (the definition, the formula and the one worked example computed in code) has **one home document**. The other documents on the list link to the home and take only their own angle. The P5 audit's library-wide duplicate check (section 4, P5) enforces it: a paragraph that repeats one in its home fails.
+
+**The five pairs the roadmap names**
+
+| Documents | Home of the core explanation | Angle of the other document(s) | What the other must not repeat |
+|---|---|---|---|
+| K077 Alpha, Beta and R-Squared / K171 Alpha and Beta | **K171**: the general concept. Active return against a benchmark, beta as market sensitivity (covariance over variance), how estimation choices change the result (window, frequency, benchmark), and CAPM's expected-return reading. Its worked example uses a stock against the Nifty 50. | **K077**: alpha and beta *as read in a mutual fund's factsheet*. Which benchmark SEBI makes the fund name (its TRI), why a fund's alpha against the wrong index misleads, R-squared as the test of whether alpha and beta can be read at all, and how a fund's alpha compares with its tracking error. Its example is a fund against its own TRI. | the beta formula and its derivation; CAPM; the stock example |
+| K078 Sharpe, Sortino and Information Ratios / K172 Sharpe and Sortino Ratios | **K172**: the two ratios as concepts. Excess return per unit of total risk and of downside risk, the choice of risk-free rate (India's 91-day T-bill), annualising, the normal-distribution assumption, and when the two ratios rank differently. | **K078**: fund comparison. Comparing funds inside one SEBI category, the **information ratio** (its home is here: active return over tracking error), the period-choice trap (a ratio from a 3-year window that starts at a market low), and how the FinLit fund pages and calculators show them. | the Sharpe and Sortino formulas and their single-asset example |
+| K079 Standard Deviation and Maximum Drawdown / K173 Maximum Drawdown and Recovery / K174 Volatility and Standard Deviation | **K174** holds volatility (standard deviation, annualising by the square root of time, realised vs implied volatility, India VIX). **K173** holds drawdown (peak to trough, recovery time, the underwater curve, the arithmetic of recovery: a fall of x% needs x/(1-x) to recover). | **K079**: the two measures *in a fund's risk section*. Category ranges by fund type, why a fund's standard deviation and its drawdown can rank funds differently, how the riskometer differs from both, and what the SID and factsheet disclose. | the standard-deviation and drawdown formulas, the recovery arithmetic (already also in concept B76 *Recovering from a loss*), India VIX's method |
+| K111 Share Buybacks / K160 Dividend Policy and Share Buybacks | **K111**: the corporate action. The routes (tender offer, open market through the exchange), SEBI's Buy-back Regulations 2018 and their changes, the record date and acceptance ratio, the tax on buybacks since 1 Oct 2024 (taxed as a dividend in the shareholder's hands), and dated Indian cases. | **K160**: payout *policy*. How a board chooses between dividends, buybacks and reinvestment, payout ratios over the cycle, signalling and residual-policy theories, and a dividend-vs-buyback comparison after the 2024 tax change, linking to K111 for the mechanics. | the buyback routes, acceptance ratio arithmetic, the regulations' clauses |
+| K105 FPO / K114 FPO, Rights, QIP and Preferential Issue: Comparison | **K105**: the FPO itself (purpose, pricing against the market price, dilution, use of proceeds, dated cases such as the 2023 Adani Enterprises FPO that was withdrawn after full subscription). Each other route has its own home: K106 rights, K107 preferential, K108 QIP. | **K114**: the comparison only. One table and a decision framework on cost, speed, investor base, pricing rule, dilution, disclosure and approvals, drawn from the four homes, with a dated count of each route's use from the exchanges' data. No route is re-explained. | each route's mechanics, which live in K105-K108 |
+
+**Other overlaps found while building the map (same rule)**
+
+| Documents | Home | Angle of the others |
+|---|---|---|
+| K057 Index Funds / K058 ETFs / K080 Tracking Error and Tracking Difference | **K080** holds the two measures and their causes (fees, cash drag, replication, dividends). | K057: index construction and replication choices for an index *fund*; K058: creation and redemption, market makers, iNAV, bid-ask spread. Both cite K080's measures. |
+| K049 Debt Mutual Funds / K132 Bonds / K175 Duration and Convexity / K176 YTM and YTC | **K175** holds duration and convexity; **K176** holds yields; **K132** holds the bond itself (issuer, coupon, seniority, covenants). | K049: how a debt *fund* carries these (portfolio YTM, Macaulay and modified duration in the factsheet, accrual vs mark-to-market, SEBI's duration bands), linking out for the maths. |
+| K139 MBS / K140 ABS / K148 Securitisation / K149 Structured Finance / K150 SPVs | **K148** holds pooling, true sale, tranching and credit enhancement; **K150** holds bankruptcy remoteness. | K139: prepayment risk and mortgage pools (including the US 2007-08 case); K140: receivable pools and India's PTC market; K149: waterfalls and structural risk across deal types. |
+| K167 Factor Investing / K168 Smart Beta / concept B79 smart-beta ETFs | **K167** holds the factors and the evidence. | K168: the index rules, turnover, capacity and backtest pitfalls; B79 stays the short concept page and is linked, not repeated. |
+| K164 Diversification and Asset Allocation / K165 Strategic vs Tactical / K166 Rebalancing | **K164** holds correlation and risk contribution. | K165: the governance of policy weights vs tilts; K166: calendar vs threshold rules, with costs and tax computed. |
+| K012 Balance of Payments / K013 Current Account / K014 Forex Reserves | **K012** holds the accounting identity and the full account. | K013: the current account's parts and financing; K014: reserve composition, adequacy measures and intervention. The live figures stay on the economy pages *current-account* and *rupee-and-forex-reserves*. |
+| K004 Monetary Policy / K025 Global Central Banks / K003 Interest Rates | **K004** holds the tools, the corridor and transmission (RBI-led). | K025: mandates compared across the Fed, ECB, BoE, BoJ and RBI, and spillovers; K003: rates from the borrower's and saver's side. |
+| K016 Yield Curve / K026 Global Bond Markets | **K016** holds the term structure and the recession signal. | K026: issuance, ownership and cross-border flows. |
+| K116 Private Equity / K130 AIFs in India / concept B60 private fund fees | **K116** holds fund structure, IRR, MOIC; B60 holds fees, hurdle and carry. | K130: SEBI's AIF Regulations, categories and investor rules. |
+| K124 Infrastructure Funds / K125 InvITs / K186 REITs | **K125** and **K186** each hold their own trust's rules. | K124: private infrastructure funds and global examples, linking to K125. |
+| K101 SME IPOs / K102 Mainboard vs SME IPOs | **K101** holds the SME framework. | K102: the comparison table only. |
+| K088 Book Building / K090 Price Band and Cut-off | **K088** holds the book-building process. | K090: the band's rules (the 120% cap on the band's width under ICDR) and the retail bidder's choices. |
+| K099 Anchor Investors / K100 Lock-in | **K100** holds every lock-in schedule. | K099: the anchor portion and the reading of anchor demand, linking to K100 for the anchors' lock-in. |
+| K151 Investment Banking / K104 Underwriting and Merchant Bankers | **K104** holds the Indian merchant-banker role in an issue. | K151: the business lines and their economics, globally and in India. |
+| K152 M&A / K153 LBOs | **K152** holds deal structures and synergies. | K153: leverage, sources and uses, and returns. |
+| K158 WACC / K159 Capital Structure | **K158** holds the cost of capital. | K159: the debt-equity choice, distress and flexibility. |
+| K181 FII/FPI and DII Flows / K182 FDI vs FPI | **K181** holds the investor classes and flow data. | K182: control vs portfolio exposure and the regulatory routes. The live figures stay on *fpi-and-dii-flows* and *fdi-into-india*. |
+
+Note on the rule's figures: figures named above (for example the ICDR 120% band cap and the 1 Oct 2024 buyback tax change) are to be confirmed from the regulator's page by each document's researcher and checker; the table sets the angle only.
+
