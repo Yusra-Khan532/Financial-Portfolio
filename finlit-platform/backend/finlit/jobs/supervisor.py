@@ -75,6 +75,7 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+SHORT_CLAIMANT_S = 120.0    # a run-alone claimant measured this short waits for a running no-promise job instead of stopping it (_short_claimant_waits)
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
@@ -683,7 +684,39 @@ class Supervisor:
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
                                and not (self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
             return []
+        why = None if member_live else self._short_claimant_waits(plan.yield_for, live, plan, now)
+        if why:
+            if plan.yield_for in plan.blocked:
+                plan.blocked[plan.yield_for] = f"{plan.blocked[plan.yield_for]}; {why}"
+            return []
         return live
+
+    def _short_claimant_waits(self, name: Optional[str], live: List[Running], plan: Plan, now: datetime) -> Optional[str]:
+        """24 Dec 2026 (for #899, the coordinator after the evening's pauses): a resumable no-promise job was stopped about a minute into each
+        start for any run-alone claimant, however short: ingest-day at 19:11:43 UTC for market-mood (a 20-second run), own-embed at 18:17:31 for
+        world-cluster, finedge-export twelve times in the morning; each stop cost the paused job its start-up and its restart wait. Now the running
+        job keeps its slice when the claimant's measured run time (runtimes: p95 of recent runs, plus headroom) is at most SHORT_CLAIMANT_S and
+        the claimant still meets its promise if it runs right after the running jobs' expected end (no promise counts as meeting it). Members'
+        live work in market hours always gets the memory at once (the caller passes member_live). An unmeasured claimant, a longer one, or one
+        that would miss its promise by waiting takes the slice as before. Returns the reason shown in the claimant's status, or None. Pure: tested."""
+        job = self.jobs.get(name) if name else None
+        rt = self.runtimes.get(name) if name else None
+        if job is None or rt is None or rt > SHORT_CLAIMANT_S:
+            return None
+        ends = []
+        for r in live:
+            box = r.job.max_runtime_min * 60.0
+            own = self.runtimes.get(r.job.name)
+            ends.append(r.started.timestamp() + min(box, own) if own else r.started.timestamp() + box)
+        end = max(ends)
+        st = plan.states.get(name)
+        deadline = sla_status(job, st, now).deadline if st is not None else None
+        if deadline is not None and deadline.timestamp() < end + rt:
+            return None
+        names = ", ".join(r.job.name for r in live)
+        by = datetime.fromtimestamp(end, now.tzinfo).isoformat(timespec="minutes")
+        return (f"{names} keeps its slice: {name} runs about {int(rt)} s (measured) and still meets its promise after them (expected by {by}); "
+                "a short job does not stop a no-promise job's run")
 
     def _keeps_slice(self, r: Running, plan: Plan, now: datetime, member_live: bool) -> bool:
         """A running no-promise job that is overdue (no_promise_overdue), or a due_by job behind its pace line (plan.behind), keeps its slice:
