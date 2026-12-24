@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
-from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, effective_retry_at, evaluate,
+from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, close_owed_since, continues_after_hours, effective_retry_at, evaluate,
                   retry_delay_min, sla_status, RETRY_STEPS_MIN)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
@@ -163,6 +163,10 @@ class LockHeld(RuntimeError):
 # (_blocker). A job's retry does not start while another job's run-alone turn waits for the lane to empty, so the turn comes (_blocker). A running
 # job with a date to finish by, overdue or behind its pace, keeps its slice against a run-alone claimant in market hours; a late job waiting for
 # memory still gets it first (_alone_yields).
+# The same evening the closing run (15:50 IST) waited too: market hours were over, so the rules above no longer held, finedge-capture and ingest had
+# the memory and results-light the next run-alone turn, and the prices stood at 10:31 IST at 17:05. While the day's closing prices are owed
+# (due.close_owed_since) listing goes first, takes the run-alone turn itself when it does not fit, and a resumable long job with no promise steps
+# aside for it, overdue or not. It is one run of under a minute a day; once it has succeeded every other rule is as before.
 MARKET_LIVE_OWNS = frozenset({"quotes", "ticker"})
 
 
@@ -208,6 +212,7 @@ class Plan:
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
+    close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
 
 
@@ -370,7 +375,8 @@ class Supervisor:
         claim = self._alone_claim
         # never the sector build inside its start hours (#898) nor a late market-facing job's retry (#2535: candles, price-sections): C2's review
         if (claim and claim != job.name and claim not in self.running and claim in plan.verdicts and plan.verdicts[claim].due
-                and not (market_open(now) and market_live(job)) and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
+                and not (market_open(now) and market_live(job)) and job.name not in plan.close_owed
+                and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
                 and not (job.name in plan.late_due and self._market_facing(job))):
             st = plan.states.get(job.name)
             retry_at = effective_retry_at(st, now) if st is not None else None
@@ -444,6 +450,8 @@ class Supervisor:
             raised = raised or (job.cls in LONG_CLASSES and job.name in plan.late_due and self._market_facing(job))
             # #898: a job inside its own start hours with a hard end (the sector build) takes the run-alone turn itself, as a raised job does
             raised = raised or job.name in plan.deadline
+            # 24 Dec 2026: the day's closing prices are owed (MARKET_LIVE_OWNS): one short run takes the turn itself, the same way
+            raised = raised or job.name in plan.close_owed
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
@@ -677,9 +685,11 @@ class Supervisor:
         # "for lab-rsi"): an overdue no-promise job, or a due_by job behind its pace line, no longer steps aside in market hours for any job that
         # runs alone, only for members' live work (_member_live). Off market hours it keeps the earlier rule (it never steps aside while overdue).
         # An idle one still steps aside.
+        # The day's closing prices (plan.close_owed) are the one thing off market hours an overdue one steps aside for (24 Dec 2026).
         member_live = self._member_live(plan.yield_for, plan, now)
+        closing = plan.yield_for in plan.close_owed
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
-                               and not (self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
+                               and not (not closing and self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
             return []
         return live
 
@@ -803,6 +813,10 @@ class Supervisor:
             claim = None
         # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
         live = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self.market_stale_min(j, states.get(n), now) is not None}
+        # 24 Dec 2026: and after the close a job that owes the day's closing prices (MARKET_LIVE_OWNS)
+        plan.close_owed = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n in states
+                           and close_owed_since(j, states[n], now) is not None]
+        live |= set(plan.close_owed)
         # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
         # goes before the run-alone claim and the starved jobs, right after the live prices
         active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}

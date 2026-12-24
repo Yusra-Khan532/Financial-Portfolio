@@ -126,6 +126,19 @@ def _first_ready_after(t: datetime) -> datetime:
     return session_ready_at(d)
 
 
+def close_owed_since(job: Job, st: JobState, now: datetime) -> Optional[datetime]:
+    """24 Dec 2026: since when a live-price job (Sla.market_hours with a daily_at: listing, 15:50 IST) owes the day's closing prices, or None. It owes
+    them from its daily time on a weekday until a run that started after the close succeeds, through the night and the weekend, up to the next open
+    (from there its market-hours promise holds). Pure: tested."""
+    if not job.sla.market_hours or not job.daily_at or market_open(now):
+        return None
+    t = ist(now)
+    due = t.replace(hour=job.daily_at[0], minute=job.daily_at[1], second=0, microsecond=0)
+    while due > t or not is_weekday(due.date()):
+        due -= timedelta(days=1)
+    return due if st.last_success_at is None or st.last_success_at < due else None
+
+
 def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
     sla = job.sla
     if sla.kind == "none" or not sla.hours:
@@ -147,6 +160,9 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
         mdeadline = start + timedelta(hours=sla.market_hours)
         if mdeadline < deadline:
             deadline, span = mdeadline, sla.market_hours
+    owed = close_owed_since(job, st, now)
+    if owed is not None and sla.market_hours and owed + timedelta(hours=sla.market_hours) < deadline:
+        deadline, span = owed + timedelta(hours=sla.market_hours), sla.market_hours     # the closing prices, within the same hour of their daily time
     late = _hours(now, deadline)
     return SlaStatus(True, deadline, age, max(late, 0.0), late > 0, late > 0.5 * span)
 
