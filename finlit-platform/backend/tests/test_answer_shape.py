@@ -151,8 +151,10 @@ def test_good_follow_ups_pass():
 
 
 def test_nothing_answers_with_it_yet():
-    """The graders read it (P2, report-only) and the cards use it only with ASK_EXPLAIN on (P3); nothing else does."""
+    """The graders read it (P2, report-only) and the cards use it only with ASK_EXPLAIN on (P3); the composer's follow-ups use its judgement
+    rule (B7, 24 Dec 2026: the same rule the graders apply to them); nothing else does."""
     import pathlib
     root = pathlib.Path(A.__file__).resolve().parent
     users = sorted(f.name for f in root.rglob("*.py") if f.name != "answershape.py" and "answershape" in f.read_text(encoding="utf-8"))
-    assert users == ["cards.py", "check.py", "groupresults.py", "ipocards.py", "kpicards.py", "resultscard.py", "shapedcards.py", "smoke.py"]
+    assert users == ["cards.py", "check.py", "explain.py", "groupresults.py", "ipocards.py", "kpicards.py", "resultscard.py", "shapedcards.py",
+                     "smoke.py"]
