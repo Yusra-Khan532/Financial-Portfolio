@@ -259,7 +259,7 @@ def strip_glance(line: str) -> str:
         return line
     body = line[:cite.start()].rstrip()
     stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", body)]
-    if not stops or body[stops[-1]:].count("·") < 2:
+    if not stops or "·" not in body[stops[-1]:] or len(figures_in(body[stops[-1]:])) < 2:
         return line
     kept = body[:stops[-1]]
     if not figures_in(kept[2:]):
@@ -280,7 +280,9 @@ GDP has usually been ...") explains it rather than repeating it. Pure: tested.""
     cite = _CITE_HEAD.search(line or "")
     if line is answer or not cite or "#glance" not in cite.group(0):
         return False
-    body = line[2:cite.start()] if cite else line[2:]
+    shown = tidy(line)                                  # judged as shown: a strip or a cut tail left off is not in the answer
+    cite = _CITE_HEAD.search(shown)
+    body = shown[2:cite.start()] if cite else shown[2:]
     a_cite = _CITE_HEAD.search(answer or "")
     a_body = (answer or "")[:a_cite.start()] if a_cite else (answer or "")
     mine = {_key(f) for f in figures_in(body)}
@@ -319,6 +321,12 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     lead_doc = (_DOC.search(answer).group(1).strip() if _DOC.search(answer) else "")
     dropped = {y for y in rest if y.startswith("- ") and (_NOT_YET.search(y) or off_subject(y, question, lead_doc)
                                                         or repeats_lead(y, answer))}
+    # a block whose every point is in the lead or left out keeps no header of its own ("Where it stands, from FinLit's world market
+    # screen ...:" over a dropped not-yet line must not stand over the next block's Learn piece)
+    for b in blocks:
+        points = [y for y in b if y.startswith("- ") and not y.rstrip().endswith(":")]
+        if points and all(y in dropped or any(y is z for z in lead_block) for y in points):
+            dropped |= {y for y in b if y.rstrip().endswith(":") and not any(y is z for z in lead_block)}
     rest = [y for y in rest if y not in dropped]
     others = [y for y in rest if y.startswith("- ")]
     meaning, why_none = _meaning_of(answer, others)

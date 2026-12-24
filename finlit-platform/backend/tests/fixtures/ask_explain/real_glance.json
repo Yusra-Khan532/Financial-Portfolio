@@ -1,0 +1,23 @@
+{
+ "XIM-03": {
+  "question": "What is India's current account deficit as a share of GDP?",
+  "lines": [
+   "From FinLit Learn:",
+   "- **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. How was it financed? By FDI, ECBs and other capital inflows, which together exceeded the deficit; reserves rose $74.9 bn. Why did income payments rise? Larger interest and dividend payments abroad; the RBI gives no further split in the release. (FinLit Learn: Current account and balance of payments › Questions people ask › What is India's current account deficit? · 24 Dec 2026, finlitventures.com/learn/economy/current-account#faq)",
+   "- India's current account deficit was $19.2 bn, 2.0% of GDP, in Jul–Sep 2026; reserves rose $74.9 bn on a balance-of-payments basis. Current account · Q2 −$19.2 bn 2.0% of GDP Goods deficit $88.6 bn $89.0 bn a year ago Net services +$53.9 bn $50.9 bn a year ago Net FDI +$6.1 bn $2.5 bn a year ago Reserves (BoP) +$74.9 bn −$10.9 bn a year ago Apr–Sep 2026 −$25.4 bn… (FinLit Learn: Current account and balance of payments › At a glance · 24 Dec 2026, finlitventures.com/learn/economy/current-account#glance)",
+   "- A deficit near 2% of GDP has usually been financed without strain; what matters is whether stable FDI or volatile portfolio money pays for it. (FinLit Learn: Current account and balance of payments › How to read it · 24 Dec 2026, finlitventures.com/learn/economy/current-account#read)"
+  ]
+ },
+ "BND-01": {
+  "question": "What is India's 10-year government bond yield today?",
+  "lines": [
+   "- Where it stands, from FinLit's world market screen (finlitventures.com/world/markets); it describes the latest figures, not where they go next:",
+   "- FinLit's market screen holds no current India 10-year yield figure: No figure stored yet; the world-screen job reads it every few minutes; nothing is guessed (finlitventures.com/world/markets).",
+   "",
+   "From FinLit Learn:",
+   "- **What is the 10-year bond yield in India?** 7.34% on 4 Dec 2026 (FBIL par yield). Why did yields rise in 2026? The RBI raised the repo rate from 5.25% to 6.00% as inflation rose above 6%. Have bank deposit rates risen? The top of the range for deposits over one year rose to 6.80% from 6.60% a year earlier. (FinLit Learn: Interest rates and bond yields › Questions people ask › What is the 10-year bond yield in India? · 24 Dec 2026, finlitventures.com/learn/economy/interest-rates-and-bond-yields#faq)",
+   "- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. 10-year G-sec 7.34% 4 Dec · FBIL Repo rate 6.00% From 4 Dec 91-day T-bill 6.11% 4 Dec 364-day T-bill 6.75% 4 Dec Call money 5.69% Weighted average Next Fri 18 Dec RBI weekly supplement (FinLit Learn: Interest rates and bond yields › At a glance · 24 Dec 2026, finlitventures.com/learn/economy/interest-rates-and-bond-yields#glance)",
+   "- The cost of borrowing in India, from overnight money at 5.69% to 10-year government bonds at 7.34%, plus banks' loan and deposit rates. The RBI's weekly statistical supplement gives policy rates, money-market rates, Treasury bill yields and the 10-year par yield that FBIL computes. Banks' lending ( MCLR) and deposit rates come as ranges across the largest banks. (FinLit Learn: Interest rates and bond yields › What it measures · 24 Dec 2026, finlitventures.com/learn/economy/interest-rates-and-bond-yields#what)"
+  ]
+ }
+}

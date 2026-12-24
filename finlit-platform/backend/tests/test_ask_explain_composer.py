@@ -3,6 +3,9 @@ shape (B3's answershape house format): the direct answer first (a held line, ver
 and "3. What to watch", each from held lines or a reason line when nothing is held; follow-ups apart. Nothing is invented: every figure
 in a line the composer writes comes from a held line, with its sign; a line held is copied whole, cite and all; a reply whose lines say
 only what was not held is left as it is; and with ASK_EXPLAIN off (the default) the text is byte-identical to today."""
+import json
+from pathlib import Path
+
 import pytest
 
 from finlit.ask import explain, ladder
@@ -279,3 +282,19 @@ def test_j_a_glance_strip_run_together_is_left_off_at_the_sentence():
     assert got.startswith("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. (FinLit Learn:")
     assert "G-sec" not in got and "·" not in got.split("(FinLit Learn")[0]
     assert explain.strip_glance(GLANCE.replace("#glance", "#hist")) == GLANCE.replace("#glance", "#hist")     # only a glance piece
+
+
+REAL = json.load(open(Path(__file__).parent / "fixtures" / "ask_explain" / "real_glance.json", encoding="utf-8"))
+
+
+def test_k_the_real_glance_lines_xim_03_and_bnd_01(on):
+    # the 623-bank lines themselves: the rule is judged on the glance piece as shown (strip and cut tail left off), a one-"·" strip counts,
+    # and a header whose only point was left out does not stand over the next block
+    xim = explain.compose(REAL["XIM-03"]["question"], REAL["XIM-03"]["lines"])
+    assert not any("At a glance" in x for x in xim["lines"]) and xim["parts"]["context"] == []
+    bnd = explain.compose(REAL["BND-01"]["question"], REAL["BND-01"]["lines"])
+    text = "\n".join(bnd["lines"])
+    assert "Where it stands, from FinLit's world market screen" not in text and "holds no current" not in text
+    assert "G-sec 7.34% 4 Dec ·" not in text
+    assert ("- The 10-year government bond yielded 7.34% on 4 Dec 2026, up from 6.55% a year earlier, as the repo rate rose to 6.00%. "
+            "(FinLit Learn: Interest rates and bond yields › At a glance") in text
