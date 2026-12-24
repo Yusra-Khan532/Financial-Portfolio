@@ -192,6 +192,14 @@ def _names(text: str) -> set:
     return {m.group(0).lower() for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b[A-Z][\w&.'-]*(?:\s+(?:[A-Z][\w&.'-]*|\d{1,4}\b))+", text or "")}
 
 
+def _one_word_names(question: str) -> set:
+    """The question's names of one word ("the Nifty", "the Sensex"), lower-case: a capitalised word, not a sentence's first, that is not part
+    of a longer name run (a whole run like "Atlanta Fed GDPNow" is judged whole in _names, so "Atlanta" alone never matches)."""
+    runs = " ".join(_names(question))
+    return {m.group(0).lower() for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b[A-Z][\w&'-]{2,}", question or "")
+            if m.group(0).lower() not in _STOP and m.group(0).lower() not in runs.split()}
+
+
 def off_subject(line: str, question: str, lead_doc: str) -> bool:
     """A Learn piece from another document than the answer's that shares nothing with the question: no topic word (its document's or its
     own) and no whole name ("Atlanta Electricals" is not "Atlanta Fed GDPNow"). Lines read for the question by name (a company card, a
@@ -205,23 +213,33 @@ def off_subject(line: str, question: str, lead_doc: str) -> bool:
     cite = _CITE_HEAD.search(line)
     body = line[2:cite.start()] if cite else line[2:]
     q = _topic_words(question)
-    return not ((_topic_words(doc) | _topic_words(body)) & q) and not (_names(body) & _names(question))
+    body_words = {w.lower() for w in re.findall(r"\b[A-Z][\w&'-]{2,}", body)}
+    return (not ((_topic_words(doc) | _topic_words(body)) & q) and not (_names(body) & _names(question))
+            and not (_one_word_names(question) & body_words))
 
 
 def trim_cut(line: str) -> str:
-    """A piece cut at "…" by the word limit, ended at its last full sentence instead, its cite kept; unchanged when it holds no full sentence
-    before the cut. Removes words only, never adds one. Pure: tested."""
+    """A piece cut at "…" by the word limit, ended at its last full sentence or clause ("; ", ", but ", ", while ") instead, its cite kept.
+    Unchanged when nothing comes before the cut but the FAQ's own question, or when the ended piece would hold no figure while the cut tail
+    held one: a trim never costs the answer its figures. Removes words only (a clause ends with a full stop). Pure: tested."""
     cite = _CITE_HEAD.search(line or "")
     body = line[:cite.start()].rstrip() if cite else (line or "").rstrip()
     if not body.endswith("…"):
         return line
     head = body[:-1]
-    stops = [m.end() for m in re.finditer(r"[.!?](?=\s)", head)]
+    stops = [(m.end(), m.end()) for m in re.finditer(r"[.!?](?=\s)", head)]
+    stops += [(m.start(), m.start() + 1) for m in re.finditer(r";\s|,\s(?:but|while|although|though)\s", head)]
     lead = re.match(r"^- \*\*[^*]+\*\*\s*", head)                # the FAQ's own question is never the only sentence kept
-    stops = [i for i in stops if not lead or i > lead.end()]
+    stops = sorted((cut, end) for cut, end in stops if not lead or cut > lead.end())
     if not stops:
         return line
-    return head[:stops[-1]] + (" " + cite.group(0).strip() if cite else "")
+    cut, end = stops[-1]
+    kept = head[:cut].rstrip()
+    if figures_in(head[cut:]) and not figures_in(kept[lead.end():] if lead else kept):
+        return line
+    if not kept.endswith((".", "!", "?")):
+        kept += "."
+    return kept + (" " + cite.group(0).strip() if cite else "")
 
 
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:

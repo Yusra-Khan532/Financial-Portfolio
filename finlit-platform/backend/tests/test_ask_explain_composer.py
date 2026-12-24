@@ -198,3 +198,37 @@ def test_d_a_cut_piece_ends_at_a_sentence(on):
     assert "…" not in lead and "after September and" not in lead
     assert lead.startswith("- **Is the US economy slowing?** The US figures point in different directions.")
     assert lead.endswith("(FinLit Learn: The US economy › Questions people ask › Is the US economy slowing? · 24 Dec 2026, finlitventures.com/learn/economy/us#faq)")
+
+
+# the 623-bank regression of 85d994d1b (pass 200 -> 196): a trim must never cost the answer its figures, and a one-word name in the
+# question ("the Nifty") is the subject as much as a whole one
+RUPEE = ("- **How has the rupee done against the dollar, euro and yuan over 10 years?** It weakened against all three. From 16 Dec 2016 to 18 Dec "
+         "2026 a dollar went from ₹67.82 to ₹92.31 (+36.1%), a euro from ₹70.91 to ₹98.71 (+39.2%) and a yuan from ₹9.75 to ₹13.77 (+41.3%); put "
+         "the other way, the rupee lost 26.5%, 28.2% and 29.2% of its value against them, about 3.1%, 3.4% and… (FinLit Learn: The rupee against "
+         "the dollar, euro and yuan over ten years › Questions people ask › How has the rupee done? · 24 Dec 2026, finlitventures.com/learn/economy/rupee#faq)")
+
+
+def test_e_a_trim_ends_at_the_last_clause_and_keeps_the_figures():
+    got = explain.trim_cut(RUPEE)
+    assert "…" not in got and "put the other way" not in got
+    assert "a yuan from ₹9.75 to ₹13.77 (+41.3%). (FinLit Learn: The rupee against" in got
+
+
+def test_f_no_trim_when_the_kept_sentences_would_hold_no_figure():
+    line = ("- The reforms ask every company, since 31 Mar 2023, to disclose its plans; the request was updated on 28 Apr 2026. By November 2026, "
+            "94% of Prime Market companies (1,456) had disclosed (TSE,… (FinLit Learn: Japan › Questions people ask › Why? · 24 Dec 2026, "
+            "finlitventures.com/learn/economy/japan#faq)")
+    assert explain.trim_cut(line) == line
+
+
+NIFTY = ["- Nifty 50's price return to its close of 22,888.95 on 19 Oct 2026, worked from FinLit's daily index closes (finlitventures.com/indices):",
+         "- This year (from the 26,129.60 close of 2025-12-31): -12.40%.",
+         "", "From FinLit Learn:",
+         "- In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. (FinLit Learn: Missing the market's "
+         "best days › Questions people ask › What if I miss the 10 best days? · 24 Dec 2026, finlitventures.com/learn/economy/best-days#faq)"]
+
+
+def test_g_a_one_word_name_in_the_question_keeps_its_learn_lines(on):
+    got = explain.compose("How much has the Nifty returned this year, and over 3, 5 and 10 years?", NIFTY)
+    assert "the Nifty 50 rose 50.2%" in "\n".join(got["lines"])
+    assert explain.off_subject(NIFTY[-1], "Where is the Sensex today?", "") is True
