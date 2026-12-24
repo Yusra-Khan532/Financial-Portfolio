@@ -1,0 +1,126 @@
+{
+ "doc_id": "B95",
+ "path": "/learn/economy/valuation-methods",
+ "title": "Valuation methods: P/E, P/B, EV/EBITDA, PEG, DCF, WACC and a reverse DCF",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How the common valuation ratios and a discounted cash flow model are worked out, shown on Hindustan Unilever's own figures, with every rate stated as an assumption.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>closing price of 23 Dec 2026</b>; FY26 accounts</span><span>Next release <b>FinLit re-reads the price and the 10-year yield monthly</b></span><span>Source: FinLit company data; FBIL</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "P/E": "Share price divided by earnings per share.",
+  "EV/EBITDA": "Enterprise value (market value of the shares plus debt minus cash) divided by earnings before interest, tax, depreciation and amortisation.",
+  "DCF": "Discounted cash flow: a business valued as its expected future cash, each year's discounted back to today.",
+  "WACC": "Weighted average cost of capital: the costs of equity and of debt after tax, weighted by how much of each funds the business.",
+  "Free cash flow": "Cash from operations less capital expenditure."
+ },
+ "questions": [
+  "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
+  "How does a discounted cash flow model work, step by step?",
+  "What is WACC, and how do you estimate the cost of equity with CAPM?",
+  "Why is free cash flow more important than accounting profit for valuation?",
+  "What growth is built into the current share price (a reverse DCF)?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
+   "a": "P/E = share price ÷ earnings per share; P/B = share price ÷ book value per share; EV/EBITDA = enterprise value (market value of the shares + debt − cash) ÷ earnings before interest, tax, depreciation and amortisation; PEG = P/E ÷ the yearly growth of earnings per share, in percent",
+   "src": "From Valuation methods › Questions people ask · FinLit"
+  },
+  {
+   "q": "How does a discounted cash flow model work, step by step?",
+   "a": "A discounted cash flow (DCF) model values a business as the cash it is expected to generate, brought back to today's money. Step 1: start from free cash flow, cash from operations less capital expenditure; Hindustan Unilever's was ₹10,999 − ₹1,361 = ₹9,638 crore in FY26. Step 2: project it for a per",
+   "src": "From Valuation methods › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is WACC, and how do you estimate the cost of equity with CAPM?",
+   "a": "WACC (weighted average cost of capital) = E ÷ (D + E) × cost of equity + D ÷ (D + E) × cost of debt × (1 − tax rate), where E and D are the values of equity and debt. CAPM (the capital asset pricing model) estimates the cost of equity = risk-free rate + beta × equity risk premium",
+   "src": "From Valuation methods › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why is free cash flow more important than accounting profit for valuation?",
+   "a": "Profit counts revenue when it is earned and costs when they are incurred, including non-cash charges such as depreciation, and leaves out spending on new plant; free cash flow is the cash a business generated after that spending, the money that can pay dividends, repay debt or be reinvested. In one ",
+   "src": "From Valuation methods › Questions people ask · FinLit"
+  },
+  {
+   "q": "What growth is built into the current share price (a reverse DCF)?",
+   "a": "A reverse DCF starts from the price and solves for the growth that the price implies, given a discount rate and a long-run growth rate",
+   "src": "From Valuation methods › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "On its closing price of ₹2,189.00 on 23 Dec 2026 and FY26 accounts, Hindustan Unilever traded at 48.4 times earnings and 34.0 times EBITDA, and its free cash flow was ₹9,638 crore.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>P/E</small><b>48.4</b><span>FY26 EPS, price of 23 Dec 2026</span></div><div class=\"kd-tile\"><small>P/B</small><b>10.55</b><span>FY26 book value</span></div><div class=\"kd-tile\"><small>EV/EBITDA</small><b>34.0</b><span>FY26 EBITDA</span></div><div class=\"kd-tile\"><small>PEG</small><b>8.2</b><span>EPS growth 5.87% a year, FY21–FY26</span></div><div class=\"kd-tile\"><small>Free cash flow</small><b>₹9,638 Cr</b><span>FY26</span></div><div class=\"kd-tile\"><small>Cash conversion</small><b>101%</b><span>Free cash flow ÷ profit, FY22–FY26</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 41
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What each measure is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A valuation ratio compares a share's price with one figure from the accounts; a discounted cash flow model values the cash a business may generate, on stated assumptions.",
+   "body_html": "<p><span class=\"kd-term\">P/E</span><button type=\"button\" class=\"kd-i\" data-g=\"P/E\" aria-label=\"What is P/E?\">i</button> and <span class=\"kd-term\">EV/EBITDA</span><button type=\"button\" class=\"kd-i\" data-g=\"EV/EBITDA\" aria-label=\"What is EV/EBITDA?\">i</button> compare the price with earnings; a <span class=\"kd-term\">DCF</span><button type=\"button\" class=\"kd-i\" data-g=\"DCF\" aria-label=\"What is DCF?\">i</button> discounts <span class=\"kd-term\">Free cash flow</span><button type=\"button\" class=\"kd-i\" data-g=\"Free cash flow\" aria-label=\"What is Free cash flow?\">i</button> at the <span class=\"kd-term\">WACC</span><button type=\"button\" class=\"kd-i\" data-g=\"WACC\" aria-label=\"What is WACC?\">i</button>. The figures below are Hindustan Unilever's consolidated FY26 accounts in FinLit's data and its closing price of ₹2,189.00 on 23 Dec 2026 (continuing operations: FY26 profit also held ₹4,407 crore from a discontinued business, left out).</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>Formula</th><th>Hindustan Unilever</th></tr></thead><tbody><tr><td>P/E</td><td>Price ÷ earnings per share</td><td>48.4</td></tr><tr><td>P/B</td><td>Price ÷ book value per share</td><td>10.55</td></tr><tr><td>EV/EBITDA</td><td>(Market value + debt − cash) ÷ EBITDA</td><td>34.0</td></tr><tr><td>PEG</td><td>P/E ÷ yearly EPS growth (%)</td><td>8.2</td></tr><tr><td>Cost of equity (CAPM)</td><td>Risk-free rate + beta × equity risk premium</td><td>10.94% (assumed beta and premium)</td></tr><tr><td>Free cash flow</td><td>Cash from operations − capital expenditure</td><td>₹9,638 crore (FY26)</td></tr></tbody></table></div><p>Every rate in a worked line here (beta, the equity risk premium, growth, the discount rate) is an assumption for the illustration. FinLit states no fair value, target or value per share for any company.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 160
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on how valuations are worked out.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?</summary><div><p>P/E = share price ÷ earnings per share; P/B = share price ÷ book value per share; EV/EBITDA = enterprise value (market value of the shares + debt − cash) ÷ earnings before interest, tax, depreciation and amortisation; PEG = P/E ÷ the yearly growth of earnings per share, in percent. Worked on Hindustan Unilever's consolidated FY26 accounts in FinLit's data and its closing price of ₹2,189.00 on 23 Dec 2026 (continuing operations: FY26 profit also held ₹4,407 crore from a discontinued business, left out): earnings of ₹45.25 a share give a P/E of 48.4; book value of ₹207.44 a share gives a P/B of 10.55; an enterprise value of ₹5,11,744 crore (no borrowings, ₹2,583 crore of cash) over EBITDA of ₹15,054 crore gives 34.0; earnings per share grew 5.87% a year from FY21 to FY26, so the PEG is 8.2. P/E is read where profits are steady and positive; P/B where book value tracks the assets, as at banks and lenders; EV/EBITDA where companies carry different amounts of debt, since it counts debt and cash; PEG where growth rates differ. Each is read against the same company's history or its peers on the same basis, not alone.</p></div></details><details class=\"kd-dd\"><summary>How does a discounted cash flow model work, step by step?</summary><div><p>A discounted cash flow (DCF) model values a business as the cash it is expected to generate, brought back to today's money. Step 1: start from free cash flow, cash from operations less capital expenditure; Hindustan Unilever's was ₹10,999 − ₹1,361 = ₹9,638 crore in FY26. Step 2: project it for a period, often 10 years, on stated growth assumptions. Step 3: add a terminal value for the years after, usually the last year's cash × (1 + g) ÷ (r − g), with a long-run growth g below the discount rate r. Step 4: discount each year's cash at r, the weighted average cost of capital: as an illustration, one year's ₹9,638 crore grown an assumed 8% is ₹10,409 crore, worth ₹9,383 crore today at an assumed 10.94%. Step 5: the sum is the enterprise value; less debt and plus cash it gives the value of the shares, and ÷ the number of shares, a value per share. Every step rests on assumptions, and a small change in r or g moves the result a lot. The risk-free part of r is usually the 10-year government bond yield, which FBIL (fbil.org.in) publishes each day. FinLit shows the method and states no value per share for any company.</p></div></details><details class=\"kd-dd\"><summary>What is WACC, and how do you estimate the cost of equity with CAPM?</summary><div><p>WACC (weighted average cost of capital) = E ÷ (D + E) × cost of equity + D ÷ (D + E) × cost of debt × (1 − tax rate), where E and D are the values of equity and debt. CAPM (the capital asset pricing model) estimates the cost of equity = risk-free rate + beta × equity risk premium. As an illustration: with the 10-year G-sec par yield of 7.34% (FBIL, 4 Dec 2026) as the risk-free rate, an assumed beta of 0.6 and an assumed equity risk premium of 6%, the cost of equity = 7.34% + 0.6 × 6% = 10.94%. Hindustan Unilever had no borrowings on 31 Mar 2026, so on these assumptions its WACC equals its cost of equity, 10.94%. For a company funded 80% by equity and 20% by debt at an assumed 9% before tax, at a 25.17% tax rate: WACC = 0.8 × 10.94% + 0.2 × 9% × (1 − 0.2517) = 10.10%. Beta measures how much a share has moved with the market; the premium is an assumption about the extra return equity investors require. Both are estimates that differ from one analyst to the next, not published facts.</p></div></details><details class=\"kd-dd\"><summary>Why is free cash flow more important than accounting profit for valuation?</summary><div><p>Profit counts revenue when it is earned and costs when they are incurred, including non-cash charges such as depreciation, and leaves out spending on new plant; free cash flow is the cash a business generated after that spending, the money that can pay dividends, repay debt or be reinvested. In one year the two can differ widely: Hindustan Unilever's free cash flow was ₹13,992 crore in FY24 against profit from continuing operations of ₹10,277 crore, and ₹9,638 crore in FY26 against ₹10,633 crore. Over FY22 to FY26 its free cash flow added up to ₹50,881 crore and its profit to ₹50,558 crore, a cash conversion of 101%, and it paid ₹48,013 crore in dividends. A company whose profit runs ahead of its cash for years, through rising receivables and inventories or heavy capital spending, has less to pay out than its profit shows; that is why a DCF discounts cash, not profit.</p></div></details><details class=\"kd-dd\"><summary>What growth is built into the current share price (a reverse DCF)?</summary><div><p>A reverse DCF starts from the price and solves for the growth that the price implies, given a discount rate and a long-run growth rate. As an illustration on Hindustan Unilever's closing price of ₹2,189.00 on 23 Dec 2026: its shares were worth ₹5,14,327 crore and its enterprise value ₹5,11,744 crore. Starting from FY26 free cash flow of ₹9,638 crore, with an assumed 10.94% discount rate and 5% growth after year 10, the price implies free cash flow growth of about 19.6% a year for 10 years. At a 10% discount rate the implied growth is 17.0%, at 12% it is 22.4%: the answer moves with the assumptions. Its free cash flow grew 5.4% a year from FY22 to FY26. This is arithmetic on the price, not a forecast, and FinLit states no view on what growth will come.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 960
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "FinLit's company data for Hindustan Unilever, read 24 Dec 2026, and FBIL's 10-year G-sec par yield of 4 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: Hindustan Unilever (NSE HINDUNILVR), consolidated statements FY21 to FY26 (profit and loss, balance sheet, cash flow), from FinLit's company data generated 23 Dec 2026; the closing price of 23 Dec 2026 from FinLit's quote; read 24 Dec 2026</li><li>FBIL: 10-year G-sec par yield, 7.34% on 4 Dec 2026 (fbil.org.in), as FinLit's Learn doc on interest rates reads it</li><li>FinLit: the ratios, the DCF and reverse-DCF arithmetic, on the figures above and labelled assumptions, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 77
+  }
+ ]
+}
