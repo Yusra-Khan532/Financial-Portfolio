@@ -259,6 +259,16 @@ def test_a_rule_dated_only_by_its_consolidated_text_never_reads_as_a_start_date(
 
 
 
+def test_a_call_phrase_in_a_rules_table_fails_the_audit_as_it_fails_the_publish():
+    """KC-3 (24 Dec 2026): "Promoters must hold at least 20%" sat in the rules table, which the page builds from `rules`; the publish check
+    held it while the audit, reading only the stored sections, passed it."""
+    d = good()
+    d["rules"][0]["rule"] = "Promoters must hold at least 20% of the post-issue capital."
+    assert errors_with(d, "advice")
+    d["rules"][0]["rule"] = "The minimum promoters' contribution is 20% of the post-issue capital."
+    assert not errors_with(d, "advice")
+
+
 def test_a_source_or_link_on_a_closed_site_fails():
     """NSE, BSE, CRISIL and NITI Aayog refuse automated clients (finlit-platform/CLAUDE.md): no document rests on them (24 Dec 2026)."""
     for url in ("https://nsearchives.nseindia.com/content/circulars/FA1.pdf", "https://www.nseindia.com/static/x", "https://www.bseindia.com/a",
