@@ -188,6 +188,27 @@ def amount_for(units: float, per_unit: float) -> float:
     return units * per_unit
 
 
+def slab_charge(amount: float, slabs: Sequence[Sequence[object]]) -> Dict[str, float]:
+    """A charge by slabs: slabs [[size, rate], ..., [None, rate]] in order, each `size` the width of that slab (the last, None, takes the rest);
+    the charge is Σ (the part of amount in each slab × its rate), and `rate` the blended rate, charge ÷ amount. For a cap by scheme size
+    (MF Regulations, Reg 52(6) / 66(7) tables), graded tax slabs or graded loads; a document names the table it uses (KC-2, 24 Dec 2026)."""
+    left, charge = float(amount), 0.0
+    for size, rate in slabs:
+        part = left if size is None else min(left, float(size))
+        charge += part * float(rate)
+        left -= part
+        if left <= 0:
+            break
+    if left > 1e-9:
+        raise ValueError("the slabs end before the amount does: give the last slab a size of None")
+    return {"charge": charge, "rate": charge / amount if amount else 0.0}
+
+
+def total(values: Sequence[float]) -> float:
+    """The sum of a list: a scheme's options added up (units × NAV for each), the parts of a total (KC-2, 24 Dec 2026)."""
+    return float(sum(values))
+
+
 def less(amount: float, minus: float) -> float:
     """`amount` less `minus`: a gain after a loss set off against it, a price less its cost. Used instead of nav(units=1) for a difference."""
     return amount - minus
@@ -374,7 +395,7 @@ def turnover(purchases: float, sales: float, avg_assets: float) -> float:
 FUNCS: Dict[str, Callable[..., object]] = {f.__name__: f for f in (
     lumpsum_fv, monthly_rate, sip_fv, step_up_sip_fv, invested, cagr, absolute_return, xirr, sip_xirr, units_bought, rupee_cost_average,
     expense_drag, nav, real_return, listing_gain, subscription_times, lots_for, allotment_chance, dilution, market_cap, pe, period_rate, ratio,
-    after_charge, charge_at, less, amount_for, swp_path, fifo_gain, swp_level, mean, stdev, annualised, period_returns, max_drawdown, beta_alpha_r2,
+    after_charge, charge_at, less, amount_for, slab_charge, total, swp_path, fifo_gain, swp_level, mean, stdev, annualised, period_returns, max_drawdown, beta_alpha_r2,
     tracking, information_ratio, sharpe, sortino, capture, rolling_cagr, overlap, hhi, top_n, turnover)}
 
 
