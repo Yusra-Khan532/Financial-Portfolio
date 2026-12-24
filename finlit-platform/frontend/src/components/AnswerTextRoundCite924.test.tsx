@@ -36,3 +36,37 @@ describe("FinLit's round-bracket sources as chips", () => {
     expect([...container.querySelectorAll(".aif-a-cite")].map((x) => x.textContent?.trim())).toEqual(["results filing, 16 Oct 2026"]);
   });
 });
+
+// CodeQL (js/xss-through-dom, AnswerText.tsx:108; the coordinator, 24 Dec 2026): the chip's link was "/" + whatever followed the domain, so
+// "finlitventures.com//evil.example/x" became "//evil.example/x", a link to another site, and answer text can carry such a string. A chip now
+// links only to a same-origin FinLit Learn or Glossary page; anything else is left as the plain text it was.
+describe("the chip links only to FinLit's own Learn and Glossary pages", () => {
+  const off = [
+    "finlitventures.com//evil.example/x",                 // the double slash: another site
+    "finlitventures.com/\\evil.example/x",                // a backslash: browsers read it as a slash
+    "finlitventures.com/%2F%2Fevil.example/x",            // an encoded double slash
+    "finlitventures.com/%5Cevil.example/x",               // an encoded backslash
+    "finlitventures.com/learn//evil.example/x",           // a double slash further in
+    "finlitventures.com/learn/\\\\evil.example",          // a backslash further in
+    "finlitventures.com/learn/a\u0000b",                  // a control character
+    "finlitventures.com/stocks/TCS",                      // a FinLit page the round sources never cite
+    "finlitventures.com/javascript:alert(1)",
+  ];
+  it.each(off)("refuses %s", (address) => {
+    expect(roundCite("FinLit Learn", "Some doc · 24 Dec 2026", address).href).toBeNull();
+  });
+
+  it("keeps the normal Learn and Glossary sources, with their anchors", () => {
+    expect(roundCite("FinLit Learn", "Banks · 24 Dec 2026", "www.finlitventures.com/learn/sectors/financial-services/banks?view=full#cos").href)
+      .toBe("/learn/sectors/financial-services/banks?view=full#cos");
+    expect(roundCite("FinLit Glossary", "CASA ratio", "finlitventures.com/glossary#casa-ratio").href).toBe("/glossary#casa-ratio");
+    expect(roundCite("FinLit Glossary", "CASA ratio", "finlitventures.com/glossary/casa-ratio").href).toBe("/glossary/casa-ratio");
+  });
+
+  it("draws no link for a refused address: the source stays the plain text it was", () => {
+    const bad = "Yields rose. (FinLit Learn: Rates · 24 Dec 2026, finlitventures.com//evil.example/x)";
+    const { container } = render(<AnswerText text={bad} />);
+    expect(container.querySelectorAll("a").length).toBe(0);
+    expect(container.textContent).toContain("finlitventures.com//evil.example/x");
+  });
+});

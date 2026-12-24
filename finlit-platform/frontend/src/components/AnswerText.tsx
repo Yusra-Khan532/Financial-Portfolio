@@ -90,8 +90,21 @@ type Bold = { mode: BoldMode; figs: number; start: boolean };
  *  finlitventures.com/glossary#…)", about 190 characters drawn as body text. It is drawn as the muted source chip "FinLit Learn · <doc> · <date>"
  *  (or "FinLit Glossary · <term>") that opens the page; the text itself is unchanged, so the graders and the sources read it as before. */
 const ROUND = /\s*\((FinLit (?:Learn|Glossary)): ((?:[^()\n]|\([^()\n]{0,40}\)){1,260}?), ((?:www\.)?finlitventures\.com\/[^\s()]{0,300})\)/g;
-export function roundCite(kind: string, middle: string, address: string): { label: string; href: string } {
-  const href = "/" + address.replace(/^(?:www\.)?finlitventures\.com\//, "");
+/** The chip's link (CodeQL js/xss-through-dom; the coordinator, 24 Dec 2026): only a same-origin FinLit Learn or Glossary page. The path after the
+ *  domain must start with "learn/" or "glossary", and holds no backslash, no control character, no "//" and no encoded slash or backslash; it is
+ *  parsed as a URL on FinLit's own origin and checked again after parsing. Anything else gives null: the source stays plain text, never a link. */
+const ROUND_ORIGIN = "https://finlitventures.com";
+const ROUND_PAGE = /^\/(?:learn(?:\/|$)|glossary(?:\/|$))/;
+export function roundHref(address: string): string | null {
+  const rest = address.replace(/^(?:www\.)?finlitventures\.com\//, "");
+  if (!/^(?:learn\/|glossary(?:$|[/#?]))/.test(rest) || /[\\\u0000-\u001f\u007f]|\/\/|%2f|%5c/i.test(rest)) return null;
+  let url: URL;
+  try { url = new URL(`/${rest}`, ROUND_ORIGIN); } catch { return null; }
+  if (url.origin !== ROUND_ORIGIN || !ROUND_PAGE.test(url.pathname) || url.pathname.includes("//")) return null;
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+export function roundCite(kind: string, middle: string, address: string): { label: string; href: string | null } {
+  const href = roundHref(address);
   if (kind === "FinLit Glossary") return { label: `FinLit Glossary · ${middle.trim()}`, href };
   const dot = middle.lastIndexOf(" · "), date = dot >= 0 ? middle.slice(dot + 3).trim() : "";
   const doc = (dot >= 0 ? middle.slice(0, dot) : middle).split(/\s+(?:›|>)\s+/)[0].trim();
@@ -104,6 +117,7 @@ function inline(text: string, key: string, mode: BoldMode = "plain"): ReactNode[
     let last = 0, r = 0;
     for (const m of text.matchAll(ROUND)) {
       const at = m.index ?? 0, c = roundCite(m[1], m[2], m[3]);
+      if (!c.href) continue;                                   // not FinLit's own Learn or Glossary page: left as the plain text it was
       parts.push(...inlinePlain(text.slice(last, at), `${key}r${r}`, mode));
       parts.push(<a key={`${key}rc${r}`} className="aif-a-cite aif-a-link" href={c.href} title={c.label}>{c.label}</a>);
       last = at + m[0].length; r++;
