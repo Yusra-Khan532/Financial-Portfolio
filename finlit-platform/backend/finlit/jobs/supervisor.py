@@ -110,6 +110,7 @@ IDLE_YIELD_S = 600
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
 # run. A deploy's drain still stops it (it is resumable and continues after the move).
 NO_PROMISE_DUE_H = 48.0
+MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what members see change through the market day; see Supervisor._member_live
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
 # take the run-alone turn itself and gives way to a late job, as before; it keeps its starved place, so it takes the next turn once that job has run.
@@ -656,9 +657,6 @@ class Supervisor:
         steps aside the same way for a job that must run alone and is not such a job itself, only when it is all that job still waits for among the
         long jobs (light jobs are short). It continues once the job that runs alone has started."""
         alone = self.jobs.get(plan.alone) if plan.alone and plan.alone in plan.blocked and plan.alone not in self.running else None
-        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if alone is not None and not yields_to_move(alone) and any(self._keeps_slice(r, plan, now) for r in live):
-            alone = None      # 24 Dec 2026 (MEM): the claimant waits for the running slice; only a late job waiting for memory goes first
         if alone is None or yields_to_move(alone):
             late = self._late_memory_wait(plan, now)      # the same for a late job with a promise that waits for memory (see _blocker)
             if late is None:
@@ -666,18 +664,40 @@ class Supervisor:
             plan.yield_for = late
         else:
             plan.yield_for = alone.name
+            # 24 Dec 2026 (the frozen prices): when the run-alone claimant is not members' live work but a late job waiting for memory is
+            # (listing past its market hour), that job is what a running no-promise job steps aside for
+            if market_open(now) and not self._member_live(alone.name, plan, now):
+                late = self._late_memory_wait(plan, now)
+                if late is not None and self._member_live(late, plan, now):
+                    plan.yield_for = late
+        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        # 24 Dec 2026 (for #899, MEM with the coordinator at 07:55 UTC: finedge-export 71 hours without completing, stopped 17 s into each start
+        # "for lab-rsi"): an overdue no-promise job, or a due_by job behind its pace line, no longer steps aside in market hours for any job that
+        # runs alone, only for members' live work (_member_live). Off market hours it keeps the earlier rule (it never steps aside while overdue).
+        # An idle one still steps aside.
+        member_live = self._member_live(plan.yield_for, plan, now)
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
-                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
-                                        and r.job.name not in plan.idle) for r in live):
+                               and not (self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
             return []
         return live
 
-    def _keeps_slice(self, r: Running, plan: Plan, now: datetime) -> bool:
-        """24 Dec 2026 (MEM, for the frozen prices): in market hours a running job with a date to finish by (finedge-export), overdue or behind
-        its pace line, is not stopped for a run-alone claimant; the claimant waits for its slice (max_runtime_min). Pure: tested."""
-        if not market_open(now) or not r.job.due_by:
+    def _keeps_slice(self, r: Running, plan: Plan, now: datetime, member_live: bool) -> bool:
+        """A running no-promise job that is overdue (no_promise_overdue), or a due_by job behind its pace line (plan.behind), keeps its slice:
+        off market hours always (the earlier rule), in market hours unless what it would step aside for is members' live work. Pure: tested."""
+        overdue = self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) is not None or bool(r.job.due_by and r.job.name in plan.behind)
+        return overdue and (not market_open(now) or not member_live)
+
+    def _member_live(self, name: Optional[str], plan: Plan, now: datetime) -> bool:
+        """True when the job a no-promise job would step aside for is members' live work in market hours: quotes or scores-live
+        (MEMBER_LIVE_JOBS), a job owning a market-hours dataset (market_live: listing), a live-price job past its interval (market_stale_min), or
+        a job past a market-facing promise (_market_facing). lab-rsi's 15-minute heatmap and the other run-alone jobs are not: they wait for an
+        overdue job's slice and run right after it. (MEM's rule, branch claude/export-no-yield.)"""
+        job = self.jobs.get(name) if name else None
+        if job is None:
             return False
-        return r.job.name in plan.behind or self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) is not None
+        if name in MEMBER_LIVE_JOBS or market_live(job) or self.market_stale_min(job, plan.states.get(name), now) is not None:
+            return True
+        return name in plan.late_due and self._market_facing(job)
 
     async def _idle_running(self, now: datetime) -> List[str]:
         """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than

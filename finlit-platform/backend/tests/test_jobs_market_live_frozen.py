@@ -138,3 +138,20 @@ async def test_a_running_export_keeps_its_slice_against_a_run_alone_claimant_but
     plan.behind = ["finedge-export"]
     assert plan.blocked["listing"].startswith("waiting for memory")
     assert [r.job.name for r in sup._alone_yields(plan, LIVE)] == ["finedge-export"] and plan.yield_for == "listing"
+
+
+async def test_off_market_an_overdue_export_keeps_its_slice_against_a_run_alone_claimant():
+    """The coordinator's second point (MEM): the export's tier snapshot is saved only when complete, so a stop during it redoes it. Off market
+    hours an overdue due_by job keeps its slice against any run-alone claimant (the earlier rule, now pinned): it is never cut mid-snapshot."""
+    night = ist(2026, 12, 24, 23, 0)
+    big = light("results-alone", 6, weight_mb=500, interval_min=30, catchup=False)
+    sup, clock = make([big, export()], now=night, free=35)
+    _seen_idle(sup, night)
+    await sup.state.save(JobState(job="results-alone", first_seen_at=night - timedelta(days=30), last_success_at=night - timedelta(hours=1)))
+    await sup.state.save(JobState(job="finedge-export", first_seen_at=night - timedelta(days=30), last_success_at=night - timedelta(days=3)))
+    from finlit.jobs.supervisor import Running
+    job = sup.jobs["finedge-export"]
+    sup.running["finedge-export"] = Running(job=job, run_id=1, handle=sup.runner.start(job), started=night - timedelta(minutes=10), attempt=1)
+    plan = await sup.plan()
+    assert plan.alone == "results-alone"
+    assert sup._alone_yields(plan, night) == []
