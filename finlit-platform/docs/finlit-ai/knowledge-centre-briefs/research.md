@@ -77,3 +77,12 @@ Reply with: counts (sources, facts, rules, announced changes, cases, gaps, pages
   memorandum, for the board meeting of <date>"`, with `published` the meeting date, and `section` names what ties it.
 - The board's **decision** is cited to the press release (or the circular or regulation that followed), never to the memorandum, which only
   shows what was proposed. A memorandum that cannot be tied this way is not used: take the fact from a dated SEBI document or leave it out.
+
+## Cite the rule in force, not the circular it replaced (24 Dec 2026)
+- SEBI's Master Circular for Mutual Funds of 20 March 2026 (in force from 1 April 2026) amended and rescinded the categorisation circular
+  of 26 February 2026: cite scheme categories from the master circular (paras 3.7-3.10, Annexures 1A-1C). Under its Annexure 1B para 5 a
+  fund house may keep its children's and retirement (solution-oriented) funds if it does not launch the 20- and 30-year life cycle funds;
+  only one that discontinues them stops subscriptions and merges them. Any document on retirement or children's funds (K040, K185 and
+  others) uses this reading (found by lane KC-1).
+- `effective_basis` now has four values: "start" (the printed start date), "consolidated" (the date of the text carrying the rule),
+  "issue" (a circular in force "with immediate effect", dated by itself) and "count" (FinLit's count of a period the instrument sets).
