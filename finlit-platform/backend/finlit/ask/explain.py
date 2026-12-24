@@ -1,5 +1,5 @@
 """The owner's ask (24 Dec 2026): FinLit AI explains, not only states a figure. With no model, a data answer's lines are composed into the
-agreed shape (B3's answershape house format, the cards' and the written answers' one shape):
+agreed shape (B3's house format of the shape, the cards' and the written answers' one shape):
 
     <the direct answer: a held line, verbatim, its cite kept>
 

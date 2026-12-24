@@ -1354,7 +1354,7 @@ def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def shaped_check(fb: Dict[str, Any]) -> Dict[str, Any]:
-    """done.check's copy of the follow-ups, which the graders' explains check reads (answershape.followups_of). Pure: tested."""
+    """done.check's copy of the follow-ups, which the graders' explains check reads (the shape library's followups_of). Pure: tested."""
     return {"followups": list(fb["followups"])} if fb.get("followups") else {}
 
 
