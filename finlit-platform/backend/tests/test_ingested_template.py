@@ -93,11 +93,12 @@ async def test_the_template_equals_a_fresh_ingest_report_scores_universe_and_red
 
 
 @pg
-async def test_a_test_that_asks_for_ingested_gets_the_copy_with_its_redis_keys(ingested):  # noqa: F811
-    if not ti._ingest_template_mode():
-        pytest.skip("the old way runs here (TEST_INGEST_TEMPLATE=0 or verify mode)")
-    assert ingested.from_ingested_template is True
-    assert await _redis_kinds() == sorted((k, kind) for k, _ttl, _data, kind in ti._INGEST_TEMPLATE["redis"])
+async def test_a_test_that_asks_for_ingested_gets_the_copy_with_its_redis_keys_or_in_the_old_way_its_own_ingest(ingested):  # noqa: F811
+    if ti._ingest_template_mode():
+        assert ingested.from_ingested_template is True
+        assert await _redis_kinds() == sorted((k, kind) for k, _ttl, _data, kind in ti._INGEST_TEMPLATE["redis"])
+    else:                                                                    # TEST_INGEST_TEMPLATE=0 or verify mode: its own ingest
+        assert not getattr(ingested, "from_ingested_template", False)
     async with ingested.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM companies") > 5000
         assert await conn.fetchval("SELECT count(*) FROM snapshots WHERE symbol = 'RELIANCE'") > 0
@@ -105,8 +106,6 @@ async def test_a_test_that_asks_for_ingested_gets_the_copy_with_its_redis_keys(i
 
 @pg
 async def test_a_template_older_than_five_minutes_is_made_again(ingested, monkeypatch):  # noqa: F811
-    if not ti._ingest_template_mode():
-        pytest.skip("the old way runs here (TEST_INGEST_TEMPLATE=0 or verify mode)")
     assert ti.INGEST_TEMPLATE_MAX_AGE_S == 300
     made = []
     real = ti._build_ingested_template
@@ -115,6 +114,8 @@ async def test_a_template_older_than_five_minutes_is_made_again(ingested, monkey
         made.append(1)
         await real()
     monkeypatch.setattr(ti, "_build_ingested_template", counting)
+    await ti._clone_ingested_template()                                      # in the old way the first call makes it (no template yet)
+    made.clear()
     await ti._clone_ingested_template()
     assert made == []                                                        # a fresh template is copied as it is
     ti._INGEST_TEMPLATE["built"] -= ti.INGEST_TEMPLATE_MAX_AGE_S + 1
