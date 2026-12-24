@@ -618,9 +618,13 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
     if opener:          # behind ASK_EXPLAIN (OWN-AI, 24 Dec 2026): the nearest held fact first, then the gap in one short line (ask/nearest)
-        from .nearest import GAP, opener_leads
-        said = kept or gap or GAP          # the meaning leads only when it is the answer; otherwise the gap does, and the meaning follows
-        lines = ([opener, said] if opener_leads(question) else [said, opener]) + ["The nearest figures FinLit has are on these pages:"]
+        from .explain import HEADINGS
+        from .nearest import opener_leads
+        # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
+        # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
+        said = kept or gap or f"{HAVE_INTRO}{asked_about(question)}; nothing is guessed."
+        lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
+        lines += ["The nearest figures FinLit has are on these pages:"]
         lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
