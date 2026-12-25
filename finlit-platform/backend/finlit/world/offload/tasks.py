@@ -48,6 +48,8 @@ class OffloadTask:
     weekday_age: bool = False        # freshness counts Monday-to-Friday hours only (a task that runs on weekday nights only)
     when: str = "Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job"
     needs_store: bool = False        # the export also reads Redis (Part 14b: the Nifty 500 from the index store), so it is given store=
+    dispatch_from: Optional[Tuple[int, int]] = None   # (hour, minute) IST: dispatched only from this time of the NIGHT window (task #899: the
+                                                      # repository's quietest Actions hour), never in the hour or two before it
 
 
 # ------------------------------------------------------------------------------------------------ world betas: the export
@@ -540,7 +542,7 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
 # their own modules, so plain dict insertion would follow whichever module a process imported first (importing analog_tasks first runs this
 # file's imports below while analog_tasks is half-loaded, so own-writer lands before analog-stats). register() keeps one fixed order instead;
 # a task not in ORDER goes after these, in the order it was added.
-ORDER: Tuple[str, ...] = (betas.TASK, factors.TASK, "analog-stats", "own-writer", "deep-writer")
+ORDER: Tuple[str, ...] = (betas.TASK, factors.TASK, "analog-stats", "own-writer", "deep-writer", "news-sentiment")
 
 
 def register(task: OffloadTask) -> OffloadTask:
@@ -564,3 +566,7 @@ from . import writer_tasks as _ow  # noqa: E402,F401
 
 # Task #862 (FinLit AI plan A3-auto): the deep reports' prose (deep-writer), dispatched weekly by its own job (deep-auto, Saturday evening).
 from . import deep_writer_tasks as _dw  # noqa: E402,F401
+
+# Task #899 (the coordinator, 22 Dec 2026): news and filing sentiment (news-sentiment), dispatched by offload-dispatch from 00:30 IST; the
+# server's own news-sentiment job skips only while these results are inside its promise and at most one run's items wait (sentiment_tasks.server_job_plan).
+from . import sentiment_tasks as _ns  # noqa: E402,F401
