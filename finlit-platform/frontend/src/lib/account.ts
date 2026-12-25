@@ -73,6 +73,8 @@ export const adminHealth = () => apiGet<DataHealth>("/api/admin/data-health");
 /** Console > Storage (finlit/storage.py): the server disk, what fills it, the database by table, the backups and the daily growth. Bytes throughout. */
 export type StorageTable = { name: string; group: string; total: number; data: number; indexes: number; largeValues: number; live: number; dead: number; chunks?: number; compressedChunks?: number };
 export type StoragePart = { name: string; bytes: number | null; note?: string };
+export type RestoreTest = { at: string; ok: boolean | null; why: string; dump?: string; tables?: number; rows?: number; seconds?: number; mode?: string; largestTable?: string;
+  largestTableMb?: number; peakDiskMb?: number; peakMemoryMb?: number; errors?: string[]; differences?: number; differs?: { table: string; restored: number; live: number }[] };
 export type StorageReport = {
   at: string; alertPct: number;
   disk: { total: number; used: number; free: number } | null;
@@ -80,6 +82,8 @@ export type StorageReport = {
   database: { bytes: number | null; walBytes: number | null; walWhy?: string; why?: string; tables: StorageTable[]; tableCount: number; otherTables: number; otherTablesBytes: number;
     groups: { name: string; bytes: number; tables: number }[]; systemBytes: number; deadRows: number; hypertables: { name: string; chunks: number; compressed: number }[] };
   backups: { available: false; why: string } | { available: true; count: number; bytes: number; files: { name: string; bytes: number; at: string }[] };
+  /** Task #667: the monthly restore tests (newest first; ok null: not run that evening, `why` says what stopped it) and the last upload to another region. */
+  backupSafety?: { tests: RestoreTest[]; region: { ok: boolean; at: string; dump: string; bytes: number; region: string; sent?: number; why?: string } | null };
   folders: { name: string; path: string; bytes: number | null }[];
   history: { day: string; diskUsed: number | null; diskTotal: number | null; dbBytes: number | null; backupsBytes: number | null }[];
   growth: { known: false; why: string } | { known: true; fromDay: string; toDay: string; days: number; diskPerDay: number; dbPerDay: number | null; daysToAlert: number | null; daysToFull: number | null; steady?: boolean };
