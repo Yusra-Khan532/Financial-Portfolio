@@ -213,6 +213,7 @@ class Plan:
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
+    live: List[str] = field(default_factory=list)       # due live-price jobs whose prices are behind now: looked at first, may take the run-alone turn
     close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
     has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
@@ -457,8 +458,10 @@ class Supervisor:
             # 25 Dec 2026, from the live table: with #2573 live, quotes last ran at 09:31 IST and still waited at 10:55 ("-88 MB free, needs about 220
             # MB"). It was looked at first, but at 220 MB it is lighter than the most the container had free (338 MB), so it waited for that much to
             # be free at the moment, and at 10:19 score, starved, took the run-alone turn instead. In market hours a live-price job past its slower
-            # interval (quotes) takes the turn itself, unless another job already has it this tick. listing's rule in market hours stays #2573's
-            raised = raised or (plan.alone in (None, job.name) and self.market_stale_min(job, plan.states.get(job.name), now) is not None)
+            # interval (quotes) takes the turn itself, unless another job already has it this tick. So does listing past its market hour: at 12:38
+            # IST it had not run since 10:15 (190 MB, 220 the most free with nothing running, about 40 to 70 free between runs) while brsr, prism,
+            # world-entities, ai-never-dead-end and learn-facts ran or took the turn, one after another
+            raised = raised or (plan.alone in (None, job.name) and job.name in plan.live)
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
@@ -833,6 +836,9 @@ class Supervisor:
         plan.close_owed = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n in states
                            and close_owed_since(j, states[n], now) is not None]
         live |= set(plan.close_owed)
+        if market_open(now):                                          # and listing past its market hour (25 Dec 2026, see _blocker)
+            live |= {n for n in plan.late_due if market_live(self.jobs[n]) and self.jobs[n].sla.market_hours}
+        plan.live = sorted(live)
         # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
         # goes before the run-alone claim and the starved jobs, right after the live prices
         active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}

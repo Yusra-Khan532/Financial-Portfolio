@@ -165,3 +165,19 @@ async def test_after_the_close_listing_then_quotes_take_their_turns():
     assert set(plan.close_owed) == {"quotes", "listing"} and plan.alone == "listing"          # past its promise: first
     await sup.state.save(JobState(job="listing", first_seen_at=NOW - timedelta(days=30), last_attempt_at=NOW, last_success_at=NOW))
     assert (await sup.plan()).alone == "quotes"
+
+
+async def test_late_listing_in_market_hours_takes_the_turn_before_the_starved_job():
+    """25 Dec 2026, 12:38 IST: listing (last run 10:15) waited for 190 MB to be free at the moment while one job after another took the turn."""
+    sup = await _morning(5, 143)
+    plan = await sup.plan()
+    assert plan.late_due == ["listing", "score"] and "score" in plan.starved
+    assert plan.alone == "listing" and "listing needs the memory to itself" in plan.blocked["score"], plan.blocked
+
+
+async def test_when_both_prices_are_behind_only_one_takes_the_turn_and_no_other_job_does():
+    sup = await _morning(48, 143)
+    plan = await sup.plan()
+    assert plan.alone in ("quotes", "listing") and "needs the memory to itself" in plan.blocked["score"]
+    other = ({"quotes", "listing"} - {plan.alone}).pop()
+    assert plan.blocked[other].startswith("waiting for memory")
