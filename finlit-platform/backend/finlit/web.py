@@ -12,9 +12,12 @@ import json
 import logging
 import mimetypes
 import time
+import zlib
+from collections import OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
+from urllib.parse import quote
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
@@ -33,6 +36,13 @@ BUSY_PAUSE_S = 1.0
 # Task #664: how long the last good sitemap is kept, and when one that could not be built whole is tried again (sitemap_copy, sitemapdays.py)
 SITEMAP_LAST_S, SITEMAP_AGAIN_S = 7 * 86400, 600
 BUSY_RETRY_AFTER_S = 120
+GOOD_COPIES = 400           # task #917: public pages kept packed (3 to 12 KB each when measured, so a few MB a process at most) for the moments a lookup fails
+GOOD_COPY_S = 86400.0       # a copy older than a day is not served: every figure in it carries its own date, but it should not grow old
+
+
+def _one_line(p: str) -> str:
+    return p.replace("\r", " ").replace("\n", " ")[:200]
+
 
 SITE_HEADERS = {
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
@@ -197,8 +207,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if head == "ipo/year":                  # task #921: a year of IPOs, from the copy of the records the IPO pages read
             from . import ipoyears
             years = await ipoyears.held(app)
-            if years is None:
-                return None
+            if years is None:                   # the records could not be read (ipoapi has logged why): a failed lookup, not an empty year
+                raise LookupError("the IPO records are not at hand")
             return seo.render_ipo_year(base, value, years) if value in years else seo.not_found(base)
         if head == "ipo":
             from . import ipoapi
@@ -252,7 +262,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 resp = await siteproxy._client(app, site).get("/api/content", timeout=8.0)
                 posts = resp.json() if resp.status_code == 200 else None
                 if not isinstance(posts, list):
-                    return None                 # the site backend is unwell: the plain app, never a wrong 404
+                    raise LookupError("the site backend did not answer with its posts")      # a failed lookup, never a wrong 404
                 seo.remember("cms:list", posts)  # type: ignore[arg-type]
             post = next((x for x in posts if isinstance(x, dict) and x.get("slug") == value), None)  # type: ignore[union-attr]
             return seo.render_cms_post(base, value, post) if post else seo.not_found(base)
@@ -289,7 +299,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             got = await datastory.figures(request.app.state.store, story) if story else None
             if story is None:
                 return seo.not_found(base)
-            return seo.render_data_story(base, story, *got) if got else None    # no stored figures yet: the plain app, which says so
+            return seo.render_data_story(base, story, *got) if got else seo.render_story_waiting(base, story)    # no stored figures yet: its name, and that
         if seo.THEME_PAGE.match(p):     # a theme of Discover, from the board the page itself reads
             from .discovery.api import theme_pages
             pages, slug = await theme_pages(request.app), p.rsplit("/", 1)[1]
@@ -309,11 +319,33 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         from . import glossary_examples   # task #786: a ratio term's worked example on two listed companies' stored figures (None: no example)
         return seo.render_term(base, tid, await glossary_examples.for_term(request.app, tid) if tid in seo.TERMS else None) or seo.not_found(base)
 
+    good: "OrderedDict[str, tuple]" = OrderedDict()        # task #917: address -> (when, title, share picture's card, the public page's head and body, packed), newest last
+
+    def keep(key: str, r: seo.Rendered) -> None:
+        good[key] = (time.monotonic(), r.title, r.card, zlib.compress(json.dumps([r.head, r.body]).encode(), 1))
+        good.move_to_end(key)
+        while len(good) > GOOD_COPIES:
+            good.popitem(last=False)
+
+    def failed(request: Request, base: str, p: str, bot: Optional[str], why: str) -> Optional[seo.Rendered]:
+        """What a lookup that failed is answered with: the last good copy, else (for a crawler) "come back later". One log line either way."""
+        at, title, card, packed = good.get(f"{base}/{p}", (float("-inf"), "", None, b""))
+        if time.monotonic() - at < GOOD_COPY_S:
+            log.warning("seo lookup failed (%s) for %s; the last good copy is served, %d minutes old", why, _one_line(p), (time.monotonic() - at) // 60, exc_info=True)
+            head, body = json.loads(zlib.decompress(packed))
+            return seo.Rendered(200, head, body, "index", title, card=card)      # with its card: /share/<page>.png (task #919) is drawn from it
+        log.warning("seo lookup failed (%s) for %s; no copy is kept, %s", why, _one_line(p), "the crawler is asked to come back (503)" if bot else "the app draws the page", exc_info=True)
+        if bot:
+            request.state.seo_busy = True
+        return None
+
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
         """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served).
         Task #708: a crawler's lookup that ends with the database or Redis busy (store.TRANSIENT_DB_ERRORS: the pool's 5 s wait for a connection, a
         dropped connection) is tried once more after BUSY_PAUSE_S; when that fails too, request.state.seo_busy is set and page() asks the crawler to
-        come back (503). A visitor is never kept waiting for a second try: the plain shell draws the page itself."""
+        come back (503). A visitor is never kept waiting for a second try: the plain shell draws the page itself.
+        Task #917: any lookup that truly fails (an error, a time-out, a busy database) is answered from the last good copy when one is kept, and only
+        then with that 503. Data that is simply not there yet is no failure: the page answers 200 with its name and what is known."""
         base, p = base_of(request), seo.clean(path)
         known = seo.is_known(p)
         if known is False:
@@ -323,19 +355,20 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             tries = 2 if bot else 1
             for attempt in range(1, tries + 1):
                 try:
-                    return await lookup(request, base, p)
+                    found = await lookup(request, base, p)
+                    if found is None:               # task #917: nothing is loaded that could say whether it exists: no failure, no 404, and not for search
+                        return seo._held(base, p)
+                    if found.status == 200 and found.robots == "index":
+                        keep(f"{base}/{p}", found)
+                    return found
                 except TRANSIENT_DB_ERRORS:
                     if attempt < tries:
                         log.info("seo lookup busy for %s; trying once more", p)
                         await asyncio.sleep(BUSY_PAUSE_S)
                         continue
-                    log.warning("seo lookup failed for %s (busy)", p, exc_info=True)
-                    if bot:
-                        request.state.seo_busy = True
-                    return None
+                    return failed(request, base, p, bot, "busy")
                 except Exception:
-                    log.warning("seo lookup failed for %s", p, exc_info=True)
-                    return None
+                    return failed(request, base, p, bot, "error")
         if p in seo.PUBLIC:
             from . import seo_lists
             return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked
@@ -387,6 +420,17 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             from .discovery.api import theme_pages
             return tuple((s, seo._day(t["to"])) for s, t in (await theme_pages(request.app) or {}).items() if seo.theme_indexed(t))
 
+        async def read_houses():                  # task #921: the fund houses' pages, from the list those pages read
+            from . import fundhouses
+            return tuple(await fundhouses.held(request.app))
+
+        async def read_years():                   # task #921: the years of IPOs, the same way
+            from . import ipoyears
+            years = await ipoyears.held(request.app)
+            if years is None:
+                raise LookupError("the IPO records are not at hand")
+            return tuple(y for y in years if y)
+
         def kept_stories():
             from . import datastory
             return {x.slug: last[x.path] for x in datastory.STORIES if last.get(x.path)} if seo.DATA_STORIES in last else None
@@ -410,13 +454,15 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         journal = await part("journal", read_journal, lambda: tuple(sitemapdays.under(last, "news/journal/")))
         etfs = await part("etfs", read_etfs, lambda: tuple(sitemapdays.under(last, "etfs/")))
         ipos = await part("ipos", read_ipos, lambda: tuple((int(i), d) for i, d in sitemapdays.under(last, "ipo/") if i.isdigit()))
+        houses = await part("fund houses", read_houses, lambda: tuple(h for h, _ in sitemapdays.under(last, "funds/house/")))
+        years = await part("years of IPOs", read_years, lambda: tuple(y for y, _ in sitemapdays.under(last, "ipo/year/")))
         stories = await part("data stories", read_stories, kept_stories)
         learn = await part("learn", read_learn, kept_learn)
         themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
         from . import content_dates
         base = base_of(request)
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
-                                                                 ipos, stories, content_dates.dated(), themes))), missed
+                                                                 ipos, stories, content_dates.dated(), houses, years, themes))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
@@ -480,7 +526,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             task.add_done_callback(behind.discard)
             return last
         async with first_build:   # readers who come together wait for one build
-            return await whole(seo.SITEMAP_KEY) or await sitemap_new(request, await kept(seo.SITEMAP_FLAT_LAST_KEY), sitemapdays.WEB_TRY_S)
+            return await whole(seo.SITEMAP_KEY) or await sitemap_new(request, await kept(seo.SITEMAP_BEFORE_KEY), sitemapdays.WEB_TRY_S)
 
     behind: set = set()   # a running task is held here, or it could be collected before it ends
     first_build = asyncio.Lock()
@@ -500,7 +546,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
     async def page(request: Request, path: str) -> Response:
         """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
         lookup found the database busy twice, a 503 that asks it to come back, task #708)."""
-        r = await rendered(request, path)
+        one = seo.one_address(path)         # task #917: this page's one address, when it was asked for another way (/stocks/tcs/, //stocks//TCS)
+        r = await rendered(request, path if one is None else one)
+        if one is not None and r is not None and r.status == 200:       # one 301, with the query; a page that does not exist is a 404 here, not after a move
+            q = request.url.query
+            return RedirectResponse("/" + quote(one, safe="/&") + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
@@ -562,7 +612,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return JSONResponse({"status": "not_found"}, status_code=404, headers={"Cache-Control": "no-store"})
         if path.endswith(".map"):           # source maps are never served, even if a build leaves one behind: they carry the unminified code (task #79)
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
-        moved = seo.redirect_for(path, request.url.query)
+        moved = seo.redirect_for(seo.one_address(path) or path, request.url.query)      # task #917: /IPO/All/ too goes to its last address at once
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
             return RedirectResponse(moved, status_code=301, headers={"Cache-Control": f"public, max-age=86400, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
         if path.startswith("share/") and path.endswith(".png"):   # task #919

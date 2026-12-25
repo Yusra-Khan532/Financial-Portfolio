@@ -26,6 +26,7 @@ from .normalize.glossary import TERMS
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
+from .screener import trading
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -294,6 +295,33 @@ def redirect_for(path: str, query: str = "") -> Optional[str]:
 
 def clean(path: str) -> str:
     return "/".join(p for p in path.strip("/").split("/") if p)
+
+
+# Task #917 (second part): one address per page. The value under these is a symbol, written in capitals; under the next ones it is lower-case words or
+# a number. Any other address keeps its letters as they came (a filed name, a token, a story's id).
+SYMBOL_HEADS = ("stocks", "etfs", "prism", "timeline")
+LOWER_HEADS = ("glossary", "learn", "funds", "ipo", "sectors", "superinvestors", "blog", "legal", "companies", "news/journal", "research/data", "discover")
+NEVER_MOVED = ("api", "assets", "sitemaps", "internal", "mcp", ".well-known")
+
+
+def one_address(path: str) -> Optional[str]:
+    """The one way this page's address is written, when `path` writes it another way: no slash at the end, none doubled, pages in lower case and symbols
+    in capitals, all in one step. None when it is already so, and for an API route, a file or a name with a dot (never moved)."""
+    p = clean(path)
+    parts, low = p.split("/"), p.lower()
+    if parts[0].lower() in NEVER_MOVED or "." in parts[-1]:
+        return None
+    if low in PUBLIC or low in REDIRECTS or low in KEEP_QUERY or low in PRIVATE or low in PRIVATE_EXACT:
+        one = low
+    elif len(parts) == 2 and parts[0].lower() in SYMBOL_HEADS:
+        one = f"{parts[0].lower()}/{parts[1].upper()}"
+    elif low.startswith("superinvestors/name/"):
+        one = "superinvestors/name/" + p[len("superinvestors/name/"):]        # one filed name, as written
+    elif any(low.startswith(h + "/") for h in LOWER_HEADS):
+        one = low
+    else:
+        one = p
+    return one if one != path else None
 
 
 # Private at this exact address only: the pages under it are classified on their own. Task #591 (Global Desk Part 6): /world, the desk itself,
@@ -631,7 +659,7 @@ def letter_of(name: str) -> str:
 def bucket(rows: List[Tuple[str, str, Optional[str]]]) -> Dict[str, List[Tuple[str, str, Optional[str]]]]:
     out: Dict[str, List[Tuple[str, str, Optional[str]]]] = {k: [] for k in DIR_LETTERS}
     for sym, name, sector in rows:
-        if SYMBOL.match(sym):
+        if SYMBOL.match(sym) and not trading.is_entitlement(sym):       # task #917: a rights entitlement (NATCO-RE) is not a company
             out[letter_of(name)].append((sym, name, sector))
     for v in out.values():
         v.sort(key=lambda r: (r[1].lower(), r[0]))
@@ -1520,6 +1548,14 @@ def _story_table(head: Tuple[str, ...], rows: List[Tuple[str, ...]]) -> str:
             + "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
 
 
+def render_story_waiting(base: str, story: Any) -> Rendered:
+    """A data story whose figures have not been read yet (task #917): the page exists, so it answers 200 with its name, its question and that."""
+    title = f"{story.seo_title} | {BRAND}"
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + DATA_STORIES), (story.title, "/" + story.path)])]
+    paras = [story.dek, "The figures of this story have not been read yet. FinLit reads them once from its stored filings and dates them here."]
+    return Rendered(200, _head(base, story.path, title, story.description, True, ld, "article"), _body(story.title, paras, NAV[:5], story.path), "index", title)
+
+
 def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date) -> Rendered:
     """/research/data/<slug>: a monthly data story (finlit/datastory.py) with its own head, Article data (the author is the organisation), the
     answer-first figures, the sector and size tables, the method, the sources, the CSV and the disclaimer; the same words the page shows."""
@@ -2377,11 +2413,12 @@ def inject(index_html: str, r: Rendered) -> str:
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
-# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), so a
-# copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v4"
+# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), v5
+# since task #917 left out the rights entitlements and added the fund houses and the IPO years, v6 since the themes of
+# Discover joined (task #913), so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v6"
 SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
-SITEMAP_FLAT_LAST_KEY = "seo:sitemap:v3:last"   # the last good flat sitemap from before part 3: its rows stand in on the first start, until v4 has a last copy of its own
+SITEMAP_BEFORE_KEY = "seo:sitemap:v5:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:
@@ -2399,7 +2436,8 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
                  funds: Tuple[Tuple[int, Optional[date]], ...] = (), journal: Tuple[Tuple[str, Optional[date]], ...] = (),
                  learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
                  ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
-                 written: Optional[Dict[str, Optional[date]]] = None, themes: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
+                 written: Optional[Dict[str, Optional[date]]] = None, houses: Tuple[str, ...] = (),
+                 ipo_years: Tuple[str, ...] = (), themes: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
     """Every sitemap entry as (part, <url> element, lastmod), each address once.
     Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
     allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
@@ -2459,6 +2497,10 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
             add(f"etfs/{sym}", day, "weekly", "0.6")
     for ig_id, day in ipos:                           # task #662: each IPO record, dated by its listing (or bidding) day
         add(f"ipo/{ig_id}", day, "monthly", "0.5")
+    for slug in houses:                               # task #921: each fund house's page; when its list last changed is not recorded, so no date
+        add(f"funds/house/{slug}", None, "weekly", "0.6")
+    for year in ipo_years:                            # task #921: each year of IPOs, the same way
+        add(f"ipo/year/{year}", None, "weekly", "0.6")
     for code, day in funds:                           # #664: the fund's own dated facts (month-end net assets, expense ratio), not its daily NAV
         add(f"funds/{code}", day, "weekly", "0.5")
     for lt in letters:                                # #664: when a letter's list of companies last changed is not recorded, so no date
@@ -2467,7 +2509,7 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         if f"glossary/{tid}" not in REDIRECTS:
             add(f"glossary/{tid}", written.get(f"glossary/{tid}"), "yearly", "0.5")   # #664: the day the term's own text last changed
     for sym, changed in companies:                    # #664: the day its own figures last changed (seofacts), else its latest results day
-        if SYMBOL.match(sym):
+        if SYMBOL.match(sym) and not trading.is_entitlement(sym):       # task #917: a rights entitlement is not a company
             add(f"stocks/{sym}", changed, "weekly", "0.6")
     return rows
 
