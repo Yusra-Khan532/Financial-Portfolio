@@ -78,6 +78,8 @@ export function portCss(blocks, used) {
     // the plan table's columns: the pack fixes four plans here; the site keeps all six (founder, 25 Dec 2026), and golive.js writes the same columns for
     // the number of plans on each row itself
     root.walkRules((r) => { if (r.selector.includes('#compare .lq-r[style*="grid-template-columns"]')) { r.remove(); fixedColumns++; } });
+    // and so for the gap between the two groups of plans: the site's own rule places it for six (landing-overrides.css, .lq-gut)
+    root.walkRules((r) => { if (/#compare \.lp-cq-(wide|mid) \.lq-gut$/.test(r.selector)) { r.remove(); fixedColumns++; } });
     root.walkDecls((d) => {
       d.value = d.value.replace(/\s+/g, " ").trim().replace(CORE_FALLBACK, "var($1)");
       if (d.prop === "animation" && d.value === "6s linear infinite") {   // no name (other rules give it): the build's minifier would make "none" of it
@@ -117,7 +119,7 @@ export function portCss(blocks, used) {
   const moving = new Set();
   out.walkDecls(/^animation(-name)?$|^--/, (d) => { for (const [n] of d.value.matchAll(/l926-[\w-]+/g)) moving.add(n); });
   out.walkAtRules(/keyframes$/, (a) => { if (!moving.has(a.params)) a.remove(); });
-  if (fixedColumns !== 2) throw new Error(`expected 2 rules that fix the plan table's columns, found ${fixedColumns}`);
+  if (fixedColumns !== 4) throw new Error(`expected 4 rules that fix the plan table's columns and gap, found ${fixedColumns}`);
   const block = postcss.rule({ selector: HERE });
   for (const [k, v] of vars) block.append({ prop: k, value: v });
   // corners are set through --ui-r-mark on the element that has them; every element starts from the site's own value, so none passes it on to its children

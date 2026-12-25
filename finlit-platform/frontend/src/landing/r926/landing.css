@@ -2519,12 +2519,6 @@ from {
   margin-left: auto;
   margin-right: auto;
 }
-:where(html.lp926) #compare .lp-cq-wide .lq-gut {
-  left: max(85.7143% - 13.7143px, 75% + 78px) !important;
-}
-:where(html.lp926) #compare .lp-cq-mid .lq-gut {
-  left: max(83.871% - 13.4194px, 75% + 43px) !important;
-}
 html:where(.lp926):not(.fx-vp) .hh > #begin, html:where(.lp926):not(.fx-vp) .hh > #compare, html:where(.lp926):not(.fx-vp) .hh > .fx-prtop {
   display: none !important;
 }

@@ -119,6 +119,9 @@ describe("#926: it cannot reach another page", () => {
 });
 
 describe("#926: figures are the site's own, never the sample's", () => {
+  it("the phone header is drawn closer together below 346 px, so nothing moves sideways from 320 px", () => {
+    expect(read("src/landing/r926/views.css")).toMatch(/@media \(max-width: 345px\) \{\s*html\.lp926 body \.top\.flh\.is-phone > \.flh-bar \{ padding-inline: 4px; column-gap: 2px; \}/);
+  });
   it("every {{TOKEN}} has a value, and an unknown one is an error, not a blank", () => {
     expect(landingHtml(TOUR)).not.toMatch(/\{\{|undefined|NaN/);
     expect(withFigures(ARTICLES)).not.toMatch(/\{\{/);
@@ -132,6 +135,9 @@ describe("#926: figures are the site's own, never the sample's", () => {
     expect([MEASURED.documents, MEASURED.functions]).toEqual([11_800, 50]);
     const all = landingHtml(TOUR) + withFigures(ARTICLES);
     expect(all).not.toMatch(/8,500\+|60,000\+|44 (deterministic |data )?functions|19 of 45|\b45 tools/);   // the sample's out of date figures
+  });
+  it("the gap between the two groups of plans stays where the site puts it for six plans (the pack's own place is for four)", () => {
+    expect(read("src/landing/r926/landing.css")).not.toMatch(/\.lq-gut[^{]*\{[^}]*left:/);
   });
   it("the plans view keeps all six plans and has the card for firms (the founder, 25 Dec 2026)", () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1440 });

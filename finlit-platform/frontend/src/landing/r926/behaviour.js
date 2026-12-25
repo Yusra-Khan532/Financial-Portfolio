@@ -484,7 +484,9 @@ export function initLanding926({ articles, contactHtml, sendContact }) {
     /* ---------- on phones a chart's labels stay at 11.5px or more, however small the chart is drawn (views.css uses the size set here) ---------- */
     const charts = $$("#watch svg").filter((s) => s.getAttribute("viewBox") && $("text", s));
     const label = () => charts.forEach((s) => {
-      const k = s.getClientRects().length ? s.getScreenCTM?.()?.a : 0;   // how small it is drawn
+      // how small it is drawn: from its own size, not the one on the screen, as a card not yet in view has another; a card at rest is at 97%
+      const c = getComputedStyle(s), [, , w, h] = s.getAttribute("viewBox").split(/[\s,]+/).map(Number);
+      const k = s.getClientRects().length ? Math.min(parseFloat(c.width) / w, parseFloat(c.height) / h) * .97 : 0;
       if (k) change(() => s.style.setProperty("--ui-fs-l926-label", Math.max(11.5, 11.55 / k).toFixed(2) + "px"));
     });
     if (charts.length) {

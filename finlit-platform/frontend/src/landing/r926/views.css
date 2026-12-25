@@ -102,3 +102,8 @@ html.lp926 #problem .rc-mv:not([data-drawn]) { contain-intrinsic-height: 458px; 
 }
 /* The buttons that play a tool's video from the keyboard cannot be seen; their one-line names must not make the tool column wider than the pack's */
 html.lp926 .lp-ex-t > button.lp-vk { contain: inline-size; }
+/* 320 to 342 px: the site's phone header is 342 px wide at its smallest, so the page moved sideways. Closer together, it fits from 320 px. */
+@media (max-width: 345px) {
+  html.lp926 body .top.flh.is-phone > .flh-bar { padding-inline: 4px; column-gap: 2px; }
+  html.lp926 body .top.flh.is-phone :is(.flh-btn.flh-free, .flh-ai) { padding-inline: 6px; }
+}
