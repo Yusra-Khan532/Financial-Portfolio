@@ -68,6 +68,30 @@ def _ended(iso: Any) -> str:
         return ""
 
 
+def year_on_year(fin: Dict[str, Any]) -> Dict[str, Optional[float]]:
+    """The latest quarter's change on a year earlier, in %, for revenue and net profit, worked out only when both figures are positive (as
+    figure_lines does); None where it is not. Pure: tested."""
+    q = (((fin or {}).get("quarterly") or {}).get("pl")) or {}
+    per, ends, rows = q.get("periods") or [], q.get("periodEnds") or [], q.get("rows") or {}
+    latest = next((i for i in range(len(per) - 1, -1, -1) if _num((rows.get("revenue") or [None] * len(per))[i]) is not None
+                   or _num((rows.get("net_profit") or [None] * len(per))[i]) is not None), None)
+    out: Dict[str, Optional[float]] = {"revenue": None, "net_profit": None}
+    if latest is None or latest >= len(ends) or not ends[latest]:
+        return out
+    try:
+        e = date.fromisoformat(str(ends[latest])[:10])
+        ago = next((i for i, x in enumerate(ends) if x and (date.fromisoformat(str(x)[:10]).year, date.fromisoformat(str(x)[:10]).month) == (e.year - 1, e.month)), None)
+    except ValueError:
+        return out
+    for key in out:
+        vals = rows.get(key) or []
+        now = _num(vals[latest]) if latest < len(vals) else None
+        then = _num(vals[ago]) if ago is not None and ago < len(vals) else None
+        if now is not None and then is not None and now > 0 and then > 0:
+            out[key] = (now / then - 1) * 100
+    return out
+
+
 def figure_lines(fin: Dict[str, Any], lender: bool) -> List[str]:
     """The latest quarter's revenue, operating profit, net profit and EPS beside a year earlier and the quarter before. Pure: tested."""
     q = (((fin or {}).get("quarterly") or {}).get("pl")) or {}
@@ -178,9 +202,15 @@ async def results_card(gw: Any, store: Any, question: str, page_symbol: Optional
     per = q.get("periods") or []
     shown = re.match(r"- Quarter: (.+?)(?: \(ended| \[)", lines[0])
     idx = per.index(shown.group(1)) if shown and shown.group(1) in per else len(per) - 1
+    nfig = len(lines)
     lines += quote_lines(await latest_filing(store, sym, ends[idx] if idx < len(ends) else None))
     stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     name = ((stock or {}).get("profile") or {}).get("name") or sym
     text = "\n".join([f"{name} ({sym}): its latest quarterly results, from its FinLit company report and its results filing:"] + lines)
-    return {"kind": "results", "text": text, "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
+    card = {"kind": "results", "text": text, "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
             "sources": ["get_financials", "search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.results_parts(name, sym, per[idx] if idx < len(per) else "", lines[:nfig], lines[nfig:],
+                                                                  year_on_year(fin)), question)
+    return card

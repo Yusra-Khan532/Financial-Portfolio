@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ProviderMark } from "../../components/ProviderMark";   // task #923
 import type { Ownership } from "../../lib/api";
 import { CMP_OPTIONS, movesFor, seriesFromOwnership, seriesFromTable, slicesAt, type OwnInsights, type OwnSeries } from "../../lib/ownView";
 import { ownershipYears, parsePeriod, selectionInfo } from "../../lib/ownershipYears";
@@ -42,6 +43,7 @@ export function OwnershipSection({ o, ins, insWhy, symbol }: { o?: Ownership; in
   return (
     <section className="block ow">
       <SectionHead {...HEAD} sub={`Shareholding pattern, ${periods[latest]}`} />
+      <ProviderMark mark={o?.provider} />{/* task #923: a shareholding filing due and not in FinLit's data after the feed ended */}
       {years.length > 0 && (
         <OwnershipYearPicker years={years.map((y) => y.year)} selected={cur?.year ?? null} onPick={(y) => { const f = years.find((z) => z.year === y); if (f) setPick(f.index); }}
           cap={{ now: when, then: moves.from === when ? null : moves.from, basis: "chosen comparison", isLatest, year: info.year, isYearLatest: info.isYearLatest, yearLatest: info.yearLatest }} />

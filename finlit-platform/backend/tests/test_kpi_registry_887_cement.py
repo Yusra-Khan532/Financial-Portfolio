@@ -7,6 +7,7 @@ from datetime import date
 
 from finlit.kpireg import deck_results as D
 from finlit.kpireg import registry as R
+from own_cpu import own_cpu
 
 FILED = date(2026, 10, 20)
 RELEASE = """Omega Cements Ltd  Q2 FY27 results  (Consolidated)
@@ -50,6 +51,6 @@ def test_a_capacity_plan_and_a_volume_growth_line_are_not_read_and_an_implausibl
 
 
 def test_a_hostile_long_line_is_read_in_linear_time():
-    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
-    D.read_cement(["Sales volume " + "8.4 " * 200_000, "EBITDA/t " + "(" * 5000], FILED)
-    assert time.thread_time() - started < 2.0
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        D.read_cement(["Sales volume " + "8.4 " * 200_000, "EBITDA/t " + "(" * 5000], FILED)
+    assert took() < 2.0

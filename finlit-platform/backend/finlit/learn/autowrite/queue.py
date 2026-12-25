@@ -8,7 +8,7 @@ Never a doc a session is writing: the A3 sessions hold the odd ranks up to SESSI
 (20 Dec 2026, 13:10 UTC: odd to 143, even to 56; HANDOVER and task #796; 21 Dec 2026, 06:00 UTC: even to 78, data-even taking ranks 58-72 and the spares 74-78; 21 Dec 2026, 07:30 UTC: every even rank to 226, the last, split between
 data-even and A3-even-2, with A12b's, so the pipeline writes no even rank unless the coordinator frees one; 21 Dec 2026, 12:00 UTC: odd 145-195 A3-odd and 197-225 A3-odd-2 but 219,
 named in SESSION_HOLDS; 21 Dec 2026, 22:08 UTC: the A3-extra ranks of queue "auto" too, 228-245 A3-even-2, 246-263 data-even, 264-273 A3-odd-2
-and 274-282 A12b, also in SESSION_HOLDS), and any doc with a deep report on main. When a session takes more ranks, the
+and 274-282 A12b, also in SESSION_HOLDS; moved again on 23 Dec 2026, see SESSION_HOLDS), and any doc with a deep report on main. When a session takes more ranks, the
 coordinator moves these numbers in a pull request. Rewrites (a C1 flag, a C2 line) come after the new docs, and only of docs the pipeline itself
 published: a session's report is rewritten by its session.
 """
@@ -26,8 +26,13 @@ RANKING = Path(__file__).resolve().parents[1] / "data" / "a3_ranking.json"
 SESSION_RANKS = {"odd": 143, "even": 226}
 # ranks a named session holds above SESSION_RANKS (the coordinator, 21 Dec 2026, 12:00 UTC): (session, queue, first, last, ranks left to the pipeline)
 # 21 Dec 2026, 22:08 UTC (the coordinator): every A3-extra rank (queue "auto", 228-282) is hand-written by a named session, so the pipeline skips them
+# 23 Dec 2026, 09:00 UTC (the coordinator; the owner: every deep report done today): the 16 auto ranks still unwritten are split again.
+# A3-even-2 keeps 233, 240, 241 and 242 (written, waiting for #2082); 235 and 237 go to the pipeline (A3-auto); 243 and 245, and 274 and 276,
+# to data-even; 277-282 to A3-even-2. The first matching row wins.
 SESSION_HOLDS = (("A3-odd", "odd", 145, 195, ()), ("A3-odd-2", "odd", 197, 225, (219,)),
-                 ("A3-even-2", "auto", 228, 245, ()), ("data-even", "auto", 246, 263, ()), ("A3-odd-2", "auto", 264, 273, ()), ("A12b", "auto", 274, 282, ()))
+                 ("data-even", "auto", 243, 245, (244,)), ("A3-even-2", "auto", 228, 245, (235, 237)),
+                 ("data-even", "auto", 246, 263, ()), ("A3-odd-2", "auto", 264, 273, ()),
+                 ("data-even", "auto", 274, 276, (275,)), ("A3-even-2", "auto", 277, 282, (278,)), ("A12b", "auto", 274, 282, ()))
 
 
 def holder(row: Dict[str, Any], ranks: Dict[str, int] = SESSION_RANKS, holds=SESSION_HOLDS) -> Optional[str]:

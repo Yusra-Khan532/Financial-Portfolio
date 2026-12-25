@@ -35,6 +35,7 @@ from test_discovery import exchange, seed
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_results import seeded  # noqa: F401
 from waits import settled
+from own_cpu import own_cpu
 
 pg = pytest.mark.integration
 HUB_BEFORE = Path(__file__).parent / "fixtures" / "learn_hub_before_728.txt"
@@ -430,15 +431,15 @@ def test_the_calendar_days_are_byte_for_byte_what_they_were():
 def test_the_three_month_calendar_is_lighter():
     decls, entries, today = _synthetic_quarter(n=5000)
     lo, hi = date(2026, 9, 14), date(2026, 12, 14)
-    t = time.thread_time()          # this thread's CPU time, not the wall clock: a burst of load on a CI runner cannot land on one side only
-    for _ in range(5):
-        _calendar_days_before(decls, entries, lo, hi, today)
-    before = (time.thread_time() - t) / 5
+    with own_cpu() as cpu:          # user CPU time, collector paused (tests/own_cpu.py): neither load nor other tests' garbage lands on one side only
+        for _ in range(5):
+            _calendar_days_before(decls, entries, lo, hi, today)
+    before = cpu() / 5
     R.rows_by_date(entries["2026-09"])
-    t = time.thread_time()
-    for _ in range(5):
-        R.calendar_days(decls, entries, lo, hi, today)
-    after = (time.thread_time() - t) / 5
+    with own_cpu() as cpu:
+        for _ in range(5):
+            R.calendar_days(decls, entries, lo, hi, today)
+    after = cpu() / 5
     assert after < before                                              # (measured: about 10x less work for 5,000 companies)
 
 

@@ -125,7 +125,7 @@ describe("wording: the card describes and never advises", () => {
       W.methodLine({ label: "x", frequency: "monthly" }, "monthly"), W.methodLine({ label: "x", frequency: "yearly" }, "yearly"), W.tiltFoot(650), W.summaryText(weekly as never, "weekly"), W.summaryText(needsThree as never, "weekly"),
       W.recentSentence(weekly as never), W.recentFoot(weekly as never), W.spreadSentence(weekly as never), W.groupLine(weekly as never), W.sizeLine(weekly as never), W.otherStocks(weekly as never), W.eachStockFoot(weekly as never),
       W.riskSentence(weekly as never, "equal", "sector"), W.riskSentence(weekly as never, "mcap", "stock"), W.notRatedNote(["A", "B"]), W.unclassifiedNote({ spread: { unclassified: ["A"] } } as never),
-      ...W.excludedNotes({ names: {}, excluded: [{ symbol: "A", reason: "history", weeks: 30 }, { symbol: "B", reason: "noPrices" }, { symbol: "C", reason: "unknown" }, { symbol: "D", reason: "overlap" }] } as never),
+      ...W.excludedNotes({ names: {}, excluded: [{ symbol: "A", reason: "history", weeks: 30 }, { symbol: "B", reason: "noPrices" }, { symbol: "C", reason: "unknown" }, { symbol: "D", reason: "overlap" }, { symbol: "E", reason: "flat" }] } as never),
       ...(weekly as never as { styleTilt: { parts: never[] } }).styleTilt.parts.map((p) => W.tiltRead(p)), ...W.HORIZONS.map((h) => h.label), ...W.BANDS.map((b) => b.label)];
     for (const s of strings) expect(s, s).not.toMatch(FORBIDDEN);
   });

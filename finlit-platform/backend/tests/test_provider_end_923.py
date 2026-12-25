@@ -1,5 +1,5 @@
-"""Task #923: after FinEdge's feed ends (26 Dec 2026, 23:59 IST) the shareholding series keeps serving the copy it holds and says so once a
-quarter is due and missing ("provider figures as of 26 Dec 2026"); the premium details (pledge, lock-in, holders) keep their last figures,
+"""Task #923: after FinEdge's feed ends (22 Jan 2027, 23:59 IST) the shareholding series keeps serving the copy it holds and says so once a
+quarter is due and missing ("provider figures as of <the day they were fetched>"); the premium details (pledge, lock-in, holders) keep their last figures,
 labelled with their date, never blank or an error (finlit/provider_end.py, api.py serve_hit, mcp get_shareholding, the index screen,
 ownership_insights)."""
 import asyncio
@@ -11,7 +11,7 @@ import pytest
 from finlit import ownership_insights as oi
 from finlit import provider_end as PE
 
-SEP_BODY = {"periods": ["Mar 2026", "Jun 2026", "Sep 2026"], "asOf": "Sep 2026", "series": {"promoters": [50.0, 50.0, 50.0]}}
+SEP_BODY = {"meta": {"generatedAt": "2027-01-10T20:00:00+00:00"}, "periods": ["Mar 2026", "Jun 2026", "Sep 2026"], "asOf": "Sep 2026", "series": {"promoters": [50.0, 50.0, 50.0]}}
 
 
 @pytest.mark.parametrize("text,end", [("Sep 2026", date(2026, 9, 30)), ("Dec 2026", date(2026, 12, 31)), ("Mar-27", date(2027, 3, 31)),
@@ -28,23 +28,34 @@ def test_a_quarter_is_due_21_days_after_its_end():
 
 
 def test_no_mark_before_the_feed_ends_or_while_nothing_is_due():
-    assert PE.shareholding_mark("Jun 2026", date(2026, 12, 26)) is None                     # late, but the provider still answers
-    assert PE.shareholding_mark("Sep 2026", date(2026, 12, 27)) is None                     # ended, but Dec 2026 is not due yet
-    assert PE.mark_ownership(SEP_BODY, date(2027, 1, 15)) is SEP_BODY
+    assert PE.shareholding_mark("Jun 2026", date(2027, 1, 22)) is None                      # late, but the provider still answers
+    assert PE.shareholding_mark("Dec 2026", date(2027, 1, 23)) is None                      # ended, and nothing is due
+    assert PE.mark_ownership(SEP_BODY, date(2027, 1, 22)) is SEP_BODY
 
 
 def test_the_mark_says_the_date_the_copy_stops_and_which_quarters_are_missing():
-    mark = PE.shareholding_mark("Sep 2026", date(2027, 1, 22))
-    assert mark == {"asOf": "2026-12-26", "note": "provider figures as of 26 Dec 2026", "lastQuarter": "Sep 2026",
+    mark = PE.shareholding_mark("Sep 2026", date(2027, 1, 23), date(2027, 1, 11))
+    assert mark == {"asOf": "2027-01-11", "note": "provider figures as of 11 Jan 2027", "lastQuarter": "Sep 2026",
                     "missingQuarters": ["Dec 2026"],
-                    "text": "Shareholding to Sep 2026: provider figures as of 26 Dec 2026. The Dec 2026 filing is due and not in FinLit's data yet."}
-    marked = PE.mark_ownership(SEP_BODY, date(2027, 1, 22))
+                    "text": "Shareholding to Sep 2026: provider figures as of 11 Jan 2027. The Dec 2026 filing is due and not in FinLit's data yet."}
+    marked = PE.mark_ownership(SEP_BODY, date(2027, 1, 23))     # its meta: built 10 Jan 20:00 UTC, the 11th in India
     assert marked["provider"] == mark and marked["series"] == SEP_BODY["series"] and "provider" not in SEP_BODY   # the stored one unchanged
 
 
+def test_the_day_named_is_the_day_the_served_figures_were_fetched_never_a_made_up_one():
+    """Task #899 (23 Dec 2026): the words named the feed's last day whatever was served; now the stored section's own day."""
+    assert PE.served_day({"generatedAt": "2027-01-10T20:00:00+00:00"}) == date(2027, 1, 11) == PE.served_day({"generatedAt": "2027-01-10T20:00:00Z"})
+    assert PE.served_day({"generatedAt": "2027-02-03T00:00:00+00:00", "providerAsOf": "2026-12-16"}) == date(2026, 12, 16)   # built from the stored copy
+    assert PE.served_day({}) is None and PE.served_day(None) is None and PE.served_day({"generatedAt": "soon"}) is None
+    assert PE.note(date(2026, 12, 16)) == "provider figures as of 16 Dec 2026" and PE.as_of(date(2026, 12, 16)) == "2026-12-16"
+    for late in (None, date(2027, 2, 3)):                                                    # not known, or rebuilt after the end
+        assert PE.note(late) == "provider figures fetched by 22 Jan 2027" and PE.as_of(late) == "2027-01-22"
+    assert "26 Dec" not in Path(PE.__file__).read_text(encoding="utf-8")
+
+
 def test_ist_day_boundary_is_the_end():
-    assert PE.today_ist(datetime(2026, 12, 26, 18, 29, tzinfo=timezone.utc)) == date(2026, 12, 26)   # 23:59 IST: still the 26th
-    assert PE.ended(PE.today_ist(datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)))              # 00:00 IST on the 27th
+    assert PE.today_ist(datetime(2027, 1, 22, 18, 29, tzinfo=timezone.utc)) == date(2027, 1, 22)     # 23:59 IST: still the 22nd
+    assert PE.ended(PE.today_ist(datetime(2027, 1, 22, 18, 30, tzinfo=timezone.utc)))               # 00:00 IST on the 23rd
 
 
 # ------------------------------------------------------------------------------------------------ the premium details
@@ -57,9 +68,9 @@ def test_kept_premium_figures_are_labelled_with_their_date_after_the_end():
     assert after["state"] == "ok" and after["reason"] is None and after["has"] == {"structure": True, "holders": True}
     assert after["asOf"] == "2026-12-11" and after["note"] == "provider figures as of 11 Dec 2026"   # 20:00 UTC is the 11th in IST
     unknown = oi.premium_block("ok", None, extra, None, today=date(2027, 2, 1))
-    assert unknown["note"] == "provider figures as of 26 Dec 2026"
+    assert unknown["note"] == "provider figures fetched by 22 Jan 2027" and unknown["asOf"] == "2027-01-22"   # no date kept: only what is certain
     missing = oi.premium_block("missing", oi.REASON_ENDED, None, None, today=date(2027, 2, 1))
-    assert missing["reason"].startswith("These details came from the data provider, whose feed ended on 26 Dec 2026") and "note" not in missing
+    assert missing["reason"].startswith("These details came from the data provider, whose feed ended on 22 Jan 2027") and "note" not in missing
 
 
 class _Conn:
@@ -96,7 +107,7 @@ class _Store:
 
 
 def test_after_the_end_the_job_makes_no_premium_call_and_says_why_for_companies_that_never_had_them(monkeypatch):
-    monkeypatch.setattr(PE, "today_ist", lambda now=None: date(2027, 1, 5) if now is None else date(2026, 12, 11))
+    monkeypatch.setattr(PE, "today_ist", lambda now=None: date(2027, 1, 25) if now is None else date(2026, 12, 11))
     monkeypatch.setattr(oi, "_tracked_companies", lambda store: asyncio.sleep(0, result=set()))
 
     def no_call(*a, **k):
@@ -128,10 +139,10 @@ def test_the_ai_tool_says_the_mark_before_any_figure():
 
     class GW:
         async def json(self, path, subject=None, **k):
-            return PE.mark_ownership(dict(SEP_BODY, latest=[{"key": "promoters", "value": 50.0}]), date(2027, 1, 22))
+            return PE.mark_ownership(dict(SEP_BODY, latest=[{"key": "promoters", "value": 50.0}]), date(2027, 1, 23))
     out = asyncio.run(MT.get_shareholding(GW(), {"symbol": "TCS"}))
     assert out.data["provider"]["missingQuarters"] == ["Dec 2026"] and out.as_of == "Sep 2026"
-    assert out.notes[0].startswith("Shareholding to Sep 2026: provider figures as of 26 Dec 2026.")
+    assert out.notes[0].startswith("Shareholding to Sep 2026: provider figures as of 11 Jan 2027.")
 
 
 # ------------------------------------------------------------------------------------------------ results (Reg 33)
@@ -148,11 +159,11 @@ def test_results_are_due_45_days_after_a_quarter_and_60_after_the_year():
 
 
 def test_the_results_mark_names_what_is_missing():
-    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2026, 12, 26)) is None            # before the end: nothing
-    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 1, 20)) is None            # ended, nothing due yet
-    m = PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 2, 15))
-    assert m["note"] == "provider figures as of 26 Dec 2026" and m["missingQuarters"] == ["Dec 2026"] and m["missingYears"] == []
-    assert m["text"] == ("Results to Sep 2026: provider figures as of 26 Dec 2026. The results for the Dec 2026 quarter are due and not in "
+    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 1, 22)) is None            # before the end: nothing
+    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 1, 30)) is None            # ended, nothing due yet
+    m = PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 2, 15), date(2026, 12, 23))
+    assert m["note"] == "provider figures as of 23 Dec 2026" and m["missingQuarters"] == ["Dec 2026"] and m["missingYears"] == []
+    assert m["text"] == ("Results to Sep 2026: provider figures as of 23 Dec 2026. The results for the Dec 2026 quarter are due and not in "
                          "FinLit's data yet.")
     both = PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 6, 1))
     assert both["text"].endswith("The results for the Dec 2026 quarter, the Mar 2027 quarter and the year to Mar 2027 are due and not in FinLit's data yet.")
@@ -174,14 +185,14 @@ def test_the_served_hit_carries_the_mark_with_a_new_validator_and_unmarked_secti
     body, etag = PE.mark_hit("financials", hit, date(2027, 2, 20))
     assert _json.loads(body)["provider"]["missingQuarters"] == ["Dec 2026"] and etag != '"abc"'
     assert PE.mark_hit("financials", hit, date(2027, 2, 21))[1] != etag                  # the validator carries the day
-    body, _ = PE.mark_hit("ownership", (_json.dumps(SEP_BODY).encode(), '"o"'), date(2027, 1, 22))
+    body, _ = PE.mark_hit("ownership", (_json.dumps(SEP_BODY).encode(), '"o"'), date(2027, 1, 23))
     assert _json.loads(body)["provider"]["missingQuarters"] == ["Dec 2026"]
     assert PE.mark_hit("summary", hit, date(2027, 2, 20)) is hit and PE.mark_hit("financials", (b"not json", '"x"'), date(2027, 2, 20)) == (b"not json", '"x"')
 
 
 def test_get_financials_says_the_results_mark_before_any_figure():
     from finlit.mcp import tools as MT
-    body = {"unit": "Cr", "meta": {"statement": "standalone"},
+    body = {"unit": "Cr", "meta": {"statement": "standalone", "generatedAt": "2027-02-01T03:00:00+00:00"},
             "quarterly": {"pl": {"periods": ["Sep 2026"], "periodEnds": ["2026-09-30"], "rows": []}},
             "yearly": {"pl": {"periods": ["FY26"], "periodEnds": ["2026-03-31"], "rows": []}}}
 
@@ -189,4 +200,4 @@ def test_get_financials_says_the_results_mark_before_any_figure():
         async def json(self, path, *a, **k):
             return PE.mark_financials(body, date(2027, 2, 20))
     out = asyncio.run(MT.get_financials(GW(), {"symbol": "TCS", "period": "quarterly", "limit": 4}))
-    assert out.notes[0].startswith("Results to Sep 2026: provider figures as of 26 Dec 2026.") and out.data["provider"]["missingQuarters"] == ["Dec 2026"]
+    assert out.notes[0].startswith("Results to Sep 2026: provider figures fetched by 22 Jan 2027.") and out.data["provider"]["missingQuarters"] == ["Dec 2026"]

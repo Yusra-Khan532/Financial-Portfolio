@@ -1,0 +1,128 @@
+{
+ "doc_id": "B64",
+ "path": "/learn/economy/high-frequency-indicators-of-demand",
+ "title": "High-frequency indicators of demand, read together",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Spending and demand",
+ "sub": "What GST collections, power use, fuel sales, vehicle sales and UPI payments said about demand in November 2026, side by side.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>November 2026</b>, released 1–7 Dec 2026</span><span>Next release <b>December data, 1 Jan 2027</b></span><span>Source: FinLit Learn docs (GSTN, Grid-India, PPAC, FADA, NPCI)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Spending and demand",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "High-frequency indicator": "A figure published monthly or more often, such as tax collections or power use, read for early signs of activity.",
+  "Base effect": "When a rise or fall looks large because the same month a year earlier was unusually low or high.",
+  "E-way bill": "An electronic document needed to move goods worth more than a set value; its count tracks the movement of goods."
+ },
+ "questions": [
+  "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?",
+   "a": "Nov 2026: GST +27.2% (low base), power about +11%, petrol +9.71%, vehicle sales +21.23%, UPI +21%; diesel −3.21%.",
+   "src": "From High-frequency indicators › November 2026 · FinLit Learn"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Most high-frequency indicators of demand rose in November 2026 from a year earlier; diesel fell, and a low base and Diwali's timing flattered the rises.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Gross GST · Nov</small><b>+27.2%</b><span>GSTN · 1 Dec</span></div><div class=\"kd-tile\"><small>Power use · Nov</small><b>≈+11%</b><span>Grid-India · 1 Dec</span></div><div class=\"kd-tile\"><small>Petrol · Nov</small><b>+9.71%</b><span>PPAC · 1 Dec</span></div><div class=\"kd-tile\"><small>Diesel · Nov</small><b>−3.21%</b><span>PPAC · 1 Dec</span></div><div class=\"kd-tile\"><small>Vehicle retail · Nov</small><b>+21.23%</b><span>FADA · 7 Dec</span></div><div class=\"kd-tile\"><small>UPI payments · Nov</small><b>+21%</b><span>NPCI · 1 Dec</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "November 2026, side by side",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In November 2026 GST collections rose 27.2%, power use about 11% and UPI payments 21% on a year earlier, while diesel sales fell 3.21%; each <span class=\"kd-term\">High-frequency indicator</span><button type=\"button\" class=\"kd-i\" data-g=\"High-frequency indicator\" aria-label=\"What is High-frequency indicator?\">i</button> with its source.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Indicator (FinLit doc)</th><th>Nov 2026</th><th>On a year earlier</th><th>Source, released</th><th>Note</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/gst-collections\">Gross GST collections</a></td><td>₹2,16,548 Cr</td><td>+27.2%</td><td>GSTN, 1 Dec 2026</td><td>Against a weak November 2025 (+0.7%); net of refunds +16.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/power-demand\">Electricity used</a></td><td>136.54 BU</td><td>About +11%</td><td>Grid-India data, 1 Dec 2026</td><td>Peak demand 235.56 GW against 215.55 GW</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/fuel-demand\">Petrol sales</a></td><td>3.86 Mt</td><td>+9.71%</td><td>PPAC, 1 Dec 2026</td><td></td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/fuel-demand\">Diesel sales</a></td><td>8.28 Mt</td><td>−3.21%</td><td>PPAC, 1 Dec 2026</td><td>After +11.69% in October</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/auto-sales\">Vehicle retail sales</a></td><td>41.72 lakh</td><td>+21.23%</td><td>FADA (VAHAN), 7 Dec 2026</td><td>Diwali fell on 8 Nov 2026 against 20 Oct 2025</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/digital-payments\">UPI payments</a></td><td>24.72 bn</td><td>+21%</td><td>NPCI, 1 Dec 2026</td><td>Value ₹31.13 lakh Cr, +18%</td></tr></tbody></table></div><p>FinLit does not hold <span class=\"kd-term\">E-way bill</span><button type=\"button\" class=\"kd-i\" data-g=\"E-way bill\" aria-label=\"What is E-way bill?\">i</button> counts, so they are not in this reading.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 122
+  },
+  {
+   "no": 3,
+   "key": "read",
+   "title": "How to read them together",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read the indicators together and against their <span class=\"kd-term\">Base effect</span><button type=\"button\" class=\"kd-i\" data-g=\"Base effect\" aria-label=\"What is Base effect?\">i</button>: one month can move with festivals, weather and last year's level.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Indicator</th><th>What it tracks</th><th>What can distort it</th></tr></thead><tbody><tr><td>GST collections</td><td>Spending and trade, a month late</td><td>Rate changes, refunds, a low base</td></tr><tr><td>Power use</td><td>Factories, offices and homes</td><td>Heat and rain</td></tr><tr><td>Diesel</td><td>Goods transport and farming</td><td>Harvest timing, rain</td></tr><tr><td>Petrol and vehicle sales</td><td>Household spending</td><td>Festival dates</td></tr><tr><td>UPI payments</td><td>Everyday spending</td><td>Days in the month</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 55
+  },
+  {
+   "no": 4,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "event",
+   "lead": "December's GST, power and UPI figures come on 1 Jan 2027; fuel and vehicle sales follow in early January.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>1 Jan 2027</time><span>GST collections for December <a class=\"kd-lk2\" href=\"/learn/economy/gst-collections\">GST doc</a></span></li><li><time>1 Jan 2027</time><span>Power use and UPI payments for December <a class=\"kd-lk2\" href=\"/learn/economy/power-demand\">Power doc</a></span></li><li><time>Early Jan 2027</time><span>Fuel and vehicle sales for December <a class=\"kd-lk2\" href=\"/learn/economy/fuel-demand\">Fuel doc</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 32
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about high-frequency indicators of demand.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?</summary><div><p>In November 2026, most of them rose from a year earlier: gross GST collections 27.2% (against a weak November 2025), electricity use about 11%, petrol sales 9.71%, vehicle retail sales 21.23% and UPI payments 21%. Diesel sales fell 3.21%, after rising 11.69% in October. Two things flatter the year-on-year rises: GST's low base and Diwali falling on 8 Nov 2026 against 20 Oct 2025. FinLit does not hold e-way bill counts. The figures are from FinLit's Learn docs, each from GSTN, Grid-India, PPAC, FADA or NPCI, released 1–7 Dec 2026.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 102
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every figure is from a FinLit Learn doc, which names its official or industry source and release date.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/learn/economy/gst-collections\">FinLit: GST collections</a>: GSTN, November 2026, released 1 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/power-demand\">FinLit: Power demand</a>: Grid-India data, November 2026, released 1 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/fuel-demand\">FinLit: Fuel demand</a>: PPAC, November 2026, released 1 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/auto-sales\">FinLit: Auto sales and vehicle registrations</a>: FADA (VAHAN), November 2026, released 7 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/digital-payments\">FinLit: Digital payments</a>: NPCI, November 2026, released 1 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  }
+ ]
+}

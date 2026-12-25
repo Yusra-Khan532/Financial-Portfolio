@@ -1,0 +1,162 @@
+{
+ "doc_id": "B50",
+ "path": "/learn/economy/dollar-share-of-world-reserves",
+ "title": "The dollar's share of world reserves",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "What share of the world's foreign exchange reserves central banks hold in dollars, euros and other currencies, and how it has changed.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>IMF COFER, Apr–Jun 2026</b>, released 30 Sep 2026</span><span>Next release <b>COFER for Jul–Sep 2026, end-December</b></span><span>Source: IMF, RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "COFER": "The IMF's Currency Composition of Official Foreign Exchange Reserves: quarterly data on which currencies central banks hold their reserves in.",
+  "Reserve currency": "A currency that central banks hold in large amounts to pay for imports, service debt and steady their own currency.",
+  "Valuation effect": "A change in a currency's share of reserves caused by exchange-rate or price moves rather than by buying or selling."
+ },
+ "questions": [
+  "What share of world reserves is held in dollars, and is it falling?",
+  "Which currencies are gaining share in central bank reserves?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What share of world reserves is held in dollars, and is it falling?",
+   "a": "56.70% in Apr–Jun 2026, down from 57.18%; the IMF describes a gradual two-decade decline towards smaller currencies.",
+   "src": "From The dollar's share of world reserves › The shares · IMF"
+  },
+  {
+   "q": "Which currencies are gaining share in central bank reserves?",
+   "a": "The euro (20.60%) and the renminbi (2.11%) rose in Apr–Jun 2026; the yen fell to 4.96%.",
+   "src": "From The dollar's share of world reserves › What changed · IMF"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Central banks held 56.70% of their foreign exchange reserves in dollars in Apr–Jun 2026, down from 57.18%; the euro's share rose to 20.60%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>US dollar</small><b>56.70%</b><span>Apr–Jun 2026 · IMF</span></div><div class=\"kd-tile\"><small>Euro</small><b>20.60%</b><span>Apr–Jun 2026 · IMF</span></div><div class=\"kd-tile\"><small>Japanese yen</small><b>4.96%</b><span>Apr–Jun 2026 · IMF</span></div><div class=\"kd-tile\"><small>Renminbi</small><b>2.11%</b><span>Apr–Jun 2026 · IMF</span></div><div class=\"kd-tile\"><small>World reserves</small><b>$13.22 tn</b><span>Apr–Jun 2026 · IMF</span></div><div class=\"kd-tile\"><small>India's reserves</small><b>$698.59 bn</b><span>4 Dec 2026 · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "In Apr–Jun 2026 the dollar's share fell 0.48 point as central banks added nearly $100 billion of euros; the yen's share fell for a second quarter.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>30 Sep 2026</time><span>COFER for Apr–Jun 2026: dollar 56.70% (57.18%), euro 20.60% (20.04%), renminbi 2.11% (1.98%), yen 4.96% (5.43%). <a class=\"kd-lk2\" href=\"https://data.imf.org/en/news/imf%20data%20brief%20september%2030\" target=\"_blank\" rel=\"noopener\">IMF</a></span></li><li><time>4 Dec 2026</time><span>India's reserves $698.59 bn, below the $785.71 bn peak of September. <a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: Rupee and forex reserves</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 39
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "The shares",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The dollar is still the largest reserve currency by far, at about four-sevenths of reserves, almost three times the euro.",
+   "body_html": "<p>The IMF's <span class=\"kd-term\">COFER</span><button type=\"button\" class=\"kd-i\" data-g=\"COFER\" aria-label=\"What is COFER?\">i</button> data cover the currencies central banks and governments hold their foreign exchange reserves in. A <span class=\"kd-term\">Reserve currency</span><button type=\"button\" class=\"kd-i\" data-g=\"Reserve currency\" aria-label=\"What is Reserve currency?\">i</button> is held to pay for imports, service debt and steady the holder's own currency.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Currency</th><th>Jan–Mar 2026</th><th>Apr–Jun 2026</th><th>Change, points</th></tr></thead><tbody><tr><td>US dollar</td><td>57.18%</td><td>56.70%</td><td>−0.48</td></tr><tr><td>Euro</td><td>20.04%</td><td>20.60%</td><td>+0.56</td></tr><tr><td>Japanese yen</td><td>5.43%</td><td>4.96%</td><td>−0.47</td></tr><tr><td>Chinese renminbi</td><td>1.98%</td><td>2.11%</td><td>+0.13</td></tr><tr><td>Pound, Australian dollar, Swiss franc</td><td>–</td><td>–</td><td>+0.16, +0.13, +0.03</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 72
+  },
+  {
+   "no": 4,
+   "key": "trend",
+   "title": "Is it falling?",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Gradually, says the IMF: the dollar's share has slipped over two decades, mostly to smaller currencies, not to the euro, yen or pound.",
+   "body_html": "<p>An IMF analysis of 11 Jun 2024 found the decline spread across many holders, not driven by a few such as Russia or Switzerland. It linked it to diversification, the yields on smaller currencies and the ease of trading them. The renminbi's gains matched a quarter of the dollar's loss, and its share had stopped rising since 2022. Because COFER shares are measured in dollars, a <span class=\"kd-term\">Valuation effect</span><button type=\"button\" class=\"kd-i\" data-g=\"Valuation effect\" aria-label=\"What is Valuation effect?\">i</button> can move them without any trading; in Apr–Jun 2026 exchange rates moved within about 2%, so the IMF reads that quarter's changes as mostly price moves and portfolio choices.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 98
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read one quarter's change against exchange-rate moves: a share can rise only because a currency got stronger.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Exchange-rate moves</td><td>Shares are in dollars, so a weaker dollar lowers its share by itself</td></tr><tr><td>Claims, not only shares</td><td>In Apr–Jun 2026 dollar claims were largely unchanged while the share fell</td></tr><tr><td>Coverage</td><td>COFER covers 149 reporting economies with 93% of reserves (IMF, 2024)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 47
+  },
+  {
+   "no": 6,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes links to India's own reserves and rupee; it makes no call on any asset.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Topic</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">Rupee and forex reserves</a></td><td>India held $698.59 bn on 4 Dec 2026, $95.93 bn of it in gold.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">US Fed and global markets</a></td><td>Dollar moves change reserve values and the rupee.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 33
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about the dollar's share of world reserves.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What share of world reserves is held in dollars, and is it falling?</summary><div><p>56.70% of the world's foreign exchange reserves were in US dollars in Apr–Jun 2026, down from 57.18% in Jan–Mar, according to the IMF's COFER data of 30 Sep 2026. The IMF describes a gradual decline over two decades, with the share moving mostly to smaller currencies such as the Australian and Canadian dollars and the renminbi rather than to the euro, yen or pound; the dollar remains by far the largest.</p></div></details><details class=\"kd-dd\"><summary>Which currencies are gaining share in central bank reserves?</summary><div><p>In Apr–Jun 2026 the euro rose to 20.60% from 20.04%, mostly through purchases, and the renminbi to 2.11% from 1.98%; the pound, Australian dollar and Swiss franc rose slightly, while the yen fell to 4.96% from 5.43% (IMF).</p></div></details><details class=\"kd-dd\"><summary>How big are world foreign exchange reserves?</summary><div><p>$13.22 trillion in Apr–Jun 2026, up from $13.10 trillion in Jan–Mar (IMF COFER). India's were $698.59 billion on 4 Dec 2026, of which gold $95.93 billion (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do exchange rates change the dollar's share?</summary><div><p>Yes. COFER shares are measured in dollars, so a stronger euro raises the euro's share without any central bank trading. In Apr–Jun 2026 exchange rates moved within about 2%, so the IMF says the changes mostly reflected other price moves and portfolio choices.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 215
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Shares are the IMF's COFER data of 30 Sep 2026; the long-run trend is the IMF's analysis of 11 Jun 2024; India's reserves are from FinLit's reserves doc.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://data.imf.org/en/news/imf%20data%20brief%20september%2030\" target=\"_blank\" rel=\"noopener\">IMF</a>: IMF Data Brief, Currency Composition of Official Foreign Exchange Reserves, 2026Q2, 30 Sep 2026</li><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/blogs/articles/2024/06/11/dollar-dominance-in-the-international-reserve-system-an-update\" target=\"_blank\" rel=\"noopener\">IMF</a>: Dollar Dominance in the International Reserve System: An Update, IMF Blog, 11 Jun 2024</li><li><a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: Rupee and forex reserves</a>: India's reserves, 4 Dec 2026 (RBI)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 44
+  }
+ ]
+}

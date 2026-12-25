@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 
 from finlit.kpireg import bank_results as BR
+from own_cpu import own_cpu
 
 FILED = date(2026, 11, 5)
 
@@ -198,19 +199,19 @@ def test_the_figures_only_check_is_linear_on_hostile_lines():
     assert BR.figures_only("19.20% 19.55 (0.12) 1,234.5 - NIL N.A. %") is True
     assert BR.figures_only("CET1 Ratio 17.10") is False and BR.figures_only("") is False
     hostile = "-\t0" + "\t\t0" * 50000 + "x"                          # CodeQL's case for the old pattern (exponential backtracking)
-    t = time.thread_time()              # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
-    assert BR.figures_only(hostile) is False
-    assert time.thread_time() - t < 0.5
-    t = time.thread_time()
-    BR.read(["Particulars\n30.06.2026 31.03.2026 30.06.2025 31.03.2026\nCET1 Ratio\n" + hostile + "\n"], date(2026, 7, 20))
-    assert time.thread_time() - t < 2.0
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        assert BR.figures_only(hostile) is False
+    assert took() < 0.5
+    with own_cpu() as took:
+        BR.read(["Particulars\n30.06.2026 31.03.2026 30.06.2025 31.03.2026\nCET1 Ratio\n" + hostile + "\n"], date(2026, 7, 20))
+    assert took() < 2.0
 
 
 def test_the_head_reader_is_fast_on_hostile_text():
     import time
-    t = time.thread_time()              # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
-    BR.header_dates("Sep" + " " * 20000 + "x" + " q2 " + "  - " * 5000 + "y")
-    assert time.thread_time() - t < 0.5
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        BR.header_dates("Sep" + " " * 20000 + "x" + " q2 " + "  - " * 5000 + "y")
+    assert took() < 0.5
 
 
 def test_brackets_mean_negative_for_ratios_and_percentages():

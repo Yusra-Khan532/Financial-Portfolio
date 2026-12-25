@@ -223,7 +223,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = _statement(st, n)
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
-    if f.get("provider"):   # task #923: the feed ended on 26 Dec 2026 and results are due and missing: said first, never the last period as current
+    if f.get("provider"):   # task #923: the feed has ended and results are due and missing: said first, never the last period as current
         notes.insert(0, f["provider"]["text"] + " Say this before any figure.")
     notes += blanked_notes(out)
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
@@ -335,7 +335,7 @@ async def get_shareholding(gw: Gateway, a: Dict[str, Any]) -> Out:
     o = await _section(gw, sym, "ownership")
     notes = [] if o.get("latest") else ["No shareholding pattern is available for this company."]
     mark = o.get("provider")
-    if mark:   # task #923: the feed ended on 26 Dec 2026 and a quarter is due and missing: say so first, never present the last quarter as current
+    if mark:   # task #923: the feed has ended and a quarter is due and missing: say so first, never present the last quarter as current
         notes.insert(0, mark["text"] + " Say this before any figure.")
     return Out({"symbol": sym, "unit": "% of shares", "periods": o.get("periods"), "series": o.get("series"), "latest": o.get("latest"),
                 "comparedWith": o.get("comparedWith"), **({"provider": mark} if mark else {})}, as_of=o.get("asOf"),

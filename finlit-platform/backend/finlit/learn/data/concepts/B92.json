@@ -1,0 +1,119 @@
+{
+ "doc_id": "B92",
+ "path": "/learn/economy/bond-arithmetic",
+ "title": "Bond arithmetic: duration, yield to maturity, rating downgrades and target maturity funds",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How much a bond's price moves when yields move, how a yield to maturity is worked out, what a downgrade from AA to A means and how a target maturity fund's interest-rate risk falls.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>A method</b>; rating scale as SEBI set it on 15 Jun 2011</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: SEBI; FinLit (arithmetic)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Modified duration": "The approximate percentage change in a bond's price for a 1-point change in its yield, with the sign reversed.",
+  "Yield to maturity": "The yearly rate at which a bond's remaining coupons and principal, discounted, equal its price.",
+  "Credit rating": "A rating agency's view of the chance that an issuer pays its debt on time, on SEBI's standard scale from AAA to D.",
+  "Target maturity fund": "A debt fund that holds bonds maturing close to one fixed date and returns the money on that date."
+ },
+ "questions": [
+  "If yields fall 1%, how much does a bond with a duration of 7 years gain?",
+  "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?",
+  "What does a credit rating downgrade from AA to A mean for a bond?",
+  "What are target maturity funds, and how do they reduce interest-rate risk?"
+ ],
+ "ai_answers": [
+  {
+   "q": "If yields fall 1%, how much does a bond with a duration of 7 years gain?",
+   "a": "Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less",
+   "src": "From Bond arithmetic › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?",
+   "a": "Yield to maturity is the yearly rate y at which the bond's remaining payments, discounted, equal its price: 98 = Σ 7 ÷ (1 + y)^t for t = 1 to 5, + 100 ÷ (1 + y)^5. Solved step by step, y = 7.49% with yearly coupons (7.49% a year with ₹3.50 paid every half-year). The shortcut (coupon + (100 − price) ",
+   "src": "From Bond arithmetic › Questions people ask · FinLit"
+  },
+  {
+   "q": "What does a credit rating downgrade from AA to A mean for a bond?",
+   "a": "It means the rating agency now sees more risk that the issuer pays late or not at all. On SEBI's standard scale an AA bond has a \"high degree of safety regarding timely servicing of financial obligations\" and \"very low credit risk\"; an A bond has an \"adequate degree of safety\" and \"low credit risk\".",
+   "src": "From Bond arithmetic › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are target maturity funds, and how do they reduce interest-rate risk?",
+   "a": "A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks with the time left",
+   "src": "From Bond arithmetic › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A bond with a duration of 7 years gains about 7% when yields fall 1 point; a bond priced at 98 with a 7% coupon and 5 years left yields 7.49% to maturity.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Duration 7, yields − 1 point</small><b>≈ +7%</b><span>Price change</span></div><div class=\"kd-tile\"><small>10-year 7% bond, 7% → 6%</small><b>+7.36%</b><span>Modified duration 7.02</span></div><div class=\"kd-tile\"><small>YTM at 98, 7% coupon, 5 years</small><b>7.49%</b><span>Shortcut 7.47%</span></div><div class=\"kd-tile\"><small>AA → A, yield 8% → 9% (assumed)</small><b>₹96.11</b><span>5-year 8% bond, from ₹100</span></div><div class=\"kd-tile\"><small>1-point rise, 5 years left</small><b>-3.99%</b><span>7% bond at par</span></div><div class=\"kd-tile\"><small>1-point rise, 1 year left</small><b>-0.93%</b><span>Same bond</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 62
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The formulas",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A bond's price is its remaining payments discounted at its yield: P = Σ C ÷ (1 + y)^t + F ÷ (1 + y)^n, and every figure here comes from that one formula.",
+   "body_html": "<p><span class=\"kd-term\">Modified duration</span><button type=\"button\" class=\"kd-i\" data-g=\"Modified duration\" aria-label=\"What is Modified duration?\">i</button> is how far that price moves for a 1-point change in y; <span class=\"kd-term\">Yield to maturity</span><button type=\"button\" class=\"kd-i\" data-g=\"Yield to maturity\" aria-label=\"What is Yield to maturity?\">i</button> is the y that makes the formula equal the market price; a <span class=\"kd-term\">Credit rating</span><button type=\"button\" class=\"kd-i\" data-g=\"Credit rating\" aria-label=\"What is Credit rating?\">i</button> downgrade usually raises the y buyers ask; and a <span class=\"kd-term\">Target maturity fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Target maturity fund\" aria-label=\"What is Target maturity fund?\">i</button> holds bonds whose n shrinks to zero on one date.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Calculation</th><th>Formula</th><th>Worked line</th></tr></thead><tbody><tr><td>Price change</td><td>≈ − modified duration × Δy</td><td>Duration 7, Δy = − 1 point → ≈ + 7%; the 10-year 7% bond gains 7.36%</td></tr><tr><td>Yield to maturity</td><td>Solve P = Σ C ÷ (1 + y)^t + F ÷ (1 + y)^n for y</td><td>98, 7%, 5 years → 7.49%</td></tr><tr><td>Yield to maturity, shortcut</td><td>(C + (F − P) ÷ n) ÷ ((F + P) ÷ 2)</td><td>(7 + 0.4) ÷ 99 → 7.47%</td></tr><tr><td>Downgrade</td><td>Reprice at the higher yield</td><td>5-year 8% bond, 8% → 9% (assumed) → ₹96.11</td></tr></tbody></table></div><p>SEBI's standard scale for long-term debt (original maturity above one year), with the agency's name as prefix:</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rating</th><th>SEBI's definition</th><th>Credit risk</th></tr></thead><tbody><tr><td>AAA</td><td>Highest degree of safety</td><td>Lowest</td></tr><tr><td>AA</td><td>High degree of safety</td><td>Very low</td></tr><tr><td>A</td><td>Adequate degree of safety</td><td>Low</td></tr><tr><td>BBB</td><td>Moderate degree of safety</td><td>Moderate</td></tr><tr><td>BB</td><td>Moderate risk of default</td><td>—</td></tr><tr><td>B</td><td>High risk of default</td><td>—</td></tr><tr><td>C</td><td>Very high risk of default</td><td>—</td></tr><tr><td>D</td><td>In default or expected to be in default soon</td><td>—</td></tr></tbody></table></div><p>Rates in the worked lines are the questions' own or assumptions for the illustration, not forecasts.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 244
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to everyday bond calculations.",
+   "body_html": "<details class=\"kd-dd\" open><summary>If yields fall 1%, how much does a bond with a duration of 7 years gain?</summary><div><p>Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less. As an illustration, a 10-year bond with a 7% yearly coupon priced at par has a modified duration of 7.02; if its yield falls from 7% to 6%, its price rises from ₹100 to ₹107.36, a gain of 7.36%.</p></div></details><details class=\"kd-dd\"><summary>What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?</summary><div><p>Yield to maturity is the yearly rate y at which the bond's remaining payments, discounted, equal its price: 98 = Σ 7 ÷ (1 + y)^t for t = 1 to 5, + 100 ÷ (1 + y)^5. Solved step by step, y = 7.49% with yearly coupons (7.49% a year with ₹3.50 paid every half-year). The shortcut (coupon + (100 − price) ÷ years) ÷ ((100 + price) ÷ 2) = (7 + 0.4) ÷ 99 gives 7.47%. It is above the 7% coupon because the bond also gains ₹2 as it moves to ₹100 at maturity.</p></div></details><details class=\"kd-dd\"><summary>What does a credit rating downgrade from AA to A mean for a bond?</summary><div><p>It means the rating agency now sees more risk that the issuer pays late or not at all. On SEBI's standard scale an AA bond has a \"high degree of safety regarding timely servicing of financial obligations\" and \"very low credit risk\"; an A bond has an \"adequate degree of safety\" and \"low credit risk\". Buyers then usually ask a higher yield, so the price falls. As an illustration on assumed figures: a 5-year bond with an 8% coupon at par whose yield rises to 9% after the downgrade falls from ₹100 to ₹96.11, 3.89% lower; a debt fund holding it marks that loss in its NAV. The coupon the issuer owes does not change.</p></div></details><details class=\"kd-dd\"><summary>What are target maturity funds, and how do they reduce interest-rate risk?</summary><div><p>A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks with the time left. As an illustration, for a bond with a 7% coupon priced at par, a rise in yields of 1 point cuts the price by 3.99% with 5 years left, 2.58% with 3 years left and 0.93% with 1 year left. Held to the date, the return is close to the yield to maturity at purchase, less the fund's expenses; sold earlier, it depends on yields at the time.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 465
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rating definitions are SEBI's, read 24 Dec 2026; the formulas and worked lines are FinLit's arithmetic.",
+   "body_html": "<ol class=\"kd-src\"><li>SEBI: FAQs on credit rating agencies, 2 Mar 2026, question 8 (the standard symbols and definitions for long-term debt set by SEBI's circular \"Standardisation of Rating Symbols and Definitions\" of 15 Jun 2011); sebi.gov.in, read 24 Dec 2026</li><li>FinLit: the formulas and worked lines, arithmetic on the questions' numbers and labelled assumptions, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 55
+  }
+ ]
+}

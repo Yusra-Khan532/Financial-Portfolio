@@ -31,13 +31,14 @@ from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import asyncpg
-from . import jsonx
+from . import jsonx, provider_end
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has
 from .auth.routes import NO_STORE, fail
 from .auth.service import current
 from .calendars import SOURCE_RESULTS, parse_date
+from .errortrack import SCOPE_NOTE
 from .normalize.duplicates import guard_quarterly_pl
 from .screener.compute import quarter_block
 from .screener.data import get_table
@@ -313,7 +314,9 @@ def build_row(sym: str, decl: Decl, base: dict, m: Dict[str, Optional[float]], e
         "netProfit": _r(np_), "profitYoY": _r(py, 1), "profitQoQ": _r(m.get("q_profit_qoq"), 1), "npm": _r(npm, 1), "npmChange": _r(npm_change, 1),
         "eps": _r(m.get("q_eps")), "gap": _r(gap, 1), "flagged": bool(gap is not None and gap >= GAP_FLAG), "loss": bool(np_ is not None and np_ < 0),
         "source": "light" if has_numbers and (light or {}).get("used") else ("full" if has_numbers else None), "basis": (light or {}).get("basis") if has_numbers and (light or {}).get("used") else None,
-        "awaitingWhy": ("provider" if (light or {}).get("asked") else "ours") if status == "awaiting" else None,
+        # task #923: after FinEdge's feed ended (finedge_end.py) the provider will not publish these figures: "ended", never "provider"
+        "awaitingWhy": (("ended" if provider_end.ended(today) else "provider") if (light or {}).get("asked") or provider_end.ended(today) else "ours")
+                       if status == "awaiting" else None,
         "awaitingStage": ("recent" if decl.date >= today else "late") if status == "awaiting" else None,
         "lastCheckedAt": (light or {}).get("checkedAt") if status == "awaiting" else None,
         "providerLatest": (light or {}).get("providerLatest") if status == "awaiting" else None,
@@ -568,6 +571,60 @@ async def _build(store, e: date, decls: Dict[str, Decl], today: date) -> Entry:
 _decl: Optional[Tuple[float, Dict[str, Dict[str, Decl]]]] = None
 _entries: "OrderedDict[str, Entry]" = OrderedDict()   # the least recently used quarter first (see _keep)
 _tasks: Dict[str, asyncio.Task] = {}
+
+
+async def candidates(store, today: Optional[date] = None, max_age_days: int = 4, with_dates: bool = False, refresh: bool = True) -> List:
+    """Companies that have declared quarterly results (a filing, or a board-meeting date that has passed) within the last `max_age_days`
+    and whose stored report is still on an older quarter: biggest first (moved here from worker.results_candidates, 24 Dec 2026, so the
+    supervisor's work probe reads the job's own rule). Only companies the site keeps in full (the top INGEST_LIMIT
+    set, or any with a stored report) are returned. With `with_dates`, (symbol, declaration date) pairs."""
+    today = today or today_ist()
+    decls = await get_declarations(store, force=refresh)     # refresh=False (the supervisor's probe): the DECL_TTL copy, refreshed in the background
+    recent: Dict[str, date] = {}
+    for qk, by_sym in decls.items():
+        for sym, d in by_sym.items():
+            if d.date <= today and (today - d.date).days <= max_age_days:
+                recent[sym] = max(d.date, recent.get(sym, d.date))
+    if not recent:
+        return []
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch(
+            f"WITH ranked AS ({store.RANKED}) "  # nosec B608 - fixed SQL
+            "SELECT x.symbol, r.rn, (SELECT s.metrics->>'q_period_end' FROM scores s WHERE s.symbol = x.symbol AND s.model = 'v1' ORDER BY (s.statement = 'consolidated') DESC, s.updated_at DESC LIMIT 1) AS qpe, "
+            "EXISTS (SELECT 1 FROM snapshots n WHERE n.symbol = x.symbol) AS held "
+            "FROM unnest($1::text[]) AS x(symbol) LEFT JOIN ranked r ON r.symbol = x.symbol", sorted(recent))
+    out = []
+    for r in rows:
+        d = recent[r["symbol"]]
+        e = quarter_end_before(d)
+        try:
+            have = ymd_to_date(float(r["qpe"])) if r["qpe"] else None
+        except ValueError:
+            have = None
+        if have is not None and have >= e - timedelta(days=10):
+            continue                                  # the stored report already holds this quarter
+        rn = int(r["rn"]) if r["rn"] is not None else 10 ** 9
+        if r["held"] or rn <= (int(os.getenv("INGEST_LIMIT") or 0) or 100000):
+            out.append((rn, r["symbol"]))
+    return [(sym, recent[sym]) if with_dates else sym for _, sym in sorted(out)]
+
+
+async def waiting(store) -> bool:
+    """24 Dec 2026 (for the supervisor, Job.work_probe "results-waiting"; C2's definition): a declared result waiting to be read right now: a
+    candidate (candidates, with the cached declarations) not under the results job's own "asked recently" lock (results:try:{symbol}). Exactly
+    len(todo) > 0 at the top of worker.refresh_results. A store that cannot be read raises (the probe then says "unknown")."""
+    syms = await candidates(store, refresh=False)
+    if not syms:
+        return False
+    redis = store.redis
+    try:
+        pipe = redis.pipeline()
+        for sym in syms:
+            pipe.exists(f"results:try:{sym}")
+        locked = await pipe.execute()
+    except AttributeError:      # a client without pipelines: one call each
+        locked = [await redis.exists(f"results:try:{sym}") for sym in syms]
+    return any(not x for x in locked)
 
 
 def quarters_kept() -> int:
@@ -1297,6 +1354,41 @@ async def results_calendar_post(request: Request) -> Response:
     return await _calendar(request, frm, to, scope, ",".join(syms))
 
 
+def _quarters_job(store, keys: List[str]) -> "asyncio.Future[Dict[str, Entry]]":
+    """The one build of these quarters that every request for them waits on; it goes on when a request stops waiting, and is let go when it ends."""
+    k = tuple(keys)
+    job = _cal_jobs.get(k)
+    if job is None or job.done():
+        job = _cal_jobs[k] = asyncio.ensure_future(_entries_of(store, keys))
+
+        def ended(j: "asyncio.Future[Dict[str, Entry]]") -> None:
+            if _cal_jobs.get(k) is j:
+                del _cal_jobs[k]
+            if not j.cancelled() and j.exception() is not None:
+                log.warning("results calendar: quarters %s not built: %s", ", ".join(k), type(j.exception()).__name__)
+        job.add_done_callback(ended)
+    return job
+
+
+def _calendar_keys(decls: Dict[str, Dict[str, "Decl"]], lo: date, hi: date) -> List[str]:
+    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
+    return sorted(k for k in wanted if k and parse_quarter(k) is not None)
+
+
+WARM_CALENDAR_S = 45.0   # inside the 60 s after which a new process reports ready whatever its warm-up does (ready.READY_MAX_S)
+
+
+async def warm_calendar(store, ranges: List[Tuple[date, date]], wait_s: Optional[float] = None) -> bool:
+    """The start-up warm-up's own way in (api.py): builds the quarters behind these ranges and waits for them, longer than a visitor is kept waiting.
+    True when they are ready; False when they take longer (the build goes on in the background)."""
+    decls = await get_declarations(store)
+    jobs = [_quarters_job(store, keys) for keys in (_calendar_keys(decls, lo, hi) for lo, hi in ranges) if keys]
+    if not jobs:
+        return True
+    done, pending = await asyncio.wait(jobs, timeout=WARM_CALENDAR_S if wait_s is None else wait_s)
+    return not pending and all(not j.cancelled() and j.exception() is None for j in done)
+
+
 async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: str) -> Response:
     ctx = await current(request)
     today = today_ist()
@@ -1311,22 +1403,16 @@ async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: 
         if len(own) > 500 or not all(re.fullmatch(r"[A-Z0-9&_.-]{1,20}", s) for s in own):
             raise fail(400, "bad_request", "symbols is a comma-separated list of up to 500 NSE symbols or BSE codes.")
         syms = own if syms is None else syms & own
-    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
-    keys = sorted(k for k in wanted if k and parse_quarter(k) is not None)
+    keys = _calendar_keys(decls, lo, hi)
     # Task #616 rework (11 Dec 2026): after a restart the first request builds each quarter (6 to 21 s measured, more while the server is busy) and the
     # dashboard waited 40 s+ on "Loading…". The build now goes on in the background and this answer stops after CAL_WAIT_S with a reason and a
     # Retry-After; the next request finds the quarter ready.
-    job = _cal_jobs.get(tuple(keys))
-    if job is None or job.done() and (job.cancelled() or job.exception() is not None):
-        job = _cal_jobs[tuple(keys)] = asyncio.ensure_future(_entries_of(store, keys))
     try:
-        entries = await asyncio.wait_for(asyncio.shield(job), CAL_WAIT_S)
+        entries = await asyncio.wait_for(asyncio.shield(_quarters_job(store, keys)), CAL_WAIT_S)
     except asyncio.TimeoutError:
+        request.scope[SCOPE_NOTE] = "CalendarBeingPrepared"   # "errors today" names the cause: before, 22 of these read only "HTTP 503"
         return Response(content=jsonx.dumps({"status": "busy", "detail": "The results calendar is being prepared after an update. Try again in a minute."}),
                         status_code=503, media_type="application/json", headers={"Retry-After": "30", "Cache-Control": "no-store"})
-    finally:
-        if job.done():
-            _cal_jobs.pop(tuple(keys), None)
     body = {"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
             "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."}
     if syms is None:   # task #728: every company, no member list (scope=all, no symbols): the same answer for every visitor, kept a minute by the browser

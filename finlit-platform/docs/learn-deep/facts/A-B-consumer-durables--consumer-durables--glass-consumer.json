@@ -1,0 +1,989 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--glass-consumer",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:09:03+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Glass - Consumer",
+  "column": "basic_industry",
+  "value": "Glass - Consumer",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Glass - Consumer",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "LAOPALA",
+    "name": "La Opala RG Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.28,
+      "to": 66.51,
+      "change": 0.23
+     },
+     "fii": {
+      "from": 0.48,
+      "to": 0.42,
+      "change": -0.06
+     },
+     "dii": {
+      "from": 18.6,
+      "to": 16.5,
+      "change": -2.1
+     },
+     "public": {
+      "from": 14.64,
+      "to": 16.58,
+      "change": 1.94
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 0.23,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -0.06,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -2.1,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 1.94,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 1,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 66.28,
+    "to": 66.51,
+    "change": 0.23,
+    "companies": 1
+   },
+   "fii": {
+    "from": 0.48,
+    "to": 0.42,
+    "change": -0.06,
+    "companies": 1
+   },
+   "dii": {
+    "from": 18.6,
+    "to": 16.5,
+    "change": -2.1,
+    "companies": 1
+   },
+   "public": {
+    "from": 14.64,
+    "to": 16.58,
+    "change": 1.94,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Durables": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -672.0,
+      "equityHoldingsCr": 192633.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 1416.0,
+      "equityHoldingsCr": 190948.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 1091.0,
+      "equityHoldingsCr": 191724.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -402.0,
+      "equityHoldingsCr": 172174.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -586.0,
+      "equityHoldingsCr": 179333.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -1508.0,
+      "equityHoldingsCr": 182061.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -661.0,
+    "netCrSumText": "−661",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 2,
+    "soldIn": 4,
+    "holdingsCrLatest": 192633.0,
+    "holdingsChangeCr": 10572.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Durables sector, of which Glass - Consumer is a part; never quote them as Glass - Consumer's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--glass-consumer",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "imports_subject_tonnes",
+    "label": "Imports of opal glassware from China PR and UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "Apr 2020 to Mar 2021 (DGTR's period of investigation)",
+    "value": 3410,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 16,
+    "quote": "Subject imports MT 2,466 3,041 6,6s9 3,410"
+   },
+   {
+    "measure": "imports_subject_tonnes_fy18",
+    "label": "Imports of opal glassware from China PR and UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "FY18",
+    "value": 2466,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 16,
+    "quote": "Subject imports MT 2,466 3,041 6,6s9 3,410"
+   },
+   {
+    "measure": "imports_china_tonnes",
+    "label": "Imports of opal glassware from China PR (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "Apr 2020 to Mar 2021",
+    "value": 2993,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 16,
+    "quote": "China PR MT 2,158 2,343 4,386 2,993"
+   },
+   {
+    "measure": "imports_uae_tonnes",
+    "label": "Imports of opal glassware from UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "Apr 2020 to Mar 2021",
+    "value": 417,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 16,
+    "quote": "UAE MT 308 697 417"
+   },
+   {
+    "measure": "imports_other_tonnes",
+    "label": "Imports of opal glassware from other countries (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "Apr 2020 to Mar 2021",
+    "value": 517,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 16,
+    "quote": "Other imports MT 1,598 1,619 t,240 517"
+   },
+   {
+    "measure": "import_share_original",
+    "label": "Share of imports from China PR and UAE in Indian demand, injury period of the original investigation (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "injury period of the original investigation",
+    "value": 42,
+    "unit": "% of Indian demand",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 36,
+    "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+   },
+   {
+    "measure": "import_share_first_review",
+    "label": "Share of imports from China PR and UAE in Indian demand, injury period of the first sunset review (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "injury period of the first sunset review",
+    "value": 4,
+    "unit": "% of Indian demand",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 36,
+    "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+   },
+   {
+    "measure": "import_share_2022_review",
+    "label": "Share of imports from China PR and UAE in Indian demand at the 2022 review (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "Apr 2020 to Mar 2021",
+    "value": 12,
+    "unit": "% of Indian demand",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 36,
+    "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+   },
+   {
+    "measure": "capacity_2011",
+    "label": "Indian opal glassware capacity in 2011 (the Authority's note) (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "2011",
+    "value": 3500,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 36,
+    "quote": "increase in the capacity from 3,500 MT (2011) to 55,000 MT at present."
+   },
+   {
+    "measure": "capacity_2022",
+    "label": "Indian opal glassware capacity at the 2022 review (the Authority's note) (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "at the 2022 review",
+    "value": 55000,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 36,
+    "quote": "increase in the capacity from 3,500 MT (2011) to 55,000 MT at present."
+   },
+   {
+    "measure": "capacity_installed_submitted",
+    "label": "Installed capacity of the three Indian producers, as the domestic industry submitted it (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "at the 2022 review",
+    "value": 54500,
+    "unit": "tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 31,
+    "quote": "includes three producers with a total installed capacity of 54,500 MT."
+   },
+   {
+    "measure": "planned_investment",
+    "label": "Investment the Indian producers planned to expand capacity (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "at the 2022 review",
+    "value": 305,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 34,
+    "quote": "the Indian industry is also plaruring further investments to the tune of Rs. 305 crores in future to expand their production capacities"
+   },
+   {
+    "measure": "price_decline",
+    "label": "Fall in the price of opal glassware over the base year (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+    "period": "FY13 to Apr 2020-Mar 2021",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+    "page": 33,
+    "quote": "Decline over base year (-)12%"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 1,
+  "companies_100cr_plus": 1,
+  "total_value_cr": 1638,
+  "total_value_text": "1,638",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 17.9,
+  "median_pb": 2.0,
+  "median_roe": 11.2,
+  "median_roce": 14.5,
+  "median_operating_margin": 35.5,
+  "median_sales_cagr": 7.9,
+  "median_profit_cagr": 13.2,
+  "median_return_1y": -27.4,
+  "median_dividend_yield": 3.4,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 17.9,
+  "with_pe_ttm": 1,
+  "rose_1y": 0,
+  "fell_1y": 1,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    90.9,
+    84.5,
+    68.4,
+    71.4,
+    101.4
+   ],
+   "net_profit": [
+    26.8,
+    24.0,
+    16.2,
+    26.2,
+    25.3
+   ],
+   "revenue_text": [
+    "91",
+    "84",
+    "68",
+    "71",
+    "101"
+   ],
+   "net_profit_text": [
+    "27",
+    "24",
+    "16",
+    "26",
+    "25"
+   ],
+   "revenue_yoy_pct": 11.6,
+   "revenue_qoq_pct": 42.0,
+   "net_profit_yoy_pct": -5.6,
+   "net_profit_qoq_pct": -3.4,
+   "op_margin_pct": [
+    38.7,
+    37.4,
+    36.3,
+    36.3,
+    35.6
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "LAOPALA",
+   "isin": "INE059D01020",
+   "name": "La Opala RG Ltd",
+   "market_cap": 1637.81,
+   "pe": 17.87,
+   "pb": 2.01,
+   "roe": 11.25,
+   "roce": 14.52,
+   "dividend_yield": 3.39,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 7.9,
+   "profit_cagr": 13.24,
+   "operating_margin": 35.54,
+   "return_1y": -27.37,
+   "ret_3m": -8.69,
+   "ret_6m": -19.57,
+   "pct_from_high": 30.76,
+   "sector": "Glass - Consumer",
+   "market_cap_text": "1,638",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Glass - Consumer",
+   "ttm_net_profit": 91.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.87,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LAOPALA",
+   "name": "La Opala RG Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    90.9,
+    84.5,
+    68.4,
+    71.4,
+    101.4
+   ],
+   "operating_profit": [
+    35.2,
+    31.6,
+    24.8,
+    25.9,
+    36.1
+   ],
+   "net_profit": [
+    26.8,
+    24.0,
+    16.2,
+    26.2,
+    25.3
+   ],
+   "other_income": [
+    6.4,
+    8.2,
+    3.3,
+    13.7,
+    4.0
+   ],
+   "total_income": [
+    97.3,
+    92.8,
+    71.7,
+    85.0,
+    105.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.5,
+   "revenue_qoq_pct": 42.1,
+   "net_profit_yoy_pct": -5.5,
+   "op_margin_pct": [
+    38.7,
+    37.4,
+    36.3,
+    36.3,
+    35.6
+   ],
+   "revenue_text": [
+    "91",
+    "84",
+    "68",
+    "71",
+    "101"
+   ],
+   "net_profit_text": [
+    "27",
+    "24",
+    "16",
+    "26",
+    "25"
+   ],
+   "other_income_text": [
+    "6",
+    "8",
+    "3",
+    "14",
+    "4"
+   ],
+   "total_income_text": [
+    "97",
+    "93",
+    "72",
+    "85",
+    "105"
+   ],
+   "total_income_yoy_pct": 8.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    323,
+    452,
+    365,
+    332,
+    309
+   ],
+   "net_profit_yearly": [
+    87,
+    123,
+    128,
+    97,
+    92
+   ],
+   "operating_profit_yearly": [
+    122,
+    172,
+    136,
+    108,
+    116
+   ],
+   "op_margin_yearly_pct": [
+    37.9,
+    38.1,
+    37.2,
+    32.6,
+    37.4
+   ],
+   "revenue_cagr_4y_pct": -1.1,
+   "ttm_net_profit": 91.67,
+   "pe_ttm": 17.87,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       22.2,
+       22.2,
+       22.2,
+       22.2,
+       22.2
+      ],
+      "reserves": [
+       718.3,
+       752.8,
+       829.3,
+       802.2,
+       798.2
+      ],
+      "total_equity": [
+       740.5,
+       775.0,
+       851.5,
+       824.4,
+       820.4
+      ],
+      "borrowings": [
+       14.0,
+       12.2,
+       8.7,
+       10.3,
+       8.3
+      ],
+      "other_liabilities": [
+       92.0,
+       109.8,
+       67.0,
+       66.5,
+       65.9
+      ],
+      "total_liabilities": [
+       105.9,
+       122.0,
+       75.7,
+       76.8,
+       74.2
+      ],
+      "total_assets": [
+       846.4,
+       896.9,
+       927.3,
+       901.1,
+       894.6
+      ],
+      "fixed_assets": [
+       108.2,
+       206.4,
+       196.8,
+       186.5,
+       169.0
+      ],
+      "cwip": [
+       108.3,
+       11.1,
+       5.7,
+       5.8,
+       1.6
+      ],
+      "investments": [
+       535.1,
+       553.8,
+       588.1,
+       598.9,
+       592.8
+      ],
+      "inventories": [
+       36.6,
+       75.7,
+       100.3,
+       70.6,
+       90.0
+      ],
+      "receivables": [
+       32.4,
+       36.2,
+       24.6,
+       28.7,
+       29.8
+      ],
+      "cash": [
+       0.0,
+       0.0,
+       0.2,
+       0.1,
+       0.1
+      ],
+      "current_assets": [
+       427.0,
+       536.5,
+       605.0,
+       614.5,
+       645.6
+      ],
+      "current_liabilities": [
+       59.9,
+       63.0,
+       29.8,
+       33.7,
+       32.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       127.0,
+       109.3,
+       68.2,
+       112.2,
+       67.6
+      ],
+      "investing": [
+       -75.0,
+       -68.9,
+       -24.8,
+       2.5,
+       22.6
+      ],
+      "financing": [
+       -24.5,
+       40.4,
+       -43.3,
+       -114.9,
+       -90.2
+      ],
+      "net_cash_flow": [
+       27.5,
+       80.9,
+       0.2,
+       -0.1,
+       0.0
+      ],
+      "capex": [
+       -207.1,
+       -108.1,
+       -8.2,
+       -124.1,
+       -65.3
+      ],
+      "free_cash_flow": [
+       -80.1,
+       1.2,
+       60.0,
+       -11.8,
+       2.3
+      ],
+      "dividends_paid": [
+       -33.3,
+       31.1,
+       -33.3,
+       -111.1,
+       -83.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      145.4,
+      88.9,
+      53.4,
+      116.2,
+      73.2
+     ],
+     "capex_to_revenue_pct": [
+      64.2,
+      23.9,
+      2.2,
+      37.4,
+      21.1
+     ],
+     "net_debt_cash_only": [
+      14.0,
+      12.2,
+      8.5,
+      10.2,
+      8.2
+     ],
+     "receivable_days": [
+      37,
+      29,
+      25,
+      32,
+      35
+     ],
+     "inventory_days": [
+      41,
+      61,
+      100,
+      78,
+      106
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "La Opala's revenue rose 11.5% in Jul–Sep 2026, but profit fell 5.5%; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 1 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name La Opala RG Glass tableware Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "La Opala's revenue rose 11.5% to ₹101 Cr, but profit fell 5.5% to ₹25.3 Cr as costs rose faster.",
+     "text": "13 Nov La Opala RG : revenue ₹101.4 Cr (+11.5%); operating profit ₹36.1 Cr (+2.6%); profit ₹25.3 Cr against ₹26.8 Cr. Oct Consumer durables output rose 21.4% in October 2026. MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of glass dinner sets, bowls, mugs and crystal for homes and gifting.",
+     "text": "La Opala is India's largest maker of opal glass i tableware, sold under the La Opala and Diva brands, plus crystalware. Sales rise in the festival and wedding seasons. Borosil Ltd, which also sells glassware, is covered under Houseware."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 1 consumer glass company; FinLit keeps it without a sub-industry. La Opala is checked against its reported results.",
+     "text": "Listed consumer glass maker, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures La Opala RG ₹101.4 Cr, +11.5% ₹25.3 Cr, −5.5% Opal glass tableware, crystal 13 Nov Source: La Opala results, 13 Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer durables output rose 21.4% in October 2026; La Opala's revenue rose 11.5% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you La Opala revenue ₹101.4 Cr (+11.5%) Jul–Sep 2026 Demand La Opala operating profit ₹36.1 Cr (+2.6%) Jul–Sep 2026 Margins narrower Consumer durables output (IIP) +21.4% Oct 2026 Household goods Retail inflation (CPI) 6.09% Oct 2026 Spending power Sources: La Opala; MoSPI ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Tableware makers earn high margins on branded opal glass i ; gas and power costs, and discounts in the festival season, move profit.",
+     "text": "Brands. Premium prices for known names. Seasons. Festivals and weddings lift sales. Energy. Furnaces use gas and power. Other income. Interest on cash adds to profit."
+    },
+    {
+     "key": "read",
+     "title": "How to read a tableware maker",
+     "lead": "Read revenue growth, operating margin, capacity use and other income first.",
+     "text": "Check What it tells you Revenue growth Demand Operating margin Costs Capacity use Volume Other income Cash returns Exports Overseas demand"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can La Opala turn higher sales into profit? Revenue rose 11.5% but operating profit only 2.6%.",
+     "text": "Supporting Pressuring Revenue +11.5% Profit −5.5% Festival season ahead Higher costs Strong brands Cheaper imports What would answer it: margins in Oct–Dec, the festival quarter."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue grew 11.5%: festival demand, brands, energy costs and imports drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Festival demand Gifting and weddings Oct–Dec Brands La Opala, Diva Pricing Energy Gas and power Margins Imports Cheaper glassware Competition"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "La Opala gave no numeric guidance with its results.",
+     "text": "Company What management said When La Opala RG Revenue +11.5%, operating profit +2.6%; no numeric guidance. Results, 13 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Quality rules, import duties and GST shape this group.",
+     "text": "Rule What it does Source Standards Quality control orders. BIS Trade Import duties. Ministry of Commerce Tax GST on glassware. GST rates (PIB) Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak demand, energy costs and cheap imports would show first.",
+     "text": "Risk The number that would show it early Demand Revenue Energy Margins Imports Prices Other income Profit"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, covering the festival season, by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did La Opala do in Jul–Sep 2026? Revenue +11.5% to ₹101 Cr; profit −5.5% to ₹25.3 Cr. What is opal glass? A white, toughened glass used for dinnerware. Where is Borosil Ltd covered? Under Houseware."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "BIS MoSPI La Opala RG results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-22T12:27:11+00:00"
+ }
+}

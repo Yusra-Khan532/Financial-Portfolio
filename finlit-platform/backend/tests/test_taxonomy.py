@@ -155,7 +155,8 @@ async def test_a_score_only_save_places_a_new_company_but_never_replaces_a_full_
     await store.save_score_only("TCS", "consolidated", {"symbol": "TCS", "model": "v1", "overall": 60, "band": "good", "name": "TCS",
                                                          "industry": "IT - Software", "sector": "Computers - Software & Consulting"})
     tcs = await store.classification("TCS")
-    assert tcs["industry"] == "IT - Software" and tcs["source"] == "nse_quote_page"   # no basic industry in a score row; NSE's quote page names TCS's industry
+    # no sub-industry in a score row; since 23 Dec 2026 its sector field's basic industry, inside the industry NSE's quote page names, places it fully
+    assert (tcs["industry"], tcs["basic_industry"], tcs["source"]) == ("IT - Software", "Computers - Software & Consulting", "basic_industry_field")
     await store.classify_all(force=True)                       # RELIANCE from its stored report: four levels
     before = await store.classification("RELIANCE")
     await store.save_score_only("RELIANCE", "consolidated", {"symbol": "RELIANCE", "model": "v1", "overall": 50, "band": "fair", "name": "Reliance",

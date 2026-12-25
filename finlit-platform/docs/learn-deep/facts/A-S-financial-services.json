@@ -52489,6 +52489,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      58584.3,
+      77779.9,
+      154138.5,
+      183894.2,
+      185491.2
+     ],
+     "effective_tax_rate_pct": [
+      25.0,
+      25.0,
+      14.8,
+      24.4,
+      23.2
+     ],
      "capex_to_revenue_pct": [
       1.6,
       2.0,
@@ -52790,6 +52804,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      41166.7,
+      50543.4,
+      74108.2,
+      89027.6,
+      89028.6
+     ],
+     "effective_tax_rate_pct": [
+      24.7,
+      25.5,
+      25.5,
+      25.3,
+      25.2
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -53098,6 +53126,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      156194.3,
+      189980.8,
+      259736.0,
+      300943.3,
+      315004.8
+     ],
+     "effective_tax_rate_pct": [
+      26.9,
+      25.0,
+      25.3,
+      25.7,
+      25.3
+     ],
      "capex_to_revenue_pct": [
       1.1,
       1.3,
@@ -53462,6 +53504,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      9748.2,
+      12559.9,
+      18724.7,
+      24770.8,
+      28666.0
+     ],
+     "effective_tax_rate_pct": [
+      26.0,
+      25.9,
+      25.2,
+      24.0,
+      25.1
+     ],
      "capex_to_revenue_pct": [
       2.0,
       2.1,
@@ -53708,6 +53764,17 @@
      "cash_conversion_pct": [
       -18.9,
       -45.6
+     ],
+     "finance_costs": [
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      16.4,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       0.1,
@@ -54025,6 +54092,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      11553.3,
+      14411.1,
+      22567.2,
+      28274.5,
+      29620.0
+     ],
+     "effective_tax_rate_pct": [
+      25.2,
+      24.8,
+      24.7,
+      24.3,
+      26.2
+     ],
      "capex_to_revenue_pct": [
       2.0,
       2.3,
@@ -54333,6 +54414,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      34922.7,
+      43389.2,
+      61390.7,
+      71036.3,
+      74075.0
+     ],
+     "effective_tax_rate_pct": [
+      25.2,
+      41.7,
+      24.9,
+      23.4,
+      18.0
+     ],
      "capex_to_revenue_pct": [
       2.0,
       1.6,
@@ -54702,6 +54797,20 @@
       -842.9,
       -700.1,
       -564.2
+     ],
+     "finance_costs": [
+      9498.3,
+      12201.4,
+      18399.5,
+      24309.7,
+      28231.8
+     ],
+     "effective_tax_rate_pct": [
+      26.2,
+      27.4,
+      27.0,
+      26.1,
+      26.8
      ],
      "capex_to_revenue_pct": [
       1.3,
@@ -55081,6 +55190,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      9734.3,
+      12931.3,
+      15521.8,
+      18454.6,
+      21521.0
+     ],
+     "effective_tax_rate_pct": [
+      23.7,
+      26.8,
+      25.8,
+      24.6,
+      24.8
+     ],
      "capex_to_revenue_pct": [
       0.2,
       0.6,
@@ -55324,6 +55447,22 @@
       1537.8,
       1058.6,
       1397.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      7.9,
+      6.3
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -55734,6 +55873,20 @@
       30.9,
       124.3
      ],
+     "finance_costs": [
+      22.1,
+      27.5,
+      15.1,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      31.3,
+      36.9,
+      24.2,
+      25.9,
+      25.5
+     ],
      "capex_to_revenue_pct": [
       4.3,
       17.6,
@@ -56095,6 +56248,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      46823.1,
+      51817.0,
+      68534.2,
+      80703.8,
+      88069.4
+     ],
+     "effective_tax_rate_pct": [
+      20.0,
+      36.9,
+      37.5,
+      33.1,
+      36.9
+     ],
      "capex_to_revenue_pct": [
       0.7,
       0.6,
@@ -56403,6 +56570,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      40178.5,
+      48032.8,
+      63363.7,
+      70733.3,
+      69477.3
+     ],
+     "effective_tax_rate_pct": [
+      39.2,
+      30.6,
+      36.3,
+      23.5,
+      22.7
+     ],
      "capex_to_revenue_pct": [
       1.1,
       3.8,
@@ -56720,6 +56901,23 @@
       null,
       -52.7,
       -1.0
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      45.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      26.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -57073,6 +57271,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      38815.5,
+      49942.2,
+      69899.1,
+      78264.9,
+      81859.9
+     ],
+     "effective_tax_rate_pct": [
+      23.1,
+      28.6,
+      28.6,
+      25.9,
+      21.9
+     ],
      "capex_to_revenue_pct": [
       4.3,
       1.0,
@@ -57430,6 +57642,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      4297.7,
+      5748.0,
+      9230.8,
+      12494.5,
+      14384.1
+     ],
+     "effective_tax_rate_pct": [
+      25.8,
+      25.9,
+      25.9,
+      25.8,
+      25.0
+     ],
      "capex_to_revenue_pct": [
       0.7,
       1.4,
@@ -57761,6 +57987,23 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      null,
+      null,
+      null,
+      15985.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      25.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -58032,6 +58275,23 @@
       86.1,
       97.1,
       99.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      17.8
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      25.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -58400,6 +58660,21 @@
       -42.2,
       -625.3,
       -989.1
+     ],
+     "finance_costs": [
+      null,
+      10.3,
+      7.7,
+      745.1
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      23.0,
+      21.5,
+      22.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -58796,6 +59071,20 @@
       -30.0,
       26.6
      ],
+     "finance_costs": [
+      3.1,
+      6.9,
+      2.2,
+      1.5,
+      0.7
+     ],
+     "effective_tax_rate_pct": [
+      30.2,
+      19.0,
+      8.3,
+      19.8,
+      10.9
+     ],
      "capex_to_revenue_pct": [
       null,
       0.4,
@@ -59104,6 +59393,17 @@
      "cash_conversion_pct": [
       861.3,
       1183.1
+     ],
+     "finance_costs": [
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      4.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -59433,6 +59733,23 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      22129.2,
+      24717.3,
+      32340.8,
+      36826.2,
+      40538.7
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      11.0,
+      26.4,
+      26.1,
+      27.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, the tax line is a credit"
+     ],
      "capex_to_revenue_pct": [
       0.8,
       0.7,
@@ -59750,6 +60067,18 @@
       83.1,
       84.3,
       88.4
+     ],
+     "finance_costs": [
+      9.7,
+      9.1,
+      9.4,
+      13.3
+     ],
+     "effective_tax_rate_pct": [
+      23.9,
+      21.5,
+      25.1,
+      22.9
      ],
      "capex_to_revenue_pct": [
       0.7,
@@ -60097,6 +60426,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      43035.5,
+      52990.1,
+      72117.6,
+      82680.7,
+      89137.5
+     ],
+     "effective_tax_rate_pct": [
+      36.6,
+      25.1,
+      26.1,
+      24.7,
+      23.2
+     ],
      "capex_to_revenue_pct": [
       1.2,
       null,
@@ -60389,5 +60732,94 @@
     }
    ]
   }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-21T15:37:45+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-21",
+     "value": 92.3532
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.5
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-21",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "refreshed": {
+  "statements": "2026-12-22T21:51:23+00:00",
+  "macro": "2026-12-22T21:51:23+00:00",
+  "schemes": "2026-12-22T21:51:23+00:00"
  }
 }

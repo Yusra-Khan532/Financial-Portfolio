@@ -43,6 +43,9 @@ runs() {
 }
 runs "Platform CI|completed|success" "Security|completed|success" "codeql|completed|success" "platform-image|completed|success"
 export DEPLOY_SH="$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" IMAGE_ID_CMD="cat $T/image" DISK_PCT_CMD="echo 40" CI_RUNS_CMD="echo \$CI_SHA > $T/ci.sha; if [ -f $T/ci-\$CI_SHA.json ]; then cat $T/ci-\$CI_SHA.json; else cat $T/ci.json; fi"
+# the host's readings for the handover gate (section 20): a calm host in every section, so each deploy goes at once
+printf 'MemTotal: 2000000 kB\nMemAvailable: 900000 kB\n' > "$T/meminfo"; printf 'some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.10 avg300=0.00 total=0\n' > "$T/psi"
+export HOST_SWAPIN_CMD="echo 0" HOST_MEMINFO="$T/meminfo" HOST_PSI="$T/psi" LONG_RUNNING_CMD="true" HANDOVER_RECHECK_S=0
 export AUTO_DEPLOY_MIN_GAP_MIN=0                       # every section but 14 deploys back to back: the deploy slot (one deploy every N minutes) is off
 A="${AUTO_DEPLOY_SH:-$HERE/auto-deploy.sh}"           # AUTO_DEPLOY_SH=<another copy> runs these tests against it (an older version, say)
 mkdir -p "$FINLIT_HOME/state"; date +%s > "$FINLIT_HOME/state/last_daily_clean"   # today's daily cleaning is done, so the tests below only see what they ask for
@@ -370,4 +373,38 @@ ok "...its kept red is gone" "0" "$(grep -c "^${K[31]} " "$FINLIT_HOME/state/ci_
 runs "Platform CI|completed|failure" "Security|in_progress||1"; cp "$T/ci.json" "$T/redrunning.json"; cp "$T/running.json" "$T/ci.json"
 at "${K[40]}" redrunning; check
 ok "a red with a run still going is not kept" "0" "$(grep -c "^${K[40]} " "$FINLIT_HOME/state/ci_reds")"
+
+# 20. the host first (23 Dec 2026, for #899): a website deploy waits for a calm host (no active swap-in, low memory pressure, enough MemAvailable,
+#     no long job running), saying why with the numbers; past HANDOVER_WAIT_MIN it is deferred, never failed, and takes no slot; force skips it.
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+runs "Platform CI|completed|success" "Security|completed|success"; rm -f "$T"/ci-*.json "$FINLIT_HOME/state/ci_verdicts" "$FINLIT_HOME/state/ci_reds"
+L="$FINLIT_HOME/logs/auto-deploy.log"; lines() { wc -l < "$L"; }; since() { tail -n +"$(( $1 + 1 ))" "$L"; }
+commit g1; reset; n=$(lines); FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "a calm host: deployed at once" "backup deploy" "$(calls)"
+ok "...saying what it read" "1" "$(since "$n" | grep -c 'the host is calm for the handover: swap-in 0/s (under 500), memory pressure full avg60 0.10% (under 3), MemAvailable 878 MB (at least 250), long jobs running: none')"
+printf '900\n120\n' > "$T/sw"; SW="x=\$(head -n 1 $T/sw); if [ -n \"\$x\" ]; then echo \$x; sed -i 1d $T/sw; else echo 0; fi"
+commit g2; reset; n=$(lines); HOST_SWAPIN_CMD="$SW" FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "swapping actively, then calm: it waits, then deploys" "backup deploy" "$(calls)"
+ok "...and says why it waited, with the numbers" "1" "$(since "$n" | grep -c 'waiting for a calm host before deploying .*: swapping actively (swap-in 900/s (under 500)')"
+commit g3; G3="$(git -C "$W" rev-parse HEAD)"; reset; n=$(lines); slot0="$(cat "$FINLIT_HOME/state/last_deploy_at")"; sleep 1
+HOST_SWAPIN_CMD="echo 2154" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" >/dev/null 2>&1; rc=$?
+ok "busy past the wait: deferred (no backup, no deploy), exit 0" "0 " "$rc $(calls)"
+ok "...said in the log, with the reason" "1" "$(since "$n" | grep -c "deferred: $G3 is not deployed now (the host stayed busy for 0 minutes: swapping actively")"
+ok "...no deploy slot taken, not counted as failed" "$slot0 0" "$(cat "$FINLIT_HOME/state/last_deploy_at") $(grep -cx "$G3" "$FINLIT_HOME/state/auto_failed_list" 2>/dev/null || echo 0)"
+reset; FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "...and the next calm check deploys it" "backup deploy $G3" "$(calls) $(cat "$FINLIT_HOME/state/auto_deployed_sha")"
+commit g4; reset; n=$(lines); LONG_RUNNING_CMD="echo ingest" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "a long job running: deferred, saying which" "1 " "$(since "$n" | grep -c 'a long job is running; swap-in 0/s .*long jobs running: ingest') $(calls)"
+printf 'full avg10=9.00 avg60=7.10 avg300=1.00 total=9\n' > "$T/psi_busy"; reset; n=$(lines); HOST_PSI="$T/psi_busy" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "memory pressure full avg60 7.1%: deferred" "1 " "$(since "$n" | grep -c 'stayed busy for 0 minutes: memory pressure;') $(calls)"
+printf 'MemAvailable: 204800 kB\n' > "$T/meminfo_low"; reset; n=$(lines); HOST_MEMINFO="$T/meminfo_low" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "200 MB available: deferred" "1 " "$(since "$n" | grep -c 'too little memory available; .*MemAvailable 200 MB') $(calls)"
+echo jobcodeY > "$FINLIT_HOME/state/jobs_pending"; reset; HOST_SWAPIN_CMD="echo 2154" HANDOVER_WAIT_MIN=0 FAKE_JOBS=moved bash "$A" >/dev/null 2>&1
+ok "a waiting jobs move is asked first, also when the deploy is deferred" "jobs" "$(calls)"
+reset; n=$(lines); HOST_SWAPIN_CMD="echo 2154" HANDOVER_WAIT_MIN=0 FAKE_MODE=ok bash "$A" force >/dev/null 2>&1
+ok "force: deployed without waiting, and said so" "1 backup deploy" "$(since "$n" | grep -c 'force: deploying without waiting for a calm host') $(calls | sed 's/ jobs$//')"
+commit g5; reset; LONG_RUNNING_CMD="exit 1" FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "the database cannot be asked about long jobs: decided on the host's memory alone" "backup deploy" "$(calls)"
+commit g6; reset; HOST_SWAPIN_CMD="echo 2154" HANDOVER_GATE=off FAKE_MODE=ok bash "$A" >/dev/null 2>&1
+ok "HANDOVER_GATE=off: no wait" "backup deploy" "$(calls)"
 exit $fail

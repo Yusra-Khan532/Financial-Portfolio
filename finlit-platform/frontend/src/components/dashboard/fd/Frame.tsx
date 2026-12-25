@@ -18,7 +18,7 @@ import { MINUS, nf } from "../../../lib/format";
 import { istToday } from "../../../lib/dashboard";
 import { FD_BY, FD_OWN_NAME, FD_PEOPLE, FD_PERSON_IDS, FD_TOUR, type FdId, type FdLayout, type FdPerson } from "../../../lib/fdLayout";
 import { FdInfo } from "./Kit";
-import { Waiting } from "../../LoadState";   // task #660 (01-1): a tile's waiting line says when it is slow and offers Retry, as the boxes do
+import { RetryButton, Waiting } from "../../LoadState";   // task #660 (01-1): a tile's waiting line says when it is slow and offers Retry, as the boxes do
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pct = (v: number | null | undefined) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), 2) + "%");
@@ -140,6 +140,7 @@ export const useIndexCloses = (code: string) => useIndexClosesShared(code);   //
 
 /** The money tile reads section 01's own figures and the alerts tile section 02's own counts, so a tile and its section never disagree. */
 export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean; /** the total of every holding */ total?: number | null;
+  /** the prices were asked for and did not come (a refusal, a server fault) */ failed?: boolean;
   /** the funds' NAV date ("14 Dec"), for the i */ navOn?: string | null;
   /** section 01's list that could not be loaded ("Your mutual funds could not be loaded"); the total waits for it */ missing?: string | null };
 /** `month`: alert groups this month (one per stock and kind, U-18: the same count as section 02). */
@@ -148,11 +149,15 @@ export type TileAlerts = { nNew: number; own: number; month: number; ready: bool
 export function moneySub(m: TileMoney): string {
   if (m.missing) return m.missing;
   if (!m.shares) return m.today != null ? "Your funds and ETFs" : "Add your investments to see this";
-  if (!m.known) return m.loading ? "Loading prices…" : "No price for your shares yet";
+  if (!m.known) return m.loading ? "Loading prices…" : m.failed ? "Prices could not be loaded just now" : "No price for your shares yet";
   const base = `${m.rose} of your ${m.shares} ${m.shares === 1 ? "share is" : "shares are"} up`;
+  if (m.today == null && m.total == null) return `${base} · add how many you hold to see the amount`;   // names only (23 Dec 2026): the amount stayed "–" with no reason
   const miss = m.known < m.shares ? ` · ${m.shares - m.known} without a figure today` : "";
   return base + miss + (m.total != null ? ` · total ${rupees(m.total).replace(/^\+/, "")}` : "");
 }
+
+/** How soon the results are asked for again after they could not be loaded. */
+export const RESULTS_AGAIN_MS = 30_000;
 
 export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   money: TileMoney; alerts: TileAlerts; /** every symbol held or followed */ follow: string[];
@@ -168,6 +173,17 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   const askResults = async () => { for (const o of [resMine, resAny]) await qc.cancelQueries({ queryKey: feedKey("result", o), exact: true }); await Promise.all([res.refetch(), resAll.refetch()]); };
   const closes = useIndexCloses("NIF50").data;
   const breadth = useBreadthFromUniverse();
+  // 23 Dec 2026: a refused or failed answer read as "No results from your stocks today", and nothing asked again. Now the tile says it could not load them and
+  // asks again by itself: after RESULTS_AGAIN_MS, or as long as the server said to wait (Retry-After) when that is longer.
+  const resFailed = [res, resAll].filter((q) => q.isError && !q.data), failedAt = Math.max(0, ...resFailed.map((q) => q.errorUpdatedAt));
+  const told = Math.max(0, ...resFailed.map((q) => (q.error as { body?: { retryAfter?: number } } | null)?.body?.retryAfter || 0)) * 1000;
+  const askFailed = useRef(() => {});
+  useEffect(() => { askFailed.current = () => resFailed.forEach((q) => void q.refetch()); });
+  useEffect(() => {
+    if (!failedAt) return;
+    const t = window.setTimeout(() => askFailed.current(), Math.max(RESULTS_AGAIN_MS, told));
+    return () => window.clearTimeout(t);
+  }, [failedAt, told]);
   // 1. your money today: section 01's total row, and how many of your shares are up
   const money = m.today != null ? <><span className={tone(m.today)}>{rupees(m.today)}</span> <small className={tone(m.today)}>{m.todayPct != null ? pct(m.todayPct) : ""}</small></> : MINUS;
   // 2. the Nifty 50: live (or the close it shows), its last closes and the whole market's up and down counts
@@ -179,8 +195,8 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   const mineRes = todayRes(res.data), anyRes = todayRes(resAll.data);
   const open = (ipos || []).filter((i) => i.status === "open"), closing = open.filter((i) => i.closeDate === today);
   const resValue = mineRes.length ? `${mineRes.length} of your ${mineRes.length === 1 ? "companies reports" : "companies report"} today` : closing.length ? `IPO closing today: ${closing.length}`
-    : open.length ? `IPO open now: ${open.length}` : anyRes.length ? `${anyRes.length} results today` : ipos ? "No results or IPO today" : MINUS;
-  const resSub = res.isLoading ? <Waiting as="span" retry={askResults}>Loading results…</Waiting> : mineRes.length ? mineRes.slice(0, 2).map(who).join(" · ") + (mineRes.length > 2 ? ` · ${mineRes.length - 2} more` : "")
+    : open.length ? `IPO open now: ${open.length}` : anyRes.length ? `${anyRes.length} results today` : ipos && res.data && resAll.data ? "No results or IPO today" : MINUS;   // "none" only once every answer is in
+  const resSub = !res.data ? (res.isError ? <span className="ls-note ls-failed" role="alert">Results could not be loaded just now. <RetryButton retry={askResults} status={false} /></span> : <Waiting as="span" retry={askResults}>Loading results…</Waiting>) : mineRes.length ? mineRes.slice(0, 2).map(who).join(" · ") + (mineRes.length > 2 ? ` · ${mineRes.length - 2} more` : "")
     : follow.length ? "No results from your stocks today" : anyRes.length ? `${anyRes.length} in the whole market` : "No results today";
   // 5. FII and DII on the latest day with a figure, how long each has bought or sold, and the last 12 sessions of FII
   const l = f?.latest, rf = f?.streaks?.fii, rd = f?.streaks?.dii, bars = (f?.days || []).slice(-12).map((d) => d.fii?.net ?? 0);
