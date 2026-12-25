@@ -13,7 +13,7 @@
 | 1 | Tracxn | L1 | Already submitted on 18 Dec; a company database, and the page only has to be checked and claimed |
 | 2 | Microsoft Edge Add-ons | L2 | Free by Microsoft's own page, on a Microsoft site, and our pictures and texts are ready; after Chrome has 1.6.0 |
 | 3 | SaaSHub | L3 | A directory of web apps, so a product like ours can fit; its rules must be read first |
-| 4 | Product Hunt | P5-I, in [`producthunt/LAUNCH.md`](producthunt/LAUNCH.md) | Free and well known, but it needs the founder's own account and a launch day; correct the pack first (section 4) |
+| 4 | Product Hunt | P5-I, in [`producthunt/LAUNCH.md`](producthunt/LAUNCH.md) | Free and well known, but it needs the founder's own account and a launch day; use the pack only after #2653 is merged (section 4) |
 | 5 | Startup Ranking | L4 | Says it is free; a plain company page |
 | 6 | SaaSworthy | L5 | Free by its own words, but its team decides, and it is a site for business software |
 | 7 | Peerlist | L6 | Only from a person's profile, and it goes live at once |
@@ -117,15 +117,11 @@ Its [FAQ](https://alternativeto.net/faq/) says it does not accept apps "only ava
 
 Crunchbase, Wellfound, LinkedIn, Instagram, X and YouTube. Wellfound's page shows the full About text without signing in (read 25 Dec 2026), which `QUEUE.md` still lists as open.
 
-## 4. Correct in the Product Hunt pack before it is used
+## 4. The Product Hunt pack
 
-The pack is good, and Product Hunt's description limit is now 500 characters, so its text fits. Four things are out of date. They are in a file with its own test, so they are listed here and not changed:
-- It says "45 tools"; the list holds 44. Use "40+ tools".
-- It says "1,261 glossary terms"; the file holds 1,274. Use "1,200+".
-- It uses the name "FinLit"; the rule now is "FinLit Ventures".
-- It lists five topics; Product Hunt takes one to three launch tags.
+Four things in it were out of date: the tool count, the glossary count, the name and the number of topics. Pull request #2653 corrects them and its test. Use the pack only after #2653 is merged.
 
-The pictures are of 18 Dec. Look at the home page before the launch and take that picture again if the page has changed.
+The pictures are of 18 Dec. Look at the pages before the launch and take a picture again if its page has changed.
 
 ## 5. The prompts
 
