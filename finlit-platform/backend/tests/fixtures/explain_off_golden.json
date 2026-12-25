@@ -1,0 +1,20 @@
+{
+ "captured_from": "main 965d898ba, ASK_EXPLAIN unset",
+ "cases": {
+  "have": {
+   "q": "What is the implied volatility of Infosys options before results?",
+   "rung": "have",
+   "text": "FinLit does not hold a figure that answers this directly on \"What is the implied volatility of Infosys options before results?\": it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. The nearest figures FinLit has are on these pages:\n- FinLit Learn (sector, industry and economy documents): finlitventures.com/learn\nAsk about one company, one figure or one period, and FinLit answers from the figures it holds."
+  },
+  "have_meaning": {
+   "q": "What is implied volatility?",
+   "rung": "have",
+   "text": "FinLit does not hold a figure that answers this directly on \"What is implied volatility?\": it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. The nearest figures FinLit has are on these pages:\n- FinLit Learn (sector, industry and economy documents): finlitventures.com/learn\nAsk about one company, one figure or one period, and FinLit answers from the figures it holds."
+  },
+  "data": {
+   "q": "How is cement demand doing?",
+   "rung": "data",
+   "text": "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\nFrom FinLit Learn:\n- 41 listed cement companies are worth ₹4,21,000 Cr; cement demand grew 6% in the quarter. (FinLit Learn: Cement & Cement Products › Key highlights · 18 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#key)"
+  }
+ }
+}

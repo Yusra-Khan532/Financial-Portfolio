@@ -68,6 +68,14 @@ IDLE_WINDOW_S = 6 * 3600.0
 # (world-classify, 210 MB) counted as "runs alone" and held everything behind them. They are kept in Redis now (IDLE_KEY, a server-wide reading,
 # nothing personal, expiring with the window) and read back at the first decision after a start; without Redis the supervisor starts empty, as before.
 IDLE_KEY = "jobs:idle-free"
+# 24 Dec 2026 (task #9 for #899, the coordinator's launch fix): when each due job became due (_due_since) lived only in the supervisor's memory, so
+# every restart of the jobs container (each deploy) set it back to the restart: a job starved for 24 hours had to wait STARVED_WAIT_S again before it
+# could take the run-alone turn. After the 19:45 UTC move on 24 Dec, ownership-insights (24 h starved) claimed only at 20:45, and data-shadow's retry
+# took the box 2.5 minutes before (it then held the queue about 47 minutes). It is kept in Redis now (DUE_KEY: job names and times only) and read
+# back once after a start, for jobs still due at that moment whose time is not in the future and not older than their last success. Missing,
+# unreadable or Redis down: the supervisor starts empty, as before. Who goes first, the slices, the promises and STARVED_WAIT_S are unchanged.
+DUE_KEY = "jobs:due-since"
+DUE_KEY_TTL_S = 2 * 86400
 # 20 Dec 2026 (the coordinator, from the live /api/jobs/status): on the 2 GB host nearly every job runs alone, and the world jobs, always past
 # their promise, took every run-alone turn: own-embed, doc-kpis, learning-loop, learn-tell-me and connection-map had never been attempted since
 # they merged, and quotes had not run since 18 Dec. A due job that has waited longer than its own rhythm plus STARVE_GRACE_H (since its last
@@ -254,6 +262,8 @@ class Supervisor:
         self._probe_cache: Dict[str, tuple] = {}
         self._last_reason: Dict[str, str] = {}
         self._due_since: Dict[str, float] = {}
+        self._due_loaded = False                    # DUE_KEY read back once after a start (task #9)
+        self._due_saved: Optional[Dict[str, float]] = None
         self.last_fresh_report: Optional[Dict[str, Any]] = None
         self.last_error: Optional[str] = None
         self.db_ok = True
@@ -778,11 +788,13 @@ class Supervisor:
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
         # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
         reserved = {"mb": float(self.outstanding_mb())}
+        await self._load_due(now, verdicts, states)
         for n, v in verdicts.items():
             if v.due:
                 self._due_since.setdefault(n, now.timestamp())
             else:
                 self._due_since.pop(n, None)
+        await self._save_due()
         # priority first, then first come first served among equals
         # Late jobs first, then the rest by priority. A bulk job that is only continuing (a resumable job back after its time cap or a restart) or is
         # still inside its promise goes to the back of the queue, so a long or repeating job (ingest, portfolios, prism) never holds up the jobs that
@@ -953,6 +965,44 @@ class Supervisor:
             return
         if old:
             self._idle_free = sorted(old + self._idle_free)[-500:]
+
+    async def _load_due(self, now: datetime, verdicts: Mapping[str, Verdict], states: Mapping[str, JobState]) -> None:
+        """Once after a start: when each job that is still due became due, as kept in Redis (DUE_KEY), before this run counts its own. Kept only
+        for a job that is due now, with a time not in the future and not older than its last success (a job that ran since starts clean). Any
+        failure (no Redis, a missing or odd value) leaves the counts as they are: each due job counts from now, as before (task #9)."""
+        if self._due_loaded:
+            return
+        self._due_loaded = True
+        try:
+            kept = await self.signals.get_json(DUE_KEY)
+        except Exception:                       # nosec B110 - a missing value only means counting from now, as before
+            log.info("jobs: when the due jobs became due was not read back from Redis; counting from now", exc_info=True)
+            return
+        if not isinstance(kept, dict):
+            return
+        back = 0
+        for name, t in kept.items():
+            v = verdicts.get(name)
+            if v is None or not v.due or name in self._due_since or isinstance(t, bool) or not isinstance(t, (int, float)):
+                continue
+            t = float(t)
+            st = states.get(name)
+            if t > now.timestamp() or (st is not None and st.last_success_at is not None and t < st.last_success_at.timestamp()):
+                continue
+            self._due_since[name] = t
+            back += 1
+        if back:
+            log.info("jobs: %d due jobs keep the time they became due across the restart (%s)", back, DUE_KEY)
+
+    async def _save_due(self) -> None:
+        """The due times, kept for the next start (only when they changed). A failure is logged; the supervisor carries on without it."""
+        if self._due_saved == self._due_since:
+            return
+        try:
+            await self.signals.set_json(DUE_KEY, {n: round(t, 1) for n, t in self._due_since.items()}, ttl=DUE_KEY_TTL_S)
+            self._due_saved = dict(self._due_since)
+        except Exception:                       # nosec B110 - kept for the next start only
+            log.info("jobs: the due times were not kept in Redis", exc_info=True)
 
     async def _save_idle(self) -> None:
         try:
