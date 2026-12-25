@@ -29,6 +29,12 @@ BACKEND = Path(__file__).resolve().parent.parent
 TESTS = BACKEND / "tests"
 TIMINGS = TESTS / "ci_timings.json"
 SHARDS = 4
+# Shard 0 runs in verify mode (LEARN_CLEAN_VERIFY=all and LEARN_MEMO_VERIFY=all, .github/workflows/platform-ci.yml): it works out afresh every
+# Learn answer the other shards take from memory, so the same file runs slower there. Measured on 24 Dec 2026 over 8 CI runs, on the 46 files that
+# ran on shard 0 in some runs and on another shard in others: median 1.15 to 1.21 (Learn and FinLit AI files 1.36, the rest 1.17). The plan
+# therefore counts each file SHARD0_SLOWER times on shard 0, and tests/ci_timings.json holds the seconds of the other shards (a time measured on
+# shard 0 is divided by it before it is kept: merge and from_runs).
+SHARD0_SLOWER = 1.2
 
 
 def test_files(tests_dir: Path = TESTS) -> list[str]:
@@ -42,18 +48,25 @@ def load_timings(path: Path = TIMINGS) -> dict[str, float]:
     return {name: float(sec) for name, sec in json.loads(path.read_text()).items()}
 
 
-def plan(files: list[str], timings: dict[str, float], shards: int = SHARDS) -> list[list[str]]:
-    """Greedy bin packing (longest first). Ties are broken by file name and by shard number, so the plan is the same on every run."""
+def plan(files: list[str], timings: dict[str, float], shards: int = SHARDS, slow0: float = SHARD0_SLOWER) -> list[list[str]]:
+    """Greedy bin packing (longest first), each file into the shard that would then have the least work, a file counting `slow0` times on
+    shard 0 (verify mode, see SHARD0_SLOWER). Ties are broken by file name and by shard number, so the plan is the same on every run."""
     known = [timings[f] for f in files if f in timings]
     fallback = statistics.median(known) if known else 1.0
     cost = {f: timings.get(f, fallback) for f in files}
+    weight = [slow0 if i == 0 else 1.0 for i in range(shards)]
     bins: list[list[str]] = [[] for _ in range(shards)]
     load = [0.0] * shards
     for f in sorted(files, key=lambda f: (-cost[f], f)):
-        i = min(range(shards), key=lambda i: (load[i], i))
+        i = min(range(shards), key=lambda i: (load[i] + cost[f] * weight[i], i))
         bins[i].append(f)
-        load[i] += cost[f]
+        load[i] += cost[f] * weight[i]
     return [sorted(b) for b in bins]
+
+
+def shard_seconds(shards: list[list[str]], timings: dict[str, float], slow0: float = SHARD0_SLOWER) -> list[float]:
+    """Each shard's planned seconds, shard 0's counted at its verify-mode speed."""
+    return [planned_seconds(s, timings) * (slow0 if i == 0 else 1.0) for i, s in enumerate(shards)]
 
 
 def planned_seconds(files: list[str], timings: dict[str, float]) -> float:
@@ -68,7 +81,8 @@ def merge(paths: list[str], files: list[str], old: dict[str, float], weight: flo
     for the first time takes this run's time; a file not measured this time keeps its old time; a file that no longer exists is dropped."""
     fresh: dict[str, float] = {}
     for p in paths:
-        fresh.update(json.loads(Path(p).read_text()))
+        on0 = Path(p).stem.endswith("-0")              # timings-0.json: measured on shard 0, at its verify-mode speed
+        fresh.update({f: sec / SHARD0_SLOWER if on0 else sec for f, sec in json.loads(Path(p).read_text()).items()})
     merged = dict(old)
     for f, sec in fresh.items():
         merged[f] = (1 - weight) * old[f] + weight * sec if f in old else sec
@@ -95,8 +109,9 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(plan(files, timings, args.shards)[args.shard]))
     elif args.cmd == "plan":
         unmeasured = [f for f in files if f not in timings]
-        for i, b in enumerate(plan(files, timings, args.shards)):
-            print(f"shard {i}: {len(b):3d} files, {planned_seconds(b, timings) / 60:5.1f} min planned")
+        shards = plan(files, timings, args.shards)
+        for i, (b, sec) in enumerate(zip(shards, shard_seconds(shards, timings))):
+            print(f"shard {i}: {len(b):3d} files, {sec / 60:5.1f} min planned" + (" (verify mode)" if i == 0 else ""))
         print(f"{len(files)} test files, {len(unmeasured)} without a measured time (counted as the median file)")
     else:
         merged = merge(args.paths, files, timings)

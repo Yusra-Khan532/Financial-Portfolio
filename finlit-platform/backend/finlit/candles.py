@@ -18,6 +18,8 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Dict, Iterable, List, Optional
 
+from . import finedge_end
+
 log = logging.getLogger(__name__)
 
 MIN_ROWS = 60          # fewer candles than this and the provider's series is left alone (a listing of last month is the exception: see apply)
@@ -132,8 +134,8 @@ def falls(t: List[str], c: List[Any], limit: float = FALL_FLAG) -> List[tuple]:
 # 22 Dec 2026 (for #899, docs/finlit-ai/FINEDGE-AFTER-26-DEC.md): after FinEdge's access ends no source gives FinLit a new split or bonus, so a
 # fall it would have explained is named on the report instead (snapshot: events.unadjustedFalls and a data-quality note); nothing is adjusted
 # from the prices alone
-ACTIONS_SOURCE_ENDS = date(2026, 12, 26)
-ACTIONS_NOTE = ("Splits and bonuses after 26 Dec 2026 are not in this data (FinLit's corporate-actions source ended then): per-share history, "
+ACTIONS_SOURCE_ENDS = finedge_end.LAST_DAY
+ACTIONS_NOTE = (f"Splits and bonuses after {finedge_end.LAST_DAY_TEXT} are not in this data (FinLit's corporate-actions source ended then): per-share history, "
                 "dividends per share and yields are not adjusted for one after that date unless it is marked here.")
 
 

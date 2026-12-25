@@ -55,6 +55,8 @@ const GOLD_LEAD = (
     <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>
   </>
 );
+/** Task #918: a data chip of the usual length (lib/fundChip dataChip), drawn unseen while the real one loads. */
+const CHIP_ROOM = "NAVs of 18 Dec 2026 for 8,372 of 8,408 live schemes · AUM: AMFI quarterly average to Sep 2026";
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false, tools?: React.ReactNode) => (
   <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={tools ? undefined : [{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
     lead={gold ? GOLD_LEAD : undefined}
@@ -268,7 +270,7 @@ export function FundListPage() {
   return (
     <>
       {HEAD("Mutual funds", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true,
-        <FundTools chip={dataChip(filt.data)} />)}
+        <FundTools chip={dataChip(filt.data)} wait={filt.isLoading ? CHIP_ROOM : undefined} />)}
       <div className="wrap mf mf-list">
         {/* Task #347 (23 Nov 2026, the team): the categories and the filters are one filter panel on the left of the table, "Hide filters" folds it to a
             narrow "Show filters" handle in the same place (never on the table), and it has the search box at the top. The choice is remembered here. */}
@@ -287,6 +289,8 @@ export function FundListPage() {
             when it did before (Chosen categories, with schemes listed), with the same figures. */}
         {overview && d && <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout}
           open={ovOpen} onToggle={() => setOvOpen((o) => !o)} />}
+        {!d && list.isLoading && !ready && !wishing && !none && <section className="mf-ov468 mf-ov747 room-kept" aria-hidden="true">{/* task #918: the overview line's room while the schemes load */}
+          <header className="mf-ov468-head"><h2>Mutual fund market overview</h2><p className="mf-ov468-meta">14,084 schemes, every plan and option • NAV as of 18 Dec 2026</p><span className="mf-howto-show mf-ov747-show">Show<i className="mf-howto-chev" /></span></header></section>}
         <FundsBar q={q} set={set} text={text} setText={setText} filters={filt.data} subs={subs} loading={list.isFetching} canScore={canScore}
           total={ready || wishing || none ? null : d ? d.total : null} onReset={resetAll} atStart={atStart} onScore={showByScore} />
         <div className="mf-main mf-full">

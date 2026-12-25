@@ -61,3 +61,14 @@ answer this just now. Please try again in a few minutes." (`frontend/src/lib/api
 guards that no concall route answers 502/504), `frontend/src/pages/ConcallMonitor.test.tsx`.
 
 A button with nothing to open is greyed and, when pressed, says why (for example "Companies file the transcript within 5 working days of the call (SEBI LODR)").
+
+## FinLit AI reads the calls (task #882)
+
+FinLit AI's tool `get_earnings_calls` (`backend/finlit/ask/concalls.py`) reads `GET /api/concalls/company/{symbol}` as the member: the company's
+cards (upcoming first, then newest; at most 8), each filing with its exchange link and filed date or the reason it is missing, and the stored AI
+summary of a call only for a plan that opens AI summaries (every paid plan; a visitor or Free gets the reason, never the text, and is not told whether
+one is stored). The route only reads: no summary is written, nobody's summaries are used, `concall_summary_mine` is not touched; a summary is looked
+up under the transcript's link, then the presentation's, and shown as the page shows it (`trim_cut`). The tool gives one summary's points at a time
+(the newest stored, or the call asked by `call_date`), each point word for word with the pages it cites as numbers, plus the quarters listed by
+`/api/earnings-calls/{symbol}` (their Gold answers are never opened by the tool, since opening one counts against the member's calls of the month).
+Tests: `backend/tests/test_ask_concalls_882.py`.

@@ -1,0 +1,114 @@
+{
+ "doc_id": "B72",
+ "path": "/learn/economy/emerging-vs-developed-markets-outlook",
+ "title": "Emerging and developed economies next year: what the IMF projects",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "The IMF's October 2026 growth projections for emerging and advanced economies in 2027, and why a growth projection is not a market forecast.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>IMF World Economic Outlook</b>, Oct 2026</span><span>Next release <b>IMF WEO Update, about late Jan 2027</b></span><span>Source: IMF</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Emerging market": "A country the IMF groups as an emerging market or developing economy, such as India, China or Brazil.",
+  "Advanced economies": "Countries the IMF groups as advanced, such as the United States, the euro area countries and Japan.",
+  "Projection": "An institution's estimate of a future figure, made on stated assumptions."
+ },
+ "questions": [
+  "Are emerging markets expected to do better than developed markets next year?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Are emerging markets expected to do better than developed markets next year?",
+   "a": "For growth, per the IMF (Oct 2026): 4.4% for emerging and developing economies in 2027 against 1.8% for advanced economies. Not a forecast of share prices; FinLit makes none.",
+   "src": "From Emerging and developed economies next year › The IMF's projections · IMF"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The IMF projects 2027 growth of 4.4% for emerging and developing economies and 1.8% for advanced economies; it projects output, not share prices.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Emerging and developing, 2027</small><b>4.4%</b><span>IMF projection</span></div><div class=\"kd-tile\"><small>Advanced, 2027</small><b>1.8%</b><span>IMF projection</span></div><div class=\"kd-tile\"><small>Gap</small><b>2.6 pts</b><span>Emerging minus advanced</span></div><div class=\"kd-tile\"><small>India, FY 2027/28</small><b>7.0%</b><span>IMF projection</span></div><div class=\"kd-tile\"><small>World, 2027</small><b>3.4%</b><span>IMF projection</span></div><div class=\"kd-tile\"><small>Market forecast</small><b>None</b><span>FinLit makes none</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 35
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The IMF's projections",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In the IMF's October 2026 <span class=\"kd-term\">Projection</span><button type=\"button\" class=\"kd-i\" data-g=\"Projection\" aria-label=\"What is Projection?\">i</button>s, <span class=\"kd-term\">Emerging market</span><button type=\"button\" class=\"kd-i\" data-g=\"Emerging market\" aria-label=\"What is Emerging market?\">i</button> and developing economies grow faster than <span class=\"kd-term\">Advanced economies</span><button type=\"button\" class=\"kd-i\" data-g=\"Advanced economies\" aria-label=\"What is Advanced economies?\">i</button> in each year to 2027.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Real GDP growth, %</th><th>2025</th><th>2026 (projected)</th><th>2027 (projected)</th></tr></thead><tbody><tr><td>World</td><td>3.5</td><td>3.1</td><td>3.4</td></tr><tr><td>Advanced economies</td><td>2.0</td><td>2.1</td><td>1.8</td></tr><tr><td>United States</td><td>2.3</td><td>2.3</td><td>2.3</td></tr><tr><td>Euro area</td><td>1.2</td><td>1.1</td><td>1.2</td></tr><tr><td>Japan</td><td>1.2</td><td>0.7</td><td>0.7</td></tr><tr><td>Emerging market and developing economies</td><td>4.5</td><td>3.7</td><td>4.4</td></tr><tr><td>Emerging and developing Asia</td><td>5.6</td><td>5.1</td><td>4.9</td></tr><tr><td>China</td><td>5.0</td><td>4.5</td><td>4.0</td></tr><tr><td>India (fiscal years)</td><td>7.8</td><td>7.0</td><td>7.0</td></tr><tr><td>Latin America and the Caribbean</td><td>2.5</td><td>2.3</td><td>2.5</td></tr></tbody></table></div><p>India's figures are for fiscal years starting in April; on a calendar-year basis the IMF projects 7.4% for 2026 and 7.0% for 2027. Source: <a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>, IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026).</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 103
+  },
+  {
+   "no": 3,
+   "key": "read",
+   "title": "What it does not say",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "A growth projection is about the economy, not share prices: returns also depend on the prices paid, on profits, and on currencies.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Growth is not returns</td><td>The IMF projects output; it publishes no forecast of share prices</td></tr><tr><td>Projections change</td><td>The IMF updates them in January, April, July and October</td></tr><tr><td>Risks</td><td>The IMF's own risk scenario would mean lower global growth in 2027</td></tr><tr><td>Groups hide spread</td><td>The Middle East and Central Asia group swings from −0.3% in 2026 to 6.3% in 2027</td></tr></tbody></table></div><p>FinLit holds no forecast of market returns and makes none.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 73
+  },
+  {
+   "no": 4,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on emerging and developed economies next year.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 89
+  },
+  {
+   "no": 5,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The projections are the IMF's, from its World Economic Outlook of October 2026, Table 1.1, published on 13 Oct 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>: World Economic Outlook, October 2026, Table 1.1 and its notes, published 13 Oct 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 16
+  }
+ ]
+}

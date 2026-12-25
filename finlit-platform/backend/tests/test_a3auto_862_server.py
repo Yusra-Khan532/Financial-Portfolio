@@ -49,7 +49,8 @@ def _not_yet_deep(monkeypatch, *doc_ids):
 
 
 def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch):
-    assert queue.queue() == [] or all(r["rank"] < 228 for r in queue.queue())   # every A3-extra rank is a session's now
+    # every A3-extra rank is a session's, except the two left to the pipeline on 23 Dec 2026 (the coordinator)
+    assert queue.queue() == [] or all(r["rank"] < 228 or r["rank"] in (235, 237) for r in queue.queue())
     q = queue.queue(holds=BEFORE_EXTRA)
     assert q and all(not queue.session_holds(r, holds=BEFORE_EXTRA) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
@@ -82,17 +83,25 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch
 def test_every_a3_extra_rank_is_held_by_its_session_and_the_pipeline_skips_them(monkeypatch):
     # 21 Dec 2026, 22:08 UTC (the coordinator): ranks 228-282 of the A3-extra queue are hand-written by named sessions; the Queue column stays "auto"
     autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    # 23 Dec 2026 (the coordinator): the 16 unwritten auto ranks split again; 235 and 237 left to the pipeline (A3-auto)
+    pipeline = {235, 237}
     want = {**{k: "A3-even-2" for k in range(228, 246)}, **{k: "data-even" for k in range(246, 264)},
-            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)}}
+            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)},
+            **{k: "data-even" for k in (243, 245, 274, 276)}, **{k: "A3-even-2" for k in (277, 279, 280, 281, 282)},
+            **{k: None for k in pipeline}}
     assert set(autos) == set(want) and all(queue.holder(autos[k]) == who for k, who in want.items())
     rows = {r["rank"]: r for r in queue.ranking()}
     assert queue.holder(rows[227]) is None and rows[227]["queue"] != "auto"
     _not_yet_deep(monkeypatch, *(r["doc_id"] for r in autos.values()), rows[227]["doc_id"])
     q = {r["doc_id"] for r in queue.queue()}
-    assert not q & {r["doc_id"] for r in autos.values()}
+    assert not q & {r["doc_id"] for k, r in autos.items() if k not in pipeline}
+    assert {r["doc_id"] for k, r in autos.items() if k in pipeline and not queue.redirected(r["doc_id"])} <= q
     assert {r["doc_id"] for r in autos.values()} <= {r["doc_id"] for r in queue.queue(holds=BEFORE_EXTRA)} | {r["doc_id"] for r in autos.values() if queue.redirected(r["doc_id"])}
     assert queue.why_not(autos[246]["doc_id"]) == "rank 246 (auto) is held by data-even"
     assert queue.why_not(autos[228]["doc_id"]) == "rank 228 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[243]["doc_id"]) == "rank 243 (auto) is held by data-even"
+    assert queue.why_not(autos[277]["doc_id"]) == "rank 277 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[275]["doc_id"]) == "rank 275 (auto) is held by A12b"
 
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
@@ -170,8 +179,14 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
-    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
-                                                                                                ("A3-even-2", 228, 245, []), ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []), ("A12b", 274, 282, [])]
+    # the console lists queue.SESSION_HOLDS as they stand (moved again on 23 Dec 2026, the coordinator; the first matching row wins)
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        ("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
+        ("data-even", 243, 245, [244]), ("A3-even-2", 228, 245, [235, 237]),
+        ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []),
+        ("data-even", 274, 276, [275]), ("A3-even-2", 277, 282, [278]), ("A12b", 274, 282, [])]
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        (s, f, la, list(left)) for s, _q, f, la, left in queue.SESSION_HOLDS]   # and the panel never drifts from the holds the pipeline uses
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
@@ -214,6 +229,21 @@ def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac)
     assert 8 <= auto.quick_minutes(AUTOS, doc) <= 12
     paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
     assert max(paras) <= 75                      # 70 words plus a handle's figure at most
+
+
+def test_a_statements_refreshed_fact_file_keeps_every_pipeline_paragraph_within_the_cap():
+    """A fact file with the stored balance sheet and cash flow (--refresh statements, #2084) adds the statements note to Balance sheet and
+    quality; that note read 85 words as one paragraph, over the 75-word cap above, so it is two paragraphs (A12b, 22 Dec 2026)."""
+    from finlit.learn.autowrite import handles, sections
+    f = _facts()
+    assert any(r.get("statements") for r in f.get("results_top") or []), "the autos fact file carries the stored statements"
+    reg = handles.Registry(f)
+    doc, _held = sections.assemble(sections.skeleton(f, reg, doc_id=AUTOS), reg, _writerlike(sections.skeleton(f, reg, doc_id=AUTOS), 1.0),
+                                   check=lambda *a: [])
+    bs = next(s for s in doc["sections"] if s["key"] == "bs")
+    assert "Cash conversion is cash from operations over net profit" in bs["body_html"]           # the note is there
+    paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
+    assert max(paras) <= 75
 
 
 def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_published():

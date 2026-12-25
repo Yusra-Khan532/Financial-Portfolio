@@ -8,11 +8,12 @@ crore values and plain floats.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from contextvars import ContextVar
 
 import re
 from datetime import date, datetime, timezone
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable, List, Optional
 
 RUPEES_PER_CRORE = 10_000_000
 
@@ -57,28 +58,68 @@ def rnd(value: Any, digits: int = 2) -> Optional[float]:
     return None if number is None else round(number, digits)
 
 
+# 23 Dec 2026 (for #899; the coordinator: "date value out of range" failed ingest runs on BSE-code companies, 543651, 503671, 532105, 526301,
+# 531337): a provider's placeholder for a missing date (0001-01-01T00:00:00, the minimum date of many back ends; 9999-12-31 for "no end") was read
+# as a real date, and date arithmetic later raised OverflowError and failed the whole load. A date outside these years, a value that is not a
+# calendar date (31/02/2026) and a timestamp that is not one (milliseconds) are read as missing; inside a load (bad_dates) each is named, so the
+# run records them (worker: errors.badDates) instead of failing. 1800: the oldest listed companies' dates (founded in the 1800s) stay real; 3000:
+# far past any date arithmetic in this code (a few years at most) and below the 9999 placeholders, so nothing else read before is read differently.
+DATE_MIN_YEAR, DATE_MAX_YEAR = 1800, 3000
+BAD_DATES_KEPT = 50
+_BAD_DATES: "ContextVar[Optional[List[str]]]" = ContextVar("finlit_bad_dates", default=None)
+
+
+@contextmanager
+def bad_dates():
+    """Collect, for the duration of one load (task-local), each value parse_date read as missing because it was not a usable date."""
+    token = _BAD_DATES.set([])
+    try:
+        yield _BAD_DATES.get()
+    finally:
+        _BAD_DATES.reset(token)
+
+
+def _bad(value: Any) -> None:
+    seen = _BAD_DATES.get()
+    if seen is not None and len(seen) < BAD_DATES_KEPT:
+        seen.append(str(value)[:40])
+    return None
+
+
+def _usable(d: Optional[date], value: Any) -> Optional[date]:
+    if d is None:
+        return _bad(value)
+    return d if DATE_MIN_YEAR <= d.year <= DATE_MAX_YEAR else _bad(value)
+
+
 def parse_date(value: Any) -> Optional[date]:
-    """Accepts ISO dates/datetimes, DD-Mon-YYYY, DD-MM-YYYY, DD/MM/YYYY and Unix seconds."""
+    """Accepts ISO dates/datetimes, DD-Mon-YYYY, DD-MM-YYYY, DD/MM/YYYY and Unix seconds. A date outside DATE_MIN_YEAR..DATE_MAX_YEAR (a provider's
+    placeholder for "no date"), or a value of these shapes that is no calendar date, is None (named inside bad_dates)."""
     if value is None or value == "":
         return None
     if isinstance(value, datetime):
-        return value.date()
+        return _usable(value.date(), value)
     if isinstance(value, date):
-        return value
+        return _usable(value, value)
     text = str(value).strip()
     if re.fullmatch(r"(19|20)\d{6}", text):  # FinEdge statement periods: 20260331
-        return _safe_date(int(text[:4]), int(text[4:6]), int(text[6:8]))
+        return _usable(_safe_date(int(text[:4]), int(text[4:6]), int(text[6:8])), value)
     if isinstance(value, (int, float)):
-        return datetime.fromtimestamp(value, tz=timezone.utc).date() if value > 100_000_000 else None
+        if value <= 100_000_000:
+            return None
+        try:
+            return _usable(datetime.fromtimestamp(value, tz=timezone.utc).date(), value)
+        except (OverflowError, ValueError, OSError):   # milliseconds, or a number that is no timestamp
+            return _bad(value)
     match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", text)
     if match:
-        return _safe_date(int(match[1]), int(match[2]), int(match[3]))
+        return _usable(_safe_date(int(match[1]), int(match[2]), int(match[3])), value)
     match = re.match(r"^(\d{1,2})[-/ ]([A-Za-z]{3})[A-Za-z]*[-/ ](\d{4})$", text)
     if match and match[2].lower() in _MONTHS:
-        return _safe_date(int(match[3]), _MONTHS[match[2].lower()], int(match[1]))
+        return _usable(_safe_date(int(match[3]), _MONTHS[match[2].lower()], int(match[1])), value)
     match = re.match(r"^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$", text)
     if match:
-        return _safe_date(int(match[3]), int(match[2]), int(match[1]))
+        return _usable(_safe_date(int(match[3]), int(match[2]), int(match[1])), value)
     return None
 
 

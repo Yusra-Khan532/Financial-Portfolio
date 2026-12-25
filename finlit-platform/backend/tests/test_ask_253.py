@@ -203,7 +203,7 @@ async def test_the_note_goes_with_the_question_and_the_search_keeps_to_the_kinds
     user = sent["messages"][-1]["content"]
     assert "the economy: FinLit first (get_india_economy)" in user and user.endswith("repo rate kya hai")
     assert 'Search only these sites: put site: and one of them in the query (for example "site:rbi.org.in")' in user   # task #349: in the note
-    assert sent["tools"] == T.definitions() and "allowed_domains" not in sent["tools"][-1]                              # the cached list is untouched
+    assert sent["tools"] == T.definitions(account=False) and "allowed_domains" not in sent["tools"][-1]                              # the cached list is untouched
     assert "Sources for this question" not in sent["system"][0]["text"]           # never in the cached system prompt
     assert res["text"].startswith("The repo rate")
 
