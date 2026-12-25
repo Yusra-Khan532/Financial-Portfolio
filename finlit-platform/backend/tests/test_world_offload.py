@@ -110,16 +110,17 @@ def test_a_world_holiday_is_left_out_not_counted_as_no_change():
 # ------------------------------------------------------------------------------------------------ the public-logs lint
 def test_every_offload_workflow_passes_the_lint_and_one_exists():
     flows = sorted((ROOT / ".github" / "workflows").glob("offload-*.yml"))
-    # Part 14a added factor-betas, 14b analog-stats, task #814 (FinLit AI F6) own-writer, task #899 news-sentiment
+    # Part 14a added factor-betas, 14b analog-stats, task #814 (FinLit AI F6) own-writer, task #899 news-sentiment and own-embed
     assert [f.name for f in flows] == ["offload-analog-stats.yml", "offload-deep-writer.yml", "offload-factor-betas.yml", "offload-news-sentiment.yml",
+                                       "offload-own-embed.yml",
                                        "offload-own-writer.yml", "offload-world-betas.yml"]
     assert lint.check_all(ROOT) == []
     for f in flows:
         text = f.read_text()
         assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
-    assert tasks.TASKS["world-betas"].workflow == flows[5].name and tasks.TASKS["factor-betas"].workflow == flows[2].name
-    assert tasks.TASKS["own-writer"].workflow == flows[4].name and tasks.TASKS["deep-writer"].workflow == flows[1].name
-    assert tasks.TASKS["news-sentiment"].workflow == flows[3].name
+    assert tasks.TASKS["world-betas"].workflow == flows[6].name and tasks.TASKS["factor-betas"].workflow == flows[2].name
+    assert tasks.TASKS["own-writer"].workflow == flows[5].name and tasks.TASKS["deep-writer"].workflow == flows[1].name
+    assert tasks.TASKS["news-sentiment"].workflow == flows[3].name and tasks.TASKS["own-embed-learn"].workflow == flows[4].name
     assert tasks.TASKS["analog-stats"].workflow == flows[0].name
 
 
@@ -465,6 +466,8 @@ class FakeGitHub:
 @pytest.mark.asyncio
 async def test_no_key_is_reported_cleanly_and_the_server_runs_the_reduced_version(store, monkeypatch):  # noqa: F811
     await seed(store)
+    # own-embed-learn first: monkeypatch puts them back last-deleted first, so ORDER stays news-sentiment, own-embed-learn for later tests
+    monkeypatch.delitem(tasks.TASKS, "own-embed-learn")                  # the same job's other task (task #899) has its own test
     monkeypatch.delitem(tasks.TASKS, "news-sentiment")                   # the same job's other task (task #899) has its own test
     monkeypatch.setitem(tasks.TASKS, "world-betas", replace(tasks.TASKS["world-betas"], fallback_limit=2))
     res = await dispatch.run(store, now=NIGHT, env={"OFFLOAD_SECRET": KEY}, job="offload-dispatch")
@@ -526,6 +529,8 @@ async def test_nights_without_the_key_stay_degraded_and_never_count_as_failing(s
 ], ids=["2310ist", "2359ist", "0001ist", "0230ist"])
 async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_deadline_falls_back(store, now, monkeypatch):  # noqa: F811
     await seed(store)
+    # own-embed-learn first: monkeypatch puts them back last-deleted first, so ORDER stays news-sentiment, own-embed-learn for later tests
+    monkeypatch.delitem(tasks.TASKS, "own-embed-learn")                  # sent by the same job (task #899): its own test
     monkeypatch.delitem(tasks.TASKS, "news-sentiment")                   # sent from 00:30 IST by the same job (task #899): its own test
     gh = FakeGitHub(204)
     env = {"OFFLOAD_SECRET": KEY, "OFFLOAD_GH_TOKEN": "ghp_test"}
@@ -570,7 +575,7 @@ async def test_offloaded_tasks_appear_in_jobs_status_with_freshness_and_alerts(o
     body = await jobs_status.build(store, store.redis, now, {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
     assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas", "analog-stats", "own-writer",
-                                                                                                                "deep-writer", "news-sentiment"]
+                                                                                                                "deep-writer", "news-sentiment", "own-embed-learn"]
     assert row["state"] == "idle" and "first run" in row["reason"] and not row["overdue"] and "world-betas" not in body["overdue"]
     assert {j["name"] for j in body["jobs"]} >= {"offload-dispatch", "world-sources"}
     async with http(oapp) as c:
@@ -655,5 +660,5 @@ def test_offload_task_order_does_not_depend_on_which_module_is_imported_first(fi
                          cwd=str(Path(__file__).resolve().parents[1]))
     assert out.returncode == 0, out.stderr[-2000:]
     got, order = out.stdout.strip().splitlines()
-    assert got.split(",") == ["world-betas", "factor-betas", "analog-stats", "own-writer", "deep-writer", "news-sentiment"]
+    assert got.split(",") == ["world-betas", "factor-betas", "analog-stats", "own-writer", "deep-writer", "news-sentiment", "own-embed-learn"]
     assert got == order

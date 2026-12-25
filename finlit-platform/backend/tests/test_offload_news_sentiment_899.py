@@ -60,7 +60,8 @@ def test_the_task_is_registered_for_github_with_its_workflow_the_dispatch_job_an
     spec = tasks.TASKS[ST.TASK]
     assert spec.runner == "github" and spec.workflow == FLOW.name and FLOW.is_file() and spec.job == "offload-dispatch"
     assert spec.fallback_limit == 0 and spec.fresh_h == ST.OFFLOAD_PROMISE_H and spec.dispatch_from == (0, 30)
-    assert list(tasks.TASKS)[-1] == ST.TASK                       # the fixed order: after the writers
+    names = list(tasks.TASKS)
+    assert names.index(ST.TASK) > names.index("deep-writer")      # the fixed order: after the writers (own-embed-learn, #899, comes after it)
     assert client.COMPUTE[ST.TASK] is R.compute and "sentiment_runner.py" in lint.QUIET_FILES
     job = registry.by_name({})["news-sentiment"]
     assert job.sla.hours == ST.OFFLOAD_PROMISE_H                  # the offload's promise is the server job's own
