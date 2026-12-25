@@ -61,6 +61,8 @@ export default function Landing926({ tour, live, member }: { tour: { src: string
   const { hash, key } = useLocation();
   const { view, id } = viewOf(hash);
   useDocTitle(TITLES[view], ABOUT);
+  // The first page of a visit keeps the title the server sent for "/" (lib/title.ts), and the Compare page and the plans view are at "/" too: they show their own.
+  useEffect(() => { if (view !== "home") document.title = `${TITLES[view]} · FinLit`; }, [view]);
 
   useInsertionEffect(() => { const r = document.documentElement; r.classList.add("lp926"); return () => r.classList.remove("lp926", "fx-vp", "fx-vc"); }, []);
   useLayoutEffect(() => {

@@ -210,6 +210,8 @@ export function portPage(src) {
 function forScreenReaders(p) {
   p = put(p, '<i class="l9-scan">', '<i aria-hidden="true" class="l9-scan">', 2);   // the moving light over a table is decoration
   p = put(p, '<div class="l9-kfx" role="img"', '<div class="l9-kfx" role="group"', 1);   // it holds buttons, which a "picture" hides
+  // the one sentence the site keeps from its old page (25 Dec 2026, search): what FinLit is, with the company's name
+  p = put(p, "<p>Every tool shows a company’s same three FinLit Prism scores", "<p>FinLit, by FinLit Ventures, is an Indian stock and mutual fund research platform. Every tool shows a company’s same three FinLit Prism scores", 1);
   // the Compare page and the plans view are pages of their own: each has a main heading
   for (const h of ['Indian stock research tools, <em>compared.</em>', 'Start free. <em>Add Prism when you need it.</em>']) p = put(p, `<h2 class="ui-h2--marketing">${h}`, `<h2 aria-level="1" class="ui-h2--marketing" role="heading">${h}`, 1);
   p = put(p, '<div class="ch-mt">', '<div aria-label="Comparison table" class="ch-mt" role="group" tabindex="0">', 1);   // scrolls sideways on a phone: arrow keys too

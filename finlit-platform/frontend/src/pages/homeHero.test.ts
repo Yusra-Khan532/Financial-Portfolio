@@ -39,4 +39,7 @@ describe("landing hero (#121)", () => {
     expect(stripSize("max-width: 760px")).toBeGreaterThan(16);
     expect(css).toMatch(/\.hh-strip em \{ font-style: normal;/);   // "Track what matters." upright, as in the picture
   });
+  it("says in plain words what FinLit is, where a visitor and a search engine both read it (25 Dec 2026)", () => {
+    expect(markup).toContain("FinLit, by FinLit Ventures, is an Indian stock and mutual fund research platform.");
+  });
 });

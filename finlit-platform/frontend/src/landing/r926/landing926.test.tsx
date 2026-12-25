@@ -159,6 +159,9 @@ describe("#926: the three views and their addresses", () => {
     expect(viewOf("#compare-hub")).toEqual({ view: "cmp", id: "" });
     expect(viewOf("#%E0%A4%A")).toEqual({ view: "home", id: "%E0%A4%A" });   // a broken address
   });
+  it("the Compare page and the plans view show their own title, also when the visit starts on them (the server's title is the landing page's)", () => {
+    expect(read("src/landing/r926/Landing926.tsx")).toMatch(/useDocTitle\(TITLES\[view\], ABOUT\);[\s\S]{0,260}if \(view !== "home"\) document\.title = `\$\{TITLES\[view\]\} · FinLit`/);
+  });
   it("dark is the default there only, and a saved choice always wins; the first paint follows the same rule", () => {
     expect([defaultThemeFor("/"), defaultThemeFor("/plans"), defaultThemeFor("/login")]).toEqual(["dark", "light", "light"]);
     expect(read("public/theme-init.js")).toContain('t = location.pathname === "/" ? "dark" : "light";');
