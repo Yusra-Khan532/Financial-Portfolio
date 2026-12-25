@@ -217,13 +217,18 @@ async def _refresh_records(store) -> None:
         _records["task"] = None
 
 
-async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
-    """One IPO's record for its crawler page, None when there is no such IPO. Read from the copy of every IPO's record (built once, then rebuilt in the
-    background); an id the copy does not hold is looked up on its own, so a new issue has its page before the next rebuild."""
-    if _records["rows"] is None:
+async def held_rows(store, wait: bool = True) -> Optional[Dict[int, Dict[str, Any]]]:
+    """Every IPO's stored row by its id, from the copy in memory (built once, then rebuilt in the background). None when there is no copy: the build
+    failed, or `wait` is False and the build has only been started (task #921: the list of years on /ipo never keeps the page waiting)."""
+    if _records["rows"] is None and not wait:
+        if not _records.get("task"):
+            _records["task"] = asyncio.create_task(_refresh_records(store))
+    elif _records["rows"] is None:
         if _records["lock"] is None:
             _records["lock"] = asyncio.Lock()
         async with _records["lock"]:            # many crawler requests at once after a restart: one build
+            if _records["rows"] is None and _records.get("task"):      # one is already running, started for the list of years on /ipo
+                await _records["task"]
             if _records["rows"] is None:
                 try:
                     rows, more = await _build_records(store)
@@ -232,7 +237,13 @@ async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
                     log.warning("IPO records for the crawler pages not built; this page is looked up on its own", exc_info=True)
     elif time.monotonic() - _records["t"] >= RECORDS_TTL_S and not _records.get("task"):
         _records["task"] = asyncio.create_task(_refresh_records(store))
-    rows = _records["rows"]
+    return _records["rows"]
+
+
+async def crawler_record(store, ig_id: int) -> Optional[Dict[str, Any]]:
+    """One IPO's record for its crawler page, None when there is no such IPO. Read from the copy of every IPO's record (held_rows); an id the copy does
+    not hold is looked up on its own, so a new issue has its page before the next rebuild."""
+    rows = await held_rows(store)
     if rows is not None and ig_id in rows:
         return page_record(rows[ig_id], (_records["more"] or {}).get(ig_id), _today())
     async with store.pool.acquire() as conn:

@@ -157,7 +157,7 @@ async def test_the_site_answers_each_theme_with_its_own_page_and_a_made_up_one_w
     small = await site.get("/discover/themes/nuclear-energy")
     assert small.status_code == 200 and small.headers["x-robots-tag"].startswith("noindex") and "<h1>Nuclear Energy</h1>" in small.text
     for p in ("not-a-theme-xyz", "Defence", "defence-and-aerospace/more"):
-        assert (await site.get(f"/discover/themes/{p}")).status_code == 404, p
+        assert (await site.get(f"/discover/themes/{p}", follow_redirects=True)).status_code == 404, p    # capitals may first move to small letters (task #917)
     old = await site.get("/discover/themes/renewable-power", follow_redirects=False)
     assert old.status_code == 301 and old.headers["location"] == "/discover/themes/renewable-energy-and-power"
     assert len(site.built) == 1                    # one board for all of them, the same one the page reads

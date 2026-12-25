@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import datastory, etf, p2a_flags, seo, seo_lists
+from finlit import datastory, etf, fundhouses, ipoyears, p2a_flags, seo, seo_lists
 from finlit.learn import pack, tree
 from finlit.learn.api import related
 from finlit.web import mount_frontend
@@ -20,7 +20,7 @@ from test_seo import BASE, INDEX
 
 FRONT = Path(__file__).resolve().parents[2] / "frontend" / "src"
 # Page types no server page links to yet, with the part of task #921 that adds the links. Take a type off this list with its pull request.
-KNOWN_GAPS = {"funds": "task #921 PR B: pages by fund house", "ipo": "task #921 PR C: pages by year"}
+KNOWN_GAPS: dict = {}
 
 
 def rows(n=369):
@@ -167,6 +167,8 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
 
 # ---------------------------------------------------------------- the walk: every page type of the sitemap from "/"
 THEMES = {"solar-technology": {"label": "Solar Technology", "broad": False, "n": 20}, "nuclear-energy": {"label": "Nuclear Energy", "broad": False, "n": 1}}
+HOUSES = fundhouses.houses_of([{"code": 119551, "name": "EXAMPLE BANKING AND PSU DEBT FUND", "amc": "Example Mutual Fund", "category": "Debt Scheme - Banking and PSU Fund"}])
+YEARS = ipoyears.years_of([{"id": 1913, "name": "Example Pumps", "board": "sme", "status": "listed", "openDate": "2025-11-03", "closeDate": "2025-11-05", "listingDate": "2025-11-10"}])
 COMPANIES = [("TCS", "Tata Consultancy Services Ltd", "IT"), ("500001", "Example Ltd", None)]
 
 
@@ -178,8 +180,12 @@ def rendered(path: str):
         return seo.render_directory(BASE, value or None, seo.bucket(COMPANIES))
     if p == seo.DATA_STORIES:
         return seo.render_data_stories(BASE, {s.slug: date(2026, 12, 21) for s in datastory.STORIES})
+    if p.startswith("funds/house/"):
+        return seo.render_fund_house(BASE, HOUSES[p.rsplit("/", 1)[1]])
+    if p.startswith("ipo/year/"):
+        return seo.render_ipo_year(BASE, value.split("/")[1], YEARS)
     if p in seo.PUBLIC:
-        lists = {"etfs": lambda: seo_lists.etfs_html(rows(3)), "superinvestors": seo_lists.investors_html, "learn": seo_lists.learn_html,
+        lists = {"ipo": lambda: seo_lists.years_html(YEARS), "funds": lambda: seo_lists.houses_html(fundhouses.brief(HOUSES)), "etfs": lambda: seo_lists.etfs_html(rows(3)), "superinvestors": seo_lists.investors_html, "learn": seo_lists.learn_html,
                  "learn/fno-academy": seo_lists.fno_html, "glossary": seo_lists.glossary_html, "discover": lambda: seo_lists.themes_html(THEMES)}
         return seo.render_static(BASE, p, lists[p]() if p in lists else "")
     if head == "stocks":
@@ -213,6 +219,10 @@ def walk() -> set:
 
 def kind(path: str) -> str:
     parts = path.strip("/").split("/")
+    if path.startswith("/funds/house/"):
+        return "funds/house"
+    if path.startswith("/ipo/year/"):
+        return "ipo/year"
     return parts[0] if len(parts) > 1 and parts[0] in ("stocks", "funds", "etfs", "ipo", "superinvestors", "glossary", "companies", "blog") else "/".join(parts[:2])
 
 
