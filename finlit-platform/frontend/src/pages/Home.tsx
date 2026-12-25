@@ -1,14 +1,12 @@
 import { MEDIA_V } from "../landing/mediaVersion";
-import { useEffect, useInsertionEffect, useLayoutEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { lazy, Suspense, useInsertionEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Icon } from "../lib/icons";
-import { useDocTitle } from "../lib/title";
+import { PageLoading } from "../components/LogoLoader";
 import { useAuthMaybe } from "../lib/auth";
 import { apiGet, type SearchIndex } from "../lib/api";
 import { notifyPlan } from "../lib/account";
 import { firstName } from "../lib/personName";   // task #660 (01-6): "Welcome back, Dash" for a name typed "dash check", as the Dashboard greets
-import { GoLiveMarkup } from "../landing/GoLiveMarkup";
 import type { GoLiveOptions } from "../landing/golive";   // types only: the script itself loads after the first paint (S6)
 import { OpeningAnimation } from "../landing/OpeningAnimation";
 import { LaunchSoon } from "../landing/LaunchSoon";
@@ -19,21 +17,9 @@ import "../styles/mf-showcase.css";
 import "../landing/golive.css";
 import "../landing/landing-overrides.css";   // task #553: the pack's changes, loaded after the live landing CSS
 
-/** On a phone (mobile-app.css shows it under 860px only): the landing's first doors. A member sees "Continue to your dashboard" first; everyone sees
- *  the three places people start most (Markets today, a company, the screener). Owner, 25 Nov 2026: open on the landing, go on from there. */
-function PhoneDoors() {
-  const user = useAuthMaybe()?.user;
-  return (
-    <div className="ma-doors">
-      {user && <Link to="/dashboard" className="ma-door ma-door--me"><span className="ma-door-i"><Icon name="table" /></span><span className="ma-door-t"><b>Continue to your dashboard</b><small>{firstName(user.name) ? `Welcome back, ${firstName(user.name)}` : "Welcome back"}: your stocks, alerts and portfolio</small></span><Icon name="arrow" /></Link>}
-      <nav className="ma-door-row" aria-label="Start here">
-        <Link to="/markets" className="ma-door-s"><Icon name="activity" /><span>Markets today</span></Link>
-        <Link to="/research" className="ma-door-s"><Icon name="search" /><span>Find a company</span></Link>
-        <Link to="/screener" className="ma-door-s"><Icon name="table" /><span>Screener</span></Link>
-      </nav>
-    </div>
-  );
-}
+/** Task #926: the page itself is a file of its own (95 KB that no other page needs). public/theme-init.js asks for it in the page head on "/", so it
+ *  comes with the main script, not after it (vite.config.ts writes its names there). */
+const Landing926 = lazy(() => import("../landing/r926/Landing926"));
 
 /** The product tour per page theme (the dark recording on the light page, the light one on the dark). The posters are the recordings' webp stills
  *  (the same frames as landing/golive/tour-*-poster.jpg, half the bytes; S6, task #666). public/theme-init.js asks for the same poster in the page
@@ -43,19 +29,6 @@ export const TOURS = {
   dark: { src: `/landing/finlit-tour-light-720p.mp4${MEDIA_V}`, poster: "/landing/finlit-tour-light-poster.webp" },
 } as const;
 export const tourFor = (theme: string | undefined) => (theme === "dark" ? TOURS.dark : TOURS.light);
-
-/** golive.js place(), done before the first paint: on a phone (760px or narrower, Data Saver off) the tour figure goes under the start buttons and
- *  the page gets lp-vph (which hides the phone's "Watch FinLit" button; public/theme-init.js sets it already on a first load of /). place() then
- *  finds it done. Leaving the page takes lp-vph away (golive.js's cleanup did, but that script may not have arrived yet). */
-export function placeTourEarly() {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-  const fig = document.getElementById("lp-vid");
-  const aft = document.querySelector(".hh-top .cta-row") || document.querySelector(".hh-top .hh-lede");
-  const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!fig || !aft || saveData || !window.matchMedia("(max-width:760px)").matches) return;
-  if (fig.previousElementSibling !== aft) aft.parentNode!.insertBefore(fig, aft.nextSibling);
-  document.documentElement.classList.add("lp-vph");
-}
 
 type QuoteRows = { fields: string[]; rows: (string | number | null)[][] };
 
@@ -67,20 +40,14 @@ export function leaveHome() {
   if (page) page.style.display = "none";
 }
 
-/** Task #407: the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026): hero with a company check and the product
- *  tour, "Six areas. N tools." (counted from goliveData since task #550), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
- *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
+/** The landing page, its Compare page (/#compare-hub) and its plans view (/#pricing): task #926, landing/r926. This gives them the site's data. */
 export function Home() {
-  useDocTitle("Research deeper, invest with clarity", "Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more for every listed Indian company, all in one platform. Information only, not investment advice.");
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const signedIn = !!useAuthMaybe()?.user;   // task #542 item 15: a member's start buttons read "Go to dashboard"
+  const user = useAuthMaybe()?.user, signedIn = !!user;   // task #542 item 15: a member's start buttons read "Go to dashboard"
   // the tour for the theme the page opens in, so only one recording loads (the pack: the dark recording on the light page, the light one on the dark)
   const [tour] = useState(() => tourFor(typeof document !== "undefined" ? document.documentElement.dataset.theme : undefined));
-  // S6 (task #666): on a phone the tour sits under the start buttons from the first paint (golive.js place() moved it there only after the page had
-  // painted, so the phone first drew the "Watch FinLit" button, fetching a second poster, and showed the tour about 0.4 s later)
   useInsertionEffect(() => leaveHome, []);
-  useLayoutEffect(() => { placeTourEarly(); return () => document.documentElement.classList.remove("lp-vph"); }, []);
   const goLiveOptions = useMemo<GoLiveOptions>(() => ({
     navigate: (to: string) => { void navigate(to); },
     // the same cached list as the header search (lib/api useSearchIndex)
@@ -95,21 +62,8 @@ export function Home() {
     // task #553: the plan table's prices follow the site's one switch (lib/config SHOW_PRICES), as /plans does; task #542's pricesLive is gone
     notify: notifyPlan,   // task #631 H11: a member's Notify me registers in place
     signedIn,
+    redesign: true,   // task #926
   }), [navigate, qc, signedIn]);
-  // S6 (task #666): the interactive parts' script (landing/golive.js, about 15 KB compressed, and 0.15 to 0.4 s of work on a mid-range phone) is
-  // fetched after the first view instead of in it, and runs once the page has loaded and drawn two more frames, so the tour's poster (the main
-  // picture) is on screen before that work starts. It always ran after the first paint (an effect); its video already waited for the load event.
-  useEffect(() => {
-    let stop: (() => void) | undefined, gone = false, frame = 0, cancelWait = () => {};
-    const code = import("../landing/golive");
-    const drawn = new Promise<void>((done) => {
-      const frames = () => { frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => done()); }); };
-      if (document.readyState === "complete") frames(); else window.addEventListener("load", frames, { once: true });
-      cancelWait = () => window.removeEventListener("load", frames);
-    });
-    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (!gone) stop = initGoLive(goLiveOptions); });
-    return () => { gone = true; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
-  }, [goLiveOptions]);
-  // task #553: the opening animation (once per session) and the Launching soon pop-up (once per visit, after it), on the landing page only
-  return <><GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} /><OpeningAnimation /><LaunchSoon signedIn={signedIn} /></>;
+  // the Launching soon pop-up (task #553: once per visit); the opening animation only for ?splash=1 (task #926: "Skip the 4.7-second logo intro")
+  return <><Suspense fallback={<div style={{ minHeight: "100svh" }}><PageLoading label="Loading the page" /></div>}><Landing926 tour={tour} live={goLiveOptions} member={user ? firstName(user.name) : null} /></Suspense><OpeningAnimation /><LaunchSoon signedIn={signedIn} /></>;
 }

@@ -62,7 +62,7 @@ describe("finishSplash", () => {
     expect(document.getElementById("ll-boot")).toBeNull();
   });
   it("task #553: on the landing page the opening animation takes over: the splash does not fade at its usual time, and goes at once when handed over", () => {
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", "/?splash=1");   // task #926: the animation plays with this only
     finishSplash(500);
     vi.advanceTimersByTime(SPLASH_MIN_MS);
     expect(document.getElementById("ll-boot")?.classList.contains("ll-out")).toBe(false);          // not a fade and then a second animation
@@ -71,7 +71,7 @@ describe("finishSplash", () => {
     expect(sessionStorage.getItem("finlit-splash")).toBe("1");
     expect(() => vi.advanceTimersByTime(INTRO_GRACE_MS)).not.toThrow();                            // the safety net finds nothing left to do
   });
-  it("task #553: on the landing page in a session that has seen the opening animation, the splash goes the usual way", () => {
+  it("task #553: on the landing page without the opening animation (every plain visit since task #926), the splash goes the usual way", () => {
     history.replaceState(null, "", "/");
     sessionStorage.setItem(INTRO_KEY, "1");
     finishSplash(500);

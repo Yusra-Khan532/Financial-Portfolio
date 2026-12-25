@@ -31,6 +31,11 @@ export function initGoLive(opts) {
 var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity,dead=false;   /* dead: set by the cleanup, so a late answer (task #631 H11) draws nothing */   /* vmShut: when the video player last closed (task #553, see vmClose) */
 function on(t,ty,fn,o){t.addEventListener(ty,fn,o);listeners.push([t,ty,fn,o])}
 function track(o){observers.push(o);return o}
+/* task #926: opts.redesign is the redesigned landing page and plans view (landing/r926). It changes only what that design changes, and /plans (no option)
+   stays as it was: a recording that is a part of the tour is the light one on the dark page and the dark one on the light page; the hover preview stays
+   inside the tool list; the plan table's key sits in the bar above it, in two columns, and the Business & Enterprise card is under it; links to the
+   plans open the plans view; the hover links of the score cards, the hero's size and its cue belong to r926/behaviour.js. */
+var R926=!!opts.redesign,PLANS_TO=R926?'/#pricing':'/plans';
 var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4'+MEDIA_V;   /* the pack's tour files are the site's existing recordings (byte for byte) */
 /* links to the site go through the app's router, so the page does not reload */
 on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||(a.dataset.notify!=null&&opts.notify)||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
@@ -50,19 +55,21 @@ function vBadge(i){return i.classList.contains('lp-vk')?i.previousElementSibling
 function cqRow(n){for(var i=0;i<CQ.G.length;i++)for(var k=0;k<CQ.G[i].rows.length;k++)if(CQ.G[i].rows[k].n===n)return CQ.G[i].rows[k];return null}
 function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');if(r.v[2]&&r.v[2]!=='N')one.push('Equity Portfolio')}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
 var CROWN=namedIcon('crown','lp-crown flic-inline',16,'FinLit\u2019s own model');
-var EX={a:1,t:0};
+var EX={a:1,t:0,open:R926};   /* task #926: on phones the approved page starts with the area's first tool open */
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
 var REC={'Advanced stock screener':[0,6],'Company report':[6,9.7],'FinLit Prism':[9.8,17.7],'Sector Pulse':[17.8,24],'Sector Rotation':[24,28.9],'Mutual Fund Score':[29,36.7]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg'+MEDIA_V;return REC[n]?{src:TOUR,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n]+MEDIA_V,s:0,e:null,p:p}:null}
+function lightPage(){return document.documentElement.getAttribute('data-theme')!=='dark'}
+function tourOf(){return R926&&lightPage()?{src:'/landing/finlit-tour-dark-720p.mp4'+MEDIA_V,p:'/landing/finlit-tour-dark-poster.webp'}:{src:TOUR,p:R926?'/landing/finlit-tour-light-poster.webp':G+'tour-poster.jpg'}}
+function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg'+MEDIA_V,tr=tourOf();if(tr.src!==TOUR&&REC[n])p=tr.p;return REC[n]?{tour:true,src:tr.src,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n]+MEDIA_V,s:0,e:null,p:p}:null}
 /* warm the recordings of the area on screen, so a hover starts at once */
-var WARM={};function recWarm(names){names.forEach(function(n){var r=recOf(n);if(!r)return;if(!WARM[r.p]){var im=new Image();im.src=r.p;WARM[r.p]=im}if(r.src!==TOUR&&!WARM[r.src]){var v=document.createElement('video');v.muted=true;v.preload='auto';v.src=r.src;WARM[r.src]=v}})}
+var WARM={};function recWarm(names){names.forEach(function(n){var r=recOf(n);if(!r)return;if(!WARM[r.p]){var im=new Image();im.src=r.p;WARM[r.p]=im}if(!r.tour&&!WARM[r.src]){var v=document.createElement('video');v.muted=true;v.preload='auto';v.src=r.src;WARM[r.src]=v}})}
 function exSmall(){return innerWidth<760}
 var ICO={"filter": "M3 5h18l-7 8v6l-4 2v-8z", "layers": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5", "sliders": "M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 110 4 2 2 0 010-4zM9 15a2 2 0 110 4 2 2 0 010-4z", "bookmark": "M6 3h12v18l-6-4-6 4z", "candles": "M4 7h4v9H4zM10 5h4v7h-4zM16 9h4v8h-4zM6 4v3M6 16v4M12 3v2M12 12v6M18 6v3M18 17v3", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "trophy": "M8 4h8v5a4 4 0 01-8 0zM8 6H4.5a3.5 3.5 0 003.5 4M16 6h3.5a3.5 3.5 0 01-3.5 4M12 13v5M8 21h8", "code": "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14", "list": "M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5", "percent": "M19 5L5 19M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z", "compass": "M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z", "building": "M5 21V5l7-2v18M12 8h7v13M8 9h1M8 13h1M8 17h1M15 12h1M15 16h1M3 21h18", "bell": "M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0", "users": "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 6.5M18 14a5.5 5.5 0 013.5 6", "refresh": "M20 11a8 8 0 00-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0014.5 4.5L20 16M20 20v-4h-4", "venn": "M9 6.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM15 6.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11z", "pie": "M12 3v9h9a9 9 0 11-9-9zM15 3.5a8 8 0 015.5 5.5H15z", "chart": "M3 20h18M5 16l4-5 4 3 6-8", "scale": "M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z", "gauge": "M4.5 17a8 8 0 1115 0M12 17l4-5", "database": "M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3", "doc": "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5", "flag": "M5 21V4h12l-2 4 2 4H5", "clock": "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2", "slides": "M3 4h18v12H3zM12 16v4M8 20h8", "link": "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7L11.5 6.8M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.5-1.5", "eye": "M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z", "columns": "M4 4h5v16H4zM15 4h5v16h-5z", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "scatter": "M4 4v16h16M8 15h.5M11 11h.5M14 13h.5M17 7h.5M9 9h.5", "plus": "M12 5v14M5 12h14", "spark": "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", "target": "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM12 11.5v1", "shield": "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z", "calc": "M6 3h12v18H6zM9 7h6M9 11h.5M12 11h.5M15 11h.5M9 15h.5M12 15h.5M15 15h.5", "rupee": "M7 4h10M7 8h10M9 4c4 0 5 2 5 4s-2 4-6 4l6 8", "stairs": "M3 20h5v-5h5v-5h5V5h3", "bolt": "M13 2L4 14h7l-1 8 9-12h-7z", "note": "M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5", "phone": "M8 2h8v20H8zM11 18h2", "quad": "M4 4h16v16H4zM12 4v16M4 12h16M16 8h.5", "globe": "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z", "mic": "M9 3h6v10a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3", "news": "M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5", "book": "M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM8 20V4", "chat": "M4 5h16v11H9l-5 4z", "cursor": "M5 3l14 7-6 1.5L10.5 18z", "plug": "M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"};
 var PLAY='<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3.6 1.9v8.2L10.2 6z" fill="currentColor"/></svg>';
 function tileIcon(k){var n=TILE_ICON[k];if(n&&ICONS[n])return iconHtml(n,'',24);if(!ICO[k])return iconHtml('sparkle','',24);return '<svg class="ico flic flic-24" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+ICO[k]+'"/></svg>'}
 function tileH(x){var hl=x[0].charAt(0)==='*',n=hl?x[0].slice(1):x[0];return '<li class="lp-tl"><span class="lp-tl-i">'+tileIcon(x[2])+'</span><span class="lp-tl-t"><b>'+esc(n)+'</b>'+(x[1]?'<small>'+esc(x[1]).replace(/\n/g,'<br>')+'</small>':'')+'</span></li>'}
-function exDetail(t){var free=t[2]==='Free';return '<header><h3>'+esc(t[1])+(t[8]?CROWN:'')+'</h3>'+tag(t[2])+'</header><p class="lp-ex-l">'+esc(t[3])+'</p>'+(t[9]?'<ul class="lp-tls">'+t[9].map(tileH).join('')+'</ul>':'<ul>'+t[4].map(function(p){var hl=p.charAt(0)==='*';if(hl)p=p.slice(1);var c=p.indexOf(': ');return '<li>'+CHK+'<span>'+(hl&&c>0?'<b>'+esc(p.slice(0,c))+'</b>'+esc(p.slice(c+1)):esc(p))+'</span></li>'}).join('')+'</ul>')+(t[5]?'<p class="lp-ex-s">'+esc(t[5])+'</p>':'')+'<a class="lp-ex-go" href="'+(free?t[6]:'/plans')+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a>'}
+function exDetail(t){var free=t[2]==='Free';return '<header><h3>'+esc(t[1])+(t[8]?CROWN:'')+'</h3>'+tag(t[2])+'</header><p class="lp-ex-l">'+esc(t[3])+'</p>'+(t[9]?'<ul class="lp-tls">'+t[9].map(tileH).join('')+'</ul>':'<ul>'+t[4].map(function(p){var hl=p.charAt(0)==='*';if(hl)p=p.slice(1);var c=p.indexOf(': ');return '<li>'+CHK+'<span>'+(hl&&c>0?'<b>'+esc(p.slice(0,c))+'</b>'+esc(p.slice(c+1)):esc(p))+'</span></li>'}).join('')+'</ul>')+(t[5]?'<p class="lp-ex-s">'+esc(t[5])+'</p>':'')+'<a class="lp-ex-go" href="'+(free?t[6]:PLANS_TO)+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a>'}
 function ex(){var h=document.getElementById('lp-ex');if(!h)return;var sm=exSmall(),b=B[EX.a],t=b.tools[EX.t];h.classList.toggle('lp-ex-sm',sm);
  h.querySelector('.lp-ex-a').innerHTML=B.map(function(x,i){return '<button type="button" role="tab" data-area="'+i+'" aria-selected="'+(i===EX.a)+'"><span><b>'+esc(x.name)+'</b>'+''+'</span><i>'+x.tools.length+'</i></button>'}).join('');
  h.querySelector('.lp-ex-t').innerHTML='<p class="lp-ex-k"><span>'+(sm?esc(b.line):esc(b.name)+' · '+b.tools.length+' tools')+'</span>'+'<span class="lp-ex-st">'+'<span>'+CROWN+'FinLit\u2019s own model</span></span>'+'</p>'+(sm?'':'<p class="lp-ex-line">'+esc(b.line)+'</p>')+b.tools.map(function(x,i){var on=i===EX.t&&(!sm||EX.open);return '<button type="button" data-tool="'+i+'" aria-pressed="'+on+'"'+(sm?' aria-expanded="'+on+'"':'')+'>'+'<span>'+esc(x[1])+(newSince(x[7])?' <u class="lp-new">New</u>':'')+(x[8]?CROWN:'')+'</span>'+iBtn(x[1])+'</button>'+vBtn(x[1])+(sm&&on?'<div class="lp-ex-di">'+exDetail(x)+'</div>':'')}).join('');
@@ -122,7 +129,7 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
  var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
  var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
- h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
+ h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p>'+(R926?'':'<p class="lq-key lq-key-in">'+KEY+'</p>')+'<span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
  // task #660 (37-i): a tool's row says what it does (its `line`); the parts line (`k`) is the small text's title on a wide screen and the detail a phone row opens
  CQ.G.forEach(function(g){var open=!!CS.open[g.id];
   h+='<div class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-r lq-gh"'+st+' data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-gl"><span class="lq-ch">'+CHEV+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.addon?g.rows.length+' add-ons · A yearly price each':g.rows.length+' tools · '+esc(g.line))+'</small></span></span>'+each(function(k,c){return '<span class="lq-s'+c+'">'+cqSum(g,k)+'</span>'})+'</button>';
@@ -142,6 +149,14 @@ function cqPhone(){var k=CS.plan==null?0:CS.plan,p=CQ.P[k],base=k===4?3:0,d=CQ.c
   if(open){h+='<ul class="lq-pl">'+g.rows.map(function(r){var v=r.v[k],dd=!!CS.det[r.n];return '<li class="'+(v==='N'?'no':'')+(dd?' on':'')+'"><button type="button" data-cqd="'+esc(r.n)+'" aria-expanded="'+dd+'"><span class="lq-n"><b>'+esc(r.n)+(r.usp?CROWN:'')+(newSince(r.added)?'<em class="lq-new">New</em>':'')+'</b><small>'+esc(r.line)+'</small></span>'+(v==='N'?(r.ao?cqVal(v,r.ao):'<small>in '+esc(cqLow(r))+'</small>'):cqVal(v))+'</button>'+(dd?'<div class="lq-pd"><p>'+esc(r.k||r.line)+'</p>'+(r.subs.length?'<ul>'+r.subs.map(function(s){return '<li class="'+(s.v[k]==='N'?'no':'')+'"><span>'+esc(s.n)+'</span>'+cqVal(s.v[k],s.ao)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</li>'}).join('')+'</ul>'+(g.addon?'<p class="lq-aon">If your add-ons would cost more than the next plan, we offer you the plan instead.</p>':'')}
   h+='</section>'});
  return h+'</div>'}
+/* task #926, 4.10: the key as the design words it, and the card for firms (founder, 25 Dec 2026: the new design plus this card, all six plans kept) */
+function kx(k,t,s){return '<span class="kx"><i class="kb">'+k+'</i><span class="kt"><b>'+t+'</b><small>'+s+'</small></span></span>'}
+var KEY926=kx(TICK,'Included','Full use in this plan')+kx('<b class="kn">20 a week</b>','With a limit','Up to the number shown')+kx(NO,'Not included','Comes with a higher plan')+kx('<em class="lq-add">Add-on</em>','Add-on','Buy just this tool on a paid plan');
+var BIZ='<section class="fx-biz" id="business" aria-labelledby="fx-biz-t"><div class="fx-biz-top"><div class="fx-biz-l"><span class="fx-biz-pill">Business &amp; Enterprise</span><h3 aria-level="2" id="fx-biz-t">FinLit for teams, firms and products</h3><p>One account for your whole team, with room to grow and data you can build on.</p></div><div class="fx-biz-r"><b>Custom pricing</b><button type="button" class="fx-biz-b" data-cs>Contact sales</button><a class="fx-biz-e" href="mailto:contact@finlitventures.com?subject=FinLit%20for%20teams">Email the team</a><small>We reply within one working day.</small></div></div><ul class="fx-biz-pts">'
+ +['Team seats with one admin and one invoice','Every Platinum tool for every seat','Higher limits on Prism reports, FinLit AI and alerts','FinLit MCP server and data access for your own tools','Onboarding and priority support','Yearly billing with GST invoice'].map(function(x){return '<li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.6l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+x+'</li>'}).join('')
+ +'</ul><p class="fx-biz-n">FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></section>';
+function cqKey(m){var k=document.querySelector('.lq-bar .lq-key');if(!k)return;if(!k.firstChild)k.innerHTML=KEY926;
+ k.className='lq-key kx4'+(m==='small'?'':' lq-key-in rd-keybar');k.style.visibility=m!=='small'||CQ.G.some(function(g){return CS.open[g.id]})?'':'hidden'}
 function cqMode(){return innerWidth>=1100?'wide':innerWidth>=760?'mid':'small'}
 /* 26 Nov: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table (since task #411 on /plans only: opts.combinedCard).
    Its price and the five extras it adds from Gold are set here; the tool count (Free, both plans and the extras) is worked out from the plan data. */
@@ -160,16 +175,16 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
   +'<p class="lq-bun-up">Need Discover, the chart builder, DCF or Results? '+esc(g[0])+' has '+CQ.cnt[3]+' of '+CQ.n+' tools'+(LIVE?' for '+inr(g[4].y)+' a year':'')+'.</p>'
   +'</section>'}
 function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode(),allG=CQ.G.every(function(g){return CS.open[g.id]});
- el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(CMB?'':cqBundle())+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'One-area plans, do-it-yourself add-ons, prices and GST':'One-area plans, do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">A one-area plan is added to your Free account, so its column shows everything you get, Free included. '+(LIVE?'Both one-area plans bought separately are '+inr(CQ.P[1][4].y+CQ.P[2][4].y)+' a year. The combined plan'+(CMB?'':' above')+' has both for '+inr(COMBINED.y)+', plus':'The combined plan has both one-area plans for less than the two bought apart, plus')+' All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once. Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email.':'Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens.')+' Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
+ el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(CMB?'':cqBundle())+(R926?BIZ:'')+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'One-area plans, do-it-yourself add-ons, prices and GST':'One-area plans, do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">A one-area plan is added to your Free account, so its column shows everything you get, Free included. '+(LIVE?'Both one-area plans bought separately are '+inr(CQ.P[1][4].y+CQ.P[2][4].y)+' a year. The combined plan'+(CMB?'':' above')+' has both for '+inr(COMBINED.y)+', plus':'The combined plan has both one-area plans for less than the two bought apart, plus')+' All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once. Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email.':'Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens.')+' Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
  var ld=document.querySelector('.lp-cq-lede');if(ld)ld.textContent=m==='small'?'Tap a plan to see what it gives you. Open an area to see every tool in it.':'Open an area to see its tools. Open a tool to see its parts and limits.';
- var kb=document.querySelector('.lq-bar');if(kb){kb.hidden=false;var kk=kb.querySelector('.lq-key');if(kk)kk.style.visibility=!CMB||m==='small'?'':'hidden'}
+ if(R926)cqKey(m);var kb=R926?null:document.querySelector('.lq-bar');if(kb){kb.hidden=false;var kk=kb.querySelector('.lq-key');if(kk)kk.style.visibility=!CMB||m==='small'?'':'hidden'}
  document.querySelector('[data-cq=groups]').textContent=allG?'Close all areas':'Open all areas';
  var cn=document.querySelector('.lp-cq-n');if(cn){cn.textContent='';cn.hidden=true}
  var nd=el.querySelector('.lq-notes');if(nd)nd.addEventListener('toggle',function(){CS.notes=nd.open})}
 cq();var cqM=cqMode();
 /* 26 Nov: Where to begin. Each box names the plan that fits when pointed at (phones show it straight away),
    and that plan lights up in the table below; a click still goes to it.
-   Task #553 (LANDING-SPEC 5): the boxes run Gold, Platinum, Mutual Fund + ETF, Equity Portfolio (GoLiveMarkup), each in its plan's colour. Only a
+   Task #553 (LANDING-SPEC 5): the boxes run Gold, Platinum, Mutual Fund + ETF (r926/page.html; Equity Portfolio had one until task #926), each in its plan's colour. Only a
    mouse lights the plan's column (data-hl on the table's .lq-t; touch and pen ignore hover), and leaving clears it 90 ms later, so moving from box to
    box does not flicker. Each box's hover label names its plan ("See the Gold plan"); it shows a price only while SHOW_PRICES is on, and no empty
    element while it is off. */
@@ -194,12 +209,13 @@ on(window,'resize',function(){var m=cqMode();if(m!==cqM){cqM=m;cq();ex()}});
 function tourTheme(){var v=document.querySelector('video.lp-tour');if(!v||!v.dataset.dark)return;var dk=document.documentElement.getAttribute('data-theme')==='dark',src=dk?v.dataset.light:v.dataset.dark,po=dk?v.dataset.lightPoster:v.dataset.darkPoster;if(v.getAttribute('src')===src)return;var t=v.currentTime||0,pl=!v.paused;v.poster=po;v.src=src;v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=t}catch(e){}if(pl){var p=v.play();if(p&&p.catch)p.catch(function(){})}});v.load()}
 tourTheme();
 track(new MutationObserver(tourTheme)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-var hd=document.querySelector('header.top');if(hd&&getComputedStyle(hd).position==='sticky')document.documentElement.style.setProperty('--lp-top',hd.offsetHeight+'px');else document.documentElement.style.setProperty('--lp-top','0px');
+/* a variable on <html> makes the browser work out every element's styles again; the redesign needs this height for the scroll position only (task #926) */
+var hd=document.querySelector('header.top'),hdH=hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight+'px':'0px';document.documentElement.style.setProperty(R926?'scroll-padding-top':'--lp-top',hdH);
 function spy(){var cur=null;document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.getBoundingClientRect().top<180)cur=a});document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){a.classList.toggle('on',a===cur)})}
 on(window,'scroll',spy,{passive:true});
 /* task #595: Scroll to explore fades out once the page is scrolled a little (more than 24px) and comes back at the top (landing-overrides.css) */
 function cueFade(){var c=document.querySelector('.hh-top .fl-cue');if(c)c.classList.toggle('fl-cue-off',(window.scrollY||document.documentElement.scrollTop||0)>24)}
-on(window,'scroll',cueFade,{passive:true});cueFade();
+if(!R926){on(window,'scroll',cueFade,{passive:true});cueFade()}   /* task #926: it goes for good after the first scroll (r926/behaviour.js) */
 on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.plc){var li=b.closest('.lp-plan'),o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.nodeValue=o?'Hide the list ':'See what is in it ';return}
  if(b.dataset.aomore){var ao=b.closest('.lp-ao'),o2=ao.classList.toggle('open');b.setAttribute('aria-expanded',o2);b.firstChild.nodeValue=o2?'Show fewer add-ons ':'Show 6 more add-ons ';return}
@@ -211,13 +227,13 @@ on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
    function(){if(dead)return;delete SENT[nk];cq();opts.navigate(notifyTo(nk))});back();return}
  if(b.dataset.goplan!=null){e.preventDefault();var gk=+b.dataset.goplan;CS.hl=gk;CS.plan=gk;cq();document.querySelectorAll('[data-goplan]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var cmp=document.getElementById('compare');if(cmp&&cmp.scrollIntoView)cmp.scrollIntoView({behavior:'smooth',block:'start'});return}
  /* task #553 (LANDING-SPEC 2): Scroll to explore, at the bottom of the hero on computers */
- if(b.classList.contains('fl-cue')){var pf=document.getElementById('platform');if(pf&&pf.scrollIntoView)pf.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.classList.contains('fl-cue')){var pf=document.getElementById(R926?'problem':'platform');if(pf&&pf.scrollIntoView)pf.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.cqp!=null){CS.plan=+b.dataset.cqp;cq();var pb=document.querySelector('.lp-pp-b[aria-selected=true]');if(pb&&pb.scrollIntoView)pb.scrollIntoView({block:'nearest',inline:'center'});return}
  if(b.dataset.cqg){CS.open[b.dataset.cqg]=!CS.open[b.dataset.cqg];cq();return}
  if(b.dataset.cqd){CS.det[b.dataset.cqd]=!CS.det[b.dataset.cqd];cq();return}
  if(b.dataset.cq==='groups'){var all=CQ.G.every(function(g){return CS.open[g.id]});CQ.G.forEach(function(g){CS.open[g.id]=!all});cq();return}
  if(b.dataset.hl!=null){var tb=b.closest('table'),k=b.dataset.hl,on=b.getAttribute('aria-pressed')!=='true';tb.querySelectorAll('.lp-ch').forEach(function(x){x.setAttribute('aria-pressed',on&&x===b)});tb.querySelectorAll('[data-c]').forEach(function(c){c.classList.toggle('lp-hl',on&&c.dataset.c===k)});return}
- if(b.dataset.area!=null){EX.a=+b.dataset.area;EX.t=0;EX.open=false;ex();if(exSmall()){var ab=document.querySelector('.lp-ex-a [aria-selected=true]');if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:'nearest',inline:'center'})}return}
+ if(b.dataset.area!=null){EX.a=+b.dataset.area;EX.t=0;EX.open=R926;ex();if(exSmall()){var ab=document.querySelector('.lp-ex-a [aria-selected=true]');if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:'nearest',inline:'center'})}return}
  if(b.dataset.tool!=null){var ti=+b.dataset.tool;EX.open=!(exSmall()&&EX.open&&EX.t===ti);EX.t=ti;ex();return}
  /* task #553 (LANDING-SPEC 12): copies the landing page's address and reads "Link copied" for 2.2 s, then its own words again (a failed copy used to
     print the address into the button and leave it there) */
@@ -302,7 +318,8 @@ var pop=document.createElement('div');pop.className='lp-pop';pop.hidden=true;pop
 function popShow(i){var n=i.dataset.rec,t=tool(n),r=recOf(n);if(!t||!r||popFor===i)return;popFor=i;var bx=pop.querySelector('.lp-pop-v');
  player(bx,r,n);
  pop.querySelector('b').textContent=n;pop.querySelector('span').textContent='Click Video for a bigger view';pop.hidden=false;
- var a=vBadge(i).getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=a.right+12,y=a.top+a.height/2-h/2;if(x+w>innerWidth-8)x=a.left-w-12;if(x<8)x=8;y=Math.max(8,Math.min(innerHeight-h-8,y));pop.style.left=x+'px';pop.style.top=y+'px'}
+ var a=vBadge(i).getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=a.right+12,y=a.top+a.height/2-h/2;if(x+w>innerWidth-8)x=a.left-w-12;if(x<8)x=8;y=Math.max(8,Math.min(innerHeight-h-8,y));var col=R926&&vBadge(i).closest('.lp-ex-t');if(col){x=Math.max(8,Math.min(innerWidth-w-8,col.getBoundingClientRect().right-w-12));y=a.bottom+8+h>innerHeight?Math.max(8,a.top-8-h):a.bottom+8}   /* task #926, 4.8: never over the detail card */
+ pop.style.left=x+'px';pop.style.top=y+'px'}
 function popHide(){clearTimeout(popT);popFor=null;if(!pop.hidden){pop.hidden=true;pop.querySelector('.lp-pop-v').innerHTML=''}}
 var canHover=window.matchMedia&&matchMedia('(hover:hover)').matches;
 if(canHover){on(document,'mouseover',function(e){var i=e.target.closest&&e.target.closest('[data-rec]');if(i){clearTimeout(popT);popT=setTimeout(function(){popShow(i)},120)}else if(popFor)popHide()});
@@ -315,23 +332,25 @@ var plat=document.getElementById('platform');if(plat){var warmOnce=function(){wi
    and focus goes back to the badge. While it is open <html> carries data-fl-player="open" (the Launching soon pop-up waits for it to clear). */
 /* vmShut: when the player last closed. The page moves under a still mouse as it closes, and that is not a hover: for 400 ms after, the explorer's
    hover picks wait (seen at 390px: the area tab under the x switched the area 140 ms later and took the focus away from the badge) */
-var vm=null,vmFrom=null,vmName='',vmV=null;
+var vm=null,vmFrom=null,vmName='',vmV=null,vmHero=null;   /* vmHero (task #926): the hero's tour, if it was playing: it plays on when the window closes */
 var XSVG='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
-function vmOpen(n,from){var t=tool(n),r=recOf(n);if(!t||!r)return;vmClose(true);popHide();vmFrom=from||document.activeElement;vmName=n;var free=t[2]==='Free';
- var kick=r.src===TOUR?'From the FinLit tour':newSince(t[7])?'New clip · About 7 seconds':'Short video · About 7 seconds';
+function vmOpen(n,from){var t=tool(n),r=recOf(n);if(!t||!r)return;var free=t[2]==='Free';
+ vmShow(n,r,r.tour?'From the FinLit tour':newSince(t[7])?'New clip · About 7 seconds':'Short video · About 7 seconds',t[3],free?t[6]:PLANS_TO,(free?'Open '+t[1]:'See what '+t[2]+' includes')+' →',from)}
+function vmShow(n,r,kick,line,href,go,from){vmClose(true);popHide();vmFrom=from||document.activeElement;vmName=n;
  vm=document.createElement('div');vm.className='fl-vm';vm.setAttribute('role','dialog');vm.setAttribute('aria-modal','true');vm.setAttribute('aria-label',n+': a short video');
  vm.innerHTML='<div class="fl-vm-c"><div class="fl-vm-h"><div class="fl-vm-t"><p class="fl-vm-k"><span class="fl-vm-dot" aria-hidden="true"></span>'+esc(kick)+'</p><h3>'+esc(n)+'</h3></div><button type="button" class="fl-vm-x" aria-label="Close the video">'+XSVG+'</button></div>'
   +'<div class="fl-vm-v"><video src="'+r.src+'" poster="'+r.p+'" autoplay muted'+(r.e==null?' loop':'')+' playsinline controls preload="auto" aria-label="'+esc(n)+' on the live site"></video></div>'
-  +'<div class="fl-vm-b"><p>'+esc(t[3])+'</p><a class="fl-vm-go" href="'+(free?t[6]:'/plans')+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a></div></div>';
+  +'<div class="fl-vm-b"><p>'+esc(line)+'</p><a class="fl-vm-go" href="'+href+'">'+esc(go)+'</a></div></div>';
  vm.addEventListener('click',function(e){if(e.target===vm||(e.target.closest&&e.target.closest('.fl-vm-x'))){e.stopPropagation();vmClose()}else if(e.target.closest&&e.target.closest('.fl-vm-go'))vmClose(true)});
  document.body.appendChild(vm);document.documentElement.setAttribute('data-fl-player','open');
  var x=vmV=vm.querySelector('video');x.muted=true;
  if(r.e!=null){x.addEventListener('loadedmetadata',function(){x.currentTime=r.s});x.addEventListener('timeupdate',function(){if(x.currentTime>=r.e||x.currentTime<r.s-.3)x.currentTime=r.s})}
  var pl=x.play();if(pl&&pl.catch)pl.catch(function(){});
- var hv=document.querySelector('#lp-vid video');if(hv)hv.pause();
+ var hv=document.querySelector('#lp-vid video');vmHero=R926&&hv&&!hv.paused?hv:null;if(hv)hv.pause();
  vm.querySelector('.fl-vm-x').focus()}
 /* `quiet`: no focus move (the player is being replaced, or a link in it is being followed) */
 function vmClose(quiet){if(!vm)return;if(vmV)vmV.pause();if(vm.parentNode)vm.parentNode.removeChild(vm);vm=null;vmV=null;document.documentElement.removeAttribute('data-fl-player');vmShut=Date.now();
+ if(vmHero&&vmHero.isConnected){var hp=vmHero.play();if(hp&&hp.catch)hp.catch(function(){})}vmHero=null;
  var f=vmFrom;vmFrom=null;if(quiet)return;
  /* the explorer may have redrawn its list while the player was open: then the same tool's badge takes the focus */
  if(f&&!f.isConnected)f=[].filter.call(document.querySelectorAll('#lp-ex .lp-vk'),function(b){return b.dataset.rec===vmName})[0];
@@ -340,7 +359,7 @@ var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg
 dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="'+START.to+'">'+START.label+' →</a><span></span></footer></div>';
 document.body.appendChild(dlg);added.push(dlg);var rv=null,last=null;
 /* the window below now plays only the product tour (the phone's "Watch FinLit in 40 seconds"); a tool's video opens the player above (task #553) */
-function openTour(){popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
+function openTour(){if(R926){var tr=tourOf();vmShow('FinLit in 40 seconds',{src:tr.src,p:tr.p,s:0,e:null},'Product tour · About 45 seconds','Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.',START.to,START.label+' →');return}popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
  var box=dlg.querySelector('.lp-rec-v');box.classList.remove('zoom');box.style.backgroundImage='url("'+G+'tour-poster.jpg")';box.innerHTML='<video src="'+TOUR+'" poster="'+G+'tour-poster.jpg" muted playsinline controls preload="auto" aria-label="A tour of FinLit"></video>';rv=box.querySelector('video');var p=rv.play();if(p&&p.catch)p.catch(function(){});
  dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href=START.to;a.textContent=START.label+' →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
 function fsBtn(){var f=dlg.querySelector('.lp-rec-fs');if(f)f.hidden=!(rv&&(rv.requestFullscreen||rv.webkitEnterFullscreen))}
@@ -367,7 +386,10 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
  var mq=window.matchMedia('(min-width:1100px)'),mf=window.matchMedia('(min-width:761px)'),hero=document.querySelector('main .hh .hh-top'),wrap=hero&&hero.querySelector(':scope>.wrap'),
      head=document.querySelector('header.top')||(function(){var l=document.querySelector('.flh-logo');return l&&l.closest('header')})();
  if(!hero||!wrap)return;
- function fit(){wrap.style.zoom='';hero.classList.remove('lp-fill');hero.style.removeProperty('--hero-h');
+ function fit(){
+  /* task #926: the redesign sets every size in its own style sheet; only the header's height is measured */
+  if(R926){var hh=(head?head.offsetHeight:0)||65;hero.style.setProperty('--lp-hdr',hh+'px');hero.classList.add('lp-fill');hero.style.setProperty('--hero-h','calc(100svh - '+hh+'px)');return}
+  wrap.style.zoom='';hero.classList.remove('lp-fill');hero.style.removeProperty('--hero-h');
   if(!mf.matches||/^#view-/.test(location.hash))return;
   var w0=wrap.offsetWidth,h0=wrap.offsetHeight;
   hero.classList.add('lp-fill');
@@ -384,6 +406,7 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
 })();
 /* ===== hover a feature, light up its part of the picture (as on the live landing page) ===== */
 (function(){
+ if(R926)return;   /* task #926: r926/behaviour.js links them, both ways and with the score */
  function wire(sec,map){if(!sec)return;var feats=[].slice.call(sec.querySelectorAll('.hpz-feats .hpz-feat'));
   feats.forEach(function(f,i){var tg=map(i);if(!tg)return;f.tabIndex=0;
    function on(x){f.classList.toggle('lit',x);[].concat(tg()).forEach(function(t){if(t)t.classList.toggle('lit',x)})}
@@ -418,7 +441,7 @@ var poor=slow||!!(navigator.connection&&/(^|-)2g$/.test(navigator.connection.eff
 if(!ready&&!poor)on(window,'load',function(){setTimeout(function(){ready=true;go()},300)});
 function go(){if(!ready||still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function place(){
- if(mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
+ if(!R926&&mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
  else{if(fig.parentNode!==home){home.insertBefore(fig,next)}root.classList.remove('lp-vph')}
  go()}
 place();if(mq.addEventListener)on(mq,'change',place);else if(mq.addListener)mq.addListener(place);
@@ -434,7 +457,7 @@ function sync(){var on=!v.paused;if(pb){pb.setAttribute('aria-label',on?'Pause t
 function toggle(){ours=false;ready=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
 if(pb)pb.addEventListener('click',function(e){e.stopPropagation();toggle()});
 v.addEventListener('click',toggle);
-if(fb)fb.addEventListener('click',function(e){e.stopPropagation();var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(!r)return;v.controls=true;try{var x=r.call(v);if(x&&x.catch)x.catch(function(){v.controls=false})}catch(_){v.controls=false}});
+if(fb&&!R926)fb.addEventListener('click',function(e){e.stopPropagation();var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(!r)return;v.controls=true;try{var x=r.call(v);if(x&&x.catch)x.catch(function(){v.controls=false})}catch(_){v.controls=false}});
 on(document,'fullscreenchange',function(){if(!document.fullscreenElement)v.controls=false});
 v.addEventListener('webkitendfullscreen',function(){v.controls=false});
 })();
@@ -442,7 +465,7 @@ v.addEventListener('webkitendfullscreen',function(){v.controls=false});
 (function(){
  function add(box,sel,label){var nx=document.querySelector(box);if(!nx)return;var part=nx.querySelector(sel);if(!part||nx.querySelector('.nx-more'))return;
   if(!part.id)part.id=sel.replace('.','')+'-'+box.replace(/[^a-z]/g,'');
-  var b=document.createElement('button');b.type='button';b.className='nx-more';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',part.id);
+  var b=document.createElement('button');b.type='button';b.className='nx-more';if(R926){b.setAttribute('data-rx',sel==='.nx-tech'?'p75':'m77');b.setAttribute('data-rg','g37')}b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',part.id);
   b.innerHTML='<span>'+label+'</span><i aria-hidden="true"></i>';part.parentNode.insertBefore(b,part);nx.classList.add('nx-folded');added.push(b);
   b.addEventListener('click',function(){var shut=nx.classList.toggle('nx-folded');b.setAttribute('aria-expanded',String(!shut));b.querySelector('span').textContent=shut?label:'Show less'})}
  add('#prism .nx','.nx-tech','Show the two technical views');
@@ -461,6 +484,6 @@ return function cleanup(){
  listeners.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});observers.forEach(function(o){o.disconnect()});
  added.forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el)});
  ends.forEach(function(f){f()});
- var r=document.documentElement;r.classList.remove('lp-rec-on','lp-vph');r.removeAttribute('data-fl-player');r.style.removeProperty('--lp-top');r.style.removeProperty('--lp-hdr');try{delete window.recWarmOK}catch(e){}
+ var r=document.documentElement;r.classList.remove('lp-rec-on','lp-vph');r.removeAttribute('data-fl-player');r.style.removeProperty('--lp-top');if(R926)r.style.removeProperty('scroll-padding-top');r.style.removeProperty('--lp-hdr');try{delete window.recWarmOK}catch(e){}
 };
 }
