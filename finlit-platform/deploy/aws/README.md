@@ -255,6 +255,9 @@ nor the server's own bucket key can read the copies.
 - **Making the keys:** each key holder makes a pair on a computer of their own (`gpg --quick-gen-key NAME future-default default never`), exports the public half (`gpg --armor --export NAME`) into a file
   for the server, and keeps the private half (`gpg --armor --export-secret-keys NAME`) offline in two places. A private key found in a file here is refused.
 - `deploy.sh region-copy status` shows each key's fingerprint: compare it with the key holder's (`gpg --fingerprint NAME`).
+- **A copy of a private key is proved only by opening a file with it.** On the computer where it would be used, import the offline copy and open a real backup. GnuPG 2.4.8 of Ubuntu 26.04 (measured
+  26 Dec 2026) can store an imported key wrongly when the path of its home folder is short, and then says "Bad secret key". The key and the backup are fine: import it again into a folder with a longer path
+  (`mkdir -m 700 ~/finlit-backup-key-home-folder`, then `gpg --homedir` that folder), or on another version (2.4.4 of Ubuntu 24.04 was always right).
 - **If every private half is lost, these copies cannot be opened by anyone.** Open one real copy with each key before relying on them, then once a year; the monthly restore test reads the dump here and does not prove this.
 - Restore: a key holder runs `gpg -d FILE.dump.gpg > FILE.dump`; its `sha256sum` must equal the third word of the dump's line in `state/region-sent`. Then as above.
 - Copies sent before it was switched on stay unencrypted until the bucket's own rule removes them.
