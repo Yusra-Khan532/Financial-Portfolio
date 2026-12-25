@@ -318,6 +318,9 @@ def judge_score_lag(lag: Dict[str, Any], now: datetime, visitors: bool) -> Datas
     return ds
 
 
+CLOSE_RUN_BY = time(16, 50)      # IST: the closing prices' run is due at 15:50 and promised within the hour (registry.py listing, Sla.market_hours)
+
+
 def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Optional[date], exp: date) -> Dataset:
     """Stock quotes: during market hours the newest quote must be minutes old; outside them the newest quote must be the last close's."""
     jobs = ["listing", "quotes"]
@@ -328,6 +331,16 @@ def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Option
     if market_open(now):
         ds = Dataset("quotes", "Stock quotes", jobs, expected="within 60 minutes (market open)", actual=fmt_ist(n), lag=round(age_min), lagUnit="minutes")
         ds.status = "fresh" if age_min <= 60 else "late" if age_min <= 180 else "stale"
+        return ds
+    i = ist(now)
+    today_close = datetime.combine(i.date(), time(15, 30), IST)
+    if is_weekday(i.date()) and today_close <= i < session_ready_at(i.date()):
+        # 24 Dec 2026: between the close and 18:30 the previous close's quote was enough, so prices frozen at 10:31 IST read "fresh" from 15:30 on.
+        # The closing run is due at 15:50 (registry.py listing): until CLOSE_RUN_BY a quote of the session's last hour is what must be there, then one
+        # taken after the close. "late", not "stale": the listing job owes the run itself (due.close_owed_since)
+        ds = Dataset("quotes", "Stock quotes", jobs, expected=f"taken after the {i.date().isoformat()} close", actual=fmt_ist(n), lag=round(age_min), lagUnit="minutes")
+        if n < today_close and (n < today_close - timedelta(minutes=60) or i.time() >= CLOSE_RUN_BY):
+            ds.status, ds.detail = "late", "the newest quote was taken before today's close"
         return ds
     # outside market hours: the newest quote must have been taken at or after the close of the expected session
     close = datetime.combine(exp, time(15, 30), IST)
