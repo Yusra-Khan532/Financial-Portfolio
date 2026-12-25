@@ -94,7 +94,8 @@ while b := sys.stdin.buffer.read(262144):
 sys.stdout.buffer.flush()
 sys.exit(h.hexdigest() != sys.argv[1])' "$3" 2>/dev/null | (umask 077; G --yes --trust-model always --compress-algo none --cipher-algo AES256 "${r[@]}" --output "$ENC" --encrypt) 2>/dev/null \
     || { echo "it could not be encrypted"; return 1; }
-  [ -s "$ENC" ] || { echo "it could not be encrypted"; return 1; }
+  # Whether it opens cannot be tried here: the private halves are never on this server. But it is not compressed, so it is always larger than the dump.
+  [ "$(stat -c %s "$ENC" 2>/dev/null || echo 0)" -gt "$2" ] || { echo "the encrypted file is smaller than the dump"; return 1; }
 }
 tell_console() {  # the last state for Console > Storage (the website reads the backups volume, read-only)
   printf '%s\n' "$1" | L "cat > '$LDIR/.region-copy.tmp' && mv -f '$LDIR/.region-copy.tmp' '$LDIR/region-copy.json'" || log "the state could not be kept for the console"
