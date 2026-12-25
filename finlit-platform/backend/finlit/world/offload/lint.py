@@ -55,6 +55,7 @@ BANNED = (
 )
 CLIENT_FILES = ("client.py",)
 QUIET_FILES = ("writer.py",         # task #814 (F6): the writer's own module prints nothing at all (no prompt, fact or answer can reach a log)
+               "sentiment_runner.py",   # task #899: nor does the sentiment runner (no headline, filing or score can reach a log)
                "embed_runner.py")   # task #899: nor does the embedding runner (no Learn text or vector can reach a log)
 
 

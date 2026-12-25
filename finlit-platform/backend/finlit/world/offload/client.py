@@ -27,11 +27,12 @@ import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, Optional
 
-from . import analogs, betas, contract, deep_writer, embed_runner, factors, writer
+from . import analogs, betas, contract, deep_writer, embed_runner, factors, sentiment_runner, writer
 
 COMPUTE: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {betas.TASK: betas.compute, factors.TASK: factors.compute, analogs.TASK: analogs.compute,
                                                                   writer.TASK: writer.compute,   # task #814 (F6): our own writer
                                                                   deep_writer.TASK: deep_writer.run,   # task #862 (A3-auto): the deep reports' prose
+                                                                  sentiment_runner.TASK: sentiment_runner.compute,   # task #899: news sentiment
                                                                   embed_runner.TASK: embed_runner.compute}   # task #899: own vectors, free Learn
 RUNNERS = ("github", "kaggle", "oracle", "manual")
 WORDS = frozenset({"export", "compute", "results", "stored", "duplicate", "skipped", "failed", "not-set-up", "retry", "http", "network",
