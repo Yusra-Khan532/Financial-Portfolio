@@ -17,12 +17,14 @@ Future changes are made there. To update the server run `deploy.sh`: it pulls `m
 |---|---|
 | `bootstrap.sh` | once, on the fresh server: updates, Docker (official repo), 2 GB swap, ufw, fail2ban, auto security updates, `/opt/finlit` |
 | `.env.aws.example` | every setting with a safe placeholder and a one-line comment |
-| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `backup-newest`, `offsite [status\|fetch FILE]`, `restore FILE`, `compose ARGS` |
+| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `backup-newest`, `offsite [status\|fetch FILE]`, `region-copy [status]`, `restore-test [status\|now]`, `restore FILE`, `compose ARGS` |
 | `docker-compose.aws.yml` | `app`, `jobs`, `db`, `redis`, `caddy`, `backup`, `gatus`; `app-b` only during a deploy |
 | `Caddyfile` | https, compression, cache and security headers, proxy to the app |
 | `backup.sh` | nightly dump with 7-day rotation, and the restore procedure (runs inside the `backup` container) |
 | `web-protect.sh` | `status` (read-only), `apply MB`, `undo`: keeps the website's memory in RAM under server-wide pressure (`memory.low`, runtime only; section "Memory settings") |
 | `backup-offsite.sh` | the dumps copied to another server and checked there; this server then keeps only the newest 2 (`BACKUP_REMOTE`; section below) |
+| `backup-region.sh`, `s3_put.py` | each night's dump also to an S3 bucket in another region or with another provider, checksum confirmed there, nothing ever deleted (`BACKUP_S3_*`; off until set; section below) |
+| `restore-test.sh`, `restore-test-inner.sh` | once a month the newest dump is loaded into a scratch database and every row counted (`RESTORE_TEST=on`; off until set; section below) |
 
 ## Quick start (on a fresh Ubuntu 24.04 server, as `ubuntu`)
 ```bash
@@ -219,3 +221,51 @@ Once, in this order (`ubuntu` on both servers):
 
 Restore from the other server: `deploy.sh offsite fetch finlit-YYYY-MM-DD_HHMMSS.dump` (checked byte for byte), then `deploy.sh restore` with that name.
 Checked by `deploy/aws/test-backup-offsite.sh` (CI).
+
+## A backup in another region (`backup-region.sh`, task #667, launch step L1)
+
+The bucket can be in AWS or with any provider that has an S3-compatible address. **Prefer another provider:** a bucket in the live server's own AWS account is lost with that account (closed, locked or
+taken over), whatever its region.
+
+Off until these are in `/opt/finlit/.env.aws` (names only here, never the values):
+
+| Setting | What |
+|---|---|
+| `BACKUP_S3_BUCKET`, `BACKUP_S3_REGION` | the bucket and its region; the server's own region is refused |
+| `BACKUP_S3_KEY_ID`, `BACKUP_S3_SECRET` | a key for that bucket alone, on AWS with `s3:PutObject` and nothing else. Cloudflare R2 has no write-only key: there a bucket lock keeps the copies from being deleted or overwritten |
+| `BACKUP_S3_ENDPOINT` | only for another provider: its address, `https://...` without the bucket; `BACKUP_S3_REGION` is then the region it names (Cloudflare R2: `auto`) |
+| `BACKUP_S3_PREFIX` (`db`), `BACKUP_S3_CLASS` (`STANDARD_IA`), `BACKUP_S3_MBPS` (10) | the folder, the storage class and the fastest upload in MB a second; the values in brackets are used when the line is missing |
+
+`auto-deploy.sh` looks once an hour (also while deploys are paused) and sends the newest nightly dump that is not there yet, so one dump a day. S3 works out the SHA-256 of
+what it received, refuses a copy that differs, and its figure is compared with the dump's here. Another provider gets the older `Content-MD5` for the same purpose, and the MD5 it answers with is compared,
+because AWS's newer headers are refused or not documented there. AWS and R2 are also told to take a dump only if none of that name is there; no name is used twice anyway. **The script never deletes, overwrites, lists or reads anything there**: old
+copies go by the bucket's own lifecycle rule. One upload carries at most 5 GB; a larger dump is refused with that reason, and the console says so.
+
+- See it: `deploy.sh region-copy status`, and Console > Storage, "A copy in another place".
+- Switch it off: remove the `BACKUP_S3_BUCKET` line. What is in the bucket stays.
+- **Restore from the bucket:** the server never reads it, and on AWS its key cannot. Someone signed in to the provider's console downloads the dump there (the bucket > `db/` > the file), puts it into the
+  `backups` volume of the server that is to be restored (`deploy.sh compose cp FILE backup:/backups/`), compares `sha256sum` with the line in
+  `/opt/finlit/state/region-sent` (keep a copy of that file elsewhere too; the AWS console also shows the checksum, in base64), then `deploy.sh restore FILE`.
+
+Before it is switched on, the privacy notice must name the new place (`backend/tests/test_privacy_hosting_700.py` keeps the notice and the hosting in step). Checked by `deploy/aws/test-backup-region.sh` and
+`backend/tests/test_storage.py` (CI).
+
+## The monthly restore test (`restore-test.sh`, task #667)
+
+Off until `RESTORE_TEST=on` is in `/opt/finlit/.env.aws`. Then, once a month between 21:35 and 22:05 IST, the newest dump is loaded into a scratch database with a name of its own, inside a
+throwaway container with no network and no way to the live database. One table is loaded at a time, its rows are counted against what the dump holds, and it is emptied before the next, so the
+disk needs room for the largest table only, not for the whole database. The table sizes are then compared with the live database's own row estimates. The scratch database goes with the container; the script
+removes only a container that carries its own label.
+
+**It starts only when all of this holds**, and otherwise tries again the next evening and says in the console what stopped it:
+- 260 MB of memory available (`RESTORE_TEST_RAM_MB`), and the disk staying under 80% with 1.5 times the largest table plus 500 MB on it (`RESTORE_TEST_DISK_PCT`);
+- no long job running, no move of the jobs container pending, and no deploy, rollback or restore running (it holds the deploy lock, so a deploy waits for it: about 15 minutes, at most `RESTORE_TEST_MAX_MIN`, 45);
+- the database image is on the server already (it is never pulled).
+
+While it runs it has at most 192 MB (`RESTORE_TEST_MEM_MB`) and half a processor, is the first to go if memory runs out, and ends itself when the disk or the memory gets short.
+
+- See it: `deploy.sh restore-test status`, and Console > Storage, "Are the backups good?". By hand: `deploy.sh restore-test now` (only the month and the hour are not checked).
+- Switch it off: remove the line, or `RESTORE_TEST=off`.
+- **What it does not prove:** keys and indexes are created on the emptied tables, so it shows that their definitions are good, not that every row satisfies them. Measured figures: `docs/STORAGE.md`, "Backups".
+
+Checked by `deploy/aws/test-restore-test.sh` (CI; with `REAL=1` in the real database image: a good dump passes, a cut-off one and one without a table's rows fail).
