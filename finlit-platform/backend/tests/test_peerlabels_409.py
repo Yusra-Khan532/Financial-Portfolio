@@ -172,6 +172,9 @@ async def test_rebuild_then_every_reader_passes_the_packs_checks_and_a_new_run_c
                     lead = (await c.get(f"/api/stocks/{sym}/leadership")).json()
                     hist = (await c.get(f"/api/stocks/{sym}/leadership-history")).json()
                     assert pack_checks(lead, hist, listed[sym]["label"]) == [], sym
+                    # task #929: the list names the waiting label exactly when the stock page says one is waiting
+                    word = listed[sym]["pending"]
+                    assert (word is not None) is lead["held"] and lead["display"]["pending"] == (P.pending_text(next(k for k, v in P.WORDS.items() if v == word)) if word else None), sym
                     got[sym] = (lead, hist)
                 return got
 
@@ -181,6 +184,7 @@ async def test_rebuild_then_every_reader_passes_the_packs_checks_and_a_new_run_c
             assert a["label"] == "in_line" and a["labelSince"] == WEEKS[2].isoformat() and a["display"]["pending"] is None and a["held"] is False
             assert b["label"] == "leader" and b["rawLabel"] == "in_line" and b["held"] is True
             assert b["display"]["pending"] == "This week's reading says In line. The label changes if next week's reading agrees."
+            assert (await c.get("/api/leadership/list?symbols=BBB")).json()["rows"]["BBB"]["pending"] == "In line"
             assert cc["label"] == "laggard" and d["label"] == "leader" and d["runs52"] == {"leader": 12, "in_line": 0, "laggard": 0, "total": 12}
             h = got["CCC"][1]["rows"]
             assert h[0]["date"] == WEEKS[2].isoformat() and h[0]["source"] == P.SOURCE_REBUILT and "peerListVersion" in h[0]   # the weeks before its first reading: skipped

@@ -24,6 +24,9 @@ BENCHMARKS = {"NIF50": "NIFTY 50", "NIF500": "NIFTY 500", "NIFMID150": "NIFTY Mi
 # private: how the readings combine, by horizon and goal
 _BASE = {"strength": 0.30, "spread": 0.20, "risk": 0.20, "trend": 0.10, "valuation": 0.10, "concentration": 0.10}
 _COMFORT_BETA = {"low": 0.85, "medium": 1.0, "high": 1.2}
+# private: the Business part of the total is FinLit Prism without Valuation and Risk, in Prism's own proportions. Both of those have a part of their own in
+# the total, so taking the whole Prism here counted them twice (developer file, 25 Dec 2026).
+_BUSINESS = {"prism_fundamental": 0.40, "prism_quality": 0.20}
 
 
 def word3(v: float) -> str:
@@ -35,6 +38,12 @@ def _wavg(pairs: List[tuple]) -> Optional[float]:
     p = [(v, w) for v, w in pairs if v is not None and w > 0]
     t = sum(w for _, w in p)
     return sum(v * w for v, w in p) / t if t else None
+
+
+def business_of(card: Dict[str, Any]) -> Optional[float]:
+    """Growth, profitability and quality of one share, 0 to 100; None when either Prism part is missing."""
+    v = [(card.get(k), w) for k, w in _BUSINESS.items()]
+    return None if any(x is None for x, _ in v) else _wavg(v)
 
 
 def weights_of(symbols: List[str], values: Dict[str, float]) -> Tuple[Dict[str, float], str]:
@@ -67,6 +76,7 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     strength = _wavg([(cards.get(s, {}).get("prism_final"), total_w[s]) for s in symbols])
     scored_share = sum(total_w[s] for s in symbols if cards.get(s, {}).get("prism_final") is not None)
     valuation = _wavg([(cards.get(s, {}).get("prism_valuation"), total_w[s]) for s in symbols])
+    business = _wavg([(business_of(cards.get(s, {})), total_w[s]) for s in symbols])
 
     # price trend: the short-term trend for a horizon under three years (task #385, developer file 33 open item 9: "for a 1-3 year horizon the trend part
     # reads the short-term trend"), the long-term trend otherwise
@@ -93,6 +103,9 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     # Weak, Poor), the word the Strength card and every share use; it read Fair (Strong 70+, Fair 50+) beside a card saying Healthy for the same 67
     readings["strength"] = ({"word": label_of(strength), "figure": round(strength), "scoredShare": round(scored_share, 2)} if strength is not None
                             else {"word": "Not scored", "why": "None of the shares has a stored FinLit Prism score yet."})
+    # the total's first part: shown on "What makes up your score" in place of the average Prism, which stays on the Strength card
+    readings["business"] = ({"word": label_of(business), "figure": round(business)} if business is not None
+                            else {"word": "Not scored", "why": "None of the shares has its FinLit Prism parts yet."})
     readings["spread"] = ({"word": page_score["band"], "figure": page_score["score"]} if page_score else {"word": "Not enough data", "why": "Needs 3 shares with a year of weekly prices."})
     if market:
         b = market["beta"]
@@ -111,8 +124,8 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     readings["concentration"] = ({"word": "High" if conc["top"] > 0.20 else "Moderate" if conc["top"] > 0.10 else "Low", "largest": round(conc["top"], 3), "largestName": conc["name"], "topFive": round(conc["top5"], 3)}
                                  if conc else {"word": "Needs quantities", "why": "Largest holding and top five, once amounts are in."})
 
-    # the total (private blend)
-    pts = {"strength": strength, "spread": page_score["score"] if page_score else None, "risk": risk_pts, "trend": trend_points, "valuation": valuation,
+    # the total (private blend). "strength" is the weight's name; its points are the Business part, so valuation and risk count once
+    pts = {"strength": business, "spread": page_score["score"] if page_score else None, "risk": risk_pts, "trend": trend_points, "valuation": valuation,
            "concentration": max(0.0, 100 - max(0.0, conc["top"] * 100 - 5) * 4) if conc else None}
     wt = dict(_BASE)
     if horizon == "lt1":

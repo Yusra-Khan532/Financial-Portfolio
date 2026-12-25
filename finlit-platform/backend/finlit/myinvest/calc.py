@@ -337,6 +337,15 @@ def weighted_mean(values: Sequence[Optional[float]], weights: Sequence[float]) -
     return sum(v * w for v, w in pairs) / tw if pairs and tw else None
 
 
+def held_year(changes: Sequence[Optional[float]], values_now: Sequence[float]) -> Optional[float]:
+    """The 1-year change of a list held in the same quantities all year: what it is worth now over what those quantities were worth a year ago, in %.
+    `changes` are each holding's own 1-year change in %, `values_now` what each is worth today. Averaging the changes by today's value reads too high,
+    because the ones that rose already weigh more (developer file, 25 Dec 2026: +33.4% shown for shares that made +13.3%)."""
+    pairs = [(c, v) for c, v in zip(changes, values_now) if c is not None and v > 0 and c > -100]
+    then = sum(v / (1 + c / 100) for c, v in pairs)
+    return (sum(v for _, v in pairs) / then - 1) * 100 if then else None
+
+
 def word_case(label: Optional[str]) -> Optional[str]:
     """Task #235 (the 18 Nov pack, live bug E2): Prism stores its labels in capitals ("HEALTHY"); the page and the band list use "Healthy"."""
     if not label or label.upper() == "NOT RATED":

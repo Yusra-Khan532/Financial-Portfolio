@@ -151,7 +151,9 @@ def list_row(row: Optional[dict], reason: Optional[str]) -> Dict[str, Any]:
             # task #235 (the 18 Nov pack, live bug E4): what the Equity portfolio's table needs, so it reads one list instead of one call per share
             "rawLabel": row.get("raw_label"), "direction": row.get("direction"),
             # task #408: the weekly record's latest row changed the label (a real weekly run), and that row's week (card 4 on the Watchlists page)
-            "changed": row.get("changed"), "weekEnd": _day(row.get("week_end"))}
+            "changed": row.get("changed"), "weekEnd": _day(row.get("week_end")),
+            # task #929: the label waiting for a second weekly run ("may change" under the place), in words; only the weekly record says so, never worked out here
+            "pending": peerlabels.WORDS.get(row.get("pending_to"))}
 
 
 @router.get("/api/leadership/list")
