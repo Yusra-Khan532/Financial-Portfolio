@@ -273,7 +273,7 @@ Memory is the recurring fault (`docs/ops/MEMORY-AND-503.md`).
 | `platform-security.yml` | pip-audit, npm audit, bandit (`backend/finlit` only), gitleaks |
 | `platform-smoke.yml` | `scripts/smoke.sh` against the live site every 6 hours |
 | `platform-image.yml` | Builds the server image |
-| `seo-audit.yml` | `backend/scripts/seo_audit.py` against the live site every Monday and on demand: what Google and AI crawlers receive (heads, crawler text, logos, duplicates, soft 404s, moved pages, sitemap). Reports only; the stages it feeds are in `docs/search-growth/PROGRESS.md` "Pipeline" |
+| `seo-audit.yml` | `backend/scripts/seo_audit.py` against the live site every Monday and on demand: what Google and AI crawlers receive (heads, crawler text, logos, duplicates, soft 404s, moved pages, sitemap), and six pages opened in the runner's own Chrome, one after another: title and description after drawing against the server's (`--drawn-only` runs that part alone). Reports only; the stages it feeds are in `docs/search-growth/PROGRESS.md` "Pipeline" |
 
 **CI speed (21 Dec 2026, "we have to launch it soon, make it faster"):** every test still runs on every PR and on main; only how the work is split changes.
 - Measured before (Platform CI run 50740527760, 21 Dec): the 4 backend shards waited 2 to 25 min for a runner (the repository's free runner pool, about 20 jobs at once, is shared by every workflow of every open PR) and then ran 21.2 / 27.8 / 26.0 / 40.6 min of pytest (shards 1, 2, 0, 3), because files were dealt by name (every 4th sorted file), not by duration; a PR's checks took 50 to 77 min end to end.
