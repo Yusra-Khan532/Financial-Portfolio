@@ -191,7 +191,7 @@ jobs:
       - name: app.finlitventures.com redirect rule through a real Caddy
         run: REQUIRE_CADDY=1 bash finlit-platform/deploy/aws/test-app-host.sh
       - name: The restore test for real, a good dump, a cut-off one and one without a table's rows (task #667)
-        run: REAL=1 RT_REAL_IMAGE=mirror.gcr.io/timescale/timescaledb:2.17.2-pg16 bash finlit-platform/deploy/aws/test-restore-test.sh
+        run: REAL=1 bash finlit-platform/deploy/aws/test-restore-test.sh
 
   backend:
     needs: backend-shard
