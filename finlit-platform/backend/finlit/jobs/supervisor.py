@@ -801,8 +801,15 @@ class Supervisor:
         # to run alone (claim) keeps its turn, so the turn never flips back and forth. Only the order changes: nothing is skipped, weakened or re-weighted.
         # The dependency rules keep their say: a prerequisite its due dependent goes without (yields), and a job whose own prerequisite is due or
         # running (it reads that job's output), are never moved up by it.
+        # 25 Dec 2026 (for #899, the owner: "run all jobs as soon as possible"): a due prerequisite blocks the fair turn only while the dependent
+        # should wait for it (_waits_for_due). presets (prism every 2 hours, so prism is due nearly always) and basket-changes (after presets) had
+        # waited 25.6 and 26.5 hours on the live table at 15:42 IST: prism had newer output than presets' last run, so it already yielded to presets,
+        # yet this filter still read "prism is due" and kept presets off the starved list, so each late world job went first, cycle after cycle.
+        def held_by_prereq(j: Job) -> bool:
+            return any(p in self.running or (p in verdicts and verdicts[p].due and self._waits_for_due(j, p, plan, now)) for p in j.prerequisites)
+
         starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
-                   and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites)
+                   and not held_by_prereq(j)
                    for w in [self.starved_h(j, states.get(n), now)] if w is not None}
         # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
@@ -812,7 +819,7 @@ class Supervisor:
         # run does not send it to the back
         for n, j in self.jobs.items():
             w = self.no_promise_overdue(j, states.get(n), now) if verdicts[n].due and n not in self.running and n not in yields else None
-            if w is not None and not any(p in self.running or (p in verdicts and verdicts[p].due) for p in j.prerequisites):
+            if w is not None and not held_by_prereq(j):
                 starved[n] = max(starved.get(n, 0.0), w)
         plan.starved = sorted(starved, key=lambda n: -starved[n])
         # #881: the due jobs past their promise (no-promise jobs are never "late"); a run-alone claim held by a job inside its promise, not starved,
