@@ -205,6 +205,17 @@ FINAL_PRICES_FROM = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
 FINAL_PRICES = ("daily-quotes", "daily-price-ratios", "quote")
 # Requests the operator asked for again (finedge_ask_again.py, 23 Dec 2026 for #899): meta `reask` while waiting, asked before everything else
 REASK_LANE = -2
+# 24 Dec 2026 (for #899, the coordinator at 21:17 UTC): of the 63,573 pending requests that night, 61,143 were the final pass's second look at
+# answers already held (recheck) and only 2,430 had never been captured (corporate actions, a few quotes, ratios, metrics, peers, profiles,
+# dividends). In the old order (lane, tier, rank) a never-captured request in a later tier or lane waited behind thousands of re-checks; if the
+# hours run out, what cannot be got anywhere else must already be in. mark_verification now puts a pending re-check of lane 1 (the companies of
+# the verification index or that members follow) in RECHECK_LANE_FOLLOWED and of lane 2 in RECHECK_LANE, after every never-captured request.
+# The ask-again lane (-2), the at-risk lane and the last prices' re-checks (-1) and the verification lane (0) keep their places; inside each
+# group the old tier and rank order holds. The claim query and its index are unchanged; nothing is skipped or dropped; the retry rules are the
+# same (a failing request waits for its next_try_at, so it never holds the head); an answered re-check goes back to its own lane at the next
+# marking.
+RECHECK_LANE_FOLLOWED = 3
+RECHECK_LANE = 4
 # 23 Dec 2026 (for #899; the coordinator, after A12b's read of Store.prune): the 21 Dec prune ran before the no-copy guard (#2206) and dropped
 # companies' stored reports and daily prices without checking for a capture copy, and FinEdge's renewal is provisional. The pending statement,
 # shareholding and daily-price requests of every company FinLit no longer holds a report for (a page-facts row kept at the drop, seo_facts, and
@@ -898,9 +909,11 @@ async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, i
         "WHEN p.state = 'pending' AND p.symbol IN (SELECT s FROM gone) AND p.endpoint LIKE ANY($8::text[]) THEN $7::int WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
         "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
         "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 "
-        "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN 1 ELSE 2 END AS lane FROM finedge_plan p) "
+        "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN (CASE WHEN p.state = 'pending' AND p.recheck THEN $9::int ELSE 1 END) "
+        "ELSE (CASE WHEN p.state = 'pending' AND p.recheck THEN $10::int ELSE 2 END) END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
-        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE, AT_RISK_LANE, list(AT_RISK_ENDPOINTS))
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE, AT_RISK_LANE, list(AT_RISK_ENDPOINTS),
+        RECHECK_LANE_FOLLOWED, RECHECK_LANE)
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
                             "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
     return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}
