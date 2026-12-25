@@ -127,7 +127,9 @@ class Report:
 
 # ------------------------------------------------------------------------------------------------------------------------------ small parts
 def esc(t: Any) -> str:
-    return html.escape(str(t), quote=False)
+    """Text as HTML, escaped once: a name that arrives already escaped ("Mangalore Refinery &amp; Petrochemicals") is read back first, so
+    the page never shows "&amp;" (AI-CONTENT, 24 Dec 2026: the refineries report showed "&amp;amp;")."""
+    return html.escape(html.unescape(str(t)), quote=False)
 
 
 def link(sym: str, name: str) -> str:

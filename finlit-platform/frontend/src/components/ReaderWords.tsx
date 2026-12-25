@@ -58,12 +58,23 @@ export function LevelSwitch({ level, onChange, compact = false }: { level: Reade
   );
 }
 
-/** Under an answer: "Words in this answer", open at the simple and detailed levels, folded at standard. */
-export function AnswerWords({ text }: { text: string }) {
+/** The owner's member run (M9/M10, 25 Dec 2026): the box showed up to ten words every time. Only the few an answer needs: the words the question
+ *  itself asks about first, then the answer's in the order they come, at most ANSWER_WORDS. Pure: tested. */
+export const ANSWER_WORDS = 3;
+export function neededWords(words: Word[], question: string, most = ANSWER_WORDS): Word[] {
+  const q = ` ${question.toLowerCase().replace(/[^a-z0-9/&]+/g, " ")} `;
+  const asked = (w: Word) => [w.term, ...(w.term.match(/\(([^)]+)\)/)?.[1] ? [w.term.match(/\(([^)]+)\)/)![1]] : [])]
+    .some((n) => n && q.includes(` ${n.toLowerCase().replace(/\s*\([^)]*\)/g, "").replace(/[^a-z0-9/&]+/g, " ").trim()} `));
+  return [...words.filter(asked), ...words.filter((w) => !asked(w))].slice(0, most);
+}
+
+/** Under an answer: "Words in this answer", open at the simple and detailed levels, folded at standard; only the words it needs (neededWords). */
+export function AnswerWords({ text, question = "" }: { text: string; question?: string }) {
   const [level, setLevel] = useReaderLevel();
   const [open, setOpen] = useState(level !== "standard");
   useEffect(() => setOpen(level !== "standard"), [level]);
-  const words = useWords(text, [], level);
+  const all = useWords(text, [], level);
+  const words = useMemo(() => (all ? neededWords(all, question) : null), [all, question]);
   if (!words || words.length === 0) return null;
   return (
     <details className="rw-box" open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>

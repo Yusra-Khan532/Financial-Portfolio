@@ -55,6 +55,7 @@ REASONS = {
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
     "local_mode": "outside AI is switched off for this feature (local mode)",
+    "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
@@ -293,7 +294,25 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
                 and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
+        rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+# OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
+# the Emergency Services sector (112 and 108 ambulances): the open search ranked it first on "emergency" and the word gate kept it ("funded"
+# carries "fund"). The hand-read answers held the same pattern for TRD-21 (risk per trade: a minerals-trading report), BNK-16 (deposit
+# insurance: the Banks report), PFT-10 (term cover: Life Insurance) and PRT-10 (a portfolio's XIRR: Insurance). A question about the member's
+# own money (my, I, should I) that names no company, industry, sector or listed share is not answered by an industry report's pieces.
+_MY = re.compile(r"\b(?:my|mine|i|i'm|i've|me|myself)\b", re.I)
+_INDUSTRY_WORDS = re.compile(r"\b(?:compan(?:y|ies|y's)|industr\w*|sectors?|listed|stocks?|shares?|firms?|makers?|insurers|lenders|banks|"
+                             r"producers|manufacturers|players|peers)\b", re.I)
+
+
+def my_money(question: str) -> bool:
+    """A question about the member's own money (my, I, should I ...) that names no company, industry, sector or listed share. Pure: tested."""
+    q = question or ""
+    return bool(_MY.search(q)) and not _INDUSTRY_WORDS.search(q)
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
@@ -3510,15 +3529,20 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            text = "\n".join(head + lines).strip()
+            from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
+            shaped = explain.compose(question, lines)
+            plain = "\n".join(head + lines).strip()
+            # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
+            text = "\n".join(([gap, ""] if gap else []) + shaped["lines"]).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
-            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            score = topic_score(question, plain, " ".join(who)) if learn_only else None      # judged on the held lines, never on their layout
             if score is None or score >= _on_topic_min():
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
-                        **({"onTopic": round(score, 3)} if score is not None else {})}
+                        **({"onTopic": round(score, 3)} if score is not None else {}),
+                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass

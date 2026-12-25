@@ -48,6 +48,13 @@ log = logging.getLogger("finlit.ask.cards")
 
 VERSION = "c1"                       # a new version is never served a card kept by an older one
 KEY = "ask:card:{v}:{tier}:{h}"      # a document card, by Learn access tier and the question's words
+
+
+def version() -> str:
+    """The kept cards' version: VERSION, and "s" after it with the qualitative shape on (ASK_EXPLAIN), so a card kept in one shape is never
+    served in the other (the switch never mixes shapes)."""
+    from .answershape import enabled
+    return VERSION + ("s" if enabled() else "")
 RUN_KEY = "ask:cards:last"           # the nightly job's last summary (counts only, never a member's question)
 NIGHT_SECONDS = 36 * 3600            # a precomputed card lives until after the next night's run
 LIVE_SECONDS = 6 * 3600              # a card built on a question keeps its copy for 6 hours (the docs change at night)
@@ -153,6 +160,8 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
+    # the qualitative shape's follow-up (24 Dec 2026): "How is P/E worked out?" is the entry's formula, read on its definition card
+    r"^how\s+(?:is|are|do\s+(?:you|i|we))\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,50}?)\s+(?:worked\s+out|calculated|computed|measured)\s*\??$",
     r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
     r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
     # EST-11 (AI-CONTENT, 23 Dec 2026): "Should I trust a target price? What does it actually mean?": the term the first sentence names, its
@@ -249,8 +258,15 @@ def define_card(t: Dict[str, Any]) -> Dict[str, Any]:
         lines.append("- Example: " + " ".join(steps) + f" {src}")     # the steps in order, as one line (no step numbers: every figure is the entry's own)
     if t.get("finlit"):
         lines.append(f"- On FinLit: {t['finlit']} {src}")
-    return {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
+    card = {"kind": "define", "text": "\n".join(lines), "pages": [_gloss_link(t)], "sources": ["lookup_glossary"], "shared": True,
             "subject": {"kind": "concept", "id": str(t.get("id") or "")[:80]}, "term": str(t.get("term") or "")[:80]}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        from .service import DEFINE_ONLY
+        term = str(t.get("term") or "")
+        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE), "",
+                                  term if term.strip().lower() in DEFINE_ONLY else None)
+    return card
 
 
 def terms_card(*ts: Dict[str, Any]) -> Dict[str, Any]:
@@ -877,13 +893,17 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
         for k in ask.metrics:
             label, shown, period, src = r["figures"][k]
             lines.append(f"- {label}: {shown}" + (f" ({period})" if period and period not in src else "") + f" [{src}]")
-        if len(ask.metrics) == 1:
-            t = _gloss_for_metric(ask.metrics[0])
-            if t:
-                lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
-                pages.append(_gloss_link(t))
-        return {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
+        t = _gloss_for_metric(ask.metrics[0]) if len(ask.metrics) == 1 else None
+        if t:
+            lines.append(f"- What it measures: {t.get('meaning')} [{GLOSSARY_SOURCE}: {t.get('term')}]")
+            pages.append(_gloss_link(t))
+        card = {"kind": "figures", "text": "\n".join(lines), "pages": pages[:4], "sources": sorted({"get_ratios" if WHERE[k] == "ratios" else "get_stock_quote" for k in ask.metrics}),
                 "shared": False, "subject": {"kind": "company", "id": r["symbol"]}}
+        from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: one company, one measure
+        if answershape.enabled() and t:
+            label, shown, period, src = r["figures"][ask.metrics[0]]
+            card = shapedcards.shaped(card, shapedcards.figures_parts(r["name"], label, shown, period, src, t, GLOSSARY_SOURCE))
+        return card
     syms = [r["symbol"] for r in rows]
     lines = [f"{', '.join(r['name'] for r in rows[:-1])} and {rows[-1]['name']}, side by side from their FinLit company reports:",
              "| Measure | " + " | ".join(syms) + " | Period |", "|---|" + "---|" * len(syms) + "---|"]
@@ -1265,11 +1285,21 @@ def breadth_lines(b: Dict[str, Any], crossed: bool, ad: bool = False) -> Optiona
 
 async def breadth_card(gw: Any, crossed: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
     b = await gw.json("/api/sectors/breadth", subject="Market breadth")
+    return breadth_card_of(b or {}, crossed, ad)
+
+
+def breadth_card_of(b: Dict[str, Any], crossed: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
+    """The breadth card from Sector Pulse's breadth payload, or None. Pure: tested."""
     lines = breadth_lines(b or {}, crossed, ad)
     if not lines:
         return None
-    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
+    card = {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
             "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on; "which crossed" keeps its lines
+    if answershape.enabled() and not crossed:
+        days = [d for d in (b.get("days") or []) if isinstance(d, dict) and d.get("d")]
+        card = shapedcards.shaped(card, shapedcards.breadth_parts(lines, days[-1], days[-2] if len(days) > 1 else None, ad))
+    return card
 
 
 async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool, ad: bool = False) -> Optional[Dict[str, Any]]:
@@ -1286,11 +1316,7 @@ async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool, ad: boo
     b = await BR.payload(store)
     if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
         return None
-    lines = breadth_lines({**b, "available": True}, crossed, ad)
-    if not lines:
-        return None
-    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
-            "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+    return breadth_card_of({**b, "available": True}, crossed, ad)
 
 
 def _num(v: float, unit: str) -> str:
@@ -1502,7 +1528,8 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         if len(found) != 1:
             return None
         sym = found[0]
-        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        own = await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding")
+        lines = PG.holder_lines(own, question)
         if not lines:
             return None
         try:
@@ -1512,9 +1539,13 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     except Exception as e:           # the pattern not read: the ladder goes on
         log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
         return None
-    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
-                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
-                         "subject": {"kind": "company", "id": sym}})
+    card = {"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+            "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+            "subject": {"kind": "company", "id": sym}}
+    from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on
+    if answershape.enabled():
+        card = shapedcards.shaped(card, shapedcards.holders_parts(name, sym, own, lines, question), question)
+    return passes_guard(card)
 
 
 async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -1687,7 +1718,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     figures (India's economy, FII and DII flows, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
-    key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
+    key = KEY.format(v=version(), tier=tier_of(levels), h=qhash(question))
     card: Optional[Dict[str, Any]] = None
     try:
         # M6-10 (B3, 24 Dec 2026): a group's revenue growth in the latest quarter is the live ranking (groupresults); a kept document card (the
@@ -1831,7 +1862,7 @@ async def precompute(store: Any, n: int = TOP, max_minutes: float = 20.0) -> Dic
                     card = None
                 if card is None:
                     continue
-                await store.redis.set(KEY.format(v=VERSION, tier=tier, h=qhash(q)), json.dumps(card), ex=NIGHT_SECONDS)
+                await store.redis.set(KEY.format(v=version(), tier=tier, h=qhash(q)), json.dumps(card), ex=NIGHT_SECONDS)
                 made[tier] += 1
                 if tier == "paid":
                     kinds[card["kind"]] = kinds.get(card["kind"], 0) + 1
