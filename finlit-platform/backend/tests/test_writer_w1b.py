@@ -23,6 +23,9 @@ from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
 
 
+EARLIER_68 = re.compile(r"(?<![\d.])68(?:\.\d+)?(?!\d|,\d{3}\b)")      # the earlier Prism score as a figure of its own, never inside another number
+
+
 def pg(f):
     return pytest.mark.integration(pytest.mark.usefixtures("memtable")(f))
 
@@ -226,7 +229,18 @@ async def test_an_earlier_chat_is_shown_to_the_member_but_never_sent(app):
     r, ev = await asked(m, "prism score?", symbol="RELIANCE")
     assert r.status_code == 200 and ev[-1][0] == "done" and "since" in [e for e, _ in ev]   # the member still sees what changed
     assert_clean(wire, uid, row)
-    assert "68" not in json.dumps([json.loads(b)["messages"][-1] for b in wire.bodies])     # the earlier figure is not in the question's turn
+    # the earlier figure is not in the question's turn: 68 as a figure of its own (68, 68.0, 68/100), not two digits inside another number. The turn
+    # carries clock times with microseconds, and "23:06:53.976874" failed a plain "68" search on the train of 24 Dec 2026.
+    turn = json.dumps([json.loads(b)["messages"][-1] for b in wire.bodies])
+    assert not EARLIER_68.search(turn), EARLIER_68.search(turn)
+
+
+@pytest.mark.parametrize("text,leaks", [
+    ("Prism was 68 then", True), ("68/100", True), ('\\"final\\":68.0,', True), ("from 68, now 71", True), ("(68)", True),
+    ("2026-12-24T23:06:53.976874+00:00", False), ("high 1168.5", False), ("volume 866833", False), ("up 0.68%", False),
+    ("Rs 1,68,234 Cr", False), ("[71,68]", True), ("68 then 71", True)])
+def test_the_earlier_figure_is_found_as_a_figure_never_inside_another_number(text, leaks):
+    assert bool(EARLIER_68.search(text)) is leaks
 
 
 @pg
