@@ -435,7 +435,7 @@ class Supervisor:
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
         if avail < need:
-            most = self.idle_max_mb()
+            most = self.most_free_mb(now)
             # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
             # ran alone: it waited for 150 MB to be free at the moment it was looked at, while each late world job (450 MB and the like) took the
             # run-alone turn ahead of it, and the free memory read near 0 between them. While its raise lasts, a raised light job that does not fit
@@ -1094,6 +1094,18 @@ class Supervisor:
     def idle_max_mb(self) -> Optional[int]:
         """The most memory this container had free with no job of ours running, in the last IDLE_WINDOW_S; None before the first such reading."""
         return max((f for _, f in self._idle_free), default=None)
+
+    def most_free_mb(self, now: datetime) -> Optional[int]:
+        """The most memory a waiting job can count on. As a rule idle_max_mb(), the best of the last IDLE_WINDOW_S. But once nothing of ours has run
+        for ALONE_IDLE_START_S (two readings or more), it is the best reading since then: nothing of ours is left to give memory back, so a better
+        moment hours ago is not coming because a job waits for it (_memory_steady's own reason).
+        25 Dec 2026, live from 15:01 UTC: one 361 MB reading made every job of 130 to 360 MB wait for its weight to be free at that moment, the
+        website kept all but 0 to 83 MB, and the jobs above 361 MB gave way to a late one that was itself waiting. 54 jobs waited and none
+        started, with nothing running. Now such a job takes the run-alone turn, one at a time, as the bigger ones already did."""
+        since = [f for t, f in self._idle_free if t >= self._last_busy]
+        if not self.running and now.timestamp() - self._last_busy >= ALONE_IDLE_START_S and len(since) >= 2:
+            return max(since)
+        return self.idle_max_mb()
 
     async def refresh_weights(self, now: datetime, force: bool = False) -> None:
         """Read the recent peaks again (every WEIGHTS_REFRESH_S, or at once after an out-of-memory kill) and publish what the gate now uses. A failed
