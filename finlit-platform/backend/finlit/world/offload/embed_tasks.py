@@ -215,7 +215,7 @@ async def server_job_plan(store: Any, now: Optional[datetime] = None) -> Dict[st
 # ------------------------------------------------------------------------------------------------ the task (added to tasks.TASKS)
 T.register(T.OffloadTask(
     name=TASK, title="Own vectors: free Learn pieces",
-    what="FinLit's own vectors (task #759) for the Learn pieces every reader may open, by the server's own model (BAAI's bge-small-en-v1.5, "
+    what="FinLit's own vectors (task #759) for the Learn pieces free to every reader, by the server's own model (BAAI's bge-small-en-v1.5, "
          "int8 ONNX, rebuilt on the free machine from the same pinned revision and checked against the server's model file) and its own code; "
          "each piece's vectors kept only while its words are the ones read",
     runner="github", workflow="offload-own-embed.yml",
