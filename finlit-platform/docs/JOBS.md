@@ -509,6 +509,11 @@ With a 20-minute limit and a slow provider it was killed at the limit every nigh
    time, calls at most 2 s apart (`PACE_MAX_BOUNDED`). Before, three companies shared calls spaced up to 8 s apart, so none finished inside 150 s and a
    whole 15-minute run checked nothing. A throttling provider now gives a smaller sample, never an empty one (`tests/test_audit_coverage.py`).
 
+6. **A job never waits for memory that is not coming (25 Dec 2026).** One good reading (361 MB free) counted for six hours, so jobs of 130 to 360 MB waited for
+   their weight to be free while the website kept all but 0 to 83 MB: 54 jobs waited and, with nothing running, almost none started for half an hour. Once
+   nothing of ours has run for `ALONE_IDLE_START_S`, what is free then is the most a job can count on (`Supervisor.most_free_mb`): a job that needs more takes
+   the run-alone turn, one at a time (`tests/test_jobs_idle_stall_dec25.py`).
+
 **What still cannot be guaranteed:** the data providers (FinEdge, AMFI, Dhan) will sometimes be slow or down; AMFI does not answer from the AWS address range (the fund
 facts job then reports "degraded" with the last good figures kept). A restart of the app (a deploy) ends the jobs in progress ("killed: the supervisor restarted", no
 failure counted) and they start again. The difference is that none of this can now silently turn into "killed at the limit with nothing saved", and a job drifting towards its limit is reported first.
