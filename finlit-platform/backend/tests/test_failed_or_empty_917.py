@@ -96,6 +96,18 @@ async def test_a_failed_lookup_is_answered_from_the_last_good_copy(site, caplog,
     assert (await site.get("/ipo/11", headers=BOT)).status_code == 503                                 # too old a copy is not served
 
 
+async def test_the_kept_copy_still_draws_the_pages_share_picture(site):
+    """Task #919 draws /share/<page>.png from what the page says. While the lookup fails, the kept copy answers for it too: never a 404 for a page that exists."""
+    text = (await site.get("/funds/7")).text
+    address = text.split('property="og:image" content="')[1].split('"')[0].replace(BASE, "")
+    assert address.startswith("/share/funds/7.png")
+    before = (await site.get(address)).content
+    seo._cache.clear()                  # or the lookup's own hour-long copy of the row would answer, and nothing would fail
+    site.down.error = RuntimeError("the database is away")
+    r = await site.get(address)
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.content == before
+
+
 async def test_only_so_many_copies_are_kept_and_a_404_is_never_one(site, monkeypatch):
     monkeypatch.setattr(web, "GOOD_COPIES", 1)
     for p in ("/ipo/11", "/funds/7", "/ipo/12"):

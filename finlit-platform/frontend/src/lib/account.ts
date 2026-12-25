@@ -83,7 +83,7 @@ export type StorageReport = {
     groups: { name: string; bytes: number; tables: number }[]; systemBytes: number; deadRows: number; hypertables: { name: string; chunks: number; compressed: number }[] };
   backups: { available: false; why: string } | { available: true; count: number; bytes: number; files: { name: string; bytes: number; at: string }[] };
   /** Task #667: the monthly restore tests (newest first; ok null: not run that evening, `why` says what stopped it) and the last upload to another region. */
-  backupSafety?: { tests: RestoreTest[]; region: { ok: boolean; at: string; dump: string; bytes: number; region: string; sent?: number; why?: string } | null };
+  backupSafety?: { tests: RestoreTest[]; region: { ok: boolean; at: string; dump: string; bytes: number; region: string; sent?: number; encrypted?: boolean; why?: string } | null };
   folders: { name: string; path: string; bytes: number | null }[];
   history: { day: string; diskUsed: number | null; diskTotal: number | null; dbBytes: number | null; backupsBytes: number | null }[];
   growth: { known: false; why: string } | { known: true; fromDay: string; toDay: string; days: number; diskPerDay: number; dbPerDay: number | null; daysToAlert: number | null; daysToFull: number | null; steady?: boolean };

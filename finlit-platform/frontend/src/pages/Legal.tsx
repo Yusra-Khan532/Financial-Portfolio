@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { COMPANY } from "../content/site";
+import { SECOND_COPY, secondCopyText } from "../content/secondBackup";
 import { useDocTitle } from "../lib/title";
 import { CookieSettingsLink } from "../components/CookieBanner";
 import "../styles/cookie.css";
@@ -8,6 +9,7 @@ import "../styles/cookie.css";
 /** A section: its heading, its text, and (optional) the id it can be linked to (/legal/privacy#google-analytics). */
 type Section = [heading: string, text: string, id?: string];
 
+const COPY = secondCopyText(SECOND_COPY);   // task #667: empty until the place of the second backup copy is filled in (content/secondBackup.ts)
 const DOCS: Record<string, { title: string; updated?: string; body: Section[] }> = {
   terms: { title: "Terms of use", body: [
     ["Who we are", `${COMPANY.name} ("FinLit") provides investment research information, portfolio reviews and planning conversations through this website.`],
@@ -30,8 +32,8 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     // Task #699 (13 Dec 2026): what the connector at /mcp does with a request, as backend/finlit/mcp does it (pinned by backend/tests/test_privacy_connector_699.py).
     // 21 Dec 2026 (the owner): the connector is for administrators only until its plan is decided (backend/finlit/mcp/server.py admin_allowed).
     ["AI assistants that connect to FinLit", "FinLit runs a read-only connector for AI assistants, at finlitventures.com/mcp. For now only FinLit's administrators can use it, and it never asks the assistant for anything about you. When you ask your assistant a question, the assistant decides what to send us: only what its tools need, such as a company or fund name or symbol. We answer with the same market and company data the website shows. We do not keep a record of who asked what. We count how many times each tool is used each day, and how often each fund is opened, with nothing that identifies you. Your internet address is used only to limit how many requests one address can make, in counters that clear themselves after a minute, an hour or a day. What you type into the assistant stays with that assistant's provider, under its own privacy policy.", "ai-assistants"],
-    ["Who sees it", "Service providers who help us run the site: hosting (Amazon Web Services, which runs our server and its databases, and Cloudflare, whose network every visit to the site passes through), a content database (MongoDB Atlas, for blog content and the messages you send through our contact and service enquiry forms), email delivery (Resend, and Amazon Web Services for emails we send to many members at once), WhatsApp (Meta) only if you switch on WhatsApp alerts (your WhatsApp number and the alerts sent to it pass through WhatsApp; you can stop them at any time by replying STOP), and Google Analytics if you accept analytics cookies. They process data on our behalf under their standard terms. We do not sell personal data."],
-    ["Where it is stored", "Our server and its databases, which keep your account and what you save on the site, run on Amazon Web Services in Sydney, Australia, so your account data is stored outside India. Visits reach the server through Cloudflare's network, which carries each page through a Cloudflare data centre near you. Blog content and the messages you send through our contact and service enquiry forms are kept in MongoDB Atlas. Backup copies of our databases are kept on our server and copied, over an encrypted connection, to a second server of ours on Amazon Web Services in Sydney."],
+    ["Who sees it", "Service providers who help us run the site: hosting (Amazon Web Services, which runs our server and its databases, and Cloudflare, whose network every visit to the site passes through), a content database (MongoDB Atlas, for blog content and the messages you send through our contact and service enquiry forms), email delivery (Resend, and Amazon Web Services for emails we send to many members at once), WhatsApp (Meta) only if you switch on WhatsApp alerts (your WhatsApp number and the alerts sent to it pass through WhatsApp; you can stop them at any time by replying STOP), and Google Analytics if you accept analytics cookies. They process data on our behalf under their standard terms. We do not sell personal data." + COPY.who],
+    ["Where it is stored", "Our server and its databases, which keep your account and what you save on the site, run on Amazon Web Services in Sydney, Australia, so your account data is stored outside India. Visits reach the server through Cloudflare's network, which carries each page through a Cloudflare data centre near you. Blog content and the messages you send through our contact and service enquiry forms are kept in MongoDB Atlas. Backup copies of our databases are kept on our server and copied, over an encrypted connection, to a second server of ours on Amazon Web Services in Sydney." + COPY.where],
     ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.`],
     ["Retention", "We keep data only as long as needed for the purposes above or as the law requires."],
   ] },

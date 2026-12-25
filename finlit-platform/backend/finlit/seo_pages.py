@@ -47,6 +47,18 @@ PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
     for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
 
 
+# Task #667: the place of the second copy of the database backups, as the privacy notice names it. None: there is no such copy and the text names none.
+# The same line is in frontend/src/content/secondBackup.ts; tests/test_privacy_hosting_700.py keeps the two equal.
+# >>> FILL IN with that one, for example: {"by": "Provider Ltd", "where": "City, Country", "days": 35}
+SECOND_COPY = None
+
+
+def second_copy_text(c) -> Tuple[str, str]:
+    """What it adds to "Who sees it" and to "Where it is stored"."""
+    return ("", "") if not c else (f" {c['by']} also keeps a copy of the database backups.",
+                                   f" Once a day one backup copy is also sent, over an encrypted connection, to storage run by {c['by']} in {c['where']}, and deleted there after {c['days']} days.")
+
+
 TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
@@ -568,8 +580,8 @@ TEXT: Dict[str, PageText] = {
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
             ("AI assistant", ("FinLit AI's answers, and Global Desk answers, are built from FinLit's own data, filings and reports, with sources; a question, with what it needs from your account to answer it, is handled on FinLit's own server; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
-            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
+            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),

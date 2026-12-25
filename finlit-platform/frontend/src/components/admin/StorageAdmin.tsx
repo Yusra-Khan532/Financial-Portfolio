@@ -54,7 +54,7 @@ export function BackupSafety({ s }: { s: NonNullable<StorageReport["backupSafety
         <tbody>{s.tests.map((t) => <tr key={t.at}><td>{when(t.at)}</td><td className="stg-res">{t.ok ? "Passed" : t.ok === false ? `Failed: ${t.why}` : capFirst(t.why)}</td><td className="mono">{t.dump ?? "—"}</td></tr>)}</tbody></table></div>}
       <h3>A copy in another place</h3>
       {!s.region ? <p className="muted stg-note">None yet: the upload is off until the bucket's settings are on the server.</p>
-        : s.region.ok ? <p className="stg-note"><b>{s.region.dump}</b> ({bytes(s.region.bytes)}) reached {s.region.region} on {when(s.region.at)}; its checksum was confirmed there. {n(s.region.sent)} sent so far.</p>
+        : s.region.ok ? <p className="stg-note"><b>{s.region.dump}</b> ({bytes(s.region.bytes)}) reached {s.region.region} on {when(s.region.at)}; its checksum was confirmed there. {s.region.encrypted ? "It was encrypted on the server before it was sent. " : ""}{n(s.region.sent)} sent so far.</p>
           : <p className="stg-note stg-warn" role="alert"><b>{s.region.dump}</b> did not reach {s.region.region} on {when(s.region.at)}: {s.region.why}. It is tried again every hour.</p>}
     </section>
   );
