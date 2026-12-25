@@ -82,7 +82,7 @@ async def test_the_longest_wait_goes_first_and_the_job_counting_down_keeps_its_t
     first = plan.alone
     # its wait has begun: the next decision keeps it, even if another starved job has waited longer (no flip-flop)
     await settle(sup, clock, 61)
-    assert (await sup.plan()).alone == first
+    assert first in sup.runner.started or (await sup.plan()).alone == first     # kept until it starts (22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts)
 
 
 async def test_nothing_is_skipped_every_starved_job_and_the_world_job_run_in_turn():

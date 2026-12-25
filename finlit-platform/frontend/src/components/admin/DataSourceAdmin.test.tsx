@@ -87,6 +87,12 @@ describe("Console > Data source", () => {
     STATE = { ...base(), refused: { since: "2026-12-20T00:05:00Z", status: 401 } }; open();
     expect((await screen.findByRole("alert")).textContent).toMatch(/FinEdge refused the key \(HTTP 401.*Visitors see no error page/);
   });
+  it("says so plainly when FinEdge stopped answering without refusing the key (task #923)", async () => {
+    STATE = { ...base(), refused: { since: "2026-12-27T00:05:00Z", status: null, kind: "dark", reason: "12 core answers in a row failed (last: no answer); then 3 of 3 checks: no answer" } }; open();
+    const t = (await screen.findByRole("alert")).textContent || "";
+    expect(t).toMatch(/FinEdge stopped answering .*3 of 3 checks: no answer\).*Visitors see no error page.*clears by itself/);
+    expect(t).not.toMatch(/HTTP/);
+  });
   it("compares a company side by side and marks the differences over 0.5%", async () => {
     STATE = base(); open();
     fireEvent.change(await screen.findByLabelText("Company symbol"), { target: { value: "tcs" } });

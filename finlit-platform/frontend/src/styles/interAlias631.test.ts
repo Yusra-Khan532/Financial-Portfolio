@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { INTER_FACES, aliasInter } from "../lib/interAlias";
+import { INTER_FACES, RUPEE_FACE, aliasInter } from "../lib/interAlias";
 
 const root = process.cwd();
 const pkg = readFileSync(join(root, "node_modules/@fontsource-variable/inter/wght.css"), "utf8");
@@ -18,9 +18,10 @@ describe("task #631 DS3: one Inter build", () => {
     expect(INTER_FACES.map(([url, range]) => ({ file: url.split("/").pop()!.replace(/\?.*$/, ""), range }))).toEqual(want.map(({ file, range }) => ({ file, range })));
     const added: { family: string; src: string; d: FontFaceDescriptors }[] = [];
     vi.stubGlobal("FontFace", class { constructor(family: string, src: string, d: FontFaceDescriptors) { added.push({ family, src, d }); } });
-    expect(aliasInter({ add: () => {} } as unknown as FontFaceSet)).toBe(want.length);
+    expect(aliasInter({ add: () => {} } as unknown as FontFaceSet)).toBe(want.length + 1);
     expect(added.every((a) => a.family === "Inter" && a.d.weight === "100 900" && a.d.display === "swap" && /woff2-variations/.test(a.src))).toBe(true);
-    expect(added.map((a) => a.d.unicodeRange)).toEqual(want.map((w) => w.range));
+    expect(added.map((a) => a.d.unicodeRange)).toEqual([...want.map((w) => w.range), "U+20B9"]);
+    expect(added.at(-1)!.src).toContain(RUPEE_FACE[0]);   // S6 (task #666): the rupee sign from its own small file, last, so it wins over latin-ext
   });
   it("runs before the app renders", () => {
     const main = readFileSync(join(root, "src/main.tsx"), "utf8");

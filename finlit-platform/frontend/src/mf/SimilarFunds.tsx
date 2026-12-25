@@ -5,22 +5,24 @@ import { useContext } from "react";
 import { Link } from "react-router";
 import { QueryClientContext, useQuery } from "@tanstack/react-query";
 import { Icon } from "../lib/icons";
-import { apiGet, type ApiError } from "../lib/api";
+import type { ApiError } from "../lib/api";
 import { amcLogo, type Quotes } from "../lib/globalSearch";
 import { dateIN } from "../lib/format";
 import { compareUrl, navFull, navText, type FundDetail } from "../lib/mf";
 import { TOP_N, basisText, noPeersText, pickTop, useSimilar, type SimItem } from "../lib/mfSimilar";
 import { Logo } from "../components/search/parts";
+import { AMC_LOGOS } from "../components/CoLogo";
 import { InfoTip } from "../stock/PrismCardView";
 import { PlanChip } from "./Bits";
 import "../styles/task473.css";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
-/** The fund house's logo from the one shared search list (initials in a coloured tile when it has none). */
+/** The fund house's logo from the search list's own logo map (no companies asked for: 2 KB; S6, task #666: the whole price list, 104 KB, was fetched for
+ *  it on every fund page) (initials in a coloured tile when it has none). */
 export function AmcMark({ amc }: { amc: string }) {
   const qc = useContext(QueryClientContext);
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const logos = qc ? useQuery<Quotes, ApiError, Quotes["amcLogos"]>({ queryKey: ["search-quotes"], queryFn: () => apiGet("/api/search/quotes"), staleTime: 300_000, gcTime: 600_000, retry: 1, select: (q) => q?.amcLogos }).data : undefined;
+  const logos = qc ? useQuery<Quotes, ApiError, Quotes["amcLogos"]>({ ...AMC_LOGOS, select: (q) => q?.amcLogos }).data : undefined;
   return <Logo src={amcLogo(amc, logos)} name={amc.replace(/\s*mutual fund\s*$/i, "")} kind="mf" size={30} />;
 }
 

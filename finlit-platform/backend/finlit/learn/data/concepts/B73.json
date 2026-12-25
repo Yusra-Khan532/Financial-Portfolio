@@ -1,0 +1,128 @@
+{
+ "doc_id": "B73",
+ "path": "/learn/economy/european-vs-us-share-valuations",
+ "title": "European and US share valuations: what the ECB says, and how sector mix sets a market's P/E",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "Why euro area shares trade on lower valuations than US shares, in the ECB's own assessment, and how the mix of sectors moves a whole market's P/E.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>ECB Financial Stability Review</b>, 18 Nov 2026</span><span>Next release <b>ECB Financial Stability Review, May 2027</b></span><span>Source: ECB; Federal Reserve; FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Forward P/E": "A share price divided by the earnings expected over the next year, rather than those already reported.",
+  "Sector mix": "How a market's total value is split across industries such as technology, banks or energy.",
+  "Market concentration": "How much of a market's value sits in a few companies or one sector."
+ },
+ "questions": [
+  "Why are European stocks cheaper than US stocks?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Why are European stocks cheaper than US stocks?",
+   "a": "Per the ECB (Nov 2026): euro area markets hold less tech and AI, so miss those valuation gains; euro area forward P/Es are near their 2005-on average; other measures suggest they may still be relatively high.",
+   "src": "From European and US share valuations › What the ECB says · ECB"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The S&P 500's forward P/E was 19.0 on 28 Oct 2026, above its 16.0 median since 1990; the ECB finds euro area forward P/Es near their average, with less in technology.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Euro area forward P/E</small><b>Near its average</b><span>Since 2005 · ECB</span></div><div class=\"kd-tile\"><small>US tech valuations</small><b>Below their record</b><span>ECB, Nov 2026</span></div><div class=\"kd-tile\"><small>S&P 500 forward P/E</small><b>19.0</b><span>28 Oct 2026; median since 1990 16.0 · Fed</span></div><div class=\"kd-tile\"><small>Other measures</small><b>Euro area may be high</b><span>Price/book, long-term P/E · ECB</span></div><div class=\"kd-tile\"><small>FinLit's example</small><b>17.8 against 15.2</b><span>Same sectors, different mix</span></div><div class=\"kd-tile\"><small>View on either market</small><b>None</b><span>FinLit gives none</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 63
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What the ECB says",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The ECB's November 2026 review points to <span class=\"kd-term\">Market concentration</span><button type=\"button\" class=\"kd-i\" data-g=\"Market concentration\" aria-label=\"What is Market concentration?\">i</button>: euro area markets hold less of their value in technology and AI-related sectors.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>The ECB's finding</th><th>In its words, summarised</th></tr></thead><tbody><tr><td>Tech share</td><td>Euro area equity markets are less concentrated in technology or AI-related sectors than their US peers</td></tr><tr><td>Missed gains</td><td>Their lower tech share means they miss out on valuation gains, but may draw investors who value diversification</td></tr><tr><td>Valuation levels</td><td>US tech valuations have fallen from record highs; euro area valuations, by one-year <span class=\"kd-term\">Forward P/E</span><button type=\"button\" class=\"kd-i\" data-g=\"Forward P/E\" aria-label=\"What is Forward P/E?\">i</button>, are close to their average since 2005</td></tr><tr><td>Other measures</td><td>Price/book, the long-term P/E and the equity risk premium suggest euro area shares may remain relatively highly valued</td></tr><tr><td>Earnings</td><td>Earnings growth has been strong in both the euro area and the United States</td></tr></tbody></table></div><p>The ECB compares the EURO STOXX with the S&P 500. Source: <a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>, ECB, Financial Stability Review, November 2026 (published 18 Nov 2026), chapter 2. On the US side, the Federal Reserve found the S&P 500's forward P/E well above its historical median: 19.0 at its data close of 28 Oct 2026, against a median of 16.0 for the 442 months since January 1990 (FinLit's median of the Fed's series). Source: <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>, Federal Reserve, Financial Stability Report, November 2026 (published 13 Nov 2026), figure 1.4, and <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2026-november-financial-stability-report-accessibility-tables.htm#xfig1-4\" target=\"_blank\" rel=\"noopener\">its data table</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 198
+  },
+  {
+   "no": 3,
+   "key": "mix",
+   "title": "How sector mix sets a market's P/E",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two markets with identical sectors at identical P/Es still differ if their mix differs: in FinLit's example, 17.8 against 15.2.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Example</th><th>Tech share of value</th><th>Tech P/E</th><th>Other sectors' P/E</th><th>Whole market P/E</th></tr></thead><tbody><tr><td>Market A</td><td>40%</td><td>30</td><td>14</td><td>17.8</td></tr><tr><td>Market B</td><td>15%</td><td>30</td><td>14</td><td>15.2</td></tr></tbody></table></div><p>The figures are round and stated, not any index's. A market's P/E is its total value divided by its total earnings, so a larger <span class=\"kd-term\">Sector mix</span><button type=\"button\" class=\"kd-i\" data-g=\"Sector mix\" aria-label=\"What is Sector mix?\">i</button> weight in high-P/E sectors raises the whole market's P/E even when no sector is priced differently. How to compare earnings with bond yields: <a class=\"kd-lk2\" href=\"/learn/economy/equity-risk-premium\">The equity risk premium</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "What to read before comparing",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Compare like with like: the same P/E measure, the same sectors, and the same date; a lower P/E alone does not say a market is cheap.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Which P/E</td><td>Forward and reported-earnings P/Es differ; the ECB used one-year forward</td></tr><tr><td>Sector by sector</td><td>Compare banks with banks and tech with tech</td></tr><tr><td>Other measures</td><td>The ECB notes price/book and the long-term P/E give a different reading</td></tr><tr><td>The economy</td><td><a class=\"kd-lk2\" href=\"/learn/economy/euro-area-economy-growth-inflation-and-jobs\">The euro area economy</a></td></tr></tbody></table></div><p>FinLit holds no P/E for the European or US indices and gives no view on either market.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 64
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on European and US share valuations.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why are European stocks cheaper than US stocks?</summary><div><p>The ECB's November 2026 Financial Stability Review gives two reasons the gap appears: euro area markets hold less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, while US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit holds no index P/E for either market and gives no view on either.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 137
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The euro area assessment is the ECB's (Nov 2026), the S&P 500 forward P/E is the Federal Reserve's (Nov 2026), and the sector-mix example is FinLit's.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapter 2 and Chart 2.9, published 18 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Financial Stability Report, November 2026, figure 1.4 and its data table, published 13 Nov 2026 (data to 28 Oct 2026)</li><li>FinLit: the sector-mix example, and the median of the Fed's series, Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import { HScroll } from "../components/HScroll";
+import { ProviderMark } from "../components/ProviderMark";   // task #923
 import { useContext, useEffect, useMemo, useState } from "react";
 import { fromYears, priceFrom, priceLastMonths } from "../lib/chartAxis";
 import { Icon } from "../lib/icons";
@@ -293,6 +294,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {/* developer file 47 (founder, 27 Nov 2026: "highlight the forecast in section 5, and the 4 boxes are way too big"): the forecast is a gold band under
           the heading (it sat at the heading's right, leaving the left half empty), and the four key figures are one strip of four cells with a small trend line
           (they were four 155 px tiles whose trend lines were too faint to see) */}
+      <ProviderMark mark={f.provider} />{/* task #923: results due and not in FinLit's data after the feed ended */}
       <div className="fin-top"><ForecastCard f={f} />
         <div className="fstrip" role="list" aria-label="Key figures, latest year">{tiles.map((t) => (
           <div className="fs-c" role="listitem" key={t.k}>

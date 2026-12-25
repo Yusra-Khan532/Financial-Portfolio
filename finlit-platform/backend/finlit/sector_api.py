@@ -110,10 +110,16 @@ def _no_board(request: Request, started: float, show: Optional[str]) -> Response
 PLAN_REQUIRED = {"status": "plan_required", "plan": "gold", "detail": "Sector Pulse and Sector Rotation are part of the Gold and Platinum plans."}
 
 
+def opens_sectors(ctx: Any) -> bool:
+    """Whether this reader may see the sector readings (Gold, Platinum, administrators): the one rule of the routes below and of FinLit AI's
+    market-breadth card (B3, 23 Dec 2026). Pure: tested."""
+    return bool(sees_all(ctx) or (getattr(ctx, "authed", False) and has(getattr(ctx, "plan", "basic"), "gold")))
+
+
 async def _locked(request: Request, started: float) -> Optional[Response]:
     """None when this reader may see the sector readings, else the 403 answer that says which plans open them."""
     ctx = await current(request)
-    if sees_all(ctx) or (getattr(ctx, "authed", False) and has(getattr(ctx, "plan", "basic"), "gold")):
+    if opens_sectors(ctx):
         return None
     return _reply(request, PLAN_REQUIRED, started, status=403, cache=NO_STORE)
 

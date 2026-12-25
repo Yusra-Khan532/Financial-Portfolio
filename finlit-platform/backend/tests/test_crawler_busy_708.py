@@ -90,7 +90,7 @@ async def test_a_visitor_is_never_held_up_and_never_gets_503(make_site):
     pool = _Pool(busy=2)
     r = await make_site(pool).get("/funds/990003", headers={"user-agent": BROWSER})
     assert r.status_code == 200 and r.text == SHELL                          # the plain shell, as before: the app draws the page
-    assert r.headers["cache-control"] == "no-cache" and "retry-after" not in r.headers
+    assert r.headers["cache-control"] == "private, no-cache" and "retry-after" not in r.headers
     assert pool.calls == 1                                                    # no second try for a visitor
 
 

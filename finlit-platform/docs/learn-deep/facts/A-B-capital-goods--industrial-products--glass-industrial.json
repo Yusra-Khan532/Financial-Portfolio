@@ -1,0 +1,2841 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--glass-industrial",
+ "industry": "Industrial Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:06:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Glass - Industrial",
+  "column": "basic_industry",
+  "value": "Glass - Industrial",
+  "industry": "Industrial Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Glass - Industrial",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "530765",
+    "name": "Agarwal Fortune India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.32,
+      "to": 49.32,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 50.68,
+      "to": 50.68,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "AGARWALFT",
+    "name": "Agarwal Float Glass India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "AGARWALTUF",
+    "name": "Agarwal Toughened Glass India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "BORORENEW",
+    "name": "Borosil Renewables Ltd",
+    "holders": {
+     "promoter": {
+      "from": 58.77,
+      "to": 56.02,
+      "change": -2.75
+     },
+     "fii": {
+      "from": 6.14,
+      "to": 5.88,
+      "change": -0.26
+     },
+     "dii": {
+      "from": 2.62,
+      "to": 2.24,
+      "change": -0.38
+     },
+     "public": {
+      "from": 32.47,
+      "to": 35.86,
+      "change": 3.39
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BOROSCI",
+    "name": "Borosil Scientific Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SEJALLTD",
+    "name": "Sejal Glass Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.96,
+      "to": 69.08,
+      "change": -0.88
+     },
+     "fii": {
+      "from": 0.19,
+      "to": 0.2,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 4.54,
+      "to": 4.39,
+      "change": -0.15
+     },
+     "public": {
+      "from": 25.31,
+      "to": 26.34,
+      "change": 1.03
+     },
+     "pledge": {
+      "from": 0.15,
+      "to": 0.15,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 3,
+    "rose": 0,
+    "fell": 2,
+    "held": 1,
+    "medianChange": -0.88,
+    "noData": 3
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 3,
+    "rose": 1,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 3,
+    "rose": 0,
+    "fell": 2,
+    "held": 1,
+    "medianChange": -0.15,
+    "noData": 3
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 3,
+    "rose": 2,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 1.03,
+    "noData": 3
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 2,
+    "withPledge": 1,
+    "ofWithFigures": 4,
+    "medianPledgeAmongPledged": 0.15,
+    "largest": [
+     {
+      "symbol": "SEJALLTD",
+      "name": "Sejal Glass Ltd",
+      "pledgedPctOfPromoterShares": 0.15
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 60.38,
+    "to": 57.91,
+    "change": -2.48,
+    "companies": 3
+   },
+   "fii": {
+    "from": 5.27,
+    "to": 5.05,
+    "change": -0.22,
+    "companies": 3
+   },
+   "dii": {
+    "from": 2.9,
+    "to": 2.55,
+    "change": -0.35,
+    "companies": 3
+   },
+   "public": {
+    "from": 31.45,
+    "to": 34.5,
+    "change": 3.04,
+    "companies": 3
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "AGARWALFT",
+   "name": "Agarwal Float Glass India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "BOROSCI",
+   "name": "Borosil Scientific Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--industrial-products--glass-industrial",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "goldplus",
+    "name": "Gold Plus Glass Industry Limited",
+    "cin": null,
+    "basic_industry": "Glass - Industrial",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes clear float glass and tinted glass for architectural applications at Roorkee (Uttarakhand) and, through its wholly owned subsidiary Gold Plus Float Glass Private Limited, float and solar glass at Kanagala (Karnataka); incorporated in 1985.",
+    "aliases": [
+     "Gold Plus",
+     "GPGIL",
+     "Gold Plus Float Glass Private Limited",
+     "GPFGPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "avaada",
+    "name": "Avaada Glass Private Limited",
+    "cin": null,
+    "basic_industry": "Glass - Industrial",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Avaada Ventures Private Limited, the flagship holding company of the Avaada Group, holds 100%",
+    "what": "Is setting up a greenfield solar glass plant at Butibori, Nagpur (Maharashtra), to make 2.0-mm ultra-low iron patterned solar glass for bifacial modules, mainly for its group company Avaada Electro Limited; incorporated in June 2022.",
+    "aliases": [
+     "Avaada Glass",
+     "AGPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "goldplus",
+    "measure": "revenue",
+    "label": "Operating income, consolidated, audited (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1789.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "Operating income 1,789.2 2,502.6"
+   },
+   {
+    "company": "goldplus",
+    "measure": "revenue",
+    "label": "Operating income, consolidated, provisional (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2502.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "Operating income 1,789.2 2,502.6"
+   },
+   {
+    "company": "goldplus",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, audited (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 28.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "PAT 28.3 (187.9)"
+   },
+   {
+    "company": "goldplus",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, provisional: a loss (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -187.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "PAT 28.3 (187.9)"
+   },
+   {
+    "company": "goldplus",
+    "measure": "operating_margin",
+    "label": "OPBDIT over operating income, consolidated (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 15.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "OPBDIT/OI 15.4% 11.3%"
+   },
+   {
+    "company": "goldplus",
+    "measure": "operating_margin",
+    "label": "OPBDIT over operating income, consolidated, provisional (Key financial indicators) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "OPBDIT/OI 15.4% 11.3%"
+   },
+   {
+    "company": "goldplus",
+    "measure": "revenue_8m",
+    "label": "Revenue, eight months of FY2026 (Apr-Nov 2025), about (read 22 Dec 2026 03:43 IST)",
+    "period": "8M FY26",
+    "period_end": "2025-11-30",
+    "value": 2075,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 1,
+    "quote": "In 8M FY2026, the company reported revenues of around Rs. 2,075 crore and an OPBITDA margin of 13.6%, aided by healthy demand and positive EBITDA (~Rs. 40 crore) from the solar glass segment."
+   },
+   {
+    "company": "goldplus",
+    "measure": "operating_margin_8m",
+    "label": "OPBITDA margin, eight months of FY2026 (read 22 Dec 2026 03:43 IST)",
+    "period": "8M FY26",
+    "period_end": "2025-11-30",
+    "value": 13.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 1,
+    "quote": "In 8M FY2026, the company reported revenues of around Rs. 2,075 crore and an OPBITDA margin of 13.6%, aided by healthy demand and positive EBITDA (~Rs. 40 crore) from the solar glass segment."
+   },
+   {
+    "company": "goldplus",
+    "measure": "float_capacity",
+    "label": "Float glass capacity (including 1,600 TPD under its subsidiary Gold Plus Float Glass) (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 2850,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "GPGIL is the second-largest float glass manufacturing company in India with a present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL."
+   },
+   {
+    "company": "goldplus",
+    "measure": "solar_glass_capacity",
+    "label": "Solar glass capacity, under Gold Plus Float Glass (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 300,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 4,
+    "quote": "GPGIL is the second-largest float glass manufacturing company in India with a present annual production capacity of 2,850 TPD (including 1,600 TPD under GPFGPL) along with 300 TPD capacity of solar glass under GPFGPL."
+   },
+   {
+    "company": "goldplus",
+    "measure": "roorkee_capacity",
+    "label": "Float glass capacity at the Roorkee plant (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 1250,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "Gold Plus is the second largest manufacturer of float glass in India, with an installed capacity of 1,250 TPD at its Roorkee plant."
+   },
+   {
+    "company": "goldplus",
+    "measure": "external_debt",
+    "label": "External debt, as of 31 Oct 2025 (read 22 Dec 2026 03:43 IST)",
+    "period": "31 Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 2005.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "The company’s external debt stood at Rs. 2,005.6 crore as of October 31, 2025."
+   },
+   {
+    "company": "goldplus",
+    "measure": "gearing",
+    "label": "Gearing (debt to net worth), times (read 22 Dec 2026 03:43 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "Gearing rose to 1.8 times in FY2025 (1.4 times in FY2024 and 0.7 times in FY2023), while total debt to OPBITDA increased to 7.3 times in FY2025 (6.9 times in FY2024 and 2.2 times in FY2023), driven by a decline in margins and elevated debt levels."
+   },
+   {
+    "company": "goldplus",
+    "measure": "debt_to_opbitda",
+    "label": "Total debt to OPBITDA, times (read 22 Dec 2026 03:43 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7.3,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "Gearing rose to 1.8 times in FY2025 (1.4 times in FY2024 and 0.7 times in FY2023), while total debt to OPBITDA increased to 7.3 times in FY2025 (6.9 times in FY2024 and 2.2 times in FY2023), driven by a decline in margins and elevated debt levels."
+   },
+   {
+    "company": "goldplus",
+    "measure": "raw_material_share",
+    "label": "Silica sand and soda ash as a share of total raw material costs (upper end of 70-75%) (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 75,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 3,
+    "quote": "Additionally, silica sand and soda ash account for 70-75% of the total raw material costs."
+   },
+   {
+    "company": "goldplus",
+    "measure": "industry_capacity_added",
+    "label": "Domestic float glass capacity added over FY2024 and FY2025, about (ICRA, on Gold Plus' market) (read 22 Dec 2026 03:43 IST)",
+    "period": "FY24-FY25",
+    "period_end": "2025-03-31",
+    "value": 3200,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 3,
+    "quote": "This was evident during FY2024 and FY2025, which witnessed ~30% growth in domestic capacity, i.e. around 3,200 TPD of capacity addition, leading to a significant decline in glass prices."
+   },
+   {
+    "company": "goldplus",
+    "measure": "add_malaysia_revised",
+    "label": "Recommended anti-dumping duty on float glass from Malaysia, US dollars a tonne (ICRA, on Gold Plus' market) (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 370,
+    "unit": "US dollars per tonne",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "The revised ADD at $ 370 per tonne (around Rs. 33,500), vis-à-vis the prevailing ADD of $ 273 per tonne (around Rs. 24,500), is expected to improve the entity’s performance over the medium term."
+   },
+   {
+    "company": "goldplus",
+    "measure": "malaysia_supply_share",
+    "label": "Float glass imports from Malaysia as a share of domestic glass supply, about (ICRA, on Gold Plus' market) (read 22 Dec 2026 03:43 IST)",
+    "period": "8M FY26",
+    "period_end": "2025-11-30",
+    "value": 20,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 2,
+    "quote": "glass imports from Malaysia, which accounted for a bulk of around 20% of domestic glass supply in 8M FY2026."
+   },
+   {
+    "company": "goldplus",
+    "measure": "line_size",
+    "label": "Economically viable size of a float glass line, upper end of 550-600 TPD (ICRA) (read 22 Dec 2026 03:43 IST)",
+    "period": "Dec 2025",
+    "period_end": "2025-12-23",
+    "value": 600,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828",
+    "page": 3,
+    "quote": "The industry is highly capital-intensive in nature, with economically viable capacity additions typically in the range of 550-600 TPD."
+   },
+   {
+    "company": "avaada",
+    "measure": "planned_capacity",
+    "label": "Solar glass plant under construction at Butibori, Nagpur (read 22 Dec 2026 03:42 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 1200,
+    "unit": "tonnes per day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 1,
+    "quote": "AGPL is setting up a greenfield 1,200-tonnes-per-day (TPD) solar glass manufacturing facility at Butibori, Nagpur (Maharashtra), at an estimated project cost of Rs. 1,815.6 crore, to be funded in a debt-to-equity ratio of 75:25."
+   },
+   {
+    "company": "avaada",
+    "measure": "project_cost",
+    "label": "Estimated project cost of the solar glass plant (read 22 Dec 2026 03:42 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 1815.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 1,
+    "quote": "AGPL is setting up a greenfield 1,200-tonnes-per-day (TPD) solar glass manufacturing facility at Butibori, Nagpur (Maharashtra), at an estimated project cost of Rs. 1,815.6 crore, to be funded in a debt-to-equity ratio of 75:25."
+   },
+   {
+    "company": "avaada",
+    "measure": "physical_progress",
+    "label": "Overall physical progress of the project, about, as of Aug 2026 (read 22 Dec 2026 03:42 IST)",
+    "period": "Aug 2026",
+    "period_end": "2026-08-31",
+    "value": 40,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 1,
+    "quote": "The overall physical progress stood at ~40% as of August 2026, in line with the implementation schedule, against the scheduled commercial operations date (SCOD) of April 1, 2028."
+   },
+   {
+    "company": "avaada",
+    "measure": "term_loan",
+    "label": "Rated term loan for the project (read 22 Dec 2026 03:42 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 1362.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 3,
+    "quote": "AGPL’s liquidity is adequate, supported by the financial closure for its Rs. 1,362-crore term loan and a Rs. 250-crore bridge loan from IndusInd Bank."
+   },
+   {
+    "company": "avaada",
+    "measure": "promoter_contribution",
+    "label": "Promoter contribution infused, as on 11 Sep 2026 (read 22 Dec 2026 03:42 IST)",
+    "period": "11 Sep 2026",
+    "period_end": "2026-09-11",
+    "value": 102.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 1,
+    "quote": "The rating draws comfort from the financial closure achieved for the project debt, and Rs. 102.0 crore of promoter contribution infused as on September 11, 2026."
+   },
+   {
+    "company": "avaada",
+    "measure": "capital_subsidy",
+    "label": "Capital subsidy on eligible investment under the Maharashtra Package Scheme of Incentives (read 22 Dec 2026 03:42 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 35,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 1,
+    "quote": "The incentives include a 35% capital subsidy on eligible investment, payable over 10 years, along with interest and power tariff subsidies."
+   },
+   {
+    "company": "avaada",
+    "measure": "gas_minimum_procurement",
+    "label": "Minimum procurement obligation in the long-term gas arrangement (read 22 Dec 2026 03:42 IST)",
+    "period": "Oct 2026",
+    "period_end": "2026-10-12",
+    "value": 85,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260",
+    "page": 3,
+    "quote": "The long-term gas arrangement includes an 85% minimum procurement obligation and Brent-linked pricing, while the furnace must operate continuously, resulting in high operating leverage if the utilisation or yield remains below projections."
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 7721,
+  "total_value_text": "7,721",
+  "top5_share_pct": 99.9,
+  "top10_share_pct": 100.0,
+  "median_pe": 18.8,
+  "median_pb": 2.9,
+  "median_roe": 21.4,
+  "median_roce": 20.3,
+  "median_operating_margin": 19.7,
+  "median_sales_cagr": 45.6,
+  "median_profit_cagr": 23.4,
+  "median_return_1y": -3.0,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 18.5,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
+  "fell_1y": 3,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    485.2,
+    492.1,
+    554.8,
+    524.1,
+    537.7
+   ],
+   "net_profit": [
+    34.4,
+    105.1,
+    180.4,
+    93.9,
+    83.2
+   ],
+   "revenue_text": [
+    "485",
+    "492",
+    "555",
+    "524",
+    "538"
+   ],
+   "net_profit_text": [
+    "34",
+    "105",
+    "180",
+    "94",
+    "83"
+   ],
+   "revenue_yoy_pct": 10.8,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": 141.9,
+   "net_profit_qoq_pct": -11.4,
+   "op_margin_pct": [
+    27.9,
+    28.0,
+    27.9,
+    27.4,
+    24.0
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "BORORENEW",
+   "isin": "INE666D01022",
+   "name": "Borosil Renewables Ltd",
+   "market_cap": 5402.38,
+   "pe": 12.68,
+   "pb": 2.75,
+   "roe": 21.83,
+   "roce": 22.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 19.6,
+   "profit_cagr": 23.36,
+   "operating_margin": 26.56,
+   "return_1y": -26.9,
+   "ret_3m": -17.01,
+   "ret_6m": -35.93,
+   "pct_from_high": 45.19,
+   "sector": "Glass - Industrial",
+   "market_cap_text": "5,402",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": 424.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.71,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 70.0
+  },
+  {
+   "symbol": "BOROSCI",
+   "isin": "INE02L001032",
+   "name": "Borosil Scientific Ltd",
+   "market_cap": 1022.94,
+   "pe": 22.45,
+   "pb": 2.19,
+   "roe": 10.09,
+   "roce": 12.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 8.09,
+   "profit_cagr": 21.41,
+   "operating_margin": 11.77,
+   "return_1y": -2.47,
+   "ret_3m": -3.64,
+   "ret_6m": -25.85,
+   "pct_from_high": 36.55,
+   "sector": "Glass - Industrial",
+   "market_cap_text": "1,023",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.2
+  },
+  {
+   "symbol": "SEJALLTD",
+   "isin": "INE955I01044",
+   "name": "Sejal Glass Ltd",
+   "market_cap": 917.02,
+   "pe": 24.34,
+   "pb": 5.39,
+   "roe": 21.78,
+   "roce": 17.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.89,
+   "sales_cagr": 154.41,
+   "profit_cagr": null,
+   "operating_margin": 12.89,
+   "return_1y": -3.51,
+   "ret_3m": 14.78,
+   "ret_6m": 2.59,
+   "pct_from_high": 21.32,
+   "sector": "Glass - Industrial",
+   "market_cap_text": "917",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": 37.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.29,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.9
+  },
+  {
+   "symbol": "AGARWALTUF",
+   "isin": "INE0P8X01016",
+   "name": "Agarwal Toughened Glass India Ltd",
+   "market_cap": 355.23,
+   "pe": 15.19,
+   "pb": 3.02,
+   "roe": 20.92,
+   "roce": 29.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 71.61,
+   "profit_cagr": 42.39,
+   "operating_margin": 29.16,
+   "return_1y": 57.31,
+   "ret_3m": 16.02,
+   "ret_6m": 48.59,
+   "pct_from_high": 9.46,
+   "sector": "Capital Goods",
+   "market_cap_text": "355",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.6
+  },
+  {
+   "symbol": "AGARWALFT",
+   "isin": "INE0MLA01012",
+   "name": "Agarwal Float Glass India Ltd",
+   "market_cap": 17.28,
+   "pe": 13.64,
+   "pb": 0.82,
+   "roe": 5.99,
+   "roce": 15.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.85,
+   "sales_cagr": 10.36,
+   "profit_cagr": -16.11,
+   "operating_margin": 4.01,
+   "return_1y": -39.82,
+   "ret_3m": -10.3,
+   "ret_6m": null,
+   "pct_from_high": 43.28,
+   "sector": "Capital Goods",
+   "market_cap_text": "17",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "530765",
+   "isin": "INE510B01018",
+   "name": "Agarwal Fortune India Ltd",
+   "market_cap": 6.43,
+   "pe": 91.86,
+   "pb": 8.39,
+   "roe": 9.08,
+   "roce": 27.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.7,
+   "sales_cagr": 128.61,
+   "profit_cagr": null,
+   "operating_margin": 5.19,
+   "return_1y": 0.97,
+   "ret_3m": -0.69,
+   "ret_6m": -3.51,
+   "pct_from_high": 22.45,
+   "sector": "Capital Goods",
+   "market_cap_text": "6",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Industrial Products",
+   "nse_industry": "Industrial Products",
+   "basic_industry": "Glass - Industrial",
+   "ttm_net_profit": 0.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 91.86,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BORORENEW",
+   "name": "Borosil Renewables Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    378.9,
+    390.5,
+    439.9,
+    405.7,
+    396.7
+   ],
+   "operating_profit": [
+    118.6,
+    123.0,
+    136.4,
+    127.2,
+    105.3
+   ],
+   "net_profit": [
+    26.4,
+    100.1,
+    169.1,
+    86.8,
+    68.9
+   ],
+   "other_income": [
+    1.8,
+    7.9,
+    8.9,
+    14.0,
+    10.9
+   ],
+   "total_income": [
+    380.7,
+    398.4,
+    448.9,
+    419.7,
+    407.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.7,
+   "revenue_qoq_pct": -2.2,
+   "net_profit_yoy_pct": 160.8,
+   "op_margin_pct": [
+    31.3,
+    31.5,
+    31.0,
+    31.3,
+    26.6
+   ],
+   "revenue_text": [
+    "379",
+    "390",
+    "440",
+    "406",
+    "397"
+   ],
+   "net_profit_text": [
+    "26",
+    "100",
+    "169",
+    "87",
+    "69"
+   ],
+   "other_income_text": [
+    "2",
+    "8",
+    "9",
+    "14",
+    "11"
+   ],
+   "total_income_text": [
+    "381",
+    "398",
+    "449",
+    "420",
+    "408"
+   ],
+   "total_income_yoy_pct": 7.1,
+   "years": [
+    "FY19",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    762,
+    894,
+    1369,
+    1479,
+    1556
+   ],
+   "net_profit_yearly": [
+    54,
+    70,
+    -47,
+    -70,
+    129
+   ],
+   "operating_profit_yearly": [
+    103,
+    143,
+    54,
+    58,
+    441
+   ],
+   "op_margin_yearly_pct": [
+    13.6,
+    16.0,
+    3.9,
+    3.9,
+    28.3
+   ],
+   "revenue_cagr_4y_pct": 19.5,
+   "ttm_net_profit": 424.97,
+   "pe_ttm": 12.71,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY19",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2019-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       9.2,
+       13.1,
+       13.1,
+       13.2,
+       14.0
+      ],
+      "reserves": [
+       839.2,
+       906.4,
+       860.0,
+       984.2,
+       1496.8
+      ],
+      "total_equity": [
+       848.5,
+       919.4,
+       873.1,
+       997.4,
+       1510.8
+      ],
+      "minority_interest": [
+       77.5,
+       23.1,
+       19.7,
+       2.3,
+       -1.2
+      ],
+      "borrowings": [
+       106.8,
+       416.5,
+       571.0,
+       250.7,
+       162.1
+      ],
+      "other_liabilities": [
+       167.0,
+       273.2,
+       220.2,
+       204.1,
+       153.1
+      ],
+      "total_liabilities": [
+       273.8,
+       689.7,
+       791.2,
+       454.8,
+       315.3
+      ],
+      "total_assets": [
+       1199.8,
+       1632.2,
+       1684.0,
+       1454.5,
+       1824.9
+      ],
+      "fixed_assets": [
+       356.1,
+       963.9,
+       915.6,
+       770.8,
+       609.9
+      ],
+      "cwip": [
+       137.1,
+       69.7,
+       126.0,
+       135.1,
+       107.6
+      ],
+      "investments": [
+       165.6,
+       11.0,
+       11.9,
+       49.6,
+       606.0
+      ],
+      "inventories": [
+       191.2,
+       264.7,
+       245.3,
+       237.8,
+       120.1
+      ],
+      "receivables": [
+       115.3,
+       93.3,
+       122.6,
+       128.8,
+       121.3
+      ],
+      "cash": [
+       8.4,
+       126.3,
+       147.8,
+       52.8,
+       61.2
+      ],
+      "current_assets": [
+       481.7,
+       556.8,
+       605.3,
+       487.1,
+       919.2
+      ],
+      "current_liabilities": [
+       225.6,
+       322.4,
+       325.7,
+       262.2,
+       193.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -6.4,
+       68.8,
+       99.8,
+       423.1
+      ],
+      "investing": [
+       -241.2,
+       -157.9,
+       -142.1,
+       -738.0
+      ],
+      "financing": [
+       237.5,
+       110.6,
+       -52.7,
+       323.4
+      ],
+      "net_cash_flow": [
+       -10.0,
+       21.4,
+       -95.0,
+       8.4
+      ],
+      "capex": [
+       -347.5,
+       -216.7,
+       -109.1,
+       -198.5
+      ],
+      "free_cash_flow": [
+       -353.9,
+       -147.9,
+       -9.3,
+       224.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -9.2,
+      null,
+      null,
+      327.8
+     ],
+     "finance_costs": [
+      7.8,
+      29.2,
+      31.6,
+      14.2
+     ],
+     "effective_tax_rate_pct": [
+      30.1,
+      null,
+      null,
+      10.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      38.9,
+      15.8,
+      7.4,
+      12.8
+     ],
+     "net_debt_cash_only": [
+      290.2,
+      423.2,
+      197.9,
+      100.9
+     ],
+     "receivable_days": [
+      38,
+      33,
+      32,
+      28
+     ],
+     "inventory_days": [
+      108,
+      65,
+      59,
+      28
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "BOROSCI",
+   "name": "Borosil Scientific Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SEJALLTD",
+   "name": "Sejal Glass Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    104.0,
+    100.8,
+    114.5,
+    118.0,
+    138.1
+   ],
+   "operating_profit": [
+    16.8,
+    14.6,
+    18.2,
+    16.5,
+    23.9
+   ],
+   "net_profit": [
+    8.0,
+    5.0,
+    11.3,
+    7.1,
+    14.3
+   ],
+   "other_income": [
+    1.1,
+    0.9,
+    2.3,
+    1.5,
+    1.8
+   ],
+   "total_income": [
+    105.0,
+    101.7,
+    116.8,
+    119.4,
+    139.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.8,
+   "revenue_qoq_pct": 17.1,
+   "net_profit_yoy_pct": 77.8,
+   "op_margin_pct": [
+    16.2,
+    14.5,
+    15.9,
+    14.0,
+    17.3
+   ],
+   "revenue_text": [
+    "104",
+    "101",
+    "115",
+    "118",
+    "138"
+   ],
+   "net_profit_text": [
+    "8",
+    "5",
+    "11",
+    "7",
+    "14"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "105",
+    "102",
+    "117",
+    "119",
+    "140"
+   ],
+   "total_income_yoy_pct": 33.1,
+   "years": [
+    "FY21",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    46,
+    164,
+    244,
+    396
+   ],
+   "net_profit_yearly": [
+    -18,
+    8,
+    3,
+    11,
+    29
+   ],
+   "operating_profit_yearly": [
+    -13,
+    4,
+    20,
+    34,
+    61
+   ],
+   "op_margin_yearly_pct": [
+    -126.4,
+    7.9,
+    12.4,
+    13.9,
+    15.5
+   ],
+   "revenue_cagr_4y_pct": 150.8,
+   "ttm_net_profit": 37.76,
+   "pe_ttm": 24.29,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.1,
+       10.1,
+       10.1,
+       11.4
+      ],
+      "reserves": [
+       3.9,
+       19.0,
+       28.0,
+       139.9
+      ],
+      "total_equity": [
+       14.0,
+       29.1,
+       38.1,
+       151.3
+      ],
+      "minority_interest": [
+       0.0,
+       0.4,
+       0.4,
+       0.8
+      ],
+      "borrowings": [
+       31.3,
+       140.4,
+       158.4,
+       149.0
+      ],
+      "other_liabilities": [
+       5.4,
+       60.5,
+       87.7,
+       169.4
+      ],
+      "total_liabilities": [
+       36.7,
+       200.9,
+       246.1,
+       318.4
+      ],
+      "total_assets": [
+       50.7,
+       230.4,
+       284.6,
+       470.5
+      ],
+      "fixed_assets": [
+       20.4,
+       90.2,
+       92.4,
+       136.1
+      ],
+      "cwip": [
+       0.4,
+       5.0,
+       3.2,
+       9.4
+      ],
+      "investments": [
+       3.3,
+       5.5,
+       2.6,
+       32.2
+      ],
+      "inventories": [
+       3.0,
+       16.7,
+       22.4,
+       41.7
+      ],
+      "receivables": [
+       10.4,
+       68.3,
+       101.3,
+       133.0
+      ],
+      "cash": [
+       1.4,
+       1.6,
+       4.6,
+       11.7
+      ],
+      "current_assets": [
+       17.6,
+       95.0,
+       141.6,
+       200.7
+      ],
+      "current_liabilities": [
+       29.7,
+       60.8,
+       104.9,
+       139.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1.6,
+       -9.2,
+       -5.7,
+       55.6
+      ],
+      "investing": [
+       6.6,
+       -40.7,
+       -0.4,
+       -95.7
+      ],
+      "financing": [
+       -4.2,
+       48.6,
+       9.1,
+       47.1
+      ],
+      "net_cash_flow": [
+       0.8,
+       -1.2,
+       3.0,
+       7.1
+      ],
+      "capex": [
+       0.0,
+       null,
+       -8.3,
+       -67.8
+      ],
+      "free_cash_flow": [
+       -1.6,
+       null,
+       -14.0,
+       -12.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -20.4,
+      -276.3,
+      -52.0,
+      193.5
+     ],
+     "finance_costs": [
+      2.3,
+      12.6,
+      16.3,
+      21.2
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      0.0,
+      5.3,
+      8.7
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      null,
+      3.4,
+      17.1
+     ],
+     "net_debt_cash_only": [
+      29.9,
+      138.8,
+      153.8,
+      137.3
+     ],
+     "receivable_days": [
+      82,
+      152,
+      152,
+      122
+     ],
+     "inventory_days": [
+      24,
+      37,
+      34,
+      38
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 40.7: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 40.7: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "AGARWALTUF",
+   "name": "Agarwal Toughened Glass India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    55,
+    95
+   ],
+   "net_profit_yearly": [
+    15,
+    22
+   ],
+   "operating_profit_yearly": [
+    20,
+    28
+   ],
+   "op_margin_yearly_pct": [
+    36.4,
+    29.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       17.7,
+       17.7
+      ],
+      "reserves": [
+       null,
+       null,
+       76.5,
+       98.2
+      ],
+      "total_equity": [
+       7.6,
+       16.4,
+       94.2,
+       115.8
+      ],
+      "borrowings": [
+       null,
+       null,
+       33.7,
+       24.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       4.5,
+       8.0
+      ],
+      "total_liabilities": [
+       33.0,
+       35.2,
+       38.1,
+       32.6
+      ],
+      "total_assets": [
+       40.6,
+       51.7,
+       132.4,
+       148.4
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       23.8,
+       22.8
+      ],
+      "cwip": [
+       null,
+       null,
+       9.2,
+       13.4
+      ],
+      "inventories": [
+       null,
+       null,
+       17.0,
+       29.4
+      ],
+      "receivables": [
+       null,
+       null,
+       18.2,
+       34.5
+      ],
+      "cash": [
+       null,
+       null,
+       33.9,
+       10.7
+      ],
+      "current_assets": [
+       null,
+       null,
+       98.0,
+       111.2
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       26.1,
+       24.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -18.1,
+       -8.5
+      ],
+      "investing": [
+       -12.7,
+       -4.6
+      ],
+      "financing": [
+       64.4,
+       -10.2
+      ],
+      "net_cash_flow": [
+       33.5,
+       -23.2
+      ],
+      "capex": [
+       -13.6,
+       -5.6
+      ],
+      "free_cash_flow": [
+       -31.7,
+       -14.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -119.3,
+      -39.4
+     ],
+     "finance_costs": [
+      2.7,
+      1.2
+     ],
+     "effective_tax_rate_pct": [
+      17.9,
+      27.2
+     ],
+     "capex_to_revenue_pct": [
+      24.6,
+      5.9
+     ],
+     "net_debt_cash_only": [
+      -0.2,
+      14.0
+     ],
+     "receivable_days": [
+      120,
+      133
+     ],
+     "inventory_days": [
+      112,
+      113
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "AGARWALFT",
+   "name": "Agarwal Float Glass India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       7.2,
+       7.2
+      ],
+      "reserves": [
+       null,
+       null,
+       11.3,
+       12.7
+      ],
+      "total_equity": [
+       15.2,
+       15.4,
+       18.5,
+       20.0
+      ],
+      "borrowings": [
+       null,
+       null,
+       17.5,
+       16.4
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       2.9,
+       6.0
+      ],
+      "total_liabilities": [
+       11.8,
+       14.9,
+       20.4,
+       22.3
+      ],
+      "total_assets": [
+       27.1,
+       30.3,
+       38.9,
+       42.3
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       0.4,
+       0.4
+      ],
+      "cwip": [
+       null,
+       null,
+       4.4,
+       4.5
+      ],
+      "inventories": [
+       null,
+       null,
+       14.0,
+       17.0
+      ],
+      "receivables": [
+       null,
+       null,
+       6.2,
+       7.7
+      ],
+      "cash": [
+       null,
+       null,
+       0.6,
+       0.1
+      ],
+      "current_assets": [
+       null,
+       null,
+       34.0,
+       36.0
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       19.3,
+       22.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -5.0,
+       -0.8,
+       1.6,
+       3.0
+      ],
+      "investing": [
+       -0.0,
+       -0.1,
+       -4.5,
+       -0.1
+      ],
+      "financing": [
+       5.3,
+       1.0,
+       2.8,
+       -2.5
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -0.1,
+       0.5
+      ],
+      "capex": [
+       null,
+       null,
+       -4.7,
+       -0.1
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -3.0,
+       3.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -200.8,
+      -421.1,
+      52.1,
+      204.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      1.5,
+      1.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      27.4,
+      31.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      6.5,
+      0.2
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      16.9,
+      16.3
+     ],
+     "receivable_days": [
+      null,
+      null,
+      31,
+      43
+     ],
+     "inventory_days": [
+      null,
+      null,
+      71,
+      95
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "530765",
+   "name": "Agarwal Fortune India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.3,
+    0.8,
+    0.4,
+    0.4,
+    2.9
+   ],
+   "operating_profit": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "net_profit": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    2.3,
+    0.8,
+    0.4,
+    0.4,
+    2.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 27.5,
+   "revenue_qoq_pct": 648.7,
+   "net_profit_yoy_pct": 100.0,
+   "op_margin_pct": [
+    3.1,
+    7.8,
+    14.3,
+    20.5,
+    2.1
+   ],
+   "revenue_text": [
+    "2",
+    "1",
+    "0",
+    "0",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "1",
+    "0",
+    "0",
+    "3"
+   ],
+   "total_income_yoy_pct": 27.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    5,
+    7,
+    4,
+    6
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -222.7,
+    -3.5,
+    -0.8,
+    5.9,
+    4.6
+   ],
+   "revenue_cagr_4y_pct": 124.8,
+   "ttm_net_profit": 0.07,
+   "pe_ttm": 91.86,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       3.5,
+       3.5,
+       3.4,
+       3.4,
+       3.4
+      ],
+      "reserves": [
+       -3.2,
+       -3.1,
+       -3.0,
+       -2.8,
+       -2.7
+      ],
+      "total_equity": [
+       0.3,
+       0.4,
+       0.5,
+       0.7,
+       0.7
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       0.1,
+       1.2,
+       2.0
+      ],
+      "other_liabilities": [
+       0.0,
+       0.1,
+       0.5,
+       0.3,
+       0.0
+      ],
+      "total_liabilities": [
+       0.0,
+       0.1,
+       0.6,
+       1.5,
+       2.1
+      ],
+      "total_assets": [
+       0.3,
+       0.5,
+       1.1,
+       2.2,
+       2.8
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.0,
+       0.4,
+       0.5
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       0.2,
+       0.4,
+       0.7
+      ],
+      "receivables": [
+       0.0,
+       0.2,
+       0.6,
+       0.5,
+       0.6
+      ],
+      "cash": [
+       0.3,
+       0.2,
+       0.0,
+       0.0,
+       0.1
+      ],
+      "current_assets": [
+       0.3,
+       0.5,
+       1.0,
+       0.9,
+       1.5
+      ],
+      "current_liabilities": [
+       0.0,
+       0.0,
+       0.5,
+       0.3,
+       0.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.4,
+       -0.1,
+       -0.1,
+       0.1,
+       -0.4
+      ],
+      "investing": [
+       1.2,
+       -0.0,
+       0.0,
+       -1.2,
+       -0.1
+      ],
+      "financing": [
+       -0.5,
+       0.1,
+       -0.1,
+       1.0,
+       0.6
+      ],
+      "net_cash_flow": [
+       0.3,
+       -0.0,
+       -0.2,
+       -0.0,
+       0.1
+      ],
+      "capex": [
+       0.0,
+       -0.0,
+       0.0,
+       -1.2,
+       -0.1
+      ],
+      "free_cash_flow": [
+       -0.4,
+       -0.1,
+       -0.1,
+       -1.1,
+       -0.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      -166.7,
+      -100.0,
+      52.6,
+      -666.7
+     ],
+     "finance_costs": [
+      0.1,
+      0.0,
+      0.0,
+      0.1,
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      33.3,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.0,
+      0.0,
+      27.1,
+      1.8
+     ],
+     "net_debt_cash_only": [
+      -0.3,
+      -0.2,
+      0.1,
+      1.2,
+      1.9
+     ],
+     "receivable_days": [
+      null,
+      15,
+      30,
+      41,
+      39
+     ],
+     "inventory_days": [
+      null,
+      0,
+      10,
+      33,
+      45
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Borosil Renewables' profit rose to ₹69 Cr from ₹26 Cr in Jul–Sep 2026; AGI Greenpac's fell 12.5%. FinLit has not yet assigned companies here.",
+     "text": "Listed companies 6 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name AGI Greenpac Glass containers Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Borosil Renewables' profit more than doubled on 4.7% higher revenue; AGI Greenpac's revenue rose 9% but profit fell.",
+     "text": "30 Oct Borosil Renewables : revenue ₹396 Cr (+4.7%); profit ₹68.9 Cr against ₹26.4 Cr; furnace maintenance cut output. 28 Oct AGI Greenpac : revenue ₹655 Cr (+9.0%); profit ₹66.5 Cr (−12.5%)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of glass bottles and jars, solar glass for panels and other industrial glass.",
+     "text": "AGI Greenpac makes glass bottles for beer, liquor, food and medicines, plus PET bottles and caps. Borosil Renewables makes solar glass, the cover glass on solar panels. Capacity is measured in TPD i , and furnaces run nonstop for years. Gas and soda ash are the main costs."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 6 industrial glass companies; FinLit keeps them without a sub-industry. AGI Greenpac and Borosil Renewables are checked against their reported results.",
+     "text": "Main listed industrial glass makers, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures AGI Greenpac ₹655 Cr, +9.0% ₹66.5 Cr, −12.5% Glass bottles, PET, caps 28 Oct Borosil Renewables ₹396 Cr, +4.7% ₹68.9 Cr (₹26.4 Cr a year earlier) Solar glass 30 Oct Sources: company results, Oct 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Borosil Renewables puts India's solar glass capacity at 2,900 TPD against demand of 10,400 TPD; bottle demand follows beer, liquor and food.",
+     "text": "Measure Latest Period What it tells you Solar glass capacity in India 2,900 TPD 2026 Per Borosil Renewables Solar glass demand 10,400 TPD 2025–26 Per Borosil Renewables AGI Greenpac revenue ₹655 Cr (+9.0%) Jul–Sep 2026 Bottle demand Capital goods output (IIP) +22.5% Oct 2026 Equipment Consumer durables output (IIP) +21.4% Oct 2026 Consumer demand Sources: Borosil Renewables; AGI Greenpac; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Glass makers earn on volume from furnaces sized in TPD i ; gas, soda ash and power are the main costs, and a furnace repair cuts output for weeks.",
+     "text": "Volume. Furnaces must run full. Energy. Gas and power are large costs. Imports. Cheap imports press solar glass prices. Furnace repairs. Rebuilds every several years."
+    },
+    {
+     "key": "read",
+     "title": "How to read a glass maker",
+     "lead": "Read capacity use, energy costs, prices and new furnaces first.",
+     "text": "Check What it tells you Capacity use Volume Energy cost Margins Prices Imports and demand New furnaces Growth Debt Capex funding"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can solar glass keep up with India's panel making? Borosil Renewables is adding furnaces while bottle makers face higher costs.",
+     "text": "Supporting Pressuring Solar glass gap Imports Bottle demand Energy costs New furnaces Repair downtime What would answer it: output and margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Borosil's profit more than doubled: solar demand, bottle demand, energy and imports drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Solar demand Panel making in India Gap of 7,500 TPD Bottle demand Beer, liquor, food AGI +9% Energy Gas and power Margins Imports Solar glass Prices"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Borosil Renewables is expanding solar glass capacity; AGI Greenpac plans to enter aluminium cans.",
+     "text": "Company What management said When Borosil Renewables Expanding solar glass capacity to 1,600 TPD. Results, 30 Oct 2026 AGI Greenpac Entry into aluminium cans planned; no numeric guidance. Results, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Solar manufacturing schemes, import duties and quality rules shape this group.",
+     "text": "Rule What it does Source Solar Domestic manufacturing schemes. MNRE Trade Duties on glass imports. Ministry of Commerce Standards Quality control orders. BIS Output Industrial production. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Cheap imports, energy prices and furnace downtime would show first.",
+     "text": "Risk The number that would show it early Imports Prices Energy Margins Furnace downtime Output Debt Capex"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Borosil Renewables do in Jul–Sep 2026? Revenue +4.7% to ₹396 Cr; profit ₹68.9 Cr against ₹26.4 Cr. How did AGI Greenpac do? Revenue +9.0% to ₹655 Cr; profit −12.5% to ₹66.5 Cr. What does TPD mean? Tonnes per day of furnace capacity."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MNRE BIS AGI Greenpac and Borosil Renewables results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Glass%20-%20Industrial&days=90",
+  "level": "basic_industry",
+  "name": "Glass - Industrial",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 5,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:11:13+00:00",
+  "insider": "2026-12-23T15:11:13+00:00"
+ }
+}

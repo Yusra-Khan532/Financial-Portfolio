@@ -50,9 +50,13 @@ export function ScreenerBoxes() {
   );
 }
 
-export function ScreenerHead({ title, tier, desc, date, how, children }: {
+/** Task #918: a date line of the usual length, drawn unseen while the real one loads, so the page below keeps its place. */
+const DATE_ROOM = "Prism scores 22 Dec 2026 · Prices of the 21 Dec close";
+
+export function ScreenerHead({ title, tier, desc, date, dateLoading, how, children }: {
   title: string; tier?: Plan | null; desc: ReactNode;
   /** The page's data date in words, for the chip in the head bar. */ date?: string | null;
+  /** The dates are still on their way: their chip's room is kept. */ dateLoading?: boolean;
   /** "How FinLit Prism works" and the like: opens the page's explainer, as today. */ how?: { label: string; open: () => void } | null;
   children?: ReactNode;
 }) {
@@ -66,6 +70,7 @@ export function ScreenerHead({ title, tier, desc, date, how, children }: {
       <ScreenerBoxes />
       <div className="sp-head-bar xsh-bar">
         {date && <span className="xsh-date"><i aria-hidden="true" />{date}</span>}
+        {!date && dateLoading && <span className="xsh-date room-kept" aria-hidden="true"><i />{DATE_ROOM}</span>}
         {how && <button type="button" className="sp-link xsh-link" onClick={how.open}>{how.label} →</button>}
         {anchor && <Link className="sp-link xsh-link" to={{ pathname, search, hash: anchor }}>{WHICH_Q} →</Link>}
         {children}

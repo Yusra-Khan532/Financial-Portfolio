@@ -1,0 +1,633 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--waste-management",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "timarpur",
+   "name": "Timarpur-Okhla Waste Management Company Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+   "what": "Runs a municipal solid waste processing plant with a 20.89 MW power plant at Okhla, New Delhi, under a 25-year build, own, operate and transfer contract with the NDMC and SDMC; commercial operation from 2012 (CareEdge rationale of 31 Aug 2026, which classes it under power generation).",
+   "aliases": [
+    "TOWMCL",
+    "Timarpur-Okhla"
+   ],
+   "site": null
+  },
+  {
+   "key": "tehkhand",
+   "name": "Tehkhand Waste to Electricity Project Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+   "what": "Runs a 25 MW waste-to-energy plant at Tehkhand, Delhi, selling its power under 25-year agreements to Delhi's distribution companies and the NDMC; commercial operation from 26 Jan 2023 (CareEdge rationale of 18 Mar 2026, which classes it under power generation).",
+   "aliases": [
+    "TWEPL",
+    "Tehkhand WtE"
+   ],
+   "site": null
+  },
+  {
+   "key": "jvizag",
+   "name": "Jindal Urban Waste Management (Visakhapatnam) Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+   "what": "Runs a 15 MW waste-to-energy plant at Visakhapatnam, Andhra Pradesh, selling all its power to APEPDCL; commercial operation from 23 Feb 2022 (CareEdge rationale of 11 Mar 2026, which classes it under power generation).",
+   "aliases": [
+    "JUWMVL"
+   ],
+   "site": null
+  },
+  {
+   "key": "jahmedabad",
+   "name": "Jindal Urban Waste Management (Ahmedabad) Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+   "what": "Runs a 15 MW waste-to-energy plant at Shahwadi, Ahmedabad, with 30-year waste supply from the Ahmedabad Municipal Corporation and 20-year power agreements with GUVNL and Torrent Power; commercial operation from 13 Oct 2024 (CareEdge rationale of 3 Jun 2026, which classes it under power generation).",
+   "aliases": [
+    "JUWMAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "eastdelhi",
+   "name": "East Delhi Waste Processing Company Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "private"
+   ],
+   "parent": "EverEnviro Resource Management Pvt Ltd (73.98%)",
+   "what": "Runs a 12 MW waste-to-energy plant at Ghazipur, Delhi, with a 25-year waste supply agreement with the MCD; commercial operation from April 2017 (CareEdge rationale of 9 Jan 2026, which classes it under power generation).",
+   "aliases": [
+    "EDWPCPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "uttardilli",
+   "name": "Uttar Dilli C&D Waste Recycling Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Waste Management",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Ever Enviro Resource Management Pvt Ltd (Ever Enviro group)",
+   "what": "Collects, transports and processes construction and demolition waste in Delhi under a 15-year concession with the NDMC; commissioned on 30 Jun 2023 (CareEdge rationale of 9 Feb 2026).",
+   "aliases": [
+    "UDWRPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "timarpur",
+   "measure": "revenue",
+   "label": "Total operating income, FY26 (₹68.54 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 68.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 75.38 68.54"
+  },
+  {
+   "company": "timarpur",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹75.38 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 75.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 75.38 68.54"
+  },
+  {
+   "company": "timarpur",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY26 (₹30.90 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 30.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 39.38 30.90"
+  },
+  {
+   "company": "timarpur",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹4.86 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4.86,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 10.74 4.86"
+  },
+  {
+   "company": "timarpur",
+   "measure": "capacity",
+   "label": "Power plant capacity at Okhla (20.89 MW) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 20.89,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 4,
+   "quote": "integrated with a 20.89-MW power"
+  },
+  {
+   "company": "timarpur",
+   "measure": "plf",
+   "label": "Plant load factor, FY26 (88%) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 88,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 1,
+   "quote": "dip in plant load factor (PLF) to 88% (PY: 92.70%)"
+  },
+  {
+   "company": "timarpur",
+   "measure": "waste_input",
+   "label": "Projected daily municipal solid waste requirement (1,950 tonnes) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1950,
+   "unit": "tonnes a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 2,
+   "quote": "The projected daily requirement of MSW would be 1,950 tonnes"
+  },
+  {
+   "company": "timarpur",
+   "measure": "tariff",
+   "label": "Tariff under its BRPL agreement, FY26 (₹3.09 per unit) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.09,
+   "unit": "rupees per unit",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+   "page": 2,
+   "quote": "tariff for FY26 stands at ₹3.09 per unit"
+  },
+  {
+   "company": "timarpur",
+   "measure": "capex",
+   "label": "Estimated cost of the 17 MW Timarpur expansion (about ₹380 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY28",
+   "period_end": "2028-04-01",
+   "value": 380,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 2,
+   "quote": "total cost for Timarpur will be ~₹380 crore"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹93.29 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 93.29,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 90.05 93.29 82.37"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "revenue",
+   "label": "Total operating income, Apr–Dec 2025 (₹82.37 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+   "period": "9MFY26",
+   "period_end": "2025-12-31",
+   "value": 82.37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 90.05 93.29 82.37"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY25 (₹57.63 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 57.63,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT 60.70 57.63 65.30"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹15.18 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15.18,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 11.97 15.18 NA"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "plf",
+   "label": "Average plant load factor, FY25 (95.50%) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 95.5,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 2,
+   "quote": "The plant’s average PLF was 95.50% in"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "tariff",
+   "label": "Levelised tariff for 25 years (₹5.13 per kWh) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-18",
+   "value": 5.13,
+   "unit": "rupees per kWh",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 2,
+   "quote": "levelised tariff of ₹5.13 per KWH for 25 years"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "capex",
+   "label": "Project cost of the 25 MW plant (about ₹460 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY23",
+   "period_end": "2023-01-26",
+   "value": 460,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 3,
+   "quote": "The project cost was ~₹460 crore and achieved COD on January 26, 2023"
+  },
+  {
+   "company": "jvizag",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹71.84 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 71.84,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 67.99 71.84 50.81"
+  },
+  {
+   "company": "jvizag",
+   "measure": "revenue",
+   "label": "Total operating income, Apr–Dec 2025 (₹50.81 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+   "period": "9MFY26",
+   "period_end": "2025-12-31",
+   "value": 50.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 67.99 71.84 50.81"
+  },
+  {
+   "company": "jvizag",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY25 (₹46.37 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 46.37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT 49.80 46.37 25.32"
+  },
+  {
+   "company": "jvizag",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹15.44 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15.44,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 11.83 15.44 NA"
+  },
+  {
+   "company": "jvizag",
+   "measure": "capex",
+   "label": "Project cost after escalation (about ₹359 Cr, against about ₹220 Cr estimated) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY22",
+   "period_end": "2022-02-23",
+   "value": 359,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+   "page": 3,
+   "quote": "to ~₹359 crore. The project achieved COD on February 23, 2022"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "revenue",
+   "label": "Total operating income, FY26 (₹66.69 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 66.69,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 0.13 25.89 66.69"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹25.89 Cr, part year) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 25.89,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 0.13 25.89 66.69"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY26 (₹47.49 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 47.49,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT* -0.62 15.07 47.49"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹11.10 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 11.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 0.20 0.56 11.10"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "plf",
+   "label": "Plant load factor, FY26 (about 82%) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 82,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 1,
+   "quote": "increasing to ~82% in FY26 against ~78.79% from October 2024 to April 2025"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "tariff",
+   "label": "Tariff under its 20-year power agreements (₹7.07 per kWh) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-06-03",
+   "value": 7.07,
+   "unit": "rupees per kWh",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 2,
+   "quote": "at a tariff of ₹7.07/KwH for 20 years"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "waste_input",
+   "label": "Unsegregated waste supplied free to the site each day (1,000 tonnes) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-06-03",
+   "value": 1000,
+   "unit": "tonnes a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 2,
+   "quote": "provide 1000 tonnes unsegregated waste per day directly to the site at no cost to the company"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹39.62 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 39.62,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 32.64 39.62 26.73"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "revenue",
+   "label": "Total operating income, Apr–Sep 2025 (₹26.73 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+   "period": "H1FY26",
+   "period_end": "2025-09-30",
+   "value": 26.73,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 32.64 39.62 26.73"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY25 (₹12.08 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12.08,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 9.31 12.08 15.09"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (a loss of ₹6.68 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -6.68,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -5.26 -6.68 NA"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "plf",
+   "label": "Plant load factor, FY25 (68.59%) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 68.59,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 1,
+   "quote": "Generation further improved to a PLF of 68.59% in FY25"
+  },
+  {
+   "company": "eastdelhi",
+   "measure": "capacity",
+   "label": "Waste-to-energy plant capacity at Ghazipur (12 MW) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY26",
+   "period_end": "2026-01-09",
+   "value": 12,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+   "page": 4,
+   "quote": "establishing and operating a 12MW WtE"
+  },
+  {
+   "company": "uttardilli",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹9.53 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 9.53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 15.82 9.53 10.97"
+  },
+  {
+   "company": "uttardilli",
+   "measure": "operating_profit",
+   "label": "PBILDT, FY25 (a loss of ₹1.50 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT* -1.99 -1.50 2.40"
+  },
+  {
+   "company": "uttardilli",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (a loss of ₹7.95 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -7.95,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) -6.33 -7.95 -"
+  },
+  {
+   "company": "uttardilli",
+   "measure": "waste_input",
+   "label": "Construction and demolition waste collected, FY25 (722 tonnes a day) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 722,
+   "unit": "tonnes a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+   "page": 1,
+   "quote": "total waste collection of 722 tonne per day (TPD)"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "debt_repaid",
+   "label": "Debt repaid in FY25, ahead of schedule, funded through MNRE grant proceeds (₹35 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 2,
+   "quote": "repaid ₹35 crore in FY25, significantly exceeding its repayment obligations for FY25"
+  },
+  {
+   "company": "tehkhand",
+   "measure": "borrowings",
+   "label": "Outstanding term loan at Dec 2025 (₹198.29 Cr) (read 22 Dec 2026 04:28 IST)",
+   "period": "9MFY26",
+   "period_end": "2025-12-31",
+   "value": 198.29,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+   "page": 2,
+   "quote": "As on December 2025, outstanding term loan stood at ₹198.29 crore"
+  },
+  {
+   "company": "jahmedabad",
+   "measure": "capex",
+   "label": "Revised total project cost (₹360.52 Cr, against ₹315 Cr first estimated) (read 22 Dec 2026 04:28 IST)",
+   "period": "FY25",
+   "period_end": "2024-10-13",
+   "value": 360.52,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+   "page": 2,
+   "quote": "The total project cost was revised to ₹360.52 crore from the initial estimate of ₹315 crore"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ const rankShown = new Map(TERMS.map((t, i) => [t.id, i]));   // the order the gl
 
 describe("Word of the Day: no repeats (checklist 4)", () => {
   it(`${N} consecutive days give ${N} different terms, every term once`, () => {
-    expect(N).toBe(1273);   // task #843: 12 terms added
+    expect(N).toBe(1274);   // task #843: 12 terms added; 22 Dec 2026: 2 and 20
     const ids = Array.from({ length: N }, (_, k) => termForDay(day0 + 1000 + k).id);
     expect(new Set(ids).size).toBe(N);
     expect([...ids].sort()).toEqual(sortedIds);

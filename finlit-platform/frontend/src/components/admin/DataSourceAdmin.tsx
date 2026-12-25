@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl, csrfToken } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
+import { FEED_LAST_DAY_TEXT } from "../../lib/providerMark";
 import "../../styles/data-source-admin.css";
 
 type Mode = "finedge" | "shadow" | "platform" | "frozen";
@@ -15,7 +16,7 @@ type Ready = { dataset: string; label: string; cleanNights: number; needed: numb
   compared: number; failed: number; liveMatchRate: number | null };
 type LogRow = { id: number; at: string; actor: string | null; dataset: string; from_mode: string; to_mode: string; via: string; undo_of: number | null };
 type Diff = { night: string; source: string; req_key: string; symbol: string | null; field: string; finedge: string | null; platform: string | null; diff_pct: number | null };
-export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number } | null; platformKeySet: boolean; platformUrl: string;
+export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number | null; kind?: string; reason?: string } | null; platformKeySet: boolean; platformUrl: string;
   readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[] };
 // Part 13R: each row's category (same / differs / missing on our side / only on our side / lagging) and its reason, each part's newest period on
 // both sides, the section grid and the parts where the platform lags (finlit/compare_classify.py). Optional: an answer without them still renders.
@@ -84,7 +85,7 @@ export function DataSourceAdmin() {
     <>
       <section className="card acct-c ds">
         <h2>Data source</h2>
-        <p className="muted">Where FinLit's company data comes from. FinEdge access ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec); by then every dataset must be on the FinLit Data platform or frozen (FinLit's stored copy, FinEdge never asked). The platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
+        <p className="muted">Where FinLit's company data comes from. FinEdge access ends on {FEED_LAST_DAY_TEXT} at 23:59 IST; by then every dataset must be on the FinLit Data platform or frozen (FinLit's stored copy, FinEdge never asked). The platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
         <div className="hstat">
           <div><b data-testid="ds-live">{r.live}</b><span>live now</span></div>
           <div><b>{r.platformKeySet ? "Set" : "Not set"}</b><span>platform key (DATA_PLATFORM_API_KEY)</span></div>
@@ -92,7 +93,9 @@ export function DataSourceAdmin() {
         </div>
         {r.refused && (
           <div className="ds-alert" role="alert">
-            FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.
+            {r.refused.kind === "dark"
+              ? <>FinEdge stopped answering (since {when(r.refused.since ?? null)}: {r.refused.reason}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page. This clears by itself once FinEdge answers with figures again (checked every 10 minutes).</>
+              : <>FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.</>}
             <button type="button" onClick={() => ok.mutate()} disabled={ok.isPending}>FinEdge answers again</button>
           </div>
         )}

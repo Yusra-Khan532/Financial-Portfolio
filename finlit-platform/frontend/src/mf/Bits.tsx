@@ -1,24 +1,11 @@
-// Small shared pieces of the mutual fund pages: a glossary hint, a return figure with its reason, the source / disclaimer footer, the "not available yet" panel.
+// Small shared pieces of the mutual fund pages: a return figure with its reason, the source / disclaimer footer, the "not available yet" panel.
+// The glossary hint is in ./GTerm (S6, task #666): it reads the whole Glossary, about 170 KB compressed, which every page using any piece here loaded.
 import { Icon } from "../lib/icons";
-import { TERMS, type Term } from "../lib/glossary";
-import { Info } from "../components/Info";
 import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
 import { capFirst } from "../lib/dots";
-
-const termById = (id: string): Term | undefined => TERMS.find((t) => t.id === id);
-
-/** A word with an (i) button that explains it in plain English, from the site glossary. Renders just the word if the term is unknown. */
-/** A word with its glossary "i". With `box` (a chip's classes), the word sits in that box and the "i" follows OUTSIDE it (task #288: an "i" inside a 24px
- *  chip filled its height and crowded its edge). */
-export function GTerm({ id, children, box }: { id: string; children: React.ReactNode; box?: string }) {
-  const t = termById(id);
-  const word = box ? <span className={box}>{children}</span> : children;
-  if (!t) return <>{word}</>;
-  return <span className={"mf-term" + (box ? " mf-term-out" : "")}>{word}<Info g={{ key: t.id, label: t.term, what: t.meaning, read: t.how, formula: t.formula || undefined, note: t.finlit || undefined }} /></span>;
-}
 
 /** A percent figure coloured by sign, or a dash with the reason it is missing (readable on touch and by screen readers, not only on hover). */
 export function Fig({ v, why, d = 2, plus = true, plain = false }: { v: number | null | undefined; why?: string | null; d?: number; plus?: boolean; plain?: boolean }) {

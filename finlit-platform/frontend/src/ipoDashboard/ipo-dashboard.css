@@ -209,6 +209,8 @@
 .ipd .ipd-qc.is-on { background: var(--ipd-acc); border-color: var(--ipd-acc); color: var(--ipd-accTx); font-weight: 600; }
 .ipd .ipd-qc__c { font-size: var(--fs-12); font-weight: 500; opacity: .75; }
 .ipd .ipd-tiph { margin-left: auto; font-size: var(--fs-12); color: var(--ipd-tx3); }
+/* task #918: the calendar always runs past a screen, so its wait does too: the questions under it are not pushed off the screen when the cards come */
+.ipd .ipd-wait { min-height: 100vh; }
 .ipd .ipd-empty { padding: 44px 24px; text-align: center; font-size: var(--fs-14); color: var(--ipd-tx2); }
 
 /* ---------- IPO card ---------- */

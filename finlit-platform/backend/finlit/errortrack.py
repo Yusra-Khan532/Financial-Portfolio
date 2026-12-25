@@ -5,6 +5,8 @@ Two sources, counted the same way:
               deliberate 503), by the route it matched (/api/stocks/{symbol}/report, never the address with its symbol or query), the status and,
               for a fault, the exception's type, its message with the numbers and identifiers taken out, and the FinLit file and line it came from.
               Search Console counted 5xx at 3% of Googlebot's requests (13 Dec 2026); this names the addresses behind them.
+              One answer is left out: the readiness check's 503 (/api/ping?ready=1) while a new version warms up or an old one leaves, which is the
+              deploy's own signal and hid the real errors (444 of 492 on 23 Dec 2026).
     browser   the reports the website already sends from a visitor's browser (clienterrors.py, POST /api/client-errors, rate-limited): the kind
               (render, chunk, script, promise), the page TYPE, the message the same way, and the top place in the site's own code (file:line:col,
               the build's hash taken out of the file name).
@@ -14,7 +16,7 @@ hashes a day (errs:day / errs:info / errs:last), kept DAYS_KEPT days, at most MA
 error storm cannot fill memory. No address with its query, no IP address, no browser string, no member id, no e-mail address is ever kept.
 
 GET /api/admin/errors?day=YYYY-MM-DD    administrators: that day's list, most frequent first, and the last 14 days' totals (Console > Monitoring).
-`errors-mail` (finlit/jobs/registry.py, daily at 23:45 IST): the day's list mailed to the team's address (ERRORS_NOTIFY_EMAIL, else the same
+`errors-mail` (finlit/jobs/registry.py, daily from 00:10 IST): the list of the day that just ended, mailed to the team's address (ERRORS_NOTIFY_EMAIL, else the same
 mailbox as the page queries, FEEDBACK_NOTIFY_EMAIL), one message a day, through the site's existing mail sender (mailpolicy.py)."""
 from __future__ import annotations
 
@@ -39,6 +41,7 @@ MAX_KINDS = 300             # distinct fingerprints a day; the rest are counted 
 OTHER = "other"
 KEY_COUNT, KEY_INFO, KEY_LAST = "errs:day:", "errs:info:", "errs:last:"
 PASS_ON = {"__call__", "dispatch", "call_next", "coro", "wrapped_app", "app"}   # middleware and router frames that only pass a request on
+SCOPE_PLANNED = "finlit.planned"   # an answer of 500 or more that is the site working as designed (only /api/ping?ready=1 while a process warms up or leaves)
 SCOPE_NOTE = "finlit.error"  # an exception handler that answers a fault itself (a 503) names the fault here, so it is counted by its type
 
 # Every pattern is linear in the message's length (bounded parts, no nested repetition), and the message is cut to READ_AT_MOST first, so a long
@@ -182,7 +185,7 @@ class ServerErrors:
             raise
         finally:
             code = status[0] or (500 if fault is not None else 0)
-            if code >= 500:
+            if code >= 500 and (fault is not None or not scope.get(SCOPE_PLANNED)):
                 await self._count(scope, code, fault)
 
     @staticmethod
@@ -273,8 +276,10 @@ def mail_to(settings: Any) -> str:
 
 
 async def send_daily(redis: Any, mailer: Any, to: str, site_url: str, today: Optional[date] = None) -> Dict[str, Any]:
-    """The `errors-mail` job: today's list to the team's address. One message; an empty address sends nothing."""
-    day = (today or datetime.now(IST).date()).isoformat()
+    """The `errors-mail` job: yesterday's whole list (India day) to the team's address. One message; an empty address sends nothing. It runs just after
+    midnight, so the job has the whole next day to find a free moment: from 23:45 it had 15 minutes, and its first mail (22 Dec 2026) was never sent
+    because one long job held the queue from 23:27 to 00:18."""
+    day = ((today or datetime.now(IST).date()) - timedelta(days=1)).isoformat()
     rows = await read_day(redis, day)
     if not to:
         return {"day": day, "sent": False, "why": "no address set (ERRORS_NOTIFY_EMAIL / FEEDBACK_NOTIFY_EMAIL)", **totals(rows)}

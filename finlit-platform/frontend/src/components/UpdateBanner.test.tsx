@@ -52,4 +52,11 @@ describe("UpdateBanner", () => {
     await act(async () => { window.dispatchEvent(new Event("finlit:stale-assets")); });
     expect(screen.getByRole("status")).toBeTruthy();
   });
+  it("Refresh asks FinLit's own server for the page, never a kept copy (task #673)", async () => {
+    const replace = vi.fn(); vi.stubGlobal("location", { ...location, pathname: "/about", search: "", hash: "", replace });
+    render(<UpdateBanner fetchFn={vi.fn().mockResolvedValue(newer)} enabled />); await flush();
+    fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(replace.mock.calls[0][0]).toMatch(/^\/about\?_fresh=/);
+    vi.unstubAllGlobals();
+  });
 });

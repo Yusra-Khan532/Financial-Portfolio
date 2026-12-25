@@ -15,6 +15,7 @@ from test_ask import FakeClient, FakeStream, enable
 from test_ask_answer_v2 import admin_with_mfa
 from test_auth import app  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
+from waits import until
 
 pg = pytest.mark.integration
 
@@ -146,11 +147,10 @@ async def test_an_iris_run_is_scored_with_a_verdict_per_prompt(app, monkeypatch)
     r = await a.post("/api/admin/ask-check", json={"style": "v1", "qset": "iris", "only": ["Q5", "S10"]})
     assert r.status_code == 202 and r.json()["questions"] == 2
     run_id = r.json()["id"]
-    for _ in range(100):
+    async def finished():
         got = (await a.get(f"/api/admin/ask-check/{run_id}")).json()
-        if got["run"]["status"] != "running":
-            break
-        await asyncio.sleep(0.1)
+        return got if got["run"]["status"] != "running" else None
+    got = await until(finished, step=0.1, what="the check run finished")
     assert got["run"]["status"] == "done" and got["run"]["qset"] == "iris"
     by = {x["qid"]: x for x in got["answers"]}
     assert by["Q5"]["checks"]["verdict"] == "pass" and by["Q5"]["checks"]["iris"]["task"] == "#557"

@@ -34,6 +34,8 @@ from test_auth import app, new_client, signed_in  # noqa: F401  (fixtures + help
 from test_discovery import exchange, seed
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_results import seeded  # noqa: F401
+from waits import settled
+from own_cpu import own_cpu
 
 pg = pytest.mark.integration
 HUB_BEFORE = Path(__file__).parent / "fixtures" / "learn_hub_before_728.txt"
@@ -150,7 +152,7 @@ async def test_the_kept_board_follows_the_ttl_the_day_and_the_discovery_job(app,
     # wait for that background rebuild itself (task #864: 20 event-loop turns were not always enough for its database read under load)
     pending = list(CACHE._refreshing.values())
     if pending:
-        await asyncio.wait_for(asyncio.gather(*pending), timeout=10)
+        await settled(asyncio.gather(*pending))
     assert len(calls) == 2
     clock.t += 600 + 1800 + 1                                         # past both: built while the visitor waits
     await _client_get(app, "/api/discovery/board")
@@ -305,17 +307,20 @@ async def test_the_hubs_public_part_is_kept_for_its_ttl_and_rebuilt_once_after(a
 
 # ------------------------------------------------------------------------------------------------ jobs status
 def _status_app(monkeypatch, delay=0.05):
-    calls = []
+    calls, gate = [], {"event": None}
 
     async def fake_build(store, redis, now=None, env=None, admin=False):
         calls.append(admin)
         await asyncio.sleep(delay)
+        if gate["event"] is not None:
+            await gate["event"].wait()          # a build held open by the test
         return {"n": len(calls)}
     monkeypatch.setattr(jobs_status, "build", fake_build)
     jobs_status._cache.update(t=0.0, body=None)
     a = FastAPI()
     a.include_router(jobs_status.router)
     a.state.store = type("St", (), {"redis": None, "pool": None})()
+    a.state.gate = gate
     return a, calls
 
 
@@ -327,10 +332,14 @@ async def test_jobs_status_one_build_for_a_burst_then_stale_while_one_rebuild_ru
         assert all(r.headers["cache-control"] == "no-store" for r in got)
         assert (await c.get("/api/jobs/status")).json()["n"] == 1 and len(calls) == 1     # a hit
         jobs_status._cache["t"] -= jobs_status.STATUS_TTL + 1                              # past the ttl, inside the stale window
-        t0 = time.perf_counter()
-        quick = await asyncio.gather(*[c.get("/api/jobs/status") for _ in range(10)])
-        assert {r.json()["n"] for r in quick} == {1} and time.perf_counter() - t0 < 0.05 + 0.04   # served at once
-        await asyncio.sleep(0.1)
+        # served at once: all ten answers come back while the one rebuild they started is held open (before: under 0.09 s of wall clock,
+        # then a fixed 0.1 s for the rebuild to end)
+        a.state.gate["event"] = held = asyncio.Event()
+        quick = await asyncio.wait_for(asyncio.gather(*[c.get("/api/jobs/status") for _ in range(10)]), 120)
+        assert {r.json()["n"] for r in quick} == {1} and not jobs_status._lock["task"].done()
+        held.set()
+        await asyncio.wait_for(jobs_status._lock["task"], 120)
+        a.state.gate["event"] = None
         assert len(calls) == 2 and (await c.get("/api/jobs/status")).json()["n"] == 2       # one rebuild for the ten
         jobs_status._cache.update(t=0.0, body=None)                                        # emptied (what the older tests do): built while waiting
         assert (await c.get("/api/jobs/status")).json()["n"] == 3
@@ -422,15 +431,15 @@ def test_the_calendar_days_are_byte_for_byte_what_they_were():
 def test_the_three_month_calendar_is_lighter():
     decls, entries, today = _synthetic_quarter(n=5000)
     lo, hi = date(2026, 9, 14), date(2026, 12, 14)
-    t = time.perf_counter()
-    for _ in range(5):
-        _calendar_days_before(decls, entries, lo, hi, today)
-    before = (time.perf_counter() - t) / 5
+    with own_cpu() as cpu:          # user CPU time, collector paused (tests/own_cpu.py): neither load nor other tests' garbage lands on one side only
+        for _ in range(5):
+            _calendar_days_before(decls, entries, lo, hi, today)
+    before = cpu() / 5
     R.rows_by_date(entries["2026-09"])
-    t = time.perf_counter()
-    for _ in range(5):
-        R.calendar_days(decls, entries, lo, hi, today)
-    after = (time.perf_counter() - t) / 5
+    with own_cpu() as cpu:
+        for _ in range(5):
+            R.calendar_days(decls, entries, lo, hi, today)
+    after = cpu() / 5
     assert after < before                                              # (measured: about 10x less work for 5,000 companies)
 
 
