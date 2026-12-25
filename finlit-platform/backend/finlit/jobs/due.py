@@ -127,10 +127,11 @@ def _first_ready_after(t: datetime) -> datetime:
 
 
 def close_owed_since(job: Job, st: JobState, now: datetime) -> Optional[datetime]:
-    """24 Dec 2026: since when a live-price job (Sla.market_hours with a daily_at: listing, 15:50 IST) owes the day's closing prices, or None. It owes
+    """24 Dec 2026: since when a live-price job (a daily_at with Sla.market_hours, or with a market interval and a slower idle one: listing 15:50 IST,
+    quotes 15:47 IST) owes the day's closing prices, or None. It owes
     them from its daily time on a weekday until a run that started after the close succeeds, through the night and the weekend, up to the next open
     (from there its market-hours promise holds). Pure: tested."""
-    if not job.sla.market_hours or not job.daily_at or market_open(now):
+    if not (job.sla.market_hours or (job.interval_market and job.interval_idle_min)) or not job.daily_at or market_open(now):
         return None
     t = ist(now)
     due = t.replace(hour=job.daily_at[0], minute=job.daily_at[1], second=0, microsecond=0)

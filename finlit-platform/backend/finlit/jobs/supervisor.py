@@ -166,7 +166,7 @@ class LockHeld(RuntimeError):
 # memory still gets it first (_alone_yields).
 # The same evening the closing run (15:50 IST) waited too: market hours were over, so the rules above no longer held, finedge-capture and ingest had
 # the memory and results-light the next run-alone turn, and the prices stood at 10:31 IST at 17:05. While the day's closing prices are owed
-# (due.close_owed_since) listing goes first, takes the run-alone turn itself when it does not fit, and a resumable long job with no promise steps
+# (due.close_owed_since) listing (and quotes, whose closing run came with #2601) goes first, takes the run-alone turn itself when it does not fit, and a resumable long job with no promise steps
 # aside for it, overdue or not. It is one run of under a minute a day; once it has succeeded every other rule is as before.
 MARKET_LIVE_OWNS = frozenset({"quotes", "ticker"})
 
@@ -454,6 +454,11 @@ class Supervisor:
             raised = raised or job.name in plan.deadline
             # 24 Dec 2026: the day's closing prices are owed (MARKET_LIVE_OWNS): one short run takes the turn itself, the same way
             raised = raised or job.name in plan.close_owed
+            # 25 Dec 2026, from the live table: with #2573 live, quotes last ran at 09:31 IST and still waited at 10:55 ("-88 MB free, needs about 220
+            # MB"). It was looked at first, but at 220 MB it is lighter than the most the container had free (338 MB), so it waited for that much to
+            # be free at the moment, and at 10:19 score, starved, took the run-alone turn instead. In market hours a live-price job past its slower
+            # interval (quotes) takes the turn itself, unless another job already has it this tick. listing's rule in market hours stays #2573's
+            raised = raised or (plan.alone in (None, job.name) and self.market_stale_min(job, plan.states.get(job.name), now) is not None)
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved

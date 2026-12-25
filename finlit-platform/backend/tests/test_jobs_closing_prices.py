@@ -65,9 +65,9 @@ def test_when_the_closing_prices_are_owed(ok, now, owed):
     assert (close_owed_since(listing(), _st(ok), now) is not None) is owed
 
 
-def test_only_listing_owes_closing_prices_and_it_is_late_an_hour_after_their_time():
+def test_quotes_and_listing_owe_closing_prices_and_listing_is_late_an_hour_after_their_time():
     real = {j.name: j for j in build_jobs({})}
-    assert [n for n, j in real.items() if close_owed_since(j, JobState(job=n), NOW) is not None] == ["listing"]
+    assert [n for n, j in real.items() if close_owed_since(j, JobState(job=n), NOW) is not None] == ["quotes", "listing"]
     midday = _st(ist(2026, 12, 24, 14, 55))                           # inside its 6-hour promise all evening before this rule
     assert not sla_status(real["listing"], midday, ist(2026, 12, 24, 16, 40)).breached
     assert sla_status(real["listing"], midday, ist(2026, 12, 24, 16, 55)).breached
@@ -126,3 +126,42 @@ def test_prices_frozen_since_the_morning_are_not_fresh_after_the_close(taken, no
 def test_before_the_open_yesterdays_close_is_still_fresh():
     at = ist(2026, 12, 24, 8, 30)
     assert fr.judge_quotes(ist(2026, 12, 23, 15, 52), at, None, fr.effective_expected(at, None)).status == "fresh"
+
+
+# ---- 25 Dec 2026, 10:19 to 10:55 IST: with #2573 live, quotes (last run 09:31) still waited while score took the run-alone turn ----
+MARKET = ist(2026, 12, 24, 10, 19)
+
+
+def quotes():
+    return light("quotes", 4, weight_mb=220, interval_min=1, interval_idle_min=15, interval_market=True, daily_at=(15, 47), owns=("quotes",),
+                 catchup=False)
+
+
+async def _morning(quotes_min_ago, listing_min_ago):
+    score = bulk("score", 40, weight_mb=260, sla=Sla("hours", 30), max_runtime_min=60)
+    sup, clock = await _live([quotes(), listing(), score], [], free=64, now=MARKET)
+    for n, m in (("quotes", quotes_min_ago), ("listing", listing_min_ago), ("score", 3 * 24 * 60)):
+        at = MARKET - timedelta(minutes=m)
+        await sup.state.save(JobState(job=n, first_seen_at=MARKET - timedelta(days=30), last_attempt_at=at, last_success_at=at))
+    return sup
+
+
+async def test_in_market_hours_stale_quotes_take_the_turn_even_when_they_could_fit_later():
+    sup = await _morning(48, 4)
+    plan = await sup.plan()
+    assert "score" in plan.starved and plan.alone == "quotes", plan.blocked
+    assert "quotes needs the memory to itself" in plan.blocked["score"]
+
+
+async def test_current_prices_leave_the_turn_to_the_starved_job():
+    sup = await _morning(5, 4)
+    assert (await sup.plan()).alone == "score"
+
+
+async def test_after_the_close_listing_then_quotes_take_their_turns():
+    sup, clock = await _live([listing(), quotes(), results_light()], [])
+    await sup.state.save(JobState(job="quotes", first_seen_at=NOW - timedelta(days=30), last_attempt_at=FROZEN, last_success_at=FROZEN))
+    plan = await sup.plan()
+    assert set(plan.close_owed) == {"quotes", "listing"} and plan.alone == "listing"          # past its promise: first
+    await sup.state.save(JobState(job="listing", first_seen_at=NOW - timedelta(days=30), last_attempt_at=NOW, last_success_at=NOW))
+    assert (await sup.plan()).alone == "quotes"
