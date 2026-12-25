@@ -147,3 +147,55 @@ def have_opener(question: str) -> Optional[str]:
     line = f"- {t['term']}: {_clip(t['meaning'])} (FinLit Glossary: {t['term']}, finlitventures.com/glossary/{t.get('id')})"
     return None if reads_like_advice(line) else line
 
+
+# ------------------------------------------------------------------------------------------------ Context and Watch from the answer's doc
+# OWN-AI (the coordinator and B7, 24 Dec 2026): the explained answer's Context ("2. Context") and Watch ("3. What to watch") were rarely
+# filled (Watch in 2 of 190 shaped answers): the deep report behind the answer holds both, in its "drivers" section (what moves the group:
+# deals, the world, technology) and its "watch" section (the indicators and dates ahead, never a forecast). One read of that doc gives each
+# section's lead line, under a header the composer maps to its part. Behind ASK_EXPLAIN; a failed or slow read adds nothing.
+from .explain import DRIVERS_HEAD as MOVES_HEAD, WATCH_HEAD  # noqa: E402  (B7's composer reads each block by its header)
+BLOCKS = (("drivers", MOVES_HEAD), ("watch", WATCH_HEAD))
+DOC_READ_SECONDS = 2.0
+_LEARN_LINK = re.compile(r"finlitventures\.com(/learn/(?:sectors|economy)/[A-Za-z0-9/_-]+)")
+
+
+def doc_of(lines: Any) -> Optional[str]:
+    """The Learn doc behind the answer: the address of the first FinLit Learn line's link (an industry or economy doc), without its anchor or
+    view. None when no shown line is from a Learn doc. Pure: tested."""
+    for x in lines or []:
+        if isinstance(x, str) and x.startswith("- ") and "FinLit Learn:" in x:
+            m = _LEARN_LINK.search(x)
+            if m:
+                return m.group(1).rstrip("/")
+    return None
+
+
+def doc_blocks(doc: Any, question: str, shown: Any = ()) -> List[str]:
+    """The doc's "drivers" and "watch" section leads as two blocks, each under its header, cited as every Learn line is; a lead already shown,
+    a section the doc lacks, or a line that would read as advice is left out. Pure: tested."""
+    from .ladder import piece_lines, section_pieces
+    seen = " ".join(str(x) for x in shown or [])
+    out: List[str] = []
+    for key, head in BLOCKS:
+        got = [p for p in section_pieces([doc], [key], question) if not p.get("by_word")][:1]
+        lines = [x for x in piece_lines(got) if x[2:60] not in seen and not reads_like_advice(x)]
+        if lines:
+            out += ["", head] + lines             # each header opens its own block
+    return out
+
+
+async def read_blocks(gw: Any, lines: Any, question: str, until: float) -> List[str]:
+    """One read of the answer's doc (the question is never sent: the doc's question log would keep it), its two blocks; nothing on a failed,
+    missing or slow read, and never past `until`."""
+    import asyncio
+    import time
+    doc = doc_of(lines)
+    left = min(DOC_READ_SECONDS, until - time.monotonic())
+    if not doc or left <= 0.05 or not hasattr(gw, "json"):
+        return []
+    try:
+        got = await asyncio.wait_for(gw.json("/api/learn/ai", {"id": doc, "q": ""}), timeout=left)
+    except Exception:
+        return []
+    return doc_blocks(got, question, lines) if isinstance(got, dict) else []
+
