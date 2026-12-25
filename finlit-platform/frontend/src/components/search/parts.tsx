@@ -7,6 +7,7 @@ import { MINUS, dateIN, initials, nf } from "../../lib/format";
 import { BAND_LABEL, highlight, type Band, type Kind } from "../../lib/globalSearch";
 import { capFirst } from "../../lib/dots";
 import { Icon } from "../../lib/icons";
+import "../../styles/company-logo.css";
 
 const TINTS = ["#2A4E8A", "#7A5B16", "#2E6B57", "#7B3F5E", "#4B4A8C", "#8A4B2A", "#3E5F73", "#6B5A2E"];
 const tint = (s: string) => TINTS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];

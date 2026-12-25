@@ -1,0 +1,115 @@
+{
+  "doc_id": "A-B-consumer-services--leisure-services--wellness",
+  "checked_on": "2026-12-21",
+  "companies": [
+    {
+      "key": "vlcc",
+      "name": "VLCC Health Care Ltd",
+      "cin": "U74899DL1996PLC082842",
+      "basic_industry": "Wellness",
+      "ownership": [
+        "private",
+        "ipo_candidate"
+      ],
+      "parent": null,
+      "what": "A beauty and wellness company that runs VLCC wellness centres, beauty and nutrition training institutes and a personal care and nutrition products business in India and abroad; its own site now names it VLCC Limited (formerly VLCC Health Care Limited).",
+      "aliases": [
+        "VLCC",
+        "VLCC Limited",
+        "VLCC Health Care Limited"
+      ],
+      "site": "vlccwellness.com"
+    }
+  ],
+  "figures": [
+    {
+      "company": "vlcc",
+      "measure": "revenue",
+      "label": "Consolidated revenue from operations (gross), restated",
+      "period": "FY15",
+      "period_end": "2015-03-31",
+      "value": 8110.35,
+      "unit": "rupees million",
+      "source_kind": "offer_document",
+      "link": "https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf",
+      "page": 60,
+      "quote": "(a) Revenue from operations (gross)                        8,110.35        7,089.65       5,994.28       4,761.29        3,773.76"
+    },
+    {
+      "company": "vlcc",
+      "measure": "revenue",
+      "label": "Consolidated revenue from operations (gross), restated",
+      "period": "FY14",
+      "period_end": "2014-03-31",
+      "value": 7089.65,
+      "unit": "rupees million",
+      "source_kind": "offer_document",
+      "link": "https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf",
+      "page": 60,
+      "quote": "(a) Revenue from operations (gross)                        8,110.35        7,089.65       5,994.28       4,761.29        3,773.76"
+    },
+    {
+      "company": "vlcc",
+      "measure": "net_profit",
+      "label": "Consolidated profit after tax as restated (after minority interest)",
+      "period": "FY15",
+      "period_end": "2015-03-31",
+      "value": 205.3,
+      "unit": "rupees million",
+      "source_kind": "offer_document",
+      "link": "https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf",
+      "page": 60,
+      "quote": "8 Profit after tax as restated                                   205.30          288.72         355.48         254.33          173.88"
+    },
+    {
+      "company": "vlcc",
+      "measure": "net_profit",
+      "label": "Consolidated profit after tax as restated (after minority interest)",
+      "period": "FY14",
+      "period_end": "2014-03-31",
+      "value": 288.72,
+      "unit": "rupees million",
+      "source_kind": "offer_document",
+      "link": "https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf",
+      "page": 60,
+      "quote": "8 Profit after tax as restated                                   205.30          288.72         355.48         254.33          173.88"
+    },
+    {
+      "company": "vlcc",
+      "measure": "locations",
+      "label": "Locations served (wellness centres, institutes and other points)",
+      "period": "as of 31 Jul 2015",
+      "period_end": "2015-07-31",
+      "value": 301,
+      "unit": "locations",
+      "source_kind": "offer_document",
+      "link": "https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf",
+      "page": 55,
+      "quote": "As of July 31, 2015, we have among the largest scale and breadth of operations within the beauty and wellness services industry in India, serving consumers across 301 locations in 134 cities and across 11 countries"
+    }
+  ],
+  "totals": [
+    {
+      "measure": "gst_rate",
+      "label": "GST rate on beauty and physical well-being services (salons, barbers, health clubs, fitness, yoga), without input tax credit, from 22 Sep 2025",
+      "period": "from 22 Sep 2025",
+      "value": 5,
+      "unit": "percent",
+      "source_kind": "regulator_table",
+      "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
+      "page": 10,
+      "quote": "Beauty and physical well-being services including services of health clubs, salons, barbers, fitness centers, yoga, etc. will attract GST rate of 5% without ITC. These services attracted 18% GST earlier."
+    },
+    {
+      "measure": "gst_rate_before",
+      "label": "GST rate on beauty and physical well-being services before 22 Sep 2025",
+      "period": "to 21 Sep 2025",
+      "value": 18,
+      "unit": "percent",
+      "source_kind": "regulator_table",
+      "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
+      "page": 10,
+      "quote": "Beauty and physical well-being services including services of health clubs, salons, barbers, fitness centers, yoga, etc. will attract GST rate of 5% without ITC. These services attracted 18% GST earlier."
+    }
+  ]
+}

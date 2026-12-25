@@ -81,6 +81,9 @@
 .gp-other button b { color: var(--sp-ink); } .gp-other button:hover { border-color: var(--sp-ink); }
 .gp-foot { margin: 14px 0 0; font-size: var(--fs-13); color: var(--sp-mute); }
 
+.gp-solo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 12px 14px 10px; }
+/* task #918: a term's own page has the term first in the page's order; on a computer it still stands to the right of the topics */
+@media (min-width: 901px) { .gp-one .gp-side { grid-column: 1; grid-row: 1; } .gp-one .gp-main { grid-column: 2; } }
 @media (max-width: 900px) { .gp-cols { grid-template-columns: minmax(0, 1fr); } .gp-side { position: static; max-height: none; overflow: visible; } .gp-side ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .gp-head { margin-top: 8px; } .gp-head .gp-desc { font-size: var(--fs-14); line-height: var(--lh-14); }   /* the one-line description at the site's body size on a phone, so a header there is no taller than in the approved preview */

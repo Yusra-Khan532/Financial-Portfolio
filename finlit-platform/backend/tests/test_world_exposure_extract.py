@@ -437,7 +437,7 @@ async def test_the_console_extraction_block(app, anon):  # noqa: F811
 # ------------------------------------------------------------------------------------------------ the job, the migration, the words
 def test_the_job_is_declared_and_never_stops():
     job = next(j for j in build_jobs({}) if j.name == "exposure-extract")
-    assert job.args == ("exposure-extract", "--max-minutes", "10") and job.max_runtime_min == 15 and job.weight_mb == 150
+    assert job.args == ("exposure-extract", "--max-minutes", "10") and job.max_runtime_min == 15 and job.weight_mb == 170   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert job.time_rule is WEEKDAY_NIGHTS and job.interval_min == 30 and job.sla.kind == "hours" and job.sla.hours >= 72
     assert not job.honours_pause and job.deploy_hold_exempt
     assert LIMIT_POLICY["exposure-extract"].startswith("deadline:")

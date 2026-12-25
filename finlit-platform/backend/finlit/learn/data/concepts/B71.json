@@ -1,0 +1,129 @@
+{
+ "doc_id": "B71",
+ "path": "/learn/economy/listed-private-markets-managers",
+ "title": "Listed private-markets managers: how they make money, and the measures used to value them",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "Where firms like Blackstone and KKR get their earnings, in their own reported figures for 2025, and the measures read when valuing them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Blackstone and KKR annual reports for 2025</b>, filed 27 Feb 2026</span><span>Next release <b>Annual reports for 2026, about late Feb 2027</b></span><span>Source: Blackstone; KKR (Form 10-K, US SEC)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Assets under management": "The money a manager runs for its clients; fee-earning or fee-paying AUM is the part it charges fees on.",
+  "Fee related earnings": "A manager's profit from its regular fees, after the costs of earning them; a measure the companies define and report.",
+  "Performance revenues": "The manager's share of gains (carried interest and incentive fees), earned when investments are sold or returns are measured.",
+  "Distributable earnings": "Blackstone's measure of the earnings available to pay out, mostly from fee and realized performance income."
+ },
+ "questions": [
+  "How do listed managers like Blackstone and KKR make money, and how are they valued?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+   "a": "Fees on assets managed plus a share of gains on sales. 2025: Blackstone fee related earnings $5.7 bn of $7.1 bn distributable; KKR fee related earnings $3.7 bn. Each measure is read per share against the price.",
+   "src": "From Listed private-markets managers › Where the money comes from · Blackstone; KKR 10-K 2025"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In 2025 regular fees gave Blackstone 81% of its distributable earnings, $5.7 bn of $7.1 bn; KKR's fee related earnings were $3.7 bn.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Blackstone AUM</small><b>$1,274.9 bn</b><span>31 Dec 2025</span></div><div class=\"kd-tile\"><small>Blackstone fee related earnings</small><b>$5.7 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>Blackstone distributable earnings</small><b>$7.1 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>KKR AUM</small><b>$743.9 bn</b><span>31 Dec 2025</span></div><div class=\"kd-tile\"><small>KKR fee related earnings</small><b>$3.7 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>KKR adjusted net income</small><b>$4.4 bn</b><span>2025</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 41
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Where the money comes from",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two streams: fees charged on <span class=\"kd-term\">Assets under management</span><button type=\"button\" class=\"kd-i\" data-g=\"Assets under management\" aria-label=\"What is Assets under management?\">i</button>, and <span class=\"kd-term\">Performance revenues</span><button type=\"button\" class=\"kd-i\" data-g=\"Performance revenues\" aria-label=\"What is Performance revenues?\">i</button>, a share of gains earned when investments are sold.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Blackstone, 2025 (Total Segment)</th><th>$ bn</th><th>Share</th></tr></thead><tbody><tr><td>Management and advisory fees, net</td><td>8.0 bn</td><td>61%</td></tr><tr><td>Fee-related performance revenues</td><td>1.8 bn</td><td>14%</td></tr><tr><td>Realized performance revenues</td><td>2.8 bn</td><td>22%</td></tr><tr><td>Realized principal investment income</td><td>0.4 bn</td><td>3%</td></tr><tr><td>Total segment revenues</td><td>13.1 bn</td><td>100%</td></tr></tbody></table></div><p>Fee-earning AUM was $921.7 billion of $1,274.9 billion. How fund fees and carried interest work: <a class=\"kd-lk2\" href=\"/learn/economy/private-fund-fees-hurdle-and-carried-interest\">Private fund fees, the hurdle rate and carried interest</a>. Source: <a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1393818/000119312526082531/d48618d10k.htm\" target=\"_blank\" rel=\"noopener\">Blackstone</a>, Form 10-K for 2025.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 72
+  },
+  {
+   "no": 3,
+   "key": "kkr",
+   "title": "KKR's earnings",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "KKR's 2025 operating earnings were $5.0 bn, 85% of its total segment earnings; it also earns from insurance through Global Atlantic.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>KKR, 2025</th><th>$ bn</th></tr></thead><tbody><tr><td>Fee related earnings</td><td>3.7 bn</td></tr><tr><td>Insurance operating earnings</td><td>1.1 bn</td></tr><tr><td>Strategic holdings operating earnings</td><td>0.2 bn</td></tr><tr><td>Total operating earnings</td><td>5.0 bn</td></tr><tr><td>Total investing earnings (realized performance and investment income)</td><td>0.9 bn</td></tr><tr><td>Total segment earnings</td><td>5.9 bn</td></tr><tr><td>Adjusted net income</td><td>4.4 bn</td></tr></tbody></table></div><p>AUM was $743.9 bn and fee-paying AUM $604.1 bn at 31 Dec 2025. Source: <a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm\" target=\"_blank\" rel=\"noopener\">KKR</a>, Form 10-K for 2025.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 65
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "The measures used to value them",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "The companies report <span class=\"kd-term\">Fee related earnings</span><button type=\"button\" class=\"kd-i\" data-g=\"Fee related earnings\" aria-label=\"What is Fee related earnings?\">i</button> and <span class=\"kd-term\">Distributable earnings</span><button type=\"button\" class=\"kd-i\" data-g=\"Distributable earnings\" aria-label=\"What is Distributable earnings?\">i</button> or adjusted net income, and these are read per share against the share price.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>What it shows</th></tr></thead><tbody><tr><td>Fee related earnings</td><td>Profit from fees measured and received on a recurring basis, not dependent on selling investments (Blackstone's definition)</td></tr><tr><td>Realized performance revenues</td><td>Gains shared when investments are sold; they vary with markets and the timing of sales</td></tr><tr><td>Distributable earnings or adjusted net income</td><td>The two together, after costs and taxes; Blackstone intends to pay about 85% of its share as dividends</td></tr><tr><td>AUM and fee-earning AUM</td><td>The base that future fees are charged on</td></tr></tbody></table></div><p>These are the companies' own measures, not standard accounting figures, and each defines them its own way. FinLit gives no valuation of either share.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 102
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on how listed private-markets managers earn and are valued.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do listed managers like Blackstone and KKR make money, and how are they valued?</summary><div><p>Mostly from fees on the money they manage, plus a share of gains when investments are sold. In 2025 Blackstone earned $8.0 bn of management and advisory fees and $2.8 bn of realized performance revenues; its fee related earnings were $5.7 bn, 81% of its distributable earnings of $7.1 bn. KKR's fee related earnings were $3.7 bn. Both report these measures, and the steadier fee earnings and the less predictable gains are read separately, often per share against the share price (Blackstone and KKR annual reports for 2025, filed 27 Feb 2026). FinLit gives no view on either share.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 114
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Figures are from Blackstone's and KKR's annual reports for 2025 on Form 10-K, both filed with the US SEC on 27 Feb 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1393818/000119312526082531/d48618d10k.htm\" target=\"_blank\" rel=\"noopener\">Blackstone</a>: Form 10-K for the year to 31 Dec 2025, filed 27 Feb 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm\" target=\"_blank\" rel=\"noopener\">KKR</a>: Form 10-K for the year to 31 Dec 2025, filed 27 Feb 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  }
+ ]
+}

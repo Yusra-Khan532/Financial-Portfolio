@@ -1,0 +1,2365 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--coal",
+ "industry": "Consumable Fuels",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:04:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Coal",
+  "column": "basic_industry",
+  "value": "Coal",
+  "industry": "Consumable Fuels",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Coal",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "513579",
+    "name": "Foundry Fuel Products Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.2,
+      "to": 70.2,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.8,
+      "to": 29.8,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "name": "Bharat Coking Coal Ltd",
+    "holders": {
+     "promoter": {
+      "from": 90.0,
+      "to": 90.0,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.38,
+      "to": 0.06,
+      "change": -0.32
+     },
+     "dii": {
+      "from": 1.05,
+      "to": 0.98,
+      "change": -0.07
+     },
+     "public": {
+      "from": 8.57,
+      "to": 8.96,
+      "change": 0.39
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CMLL",
+    "name": "Caliber Mining & Logistics Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.18,
+      "to": 74.18,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 1.7,
+      "to": 1.11,
+      "change": -0.59
+     },
+     "dii": {
+      "from": 13.01,
+      "to": 10.85,
+      "change": -2.16
+     },
+     "public": {
+      "from": 11.1,
+      "to": 13.86,
+      "change": 2.76
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "COALINDIA",
+    "name": "Coal India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.13,
+      "to": 61.13,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 10.37,
+      "to": 9.59,
+      "change": -0.78
+     },
+     "dii": {
+      "from": 22.21,
+      "to": 23.45,
+      "change": 1.24
+     },
+     "public": {
+      "from": 6.2,
+      "to": 5.73,
+      "change": -0.47
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 4,
+    "rose": 0,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 3,
+    "held": 1,
+    "medianChange": -0.45,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 4,
+    "rose": 1,
+    "fell": 2,
+    "held": 1,
+    "medianChange": -0.04,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 4,
+    "rose": 2,
+    "fell": 1,
+    "held": 1,
+    "medianChange": 0.2,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 4,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 62.8,
+    "to": 62.8,
+    "change": 0.0,
+    "companies": 4
+   },
+   "fii": {
+    "from": 9.73,
+    "to": 8.98,
+    "change": -0.75,
+    "companies": 4
+   },
+   "dii": {
+    "from": 20.99,
+    "to": 22.12,
+    "change": 1.12,
+    "companies": 4
+   },
+   "public": {
+    "from": 6.39,
+    "to": 6.01,
+    "change": -0.38,
+    "companies": 4
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Oil, Gas & Consumable Fuels": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -3063.0,
+      "equityHoldingsCr": 446158.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 2415.0,
+      "equityHoldingsCr": 475145.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 2036.0,
+      "equityHoldingsCr": 460952.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -970.0,
+      "equityHoldingsCr": 410364.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -3680.0,
+      "equityHoldingsCr": 429974.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -4469.0,
+      "equityHoldingsCr": 428324.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -7731.0,
+    "netCrSumText": "−7,731",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 2,
+    "soldIn": 4,
+    "holdingsCrLatest": 446158.0,
+    "holdingsChangeCr": 17834.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Oil, Gas & Consumable Fuels sector, of which Coal is a part; never quote them as Coal's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--coal",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "mcl",
+    "name": "Mahanadi Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group",
+     "ipo_candidate"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Sambalpur, Odisha, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26). Coal India's board has given in-principle approval to sell a 25% stake in it through an offer for sale, with a 10% fresh issue.",
+    "aliases": [
+     "MCL",
+     "Mahanadi Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "ncl",
+    "name": "Northern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Singrauli, Madhya Pradesh, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26).",
+    "aliases": [
+     "NCL",
+     "Northern Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "secl",
+    "name": "South Eastern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group",
+     "ipo_candidate"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Bilaspur, Chhattisgarh, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26). Coal India's board has given in-principle approval to sell a 25% stake in it through an offer for sale, with a 10% fresh issue.",
+    "aliases": [
+     "SECL",
+     "South Eastern Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "ccl",
+    "name": "Central Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Ranchi, Jharkhand, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26).",
+    "aliases": [
+     "CCL",
+     "Central Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "wcl",
+    "name": "Western Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Nagpur, Maharashtra, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26).",
+    "aliases": [
+     "WCL",
+     "Western Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "ecl",
+    "name": "Eastern Coalfields Limited",
+    "cin": null,
+    "basic_industry": "Coal",
+    "ownership": [
+     "government",
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Coal India Limited (100%)",
+    "what": "A coal-mining subsidiary of Coal India Limited based in Sanctoria, Dishergarh, West Bengal, one of the seven coal-producing subsidiaries that together mine all of the Coal India group's coal (Coal India annual report 2025-26).",
+    "aliases": [
+     "ECL",
+     "Eastern Coalfields"
+    ],
+    "site": null
+   },
+   {
+    "key": "sccl",
+    "name": "The Singareni Collieries Company Limited",
+    "cin": "U10102TG1920SGC000571",
+    "basic_industry": "Coal",
+    "ownership": [
+     "government"
+    ],
+    "parent": null,
+    "what": "A state-level public enterprise in Telangana, owned 51:49 by the Government of Telangana and the Government of India, that mines coal and sells most of it to power stations (Ministry of Coal annual report 2025-26).",
+    "aliases": [
+     "SCCL",
+     "Singareni Collieries",
+     "Singareni"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "mcl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 129.84,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "7 MCL 20.70 21.48 103.77 20.55 ▲ 4.53 129.84 133.69 ▼ 2.88",
+    "page": 1
+   },
+   {
+    "company": "mcl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 133.69,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "7 MCL 20.70 21.48 103.77 20.55 ▲ 4.53 129.84 133.69 ▼ 2.88",
+    "page": 1
+   },
+   {
+    "company": "mcl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 152.14,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "7 MCL 19.95 20.32 101.85 17.900 ▲ 13.52 152.14 139.17 ▲ 9.32",
+    "page": 4
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 81.06,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "4 NCL 11.46 11.62 101.40 11.91 ▼ 2.40 81.06 93.25 ▼ 13.08",
+    "page": 1
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 93.25,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "4 NCL 11.46 11.62 101.40 11.91 ▼ 2.40 81.06 93.25 ▼ 13.08",
+    "page": 1
+   },
+   {
+    "company": "ncl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 84.11,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "4 NCL 12.14 11.01 90.69 11.613 ▼ 5.19 84.11 91.00 ▼ 7.57",
+    "page": 4
+   },
+   {
+    "company": "secl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 106.25,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "6 SECL 16.72 15.08 90.20 15.78 ▼ 4.47 106.25 100.61 ▲ 5.60",
+    "page": 1
+   },
+   {
+    "company": "secl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 100.61,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "6 SECL 16.72 15.08 90.20 15.78 ▼ 4.47 106.25 100.61 ▲ 5.60",
+    "page": 1
+   },
+   {
+    "company": "secl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 120.63,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "6 SECL 15.78 15.19 96.26 15.736 ▼ 3.47 120.63 112.95 ▲ 6.80",
+    "page": 4
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 50.84,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "3 CCL 8.14 8.11 99.64 7.36 ▲ 10.20 50.84 42.65 ▲ 19.21",
+    "page": 1
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 42.65,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "3 CCL 8.14 8.11 99.64 7.36 ▲ 10.20 50.84 42.65 ▲ 19.21",
+    "page": 1
+   },
+   {
+    "company": "ccl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 58.42,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "3 CCL 8.41 7.79 92.63 6.673 ▲ 16.74 58.42 45.68 ▲ 27.88",
+    "page": 4
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 39.56,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "5 WCL 6.06 6.60 108.86 5.10 ▲ 29.41 39.56 33.53 ▲ 17.97",
+    "page": 1
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 33.53,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "5 WCL 6.06 6.60 108.86 5.10 ▲ 29.41 39.56 33.53 ▲ 17.97",
+    "page": 1
+   },
+   {
+    "company": "wcl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 47.95,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "5 WCL 6.59 6.38 96.81 5.086 ▲ 25.44 47.95 38.20 ▲ 25.54",
+    "page": 4
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 32.04,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "1 ECL 4.50 5.15 114.40 4.33 ▲ 19.00 32.04 28.27 ▲ 13.34",
+    "page": 1
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 28.27,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "1 ECL 4.50 5.15 114.40 4.33 ▲ 19.00 32.04 28.27 ▲ 13.34",
+    "page": 1
+   },
+   {
+    "company": "ecl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 37.5,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "1 ECL 5.39 5.28 97.96 3.547 ▲ 48.86 37.50 29.68 ▲ 26.35",
+    "page": 4
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_production",
+    "label": "Coal production, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 36.64,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "9 SCCL 5.62 5.48 97.46 5.34 ▲ 2.56 36.64 37.98 ▼ 3.51",
+    "page": 2
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_production_prev",
+    "label": "Coal production, Apr–Nov 2025 (FY26 same period) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 37.98,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "9 SCCL 5.62 5.48 97.46 5.34 ▲ 2.56 36.64 37.98 ▼ 3.51",
+    "page": 2
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_dispatch",
+    "label": "Coal dispatch, Apr–Nov 2026 (FY27 to date), provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 40.85,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "9 SCCL 5.89 5.48 92.96 5.13 ▲ 6.64 40.85 38.50 ▲ 6.11",
+    "page": 5
+   },
+   {
+    "company": "mcl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 20705,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "6 MCL 21827 21493 21184 21060 20705",
+    "page": 4
+   },
+   {
+    "company": "ncl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 12972,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "7 NCL 13753 13770 13466 13312 12972",
+    "page": 4
+   },
+   {
+    "company": "secl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 36674,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "5 SECL 41832 39528 37959 37528 36674",
+    "page": 4
+   },
+   {
+    "company": "ccl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 32467,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "3 CCL 34975 33990 33420 33096 32467",
+    "page": 4
+   },
+   {
+    "company": "wcl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 31468,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "4 WCL 34390 33352 32442 32267 31468",
+    "page": 4
+   },
+   {
+    "company": "ecl",
+    "measure": "employees",
+    "label": "Manpower as on 1 Jan 2026 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 45264,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "1 ECL 51074 48711 47678 46996 45264",
+    "page": 4
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_production_cy",
+    "label": "Coal production, Jan–Dec 2025, provisional (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 65.97,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "SCCL 72.79 65.97 90.63% 67.12 -1.71%",
+    "page": 20
+   },
+   {
+    "company": "sccl",
+    "measure": "coal_supply_power_cy",
+    "label": "Coal supplied to power stations, Jan–Dec 2025 (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 58.76,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "POWER 58.90 58.76 -0.23",
+    "page": 20
+   },
+   {
+    "company": "ccl",
+    "measure": "coking_coal_production",
+    "label": "Coking coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 10.818,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "3 CCL 2.08 1.84 88.73 1.72 ▲ 7.07 10.818 10.657 ▲ 1.50",
+    "page": 3
+   },
+   {
+    "company": "sccl",
+    "measure": "output_per_manshift",
+    "label": "Overall output per man-shift, tonnes, Apr–Nov 2025, provisional (Ministry of Coal annual report 2025-26) (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 6.98,
+    "unit": "tonnes per man-shift",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "2025-26 Till Nov-2025 0.84 15.69 6.98",
+    "page": 20
+   },
+   {
+    "company": "sccl",
+    "measure": "output_per_manshift_opencast",
+    "label": "Opencast output per man-shift, tonnes, Apr–Nov 2025, provisional (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 15.69,
+    "unit": "tonnes per man-shift",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "2025-26 Till Nov-2025 0.84 15.69 6.98",
+    "page": 20
+   },
+   {
+    "company": "sccl",
+    "measure": "output_per_manshift_prev",
+    "label": "Overall output per man-shift, tonnes, FY25 (read 22 Dec 2026 04:04 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5.79,
+    "unit": "tonnes per man-shift",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "2024-25 0.98 14.88 5.79",
+    "page": 20
+   }
+  ],
+  "totals": [
+   {
+    "measure": "coal_production_all_india",
+    "label": "All-India coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 637.57,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Grand Total 76.38 97.42 92.71 ▲ 5.08 637.57 619.71 ▲ 2.88",
+    "page": 2
+   },
+   {
+    "measure": "coal_production_all_india_prev",
+    "label": "All-India coal production, Apr–Nov 2025 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 619.71,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Grand Total 76.38 97.42 92.71 ▲ 5.08 637.57 619.71 ▲ 2.88",
+    "page": 2
+   },
+   {
+    "measure": "coal_production_all_india_month",
+    "label": "All-India coal production, Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 97.42,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Grand Total 76.38 97.42 92.71 ▲ 5.08 637.57 619.71 ▲ 2.88",
+    "page": 2
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "coal_production_cil",
+    "label": "Coal India group coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 459.41,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "CIL 70.76 71.17 100.58 67.99 ▲ 4.67 459.41 453.51 ▲ 1.30",
+    "page": 2
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "coal_production_cil_month",
+    "label": "Coal India group coal production, Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 71.17,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "CIL 70.76 71.17 100.58 67.99 ▲ 4.67 459.41 453.51 ▲ 1.30",
+    "page": 2
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "coal_production_bccl",
+    "label": "Bharat Coking Coal coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 19.74,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "2 BCCL 3.17 3.10 97.89 2.95 ▲ 5.18 19.74 21.37 ▼ 7.61",
+    "page": 1
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "coal_production_bccl_prev",
+    "label": "Bharat Coking Coal coal production, Apr–Nov 2025 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 21.37,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "2 BCCL 3.17 3.10 97.89 2.95 ▲ 5.18 19.74 21.37 ▼ 7.61",
+    "page": 1
+   },
+   {
+    "measure": "coal_production_captive",
+    "label": "Captive, commercial and other mines' coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 141.52,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "10 Captives/Comm./Others 20.77 19.38 ▲ 7.19 141.52 128.22 ▲ 10.37",
+    "page": 2
+   },
+   {
+    "measure": "coal_production_captive_growth",
+    "label": "Growth of captive, commercial and other mines' coal production, Apr–Nov 2026 on Apr–Nov 2025 (%) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 10.37,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "10 Captives/Comm./Others 20.77 19.38 ▲ 7.19 141.52 128.22 ▲ 10.37",
+    "page": 2
+   },
+   {
+    "measure": "coking_coal_production_all_india",
+    "label": "All-India coking coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 38.11,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Total 5.62 6.00 5.16 ▲ 16.11 38.11 35.75 ▲ 6.58",
+    "page": 3
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "coking_coal_production_bccl",
+    "label": "Bharat Coking Coal coking coal production, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 19.132,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "2 BCCL 3.06 3.07 100.49 2.78 ▲ 10.66 19.132 20.388 ▼ 6.16",
+    "page": 3
+   },
+   {
+    "measure": "coal_dispatch_all_india",
+    "label": "All-India coal dispatch, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 714.08,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Grand Total 77.76 95.04 86.11 ▲ 10.38 714.08 653.27 ▲ 9.31",
+    "page": 5
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "coal_dispatch_cil",
+    "label": "Coal India group coal dispatch, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 523.9,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "CIL 71.87 69.15 96.22 63.53 ▲ 8.86 523.90 479.80 ▲ 9.19",
+    "page": 4
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "coal_dispatch_bccl",
+    "label": "Bharat Coking Coal coal dispatch, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 23.09,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "2 BCCL 3.60 3.18 88.33 2.950 ▲ 7.81 23.09 23.01 ▲ 0.36",
+    "page": 4
+   },
+   {
+    "measure": "coal_dispatch_power",
+    "label": "All-India coal dispatch to power, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 569.79,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Dispatch to Power 75.91 69.20 ▲ 9.70 569.79 529.87 ▲ 7.53",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_nrs",
+    "label": "All-India coal dispatch to the non-regulated sector, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 144.29,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Dispatch to NRS 19.13 16.91 ▲ 13.12 144.29 123.40 ▲ 16.93",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_nrs_growth",
+    "label": "Growth of coal dispatch to the non-regulated sector, Apr–Nov 2026 (%) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 16.93,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Dispatch to NRS 19.13 16.91 ▲ 13.12 144.29 123.40 ▲ 16.93",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_cpp",
+    "label": "All-India coal dispatch to captive power plants, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 38.56,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "CPP 6.43 6.50 ▼ 1.08 38.56 47.49 ▼ 18.81",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_steel",
+    "label": "All-India coal dispatch to steel, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 11.84,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Steel 1.22 1.30 ▼ 6.53 11.84 9.94 ▲ 19.11",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_cement",
+    "label": "All-India coal dispatch to cement, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6.82,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Cement 1.04 0.77 ▲ 35.04 6.82 6.01 ▲ 13.54",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_sponge",
+    "label": "All-India coal dispatch to sponge iron, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 8.43,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Sponge Iron 0.82 0.73 ▲ 11.76 8.43 5.70 ▲ 47.94",
+    "page": 6
+   },
+   {
+    "measure": "coal_dispatch_others",
+    "label": "All-India coal dispatch to other users, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 78.63,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Others 9.63 7.61 ▲ 26.51 78.63 54.25 ▲ 44.94",
+    "page": 6
+   },
+   {
+    "measure": "power_generation_coal_share",
+    "label": "Coal's share of power generation, Nov 2026 (%) (Ministry of Coal from POSOCO) (read 22 Dec 2026 04:00 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 72.06,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Coal 107518 72.06 96548 121043 ▲ 11.36 ▼ 11.17",
+    "page": 9
+   },
+   {
+    "measure": "power_generation_res_share",
+    "label": "Wind, solar, biomass and other renewables' share of power generation, Nov 2026 (%) (read 22 Dec 2026 04:00 IST)",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 16.14,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "RES (Wind, Solar, Biomass & Others) 24078 16.14 18636 26612 ▲ 29.20 ▼ 9.52",
+    "page": 9
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "levies_paid_cil",
+    "label": "Levies paid by Coal India to the Centre and states, Apr–Nov 2026, cash basis (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 30358.72,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Total 4,914.32 3,048.36 30,358.72 37,507.47 ▼ 19.06",
+    "page": 21,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "levies_paid_cil_prev",
+    "label": "Levies paid by Coal India, Apr–Nov 2025, cash basis (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 37507.47,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Total 4,914.32 3,048.36 30,358.72 37,507.47 ▼ 19.06",
+    "page": 21,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "royalty_paid_cil",
+    "label": "Royalty paid by Coal India, Apr–Nov 2026 (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 10953.72,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "Royalty 1,680.35 1,469.86 10,953.72 9,652.23 ▲ 13.48",
+    "page": 21,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "gst_comp_cess_cil_prev",
+    "label": "GST compensation cess paid by Coal India, Apr–Nov 2025 (none shown for Apr–Nov 2026) (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 16344.15,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "GST Compensation Cess - - - 16,344.15",
+    "page": 21,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "employees_cil_group",
+    "label": "Coal India group manpower as on 1 Jan 2026 (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 214333,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "TOTAL 239210 228861 222692 220272 214333",
+    "page": 4
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "employees_cil_group_2023",
+    "label": "Coal India group manpower as on 1 Apr 2023 (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Apr 2023",
+    "period_end": "2023-04-01",
+    "value": 239210,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "TOTAL 239210 228861 222692 220272 214333",
+    "page": 4
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "employees_bccl",
+    "label": "Bharat Coking Coal manpower as on 1 Jan 2026 (read 22 Dec 2026 04:04 IST)",
+    "period": "1 Jan 2026",
+    "period_end": "2026-01-01",
+    "value": 30962,
+    "unit": "employees",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap8AnnualReport2026en.pdf",
+    "quote": "2 BCCL 37037 33920 32599 32124 30962",
+    "page": 4
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "eauction_qty",
+    "label": "Coal allocated in Coal India's single-window e-auctions, Apr–Dec 2025 (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 66.25,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Total Qty. allocated (in Mill Tonnes) 66.25",
+    "page": 5
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "eauction_notified_value",
+    "label": "Notified value of the coal sold in e-auctions, Apr–Dec 2025 (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 11707.59,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Total Notified Value (in Crore Rs.) 11707.59",
+    "page": 5,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "eauction_booking_value",
+    "label": "Booking value of the coal sold in e-auctions, Apr–Dec 2025 (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 16098.99,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Total Booking Value (in Crore Rs.) 16098.99",
+    "page": 5,
+    "unit": "rupees crore"
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "eauction_premium",
+    "label": "E-auction premium over notified value, Apr–Dec 2025 (%) (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 38,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Increase over Notified Value (in %) 38%",
+    "page": 5
+   },
+   {
+    "measure": "nrs_linkage_booked",
+    "label": "Coal linkages booked in eight tranches of the non-regulated sector linkage auction (million tonnes a year) (read 22 Dec 2026 04:04 IST)",
+    "period": "to Jan 2026",
+    "period_end": "2026-01-31",
+    "value": 191.3,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Total 22.14 14.76 8.28 35.35 50.66 26.66 19.79 13.66 191.30",
+    "page": 6
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "rail_share",
+    "label": "Railways' share of Coal India's coal movement, Jan–Dec 2025 (%) (read 22 Dec 2026 04:04 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 55,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Railways 55%",
+    "page": 5
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "road_share",
+    "label": "Road's share of Coal India's coal movement, Jan–Dec 2025 (%) (read 22 Dec 2026 04:04 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 30,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf",
+    "quote": "Road 30%",
+    "page": 5
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "ongoing_projects",
+    "label": "Coal India's ongoing coal projects costing ₹20 Cr or more, as on 30 Nov 2025 (read 22 Dec 2026 04:04 IST)",
+    "period": "30 Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 123,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf",
+    "quote": "As on 30-11-2025, there are 123 ongoing coal projects (costing Rs. 20 Crs. and above) with total sanctioned capacity of 1047.27 Mty and with total sanctioned capital of Rs. 173468 Crores.",
+    "page": 4
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "ongoing_projects_capacity",
+    "label": "Sanctioned capacity of those projects (million tonnes a year) (read 22 Dec 2026 04:04 IST)",
+    "period": "30 Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 1047.27,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf",
+    "quote": "As on 30-11-2025, there are 123 ongoing coal projects (costing Rs. 20 Crs. and above) with total sanctioned capacity of 1047.27 Mty and with total sanctioned capital of Rs. 173468 Crores.",
+    "page": 4
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "ongoing_projects_capital",
+    "label": "Sanctioned capital of those projects (read 22 Dec 2026 04:04 IST)",
+    "period": "30 Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 173468,
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf",
+    "quote": "As on 30-11-2025, there are 123 ongoing coal projects (costing Rs. 20 Crs. and above) with total sanctioned capacity of 1047.27 Mty and with total sanctioned capital of Rs. 173468 Crores.",
+    "page": 4,
+    "unit": "rupees crore"
+   },
+   {
+    "measure": "captive_commercial_production_fy26",
+    "label": "Coal production from allocated captive and commercial blocks, Apr–Dec 2025 (read 22 Dec 2026 04:04 IST)",
+    "period": "Apr–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 143.86,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap6AnnualReport2026en.pdf",
+    "quote": "Total coal production from allocated captive and commercial blocks in FY 2025-26 (till 31st December, 2025) is 143.86 MT",
+    "page": 3
+   },
+   {
+    "measure": "mines_producing_cmsp",
+    "label": "Coal mines allocated under the CMSP Act that have started producing, Feb 2026 (read 22 Dec 2026 04:04 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-28",
+    "value": 60,
+    "unit": "mines",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap6AnnualReport2026en.pdf",
+    "quote": "Out of the 139 CMSP coal mines, 69 mines have got mine opening permission and 60 mines have started producing coal.",
+    "page": 3
+   },
+   {
+    "measure": "commercial_blocks_auctioned",
+    "label": "Coal blocks auctioned for commercial mining so far, Feb 2026 (read 22 Dec 2026 04:04 IST)",
+    "period": "Feb 2026",
+    "period_end": "2026-02-28",
+    "value": 136,
+    "unit": "blocks",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap6AnnualReport2026en.pdf",
+    "quote": "So far, 136 coal blocks have been auctioned",
+    "page": 5
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "ipo_offer_size",
+    "label": "Bharat Coking Coal IPO: offer for sale by Coal India, ₹ million (prospectus of 13 Jan 2026) (read 22 Dec 2026 04:02 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-13",
+    "value": 10687.82,
+    "unit": "rupees million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "OF ₹ 23 PER EQUITY SHARE INCLUDING A PREMIUM OF ₹ 13 PER EQUITY SHARE (THE “OFFER PRICE”) THROUGH AN OFFER FOR SALE (THE “OFFER”) OF 465,700,000^ EQUITY SHARES AGGREGATING TO ₹ 10,687.82 MILLION BY COAL INDIA LIMITED",
+    "page": 2
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "ipo_offer_price",
+    "label": "Bharat Coking Coal IPO offer price, ₹ a share (prospectus of 13 Jan 2026) (read 22 Dec 2026 04:02 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-13",
+    "value": 23,
+    "unit": "rupees a share",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "OF ₹ 23 PER EQUITY SHARE INCLUDING A PREMIUM OF ₹ 13 PER EQUITY SHARE (THE “OFFER PRICE”) THROUGH AN OFFER FOR SALE (THE “OFFER”) OF 465,700,000^ EQUITY SHARES AGGREGATING TO ₹ 10,687.82 MILLION BY COAL INDIA LIMITED",
+    "page": 2
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "mines_bccl",
+    "label": "Bharat Coking Coal operational mines as of 30 Sep 2025 (prospectus) (read 22 Dec 2026 04:02 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 34,
+    "unit": "mines",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "As of September 30, 2025, we operate a network of 34 operational mines, including 4 underground mines, 26 opencast mines, and 4 mixed mines.",
+    "page": 39
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "leasehold_area_bccl",
+    "label": "Bharat Coking Coal leasehold area, square kilometres (prospectus) (read 22 Dec 2026 04:02 IST)",
+    "period": "Jan 2026",
+    "period_end": "2026-01-13",
+    "value": 288.31,
+    "unit": "square kilometres",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "We operate across a total leasehold area of 288.31 square kilometers, covering 252.88 square kilometers of the Jharia coalfield and covering 35.43 square kilometers of the Raniganj coalfield.",
+    "page": 220
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "opencast_share_bccl",
+    "label": "Share of Bharat Coking Coal's production from opencast mines, Apr–Sep 2025 (%) (prospectus) (read 22 Dec 2026 04:02 IST)",
+    "period": "Apr–Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 97.87,
+    "unit": "per cent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "Open cast mines 15.41 97.87% 18.54 97.08%",
+    "page": 220
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "coal_production_bccl_fy25",
+    "label": "Bharat Coking Coal coal production, FY25 (prospectus) (read 22 Dec 2026 04:02 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 40.5,
+    "unit": "million tonnes",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768366130323.pdf",
+    "quote": "with our coal production increasing from 30.51 million tonnes in Fiscal 2022 to 40.50 million tonnes in Fiscal 2025",
+    "page": 28
+   },
+   {
+    "symbol": "CMLL",
+    "measure": "fleet_cmll",
+    "label": "Caliber Mining & Logistics fleet of vehicles, plant and machinery, 30 Apr 2026 (prospectus) (read 22 Dec 2026 04:03 IST)",
+    "period": "30 Apr 2026",
+    "period_end": "2026-04-30",
+    "value": 1911,
+    "unit": "vehicles and machines",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf",
+    "quote": "We have a fleet of 1,911 vehicles, plant and machinery (including 100 that are leased vehicles, plant and machinery) as of April 30, 2026",
+    "page": 302
+   },
+   {
+    "symbol": "CMLL",
+    "measure": "mining_services_share_cmll",
+    "label": "Coal mining services' share of Caliber's revenue from operations, FY26 (%) (prospectus) (read 22 Dec 2026 04:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 86.08,
+    "unit": "per cent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf",
+    "quote": "Coal mining services 144,417.52 86.08% 1,15,219.73 80.55% 66,179.74 69.44%",
+    "page": 303
+   },
+   {
+    "symbol": "CMLL",
+    "measure": "logistics_share_cmll",
+    "label": "Logistics' share of Caliber's revenue from operations, FY26 (%) (prospectus) (read 22 Dec 2026 04:03 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 12.44,
+    "unit": "per cent",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf",
+    "quote": "Logistics 20,867.09 12.44% 23,444.06 16.39% 26,559.66 27.87%",
+    "page": 33
+   },
+   {
+    "symbol": "CMLL",
+    "measure": "order_book_cmll",
+    "label": "Caliber's order book as of 15 May 2026, ₹ lakh (prospectus) (read 22 Dec 2026 04:03 IST)",
+    "period": "15 May 2026",
+    "period_end": "2026-05-15",
+    "value": 955089.08,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf",
+    "quote": "Our order book increased from ₹5,66,829.69 lakhs as at March 31, 2026 to ₹9,55,089.08 lakhs as of May 15, 2026.",
+    "page": 302
+   },
+   {
+    "symbol": "CMLL",
+    "measure": "employees_cmll",
+    "label": "Caliber's workforce as of 30 Apr 2026 (prospectus) (read 22 Dec 2026 04:03 IST)",
+    "period": "30 Apr 2026",
+    "period_end": "2026-04-30",
+    "value": 5521,
+    "unit": "employees",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784698849378.pdf",
+    "quote": "As of April 30, 2026, our workforce comprised 5,521 employees including four employees on retainer.",
+    "page": 302
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "fatalities_cil",
+    "label": "Fatalities in Coal India's mines, Jan–Nov 2025 (calendar year, subject to DGMS reconciliation) (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 32,
+    "unit": "fatalities",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "2 Number of fatalities 32 25",
+    "page": 21
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "fatalities_cil_prev",
+    "label": "Fatalities in Coal India's mines, 2024 (read 22 Dec 2026 04:15 IST)",
+    "period": "2024",
+    "period_end": "2024-12-31",
+    "value": 25,
+    "unit": "fatalities",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "2 Number of fatalities 32 25",
+    "page": 21
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "fatal_accidents_cil",
+    "label": "Fatal accidents in Coal India's mines, Jan–Nov 2025 (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 25,
+    "unit": "accidents",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "1 Number of fatal accidents 25 22",
+    "page": 21
+   },
+   {
+    "symbol": "COALINDIA",
+    "measure": "fatality_rate_cil",
+    "label": "Coal India fatality rate per million tonnes of coal, Jan–Nov 2025 (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 0.05,
+    "unit": "per million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "CIL 25 32 26 29 0.05 0.19 0.04 0.17",
+    "page": 21
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "fatalities_bccl",
+    "label": "Fatalities in Bharat Coking Coal's mines, Jan–Nov 2025 (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 9,
+    "unit": "fatalities",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "BCCL 4 9 0 0 0.27 0.51 0.00 0.00",
+    "page": 21
+   },
+   {
+    "symbol": "BHARATCOAL",
+    "measure": "fatality_rate_bccl",
+    "label": "Bharat Coking Coal fatality rate per million tonnes, Jan–Nov 2025 (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Nov 2025",
+    "period_end": "2025-11-30",
+    "value": 0.27,
+    "unit": "per million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap14AnnualReport2026en.pdf",
+    "quote": "BCCL 4 9 0 0 0.27 0.51 0.00 0.00",
+    "page": 21
+   },
+   {
+    "measure": "mine_water_community",
+    "label": "Mine water offered for community use by coal and lignite PSUs, 2025 to December, lakh kilolitres (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 4759,
+    "unit": "lakh kilolitres",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap7AnnualReport2026en.pdf",
+    "quote": "During the year 2025 (till December), Coal/Lignite PSUs have offered about 4,759 LKL mine water for community use.",
+    "page": 16
+   },
+   {
+    "measure": "saplings_planted",
+    "label": "Saplings planted by coal and lignite PSUs, 2025 to December, lakh (read 22 Dec 2026 04:15 IST)",
+    "period": "Jan–Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 60.87,
+    "unit": "lakh saplings",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap7AnnualReport2026en.pdf",
+    "quote": "During the year 2025 (till December), Coal/Lignite PSUs have planted 60.87 lakh saplings covering an area of about 3172 Ha.",
+    "page": 12
+   },
+   {
+    "measure": "commercial_mining_rebate",
+    "label": "Rebate on the final offer for coal produced before the scheduled date under commercial mining (%) (read 22 Dec 2026 04:04 IST)",
+    "period": "2020 scheme",
+    "period_end": "2026-02-28",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf",
+    "quote": "Under commercial mining scheme, rebate of 50% on final offer has been allowed for the quantity of coal that is produced earlier than scheduled date of production.",
+    "page": 5
+   },
+   {
+    "measure": "coal_dispatch_captive",
+    "label": "Captive, commercial and other mines' coal dispatch, Apr–Nov 2026, provisional (read 22 Dec 2026 04:00 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 149.33,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf",
+    "quote": "10 Captives/Comm./Others 20.41 17.45 ▲ 17.00 149.33 134.98 ▲ 10.63",
+    "page": 5
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 242425,
+  "total_value_text": "2,42,425",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "total_value_cr_with_overlap": 255576,
+  "total_value_text_with_overlap": "2,55,576",
+  "overlap": [
+   {
+    "leave_out": "BHARATCOAL",
+    "inside": "COALINDIA",
+    "why": "Bharat Coking Coal is a subsidiary of Coal India: Coal India's consolidated results and its market value include Bharat Coking Coal's.",
+    "source": "Ministry of Coal, coal statistics (coal.gov.in): Bharat Coking Coal listed under Coal India; found by A3 batch 1 (task #778)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 23.0,
+  "median_pb": 2.3,
+  "median_roe": 14.2,
+  "median_roce": 11.4,
+  "median_operating_margin": 13.2,
+  "median_sales_cagr": 23.0,
+  "median_profit_cagr": 23.8,
+  "median_return_1y": 0.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 113.1,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
+  "fell_1y": 0,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    30186.7,
+    34924.2,
+    46490.0,
+    46254.8,
+    44178.7
+   ],
+   "net_profit": [
+    4354.3,
+    7157.4,
+    10839.2,
+    8852.1,
+    6516.1
+   ],
+   "revenue_text": [
+    "30,187",
+    "34,924",
+    "46,490",
+    "46,255",
+    "44,179"
+   ],
+   "net_profit_text": [
+    "4,354",
+    "7,157",
+    "10,839",
+    "8,852",
+    "6,516"
+   ],
+   "revenue_yoy_pct": 46.4,
+   "revenue_qoq_pct": -4.5,
+   "net_profit_yoy_pct": 49.6,
+   "net_profit_qoq_pct": -26.4,
+   "op_margin_pct": [
+    22.2,
+    26.7,
+    27.3,
+    26.1,
+    19.2
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "COALINDIA",
+   "isin": "INE522F01014",
+   "name": "Coal India Ltd",
+   "market_cap": 238805.72,
+   "pe": 7.16,
+   "pb": 1.87,
+   "roe": 26.17,
+   "roce": 19.72,
+   "dividend_yield": 6.84,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 13.34,
+   "profit_cagr": 19.61,
+   "operating_margin": 24.41,
+   "return_1y": 0.49,
+   "ret_3m": -6.56,
+   "ret_6m": -14.14,
+   "pct_from_high": 21.06,
+   "sector": "Coal",
+   "market_cap_text": "2,38,806",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": 33364.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.16,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 98.5
+  },
+  {
+   "symbol": "BHARATCOAL",
+   "isin": "INE05XR01022",
+   "name": "Bharat Coking Coal Ltd",
+   "market_cap": 13151.37,
+   "pe": 220.62,
+   "pb": 2.29,
+   "roe": 2.22,
+   "roce": 3.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 2.06,
+   "return_1y": null,
+   "ret_3m": -12.3,
+   "ret_6m": -32.62,
+   "pct_from_high": 37.54,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "13,151",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": 60.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 219.01,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "CMLL",
+   "isin": "INE11XY01018",
+   "name": "Caliber Mining & Logistics Ltd",
+   "market_cap": 3615.29,
+   "pe": 23.01,
+   "pb": 5.58,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 32.61,
+   "profit_cagr": 28.01,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 20.47,
+   "ret_6m": null,
+   "pct_from_high": 15.55,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "3,615",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "513579",
+   "isin": "INE617C01027",
+   "name": "Foundry Fuel Products Ltd",
+   "market_cap": 3.99,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": -1.03,
+   "operating_margin": 68.29,
+   "return_1y": -28.65,
+   "ret_3m": -13.09,
+   "ret_6m": 7.1,
+   "pct_from_high": 28.55,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "4",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Consumable Fuels",
+   "nse_industry": "Consumable Fuels",
+   "basic_industry": "Coal",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "COALINDIA",
+   "name": "Coal India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    30186.7,
+    34924.2,
+    46490.0,
+    46254.8,
+    44178.7
+   ],
+   "operating_profit": [
+    6716.1,
+    9331.3,
+    12673.2,
+    12068.5,
+    8498.6
+   ],
+   "net_profit": [
+    4354.3,
+    7157.4,
+    10839.2,
+    8852.1,
+    6516.1
+   ],
+   "other_income": [
+    2140.5,
+    2391.6,
+    5127.7,
+    2040.5,
+    2654.0
+   ],
+   "total_income": [
+    32327.2,
+    37315.8,
+    51617.8,
+    48295.3,
+    46832.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.4,
+   "revenue_qoq_pct": -4.5,
+   "net_profit_yoy_pct": 49.6,
+   "op_margin_pct": [
+    22.2,
+    26.7,
+    27.3,
+    26.1,
+    19.2
+   ],
+   "revenue_text": [
+    "30,187",
+    "34,924",
+    "46,490",
+    "46,255",
+    "44,179"
+   ],
+   "net_profit_text": [
+    "4,354",
+    "7,157",
+    "10,839",
+    "8,852",
+    "6,516"
+   ],
+   "other_income_text": [
+    "2,140",
+    "2,392",
+    "5,128",
+    "2,040",
+    "2,654"
+   ],
+   "total_income_text": [
+    "32,327",
+    "37,316",
+    "51,618",
+    "48,295",
+    "46,833"
+   ],
+   "total_income_yoy_pct": 44.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    109714,
+    138252,
+    142324,
+    143369,
+    168400
+   ],
+   "net_profit_yearly": [
+    17358,
+    28165,
+    37402,
+    35358,
+    31094
+   ],
+   "operating_profit_yearly": [
+    24691,
+    36818,
+    47971,
+    47063,
+    41242
+   ],
+   "op_margin_yearly_pct": [
+    22.5,
+    26.6,
+    33.7,
+    32.8,
+    24.5
+   ],
+   "revenue_cagr_4y_pct": 11.3,
+   "ttm_net_profit": 33364.83,
+   "pe_ttm": 7.16
+  },
+  {
+   "symbol": "BHARATCOAL",
+   "name": "Bharat Coking Coal Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2782.8,
+    3282.9,
+    3587.3,
+    4412.6
+   ],
+   "operating_profit": [
+    33.7,
+    -335.3,
+    -64.5,
+    200.3
+   ],
+   "net_profit": [
+    -22.9,
+    27.3,
+    -68.1,
+    123.7
+   ],
+   "other_income": [
+    70.4,
+    556.5,
+    136.0,
+    158.6
+   ],
+   "total_income": [
+    2853.2,
+    3839.5,
+    3723.2,
+    4571.1
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13645
+   ],
+   "net_profit_yearly": [
+    128
+   ],
+   "operating_profit_yearly": [
+    -494
+   ],
+   "op_margin_yearly_pct": [
+    -3.6
+   ],
+   "ttm_net_profit": 60.05,
+   "pe_ttm": 219.01
+  },
+  {
+   "symbol": "CMLL",
+   "name": "Caliber Mining & Logistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    657.0,
+    519.5
+   ],
+   "operating_profit": [
+    110.4,
+    73.2
+   ],
+   "net_profit": [
+    29.8,
+    -7.5
+   ],
+   "other_income": [
+    1.9,
+    2.7
+   ],
+   "total_income": [
+    659.0,
+    522.1
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    958,
+    1436,
+    1685
+   ],
+   "net_profit_yearly": [
+    96,
+    132,
+    157
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "513579",
+   "name": "Foundry Fuel Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [],
+   "operating_profit": [
+    null,
+    null,
+    -0.0,
+    null,
+    null
+   ],
+   "net_profit": [
+    null,
+    null,
+    -0.1,
+    null,
+    null
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "blanked": [
+    {
+     "table": "quarterly pl",
+     "period": "Sep 2024",
+     "sameAs": "Jun 2024",
+     "reason": "Same figures as Jun 2024; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Dec 2024",
+     "sameAs": "Dec 2023",
+     "reason": "Same figures as Dec 2023; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Jun 2025",
+     "sameAs": "Jun 2024",
+     "reason": "Same figures as Jun 2024; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Sep 2025",
+     "sameAs": "Dec 2023",
+     "reason": "Same figures as Dec 2023; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Dec 2025",
+     "sameAs": "Jun 2024",
+     "reason": "Same figures as Jun 2024; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Jun 2026",
+     "sameAs": "Dec 2023",
+     "reason": "Same figures as Dec 2023; being checked"
+    },
+    {
+     "table": "quarterly pl",
+     "period": "Sep 2026",
+     "sameAs": "Dec 2023",
+     "reason": "Same figures as Dec 2023; being checked"
+    }
+   ]
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Coal India, the largest of 4 listed coal miners, grew revenue 20.9% and profit 53% in Jul–Sep 2026; India's coal output rose 4.2% in November.",
+     "text": "Listed companies 4 In the exchanges' classification Largest Coal India About three-quarters of India's output Coal India revenue ₹44,179 Cr Jul–Sep 2026, +20.9% India's output 96.59 Mt Nov 2026, +4.2%"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Coal India's profit rose 53% in Jul–Sep 2026 against a rain-hit quarter a year earlier; November output rose 4.2%.",
+     "text": "2 Dec India mined 96.59 Mt of coal in November (+4.2%); offtake i rose 9.3% to 94.10 Mt; Coal India produced 71.2 Mt (+4.7%). Ministry of Coal 29 Oct Coal India : revenue ₹44,179 Cr (+20.9%); profit to shareholders ₹6,516 Cr (+53%); second interim dividend ₹10.25 a share."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that mine coal and sell it, mostly to power plants, under government ownership.",
+     "text": "Coal India and its subsidiaries mine most of India's coal and sell most of it to power plants under long supply agreements; the rest goes through e-auctions to steel, cement and other users. Bharat Coking Coal and Mahanadi Coalfields are Coal India subsidiaries that have listed separately. The full analysis of this group sits on the Consumable Fuels page."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 4 coal miners, led by Coal India; FinLit's figures for Coal India are for Apr–Jun 2026, so its Jul–Sep 2026 results are shown as reported.",
+     "text": "Listed coal miners, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Coal India ₹44,179 Cr, +20.9% ₹6,516 Cr, +53% India's largest coal miner 29 Oct Source: Coal India results, 29 Oct 2026, on NSE . Its listed subsidiaries have no Jul–Sep 2026 figures in FinLit. Bharat Coking Coal and Mahanadi Coalfields are Coal India subsidiaries; their results are included in Coal India's consolidated figures."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's coal output rose 4.2% in November and 2.7% in Apr–Nov 2026; offtake grew faster, at 9.2% for Apr–Nov.",
+     "text": "Measure Latest Period What it tells you Coal production 96.59 Mt (+4.2%) Nov 2026 Supply Coal offtake 94.10 Mt (+9.3%) Nov 2026 Demand Production, Apr–Nov 636.47 Mt (+2.7%) FY27 to date Year so far Offtake, Apr–Nov 713.25 Mt (+9.2%) FY27 to date Year so far Source: Ministry of Coal , 2 Dec 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Coal miners earn on tonnes sold at notified prices under supply agreements, plus higher prices in e-auctions.",
+     "text": "Supply agreements. Most coal goes to power plants at notified prices. E-auctions. Coal sold at market prices, usually higher. Volumes. Production and offtake decide revenue. Costs. Wages and contractors are the largest."
+    },
+    {
+     "key": "read",
+     "title": "How to read a coal miner",
+     "lead": "Coal miners are best judged on volumes, the share sold in e-auctions, costs per tonne and dividends.",
+     "text": "Check What it tells you Production and offtake Volumes E-auction share and premium Pricing Cost per tonne Margins Dividends Cash returned Coal stocks at plants Demand ahead"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can offtake keep running ahead of output? Offtake rose 9.3% in November against output up 4.2%.",
+     "text": "Supporting Pressuring Profit +53% on a weak base Output growth only 2.7% for Apr–Nov Offtake +9.2% for Apr–Nov Captive mines growing faster Dividend ₹10.25 a share Wage costs What would answer it: monthly output and offtake from the Ministry of Coal."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The Ministry of Coal sets output targets, auctions blocks and oversees Coal India.",
+     "text": "Rule What it does Source Coal Output, auctions and pricing policy. Ministry of Coal Output Core industries data. Office of the Economic Adviser (AIR) Power Power plant coal stocks. CEA Tax GST on coal. GST rates (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak power demand, rising wage costs and captive mines taking share would show first.",
+     "text": "Risk The number that would show it early Power demand Offtake Wage costs Margins Captive mines Market share Monsoon Output"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: December coal data on 1–2 Jan 2027; Oct–Dec results by 14 Feb 2027.",
+     "text": "1–2 Jan 2027 Coal output for December · Ministry of Coal Volumes. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Coal India do in Jul–Sep 2026? Revenue +20.9% to ₹44,179 Cr; profit to shareholders +53% to ₹6,516 Cr. How much coal did India mine in November 2026? 96.59 Mt, up 4.2%; offtake rose 9.3%. Where is the full analysis? On the Consumable Fuels page."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Coal , coal output for November 2026 Coal India results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

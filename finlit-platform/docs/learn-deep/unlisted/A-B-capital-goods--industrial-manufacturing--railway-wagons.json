@@ -1,0 +1,8 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-manufacturing--railway-wagons",
+ "checked_on": "2026-12-23",
+ "note": "Not searched in this pass: the report was written by hand on 23 Dec 2026 from FinLit's stored data and the team's pack. The other wagon builders in this space (the railway's own production units and the public sector engineering companies that build wagons) have no figures here until a source FinLit may use (an annual report, a rating rationale, an offer document, a regulator's table) is checked; the report refers to them only in general terms and quotes no figure of theirs. Texmaco Rail & Engineering is listed but classified in industrial products (checked live on /api/taxonomy/companies on 23 Dec 2026), so it is named as outside the group and its figures stay out of the group's sums.",
+ "companies": [],
+ "figures": [],
+ "totals": []
+}

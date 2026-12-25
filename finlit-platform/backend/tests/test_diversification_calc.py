@@ -229,3 +229,24 @@ def test_pair_matrix_is_sent_for_short_lists_only(full):
     m = full["matrix"]
     v = np.array(m["values"])
     assert m["symbols"] == SAMPLE and v.shape == (15, 15) and np.allclose(v, v.T) and np.allclose(np.diag(v), 1.0)
+
+
+def test_a_stock_with_the_same_price_every_week_is_excluded_as_flat_and_stays_in_spread():
+    """24 Dec 2026: zero variance gives a NaN correlation, which crashed the card ("cannot convert float NaN to integer"). Now it is excluded with
+    reason "flat", like a short history, and the score is the one of the other stocks."""
+    t = PRICES["TCS"]["t"]
+    prices = {**PRICES, "STILL": {"t": t, "c": [100.0] * len(t)}}
+    sectors_ = {**ref.SAMPLE_SECTORS, "STILL": "Healthcare"}
+    out = calc.weekly_view(prices, SAMPLE + ["STILL"], sectors_, {**ref.SAMPLE_MCAP_CR, "STILL": 5000.0}, ref.SAMPLE_GROUPS, SIZES, WEEK)
+    assert [(e["symbol"], e["reason"]) for e in out["excluded"]] == [("STILL", "flat")]
+    assert out["included"] == len(SAMPLE) and "STILL" not in [m["symbol"] for m in out["market"]["stocks"]]
+    assert {"name": "Healthcare", "count": 2} in out["spread"]["sectors"]
+    assert out["score"] == weekly()["score"] and out["headline"] == weekly()["headline"]
+
+
+def test_a_flat_stock_is_excluded_on_the_monthly_horizon_too():
+    t = PRICES_MAX["TCS"]["t"]
+    prices = {**PRICES_MAX, "STILL": {"t": t, "c": [100.0] * len(t)}}
+    v = calc.horizon_view(prices, SAMPLE + ["STILL"], "monthly", "2026-11")
+    assert [(e["symbol"], e["reason"]) for e in v["excluded"]] == [("STILL", "flat")]
+    assert v["headline"] == calc.horizon_view(PRICES_MAX, SAMPLE, "monthly", "2026-11")["headline"]

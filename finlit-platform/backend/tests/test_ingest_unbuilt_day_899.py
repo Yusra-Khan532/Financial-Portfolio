@@ -1,7 +1,7 @@
 """22 Dec 2026 (for #899, the coordinator): 896 of the top 2,500 had no stored report; 882 of them ranked above the nightly loader's top set
 (INGEST_LIMIT, 500 on the server), which nothing scheduled. (1) pending_symbols also takes the companies up to prune's kept rank with no stored
 report, after the whole top set, never built first, then by rank. (2) ingest-day runs the same loader by day (09:00-15:00 IST starts, an hour
-apart) until FinEdge ends on 26 Dec, low in the order, so they are built from FinEdge's live answers before launch."""
+apart) until FinEdge ends (22 Jan 2027), low in the order, so they are built from FinEdge's live answers before launch."""
 import asyncio
 from datetime import date, timedelta
 
@@ -30,16 +30,19 @@ def test_ingest_day_is_the_loader_by_day_low_in_the_order_until_finedge_ends():
     assert DAY.cls == JOBS["ingest"].cls == "bulk"                                        # bulk jobs run one at a time: never beside ingest
     assert DAY.priority > max(j.priority for j in JOBS.values() if j.name in ("ingest", "price-sections", "listing", "quotes"))
     assert DAY.weight_mb == JOBS["ingest"].weight_mb and DAY.sla.kind == "none" and not DAY.catchup and not DAY.windows
-    assert INGEST_DAY_UNTIL == date(2026, 12, 26) and FINEDGE_ENDS.startswith("2026-12-26")
+    assert INGEST_DAY_UNTIL == date(2027, 1, 22) and FINEDGE_ENDS.startswith("2027-01-22")
+    assert "22 Jan 2027" in DAY.what
     assert JOBS["ingest"].args[:2] == ("ingest-all", "--hours")                            # the nightly ingest itself is unchanged
 
 
-def test_ingest_day_starts_by_day_an_hour_apart_and_never_after_26_dec():
+def test_ingest_day_starts_by_day_an_hour_apart_and_never_after_the_last_day():
     for day, h, m, ago, want in (((2026, 12, 23), 10, 0, 2.0, True), ((2026, 12, 23), 9, 0, 1.0, True), ((2026, 12, 23), 14, 59, 1.5, True),
                                  ((2026, 12, 23), 10, 0, 0.5, False),                     # under an hour since its last run
                                  ((2026, 12, 23), 15, 0, 2.0, False), ((2026, 12, 23), 8, 59, 2.0, False), ((2026, 12, 23), 22, 0, 9.0, False),
-                                 ((2026, 12, 25), 11, 0, 2.0, True), ((2026, 12, 26), 14, 0, 2.0, True),   # the holiday and Saturday: until FinEdge ends
-                                 ((2026, 12, 27), 11, 0, 30.0, False), ((2027, 1, 4), 11, 0, 300.0, False)):   # after it: never again
+                                 ((2026, 12, 25), 11, 0, 2.0, True), ((2026, 12, 26), 14, 0, 2.0, True),   # the holiday and Saturday
+                                 ((2026, 12, 27), 11, 0, 30.0, True), ((2027, 1, 4), 11, 0, 30.0, True),   # the renewal: past the earlier end
+                                 ((2027, 1, 22), 14, 0, 2.0, True),                                        # FinEdge's last day
+                                 ((2027, 1, 23), 11, 0, 30.0, False), ((2027, 2, 1), 11, 0, 300.0, False)):   # after it: never again
         now = at(*day, h, m)
         needed, why, _ = need(DAY, st(now, ago), Ctx(now=now))
         assert needed is want, (day, h, m, ago, why)

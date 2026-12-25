@@ -324,3 +324,19 @@ def test_a_failed_or_held_job_is_retried_soon_at_night_and_waits_longer_by_day()
             assert failed == now + timedelta(minutes=30) and held == now + timedelta(minutes=60)
         else:
             assert failed == held == now + timedelta(hours=2)
+
+
+def test_quotes_brings_the_closing_prices_once_after_the_session():
+    """24 Dec 2026: the last quotes run was at 14:03 IST; every company page still showed that price at 17:56, with the job "up to date"."""
+    J, ran = JOBS["quotes"], lambda now, h, m: state("quotes", now, last_success_at=at(*FRI, h, m), last_attempt_at=at(*FRI, h, m))
+    for h, m in ((15, 47), (17, 56), (23, 30)):                                                   # nobody on the site: owed all the same
+        now = at(*FRI, h, m)
+        for visitor in (False, True):
+            ok, why, soft = due.need(J, ran(now, 14, 7), ctx(now, visitor_active=visitor))
+            assert ok and not soft and "15:47" in why, (h, m, visitor, why)
+    now = at(*FRI, 18, 0)
+    assert not due.need(J, ran(now, 15, 50), ctx(now, visitor_active=True))[0]                     # it came: not again that evening
+    assert due.need(J, ran(now, 15, 44), ctx(now))[0]                                             # the last run before 15:47 may have started before the close
+    assert not due.need(J, ran(at(*FRI, 15, 46), 15, 45), ctx(at(*FRI, 15, 46), visitor_active=True))[0]
+    sat = at(*SAT, 18, 0)
+    assert not due.need(J, state("quotes", sat, ok_ago_h=27), ctx(sat, visitor_active=True))[0]    # no session on a Saturday

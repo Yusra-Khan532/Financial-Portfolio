@@ -169,11 +169,20 @@ _RANKS = re.compile(r"\b(?:highest|lowest|best|worst|most|least|top|largest|bigg
 _THIS = re.compile(r"\b(?:this|these|it|its|here)\b", re.I)
 
 
+# OWN-AI (23 Dec 2026, COM-30): "What is the promoter holding, and how much of it is pledged?" on a company's page classed as a concept, so the
+# page's company was dropped and Learn passages about other companies answered. A company's own ownership figure (the promoters' stake, the
+# shareholding pattern, shares pledged) is the page company's; a rule, framework or meaning stays a field question.
+_OWN_FIGURE = re.compile(r"\bpromoters?(?:'s?)? (?:holding|stake|shareholding)\b|\bshareholding pattern\b|\bpledged\b", re.I)
+_OWN_FIELD = re.compile(r"\brules?\b|\bframework\b|\bregulations?\b|\bminimum public\b|\bstocks\b|\bcompanies\b|\bshares where\b|\bwhat (?:is|are|does) (?:a |an )?(?:pledg\w*|promoter)", re.I)
+
+
 def off_company(question: str) -> bool:
     """True when the question is about a field, not about a company it does not name (task #349 fix C). Classified as if asked from no company's
     page, so the page cannot make a field question look like the company's."""
     q = question or ""
     if _POINTS_AT.search(q):
+        return False
+    if _OWN_FIGURE.search(q) and not _OWN_FIELD.search(q) and not _ACROSS.search(q):
         return False
     if _ACROSS.search(q) and _RANKS.search(q) and not _THIS.search(q):   # which of a group leads on a measure: the whole group, not the page's
         return True

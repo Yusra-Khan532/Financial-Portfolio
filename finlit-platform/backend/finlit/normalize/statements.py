@@ -271,8 +271,31 @@ def _operating_profit(r: Row) -> Optional[float]:
     return crore(revenue - operating_expenses)
 
 
+# 22 Dec 2026 (for #899, A3-odd-2 on live cd3b24f: IRFC served with operating profit before interest, a 98.7% margin against 24.0% after it):
+# a lender whose income is lease or other finance income, not "interest earned", failed the interest test below. A company the provider files
+# as one of these lender kinds (its profile's sector), whose interest is at least FINANCIER_SHARE of its expenses, is a lender too. A generic
+# "Financial Services" (investment and holding companies, whose subsidiaries may be manufacturers) is not: their interest is financing.
+LENDER_SECTORS = frozenset({"Non Banking Financial Company (NBFC)", "Financial Institution", "Housing Finance Company", "Microfinance Institutions"})
+FINANCIER_SHARE = 0.1   # measured 22 Dec 2026 on the 55 lender kinds in the top 2,500: SBICARD 18.5%, VIJIFIN 13.3%, IFCI 29.5%, IRFC 99.2% are lenders; AVONMORE 3.6% and DHUNINV 6.0% are investment companies
+
+
+def financier(sector: Any, rows: List[Row]) -> bool:
+    """A lender by its kind (LENDER_SECTORS) whose finance costs are at least FINANCIER_SHARE of its expenses in either of its two latest periods
+    (raw provider rows). Pure: tested."""
+    if str(sector or "").strip() not in LENDER_SECTORS:
+        return False
+    for r in _ordered(rows)[-2:]:
+        fin, exp = to_number(r.get("financeCosts")), to_number(r.get("expenses"))
+        if fin and exp and exp > 0 and fin / exp >= FINANCIER_SHARE:
+            return True
+    return False
+
+
 def lender_row(r: Row) -> bool:
-    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies)."""
+    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies), or the
+    row was marked a lender by its kind (financier, snapshot)."""
+    if r.get("_lender") is True:
+        return True
     interest = to_number(r.get("interestEarned")) or 0
     base = max(to_number(r.get("revenueFromOperations")) or 0, to_number(r.get("income")) or 0)
     return interest > 0 and (not to_number(r.get("revenueFromOperations")) or interest >= 0.5 * base)

@@ -1,0 +1,550 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--distributors",
+ "path": "/learn/sectors/consumer-services/retailing/distributors",
+ "title": "Distributors",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "The small listed distributors of India's Retailing industry: Khemani's Hindustan Unilever business and its securities loss, the one company with quarterly results, the gaps in FinLit's data and an insolvency case.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-services--retailing--distributors.json",
+ "type": "full",
+ "questions": [
+  "Why did Khemani Distributors & Marketing make a loss in FY26?",
+  "Which distributors are in this sub-industry and what do they do?",
+  "Why does FinLit hold quarterly results for only one of these companies?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "calls itself a key channel partner and redistribution stockist of Hindustan Unilever"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Upstream sit the brand owners and producers"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Distributors is one of the sub-industries of FinLit's"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "serves kirana stores, wholesalers and modern-trade chains"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was Ace Men Engg Works' largest quarter"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Khemani's revenue rose from ₹68 Cr in FY22 to ₹98 Cr"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Ace Men Engg Works' FY26 operating margin of 2.7% and Mrp Agro's 7.6%"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Ace Men Engg Works earned revenue from operations of ₹4.0 Cr"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "operating margin was 11.0% in FY22"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Debt to equity is 0.04 at MK Exim (India)"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Ace Men Engg Works earned revenue of ₹4.0 Cr in Apr–Jun 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating profit went from ₹0.1 Cr in Oct–Dec 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "revenue fell at the one company with stored quarters"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "with its notice dated 11 Jul 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "of the group's value; MK Exim (India) is"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Tavexia shows the fastest five-year sales growth in the group"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "gives 16 Jan 2026 as the date resolution plans were invited"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 0.61% and the public 99.39%"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "16 Jan 2026 as the date resolution plans were invited"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "with the highest ROE in the group, 20.3%"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "with a one-year return,"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors put a net ₹8,587 Cr into the sector"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "promotes Hindustan Unilever's e-B2B ordering platform, Shikhar"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "show negative operating margins on FinLit's trailing figures"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste moved from 18% or 12% to 5%"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "made the Business Responsibility and Sustainability Report (BRSR) mandatory from FY2022-23"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "receivables equalled 21 days of revenue in FY26"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Khemani's stored capital spending was ₹0.2 Cr in FY22"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "uses electricity "
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "shows purchases of stock-in-trade"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Khemani reported no foreign exchange earnings and no foreign exchange spending in FY26"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Ace Men Engg Works earned revenue of ₹4.0 Cr in Apr–Jun 2026"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so there is no split below it; the companies' businesses are described one by one in the overview instead."
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's sources counts India's distributors or gives the organised and unorganised shares of distribution, so no organised share is given."
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No ministry or industry body in FinLit's sources publishes the size of India's distribution trade, and the team's pack gives none, so no market size is given."
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "None of the companies' figures in FinLit's data give warehouse space, fleet or outlets served, so capacity and its use are not measured."
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "The companies' figures in FinLit's data give no revenue per outlet, per route or per employee, so profit per unit is not shown."
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "FinLit's stored results give yearly revenue for only two companies and no earlier shares of value, so no gain or loss of share can be measured."
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No unlisted distributor's figures were sourced from an allowed free source: the rating agencies' published rationales were closed to this report on 21 Dec 2026, and no annual report or offer document of an unlisted distributor with figures was read."
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme in FinLit's sources is aimed at distributors, and no official page on one was read for this report."
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no global price, demand or peer series for this group, so the world's effect on it is not measured."
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's Industry KPI registry does not yet cover distributors, so measures such as outlets served, stock days or credit days are not read yet."
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing read and no official source in FinLit's file splits the sub-industry's revenue by product, so no product split is given."
+  },
+  "entry_barriers": {
+   "status": "no_data",
+   "reason": "No filing read for this report states the licences, capital or approvals a new distributor needs, and FinLit holds no official count of entrants, so entry barriers are not described with a figure."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures, so no emissions, power, water, waste or safety figure is given with its year."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for this family, and the fact file's kpis hold no company rows, so no per-company KPI table for five quarters can be shown."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 7 companies in FinLit's data of 21 Dec 2026, fewer than 15, so every company has its own snapshot and there are no companies beyond a top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Distributors is a tiny sub-industry: <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and FinLit holds quarterly results for only one of them, Ace Men Engg Works, to Apr–Jun 2026.",
+   "body_html": "<p><b>What FinLit's data hold, and what they do not.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies in the Distributors sub-industry, together worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every one has a market value and ratios, but the results are thin: FinLit's stored data hold no quarterly results for Khemani Distributors &amp; Marketing, MK Exim (India), Mrp Agro, Tavexia Lifecare, Kotia Enterprises and Radhagobind Commercial, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. Only Ace Men Engg Works has stored quarters (three, to Apr–Jun 2026), and only Khemani Distributors &amp; Marketing has five years of yearly results. No company has four quarters of results, so no P/E on this report's basis is given. No unlisted distributor's figures were sourced from an allowed free source for this report. Also not available from FinLit's data or an allowed source: the size of the distribution market and its organised share, revenue per outlet or employee, the companies' warehouse capacity, insider and substantial-acquisition trades, schemes aimed at distributors and the sub-industry's own operating measures. Where a figure is missing, each section says so rather than filling the gap. Net profit in this report is always the profit attributable to shareholders.</p><ul><li><b>Small and concentrated.</b> The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.5</span>% of the group's value; Khemani Distributors &amp; Marketing alone is <span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span>% at ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, and <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies are worth ₹100 Cr or more (prices of 21 Dec 2026).</li><li><b>The one company with quarters.</b> Ace Men Engg Works earned revenue of ₹4.0 Cr in Apr–Jun 2026, down from ₹8.5 Cr in Jan–Mar 2026, with a net profit attributable to shareholders of ₹0.2 Cr.</li><li><b>The longest record.</b> Khemani's revenue was ₹68 Cr in FY26 against ₹88 Cr in FY25, and it made a net loss of ₹13 Cr after a profit of ₹14 Cr; its annual report puts the loss down to volatility in financial markets, not its distribution of Hindustan Unilever's goods.</li><li><b>Little debt.</b> The median debt to equity across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 0.1; the highest in the group is Tavexia Lifecare's 0.38.</li><li><b>Stocks over the year.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; their median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.2</span>%.</li><li><b>An insolvency case.</b> Radhagobind Commercial, the smallest at ₹<span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span> Cr, says on its own site that it is in a corporate insolvency resolution process before the National Company Law Tribunal, Kolkata; the insolvency board's page lists 16 Jan 2026 as the date resolution plans were invited.</li><li><b>The sector's foreign flows.</b> Foreign portfolio investors put a net ₹20,913 Cr into the whole Consumer Services sector over the six fortnights to 15 Dec 2026 (NSDL); NSDL gives no figure for Distributors alone.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 468
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed distributors are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the largest, Khemani, distributes Hindustan Unilever's goods in Surat, and the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.5</span>% of the value.",
+   "body_html": "<p><b>What the businesses do.</b> A distributor buys goods from the companies that make them and sells them on to shops, wholesalers, hospitals and businesses, earning a thin margin on each sale. The team's Quick view of 11 Dec 2026 put the economics in one line: margins are usually 2–6% of sales, so scale, credit control and working capital decide profit. The listed companies FinLit's table places here are small, and only some say plainly what they distribute. Khemani Distributors &amp; Marketing, established in 2011 and based in Surat, calls itself a key channel partner and redistribution stockist of Hindustan Unilever, carrying its personal care, home care and food products to retailers through general trade and modern trade (annual report FY26). Mrp Agro describes itself as a trader of food grains, fly-ash and coal, with imports and exports, working through urban and rural networks from Tikamgarh in Madhya Pradesh. Kotia Enterprises, once a pump and projects company, says its objects now cover construction services and trade in all kinds of goods. For MK Exim (India), Ace Men Engg Works and Tavexia Lifecare no own document was read, so this report describes only what their figures show.</p><p><b>Value chain.</b> Upstream sit the brand owners and producers: in Khemani's case Hindustan Unilever, whose goods it takes in, stores and delivers. In the middle sit distributors and stockists, who hold stock, give credit to retailers and run the delivery routes; Khemani says it also promotes the maker's own ordering platform for small shops. Downstream are kirana stores, modern-trade chains and wholesalers, and finally the household. A distributor's profit is the gap between the maker's price and the retailer's price, less the cost of warehouses, vehicles, staff and the money tied up in stock and unpaid bills.</p><p><b>Shape and concentration.</b> The group is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Khemani is the largest at ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, then MK Exim (India) at ₹<span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span> Cr, Ace Men Engg Works at ₹<span class=\"lv\" data-lv=\"c:539661:market_cap:0\">144</span> Cr and Mrp Agro at ₹<span class=\"lv\" data-lv=\"c:543262:market_cap:0\">104</span> Cr; the other three are each worth under ₹50 Cr, down to Radhagobind Commercial at ₹<span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span> Cr (prices of 21 Dec 2026). The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.5</span>% of the value and the ten largest, which here means all of them, <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%.</p><p><b>Where it sits in its industry.</b> Distributors is one of the sub-industries of FinLit's <a href=\"/learn/sectors/consumer-services/retailing\">Retailing industry report</a>, and at ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr it is a very small part of it; that report holds the industry's split and its larger retailers, and this report does not repeat them. Two listed distributors named in the team's Quick view of 11 Dec 2026 are not in this group in FinLit's classification table: Rashi Peripherals, which the Quick view says distributes laptops, PCs, components and networking gear, is covered in the <a href=\"/learn/sectors/information-technology/it-hardware/computers-hardware-equipments\">Computers Hardware &amp; Equipments</a> report, and Entero Healthcare, which distributes medicines and medical devices, sits in Pharmacy Retail. Redington, which the Quick view calls the largest IT distributor, is in <a href=\"/learn/sectors/services/commercial-services-supplies/trading-distributors\">Trading &amp; Distributors</a>. The figures of all three stay out of every sum and median here.</p><p><b>Organised and unlisted players.</b> No regulator or industry body in FinLit's sources counts India's distributors or gives the organised share, so no market share is given. No unlisted distributor's figures were sourced from an allowed free source for this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance (prices of 21 Dec 2026)</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">the companies FinLit's classification table places here</td></tr><tr><td>Worth ₹100 Cr or more</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">the base of every median in this report</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">the size of the listed group</td></tr><tr><td>Share of the five largest</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">97.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">how concentrated it is</td></tr><tr><td>Median P/B</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">price against book value, the four worth ₹100 Cr or more</td></tr><tr><td>Median operating margin</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">FinLit's trailing figures</td><td class=\"kd-r\">operating profit over revenue, the four</td></tr><tr><td>Median debt to equity</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">latest balance sheet</td><td class=\"kd-r\">borrowing against shareholders' funds, the four</td></tr><tr><td>Companies with stored quarterly results</td><td class=\"kd-r\">1</td><td class=\"kd-r\">to Apr–Jun 2026</td><td class=\"kd-r\">Ace Men Engg Works only</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who is in it and what each does, as its own documents say</caption><thead><tr><th>Company</th><th>Value, ₹ Cr</th><th>What it does (source)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span></td><td class=\"kd-r\">redistribution stockist of Hindustan Unilever's products in Surat, plus trading in securities (annual report FY26)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span></td><td class=\"kd-r\">not described: its site did not answer FinLit's request; figures only</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:market_cap:0\">144</span></td><td class=\"kd-r\">not described: its site did not answer FinLit's request; figures only</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:market_cap:0\">104</span></td><td class=\"kd-r\">trading of food grains, fly-ash and coal, including imports and exports (its own site)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:market_cap:0\">46</span></td><td class=\"kd-r\">not described: no own site or filing read; figures only</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:market_cap:0\">14</span></td><td class=\"kd-r\">construction services and trade in goods, with hardwood kraft pulp among its lines (its own site)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span></td><td class=\"kd-r\">in a corporate insolvency resolution process (its own site; the insolvency board)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 556
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "No official series measures India's distribution market; the group's demand shows only in its own revenue, such as Khemani's ₹68 Cr in FY26 against ₹88 Cr in FY25, and in official consumption data such as CPI inflation of 6.09% in October 2026.",
+   "body_html": "<p><b>Where demand comes from.</b> A distributor's demand is its makers' demand passed down the chain: when households purchase more soap, tea or pulses, retailers reorder and the distributor's trucks run fuller. The group's end markets differ by company. Khemani, worth ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, serves kirana stores, wholesalers and modern-trade chains in and around Surat with Hindustan Unilever's personal care, home care and food products; its annual report for FY26 says it expanded in South Gujarat's modern-trade segment during the year. Mrp Agro, worth ₹<span class=\"lv\" data-lv=\"c:543262:market_cap:0\">104</span> Cr, sells food grains, pulses, cattle feed, fly-ash and coal, so its buyers range from households and shops to users of industrial fuel and building material. Kotia Enterprises names construction services and trade in goods. For the other companies no own document was read.</p><p><b>Market size.</b> No ministry or industry body in FinLit's sources publishes the size of India's distribution trade in rupees, and the team's pack gives none, so this report gives no market size. What the official data do show is the backdrop of household spending: retail inflation (CPI) was 6.09% in October 2026 and consumer durables output rose 21.4% in October 2026 (MoSPI, as the team's Quick view of 11 Dec 2026 records them). Higher prices lift a distributor's rupee revenue even when the number of cases it moves does not change, and they also raise the money it must tie up in stock.</p><p><b>The group's own revenue.</b> Khemani's revenue went from ₹68 Cr in FY22 to ₹78 Cr in FY23 and ₹98 Cr in FY24, then fell to ₹88 Cr in FY25 and back to ₹68 Cr in FY26, so its revenue over four years changed by −0.2% a year. Its own annual report shows why the FY26 line is lower: the revenue FinLit stores includes its securities trading, which ran at a loss in FY26 while its FMCG distribution revenue grew. Ace Men Engg Works' revenue was ₹11 Cr in FY26, its only stored year. Five-year sales growth on FinLit's ratio basis is 12.2% a year at MK Exim (India), 11.5% at Kotia Enterprises, 2.0% at Khemani and 113.9% at Tavexia Lifecare, whose base was small; the median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 7.1%.</p><p><b>Distributors outside this group.</b> The team's Quick view of 11 Dec 2026 read demand through two much larger listed distributors that FinLit classifies elsewhere: Rashi Peripherals' revenue rose 48.8% to ₹6,185 Cr in Jul–Sep 2026 on PC and component demand, and Entero Healthcare's rose 32.9% to ₹2,087 Cr on medicine demand. They show what distribution demand looked like in that quarter, but they are not part of this group's figures.</p><p><b>Capacity.</b> A distributor's capacity is its warehouses, vehicles and routes. None of the companies' figures in FinLit's data give warehouse space, fleet or outlets served, so capacity and its use are not measured here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand signals the group's sources give</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th><th>What it tells you</th></tr></thead><tbody><tr><td>Consumer durables output (IIP)</td><td class=\"kd-r\">+21.4%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">MoSPI, via the Quick view of 11 Dec 2026</td><td class=\"kd-r\">factory output of electronics and appliances</td></tr><tr><td>Retail inflation (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">MoSPI, via the Quick view of 11 Dec 2026</td><td class=\"kd-r\">the prices households pay</td></tr><tr><td>Khemani's revenue</td><td class=\"kd-r\">₹68 Cr</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">FinLit data</td><td class=\"kd-r\">one FMCG distributor's sales, after its securities loss</td></tr><tr><td>Khemani's revenue a year earlier</td><td class=\"kd-r\">₹88 Cr</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">FinLit data</td><td class=\"kd-r\">the year before</td></tr><tr><td>Ace Men Engg Works' revenue</td><td class=\"kd-r\">₹4.0 Cr</td><td class=\"kd-r\">Apr–Jun 2026</td><td class=\"kd-r\">FinLit data</td><td class=\"kd-r\">the only stored quarter of the group</td></tr><tr><td>Rashi Peripherals' revenue (outside the group)</td><td class=\"kd-r\">₹6,185 Cr, +48.8%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">company results, via the Quick view</td><td class=\"kd-r\">PC and component demand</td></tr><tr><td>Entero Healthcare's revenue (outside the group)</td><td class=\"kd-r\">₹2,087 Cr, +32.9%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">company results, via the Quick view</td><td class=\"kd-r\">medicine demand</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 473
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A distributor keeps a few percent of each sale: Ace Men Engg Works turned revenue of ₹4.0 Cr in Apr–Jun 2026 into operating profit of ₹0.3 Cr and a net profit attributable to shareholders of ₹0.2 Cr.",
+   "body_html": "<p><b>The model.</b> A distributor earns the difference between what it pays the maker and what the retailer pays it. The team's Quick view of 11 Dec 2026 puts that margin at usually 2–6% of sales. Four things decide how much of it becomes profit: volume, because warehouse and staff costs are largely fixed; credit, because retailers and hospitals pay later and the distributor funds the gap; stock turns, because goods sitting in a warehouse tie up money; and brand deals, because exclusive rights add margin. Entero Healthcare's net working capital of 64 days in Jul–Sep 2026, which the Quick view records, shows how long money can be tied up in a distribution business.</p><p><b>A worked example from the one company with quarters.</b> Ace Men Engg Works earned revenue from operations of ₹4.0 Cr in Apr–Jun 2026. After its operating costs it kept an operating profit of ₹0.3 Cr. Other income added ₹0.1 Cr, and after interest, depreciation and tax its net profit attributable to shareholders was ₹0.2 Cr. On FinLit's trailing figures its operating margin is 3.5%, inside the 2–6% band, and for FY26 as a whole it was 2.7%, on revenue of ₹11 Cr. FinLit's stored figures are rounded to one decimal, so small lines can look larger or smaller than they are.</p><p><b>The other companies' margins.</b> On FinLit's trailing figures the operating margin is 7.6% at Mrp Agro, −1.9% at Khemani and −8.25% at Tavexia Lifecare. Three companies show figures far outside a distributor's band: MK Exim (India) at 28.4%, Kotia Enterprises at 74.5% and Radhagobind Commercial at −387.9%. A margin that far from 2–6% means the company's revenue is very small or comes from something other than distribution in that period; FinLit's data do not say which, so this report gives the figure and does not explain it. The median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 5.6%.</p><p><b>Two businesses in one company.</b> Khemani's annual report for FY26 says it is engaged in the stockist and distribution of Hindustan Unilever's products and in trading securities in derivatives, and earns other income from investments and dividends. Its segment note shows the FMCG segment making a profit and the securities segment a loss in FY26. FinLit stores the company's results as one line, so its operating margin of −41.8% in FY26 mixes the two. A reader comparing Khemani with a pure distributor reads its FMCG segment in the annual report.</p><p><b>Unit economics.</b> The companies' figures in FinLit's data give no revenue per outlet, per route or per employee, so profit per unit is not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: Ace Men Engg Works, Apr–Jun 2026 (₹ Cr, FinLit data)</caption><thead><tr><th>Line</th><th>₹ Cr</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">4.0</td><td class=\"kd-r\">sales of goods</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">income outside the main business</td></tr><tr><td>Total income</td><td class=\"kd-r\">4.0</td><td class=\"kd-r\">revenue plus other income, as FinLit stores it rounded</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">revenue less operating costs, before interest, depreciation, other income and tax</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">what is left for shareholders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 429
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "FinLit's latest stored quarter for this group is Apr–Jun 2026, and it covers one company: Ace Men Engg Works, whose revenue was ₹4.0 Cr against ₹8.5 Cr in Jan–Mar 2026.",
+   "body_html": "<p><b>What the quarter covers.</b> FinLit's stored data hold no quarterly results for Khemani Distributors &amp; Marketing, MK Exim (India), Mrp Agro, Tavexia Lifecare, Kotia Enterprises and Radhagobind Commercial, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. The quarter's figures are therefore those of Ace Men Engg Works alone, and its latest stored quarter is Apr–Jun 2026; FinLit does not yet hold its Jul–Sep 2026 results. With one company, the sum is that company's own figures, and no group growth rate can be worked out.</p><p><b>Apr–Jun 2026.</b> Ace Men Engg Works earned revenue of ₹4.0 Cr in Apr–Jun 2026, down from ₹8.5 Cr in Jan–Mar 2026 and up from ₹2.4 Cr in Oct–Dec 2025. Its operating profit rose from ₹0.1 Cr to ₹0.2 Cr and then ₹0.3 Cr over the three quarters, and its net profit attributable to shareholders from ₹0.0 Cr to ₹0.1 Cr and ₹0.2 Cr. FinLit holds no year-ago quarter for it, so no year-on-year growth is given.</p><p><b>Who grew and who fell.</b> On the quarter before, revenue fell at the one company with stored quarters, to ₹4.0 Cr from ₹8.5 Cr, while its operating profit rose to ₹0.3 Cr. Over the year, the yearly figures tell more: Khemani's revenue fell to ₹68 Cr in FY26 from ₹88 Cr in FY25 and it moved from a net profit of ₹14 Cr to a loss of ₹13 Cr, while Ace Men Engg Works' FY26 revenue was ₹11 Cr with a net profit near zero.</p><p><b>Seasonality.</b> Three quarters of one company cannot show a pattern. In what FinLit holds, Jan–Mar 2026 was Ace Men Engg Works' largest quarter, at ₹8.5 Cr of revenue, more than the two around it together; whether that repeats each year cannot be read from one year.</p><p><b>What management said.</b> Khemani's annual report for FY26, with its notice dated 11 Jul 2026, says the year's net loss of ₹13 Cr came about because volatility in the financial markets hurt its overall results, while its core distribution operations remained stable; it also says it is in discussions with FMCG brands about setting up a carrying and forwarding (C&amp;F) depot. No other company's statement was read for this report.</p><p><b>Outside the group.</b> For the Jul–Sep 2026 quarter the team's Quick view of 11 Dec 2026 recorded Rashi Peripherals' highest-ever profit, ₹131 Cr against ₹59 Cr, on revenue up 48.8%, and Entero Healthcare's revenue up 32.9% with an operating margin of 5.3%. Both are listed distributors that FinLit classifies in other groups; their quarter is not this group's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ace Men Engg Works, the three quarters FinLit stores (₹ Cr)</caption><thead><tr><th>Quarter</th><th>Revenue</th><th>Operating profit</th><th>Other income</th><th>Net profit attributable to shareholders</th></tr></thead><tbody><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">2.4</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">8.5</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.1</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">4.0</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 432
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Khemani is the largest at ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, then MK Exim (India) at ₹<span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span> Cr; MK Exim shows the highest returns on capital, a ROCE of 26.9% (prices of 21 Dec 2026).",
+   "body_html": "<p><b>The leaders side by side.</b> The peer table shows every listed company of the sub-industry. Khemani Distributors &amp; Marketing, at ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, is <span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span>% of the group's value; MK Exim (India) is <span class=\"lv\" data-lv=\"c:MKEXIM:share_of_value_pct:1\">26.4</span>%, Ace Men Engg Works <span class=\"lv\" data-lv=\"c:539661:share_of_value_pct:1\">19.8</span>% and Mrp Agro <span class=\"lv\" data-lv=\"c:543262:share_of_value_pct:1\">14.2</span>%. Together the four worth ₹100 Cr or more hold most of the value; Tavexia Lifecare, Kotia Enterprises and Radhagobind Commercial are each under ₹50 Cr (prices of 21 Dec 2026).</p><p><b>Returns on capital.</b> Return on equity (ROE, profit over shareholders' funds) is highest at MK Exim (India), 20.3%, and then Mrp Agro, 9.8%. Return on capital employed (ROCE, operating profit over all the capital used, debt included) follows the same order: 26.9% at MK Exim and 11.6% at Mrp Agro. Ace Men Engg Works earns almost nothing on its capital (ROE 0.25%, ROCE 0.58%), and Khemani (−2.4% and −2.0%), Tavexia Lifecare (−3.8% and −5.0%) and Kotia Enterprises (−7.0% and −8.9%) show negative returns on FinLit's latest figures. The median ROE across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 5.0% and the median ROCE 6.1%.</p><p><b>Growth.</b> Sales growth over five years, as a yearly average on FinLit's ratio basis, was 113.9% at Tavexia Lifecare from a small base, 12.2% at MK Exim, 11.5% at Kotia Enterprises and 2.0% at Khemani; FinLit holds no five-year figure for Ace Men Engg Works, Mrp Agro or Radhagobind Commercial. Profit growth over five years was 19.9% a year at MK Exim, 49.5% at Tavexia and 18.9% at Radhagobind, on FinLit's ratio basis.</p><p><b>P/E.</b> The P/E column is empty for every company: this report's P/E is the market value over the last four quarters' profit attributable to shareholders, and FinLit's stored data hold four quarters for no company here.</p><p><b>Market-share moves.</b> FinLit's stored results give yearly revenue for only two companies and no earlier shares of value, so no gain or loss of share can be measured.</p><p><b>Unlisted players.</b> No unlisted distributor's figures were sourced for this report. The usual free route for a private company's figures, the published rationales of the SEBI-registered rating agencies, was closed to this report on 21 Dec 2026, and no annual report or offer document of an unlisted distributor with figures was read. So no unlisted company is named with figures; the gap is recorded in the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All the listed companies (value and returns: prices of 21 Dec 2026; ratios: FinLit data)</caption><thead><tr><th>Company</th><th>Value, ₹ Cr</th><th>Share of value, %</th><th>P/E</th><th>P/B</th><th>ROE, %</th><th>ROCE, %</th><th>Operating margin, %</th><th>Sales growth, 5y, %</th><th>1 year, %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:market_cap:0\">224</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:pb:2\">2.43</span></td><td class=\"kd-r\">−2.40</td><td class=\"kd-r\">−2.01</td><td class=\"kd-r\">−1.88</td><td class=\"kd-r\">1.97</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:return_1y:1s\">−22.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:share_of_value_pct:1\">26.4</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:pb:2\">1.50</span></td><td class=\"kd-r\">20.33</td><td class=\"kd-r\">26.85</td><td class=\"kd-r\">28.36</td><td class=\"kd-r\">12.23</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:market_cap:0\">144</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:share_of_value_pct:1\">19.8</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:pb:2\">2.15</span></td><td class=\"kd-r\">0.25</td><td class=\"kd-r\">0.58</td><td class=\"kd-r\">3.52</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:return_1y:1s\">+15.8</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:market_cap:0\">104</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:share_of_value_pct:1\">14.2</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:pb:2\">2.45</span></td><td class=\"kd-r\">9.79</td><td class=\"kd-r\">11.58</td><td class=\"kd-r\">7.64</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:return_1y:1s\">−5.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:market_cap:0\">46</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:share_of_value_pct:1\">6.3</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:pb:2\">1.06</span></td><td class=\"kd-r\">−3.78</td><td class=\"kd-r\">−5.04</td><td class=\"kd-r\">−8.25</td><td class=\"kd-r\">113.92</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:return_1y:1s\">+72.1</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:market_cap:0\">14</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:share_of_value_pct:1\">2.0</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span></td><td class=\"kd-r\">−7.02</td><td class=\"kd-r\">−8.93</td><td class=\"kd-r\">74.47</td><td class=\"kd-r\">11.50</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:return_1y:1s\">−36.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:share_of_value_pct:1\">0.6</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.50</td><td class=\"kd-r\">−387.88</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:return_1y:1s\">+66.5</span></td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span></b></td><td class=\"kd-r\"><b>100.0</b></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 387
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Khemani's operating margin went from 11.0% in FY22 to 25.2% in FY24 and −41.8% in FY26, when its securities trading lost money; Ace Men Engg Works' operating profit rose from ₹0.1 Cr to ₹0.3 Cr over its three stored quarters.",
+   "body_html": "<p><b>Five years at the largest company.</b> Khemani is the only company with five years of results in FinLit's data. Its operating margin was 11.0% in FY22, 4.4% in FY23, 25.2% in FY24, 16.2% in FY25 and −41.8% in FY26. Its net profit attributable to shareholders went from ₹6 Cr in FY22 and ₹5 Cr in FY23 to ₹31 Cr in FY24, then ₹14 Cr in FY25 and a loss of ₹13 Cr in FY26. Those swings are far wider than a distributor's 2–6% band. Khemani's annual report shows a securities trading business beside its distribution of Hindustan Unilever's goods, and its segment note for FY26 shows the securities segment at a loss while the FMCG segment made a profit; FinLit stores the two as one line, so the five-year margins mix them.</p><p><b>The stored quarters.</b> Ace Men Engg Works is the only company with quarters, and FinLit holds three of them rather than five. Its operating profit went from ₹0.1 Cr in Oct–Dec 2025 to ₹0.2 Cr in Jan–Mar 2026 and ₹0.3 Cr in Apr–Jun 2026, while revenue moved from ₹2.4 Cr to ₹8.5 Cr and back to ₹4.0 Cr. So its operating profit rose in each quarter even as revenue fell in the last one. Its net profit attributable to shareholders was ₹0.0 Cr, ₹0.1 Cr and ₹0.2 Cr.</p><p><b>Pricing power.</b> A distributor rarely sets the price: the maker sets the price to the shop and the distributor's margin. The group's figures fit that: Ace Men Engg Works' FY26 operating margin of 2.7% and Mrp Agro's 7.6% on FinLit's trailing figures sit near the 2–6% band the team's Quick view gives, and the median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 5.6%. The data hold no period in which a cost rise and the companies' response can be read, so no history of passing on costs is given.</p><p><b>Costs.</b> A distributor's main cost is the goods it buys; the rest is warehouses, vehicles, fuel and people. Khemani's statement of profit and loss for FY26 shows purchases of stock-in-trade, the Hindustan Unilever goods it resells, as by far its largest expense, with employee costs a small fraction of them. Its FY26 report says it is a trading business that uses electricity as its only source of energy, in its office, and it names packaging and freight costs among the pressures on the FMCG makers it serves. FinLit's data do not split the other companies' costs, and no official price series for the goods they buy is in the fact file, so cost figures in rupees are not given here; tax on the goods is covered under policy.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Khemani Distributors &amp; Marketing, five years (₹ Cr; FinLit data)</caption><thead><tr><th>Year</th><th>Revenue</th><th>Operating profit</th><th>Operating margin, %</th><th>Net profit attributable to shareholders</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">68</td><td class=\"kd-r\">8</td><td class=\"kd-r\">11.0</td><td class=\"kd-r\">6</td></tr><tr><td>FY23</td><td class=\"kd-r\">78</td><td class=\"kd-r\">3</td><td class=\"kd-r\">4.4</td><td class=\"kd-r\">5</td></tr><tr><td>FY24</td><td class=\"kd-r\">98</td><td class=\"kd-r\">25</td><td class=\"kd-r\">25.2</td><td class=\"kd-r\">31</td></tr><tr><td>FY25</td><td class=\"kd-r\">88</td><td class=\"kd-r\">14</td><td class=\"kd-r\">16.2</td><td class=\"kd-r\">14</td></tr><tr><td>FY26</td><td class=\"kd-r\">68</td><td class=\"kd-r\">−28</td><td class=\"kd-r\">−41.8</td><td class=\"kd-r\">−13</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margins on FinLit's trailing figures</caption><thead><tr><th>Company</th><th>Operating margin, %</th><th>What the figure rests on</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td class=\"kd-r\">28.4</td><td class=\"kd-r\">no results stored; ratio from FinLit's screener figures</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td class=\"kd-r\">7.6</td><td class=\"kd-r\">no results stored; ratio from FinLit's screener figures</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td class=\"kd-r\">3.5</td><td class=\"kd-r\">three stored quarters to Apr–Jun 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td class=\"kd-r\">−1.9</td><td class=\"kd-r\">five stored years to FY26</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td class=\"kd-r\">−8.25</td><td class=\"kd-r\">no results stored; ratio from FinLit's screener figures</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td class=\"kd-r\">74.5</td><td class=\"kd-r\">no results stored; ratio from FinLit's screener figures</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td class=\"kd-r\">−387.9</td><td class=\"kd-r\">no results stored; ratio from FinLit's screener figures</td></tr><tr><td><b>Median, the four worth ₹100 Cr or more</b></td><td class=\"kd-r\">5.6</td><td class=\"kd-r\">Khemani, MK Exim, Ace Men, Mrp Agro</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 440
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The group borrows little on the screener's figures, a median debt to equity of 0.1 across the four companies worth ₹100 Cr or more, but Khemani's stored borrowings rose to ₹33.1 Cr at 31 Mar 2026 from ₹5.5 Cr a year earlier.",
+   "body_html": "<p><b>Debt.</b> Distribution needs money for stock and for the credit given to shops, and many distributors borrow for it. The listed companies here borrow little. Debt to equity is 0.04 at MK Exim (India), 0.06 at Khemani and at Mrp Agro, 0.19 at Ace Men Engg Works and 0.38 at Tavexia Lifecare, the highest; Kotia Enterprises shows none. FinLit holds no debt figure for Radhagobind Commercial, which is in an insolvency process. The median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 0.1.</p><p><b>Debt in the stored balance sheets.</b> FinLit now holds balance sheets for two companies. Khemani's borrowings were ₹5.5 Cr at 31 Mar 2025 and ₹33.1 Cr at 31 Mar 2026, against shareholders' funds of ₹79.4 Cr; less its cash of ₹1.4 Cr, its net debt was ₹31.7 Cr, up from ₹4.1 Cr a year earlier. That stored balance sheet and the screener's debt to equity of 0.06 for Khemani do not agree, and FinLit's data do not say why; both are FinLit's figures, of different bases or dates. Ace Men Engg Works' borrowings were ₹12.6 Cr at 31 Mar 2026 against shareholders' funds of ₹66.8 Cr, a net debt of ₹12.5 Cr, which matches its debt to equity of 0.19.</p><p><b>Quality of returns.</b> Only MK Exim (India) and Mrp Agro earn a return on capital employed above 10% on FinLit's latest figures (26.9% and 11.6%). Khemani's −2.0% reflects its FY26 loss, which its annual report links to securities trading. Ace Men Engg Works earns 0.58% on its capital. Tavexia Lifecare and Kotia Enterprises earn negative returns. Low debt keeps interest small, but it does not lift returns where the business makes little profit.</p><p><b>Book value.</b> Kotia Enterprises trades at <span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span> times its book value and Tavexia Lifecare at <span class=\"lv\" data-lv=\"c:539519:pb:2\">1.06</span> times; the others trade at between 1.5 and 2.45 times (prices of 21 Dec 2026). The median P/B across the four worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span>×.</p><p><b>Cash conversion and working capital.</b> FinLit's stored cash flows for Khemani show cash from operating activities of ₹5.8 Cr in FY22, −₹4.4 Cr in FY23, ₹32.1 Cr in FY24, ₹22.8 Cr in FY25 and −₹12.6 Cr in FY26. Measured against net profit attributable to shareholders, it turned 103.1% of profit into operating cash in FY24 and 166.4% in FY25; in FY26, a loss year, the ratio has no meaning. Khemani's own annual report for FY26 describes operating cash as positive in that year, so the report and FinLit's stored figure disagree; FinLit's data do not say why, and the stored figure is the one quoted. Its working capital is short: receivables equalled 21 days of revenue in FY26 (13 in FY25) and inventories 16 days, down from 100 days in FY22, when it held ₹18.7 Cr of stock against ₹2.9 Cr at 31 Mar 2026. Ace Men Engg Works used cash: its operating cash flow was −₹6.0 Cr in FY26, and its receivables of ₹13.6 Cr equalled 457 days of its ₹11 Cr revenue, with inventories at 138 days. For the other five companies FinLit holds no statements. The team's Quick view gives Entero Healthcare's net working capital of 64 days in Jul–Sep 2026 as an example from outside the group.</p><p><b>Capital spending.</b> Khemani's stored capital spending was ₹0.2 Cr in FY22, ₹0.8 Cr in FY23 and ₹0.8 Cr in FY26, 1.2% of revenue in FY26; FinLit withholds FY24 and FY25, where the stored figure is not stated beside a larger investing outflow. Most of its investing went into investments, which rose from ₹9.5 Cr at 31 Mar 2022 to ₹66.5 Cr at 31 Mar 2026, while its fixed assets stayed at ₹1.4 Cr or less. Ace Men Engg Works' stored capital spending in FY26 rounds to zero, 0.0% of revenue. Distribution here needs little plant; the money sits in stock, receivables and, at Khemani, investments.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Stored balance sheet and cash flow (₹ Cr, FinLit's statements, consolidated)</caption><thead><tr><th>Company and year</th><th>Shareholders' funds</th><th>Borrowings</th><th>Investments</th><th>Inventories</th><th>Receivables</th><th>Operating cash flow</th></tr></thead><tbody><tr><td>Khemani, FY22</td><td class=\"kd-r\">43.5</td><td class=\"kd-r\">4.9</td><td class=\"kd-r\">9.5</td><td class=\"kd-r\">18.7</td><td class=\"kd-r\">3.1</td><td class=\"kd-r\">5.8</td></tr><tr><td>Khemani, FY23</td><td class=\"kd-r\">48.6</td><td class=\"kd-r\">10.7</td><td class=\"kd-r\">10.4</td><td class=\"kd-r\">21.0</td><td class=\"kd-r\">3.1</td><td class=\"kd-r\">−4.4</td></tr><tr><td>Khemani, FY24</td><td class=\"kd-r\">79.8</td><td class=\"kd-r\">4.4</td><td class=\"kd-r\">57.3</td><td class=\"kd-r\">2.5</td><td class=\"kd-r\">1.9</td><td class=\"kd-r\">32.1</td></tr><tr><td>Khemani, FY25</td><td class=\"kd-r\">92.3</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">60.6</td><td class=\"kd-r\">3.8</td><td class=\"kd-r\">3.2</td><td class=\"kd-r\">22.8</td></tr><tr><td>Khemani, FY26</td><td class=\"kd-r\">79.4</td><td class=\"kd-r\">33.1</td><td class=\"kd-r\">66.5</td><td class=\"kd-r\">2.9</td><td class=\"kd-r\">3.9</td><td class=\"kd-r\">−12.6</td></tr><tr><td>Ace Men Engg Works, FY26</td><td class=\"kd-r\">66.8</td><td class=\"kd-r\">12.6</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">4.1</td><td class=\"kd-r\">13.6</td><td class=\"kd-r\">−6.0</td></tr></tbody></table></div><p><b>The sub-industry's own measures.</b> FinLit's Industry KPI registry does not yet cover distributors, so measures such as outlets served are not read yet, and stock and credit days exist only for the two companies with stored statements.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet measures (FinLit data; P/B at prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th>Debt to equity</th><th>ROE, %</th><th>ROCE, %</th><th>P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td class=\"kd-r\">0.06</td><td class=\"kd-r\">−2.4</td><td class=\"kd-r\">−2.0</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:pb:2\">2.43</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td class=\"kd-r\">0.04</td><td class=\"kd-r\">20.3</td><td class=\"kd-r\">26.9</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:pb:2\">1.50</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td class=\"kd-r\">0.19</td><td class=\"kd-r\">0.25</td><td class=\"kd-r\">0.58</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:pb:2\">2.15</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td class=\"kd-r\">0.06</td><td class=\"kd-r\">9.8</td><td class=\"kd-r\">11.6</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:pb:2\">2.45</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td class=\"kd-r\">0.38</td><td class=\"kd-r\">−3.8</td><td class=\"kd-r\">−5.0</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:pb:2\">1.06</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">−7.0</td><td class=\"kd-r\">−8.9</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">–</td></tr><tr><td><b>Median, the four worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">5.0</td><td class=\"kd-r\">6.1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span></td></tr></tbody></table></div><p>Khemani Distributors &amp; Marketing's debt to equity in the table, 0.06, is the stored figure, against 0.42 on FinLit's own March 2026 balance sheet (borrowings ₹33.1 Cr on equity ₹79.4 Cr), and equals its FY25 ratio.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 712
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive this group: the brands it carries, household demand, the way small shops now order, and the companies' own changes; Khemani's revenue ran from ₹68 Cr in FY22 to ₹98 Cr in FY24 and back to ₹68 Cr in FY26.",
+   "body_html": "<h3>The brands a distributor carries</h3><p>A distributor grows when the makers it represents grow and when it adds makers or territories. Khemani's whole distribution business is Hindustan Unilever's goods in and around Surat; its annual report for FY26 says it expanded in South Gujarat's modern-trade segment and is in discussions with FMCG brands about a carrying and forwarding depot, a step up the chain from redistribution stockist. The same dependence works the other way: a distributor that carries one maker's goods rises and falls with that maker's sales and its choice of partners. The team's Quick view of 11 Dec 2026 lists brand deals as a driver because exclusive rights add margin. Khemani's revenue of ₹68 Cr in FY26 includes its securities trading, so the growth of its distribution business is best read in its segment note.</p><h3>Household demand and prices</h3><p>The group's goods are everyday products, food grains and pulses, so its demand follows household spending. Official data show the backdrop: retail inflation of 6.09% in October 2026 and consumer durables output up 21.4% in October 2026 (MoSPI, via the team's Quick view). Khemani's annual report lists a weak monsoon, rural demand and inflation as threats to FMCG demand, and rising raw material and packaging costs as a pressure on makers' margins. Higher prices raise a distributor's revenue in rupees but also the money it ties up in stock and credit. Mrp Agro's grain and pulse trade depends directly on crops and their prices; its operating margin on FinLit's trailing figures is 7.6%.</p><h3>How small shops order: technology</h3><p>The way goods reach kirana stores is changing. Khemani's annual report says it promotes Hindustan Unilever's e-B2B ordering platform, Shikhar, and helps digitise kirana stores, using digital tools and data to run its routes. The same report names organised distributors, modern trade, e-commerce platforms and makers' direct distribution as competition. For a distributor the change cuts both ways: ordering apps can raise a route's efficiency, but a maker that sells directly to shops needs fewer middlemen. The data do not yet show the effect on any company's margin, which stood at −1.9% for Khemani on FinLit's trailing figures, after its securities loss.</p><h3>The companies' own changes</h3><p>Several companies here have changed what they do. Kotia Enterprises began as International Pumps and Projects in 1980. It listed on the Metropolitan Stock Exchange on 5 Dec 2014 and on BSE on 1 Feb 2016 and took its present name in January 2017 with objects that cover construction services and trade in goods (its own site). Radhagobind Commercial is in a corporate insolvency resolution process before the National Company Law Tribunal, Kolkata Bench; the Insolvency and Bankruptcy Board's page names its resolution professional and gives 16 Jan 2026 as the date resolution plans were invited and 31 Jan 2026 as the last date for submitting them. Khemani, listed on BSE's SME platform, says it wants to rely on its main business. Such changes, more than the trade itself, explain why the group's margins run from 74.5% to −387.9%.</p><h3>Past cycles</h3><p>With one company's five years, the history is short. Khemani's revenue rose from ₹68 Cr in FY22 to ₹98 Cr in FY24 and fell back to ₹68 Cr by FY26, and its net profit attributable to shareholders peaked at ₹31 Cr in FY24 before turning to a loss of ₹13 Cr in FY26. Its own report ties the FY26 loss to the financial markets, so these swings are not a reading of the distribution cycle. The group's figures hold no full downturn of distribution demand to compare.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 593
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Two rules touch this group most: GST, whose rate on soaps, shampoos and most packaged foods fell to 5% from 22 Sep 2025, and insolvency law, under which Radhagobind Commercial's resolution plans were invited on 16 Jan 2026.",
+   "body_html": "<p><b>Insolvency.</b> Radhagobind Commercial says on its own site that it is in a corporate insolvency resolution process (CIRP) under the National Company Law Tribunal, Kolkata Bench. The Insolvency and Bankruptcy Board of India's page for the company, read on 21 Dec 2026, lists its resolution professional, 16 Jan 2026 as the date resolution plans were invited and 31 Jan 2026 as the last date for submitting them. In such a process a resolution professional runs the company and creditors decide on a plan, so the company's figures, worth ₹<span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, describe a business whose future rests with that process.</p><p><b>Listing rules.</b> Every company here is bound by SEBI's Listing Obligations and Disclosure Requirements Regulations of 2015. They set what results, shareholding patterns and annual reports a listed company files; Khemani's annual report for FY26 cites them. Khemani's shares are listed on BSE's SME platform, Kotia Enterprises' on BSE and the Metropolitan Stock Exchange, according to their own documents. FinLit holds no quarterly results for six of the companies here; its data do not say why.</p><p><b>Licences for what is distributed.</b> The rules a distributor follows depend on its goods. The team's Quick view of 11 Dec 2026 notes that medicine distributors need drug licences from state regulators and that GST and import rules set costs for IT distributors; none of the companies in this group says, in the documents read, that it distributes medicines or IT hardware. Mrp Agro's grain and coal trade, with imports and exports, and Khemani's FMCG trade fall under the general tax rules.</p><p><b>Goods and services tax.</b> The GST Council's meeting of 3 Sep 2025 replaced the old four-rate structure with two main rates, a standard rate of 18% and a merit rate of 5%, for goods from 22 Sep 2025. For an FMCG distributor the change cut the tax on much of what it carries: hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste moved from 18% or 12% to 5%, and almost all packaged foods, such as namkeens, sauces, instant noodles, coffee, butter and ghee, from 12% or 18% to 5%. Khemani's Hindustan Unilever range falls largely in these personal care, home care and food categories. Coal moved the other way, from 5% to 18%, which touches Mrp Agro's coal trade. A lower tax rate lowers the shop price of the goods and the money a distributor ties up in tax on its stock; the data in this report do not show the effect on any company's sales.</p><p><b>Schemes and the Budget.</b> No central scheme in FinLit's sources is aimed at distributors. The Union Budget on 1 Feb 2027 will set customs duties on the goods they carry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and events that touch the group</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th><th>Source</th></tr></thead><tbody><tr><td>Corporate insolvency resolution process, invitation of resolution plans (Form G)</td><td>16 Jan 2026</td><td>Radhagobind Commercial</td><td>Insolvency and Bankruptcy Board of India</td></tr><tr><td>Last date for submitting resolution plans</td><td>31 Jan 2026</td><td>Radhagobind Commercial</td><td>Insolvency and Bankruptcy Board of India</td></tr><tr><td>SEBI (Listing Obligations and Disclosure Requirements) Regulations</td><td>2015</td><td>every listed company here: results, shareholding, annual reports</td><td>SEBI; Khemani's annual report FY26</td></tr><tr><td>NSE Indices industry classification</td><td>July 2023</td><td>which companies count as Distributors</td><td>NSE Indices</td></tr><tr><td>GST: two main rates, 18% and 5%</td><td>from 22 Sep 2025 (Council meeting 3 Sep 2025)</td><td>every company's goods</td><td>GST Council</td></tr><tr><td>GST on hair oil, soap bars, shampoo, toothpaste: 18% or 12% to 5%</td><td>from 22 Sep 2025</td><td>FMCG distributors such as Khemani</td><td>GST Council</td></tr><tr><td>GST on coal: 5% to 18%</td><td>from 22 Sep 2025</td><td>coal traders such as Mrp Agro</td><td>GST Council</td></tr><tr><td>BRSR mandatory for the top 1,000 listed companies by market value</td><td>from FY2022-23 (circular of 10 May 2021)</td><td>the largest listed companies</td><td>SEBI</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>taxes and duties on the goods distributed</td><td>Ministry of Finance, via the Quick view</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 450
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "No company here has a P/E on this report's basis; the median P/B across the four companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span>× on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and their median one-year move is <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.2</span>%.",
+   "body_html": "<p><b>Earnings multiples.</b> This report's P/E is the market value over the last four quarters' profit attributable to shareholders. FinLit's stored data hold four quarters of results for none of the <span class=\"lv\" data-lv=\"a:companies:0\">7</span> companies, so there is no P/E and no median P/E on that basis. A price-to-earnings figure seen elsewhere rests on another basis and date and is not used here.</p><p><b>Book value.</b> The median P/B across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span>×. Khemani trades at <span class=\"lv\" data-lv=\"c:539788:pb:2\">2.43</span> times book with negative returns on capital in FY26, MK Exim (India) at <span class=\"lv\" data-lv=\"c:MKEXIM:pb:2\">1.50</span> times with the highest ROE in the group, 20.3%, and Mrp Agro at <span class=\"lv\" data-lv=\"c:543262:pb:2\">2.45</span> times with an ROE of 9.8%. So the price paid for each rupee of book is not lined up with the return the book earns in this group, a fact the figures show and do not explain.</p><p><b>Dividends.</b> MK Exim (India) is the only company with a dividend yield, <span class=\"lv\" data-lv=\"c:MKEXIM:dividend_yield:2\">1.26</span>%; the median across the four worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>Breadth.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and their median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−5.2</span>%. Ace Men Engg Works rose <span class=\"lv\" data-lv=\"c:539661:return_1y:1s\">+15.8</span>%, while Khemani moved <span class=\"lv\" data-lv=\"c:539788:return_1y:1s\">−22.6</span>% and Mrp Agro <span class=\"lv\" data-lv=\"c:543262:return_1y:1s\">−5.2</span>%; FinLit holds no one-year return for MK Exim (India), which moved <span class=\"lv\" data-lv=\"c:MKEXIM:ret_3m:1s\">−25.2</span>% over three months. Among the small companies, Tavexia Lifecare moved <span class=\"lv\" data-lv=\"c:539519:return_1y:1s\">+72.1</span>% and Radhagobind Commercial <span class=\"lv\" data-lv=\"c:539673:return_1y:1s\">+66.5</span>%, while Kotia Enterprises moved <span class=\"lv\" data-lv=\"c:539599:return_1y:1s\">−36.5</span>%. Returns this large on companies this small rest on few trades and say little about the trade itself.</p><p><b>Ownership.</b> FinLit holds shareholding filings for both Jun and Sep 2026 for one company only. At Ace Men Engg Works promoters held 0.61% and the public 99.39% in Sep 2026, unchanged from Jun 2026, with no foreign or domestic institution. For the other six FinLit has no filing yet, or none for Jun 2026. None of the 4 companies with a pledge figure has any promoter shares pledged.</p><p><b>Foreign flows.</b> NSDL reports foreign portfolio investment by sector only, so these are the figures of the whole Consumer Services sector, of which Distributors is a very small part. Foreign investors put a net ₹8,587 Cr into the sector in 1–15 Dec 2026 and ₹20,913 Cr over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 4 of them and selling in 2. Their holdings in the sector were worth ₹3,49,194 Cr on 15 Dec 2026, ₹59,610 Cr more than at the end of September, a change that includes price moves. No official source reports domestic institutions' flows by sector.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Prices and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th>P/B</th><th>Dividend yield, %</th><th>1 year, %</th><th>3 months, %</th><th>6 months, %</th><th>Below 52-week high, %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:pb:2\">2.43</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:return_1y:1s\">−22.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:ret_3m:1s\">−14.2</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539788:pct_from_high:1\">26.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:pb:2\">1.50</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:dividend_yield:2\">1.26</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:ret_3m:1s\">−25.2</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MKEXIM:pct_from_high:1\">33.0</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:pb:2\">2.15</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:return_1y:1s\">+15.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:ret_3m:1s\">−4.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:ret_6m:1s\">+11.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539661:pct_from_high:1\">12.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:pb:2\">2.45</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:return_1y:1s\">−5.2</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:ret_3m:1s\">+1.1</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:ret_6m:1s\">+2.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543262:pct_from_high:1\">9.1</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:pb:2\">1.06</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:return_1y:1s\">+72.1</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:ret_3m:1s\">+13.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:ret_6m:1s\">+56.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539519:pct_from_high:1\">4.0</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:return_1y:1s\">−36.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:ret_3m:1s\">−25.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:ret_6m:1s\">−20.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539599:pct_from_high:1\">38.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:return_1y:1s\">+66.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:ret_3m:1s\">+51.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:ret_6m:1s\">−5.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539673:pct_from_high:1\">28.8</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership, Jun to Sep 2026 (shareholding filings as FinLit stores them)</caption><thead><tr><th>Company</th><th>Promoters, %</th><th>Foreign institutions, %</th><th>Domestic institutions, %</th><th>Public, %</th><th>Pledged</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/539661\">Ace Men Engg Works</a></td><td>0.61</td><td>0.0</td><td>0.0</td><td>99.39</td><td>none</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539788\">Khemani Distributors &amp; Marketing</a></td><td>no Jun 2026 filing</td><td>–</td><td>–</td><td>–</td><td>no Jun 2026 figure</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543262\">Mrp Agro</a></td><td>no filing yet</td><td>–</td><td>–</td><td>–</td><td>no Jun 2026 figure</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">MK Exim (India)</a></td><td>no filing yet</td><td>–</td><td>–</td><td>–</td><td>no Sep 2026 figure</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539519\">Tavexia Lifecare</a></td><td>no filing yet</td><td>–</td><td>–</td><td>–</td><td>none</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539599\">Kotia Enterprises</a></td><td>no filing yet</td><td>–</td><td>–</td><td>–</td><td>none</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539673\">Radhagobind Commercial</a></td><td>no filing yet</td><td>–</td><td>–</td><td>–</td><td>none</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 441
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The data point to five risks: dependence on one maker, losses outside distribution, thin and uneven margins, insolvency, and the gaps in FinLit's own data; Khemani's FY26 net loss of ₹13 Cr shows the second.",
+   "body_html": "<h3>Dependence on one maker</h3><p>A distributor that carries one maker's goods depends on that maker's sales and its choice of partners. Khemani, the largest company at <span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span>% of the group's value, describes its distribution business entirely as Hindustan Unilever's redistribution stockist. Its annual report names makers' direct distribution, organised distributors, modern trade and e-commerce as competition. It is the company most exposed per the documents read; the others' principals are not named in what was read.</p><h3>Losses outside distribution</h3><p>Khemani also trades securities in derivatives, and FinLit's single results line mixes that with distribution. In FY26 its operating margin was −41.8% and its net loss attributable to shareholders ₹13 Cr, which its report links to market volatility. A distributor's balance sheet that carries a trading book can swing far more than its trade does. Khemani is the company most exposed per its own segment note.</p><h3>Thin and uneven margins</h3><p>With margins of 2–6% of sales typical for distribution (the team's Quick view), a small rise in costs or bad debts takes much of the profit. Ace Men Engg Works' FY26 operating margin was 2.7% and its ROE 0.25%; Tavexia Lifecare (−8.25%) and Khemani (−1.9%) show negative operating margins on FinLit's trailing figures. These three are the most exposed per the data.</p><h3>Insolvency and governance</h3><p>Radhagobind Commercial is in a corporate insolvency resolution process, with resolution plans invited on 16 Jan 2026 according to the insolvency board. Its operating margin on FinLit's figures is −387.9% and FinLit holds no shareholding filing for it. Kotia Enterprises shows an ROE of −7.0% and trades at <span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span> times book. Radhagobind is the most exposed; its shares can be affected by whatever plan its creditors approve.</p><h3>Gaps in the data</h3><p>FinLit's stored data hold no quarterly results for Khemani Distributors &amp; Marketing, MK Exim (India), Mrp Agro, Tavexia Lifecare, Kotia Enterprises and Radhagobind Commercial, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. With quarterly results for one company and five years for one, the medians rest on few companies, and a reader cannot see a quarter's change for most of the group. Small, thinly traded shares also move sharply: Kotia Enterprises is <span class=\"lv\" data-lv=\"c:539599:pct_from_high:1\">38.2</span>% below its 52-week high and Tavexia Lifecare <span class=\"lv\" data-lv=\"c:539519:pct_from_high:1\">4.0</span>% (prices of 21 Dec 2026).</p><h3>Rates, the rupee and sustainability</h3><p>The companies borrow little (median debt to equity 0.1 across the four worth ₹100 Cr or more), so interest rates touch them mainly through their customers' credit; FinLit's file holds no RBI rate series for this report. Khemani reported no foreign exchange earnings and no foreign exchange spending in FY26, so the rupee does not touch its accounts directly; Mrp Agro names imports and exports among its trade, but no figure for them was read. On sustainability, SEBI's circular of 10 May 2021 made the Business Responsibility and Sustainability Report (BRSR) mandatory from FY2022-23 for the top 1,000 listed companies by market value; FinLit's data for this report do not give the companies' ranks, and none of their BRSRs is in FinLit's data.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 515
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results, due by 14 Feb 2027, could add quarterly figures for the six companies FinLit holds none for; the Union Budget follows on 1 Feb 2027.",
+   "body_html": "<p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027 (the team's Quick view). For this group the first thing to watch is whether FinLit's data gain results at all: six of the <span class=\"lv\" data-lv=\"a:companies:0\">7</span> companies have none stored, and Ace Men Engg Works' latest is Apr–Jun 2026. Four quarters for any company would give it a P/E on this report's basis.</p><p><b>Khemani's two businesses.</b> Its next results will show whether the securities segment that turned FY26 into a loss of ₹13 Cr still weighs on the total, and whether the C&amp;F depot it discussed in its annual report goes ahead.</p><p><b>The insolvency process.</b> Radhagobind Commercial's page on the insolvency board's site shows the stages of its process; a resolution plan or an order would change what its shares stand for.</p><p><b>Household demand.</b> MoSPI's monthly CPI and IIP releases, the Union Budget on 1 Feb 2027 and NSDL's fortnightly sector flows are the dated public signs for the goods this group carries. These are indicators and dates, not a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch, and when</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td class=\"kd-r\">the first quarter for companies without stored results; Ace Men's next quarters</td><td class=\"kd-r\">by 14 Feb 2027</td></tr><tr><td>Ace Men Engg Works' Jul–Sep 2026 results in FinLit's data</td><td class=\"kd-r\">a fourth quarter, and a step to a P/E on this report's basis</td><td class=\"kd-r\">when FinLit stores them</td></tr><tr><td>Radhagobind Commercial's resolution process</td><td class=\"kd-r\">whether creditors approve a plan, and what it means for shareholders</td><td class=\"kd-r\">insolvency board's page</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">taxes and duties on the goods the companies carry</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Retail inflation (CPI) and IIP</td><td class=\"kd-r\">household prices and factory output</td><td class=\"kd-r\">MoSPI's monthly releases</td></tr><tr><td>NSDL sector flows</td><td class=\"kd-r\">foreign investors in Consumer Services</td><td class=\"kd-r\">every fortnight</td></tr><tr><td>Shareholding filings for Dec 2026</td><td class=\"kd-r\">promoter holdings where FinLit has none yet</td><td class=\"kd-r\">after the quarter ends</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 170
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Seven snapshots, one per company: Khemani distributes Hindustan Unilever's goods and is worth ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr; Radhagobind Commercial, worth ₹<span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span> Cr, is in an insolvency process (prices of 21 Dec 2026).",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">7</span> companies, fewer than 15, so each has its own snapshot below and there are no mid-size companies beyond a top 15 to name. Values and returns are at prices of 21 Dec 2026; ratios are FinLit's latest figures. Where FinLit's data or the company's own documents do not say something, the snapshot says so instead of filling it in.</p><h3>Khemani Distributors &amp; Marketing</h3><p>Established in 2011 and based in Surat, Khemani calls itself a key channel partner and redistribution stockist of Hindustan Unilever, serving kirana stores, wholesalers and modern-trade chains; it also trades securities in derivatives and earns income from investments and dividends (annual report FY26). Its shares are listed on BSE's SME platform. It is worth ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, <span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span>% of the group. FinLit holds five years of its results: revenue of ₹68 Cr in FY22, a peak of ₹98 Cr in FY24 with a net profit attributable to shareholders of ₹31 Cr, then ₹88 Cr and a profit of ₹14 Cr in FY25, and ₹68 Cr with a net loss of ₹13 Cr in FY26, which the report ties to market volatility while its FMCG segment stayed profitable. On FinLit's latest figures its ROE is −2.4%, ROCE −2.0% and debt to equity 0.06, though its stored balance sheet shows borrowings of ₹33.1 Cr at 31 Mar 2026 and operating cash flow of −₹12.6 Cr in FY26; it trades at <span class=\"lv\" data-lv=\"c:539788:pb:2\">2.43</span> times book. The report says it expanded in South Gujarat's modern trade and is discussing a C&amp;F depot with FMCG brands. The shares moved <span class=\"lv\" data-lv=\"c:539788:return_1y:1s\">−22.6</span>% over a year and <span class=\"lv\" data-lv=\"c:539788:ret_3m:1s\">−14.2</span>% over three months, and are <span class=\"lv\" data-lv=\"c:539788:pct_from_high:1\">26.6</span>% below their 52-week high. FinLit holds no quarterly results and no Jun 2026 shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/539788\">Company report</a></p><h3>MK Exim (India)</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span> Cr, <span class=\"lv\" data-lv=\"c:MKEXIM:share_of_value_pct:1\">26.4</span>% of the group, MK Exim shows the strongest figures here: ROE 20.3%, ROCE 26.9%, an operating margin of 28.4%, and five-year growth of 12.2% a year in sales and 19.9% a year in profit on FinLit's ratio basis. It barely borrows (debt to equity 0.04) and has the group's only dividend yield, <span class=\"lv\" data-lv=\"c:MKEXIM:dividend_yield:2\">1.26</span>%. It trades at <span class=\"lv\" data-lv=\"c:MKEXIM:pb:2\">1.50</span> times book, the lowest P/B of the four worth ₹100 Cr or more (prices of 21 Dec 2026). FinLit holds no stored results for it, so there is no quarter to read and no P/E, and no one-year return; the shares moved <span class=\"lv\" data-lv=\"c:MKEXIM:ret_3m:1s\">−25.2</span>% over three months and are <span class=\"lv\" data-lv=\"c:MKEXIM:pct_from_high:1\">33.0</span>% below their 52-week high. FinLit holds no shareholding filing for it yet. Its site did not answer FinLit's request, so what it trades is not described. <a class=\"kd-lk2\" href=\"/stocks/MKEXIM\">Company report</a></p><h3>Ace Men Engg Works</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:539661:market_cap:0\">144</span> Cr, <span class=\"lv\" data-lv=\"c:539661:share_of_value_pct:1\">19.8</span>% of the group, Ace Men is the only company with stored quarters: revenue of ₹2.4 Cr in Oct–Dec 2025, ₹8.5 Cr in Jan–Mar 2026 and ₹4.0 Cr in Apr–Jun 2026, with operating profit rising from ₹0.1 Cr to ₹0.3 Cr and a net profit attributable to shareholders of ₹0.2 Cr in the latest quarter, of which other income was ₹0.1 Cr. FY26 revenue was ₹11 Cr at a 2.7% operating margin. ROE is 0.25%, ROCE 0.58% and debt to equity 0.19. Promoters hold 0.61% and the public 99.39%, unchanged from Jun to Sep 2026, with no promoter shares pledged. The shares rose <span class=\"lv\" data-lv=\"c:539661:return_1y:1s\">+15.8</span>% over a year and <span class=\"lv\" data-lv=\"c:539661:ret_6m:1s\">+11.5</span>% over six months, and are <span class=\"lv\" data-lv=\"c:539661:pct_from_high:1\">12.9</span>% below their high. Its site did not answer, so its business is not described. <a class=\"kd-lk2\" href=\"/stocks/539661\">Company report</a></p><h3>Mrp Agro</h3><p>Mrp Agro trades food grains, fly-ash and coal, with imports and exports, and lists pulses and cattle feed under brand names such as JK Brand and Aeroplan (its own site). It was incorporated in 2018 as a private company, became a public company in 2020 and is based in Tikamgarh, Madhya Pradesh. It is worth ₹<span class=\"lv\" data-lv=\"c:543262:market_cap:0\">104</span> Cr, <span class=\"lv\" data-lv=\"c:543262:share_of_value_pct:1\">14.2</span>% of the group, with an ROE of 9.8%, ROCE of 11.6%, an operating margin of 7.6% and debt to equity of 0.06; it trades at <span class=\"lv\" data-lv=\"c:543262:pb:2\">2.45</span> times book. The shares moved <span class=\"lv\" data-lv=\"c:543262:return_1y:1s\">−5.2</span>% over a year and <span class=\"lv\" data-lv=\"c:543262:ret_6m:1s\">+2.8</span>% over six months, and are <span class=\"lv\" data-lv=\"c:543262:pct_from_high:1\">9.1</span>% below their high. FinLit holds no stored results and no shareholding filing for it yet. <a class=\"kd-lk2\" href=\"/stocks/543262\">Company report</a></p><h3>Tavexia Lifecare</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:539519:market_cap:0\">46</span> Cr, Tavexia shows the fastest five-year sales growth in the group, 113.9% a year from a small base, and profit growth of 49.5% a year, yet negative returns now: ROE −3.8%, ROCE −5.0% and an operating margin of −8.25%. Its debt to equity of 0.38 is the group's highest, and it trades at <span class=\"lv\" data-lv=\"c:539519:pb:2\">1.06</span> times book. The shares moved <span class=\"lv\" data-lv=\"c:539519:return_1y:1s\">+72.1</span>% over a year and <span class=\"lv\" data-lv=\"c:539519:ret_6m:1s\">+56.0</span>% over six months, and are only <span class=\"lv\" data-lv=\"c:539519:pct_from_high:1\">4.0</span>% below their 52-week high. FinLit holds no stored results and no shareholding filing for it; it records no promoter pledge. No own document was read, so its business is not described. <a class=\"kd-lk2\" href=\"/stocks/539519\">Company report</a></p><h3>Kotia Enterprises</h3><p>Founded in 1980 as International Pumps and Projects and renamed in January 2017. Kotia says its objects cover construction services and trade in goods, with hardwood kraft pulp among its lines, and that it is listed on BSE and the Metropolitan Stock Exchange (its own site). It is worth ₹<span class=\"lv\" data-lv=\"c:539599:market_cap:0\">14</span> Cr, has no debt, and trades at <span class=\"lv\" data-lv=\"c:539599:pb:2\">0.43</span> times book, the lowest in the group (prices of 21 Dec 2026). FinLit's figures show five-year sales growth of 11.5% a year, an ROE of −7.0%, ROCE of −8.9% and an operating margin of 74.5%, a combination its small revenue can produce. The shares moved <span class=\"lv\" data-lv=\"c:539599:return_1y:1s\">−36.5</span>% over a year and are <span class=\"lv\" data-lv=\"c:539599:pct_from_high:1\">38.2</span>% below their high. FinLit holds no stored results and no shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/539599\">Company report</a></p><h3>Radhagobind Commercial</h3><p>The smallest, worth ₹<span class=\"lv\" data-lv=\"c:539673:market_cap:0\">4</span> Cr, Radhagobind is in a corporate insolvency resolution process before the National Company Law Tribunal, Kolkata Bench (its own site). The insolvency board lists 16 Jan 2026 for the invitation of resolution plans and 31 Jan 2026 as the last date for submitting them. Its registered office is in Kolkata and its corporate office in Ernakulam. FinLit's figures show a ROCE of 5.5%, five-year profit growth of 18.9% a year and an operating margin of −387.9%, and hold no P/B, ROE or debt figure. The shares moved <span class=\"lv\" data-lv=\"c:539673:return_1y:1s\">+66.5</span>% over a year and <span class=\"lv\" data-lv=\"c:539673:ret_3m:1s\">+51.6</span>% over three months. FinLit holds no stored results and no shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/539673\">Company report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1071
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with a figure from this report.",
+   "body_html": "<details><summary>What do the companies in this sub-industry do?</summary><p>They buy goods from makers and sell them on. The largest, Khemani, is Hindustan Unilever's redistribution stockist in Surat, and Mrp Agro trades food grains, fly-ash and coal; together the group is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">728</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Three companies' businesses could not be read from their own documents.</p></details><details><summary>Which is the biggest distributor here?</summary><p>Khemani Distributors &amp; Marketing, worth ₹<span class=\"lv\" data-lv=\"c:539788:market_cap:0g\">224</span> Cr, <span class=\"lv\" data-lv=\"c:539788:share_of_value_pct:1\">30.8</span>% of the group's value; MK Exim (India) follows at ₹<span class=\"lv\" data-lv=\"c:MKEXIM:market_cap:0\">192</span> Cr (prices of 21 Dec 2026). The much larger listed distributors Rashi Peripherals, Entero Healthcare and Redington are classified in other FinLit groups.</p></details><details><summary>How did the group do in the latest quarter?</summary><p>FinLit holds quarterly results for one company. Ace Men Engg Works earned revenue of ₹4.0 Cr in Apr–Jun 2026, down from ₹8.5 Cr in Jan–Mar 2026, with a net profit attributable to shareholders of ₹0.2 Cr. The other six have no stored quarterly results.</p></details><details><summary>Why did Khemani make a loss in FY26?</summary><p>Its annual report says volatility in the financial markets hurt its results: besides distributing Hindustan Unilever's goods it trades securities, and that segment lost money while FMCG distribution made a profit. FinLit's figures show a net loss of ₹13 Cr in FY26 after a profit of ₹14 Cr in FY25.</p></details><details><summary>What is the P/E of these stocks, and how did they move over the year?</summary><p>There is no P/E on this report's basis, because no company has four quarters of results in FinLit's data. The median P/B across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.3</span>×; of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> of them with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell.</p></details><details><summary>Do these companies carry much debt, and who owns them?</summary><p>Little debt: the median debt to equity across the four worth ₹100 Cr or more is 0.1, and the highest is Tavexia Lifecare's 0.38. FinLit holds full shareholding filings for one company, Ace Men Engg Works, where promoters held 0.61% and the public 99.39% in Sep 2026.</p></details><details><summary>What GST do the goods these distributors carry attract?</summary><p>Since 22 Sep 2025 GST has two main rates, 18% and 5% (GST Council, meeting of 3 Sep 2025). Hair oil, soap bars, shampoos and toothpaste moved from 18% or 12% to 5%, and most packaged foods from 12% or 18% to 5%, while coal rose from 5% to 18%.</p></details><details><summary>Are there big unlisted distributors, and are foreign investors buying?</summary><p>No unlisted distributor's figures were sourced from an allowed free source for this report, so none is named with figures. NSDL reports foreign flows only for the whole Consumer Services sector: a net ₹20,913 Cr over the six fortnights to 15 Dec 2026.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 453
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms used in this report, in plain words.",
+   "body_html": "<dl><dt>Distributor</dt><dd>A business that buys goods from makers and sells them on to shops, wholesalers, hospitals or businesses, earning a margin.</dd><dt>Redistribution stockist</dt><dd>A distributor appointed by a maker to hold its stock in an area and supply the retailers there.</dd><dt>Carrying and forwarding (C&amp;F) agent</dt><dd>A firm that stores a maker's goods and forwards them to distributors for a fee, one step above a stockist.</dd><dt>General trade and modern trade</dt><dd>General trade is the kirana stores and wholesalers; modern trade is supermarket and retail chains.</dd><dt>Working capital</dt><dd>The money tied up in stock and unpaid customer bills, less what the business owes its suppliers.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>P/B</dt><dd>Market value divided by shareholders' funds (book value).</dd><dt>ROE and ROCE</dt><dd>Return on equity is profit over shareholders' funds; return on capital employed is operating profit over all the capital used, debt included.</dd><dt>Corporate insolvency resolution process (CIRP)</dt><dd>The process under the Insolvency and Bankruptcy Code in which a resolution professional runs a company and its creditors decide on a plan.</dd><dt>SME platform</dt><dd>The part of a stock exchange where small and medium companies list under lighter rules.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 230
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, with results to Apr–Jun 2026 for one company and to FY26 for two; descriptions from the companies' own documents and the insolvency board, read on 21 Dec 2026.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies FinLit's classification table (NSE Indices, July 2023) places in the Distributors sub-industry of the Retailing industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Apr–Jun 2026 and yearly results to FY26 where FinLit stores them. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more, each median over those with the figure (the one-year return over <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span>).</li><li><b>Companies without stored results.</b> FinLit's stored data hold no quarterly results for Khemani Distributors &amp; Marketing, MK Exim (India), Mrp Agro, Tavexia Lifecare, Kotia Enterprises and Radhagobind Commercial, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. Ace Men Engg Works has three stored quarters (Oct–Dec 2025 to Apr–Jun 2026) and one year (FY26); Khemani has five years (FY22 to FY26) and no quarters. Ratios for the other companies are FinLit's screener figures.</li><li><b>Balance sheets and cash flows</b> are FinLit's stored financials (consolidated, ₹ crore, years to March), refreshed on 22 Dec 2026: five years (FY22 to FY26) for Khemani and FY26 for Ace Men Engg Works; none for the other five companies. Receivable and inventory days, net debt (borrowings less cash) and capital spending as a share of revenue are worked out from those stored rows only. Khemani's capital spending for FY24 and FY25 is withheld because the stored figure is not stated beside a larger investing outflow. Where a stored figure differs from a company's own annual report or from the screener's ratio, the report says so and quotes the stored figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company in this sub-industry is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders. FinLit's stored data hold four quarters for no company here, so no company P/E and no median P/E is given; the screener's own stored P/E is not used.</li><li>No company in this sub-industry is inside another listed company's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice. Every company has a market value and a three-month return on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, so none is treated as no longer trading; Radhagobind Commercial is in an insolvency process but is still counted.</li><li>Rashi Peripherals, Entero Healthcare and Redington, named in the team's Quick view of 11 Dec 2026, are classified in other FinLit groups; their figures, quoted only as that Quick view records them, are never added to this group's.</li><li><b>Unlisted players</b>: none is named with figures (see below). The checked unlisted file for this report holds official totals only (GST rates and SEBI's BRSR rule), each with its quote and link.</li><li>A quarter label names its last month: Jun 2026 is Apr–Jun 2026. FY26 is the year to March 2026.</li><li><b>Sources read for this report:</b></li><li><a href=\"https://khemanigroup.net/wp-content/uploads/2026/07/Annual-Report_2025-26.pdf\">Khemani Distributors and Marketing, Annual Report FY 2025-26</a> (notice dated 11 Jul 2026; page read 21 Dec 2026): its business, segment note and management statements.</li><li><a href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf\">GST Council, recommendations of the 56th meeting</a> (3 Sep 2025; rates from 22 Sep 2025; page read 21 Dec 2026): the GST rates quoted, kept in FinLit's checked file of official totals for this report.</li><li><a href=\"https://www.sebi.gov.in/sebi_data/attachdocs/may-2021/1620655793598.pdf\">SEBI circular on business responsibility and sustainability reporting</a> (10 May 2021; page read 21 Dec 2026).</li><li><a href=\"https://www.mrpagro.com/\">Mrp Agro's own site</a> (page read 21 Dec 2026): its business.</li><li><a href=\"https://kotiaenterprises.com/about.php\">Kotia Enterprises' own site</a> (page read 21 Dec 2026): its history and objects.</li><li><a href=\"http://radhagobindcommercial.com/\">Radhagobind Commercial's own site</a> (page read 21 Dec 2026): its insolvency process.</li><li><a href=\"https://ibbi.gov.in/claims/rp-process/L51909WB1981PLC033680\">Insolvency and Bankruptcy Board of India, corporate processes: Radhagobind Commercial</a> (page read 21 Dec 2026; Form G dates 16 Jan 2026 and 31 Jan 2026).</li><li><a href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL, sector-wise FPI investment, fortnight to 15 Dec 2026</a>, and the five fortnights before it, as FinLit stores them.</li><li><a href=\"https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf\">NSE Indices, industry classification structure</a> (July 2023).</li><li>The team's Quick view of 11 Dec 2026 for MoSPI's CPI and IIP for October 2026, the dates ahead and the figures of distributors outside this group. The sites of MK Exim (India) and Ace Men Engg Works did not answer FinLit's requests on 21 Dec 2026, so their businesses are not described.</li></ul><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so there is no split below it; the companies' businesses are described one by one in the overview instead.</li><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's sources counts India's distributors or gives the organised and unorganised shares of distribution, so no organised share is given.</li><li><b>Market size and growth</b>: No ministry or industry body in FinLit's sources publishes the size of India's distribution trade, and the team's pack gives none, so no market size is given.</li><li><b>Capacity and its use</b>: None of the companies' figures in FinLit's data give warehouse space, fleet or outlets served, so capacity and its use are not measured.</li><li><b>Unit economics</b>: The companies' figures in FinLit's data give no revenue per outlet, per route or per employee, so profit per unit is not shown.</li><li><b>Market-share moves</b>: FinLit's stored results give yearly revenue for only two companies and no earlier shares of value, so no gain or loss of share can be measured.</li><li><b>Unlisted and foreign-owned players</b>: No unlisted distributor's figures were sourced from an allowed free source: the rating agencies' published rationales were closed to this report on 21 Dec 2026, and no annual report or offer document of an unlisted distributor with figures was read.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: No central scheme in FinLit's sources is aimed at distributors, and no official page on one was read for this report.</li><li><b>The world</b>: FinLit's file holds no global price, demand or peer series for this group, so the world's effect on it is not measured.</li><li><b>The sub-industry's own measures</b>: FinLit's Industry KPI registry does not yet cover distributors, so measures such as outlets served, stock days or credit days are not read yet.</li><li><b>Product split within the industry</b>: No filing read and no official source in FinLit's file splits the sub-industry's revenue by product, so no product split is given.</li><li><b>Entry barriers</b>: No filing read for this report states the licences, capital or approvals a new distributor needs, and FinLit holds no official count of entrants, so entry barriers are not described with a figure.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures, so no emissions, power, water, waste or safety figure is given with its year.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for this family, and the fact file's kpis hold no company rows, so no per-company KPI table for five quarters can be shown.</li><li><b>Named mid-size companies</b>: The sub-industry has 7 companies in FinLit's data of 21 Dec 2026, fewer than 15, so every company has its own snapshot and there are no companies beyond a top 15 to name.</li><li><b>Exports and imports</b>: retail, hotels and services are sold in India; foreign visitors are under end markets</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1278
+  }
+ ]
+}

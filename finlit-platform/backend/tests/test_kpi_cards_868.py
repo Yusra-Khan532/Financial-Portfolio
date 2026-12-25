@@ -175,3 +175,15 @@ async def test_card_for_gives_the_why_card_before_any_company_card_and_reads_not
     assert c["kind"] == "kpi_not_ranked" and c["text"].startswith("Net interest margin is not ranked")
     assert await cards.kpi_card(gw, None, "What is the weather today?") is None
     C._cache.update(at=float("-inf"), names=[], symbols=set())
+
+
+# ------------------------------------------------------------------------------------------------ never half a card (B3's launch run, 22 Dec 2026)
+# The bank's BNK-06, "What are ICICI Bank's gross and net NPAs, and its provision coverage?", read only net NPA and PCR, and "ICICI Bank gross
+# and net NPA" only net NPA: the card left out the gross NPA asked for. "gross and net X" is both KPIs; with the provision coverage that is three,
+# and more than two stays the written answer's (the rule above), never a card with one of them missing.
+def test_gross_and_net_npa_is_both_and_never_a_card_with_one_left_out():
+    banks = R.find("banks")[0]
+    assert KC.kpis_asked("ICICI Bank gross and net NPA", banks.kpi_ids) == ["gnpa", "nnpa"]
+    assert KC.kpis_asked("ICICI Bank gross & net NPAs", banks.kpi_ids) == ["gnpa", "nnpa"]
+    assert KC.kpis_asked("What are ICICI Bank's gross and net NPAs, and its provision coverage?", banks.kpi_ids) == []   # three: the written answer
+    assert KC.norm("gross and net stage 3 loans") == "gross stage 3 loans and net stage 3 loans"

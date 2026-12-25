@@ -90,7 +90,7 @@ def kind_of(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Opt
 
 # ------------------------------------------------------------------------------------------------ the shapes
 # Each: the lead line, then the sections in order (title: what goes in it). "Stance" only where the question asks for a reading (service.stance_note).
-_SECTIONED = "Write it as: one lead line, then the numbered sections below in this order (leave out a section only when nothing was read for it; never add other sections):"
+_SECTIONED = "Write it as: one lead line, then the numbered sections below in this order (leave out a section only when nothing was read for it; never add other sections than these and the closing parts below):"
 # The owner, 7 Dec 2026 (ask/depth.py): at the Detailed level the sections below come first and the answer adds the ones a complete answer needs.
 _SECTIONED_DEEP = ("Write it as: one lead line, then \"Key takeaways\" (3 to 5 points), then the numbered sections below in this order, then any "
                    "other section a complete answer to this question needs (for example what management said against what it delivered, risks, "
@@ -177,7 +177,7 @@ SHAPES: Dict[str, Dict[str, object]] = {
                           ("What is new", "results, filings or rating changes since they last looked")]},
 }
 _SHORT = {
-    "lookup": "Answer in one sentence: the figure, its date or period, and its source in square brackets. No sections, no lead line.",
+    "lookup": "Answer in one sentence: the figure, its date or period, its source in square brackets, and a few words on what it means. No sections, no lead line.",
     "concept": "Answer in two or three short sentences: what it is, how it is worked out, and how to read it (one Indian example if it helps). No sections, no figures about a specific company.",
     "howto": "Answer in two to four short numbered steps naming the FinLit page and the buttons as the site shows them. No sections.",
     "greeting": "Answer in one short friendly sentence and offer two questions you can answer.",
@@ -194,16 +194,56 @@ def blueprint(kind: Optional[str], level: str = "standard") -> str:
     elif kind in _SHORT:
         return "Answer shape: " + _SHORT[kind]
     s = SHAPES[kind]
-    lines = [f"Answer shape: {_SECTIONED_DEEP if level == 'deep' else _SECTIONED}", f"- Lead line (at most 30 words): {s['lead']}."]
+    lines = [f"Answer shape: {_SECTIONED_DEEP if level == 'deep' else _SECTIONED}",
+             f"- Lead line (at most 30 words): {s['lead']}, with the period and the basis (quarter or year; consolidated or standalone) when it holds a figure."]
     if s.get("table"):                                       # task #601: the comparison table, right after the lead line
         lines.append(f"- Then {TABLE_RULE} Rows: {s['table']}.")
     for i, (title, what) in enumerate(s["sections"], 1):    # type: ignore[arg-type]
         lines.append(f"- {i}. {title}: {what}. {_POINTS.get(level, _POINTS['standard'])}, each one fact with its figure, what it compares with, "
-                     "the reason where it matters, and [source, date].")
+                     "the reason where it matters, and [source, date], then what the figure means in a few plain words.")
     if s.get("extra"):
         lines.append(f"- {s['extra']}")
-    lines.append("- Use these section titles as written. A point you could not read a figure for is left out, never filled with a guess.")
+    lines.append(close(len(s["sections"]), level, compare=bool(s.get("table"))))     # type: ignore[arg-type]
+    lines.append("- Use these section titles as written. A point you could not read a figure for is left out, never filled with a guess. "
+                 + _OWN_PARTS)
     return "\n".join(lines)
+
+
+# W2 (docs/finlit-ai/ANSWER-PIPELINE.md S3, the ten habits, 25 Dec 2026): the close every sectioned answer shares, in the house parts the
+# graders read ("What it means", "Context", "What to watch"), numbered on from the last section, then one next question. A
+# comparison keeps its table and at most two sections (task #601), so it gets the other side and the next question only.
+_MEANING = ("\"What it means\" (what these figures say together, and the method behind them in two to four sentences from FinLit Learn or the "
+            "Glossary, named: how this kind of business earns, how to read the measure)")
+_CONTEXT = ("\"Context\" (the trend, peers or industry, and the other side: after good news the weaker figure or risk read, after bad news the "
+            "strength)")
+_WATCH = "\"What to watch\" (one or two measures and the dated event that will show them, never a price level)"
+_REASON_LINE = "a part with nothing read for it is one line starting \"No ...\" or \"FinLit holds no ...\" saying why"
+_NO_NEXT = "No next-question line after the parts: the panel offers the next questions."
+
+
+def close(sections: int, level: str = "standard", compare: bool = False) -> str:
+    """The closing house parts, numbered on from the shape's last section. B7's review (24 Dec 2026): below Detailed the shape's sections are all
+    there is, so the headings are given with their numbers ("5. What it means" after four sections); at Detailed, key takeaways and any other
+    section a complete answer needs change the count, so the rule is said in words, as it is for a comparison (task #601). The question's own parts (_OWN_PARTS) can change the count
+    too, which "numbered on from the last section" covers."""
+    names = ("What it means", "Context") if compare else ("What it means", "Context", "What to watch")
+    if level == "deep" or compare:          # a comparison keeps "N.": its shape never says "3. " (task #601, tests/test_ask_601.py)
+        heads = "numbered on from the last section (\"N. " + "\", \"N. ".join(names) + "\")"
+    else:
+        heads = ("numbered on from the last section: " + ", ".join(f"\"{sections + i}. {n}\"" for i, n in enumerate(names, 1))
+                 + " (or on from the last section the answer has)")
+    if compare:
+        return ("- In \"What stands out\", give each side its strength and its weaker figure, never one side only. Then two parts, " + heads
+                + ": What it means, one point on what the table says together, and Context, one point on the trend or the industry with its "
+                "source in square brackets; " + _REASON_LINE + ". " + _NO_NEXT)
+    return (f"- Then the closing parts, {heads}, each a heading written exactly so: {_MEANING}, {_CONTEXT} and {_WATCH}. At most two points "
+            f"for What it means and What to watch, three for Context; {_REASON_LINE}. {_NO_NEXT}")
+
+
+# W2 habit 3: the question's own shape as headings
+_OWN_PARTS = ("When the question names its own parts (\"what went well and what did not\", \"the growth and the risks\", \"why did it fall and "
+              "what next\"), those parts are the section titles instead, in the question's order, and what the sections above hold goes "
+              "under them; the closing parts stay.")
 
 
 # Task #601: how a comparison table is written (the panel draws "| ... |" lines as a table: components/AnswerText.tsx). One place, used by the

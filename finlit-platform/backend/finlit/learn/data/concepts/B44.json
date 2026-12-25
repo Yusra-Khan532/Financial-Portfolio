@@ -1,0 +1,191 @@
+{
+ "doc_id": "B44",
+ "path": "/learn/economy/insider-trading-rules-and-trading-window",
+ "title": "Insider trading rules and the trading window",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "What SEBI's insider trading regulations forbid, when a listed company's trading window is closed, and what insiders must clear and disclose.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI insider trading FAQs</b>, Nov 2026</span><span>Next release <b>When SEBI amends the regulations</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Unpublished price sensitive information": "Information about a company or its securities that is not generally available and would likely move the price once known; UPSI for short.",
+  "Trading window": "The period in which a company's designated persons and their immediate relatives may trade its securities; it closes when they may hold unpublished price sensitive information.",
+  "Designated person": "An employee or other person named by a listed company's board, by role and function, as covered by its insider trading code.",
+  "Contra trade": "A trade in the opposite direction to one made within the previous six months by the same designated person."
+ },
+ "questions": [
+  "What are the insider trading rules, including the trading window?",
+  "When is the trading window closed?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are the insider trading rules, including the trading window?",
+   "a": "No trading on, or passing on, unpublished price sensitive information; the window closes from each quarter's end until 48 hours after results; pre-clearance above thresholds; no contra trade within six months.",
+   "src": "From Insider trading rules and the trading window › The rules · SEBI"
+  },
+  {
+   "q": "When is the trading window closed?",
+   "a": "From the end of every quarter until 48 hours after the results, and whenever designated persons may hold UPSI.",
+   "src": "From Insider trading rules and the trading window › The trading window · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Nobody may trade on unpublished price sensitive information; a company's insiders cannot trade from the end of each quarter until 48 hours after its results.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Window closes</small><b>Quarter end</b><span>Until 48 hours after results · SEBI</span></div><div class=\"kd-tile\"><small>Contra-trade bar</small><b>6 months</b><span>Profits go to SEBI's IPEF · SEBI</span></div><div class=\"kd-tile\"><small>Pre-cleared trades</small><b>7 trading days</b><span>At most, to complete · SEBI</span></div><div class=\"kd-tile\"><small>Disclosure trigger</small><b>₹10 lakh</b><span>Trades in a quarter · SEBI</span></div><div class=\"kd-tile\"><small>Disclosure deadline</small><b>2 trading days</b><span>To the company, then the exchange · SEBI</span></div><div class=\"kd-tile\"><small>Trading plan cool-off</small><b>120 days</b><span>Since 24 Sep 2024 · SEBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 67
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "In June 2025 SEBI let companies keep the trading window open for UPSI from outside the company; in November 2026 it reissued its insider trading FAQs.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>Nov 2026</time><span>SEBI issued revised FAQs on the regulations, replacing those of 31 Dec 2024. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/nov-2026/1793966834929.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a></span></li><li><time>10 Jun 2025</time><span>The trading window may stay open for unpublished price sensitive information that does not come from within the company. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786963663321.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a></span></li><li><time>24 Sep 2024</time><span>Trading plans: cool-off cut to 120 calendar days from six months; compliance officer to decide within two trading days. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786963663321.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 62
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "The rules",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two prohibitions: no trading in a listed company's securities while holding UPSI, and no passing UPSI on except for legitimate purposes, duties or legal obligations.",
+   "body_html": "<p>SEBI's Prohibition of Insider Trading Regulations, 2015 apply to listed securities and to securities proposed to be listed. An insider is a connected person, anyone associated with the company in the six months before the act in a way that may give access to <span class=\"kd-term\">Unpublished price sensitive information</span><button type=\"button\" class=\"kd-i\" data-g=\"Unpublished price sensitive information\" aria-label=\"What is Unpublished price sensitive information?\">i</button>, or anyone who holds such information. The regulations list what such information ordinarily covers:</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Kind</th><th>Examples in the regulations</th></tr></thead><tbody><tr><td>Results and payouts</td><td>Financial results; dividends</td></tr><tr><td>Capital</td><td>Changes in capital structure; fund raising</td></tr><tr><td>Deals</td><td>Mergers, demergers, acquisitions, delistings, disposals and expansion; awarding or cancelling an order outside the normal course</td></tr><tr><td>People and events</td><td>Changes in key managerial staff; a change in a credit rating other than an ESG rating</td></tr></tbody></table></div><p>Each listed company adopts a code of conduct, names its <span class=\"kd-term\">Designated person</span><button type=\"button\" class=\"kd-i\" data-g=\"Designated person\" aria-label=\"What is Designated person?\">i</button>s, and keeps a digital database of who received such information and when.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 144
+  },
+  {
+   "no": 4,
+   "key": "window",
+   "title": "The trading window",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Designated persons and their immediate relatives cannot trade while the window is closed: from the end of every quarter until 48 hours after results, and whenever they may hold UPSI.",
+   "body_html": "<p>The <span class=\"kd-term\">Trading window</span><button type=\"button\" class=\"kd-i\" data-g=\"Trading window\" aria-label=\"What is Trading window?\">i</button> is a monitoring tool. The compliance officer closes it for the securities the information relates to when designated persons can reasonably be expected to hold it. SEBI asks that the board meeting on results be held as close as possible to the audit committee's clearance, preferably the same day.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>What the code of conduct must set</th></tr></thead><tbody><tr><td>Closed period</td><td>End of every quarter until 48 hours after the results are declared; other closures as the compliance officer decides</td></tr><tr><td>Pre-clearance</td><td>Trades above thresholds set by the board need the compliance officer's clearance and are completed within at most seven trading days</td></tr><tr><td><span class=\"kd-term\">Contra trade</span><button type=\"button\" class=\"kd-i\" data-g=\"Contra trade\" aria-label=\"What is Contra trade?\">i</button></td><td>Barred for at least six months after a trade; profits from one go to SEBI's Investor Protection and Education Fund; not applied to exercising stock options</td></tr><tr><td>Exempt while closed</td><td>Among others: rights issues, conversion of warrants or debentures, and pledges for a genuine purpose with pre-clearance</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 153
+  },
+  {
+   "no": 5,
+   "key": "disc",
+   "title": "Disclosures and trading plans",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Insiders report trades within two trading days once a quarter's trades exceed ₹10 lakh; an insider who always holds UPSI may trade only through a plan made public 120 days ahead.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Continual disclosure</td><td>Promoters, members of the promoter group, directors, designated persons tell the company within two trading days of trades worth over ₹10 lakh in a calendar quarter</td></tr><tr><td>Company to exchange</td><td>Within two trading days of receiving the disclosure</td></tr><tr><td>Trading plan</td><td>Made public in advance; trades start no earlier than 120 calendar days after disclosure; the compliance officer approves or rejects within two trading days</td></tr><tr><td>Plan not carried out</td><td>The insider tells the compliance officer within two trading days of the plan's end, with reasons</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 87
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read the rules as limits on when insiders trade and what they report; a disclosed insider trade is public information, not a signal.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Date of the trade</td><td>A trade inside a closed window breaks the code unless exempt</td></tr><tr><td>Pre-clearance</td><td>Shows the compliance officer saw the trade first</td></tr><tr><td>Trading plan</td><td>A plan's trades were fixed at least 120 days before</td></tr><tr><td>FAQ status</td><td>SEBI's FAQs guide; they are not a binding interpretation of the law</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 54
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes which industries the rules touch most; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets/stockbroking-allied\">Stockbroking</a></td><td>Brokers run the trading systems insiders use and report suspicious trades.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets/exchange-and-data-platform\">Exchanges</a></td><td>Receive and publish insiders' disclosures.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets/ratings\">Ratings</a></td><td>A rating change is price sensitive information for the rated company.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 32
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "Trading windows close on 31 Dec 2026 for the Oct–Dec quarter and reopen 48 hours after each company's results, mostly from mid-January to mid-February.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>31 Dec 2026</time><span>Quarter ends; trading windows close <span class=\"kd-mut kd-sm\">· Companies</span></span></li><li><time>Mid-Jan to mid-Feb 2027</time><span>Oct–Dec results; each window reopens 48 hours after its company's results <span class=\"kd-mut kd-sm\">· Companies</span></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 27
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about insider trading rules and the trading window.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are the insider trading rules, including the trading window?</summary><div><p>Under SEBI's Prohibition of Insider Trading Regulations, 2015, nobody may trade a listed company's securities while holding unpublished price sensitive information (UPSI) about it, or pass such information on except for a legitimate purpose. Each company's code of conduct closes a trading window for its designated persons and their immediate relatives from the end of every quarter until 48 hours after the results are declared; outside it, trades above board-set thresholds need pre-clearance, and a contra trade within six months is barred.</p></div></details><details class=\"kd-dd\"><summary>When is the trading window closed?</summary><div><p>From the end of every quarter until 48 hours after the financial results are declared, and at any other time the compliance officer expects designated persons to hold UPSI. Since 10 Jun 2025 the window need not close for UPSI that does not come from within the company (SEBI).</p></div></details><details class=\"kd-dd\"><summary>Who counts as an insider?</summary><div><p>A connected person, meaning anyone associated with the company in the six months before the act in a way that may give access to UPSI (directors, employees, auditors, bankers and others), and anyone else who holds UPSI. Designated persons are named by each company's board by role and function.</p></div></details><details class=\"kd-dd\"><summary>What counts as unpublished price sensitive information?</summary><div><p>Information not generally available that would likely move the price once known, including financial results, dividends, changes in capital structure, mergers and acquisitions, changes in key managerial staff, fund raising, and rating changes other than ESG ratings, and fraud or defaults by the company or its leaders.</p></div></details><details class=\"kd-dd\"><summary>When must insiders disclose their trades?</summary><div><p>Promoters, members of the promoter group, designated persons and directors tell the company within two trading days once their trades in a calendar quarter exceed ₹10 lakh in value; the company tells the stock exchange within two trading days of receiving that.</p></div></details><details class=\"kd-dd\"><summary>What is a trading plan under the insider trading rules?</summary><div><p>A plan disclosed in advance that lets an insider who holds UPSI all the time trade on fixed dates or prices. Since 24 Sep 2024 trading starts no earlier than 120 calendar days after the plan is made public (six months before), and the compliance officer approves or rejects a plan within two trading days.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 368
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rules are SEBI's consolidated insider trading regulations, latest amendment in force 10 Jun 2025, and SEBI's FAQs of November 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786963663321.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Prohibition of Insider Trading) Regulations, 2015, consolidated text, latest amendment in force 10 Jun 2025, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/faqfiles/nov-2026/1793966834929.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Frequently Asked Questions on the SEBI (Prohibition of Insider Trading) Regulations, 2015, Nov 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 38
+  }
+ ]
+}

@@ -1,0 +1,3908 @@
+{
+ "doc_id": "A-B-textiles--textiles-apparels--trading-textile-products",
+ "industry": "Textiles & Apparels",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:07:11+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Trading - Textile Products",
+  "column": "basic_industry",
+  "value": "Trading - Textile Products",
+  "industry": "Textiles & Apparels",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Trading - Textile Products",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "521222",
+    "name": "Sanblue Corporation Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "542206",
+    "name": "Nivaka Fashions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "542721",
+    "name": "Anand Rayons Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544002",
+    "name": "Vivaa Tradecom Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "BTTL",
+    "name": "Bhilwara Technical Textiles Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "GLOBALE",
+    "name": "Globale Tessile Ltd",
+    "holders": {
+     "promoter": {
+      "from": 65.43,
+      "to": 65.43,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.07,
+      "to": 0.07,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.08,
+      "to": 0.08,
+      "change": 0.0
+     },
+     "public": {
+      "from": 34.42,
+      "to": 34.42,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "HEADSUP",
+    "name": "Heads UP Ventures Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Mar 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "LEMERITE",
+    "name": "Le Merite Exports Ltd",
+    "holders": {
+     "promoter": {
+      "from": 59.65,
+      "to": 59.65,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.05,
+      "change": 0.05
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 40.34,
+      "to": 40.29,
+      "change": -0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PDSL",
+    "name": "PDS Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.37,
+      "to": 61.36,
+      "change": -0.01
+     },
+     "fii": {
+      "from": 3.78,
+      "to": 4.13,
+      "change": 0.35
+     },
+     "dii": {
+      "from": 5.19,
+      "to": 4.78,
+      "change": -0.41
+     },
+     "public": {
+      "from": 29.5,
+      "to": 29.55,
+      "change": 0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SPLIL",
+    "name": "SPL Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.85,
+      "to": 74.85,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.13,
+      "to": 0.13,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 24.7,
+      "to": 24.7,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 4,
+    "rose": 0,
+    "fell": 1,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 4,
+    "rose": 2,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.03,
+    "noData": 6
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 1,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 4,
+    "rose": 1,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 7,
+    "rose": 0,
+    "fell": 0,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 0,
+    "ofWithFigures": 7,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 61.44,
+    "to": 61.43,
+    "change": -0.01,
+    "companies": 4
+   },
+   "fii": {
+    "from": 3.54,
+    "to": 3.87,
+    "change": 0.33,
+    "companies": 4
+   },
+   "dii": {
+    "from": 4.86,
+    "to": 4.48,
+    "change": -0.38,
+    "companies": 4
+   },
+   "public": {
+    "from": 30.0,
+    "to": 30.05,
+    "change": 0.04,
+    "companies": 4
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "521222",
+   "name": "Sanblue Corporation Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "542206",
+   "name": "Nivaka Fashions Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "542721",
+   "name": "Anand Rayons Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "HEADSUP",
+   "name": "Heads UP Ventures Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-textiles--textiles-apparels--trading-textile-products",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "gitl",
+    "name": "Gulabdas International Trading LLP",
+    "cin": null,
+    "basic_industry": "Trading - Textile Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Exports designed and dyed fabrics, mainly to African countries and the UAE, without its own manufacturing: it buys greige cloth and has it processed by job workers in Maharashtra and Gujarat; part of the Gulabdas Group, established in 2014.",
+    "aliases": [
+     "Gulabdas International",
+     "GITL",
+     "Gulabdas Group"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "gitl",
+    "measure": "revenue",
+    "label": "Operating income, standalone, audited (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 499.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "revenue_fy24",
+    "label": "Operating income, standalone, audited, a year earlier (read 22 Dec 2026 04:50 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 578.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "revenue_9m_fy26",
+    "label": "Operating income, provisional, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 463.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "net_profit",
+    "label": "Profit after tax, standalone, audited (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "net_profit_fy24",
+    "label": "Profit after tax, a year earlier (read 22 Dec 2026 04:50 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 14.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "net_profit_9m_fy26",
+    "label": "Profit after tax, provisional, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 19.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "operating_margin",
+    "label": "OPBDIT/OI (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "operating_margin_fy24",
+    "label": "OPBDIT/OI, a year earlier (read 22 Dec 2026 04:50 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "operating_margin_9m_fy26",
+    "label": "OPBDIT/OI, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 6.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+   },
+   {
+    "company": "gitl",
+    "measure": "volume_growth_9m_fy26",
+    "label": "Sales volume growth on a year earlier (around), Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+    "period": "9M FY26",
+    "period_end": "2025-12-31",
+    "value": 33,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 1,
+    "quote": "healthy sales volume growth of around 33% YoY in 9M FY2026"
+   },
+   {
+    "company": "gitl",
+    "measure": "volume_change_fy25",
+    "label": "Change in volumes (a fall) (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -16,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 1,
+    "quote": "Its volumes declined by 16% in FY2025"
+   },
+   {
+    "company": "gitl",
+    "measure": "total_debt",
+    "label": "Total debt (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 96.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 1,
+    "quote": "Its total debt increased to Rs. 96.8 crore in FY2025 from Rs. 84.4 crore in FY2024"
+   },
+   {
+    "company": "gitl",
+    "measure": "total_debt_fy24",
+    "label": "Total debt, a year earlier (read 22 Dec 2026 04:50 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 84.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 1,
+    "quote": "Its total debt increased to Rs. 96.8 crore in FY2025 from Rs. 84.4 crore in FY2024"
+   },
+   {
+    "company": "gitl",
+    "measure": "forex_hedged",
+    "label": "Share of forex exposure the group hedges (around) (read 22 Dec 2026 04:50 IST)",
+    "period": "Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 1,
+    "quote": "the group hedges around 80% of such forex exposure"
+   },
+   {
+    "company": "gitl",
+    "measure": "interest_cover",
+    "label": "Interest coverage (times) (read 22 Dec 2026 04:50 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.0,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "Interest coverage (times) 3.8 4.0 7.0"
+   },
+   {
+    "company": "gitl",
+    "measure": "gearing",
+    "label": "Gearing (times), 31 Mar 2025 (read 22 Dec 2026 04:50 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 1.6,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+    "page": 2,
+    "quote": "with a gearing of 1.6 times and TOL/TNW of 2.5"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "gst_apparel_above",
+    "label": "GST on apparel of sale value above Rs 2,500 a piece, raised from 12% (56th GST Council, 3 Sep 2025) (read 22 Dec 2026 04:31 IST)",
+    "period": "From 22 Sep 2025",
+    "value": 18,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+   },
+   {
+    "measure": "gst_apparel_above_before",
+    "label": "GST on apparel of sale value above Rs 2,500 a piece before the change (read 22 Dec 2026 04:31 IST)",
+    "period": "Before 22 Sep 2025",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+   },
+   {
+    "measure": "gst_apparel_threshold",
+    "label": "Sale value per piece dividing the two GST rates on apparel (rupees) (read 22 Dec 2026 04:31 IST)",
+    "period": "From 22 Sep 2025",
+    "value": 2500,
+    "unit": "rupees a piece",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+   },
+   {
+    "measure": "gst_apparel_below",
+    "label": "GST on apparel of sale value up to Rs 2,500 a piece (no change in rate) (read 22 Dec 2026 04:31 IST)",
+    "period": "From 22 Sep 2025",
+    "value": 5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "Change in value. No change in rate (5%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value not exceeding Rs. 2500 per piece"
+   },
+   {
+    "measure": "gst_mmf_fibre_before",
+    "label": "GST on manmade fibre before the change (read 22 Dec 2026 04:31 IST)",
+    "period": "Before 22 Sep 2025",
+    "value": 18,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+   },
+   {
+    "measure": "gst_mmf_yarn_before",
+    "label": "GST on manmade yarn before the change (read 22 Dec 2026 04:31 IST)",
+    "period": "Before 22 Sep 2025",
+    "value": 12,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+   },
+   {
+    "measure": "gst_mmf_after",
+    "label": "GST on manmade fibre and yarn after the change (read 22 Dec 2026 04:31 IST)",
+    "period": "From 22 Sep 2025",
+    "value": 5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+   },
+   {
+    "measure": "gst_effective_day",
+    "label": "Day of September 2025 from which the new GST rates on goods apply (read 22 Dec 2026 04:31 IST)",
+    "period": "Sep 2025",
+    "value": 22,
+    "unit": "day of month",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "implemented with effect from 22nd September 2025"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 10,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 7436,
+  "total_value_text": "7,436",
+  "top5_share_pct": 98.6,
+  "top10_share_pct": 100.0,
+  "median_pe": 50.1,
+  "median_pb": 2.7,
+  "median_roe": -0.3,
+  "median_roce": 3.8,
+  "median_operating_margin": 2.7,
+  "median_sales_cagr": 16.1,
+  "median_profit_cagr": 38.6,
+  "median_return_1y": -19.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.6,
+  "median_pe_ttm": 50.9,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 5,
+   "revenue": [
+    3540.4,
+    3271.9,
+    3633.5,
+    3570.2,
+    4581.4
+   ],
+   "net_profit": [
+    29.6,
+    26.7,
+    43.1,
+    19.9,
+    30.1
+   ],
+   "revenue_text": [
+    "3,540",
+    "3,272",
+    "3,634",
+    "3,570",
+    "4,581"
+   ],
+   "net_profit_text": [
+    "30",
+    "27",
+    "43",
+    "20",
+    "30"
+   ],
+   "revenue_yoy_pct": 29.4,
+   "revenue_qoq_pct": 28.3,
+   "net_profit_yoy_pct": 1.7,
+   "net_profit_qoq_pct": 51.3,
+   "op_margin_pct": [
+    3.0,
+    3.3,
+    3.3,
+    2.4,
+    3.4
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "PDSL",
+   "isin": "INE111Q01021",
+   "name": "PDS Ltd",
+   "market_cap": 6607.62,
+   "pe": 50.15,
+   "pb": 3.62,
+   "roe": 7.23,
+   "roce": 18.4,
+   "dividend_yield": 0.83,
+   "debt_to_equity": 0.59,
+   "sales_cagr": 16.11,
+   "profit_cagr": 5.78,
+   "operating_margin": 2.66,
+   "return_1y": 32.01,
+   "ret_3m": 30.12,
+   "ret_6m": 31.77,
+   "pct_from_high": 8.56,
+   "sector": "Trading - Textile Products",
+   "market_cap_text": "6,608",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": 129.89,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.87,
+   "pe_stored_vs_ttm_pct": -1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 88.9
+  },
+  {
+   "symbol": "LEMERITE",
+   "isin": "INE0G1L01025",
+   "name": "Le Merite Exports Ltd",
+   "market_cap": 355.72,
+   "pe": null,
+   "pb": 2.73,
+   "roe": -0.35,
+   "roce": 3.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.92,
+   "sales_cagr": -2.03,
+   "profit_cagr": 71.49,
+   "operating_margin": 1.58,
+   "return_1y": -71.69,
+   "ret_3m": 55.26,
+   "ret_6m": 4.47,
+   "pct_from_high": 72.4,
+   "sector": "Textiles",
+   "market_cap_text": "356",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": -0.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.8
+  },
+  {
+   "symbol": "BTTL",
+   "isin": "INE274K01012",
+   "name": "Bhilwara Technical Textiles Ltd",
+   "market_cap": 207.22,
+   "pe": null,
+   "pb": 1.34,
+   "roe": -10.72,
+   "roce": -10.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 32.78,
+   "profit_cagr": null,
+   "operating_margin": 6.98,
+   "return_1y": null,
+   "ret_3m": -11.02,
+   "ret_6m": -1.48,
+   "pct_from_high": 38.76,
+   "sector": "Textiles",
+   "market_cap_text": "207",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": -16.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.8
+  },
+  {
+   "symbol": "542721",
+   "isin": "INE02GA01012",
+   "name": "Anand Rayons Ltd",
+   "market_cap": 84.34,
+   "pe": 6.94,
+   "pb": 0.78,
+   "roe": 11.28,
+   "roce": 13.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 15.87,
+   "profit_cagr": 58.68,
+   "operating_margin": 3.1,
+   "return_1y": -91.17,
+   "ret_3m": -2.01,
+   "ret_6m": -26.75,
+   "pct_from_high": 91.44,
+   "sector": "Textiles",
+   "market_cap_text": "84",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "SPLIL",
+   "isin": "INE978G01016",
+   "name": "SPL Industries Ltd",
+   "market_cap": 77.76,
+   "pe": 10.41,
+   "pb": 0.36,
+   "roe": 3.43,
+   "roce": 5.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -8.78,
+   "profit_cagr": -12.22,
+   "operating_margin": 11.56,
+   "return_1y": -26.51,
+   "ret_3m": -11.72,
+   "ret_6m": -10.14,
+   "pct_from_high": 28.49,
+   "sector": "Trading - Textile Products",
+   "market_cap_text": "78",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": 7.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.44,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "544002",
+   "isin": "INE0PA601017",
+   "name": "Vivaa Tradecom Ltd",
+   "market_cap": 51.19,
+   "pe": 44.52,
+   "pb": 2.35,
+   "roe": 5.28,
+   "roce": 6.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 28.56,
+   "profit_cagr": 28.73,
+   "operating_margin": 0.57,
+   "return_1y": null,
+   "ret_3m": -2.99,
+   "ret_6m": 150.0,
+   "pct_from_high": 5.8,
+   "sector": "Textiles",
+   "market_cap_text": "51",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "521222",
+   "isin": "INE602D01027",
+   "name": "Sanblue Corporation Ltd",
+   "market_cap": 25.18,
+   "pe": 147.25,
+   "pb": 0.6,
+   "roe": 0.41,
+   "roce": 0.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 63.86,
+   "profit_cagr": null,
+   "operating_margin": 3.53,
+   "return_1y": 14.05,
+   "ret_3m": 70.56,
+   "ret_6m": 55.0,
+   "pct_from_high": 13.17,
+   "sector": "Textiles",
+   "market_cap_text": "25",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "GLOBALE",
+   "isin": "INE0URU01010",
+   "name": "Globale Tessile Ltd",
+   "market_cap": 9.98,
+   "pe": null,
+   "pb": 1.13,
+   "roe": -5.75,
+   "roce": 2.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": -40.47,
+   "profit_cagr": null,
+   "operating_margin": 0.57,
+   "return_1y": -17.24,
+   "ret_3m": -14.43,
+   "ret_6m": -19.54,
+   "pct_from_high": 38.96,
+   "sector": "Textiles",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": -0.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "HEADSUP",
+   "isin": "INE759V01019",
+   "name": "Heads UP Ventures Ltd",
+   "market_cap": 9.51,
+   "pe": null,
+   "pb": 0.63,
+   "roe": -22.77,
+   "roce": -22.49,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 0.0,
+   "return_1y": -46.99,
+   "ret_3m": -31.95,
+   "ret_6m": -31.75,
+   "pct_from_high": 56.57,
+   "sector": "Trading - Textile Products",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "542206",
+   "isin": "INE139E01028",
+   "name": "Nivaka Fashions Ltd",
+   "market_cap": 7.3,
+   "pe": null,
+   "pb": 1.9,
+   "roe": -107.53,
+   "roce": -58.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.53,
+   "sales_cagr": -75.31,
+   "profit_cagr": null,
+   "operating_margin": -4301.98,
+   "return_1y": -80.51,
+   "ret_3m": 24.59,
+   "ret_6m": -24.75,
+   "pct_from_high": 83.22,
+   "sector": "Textiles",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Textiles",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Textiles & Apparels",
+   "nse_industry": "Textiles & Apparels",
+   "basic_industry": "Trading - Textile Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PDSL",
+   "name": "PDS Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3419.2,
+    3172.5,
+    3519.0,
+    3443.7,
+    4432.5
+   ],
+   "operating_profit": [
+    103.0,
+    109.4,
+    122.1,
+    96.1,
+    153.1
+   ],
+   "net_profit": [
+    30.0,
+    19.6,
+    49.0,
+    18.8,
+    42.4
+   ],
+   "other_income": [
+    27.0,
+    4.5,
+    28.5,
+    9.5,
+    10.4
+   ],
+   "total_income": [
+    3446.2,
+    3177.0,
+    3547.5,
+    3453.2,
+    4442.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.6,
+   "revenue_qoq_pct": 28.7,
+   "net_profit_yoy_pct": 41.2,
+   "op_margin_pct": [
+    3.0,
+    3.4,
+    3.5,
+    2.8,
+    3.5
+   ],
+   "revenue_text": [
+    "3,419",
+    "3,172",
+    "3,519",
+    "3,444",
+    "4,432"
+   ],
+   "net_profit_text": [
+    "30",
+    "20",
+    "49",
+    "19",
+    "42"
+   ],
+   "other_income_text": [
+    "27",
+    "5",
+    "28",
+    "9",
+    "10"
+   ],
+   "total_income_text": [
+    "3,446",
+    "3,177",
+    "3,547",
+    "3,453",
+    "4,443"
+   ],
+   "total_income_yoy_pct": 28.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8828,
+    10577,
+    10373,
+    12578,
+    13110
+   ],
+   "net_profit_yearly": [
+    248,
+    265,
+    144,
+    157,
+    112
+   ],
+   "operating_profit_yearly": [
+    323,
+    459,
+    392,
+    457,
+    385
+   ],
+   "op_margin_yearly_pct": [
+    3.7,
+    4.3,
+    3.8,
+    3.6,
+    2.9
+   ],
+   "revenue_cagr_4y_pct": 10.4,
+   "ttm_net_profit": 129.89,
+   "pe_ttm": 50.87,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       26.0,
+       26.2,
+       26.4,
+       28.2,
+       28.2
+      ],
+      "reserves": [
+       846.4,
+       1027.5,
+       1140.2,
+       1622.2,
+       1735.3
+      ],
+      "total_equity": [
+       872.4,
+       1053.7,
+       1166.5,
+       1650.5,
+       1763.6
+      ],
+      "minority_interest": [
+       63.6,
+       58.9,
+       79.2,
+       65.8,
+       95.4
+      ],
+      "borrowings": [
+       623.4,
+       600.8,
+       942.9,
+       1111.1,
+       1140.8
+      ],
+      "other_liabilities": [
+       1838.7,
+       1395.7,
+       1873.3,
+       1910.7,
+       2265.8
+      ],
+      "total_liabilities": [
+       2462.1,
+       1996.4,
+       2816.2,
+       3021.8,
+       3406.7
+      ],
+      "total_assets": [
+       3398.1,
+       3109.0,
+       4061.9,
+       4738.0,
+       5265.6
+      ],
+      "fixed_assets": [
+       359.4,
+       350.0,
+       344.2,
+       495.5,
+       559.2
+      ],
+      "cwip": [
+       3.1,
+       4.2,
+       114.6,
+       1.3,
+       0.5
+      ],
+      "investments": [
+       319.4,
+       320.6,
+       346.6,
+       390.3,
+       402.4
+      ],
+      "inventories": [
+       305.2,
+       255.7,
+       328.6,
+       483.4,
+       556.9
+      ],
+      "receivables": [
+       1421.3,
+       978.4,
+       1677.1,
+       1859.9,
+       1646.7
+      ],
+      "cash": [
+       460.0,
+       511.2,
+       461.5,
+       435.4,
+       760.4
+      ],
+      "current_assets": [
+       2611.5,
+       2223.1,
+       2950.6,
+       3511.9,
+       3773.5
+      ],
+      "current_liabilities": [
+       2349.9,
+       1891.7,
+       2664.2,
+       2794.1,
+       3148.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       402.6,
+       509.9,
+       189.5,
+       -36.5,
+       780.9
+      ],
+      "investing": [
+       -228.0,
+       -164.4,
+       -314.5,
+       -258.5,
+       -32.1
+      ],
+      "financing": [
+       -20.8,
+       -309.8,
+       -38.5,
+       402.7,
+       -500.0
+      ],
+      "net_cash_flow": [
+       160.2,
+       43.1,
+       -157.8,
+       99.7,
+       298.6
+      ],
+      "capex": [
+       -44.4,
+       -59.3,
+       -166.5,
+       -143.9,
+       -62.9
+      ],
+      "free_cash_flow": [
+       358.3,
+       450.6,
+       23.0,
+       -180.5,
+       718.0
+      ],
+      "dividends_paid": [
+       -96.0,
+       -162.1,
+       -144.6,
+       -135.3,
+       -93.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      162.1,
+      192.4,
+      131.4,
+      -23.3,
+      699.2
+     ],
+     "finance_costs": [
+      28.0,
+      74.1,
+      107.0,
+      126.5,
+      146.5
+     ],
+     "effective_tax_rate_pct": [
+      5.6,
+      8.4,
+      12.8,
+      10.1,
+      13.4
+     ],
+     "capex_to_revenue_pct": [
+      0.5,
+      0.6,
+      1.6,
+      1.1,
+      0.5
+     ],
+     "net_debt_cash_only": [
+      163.4,
+      89.6,
+      481.4,
+      675.7,
+      380.4
+     ],
+     "receivable_days": [
+      59,
+      34,
+      59,
+      54,
+      46
+     ],
+     "inventory_days": [
+      13,
+      9,
+      12,
+      14,
+      16
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "LEMERITE",
+   "name": "Le Merite Exports Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    98.2,
+    73.5,
+    75.3,
+    89.8,
+    108.9
+   ],
+   "operating_profit": [
+    5.9,
+    2.0,
+    -0.1,
+    -9.6,
+    1.7
+   ],
+   "net_profit": [
+    4.4,
+    2.1,
+    0.8,
+    -4.5,
+    1.1
+   ],
+   "other_income": [
+    2.0,
+    2.5,
+    3.1,
+    6.0,
+    1.3
+   ],
+   "total_income": [
+    100.2,
+    75.9,
+    78.4,
+    95.7,
+    110.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.9,
+   "revenue_qoq_pct": 21.4,
+   "net_profit_yoy_pct": -74.2,
+   "op_margin_pct": [
+    6.0,
+    2.8,
+    -0.1,
+    -10.7,
+    1.5
+   ],
+   "revenue_text": [
+    "98",
+    "73",
+    "75",
+    "90",
+    "109"
+   ],
+   "net_profit_text": [
+    "4",
+    "2",
+    "1",
+    "−5",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "3",
+    "6",
+    "1"
+   ],
+   "total_income_text": [
+    "100",
+    "76",
+    "78",
+    "96",
+    "110"
+   ],
+   "total_income_yoy_pct": 10.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    380,
+    472,
+    515,
+    357
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    6,
+    12
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    8,
+    13
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    1.5,
+    3.7
+   ],
+   "ttm_net_profit": -0.46,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       24.3,
+       25.0
+      ],
+      "reserves": [
+       null,
+       null,
+       89.5,
+       109.9
+      ],
+      "total_equity": [
+       91.8,
+       92.0,
+       113.8,
+       134.9
+      ],
+      "minority_interest": [
+       null,
+       null,
+       -1.2,
+       0.0
+      ],
+      "borrowings": [
+       null,
+       null,
+       102.9,
+       90.5
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       22.2,
+       33.3
+      ],
+      "total_liabilities": [
+       110.3,
+       106.2,
+       125.2,
+       123.8
+      ],
+      "total_assets": [
+       202.0,
+       198.2,
+       237.8,
+       258.7
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       11.4,
+       9.0
+      ],
+      "cwip": [
+       null,
+       null,
+       0.0,
+       9.2
+      ],
+      "investments": [
+       null,
+       null,
+       3.5,
+       29.2
+      ],
+      "inventories": [
+       null,
+       null,
+       11.1,
+       7.5
+      ],
+      "receivables": [
+       null,
+       null,
+       115.8,
+       83.5
+      ],
+      "cash": [
+       null,
+       null,
+       53.8,
+       10.1
+      ],
+      "current_assets": [
+       null,
+       null,
+       221.9,
+       230.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       112.1,
+       117.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -12.3,
+       38.9
+      ],
+      "investing": [
+       -3.5,
+       -25.3
+      ],
+      "financing": [
+       24.6,
+       -6.6
+      ],
+      "net_cash_flow": [
+       8.8,
+       7.0
+      ],
+      "capex": [
+       -2.1,
+       null
+      ],
+      "free_cash_flow": [
+       -14.4,
+       null
+      ],
+      "dividends_paid": [
+       -0.5,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -201.6,
+      335.3
+     ],
+     "finance_costs": [
+      9.0,
+      7.0
+     ],
+     "effective_tax_rate_pct": [
+      20.6,
+      22.6
+     ],
+     "capex_to_revenue_pct": [
+      0.4,
+      null
+     ],
+     "net_debt_cash_only": [
+      49.1,
+      80.4
+     ],
+     "receivable_days": [
+      82,
+      85
+     ],
+     "inventory_days": [
+      8,
+      8
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 25.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 25.3: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "BTTL",
+   "name": "Bhilwara Technical Textiles Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.2,
+    8.6,
+    7.8,
+    6.1,
+    10.1
+   ],
+   "operating_profit": [
+    0.2,
+    0.2,
+    0.3,
+    -0.2,
+    0.1
+   ],
+   "net_profit": [
+    -4.3,
+    3.0,
+    -10.3,
+    3.6,
+    -12.7
+   ],
+   "other_income": [
+    0.9,
+    0.3,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "total_income": [
+    6.1,
+    8.9,
+    8.4,
+    6.7,
+    10.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 93.7,
+   "revenue_qoq_pct": 66.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    4.2,
+    2.9,
+    4.1,
+    -4.1,
+    0.9
+   ],
+   "revenue_text": [
+    "5",
+    "9",
+    "8",
+    "6",
+    "10"
+   ],
+   "net_profit_text": [
+    "−4",
+    "3",
+    "−10",
+    "4",
+    "−13"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "6",
+    "9",
+    "8",
+    "7",
+    "11"
+   ],
+   "total_income_yoy_pct": 72.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19,
+    13,
+    14,
+    8,
+    27
+   ],
+   "net_profit_yearly": [
+    17,
+    -4,
+    13,
+    7,
+    -11
+   ],
+   "operating_profit_yearly": [
+    1,
+    0,
+    0,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    4.3,
+    2.8,
+    0.3,
+    -17.4,
+    -0.8
+   ],
+   "revenue_cagr_4y_pct": 8.4,
+   "ttm_net_profit": -16.35,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       5.8,
+       5.8,
+       5.8,
+       5.8,
+       5.8
+      ],
+      "reserves": [
+       150.3,
+       146.2,
+       159.1,
+       166.8,
+       155.3
+      ],
+      "total_equity": [
+       156.2,
+       152.0,
+       165.0,
+       172.7,
+       161.1
+      ],
+      "borrowings": [
+       0.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       0.9,
+       1.8,
+       1.2,
+       0.6,
+       1.2
+      ],
+      "total_liabilities": [
+       0.9,
+       1.8,
+       1.2,
+       0.6,
+       1.2
+      ],
+      "total_assets": [
+       157.1,
+       153.8,
+       166.2,
+       173.3,
+       162.4
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       153.6,
+       151.7,
+       164.2,
+       168.6,
+       151.3
+      ],
+      "inventories": [
+       1.6,
+       0.8,
+       0.4,
+       0.8,
+       1.0
+      ],
+      "receivables": [
+       0.9,
+       0.1,
+       0.6,
+       0.0,
+       6.3
+      ],
+      "cash": [
+       0.1,
+       0.5,
+       0.3,
+       0.7,
+       1.8
+      ],
+      "current_assets": [
+       9.2,
+       10.1,
+       10.2,
+       15.4,
+       21.1
+      ],
+      "current_liabilities": [
+       0.8,
+       1.7,
+       0.9,
+       0.4,
+       1.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.5,
+       3.9,
+       -0.5,
+       -0.2,
+       -1.8
+      ],
+      "investing": [
+       0.5,
+       -3.3,
+       0.3,
+       0.7,
+       2.9
+      ],
+      "financing": [
+       0.1,
+       -0.1,
+       -0.0,
+       -0.0,
+       -0.0
+      ],
+      "net_cash_flow": [
+       -0.0,
+       0.5,
+       -0.2,
+       0.4,
+       1.1
+      ],
+      "free_cash_flow": [
+       -0.5,
+       3.9,
+       -0.5,
+       -0.2,
+       -1.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -2.9,
+      null,
+      -3.9,
+      -2.7,
+      null
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      13.5,
+      28.2,
+      2.6,
+      6.4,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      0.0,
+      -0.5,
+      -0.3,
+      -0.7,
+      -1.8
+     ],
+     "receivable_days": [
+      17,
+      3,
+      15,
+      0,
+      85
+     ],
+     "inventory_days": [
+      30,
+      23,
+      10,
+      36,
+      14
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "542721",
+   "name": "Anand Rayons Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       15.0,
+       15.0,
+       15.0,
+       18.4,
+       21.5
+      ],
+      "reserves": [
+       15.0,
+       18.1,
+       21.3,
+       58.5,
+       80.7
+      ],
+      "total_equity": [
+       30.0,
+       33.1,
+       36.3,
+       76.9,
+       102.2
+      ],
+      "borrowings": [
+       31.3,
+       31.8,
+       29.0,
+       16.1,
+       36.0
+      ],
+      "other_liabilities": [
+       17.7,
+       8.8,
+       9.0,
+       5.9,
+       15.0
+      ],
+      "total_liabilities": [
+       49.0,
+       40.6,
+       38.0,
+       22.0,
+       50.9
+      ],
+      "total_assets": [
+       78.9,
+       73.8,
+       74.2,
+       98.9,
+       153.1
+      ],
+      "fixed_assets": [
+       0.4,
+       0.3,
+       0.9,
+       1.4,
+       1.1
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.2
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       7.4,
+       6.2,
+       6.6,
+       14.4,
+       7.7
+      ],
+      "receivables": [
+       61.0,
+       53.1,
+       41.7,
+       49.0,
+       86.6
+      ],
+      "cash": [
+       0.0,
+       2.5,
+       15.0,
+       23.6,
+       34.0
+      ],
+      "current_assets": [
+       77.7,
+       72.4,
+       72.4,
+       96.6,
+       147.6
+      ],
+      "current_liabilities": [
+       41.2,
+       33.0,
+       32.6,
+       18.0,
+       49.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       8.7,
+       5.0,
+       18.8,
+       11.2,
+       -11.3
+      ],
+      "investing": [
+       -0.2,
+       -0.2,
+       -0.7,
+       -24.3,
+       -14.1
+      ],
+      "financing": [
+       -8.6,
+       -2.3,
+       -5.6,
+       21.7,
+       35.8
+      ],
+      "net_cash_flow": [
+       -0.0,
+       2.5,
+       12.5,
+       8.6,
+       10.4
+      ],
+      "capex": [
+       -0.1,
+       -0.1,
+       -0.8,
+       -0.8,
+       null
+      ],
+      "free_cash_flow": [
+       8.6,
+       4.9,
+       18.0,
+       10.4,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      295.9,
+      158.2,
+      600.6,
+      322.8,
+      -155.9
+     ],
+     "finance_costs": [
+      3.9,
+      2.9,
+      2.9,
+      2.7,
+      2.3
+     ],
+     "effective_tax_rate_pct": [
+      29.1,
+      25.1,
+      25.9,
+      25.4,
+      25.5
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.0,
+      0.2,
+      0.3,
+      null
+     ],
+     "net_debt_cash_only": [
+      31.3,
+      29.3,
+      14.0,
+      -7.5,
+      2.0
+     ],
+     "receivable_days": [
+      67,
+      58,
+      44,
+      57,
+      73
+     ],
+     "inventory_days": [
+      8,
+      7,
+      7,
+      17,
+      6
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex is stored as 0.1 beside an investing outflow of 14.1: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.1 beside an investing outflow of 14.1: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SPLIL",
+   "name": "SPL Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15.0,
+    14.7,
+    23.3,
+    19.4,
+    15.5
+   ],
+   "operating_profit": [
+    -2.4,
+    -4.1,
+    -0.1,
+    -0.5,
+    -1.6
+   ],
+   "net_profit": [
+    -0.2,
+    2.4,
+    4.0,
+    2.1,
+    -1.0
+   ],
+   "other_income": [
+    3.1,
+    6.6,
+    5.8,
+    4.2,
+    4.2
+   ],
+   "total_income": [
+    18.1,
+    21.3,
+    29.1,
+    23.6,
+    19.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.6,
+   "revenue_qoq_pct": -20.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -15.7,
+    -28.2,
+    -0.2,
+    -2.8,
+    -10.3
+   ],
+   "revenue_text": [
+    "15",
+    "15",
+    "23",
+    "19",
+    "16"
+   ],
+   "net_profit_text": [
+    "−0",
+    "2",
+    "4",
+    "2",
+    "−1"
+   ],
+   "other_income_text": [
+    "3",
+    "7",
+    "6",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "18",
+    "21",
+    "29",
+    "24",
+    "20"
+   ],
+   "total_income_yoy_pct": 9.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    198,
+    285,
+    199,
+    139,
+    70
+   ],
+   "net_profit_yearly": [
+    21,
+    24,
+    12,
+    10,
+    7
+   ],
+   "operating_profit_yearly": [
+    22,
+    24,
+    10,
+    4,
+    -8
+   ],
+   "op_margin_yearly_pct": [
+    11.0,
+    8.5,
+    5.0,
+    2.8,
+    -11.7
+   ],
+   "revenue_cagr_4y_pct": -23.0,
+   "ttm_net_profit": 7.45,
+   "pe_ttm": 10.44,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       29.0,
+       29.0,
+       29.0,
+       29.0,
+       29.0
+      ],
+      "reserves": [
+       134.5,
+       158.4,
+       170.2,
+       179.9,
+       187.1
+      ],
+      "total_equity": [
+       163.5,
+       187.4,
+       199.2,
+       208.9,
+       216.1
+      ],
+      "borrowings": [
+       4.9,
+       10.7,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       41.8,
+       11.0,
+       9.0,
+       13.2,
+       19.0
+      ],
+      "total_liabilities": [
+       46.7,
+       21.6,
+       9.0,
+       13.2,
+       19.0
+      ],
+      "total_assets": [
+       210.2,
+       209.1,
+       208.2,
+       222.1,
+       235.1
+      ],
+      "fixed_assets": [
+       35.2,
+       37.5,
+       41.9,
+       39.8,
+       42.6
+      ],
+      "cwip": [
+       2.5,
+       11.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       10.0,
+       45.5,
+       57.5,
+       105.6,
+       88.2
+      ],
+      "inventories": [
+       2.7,
+       3.4,
+       1.4,
+       1.1,
+       1.1
+      ],
+      "receivables": [
+       49.0,
+       29.7,
+       35.3,
+       23.0,
+       16.3
+      ],
+      "cash": [
+       8.1,
+       1.1,
+       1.2,
+       1.0,
+       1.2
+      ],
+      "current_assets": [
+       135.2,
+       77.3,
+       70.2,
+       104.0,
+       100.1
+      ],
+      "current_liabilities": [
+       45.9,
+       20.9,
+       8.2,
+       10.2,
+       17.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       8.1,
+       13.9,
+       7.2,
+       20.7,
+       14.4
+      ],
+      "investing": [
+       -4.3,
+       -25.7,
+       3.8,
+       -20.8,
+       -14.2
+      ],
+      "financing": [
+       -0.2,
+       4.8,
+       -10.7,
+       -0.1,
+       -0.0
+      ],
+      "net_cash_flow": [
+       3.5,
+       -7.0,
+       0.2,
+       -0.2,
+       0.2
+      ],
+      "capex": [
+       -16.8,
+       -49.2,
+       -14.9,
+       -0.5,
+       -42.7
+      ],
+      "free_cash_flow": [
+       -8.7,
+       -35.3,
+       -7.7,
+       20.2,
+       -28.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      38.4,
+      58.3,
+      61.3,
+      211.4,
+      204.0
+     ],
+     "finance_costs": [
+      0.8,
+      2.1,
+      2.4,
+      1.7,
+      1.7
+     ],
+     "effective_tax_rate_pct": [
+      26.4,
+      25.6,
+      27.0,
+      24.4,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      8.5,
+      17.3,
+      7.5,
+      0.4,
+      61.4
+     ],
+     "net_debt_cash_only": [
+      -3.2,
+      9.6,
+      -1.2,
+      -1.0,
+      -1.2
+     ],
+     "receivable_days": [
+      90,
+      38,
+      65,
+      60,
+      86
+     ],
+     "inventory_days": [
+      5,
+      4,
+      3,
+      3,
+      6
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544002",
+   "name": "Vivaa Tradecom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    134,
+    198,
+    288,
+    285
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    null,
+    1,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    0.5,
+    0.4,
+    0.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       3.9,
+       3.9,
+       3.9
+      ],
+      "reserves": [
+       null,
+       17.1,
+       17.9,
+       18.5
+      ],
+      "total_equity": [
+       12.3,
+       21.0,
+       21.8,
+       22.4
+      ],
+      "borrowings": [
+       null,
+       4.1,
+       4.1,
+       4.1
+      ],
+      "other_liabilities": [
+       null,
+       37.6,
+       65.5,
+       71.8
+      ],
+      "total_liabilities": [
+       36.9,
+       41.7,
+       69.7,
+       76.0
+      ],
+      "total_assets": [
+       49.2,
+       62.8,
+       91.5,
+       98.4
+      ],
+      "fixed_assets": [
+       null,
+       0.7,
+       0.6,
+       0.0
+      ],
+      "inventories": [
+       null,
+       19.9,
+       22.5,
+       26.3
+      ],
+      "receivables": [
+       null,
+       37.5,
+       64.3,
+       68.5
+      ],
+      "cash": [
+       null,
+       0.4,
+       0.1,
+       0.5
+      ],
+      "current_assets": [
+       null,
+       61.7,
+       90.5,
+       98.0
+      ],
+      "current_liabilities": [
+       null,
+       36.9,
+       64.8,
+       71.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.6,
+       -7.8,
+       -0.2,
+       0.1
+      ],
+      "investing": [
+       -1.2,
+       -0.0,
+       0.0,
+       0.2
+      ],
+      "financing": [
+       -0.2,
+       8.0,
+       -0.1,
+       -0.0
+      ],
+      "net_cash_flow": [
+       null,
+       0.2,
+       -0.2,
+       0.3
+      ],
+      "free_cash_flow": [
+       null,
+       -7.8,
+       -0.2,
+       0.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      533.3,
+      -1114.3,
+      -26.3,
+      15.6
+     ],
+     "finance_costs": [
+      null,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.5,
+      26.9,
+      35.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      null,
+      3.7,
+      4.0,
+      3.6
+     ],
+     "receivable_days": [
+      null,
+      69,
+      82,
+      88
+     ],
+     "inventory_days": [
+      null,
+      37,
+      29,
+      34
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "521222",
+   "name": "Sanblue Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GLOBALE",
+   "name": "Globale Tessile Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.8,
+    2.6,
+    8.1,
+    11.2,
+    14.4
+   ],
+   "operating_profit": [
+    -0.2,
+    -0.3,
+    -0.6,
+    -0.1,
+    0.5
+   ],
+   "net_profit": [
+    -0.3,
+    -0.4,
+    -0.4,
+    -0.1,
+    0.3
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    2.9,
+    2.7,
+    8.4,
+    11.4,
+    14.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 423.3,
+   "revenue_qoq_pct": 28.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -7.3,
+    -12.0,
+    -7.8,
+    -0.6,
+    3.5
+   ],
+   "revenue_text": [
+    "3",
+    "3",
+    "8",
+    "11",
+    "14"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "3",
+    "8",
+    "11",
+    "14"
+   ],
+   "total_income_yoy_pct": 399.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68,
+    55,
+    49,
+    14
+   ],
+   "net_profit_yearly": [
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    -1,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    -1.4,
+    -10.1
+   ],
+   "ttm_net_profit": -0.56,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       10.6,
+       10.6
+      ],
+      "reserves": [
+       null,
+       null,
+       0.4,
+       -1.0
+      ],
+      "total_equity": [
+       11.2,
+       11.7,
+       11.0,
+       9.6
+      ],
+      "borrowings": [
+       null,
+       null,
+       10.2,
+       10.3
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       2.0,
+       5.2
+      ],
+      "total_liabilities": [
+       41.3,
+       25.2,
+       12.2,
+       15.5
+      ],
+      "total_assets": [
+       52.6,
+       36.9,
+       23.2,
+       25.1
+      ],
+      "investments": [
+       null,
+       null,
+       0.2,
+       0.0
+      ],
+      "inventories": [
+       null,
+       null,
+       9.1,
+       10.8
+      ],
+      "receivables": [
+       null,
+       null,
+       2.3,
+       0.7
+      ],
+      "cash": [
+       null,
+       null,
+       2.3,
+       5.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       23.1,
+       24.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       12.5,
+       15.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -16.3,
+       4.1,
+       -0.7,
+       1.6
+      ],
+      "investing": [
+       -1.6,
+       0.5,
+       -1.9,
+       2.5
+      ],
+      "financing": [
+       20.9,
+       -4.0,
+       -0.1,
+       -0.8
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -2.7,
+       3.3
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -0.7,
+       1.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      820.0,
+      null,
+      null
+     ],
+     "finance_costs": [
+      null,
+      null,
+      0.9,
+      1.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      7.9,
+      4.7
+     ],
+     "receivable_days": [
+      null,
+      null,
+      17,
+      18
+     ],
+     "inventory_days": [
+      null,
+      null,
+      68,
+      273
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "HEADSUP",
+   "name": "Heads UP Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "542206",
+   "name": "Nivaka Fashions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "PDS posted record revenue of ₹4,432 Cr in Jul–Sep 2026, up 29.6%; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 10 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name PDS Apparel sourcing Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "PDS's revenue rose 29.6% to a record ₹4,432 Cr, led by the Americas; profit after tax rose 44% to ₹70 Cr.",
+     "text": "4 Nov PDS : revenue ₹4,432 Cr (+29.6%), a record; profit after tax ₹70 Cr (+44%), of which ₹42.4 Cr to shareholders (+41%). Oct Goods exports reached a record $49.47 billion in October 2026. Ministry of Commerce (PIB)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that trade textiles and garments, from global apparel sourcing to fabric and yarn trading.",
+     "text": "PDS is a sourcing company i for international clothing brands and retailers, with offices across Asia, Europe and the Americas. The rest of the group are small fabric and garment traders. Sourcing firms earn a margin on the value of orders they place, so orders from big retailers and freight costs move profit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 10 textile trading companies, most of them small; FinLit keeps them without a sub-industry. PDS, by far the largest, is checked against its reported results.",
+     "text": "Largest listed textile trader, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures PDS ₹4,432 Cr, +29.6% ₹42.4 Cr to shareholders, +41% Apparel sourcing for global brands 4 Nov Source: PDS results, 4 Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "PDS said the Americas drove growth and that orders are visible about nine months ahead; India's goods exports hit a record in October 2026.",
+     "text": "Measure Latest Period What it tells you PDS revenue ₹4,432 Cr (+29.6%) Jul–Sep 2026 A record PDS operating margin 3.5% Jul–Sep 2026 Thin, as for sourcing PDS gross margin 20% Jul–Sep 2026 Before overheads Goods exports $49.47 billion Oct 2026 A record month Sources: PDS; Ministry of Commerce (PIB) ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A sourcing company i earns a margin on each order placed with factories; volumes from large retailers and working capital decide profit.",
+     "text": "Order value. Revenue follows brands' orders. Margin. A few percent after costs. Working capital. Paying factories before brands pay. Currency. Most sales are in dollars."
+    },
+    {
+     "key": "read",
+     "title": "How to read a textile trader",
+     "lead": "A sourcing firm is judged on four things: order growth, operating margin, working capital and its main customers.",
+     "text": "Check What it tells you Order growth Demand Operating margin Efficiency Working capital Cash Customer mix Concentration Region mix Americas, Europe"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can PDS keep growing near 30%? It guides to mid-teens growth for FY27 after a record quarter.",
+     "text": "Supporting Pressuring Record revenue Thin margins Americas orders Retail demand abroad Order visibility Tariffs and freight What would answer it: revenue growth in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "PDS grew 29.6%: brand orders, the Americas, margins and working capital drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Brand orders Global retailers Revenue Americas Largest growth region Led Jul–Sep Margins Operating margin 3.5% Rising Working capital Cash cycle Funding needs"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "PDS guides to mid-teens revenue growth in FY27 and FY28.",
+     "text": "Company What management said When PDS Mid-teens revenue growth in FY27, and close to that in FY28. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Trade deals, export incentives and textile policy shape this group.",
+     "text": "Rule What it does Source Textiles Textile and export schemes. Ministry of Textiles Trade Export data and trade deals. Ministry of Commerce (PIB) Tax GST on textiles. GST rates (PIB) Currency Rupee and forex. RBI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weaker retail demand abroad, tariffs and customer loss would show first.",
+     "text": "Risk The number that would show it early Retail demand abroad Orders Tariffs Pricing Customer loss Revenue Currency Margins"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: trade data for November around 15 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 15 Dec 2026 Trade data for November · Ministry of Commerce Exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did PDS do in Jul–Sep 2026? Revenue +29.6% to a record ₹4,432 Cr; profit after tax +44% to ₹70 Cr. What is a sourcing company? A firm that places and manages orders with factories for brands. Why is the margin so thin? Sourcing firms earn a few percent on large order values."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Textiles Trade data, Oct 2026 (PIB) PDS results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Trading%20-%20Textile%20Products&days=90",
+  "level": "basic_industry",
+  "name": "Trading - Textile Products",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 7,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:11:45+00:00",
+  "insider": "2026-12-23T15:11:45+00:00"
+ }
+}
