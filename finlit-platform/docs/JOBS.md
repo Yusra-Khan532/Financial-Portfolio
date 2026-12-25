@@ -504,7 +504,10 @@ With a 20-minute limit and a slow provider it was killed at the limit every nigh
 4. **Early warning:** `/api/jobs/status` has `nearLimit`: a non-resumable job whose last runs used 70% or more of its limit twice, or that hit its limit in one of the last
    three runs, is shown on the admin Data health banner ("coverage is using 76% of its 22-minute time limit") before it starts failing. Resumable jobs are not judged.
 5. **`coverage` itself** (`audit-coverage --sample 60 --max-minutes 13 --record`): no new company is started after the deadline, what was checked is recorded, one company that
-   hangs is given up after 150 s, and if not one company could be checked (the provider did not answer) it exits 2, a real failure.
+   hangs is given up after 150 s, and if not one company could be checked (the provider did not answer) it exits 2, a real failure, and its record says why
+   (time-outs, companies not started, how often FinEdge asked us to slow down). **25 Dec 2026:** while FinEdge asks us to slow down it reads one company at a
+   time, calls at most 2 s apart (`PACE_MAX_BOUNDED`). Before, three companies shared calls spaced up to 8 s apart, so none finished inside 150 s and a
+   whole 15-minute run checked nothing. A throttling provider now gives a smaller sample, never an empty one (`tests/test_audit_coverage.py`).
 
 **What still cannot be guaranteed:** the data providers (FinEdge, AMFI, Dhan) will sometimes be slow or down; AMFI does not answer from the AWS address range (the fund
 facts job then reports "degraded" with the last good figures kept). A restart of the app (a deploy) ends the jobs in progress ("killed: the supervisor restarted", no
