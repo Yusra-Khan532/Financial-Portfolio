@@ -199,3 +199,35 @@ async def read_blocks(gw: Any, lines: Any, question: str, until: float) -> List[
         return []
     return doc_blocks(got, question, lines) if isinstance(got, dict) else []
 
+
+# ------------------------------------------------------------------------------------------------ an advice question, answered with facts
+# The coordinator's decision (24 Dec 2026, from the owner's live test): behind ASK_EXPLAIN, a question asking FinLit AI to advise on a company
+# ("Should I buy Infosys now?") gets the facts a member weighs (its latest results, valuation against its own history and its peers, the risks
+# and what to watch) with one line saying it is not advice, instead of the fixed refusal. The serve-time gate asks it again in these words, so
+# every figure comes from the same reads as any answer, and the output advice guard and its graders run on it exactly as on any answer. With
+# no company named, or the switch off, the refusal stays.
+NOT_ADVICE = "FinLit AI describes {sym}; it does not advise."
+
+
+def advice_facts_question(symbol: str) -> str:
+    """The describing question an advice question on one company is answered as. Pure: tested."""
+    return f"{symbol}: the latest quarterly results, valuation against its own history and its peers, the main risks, and what to watch next"
+
+
+def not_advice_line(symbol: str) -> str:
+    """The one line above the facts. Pure: tested (it never reads as advice itself)."""
+    return NOT_ADVICE.format(sym=symbol)
+
+
+_FIGURE_LINE = re.compile(r"^- .*\d")
+
+
+def with_not_advice(text: str, symbol: str) -> str:
+    """The facts answer with the one not-advice line placed after its first figure (the coordinator, 24 Dec 2026: it must not read as a
+    refusal), or first when no line holds a figure. Pure: tested."""
+    line = not_advice_line(symbol)
+    rows = (text or "").split("\n")
+    for i, r in enumerate(rows):
+        if _FIGURE_LINE.match(r):
+            return "\n".join(rows[:i + 1] + [line] + rows[i + 1:])
+    return line + "\n\n" + (text or "")
