@@ -107,3 +107,12 @@ html.lp926 .lp-ex-t > button.lp-vk { contain: inline-size; }
   html.lp926 body .top.flh.is-phone > .flh-bar { padding-inline: 4px; column-gap: 2px; }
   html.lp926 body .top.flh.is-phone :is(.flh-btn.flh-free, .flh-ai) { padding-inline: 6px; }
 }
+/* Small words that can be read (WCAG AA, 4.5 to 1; e2e/axe_audit.mjs guards it): the approved colours gave 2.9 for the tag on a light picture, 4.0 for one
+   green figure on a light card and 4.3 for the FinLit chips of the Compare page. Each is only as much stronger as it has to be. */
+html.lp926 {
+  --l926-chip: #2B8259;
+  --l926-up: #1A6C4A;
+}
+html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
+html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
+html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }

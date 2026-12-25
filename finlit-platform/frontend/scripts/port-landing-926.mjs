@@ -153,7 +153,12 @@ function fill(html, start, inner) {
 /** The names no page here may carry (the task: "Never name competitors or AI chatbot brands"). */
 export const BRANDS = /\b(chatgpt|openai|claude|anthropic|gemini|copilot|perplexity|grok|deepseek|screener\.in|tickertape|trendlyne|moneycontrol|zerodha|groww|upstox|morningstar|value research|multibagg)\b/i;
 const SITE = "https://finlitventures.com";
-const noScripts = (s) => s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");
+/** Without its scripts and style sheets: again until none is left, as taking one out can join two halves of another. */
+function noScripts(s) {
+  for (let was = ""; was !== s;) { was = s; s = s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ""); }
+  if (/<\/?(script|style)\b/i.test(s)) throw new Error("a script or a style sheet is left in the page");
+  return s;
+}
 
 /** The pack's fixed figures that the site knows better. Each is a floor or a count of the live site (figures.ts says where it comes from). */
 function figures(t, n) {

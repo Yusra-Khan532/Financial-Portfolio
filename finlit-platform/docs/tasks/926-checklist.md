@@ -63,7 +63,7 @@ Evidence is a test or a measured check of the real page, never a reading of the 
 | 4.1b | One card radius (16 px; 10 px small), hairline borders | done | Side by side with the reference |
 | 4.1c | Cards lift 3 px on hover (mouse only); buttons lift 1 px and press to 98% | done | The pack's rules, unchanged, for a mouse only |
 | 4.1d | Numbered label above a large heading, left-aligned, one background | done | Side by side with the reference |
-| 4.1e | Light theme: small grey labels use #766C56 | done | The pack's colour, unchanged; accessibility check (E8) |
+| 4.1e | Light theme: small grey labels use #766C56 | done | The pack's colour, unchanged; passes the contrast check (E8) |
 | 4.2a | Hero wording and fonts; two columns 1.12fr / 1fr | done | Browser: 614.9 / 549.1 px at 1440 = 1.12 / 1 |
 | 4.2b | Headline sizes at each width | done | Browser: 70.56 px at 1440, 52.3 at 1150, 52.65 at 900 |
 | 4.2c | Tour in a browser frame; dark page plays the light tour and the light page the dark tour; visible at every width | done | Browser: the dark page plays the light tour, the light page the dark one |
@@ -121,7 +121,7 @@ Evidence is a test or a measured check of the real page, never a reading of the 
 | E5 | No other page changed: dashboard, company report, screeners, portfolio pages | done | See R3 |
 | E6 | Every tag opens the footer disclaimer | done | See R17 |
 | E7 | Motion checks | done | See 4.2f to 4.7c, R12 |
-| E8 | Lighthouse accessibility ≥ 95, no console errors | changed | Accessibility 100 on phone and desktop, no console error. Left as approved: white on #2F8A5F Compare chips (4.26 to 1), Disclaimer tags on light pictures (2.9), one small green label (4.0) |
+| E8 | Lighthouse accessibility ≥ 95, no console errors | done | Lighthouse accessibility 100 on phone and desktop, no console error. The site's own gate (`e2e/axe_audit.mjs`) covers all three views now, with no serious finding. For that, three small colours are a shade stronger than approved: the Disclaimer tag on a light picture, one green figure on a light card, the Compare page's FinLit chips |
 | E9 | "Animations use transform and opacity only, and run smoothly on a" (the description ends here, mid-sentence) | changed | The loops move by transform and opacity; the ring fill and the nudge of a colour are the pack's own. Far sections are not drawn until near: 20% of the processor against 33% for the reference on a phone-sized screen |
 
 ## What this work does not touch

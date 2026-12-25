@@ -2,7 +2,7 @@
 // Task #926: the redesigned landing page, its Compare page and its plans view. The checklist, point by point with what proves it, is
 // docs/tasks/926-checklist.md; the look (every width from 320 to 2560 px, dark and light) was compared with the approved page in a browser.
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router";
@@ -91,7 +91,7 @@ describe("#926: it cannot reach another page", () => {
   });
   it("only the landing page loads it, as a file of its own", () => {
     const users: string[] = [];
-    const walk = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !/\.test\./.test(n) && /r926\/Landing926/.test(readFileSync(p, "utf8"))) users.push(n); } };
+    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const n = e.name, p = join(d, n); if (e.isDirectory()) walk(p); else if (/\.tsx?$/.test(n) && !/\.test\./.test(n) && /r926\/Landing926/.test(readFileSync(p, "utf8"))) users.push(n); } };
     walk(join(FE, "src"));
     expect(users).toEqual(["Home.tsx"]);
     expect(read("src/pages/Home.tsx")).toContain('lazy(() => import("../landing/r926/Landing926"))');
