@@ -1,0 +1,163 @@
+{
+ "doc_id": "B46",
+ "path": "/learn/economy/credit-ratings-and-independent-directors",
+ "title": "Credit ratings and independent directors: when companies need them",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "When SEBI requires a company to get a credit rating, and how many independent directors a listed company's board must have.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI LODR Regulations</b>, amended to 22 Jan 2026</span><span>Next release <b>When SEBI amends the regulations</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Independent director": "A non-executive director, other than a nominee director, with no material relationship with the company, its promoters or its management, as SEBI's listing regulations define it.",
+  "Credit rating agency": "A company registered with SEBI that grades how likely a borrower is to repay a debt on time.",
+  "Non-convertible securities": "Debt securities, non-convertible redeemable preference shares and similar instruments that cannot be turned into equity shares.",
+  "Superior-voting shares": "Equity shares that carry more votes per share than ordinary shares; SR shares for short."
+ },
+ "questions": [
+  "When must a company get a credit rating or appoint independent directors?",
+  "How many independent directors must a listed company have?"
+ ],
+ "ai_answers": [
+  {
+   "q": "When must a company get a credit rating or appoint independent directors?",
+   "a": "A rating from at least one agency for a public debt issue or a listed private placement; independent directors at one-third of a listed company's board with a non-executive chair, half otherwise.",
+   "src": "From Credit ratings and independent directors › When a rating is required; Independent directors · SEBI"
+  },
+  {
+   "q": "How many independent directors must a listed company have?",
+   "a": "One-third with a non-executive chair; half with no regular non-executive chair, a promoter chair or superior-voting shares.",
+   "src": "From Credit ratings and independent directors › Independent directors · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A public debt issue or a listed private placement needs at least one credit rating; a listed board needs a third to a half independent directors.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Debt issue rating</small><b>1 agency</b><span>At least · SEBI NCS</span></div><div class=\"kd-tile\"><small>Independent directors</small><b>⅓ of board</b><span>Non-executive chair · SEBI LODR</span></div><div class=\"kd-tile\"><small>Independent directors</small><b>½ of board</b><span>Other chairs or SR shares · SEBI LODR</span></div><div class=\"kd-tile\"><small>Non-executive directors</small><b>50%</b><span>At least · SEBI LODR</span></div><div class=\"kd-tile\"><small>Board size</small><b>6 directors</b><span>Top 2,000 listed · SEBI LODR</span></div><div class=\"kd-tile\"><small>Woman director</small><b>1 independent</b><span>Top 1,000 listed · SEBI LODR</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 61
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "SEBI's listing regulations were last amended on 22 Jan 2026; from 31 Dec 2024 the independent woman director rule reads simply 'top 1,000 listed entities'.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>22 Jan 2026</time><span>Latest amendment in SEBI's consolidated listing regulations. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780915347745.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a></span></li><li><time>31 Dec 2024</time><span>The independent woman director rule restated for the top 1,000 listed companies, without its earlier phase-in dates. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780915347745.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 32
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "When a rating is required",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An issuer of non-convertible securities gets a rating from at least one credit rating agency, for a public issue and for listing a private placement alike.",
+   "body_html": "<p>Regulation 10 of SEBI's Issue and Listing of Non-Convertible Securities Regulations, 2021 says the issuer shall obtain a credit rating from at least one <span class=\"kd-term\">Credit rating agency</span><button type=\"button\" class=\"kd-i\" data-g=\"Credit rating agency\" aria-label=\"What is Credit rating agency?\">i</button> and disclose it in the offer document. It sits in the chapter that applies both to public issues of debt securities and non-convertible redeemable preference shares and to <span class=\"kd-term\">Non-convertible securities</span><button type=\"button\" class=\"kd-i\" data-g=\"Non-convertible securities\" aria-label=\"What is Non-convertible securities?\">i</button> placed privately and listed.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Case</th><th>Rule</th></tr></thead><tbody><tr><td>Public issue of debt</td><td>Rating from at least one agency, in the offer document</td></tr><tr><td>Private placement, listed</td><td>The same; the placement memorandum lists all ratings obtained</td></tr><tr><td>More than one rating</td><td>Every rating disclosed, including those not accepted</td></tr><tr><td>Rating letter</td><td>Referred to in the offer document and not older than one month on the date of opening of the issue</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 124
+  },
+  {
+   "no": 4,
+   "key": "board",
+   "title": "Independent directors",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Every listed company's board must be at least half non-executive; independent directors make up a third of it with a non-executive chair and half otherwise.",
+   "body_html": "<p>Regulation 17(1) of SEBI's Listing Obligations and Disclosure Requirements Regulations, 2015 sets the board of every listed entity. An <span class=\"kd-term\">Independent director</span><button type=\"button\" class=\"kd-i\" data-g=\"Independent director\" aria-label=\"What is Independent director?\">i</button> is a non-executive director who is not a nominee and meets SEBI's tests of independence.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Board</th><th>Rule (SEBI LODR, regulation 17)</th></tr></thead><tbody><tr><td>Chair is a non-executive director</td><td>At least one-third independent</td></tr><tr><td>No regular non-executive chair</td><td>At least half independent</td></tr><tr><td>Chair is a promoter, or related to a promoter or to senior management</td><td>At least half independent</td></tr><tr><td><span class=\"kd-term\">Superior-voting shares</span><button type=\"button\" class=\"kd-i\" data-g=\"Superior-voting shares\" aria-label=\"What is Superior-voting shares?\">i</button> outstanding</td><td>At least half independent</td></tr><tr><td>Every listed company</td><td>At least half non-executive; at least one woman director</td></tr><tr><td>Top 1,000 listed</td><td>At least one independent woman director</td></tr><tr><td>Top 2,000 listed</td><td>At least six directors</td></tr><tr><td>Non-executive director aged 75 or more</td><td>Needs a special resolution, with the reasons</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 126
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a board against the rule that fits its chair: the same count of independent directors can meet the rule in one company and miss it in another.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Who chairs the board</td><td>Decides whether one-third or half must be independent</td></tr><tr><td>Promoter links</td><td>A promoter chair lifts the requirement to half</td></tr><tr><td>Ratings disclosed</td><td>All ratings, accepted or not, appear in the offer document</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 38
+  },
+  {
+   "no": 6,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes which industries the rules touch; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets/ratings\">Ratings</a></td><td>Every listed debt issue needs at least one agency's rating.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/finance\">Finance companies</a></td><td>Raise much of their money through listed debt.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 23
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about credit ratings and independent directors.",
+   "body_html": "<details class=\"kd-dd\" open><summary>When must a company get a credit rating or appoint independent directors?</summary><div><p>A company must get a credit rating from at least one SEBI-registered agency before it issues debt securities to the public or lists privately placed non-convertible securities (SEBI's NCS Regulations, 2021). A listed company must have independent directors on its board: at least one-third of the board if the chair is a non-executive director, and at least half if there is no regular non-executive chair, if the chair is a promoter or related to one, or if it has superior-voting shares (SEBI's LODR Regulations).</p></div></details><details class=\"kd-dd\"><summary>How many independent directors must a listed company have?</summary><div><p>At least one-third of the board when the chair is a non-executive director; at least half when there is no regular non-executive chair, when the chair is a promoter or related to a promoter or to senior management, or when superior-voting shares are outstanding.</p></div></details><details class=\"kd-dd\"><summary>Must every debt issue have a credit rating?</summary><div><p>Every public issue of debt securities or non-convertible redeemable preference shares, and every listing of privately placed non-convertible securities, needs a rating from at least one credit rating agency, shown in the offer document. If more than one agency rated it, all ratings, including those not accepted, are disclosed.</p></div></details><details class=\"kd-dd\"><summary>What other board rules apply to listed companies?</summary><div><p>At least half the board non-executive and at least one woman director; an independent woman director in the top 1,000 listed companies; at least six directors in the top 2,000; and a special resolution to keep a non-executive director aged 75 or more.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 257
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rating rule is SEBI's NCS Regulations, 2021; the board rules are SEBI's consolidated LODR Regulations, amended up to 22 Jan 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1628592197017.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Issue and Listing of Non-Convertible Securities) Regulations, 2021, regulation 10, as notified 9 Aug 2021</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780915347745.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, consolidated up to 22 Jan 2026, regulation 17</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 36
+  }
+ ]
+}

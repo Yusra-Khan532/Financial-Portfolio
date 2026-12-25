@@ -1,0 +1,136 @@
+{
+ "doc_id": "B84",
+ "path": "/learn/economy/stock-tips-and-guaranteed-returns",
+ "title": "Stock tips and 'guaranteed return' messages: how to check one against SEBI's rules",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "Who may give investment advice in India, the red flags SEBI lists, and where to check a sender, an account or an app and report a fraud.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI caution PR 76/2026</b>, 23 Nov 2026</span><span>Next release <b>No schedule: SEBI issues cautions as needed</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Investment adviser": "A person or firm registered with SEBI to give investment advice for a fee, under the Investment Advisers Regulations, 2013.",
+  "Research analyst": "A person or firm registered with SEBI to publish research reports or recommendations on securities, under the Research Analysts Regulations, 2014.",
+  "Astroturfing": "Planted members of a group posting fake profits and praise so that a tip-giver looks credible, a practice SEBI described on 22 Oct 2026."
+ },
+ "questions": [
+  "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?",
+  "Is a stock tip or \"guaranteed return\" message genuine?",
+  "Who is allowed to give stock tips or investment advice in India?",
+  "Where do I report a fake stock tip or investment scheme?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?",
+   "a": "Check it against SEBI's rules: only SEBI-registered advisers and research analysts may give advice, and SEBI names promises of assured or 'sure shot' returns as a sign of fraud. Check registration on sebi.gov.in; report on SEBI's Market Intelligence portal.",
+   "src": "From Stock tips and 'guaranteed return' messages › Questions people ask · SEBI"
+  },
+  {
+   "q": "Who is allowed to give stock tips or investment advice in India?",
+   "a": "Only SEBI-registered investment advisers (Investment Advisers Regulations, 2013, regulation 3) and research analysts (Research Analysts Regulations, 2014).",
+   "src": "From Stock tips and 'guaranteed return' messages › Who may give advice · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In India only SEBI-registered investment advisers and research analysts may give investment advice, and SEBI lists a promise of guaranteed returns as a sign of fraud.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Registered investment advisers</small><b>1,119</b><span>SEBI list, as on 23 Dec 2026</span></div><div class=\"kd-tile\"><small>Registered research analysts</small><b>2,510</b><span>SEBI list, as on 23 Dec 2026</span></div><div class=\"kd-tile\"><small>Guaranteed returns</small><b>A red flag</b><span>SEBI cautions, 11 Apr 2025 and 23 Nov 2026</span></div><div class=\"kd-tile\"><small>Check an account or UPI ID</small><b>SEBI Check</b><span>siportal.sebi.gov.in</span></div><div class=\"kd-tile\"><small>Report unregistered advice</small><b>Market Intelligence portal</b><span>mi.sebi.gov.in</span></div><div class=\"kd-tile\"><small>Latest SEBI caution</small><b>PR 76/2026</b><span>23 Nov 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Who may give advice",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Giving investment advice or research recommendations in India needs SEBI registration; a tip from anyone else is unregistered advice.",
+   "body_html": "<p>Regulation 3 of the SEBI (Investment Advisers) Regulations, 2013 says no person shall act as an <span class=\"kd-term\">Investment adviser</span><button type=\"button\" class=\"kd-i\" data-g=\"Investment adviser\" aria-label=\"What is Investment adviser?\">i</button> or hold itself out as one without a certificate of registration from SEBI. The Research Analysts Regulations, 2014 set the same rule for a <span class=\"kd-term\">Research analyst</span><button type=\"button\" class=\"kd-i\" data-g=\"Research analyst\" aria-label=\"What is Research analyst?\">i</button>. Some professionals (chartered accountants, company secretaries, cost accountants) are exempt only for advice incidental to their profession. Brokers may send stock tips by bulk SMS only if SEBI lists them under 'Entities Permitted to Send Stock Tips using Bulk SMS' on <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/intermediaries.html\" target=\"_blank\" rel=\"noopener\">its intermediaries page</a>.</p><p>On 23 Dec 2026 SEBI's lists held <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=13\" target=\"_blank\" rel=\"noopener\">1,119 investment advisers</a> and <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14\" target=\"_blank\" rel=\"noopener\">2,510 research analysts</a>, each by name and registration number.</p><p>SEBI's cautions add that dealing with an unregistered entity leaves an investor without SEBI's or the exchanges' grievance routes, SCORES included (11 Apr 2025).</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 137
+  },
+  {
+   "no": 3,
+   "key": "flags",
+   "title": "The red flags SEBI lists",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "SEBI's three latest cautions name the same signs: promised returns, invitation-only groups, planted praise, 'new group' invitations and payments to unknown accounts.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Red flag</th><th>SEBI caution</th></tr></thead><tbody><tr><td>A promise of guaranteed, assured, risk-free or 'sure shot' returns</td><td>PR 22/2025 (11 Apr 2025); PR 76/2026 (23 Nov 2026)</td></tr><tr><td>An invitation to an invitation-only WhatsApp or Telegram group from an unknown number, often with an overseas code such as +44 or +65</td><td>PR 65/2026; PR 76/2026</td></tr><tr><td>Members posting profit screenshots and praise for the 'expert' (planted, SEBI says)</td><td>PR 65/2026 (22 Oct 2026)</td></tr><tr><td>'Our group was banned, join the new one'</td><td>PR 65/2026; PR 76/2026</td></tr><tr><td>'Institutional trading accounts', discounted IPOs or block trades, 'sure shot' IPO allotment</td><td>PR 22/2025; PR 76/2026</td></tr><tr><td>Money to be sent to a bank account not in a SEBI-registered entity's name, or an app shared in the group</td><td>PR 76/2026</td></tr><tr><td>Screenshots of SEBI's website, SEBI letterheads or stamps, or claimed links with SEBI staff</td><td>PR 76/2026</td></tr></tbody></table></div><p>SEBI calls the planted praise <span class=\"kd-term\">Astroturfing</span><button type=\"button\" class=\"kd-i\" data-g=\"Astroturfing\" aria-label=\"What is Astroturfing?\">i</button> (22 Oct 2026). The cautions describe patterns; whether a given message is a fraud is for SEBI and the police to decide.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 164
+  },
+  {
+   "no": 4,
+   "key": "check",
+   "title": "How to check a message",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A sender's registration, a bank account or UPI ID, and a trading app can each be checked on a SEBI site, and a fraud reported to SEBI.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Question</th><th>Where to check</th><th>Note</th></tr></thead><tbody><tr><td>Is the sender registered?</td><td><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/intermediaries.html\" target=\"_blank\" rel=\"noopener\">SEBI: registered intermediaries</a></td><td>Investment advisers and research analysts are listed by name and registration number</td></tr><tr><td>Is the bank account or UPI ID genuine?</td><td><a class=\"kd-lk2\" href=\"https://siportal.sebi.gov.in/intermediary/sebi-check\" target=\"_blank\" rel=\"noopener\">SEBI Check</a></td><td>Named in SEBI's caution of 23 Nov 2026</td></tr><tr><td>Is the trading app genuine?</td><td><a class=\"kd-lk2\" href=\"https://investor.sebi.gov.in/Investor-support.html\" target=\"_blank\" rel=\"noopener\">SEBI: investor support</a></td><td>The apps of SEBI-registered intermediaries</td></tr><tr><td>Is the call from a registered entity?</td><td>Phone number</td><td>SEBI asked intermediaries to use the '1600' number series for service and transaction calls (11 Apr 2025)</td></tr><tr><td>Report an unregistered tip-giver</td><td><a class=\"kd-lk2\" href=\"https://mi.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI: Market Intelligence portal</a></td><td>Named in SEBI's caution of 11 Apr 2025</td></tr><tr><td>Complain about a registered entity</td><td><a class=\"kd-lk2\" href=\"https://scores.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI SCORES</a></td><td>SEBI's online grievance system</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 108
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on stock tips and 'guaranteed return' messages.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?</summary><div><p>Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and SEBI names a promise of guaranteed returns as a red flag: its cautions of 11 Apr 2025 and 23 Nov 2026 list promises of \"assured or risk free\" or \"sure shot\" returns among the signs of fraud. The rule is regulation 3 of the Investment Advisers Regulations, 2013 (the Research Analysts Regulations, 2014, set the same). Check the sender's registration on <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/intermediaries.html\" target=\"_blank\" rel=\"noopener\">SEBI's list of registered intermediaries</a>, a bank account or UPI ID on <a class=\"kd-lk2\" href=\"https://siportal.sebi.gov.in/intermediary/sebi-check\" target=\"_blank\" rel=\"noopener\">SEBI Check</a>, and a trading app on <a class=\"kd-lk2\" href=\"https://investor.sebi.gov.in/Investor-support.html\" target=\"_blank\" rel=\"noopener\">SEBI's investor support page</a>. Report an unregistered tip-giver on <a class=\"kd-lk2\" href=\"https://mi.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI's Market Intelligence portal</a>; a complaint against a registered entity goes to <a class=\"kd-lk2\" href=\"https://scores.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI SCORES</a>. FinLit judges no message and passes on no tip.</p></div></details><details class=\"kd-dd\"><summary>Is a stock tip or \"guaranteed return\" message genuine?</summary><div><p>Only a SEBI-registered investment adviser or research analyst may give one (1,119 and 2,510 on SEBI's lists as on 23 Dec 2026), and no one can promise a return: SEBI's caution of 23 Nov 2026 tells investors to be wary of offers of \"assured returns\" and \"sure shot returns\". The checks are the registration list, SEBI Check for bank accounts and UPI IDs, and SEBI's list of trading apps; the steps are in the table above.</p></div></details><details class=\"kd-dd\"><summary>Who is allowed to give stock tips or investment advice in India?</summary><div><p>Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations, 2013 (regulation 3: no person may act as or hold itself out as one without SEBI's certificate), or a research analyst under the Research Analysts Regulations, 2014. Brokers may send tips by bulk SMS only if SEBI lists them; the list is on <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/intermediaries.html\" target=\"_blank\" rel=\"noopener\">SEBI's intermediaries page</a>.</p></div></details><details class=\"kd-dd\"><summary>Where do I report a fake stock tip or investment scheme?</summary><div><p>An unregistered entity offering advice goes to <a class=\"kd-lk2\" href=\"https://mi.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI's Market Intelligence portal</a>, which SEBI named for this in its caution of 11 Apr 2025. A complaint against a SEBI-registered entity goes to <a class=\"kd-lk2\" href=\"https://scores.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SCORES</a>, SEBI's grievance system. SEBI notes that a dispute with an unregistered entity gets no SEBI or exchange protection, SCORES included.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 389
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every rule and check is SEBI's own, read on 23 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795578311073.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: PR No. 76/2026, Caution to investors regarding impersonation of SEBI registered intermediaries on closed user groups, 23 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792675550417.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: PR No. 65/2026, Caution to Investors against Stock Tips offered through Invitation-only WhatsApp Groups, 22 Oct 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/may-2025/1746621138080.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: PR No. 22/2025, Caution to public against Fraudulent / Manipulative activities on Social Media Platforms, 11 Apr 2025</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785912187595.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Investment Advisers) Regulations, 2013, amended up to 25 Nov 2025, regulation 3, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=13\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Recognised Intermediaries, Investment Adviser: 1,119 records as on 23 Dec 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Recognised Intermediaries, Research Analyst: 2,510 records as on 23 Dec 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/intermediaries.html\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Intermediaries / Market Infrastructure Institutions, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://scores.sebi.gov.in/\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SCORES grievance portal, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 133
+  }
+ ]
+}

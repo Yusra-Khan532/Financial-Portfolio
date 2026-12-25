@@ -83,6 +83,6 @@ These come in later phases. They're listed here so nothing is forgotten:
   - social profile links (LinkedIn, X, YouTube, Crunchbase);
   - any SEBI registration.
 - **A lawyer's read** of the wording for the "open this company in the DCF calculator" link, before it ships.
-- **`app.finlitventures.com`:** is anything still using it? If not, it can redirect (301) to `finlitventures.com`.
+- **`app.finlitventures.com`:** decided 18 Dec 2026 (task #706, the owner: decide safely, do not ask): every page there now redirects (301) to the same path on `finlitventures.com`; `/api`, `/mcp`, `/.well-known` and an open tab's files keep answering there, because the browser extension and AI assistants may call them. Nothing to do.
 - **The server region:** whether to plan the move from Sydney to Mumbai.
 - **People for outreach:** who posts on Reddit, YouTube and LinkedIn for FinLit, and who pitches the data stories.

@@ -10,6 +10,7 @@ import f3 from "@fontsource-variable/inter/files/inter-greek-wght-normal.woff2?u
 import f4 from "@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2?url";
 import f5 from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url";
 import f6 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import rupee from "../fonts/inter-rupee-wght-normal.woff2?url";
 
 /** [file, unicode-range] per subset, as in @fontsource-variable/inter/wght.css */
 export const INTER_FACES: readonly (readonly [string, string])[] = [
@@ -22,9 +23,12 @@ export const INTER_FACES: readonly (readonly [string, string])[] = [
   [f6, "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"],
 ];
 
+/** S6 (task #666): the rupee sign from its own 1.4 KB file (styles/rupee.css): added last, so it draws the sign instead of the 85 KB latin-ext file. */
+export const RUPEE_FACE = [rupee, "U+20B9"] as const;
+
 export function aliasInter(fonts: FontFaceSet | undefined = typeof document !== "undefined" ? document.fonts : undefined): number {
   if (!fonts || typeof FontFace === "undefined") return 0;
-  for (const [url, unicodeRange] of INTER_FACES)
+  for (const [url, unicodeRange] of [...INTER_FACES, RUPEE_FACE])
     fonts.add(new FontFace("Inter", `url(${url}) format("woff2-variations")`, { weight: "100 900", style: "normal", display: "swap", unicodeRange }));
-  return INTER_FACES.length;
+  return INTER_FACES.length + 1;
 }

@@ -36,17 +36,54 @@ SEEN_MAX = 4096
 _SEEN: "OrderedDict[tuple, Optional[Tuple[bytes, str]]]" = OrderedDict()
 
 
-def stale(summary: Any) -> bool:
-    """A stored summary of a lender built before #1845. Pure: tested."""
+LENDER_RULE = 2            # snapshot.LENDER_RULE (kept equal by a test)
+
+
+def _int(v: Any) -> int:
+    try:
+        return int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def by_kind(summary: Any) -> bool:
+    """22 Dec 2026 (for #899, IRFC): a stored summary of a company the provider files as a lender kind (statements.LENDER_SECTORS) that was not
+    flagged a lender and was built before the lender-by-kind rule (meta.lenderRule). Whether its interest share qualifies is read from its
+    financials (kind_ok). Pure: tested."""
+    from .statements import LENDER_SECTORS
     if not isinstance(summary, dict):
         return False
-    meta = summary.get("meta") or {}
+    sector = str(((summary.get("profile") or {}).get("sector")) or "").strip()
+    return (sector in LENDER_SECTORS and not (summary.get("iqInputs") or {}).get("lender")
+            and _int((summary.get("meta") or {}).get("lenderRule")) < LENDER_RULE)
+
+
+def stale(summary: Any) -> bool:
+    """A stored summary of a lender built before #1845, or of a lender by its kind built before its rule (by_kind). Pure: tested."""
+    if not isinstance(summary, dict):
+        return False
     lender = (summary.get("iqInputs") or {}).get("lender")
-    try:
-        op = int(meta.get("lenderOp") or 0)
-    except (TypeError, ValueError):
-        op = 0
-    return bool(lender) and op < LENDER_OP
+    return (bool(lender) and _int((summary.get("meta") or {}).get("lenderOp")) < LENDER_OP) or by_kind(summary)
+
+
+def kind_ok(financials: Any) -> bool:
+    """The stored financials of a lender by its kind: finance costs at least statements.FINANCIER_SHARE of expenses in one of its two latest
+    yearly or quarterly periods, as statements.financier asks of the provider's rows. Pure: tested."""
+    from .statements import FINANCIER_SHARE
+    for part in ("quarterly", "yearly"):
+        rows = (((financials or {}).get(part) or {}).get("pl") or {}).get("rows") or {}
+        for f, e in list(zip(rows.get("finance_costs") or [], rows.get("expenses") or []))[-2:]:
+            f, e = _n(f), _n(e)
+            if f and e and e > 0 and f / e >= FINANCIER_SHARE:
+                return True
+    return False
+
+
+def needs(summary: Any, financials: Any) -> bool:
+    """Whether a company's stored report is restated: stale, and for a lender by its kind, its interest share qualifies."""
+    if not stale(summary):
+        return False
+    return bool((summary.get("iqInputs") or {}).get("lender")) or kind_ok(financials)
 
 
 def _n(v: Any) -> Optional[float]:
@@ -139,7 +176,7 @@ def restate_summary(body: Any, financials: Any = None) -> Tuple[Any, bool]:
 def restate_sections(sections: Dict[str, Any]) -> Dict[str, Any]:
     """Parsed sections of one company (screener.compute's input): restated when its summary says it is a lender built before #1845."""
     summary = sections.get("summary")
-    if not stale(summary):
+    if not needs(summary, sections.get("financials")):
         return sections
     out = dict(sections)
     fin, _ = restate_financials(sections.get("financials"))
@@ -156,6 +193,13 @@ def restate_body(section: str, body: bytes, etag: str, summary: Any, financials:
     from .. import jsonx
     if section not in ("financials", "ratios", "summary") or not stale(summary):
         return body, etag
+    if by_kind(summary) and not (summary.get("iqInputs") or {}).get("lender"):
+        try:
+            fin_for = jsonx.loads(body) if section == "financials" else financials
+        except Exception:
+            return body, etag
+        if not kind_ok(fin_for):
+            return body, etag
     key = (section, etag, (summary.get("meta") or {}).get("generatedAt"))
     if key in _SEEN:
         _SEEN.move_to_end(key)

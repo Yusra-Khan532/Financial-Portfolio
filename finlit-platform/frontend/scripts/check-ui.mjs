@@ -92,7 +92,8 @@ export function checkText(text, { css = false, isToken = false } = {}) {
       const v = clean(m[1]);
       if (!/^(var\(--(ui-)?fs-[\w-]+\)?|inherit|revert|1em|100%)$/.test(v)) add("font-size", v);
     }
-    if ((m = t.match(WEIGHT))) {
+    // in an @font-face block it is the range of weights the font file holds ("100 900"), not a weight a text uses
+    if (!selector.trim().startsWith("@font-face") && (m = t.match(WEIGHT))) {
       const v = clean(m[1]);
       if (!WEIGHTS.has(v) && !/^var\(--ui-fw-/.test(v)) add("font-weight", v);
     }

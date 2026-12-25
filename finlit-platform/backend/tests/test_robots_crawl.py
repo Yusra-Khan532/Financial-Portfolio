@@ -51,7 +51,7 @@ WASTE = ["/version.json", "/version.json?_=1797113761000", "/funds/compare?ids=1
          "/etfs/compare-index-funds", "/research/stress-lab", "/research/stress-lab/KRBL", "/dcf-calculator?sym=TCS", "/dcf?sym=TCS", "/compare?c=TCS,INFY"]
 OPEN = ["/", "/dcf-calculator", "/compare", "/stocks/TCS", "/stocks/544983", "/companies/f", "/funds", "/funds/120503", "/etfs", "/etfs/NIFTYBEES", "/glossary",
         "/glossary/price-to-earnings-ratio", "/sip-calculator", "/sectors", "/blog", "/about", "/screener", "/learn/economy/pmi", "/research",
-        "/sitemap.xml", "/llms.txt", "/brand/icon-512.png", "/assets/index-abc123.js"]
+        "/sitemap.xml", "/sitemaps/stocks.xml", "/sitemaps/pages.xml", "/llms.txt", "/brand/icon-512.png", "/assets/index-abc123.js"]
 
 
 def test_crawlers_stay_off_the_update_check_and_the_pages_that_are_never_in_search():

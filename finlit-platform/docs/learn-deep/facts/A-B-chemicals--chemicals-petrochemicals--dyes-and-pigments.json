@@ -1,0 +1,3277 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:11:48+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Dyes And Pigments",
+  "column": "basic_industry",
+  "value": "Dyes And Pigments",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Dyes And Pigments",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "AKSHARCHEM",
+    "name": "AksharChem India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.7,
+      "to": 62.7,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.01,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 0.06,
+      "to": 0.06,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.25,
+      "to": 37.24,
+      "change": -0.01
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ARUNAYA",
+    "name": "Arunaya Organics Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ASAHISONG",
+    "name": "Asahi Songwon Colors Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BHAGERIA",
+    "name": "Bhageria Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.77,
+      "to": 71.85,
+      "change": 0.08
+     },
+     "fii": {
+      "from": 0.05,
+      "to": 0.47,
+      "change": 0.42
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 28.18,
+      "to": 27.68,
+      "change": -0.5
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "BODALCHEM",
+    "name": "Bodal Chemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DUCOL",
+    "name": "Ducol Organics & Colours Ltd",
+    "holders": {
+     "promoter": {
+      "from": 46.2,
+      "to": 46.2,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.06,
+      "to": 0.0,
+      "change": -0.06
+     },
+     "public": {
+      "from": 53.74,
+      "to": 53.8,
+      "change": 0.06
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "HPIL",
+    "name": "Hindprakash Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.85,
+      "to": 74.85,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.15,
+      "to": 25.15,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "KIRIINDUS",
+    "name": "Kiri Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 41.71,
+      "to": 41.71,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 16.75,
+      "to": 16.59,
+      "change": -0.16
+     },
+     "dii": {
+      "from": 1.29,
+      "to": 1.47,
+      "change": 0.18
+     },
+     "public": {
+      "from": 40.25,
+      "to": 40.22,
+      "change": -0.03
+     },
+     "pledge": {
+      "from": 0.22,
+      "to": 0.22,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "MAHICKRA",
+    "name": "Mahickra Chemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PARAGON",
+    "name": "Paragon Fine & Speciality Chemical Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PODDARMENT",
+    "name": "Poddar Pigments Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PROLIFE",
+    "name": "Prolife Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "The data provider did not answer the last time we asked; it is tried again automatically. (HTTP 502)"
+     }
+    }
+   },
+   {
+    "symbol": "SHREEPUSHK",
+    "name": "Shree Pushkar Chemicals & Fertilisers Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SUDARCOLOR",
+    "name": "Sudarshan Colorants India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.26,
+      "to": 70.26,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.16,
+      "to": 0.14,
+      "change": -0.02
+     },
+     "dii": {
+      "from": 0.5,
+      "to": 0.5,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.08,
+      "to": 29.1,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SUDARSCHEM",
+    "name": "Sudarshan Chemical Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ULTRAMAR",
+    "name": "Ultramarine & Pigments Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "UNILEX",
+    "name": "Unilex Colours & Chemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "YCCL",
+    "name": "Yasons Chemex Care Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 6,
+    "rose": 1,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 6,
+    "rose": 2,
+    "fell": 2,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 6,
+    "rose": 1,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 6,
+    "rose": 2,
+    "fell": 3,
+    "held": 1,
+    "medianChange": -0.01,
+    "noData": 12
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 10,
+    "rose": 0,
+    "fell": 0,
+    "held": 10,
+    "medianChange": 0.0,
+    "noData": 8,
+    "withPledge": 1,
+    "ofWithFigures": 10,
+    "medianPledgeAmongPledged": 0.22,
+    "largest": [
+     {
+      "symbol": "KIRIINDUS",
+      "name": "Kiri Industries Ltd",
+      "pledgedPctOfPromoterShares": 0.22
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 54.42,
+    "to": 54.44,
+    "change": 0.02,
+    "companies": 6
+   },
+   "fii": {
+    "from": 8.88,
+    "to": 8.89,
+    "change": 0.01,
+    "companies": 6
+   },
+   "dii": {
+    "from": 0.76,
+    "to": 0.85,
+    "change": 0.09,
+    "companies": 6
+   },
+   "public": {
+    "from": 35.95,
+    "to": 35.82,
+    "change": -0.13,
+    "companies": 6
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Chemicals": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -1052.0,
+      "equityHoldingsCr": 122161.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 66.0,
+      "equityHoldingsCr": 121640.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": -370.0,
+      "equityHoldingsCr": 119017.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -862.0,
+      "equityHoldingsCr": 112251.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": 41.0,
+      "equityHoldingsCr": 119343.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -133.0,
+      "equityHoldingsCr": 119522.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -2310.0,
+    "netCrSumText": "−2,310",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 2,
+    "soldIn": 4,
+    "holdingsCrLatest": 122161.0,
+    "holdingsChangeCr": 2639.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Chemicals sector, of which Dyes And Pigments is a part; never quote them as Dyes And Pigments's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "colourtex",
+    "name": "Colourtex Industries Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Dyes And Pigments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes disperse, reactive, vat, acid and solvent dyes and dye intermediates, performance chemicals, textile printing inks and pharma-grade intermediates at five units in Gujarat (Sachin, Pandesara near Surat, Vilayat in Bharuch); held 100% by the Jariwala family (CareEdge rationale of 24 Mar 2026).",
+    "aliases": [
+     "Colourtex",
+     "CIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jaychem",
+    "name": "Jay Chemical Industries Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Dyes And Pigments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes reactive dyes (brands Jakozol and Jakofix), disperse dyes, dye intermediates and surfactants at Khambhat, Gujarat, with marketing arms in Turkey, Vietnam and Mexico; promoted by the Kharawala family (CareEdge rationale of 25 Mar 2026).",
+    "aliases": [
+     "Jay Chemical",
+     "JCIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mazda",
+    "name": "Mazda Colours Ltd",
+    "cin": null,
+    "basic_industry": "Dyes And Pigments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes copper phthalocyanine blue and green pigments and the intermediate copper phthalocyanine crude at Turbhe, Roha and Vapi; owned by the Choksey group since 1992 (CareEdge rationale of 21 Apr 2026).",
+    "aliases": [
+     "Mazda Colours",
+     "MCL"
+    ],
+    "site": null
+   },
+   {
+    "key": "dhanveen",
+    "name": "Dhanveen Pigments Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Dyes And Pigments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes Pigment Green-7 at Bharuch, Gujarat, for paint, plastic and textile ink makers; promoted by the Ramolia family (CareEdge rationale of 9 Jan 2026).",
+    "aliases": [
+     "Dhanveen Pigments",
+     "DPPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "vibfast",
+    "name": "Vibfast Pigments Pvt Ltd (with Vibfast Pigments, the Vibfast group)",
+    "cin": null,
+    "basic_industry": "Dyes And Pigments",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes organic and inorganic pigments (yellow, red, orange, blue, green, ultramarine) for plastic, paint, coating and ink makers, mostly for export; promoted by the Banthia family; CareEdge rates it on the combined figures of the company and the firm Vibfast Pigments (rationale of 17 Dec 2026).",
+    "aliases": [
+     "Vibfast",
+     "VPPL",
+     "Vibfast group"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "colourtex",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹3,760.89 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3760.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3691.82 3760.89 2780.30"
+   },
+   {
+    "company": "colourtex",
+    "measure": "revenue",
+    "label": "Total operating income, FY24 (₹3,691.82 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3691.82,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3691.82 3760.89 2780.30"
+   },
+   {
+    "company": "colourtex",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Dec 2025 (₹2,780.30 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 2780.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 3691.82 3760.89 2780.30"
+   },
+   {
+    "company": "colourtex",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹210.59 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 210.59,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 308.85 210.59 228.76"
+   },
+   {
+    "company": "colourtex",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY24 (₹308.85 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 308.85,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 308.85 210.59 228.76"
+   },
+   {
+    "company": "colourtex",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹42.90 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 42.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 129.34 42.90 NA"
+   },
+   {
+    "company": "colourtex",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24 (₹129.34 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 129.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 129.34 42.90 NA"
+   },
+   {
+    "company": "colourtex",
+    "measure": "op_margin",
+    "label": "PBILDT margin, FY25 (5.60%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5.6,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 1,
+    "quote": "PBILDT margin declined to 5.60% in FY25 vis-à-vis its erstwhile margin of 15-17%"
+   },
+   {
+    "company": "colourtex",
+    "measure": "market_share",
+    "label": "Share of the domestic dyestuff industry, as CareEdge states it (about 29%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 29,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 1,
+    "quote": "with ~29% market share in the domestic dyestuff industry"
+   },
+   {
+    "company": "colourtex",
+    "measure": "capacity",
+    "label": "Installed capacity for dyes (1,42,760 tonnes a year) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2025-12-31",
+    "value": 142760,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "an installed capacity of 142,760 MTPA for dyes and 18,000 MTPA for performance chemicals"
+   },
+   {
+    "company": "colourtex",
+    "measure": "export_share",
+    "label": "Exports as a share of total sales, FY25 (about 33%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 33,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 3,
+    "quote": "CIPL’s export sales accounted for ~33% of total sales in FY25"
+   },
+   {
+    "company": "colourtex",
+    "measure": "net_worth",
+    "label": "Net worth at 31 Mar 2025 (about ₹2,957 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2957,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "strong net-worth base of ~₹2,957 crore"
+   },
+   {
+    "company": "colourtex",
+    "measure": "textile_share_of_dye_use",
+    "label": "Textiles' share of dye and dyestuff consumption, as CareEdge states it (about 80%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-24",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 3,
+    "quote": "textile industry accounts for ~80% of dyes and dyestuffs consumption"
+   },
+   {
+    "company": "jaychem",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated, FY25 (₹1,668.40 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1668.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 1,396.62 1,668.40 1,196.17"
+   },
+   {
+    "company": "jaychem",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated, FY24 (₹1,396.62 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1396.62,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 1,396.62 1,668.40 1,196.17"
+   },
+   {
+    "company": "jaychem",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated, Apr–Dec 2025 (₹1,196.17 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 1196.17,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Total operating income 1,396.62 1,668.40 1,196.17"
+   },
+   {
+    "company": "jaychem",
+    "measure": "operating_profit",
+    "label": "PBILDT, consolidated, FY25 (₹243.02 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 243.02,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "PBILDT 208.22 243.02 188.23"
+   },
+   {
+    "company": "jaychem",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, FY25 (₹108.63 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 108.63,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 86.92 108.63 89.76"
+   },
+   {
+    "company": "jaychem",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, Apr–Dec 2025 (₹89.76 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 89.76,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 86.92 108.63 89.76"
+   },
+   {
+    "company": "jaychem",
+    "measure": "op_margin",
+    "label": "PBILDT margin, FY25 (14.57%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14.57,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, PBILDT margin stood healthy at 14.57% (FY24: 14.91%)"
+   },
+   {
+    "company": "jaychem",
+    "measure": "market_share",
+    "label": "Share of the domestic reactive dye industry, as CareEdge estimates it (about 23%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-25",
+    "value": 23,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "estimated market share of ~23% in the domestic reactive"
+   },
+   {
+    "company": "jaychem",
+    "measure": "export_share",
+    "label": "Exports as a share of total sales, FY25 (50%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Export sales constituted 50% of JCIPL’s total sales in FY25"
+   },
+   {
+    "company": "jaychem",
+    "measure": "net_worth",
+    "label": "Net worth at 31 Mar 2025 (₹1,183 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1183,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 3,
+    "quote": "strong net worth base of ₹1,183 crore as on March 31, 2025"
+   },
+   {
+    "company": "mazda",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹415.47 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 415.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 364.34 415.47 311.05"
+   },
+   {
+    "company": "mazda",
+    "measure": "revenue",
+    "label": "Total operating income, FY24 (₹364.34 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 364.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 364.34 415.47 311.05"
+   },
+   {
+    "company": "mazda",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Dec 2025 (₹311.05 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 311.05,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 364.34 415.47 311.05"
+   },
+   {
+    "company": "mazda",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹4.34 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4.34,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 5.01 4.34 10.98"
+   },
+   {
+    "company": "mazda",
+    "measure": "operating_profit",
+    "label": "PBILDT, Apr–Dec 2025 (₹10.98 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 10.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 5.01 4.34 10.98"
+   },
+   {
+    "company": "mazda",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (a loss of ₹6.63 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -6.63,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) -13.98 -6.63 NA"
+   },
+   {
+    "company": "mazda",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY24 (a loss of ₹13.98 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": -13.98,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) -13.98 -6.63 NA"
+   },
+   {
+    "company": "mazda",
+    "measure": "capacity",
+    "label": "Installed capacity at Turbhe, Roha and Vapi (about 21,000 tonnes a year) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-04-21",
+    "value": 21000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202604130445_Mazda_Colours_Limited.pdf",
+    "page": 2,
+    "quote": "having cumulative installed capacity of ~21000 MTPA"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹256.14 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 256.14,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 295.47 256.14 111.78"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "revenue",
+    "label": "Total operating income, FY24 (₹295.47 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 295.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 295.47 256.14 111.78"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Sep 2025 (₹111.78 Cr, provisional) (read 22 Dec 2026 04:09 IST)",
+    "period": "H1FY26",
+    "period_end": "2025-09-30",
+    "value": 111.78,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 295.47 256.14 111.78"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹17.52 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 17.52,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* 14.81 17.52 5.62"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹5.29 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5.29,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 5.79 5.29 NA"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "capacity",
+    "label": "Installed capacity at Bharuch, 31 Mar 2025 (5,280 tonnes a year) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5280,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "5,280 Metric Ton Per Annum (MTPA) as on March 31, 2025"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "paint_share",
+    "label": "Share of its products that serve the paint industry (about 50%; plastics 30%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "About 50% of DPPL’s products serve the paint industry, 30% the"
+   },
+   {
+    "company": "vibfast",
+    "measure": "revenue",
+    "label": "Total operating income of the combined Vibfast group, FY26 (₹164.88 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 164.88,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 153.69 164.88 119.20"
+   },
+   {
+    "company": "vibfast",
+    "measure": "revenue",
+    "label": "Total operating income of the combined Vibfast group, FY25 (₹153.69 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 153.69,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 153.69 164.88 119.20"
+   },
+   {
+    "company": "vibfast",
+    "measure": "revenue",
+    "label": "Total operating income of the combined Vibfast group, Apr–Sep 2026 (₹119.20 Cr, unaudited) (read 22 Dec 2026 04:09 IST)",
+    "period": "H1FY27",
+    "period_end": "2026-09-30",
+    "value": 119.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 153.69 164.88 119.20"
+   },
+   {
+    "company": "vibfast",
+    "measure": "operating_profit",
+    "label": "PBILDT of the combined Vibfast group, FY26 (₹9.85 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.85,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 7.25 9.85 8.92"
+   },
+   {
+    "company": "vibfast",
+    "measure": "net_profit",
+    "label": "Profit after tax of the combined Vibfast group, FY26 (₹5.11 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 5.11,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 3,
+    "quote": "PAT 3.01 5.11 4.31"
+   },
+   {
+    "company": "vibfast",
+    "measure": "export_share",
+    "label": "Exports as a share of the group's total operating income, FY26 (about 88%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 88,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 2,
+    "quote": "exports constituting ~88% of TOI in FY26 (PY: ~83%)"
+   },
+   {
+    "company": "vibfast",
+    "measure": "capacity_use",
+    "label": "Capacity utilisation of the group, FY26 (about 60%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 60,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202612192747_Vibfast%20Pigments%20Private%20Limited.pdf",
+    "page": 2,
+    "quote": "The group’s capacity utilisation was moderate at ~60% in FY26 (PY: ~56%)"
+   },
+   {
+    "company": "colourtex",
+    "measure": "product_share",
+    "label": "Disperse and reactive dyes' share of revenue, FY25 and Apr–Dec 2025 (over 71%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 71,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Disperse and reactive dyes continue to remain the major revenue contributors, with over 71% contribution"
+   },
+   {
+    "company": "colourtex",
+    "measure": "sludge_to_cement",
+    "label": "Share of sludge sent to cement makers for co-processing (nearly 90%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-24",
+    "value": 90,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "Nearly 90% sludge generated at its dedicated waste disposal site is dispatched to the cement industry for co-"
+   },
+   {
+    "company": "jaychem",
+    "measure": "product_share",
+    "label": "Reactive dyes' share of total revenue, FY25 (85%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 85,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, reactive dyes accounted for 85% of total revenue"
+   },
+   {
+    "company": "jaychem",
+    "measure": "capacity_use",
+    "label": "Capacity utilisation of the disperse dyes unit, Apr–Dec 2025 (32%) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 32,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "improved to 21% in FY25 and further to 32% in 9MFY26"
+   },
+   {
+    "company": "jaychem",
+    "measure": "export_hedge_share",
+    "label": "Share of exports hedged through forward contracts (80%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-25",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "the company hedges all its imports and 80% of the exports through forwards contracts"
+   },
+   {
+    "company": "jaychem",
+    "measure": "roce",
+    "label": "ROCE (operating profit on capital employed), FY25 (11.12%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11.12,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120326_Jay_Chemical_Industries_Private_Limited.pdf",
+    "page": 4,
+    "quote": "JCIPL’s ROCE witnessed an improvement to 11.12% in FY25 (FY24: 10.49%)"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "capex",
+    "label": "Expected cost of its copper sulphate and other projects, FY24 to FY26 (about ₹25.5 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 25.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 2,
+    "quote": "total expected project costs of ~₹25.5 crore to be incurred in FY24-FY26"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "cash_from_operations",
+    "label": "Cash flow from operations, FY25 (₹5.55 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 5.55,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "in FY24 to ₹5.55 crore in FY25, primarily due to realisations from trade receivables"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "working_capital_use",
+    "label": "Average use of working capital limits, 12 months to Nov 2025 (about 95%) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY26",
+    "period_end": "2025-11-30",
+    "value": 95,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "remained high at ~95% for 12 months ended November 2025"
+   },
+   {
+    "company": "colourtex",
+    "measure": "cash",
+    "label": "Free cash and bank balance at 31 Dec 2025 (about ₹208 Cr) (read 22 Dec 2026 04:09 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 208,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603130358_Colourtex_Industries_Private_Limited.pdf",
+    "page": 2,
+    "quote": "CIPL had free cash and bank balance of ~₹208 crore as on December 31, 2025"
+   },
+   {
+    "company": "dhanveen",
+    "measure": "export_share",
+    "label": "Export-to-domestic ratio of its sales (70:30) (read 22 Dec 2026 04:09 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 70,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130144_Dhanveen_Pigments_Private_Limited.pdf",
+    "page": 3,
+    "quote": "with an export-to-domestic ratio of 70:30"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 18,
+  "companies_100cr_plus": 13,
+  "total_value_cr": 19946,
+  "total_value_text": "19,946",
+  "top5_share_pct": 82.0,
+  "top10_share_pct": 96.1,
+  "median_pe": 14.8,
+  "median_pb": 1.4,
+  "median_roe": 11.6,
+  "median_roce": 14.4,
+  "median_operating_margin": 9.8,
+  "median_sales_cagr": 10.4,
+  "median_profit_cagr": 3.2,
+  "median_return_1y": 19.4,
+  "median_dividend_yield": 0.2,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 11.1,
+  "with_pe_ttm": 6,
+  "rose_1y": 7,
+  "fell_1y": 6,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 13,
+  "pe_stored_differs": [
+   {
+    "symbol": "BHAGERIA",
+    "pe_stored": 12.3,
+    "pe_ttm": 11.7,
+    "differs_pct": 5.1
+   },
+   {
+    "symbol": "HPIL",
+    "pe_stored": 34.32,
+    "pe_ttm": 35.63,
+    "differs_pct": -3.7
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    917.6,
+    889.6,
+    1067.5,
+    1228.7,
+    1473.8
+   ],
+   "net_profit": [
+    65.8,
+    5054.1,
+    560.8,
+    392.4,
+    100.3
+   ],
+   "revenue_text": [
+    "918",
+    "890",
+    "1,068",
+    "1,229",
+    "1,474"
+   ],
+   "net_profit_text": [
+    "66",
+    "5,054",
+    "561",
+    "392",
+    "100"
+   ],
+   "revenue_yoy_pct": 60.6,
+   "revenue_qoq_pct": 19.9,
+   "net_profit_yoy_pct": 52.4,
+   "net_profit_qoq_pct": -74.4,
+   "op_margin_pct": [
+    6.7,
+    2.3,
+    -7.2,
+    12.1,
+    12.2
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "SUDARSCHEM",
+   "isin": "INE659A01023",
+   "name": "Sudarshan Chemical Industries Ltd",
+   "market_cap": 8896.33,
+   "pe": 101.0,
+   "pb": 2.43,
+   "roe": 2.42,
+   "roce": 5.77,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 39.33,
+   "profit_cagr": -30.86,
+   "operating_margin": 4.95,
+   "return_1y": 19.35,
+   "ret_3m": -10.28,
+   "ret_6m": 25.06,
+   "pct_from_high": 16.98,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "8,896",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 44.6
+  },
+  {
+   "symbol": "KIRIINDUS",
+   "isin": "INE415I01015",
+   "name": "Kiri Industries Ltd",
+   "market_cap": 3055.4,
+   "pe": 0.53,
+   "pb": 0.45,
+   "roe": 85.37,
+   "roce": 87.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -2.58,
+   "profit_cagr": 85.64,
+   "operating_margin": 12.68,
+   "return_1y": -17.72,
+   "ret_3m": -12.93,
+   "ret_6m": 18.59,
+   "pct_from_high": 39.74,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "3,055",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 5804.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 0.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.3
+  },
+  {
+   "symbol": "BODALCHEM",
+   "isin": "INE338D01028",
+   "name": "Bodal Chemicals Ltd",
+   "market_cap": 1587.41,
+   "pe": 10.84,
+   "pb": 1.23,
+   "roe": 11.34,
+   "roce": 14.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 10.41,
+   "profit_cagr": 2.64,
+   "operating_margin": 8.95,
+   "return_1y": 144.74,
+   "ret_3m": -35.09,
+   "ret_6m": 84.47,
+   "pct_from_high": 39.24,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "1,587",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.0
+  },
+  {
+   "symbol": "SHREEPUSHK",
+   "isin": "INE712K01011",
+   "name": "Shree Pushkar Chemicals & Fertilisers Ltd",
+   "market_cap": 1484.29,
+   "pe": 17.07,
+   "pb": 2.31,
+   "roe": 13.53,
+   "roce": 15.66,
+   "dividend_yield": 0.46,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 22.44,
+   "profit_cagr": 19.69,
+   "operating_margin": 9.88,
+   "return_1y": 32.13,
+   "ret_3m": -6.42,
+   "ret_6m": 23.7,
+   "pct_from_high": 29.61,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "1,484",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.4
+  },
+  {
+   "symbol": "BHAGERIA",
+   "isin": "INE354C01027",
+   "name": "Bhageria Industries Ltd",
+   "market_cap": 1322.64,
+   "pe": 12.3,
+   "pb": 2.06,
+   "roe": 16.73,
+   "roce": 19.46,
+   "dividend_yield": 0.82,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 16.8,
+   "profit_cagr": -5.95,
+   "operating_margin": 12.45,
+   "return_1y": 79.92,
+   "ret_3m": -4.62,
+   "ret_6m": 41.06,
+   "pct_from_high": 28.64,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "1,323",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 113.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.7,
+   "pe_stored_vs_ttm_pct": 5.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.6
+  },
+  {
+   "symbol": "ULTRAMAR",
+   "isin": "INE405A01021",
+   "name": "Ultramarine & Pigments Ltd",
+   "market_cap": 1070.33,
+   "pe": 10.48,
+   "pb": 1.23,
+   "roe": 11.57,
+   "roce": 14.45,
+   "dividend_yield": 1.63,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 20.25,
+   "profit_cagr": 7.68,
+   "operating_margin": 15.18,
+   "return_1y": -12.18,
+   "ret_3m": -15.63,
+   "ret_6m": -1.18,
+   "pct_from_high": 21.68,
+   "sector": "Chemicals",
+   "market_cap_text": "1,070",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 102.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.48,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.4
+  },
+  {
+   "symbol": "SUDARCOLOR",
+   "isin": "INE492A01029",
+   "name": "Sudarshan Colorants India Ltd",
+   "market_cap": 808.33,
+   "pe": 14.81,
+   "pb": 1.34,
+   "roe": 9.06,
+   "roce": 11.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 1.33,
+   "profit_cagr": -27.33,
+   "operating_margin": 8.88,
+   "return_1y": -23.59,
+   "ret_3m": -6.01,
+   "ret_6m": -3.53,
+   "pct_from_high": 24.03,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "808",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 55.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.52,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.1
+  },
+  {
+   "symbol": "ASAHISONG",
+   "isin": "INE228I01012",
+   "name": "Asahi Songwon Colors Ltd",
+   "market_cap": 389.16,
+   "pe": 8.77,
+   "pb": 1.36,
+   "roe": 15.56,
+   "roce": 19.11,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 13.6,
+   "profit_cagr": -10.24,
+   "operating_margin": 11.22,
+   "return_1y": 19.96,
+   "ret_3m": -8.84,
+   "ret_6m": 31.78,
+   "pct_from_high": 20.43,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "389",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "MAHICKRA",
+   "isin": "INE961Y01015",
+   "name": "Mahickra Chemicals Ltd",
+   "market_cap": 304.31,
+   "pe": 42.24,
+   "pb": 8.57,
+   "roe": 20.3,
+   "roce": 30.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.41,
+   "sales_cagr": -0.15,
+   "profit_cagr": 16.23,
+   "operating_margin": 9.85,
+   "return_1y": 88.52,
+   "ret_3m": -0.61,
+   "ret_6m": 26.99,
+   "pct_from_high": 4.23,
+   "sector": "Chemicals",
+   "market_cap_text": "304",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "AKSHARCHEM",
+   "isin": "INE542B01011",
+   "name": "AksharChem India Ltd",
+   "market_cap": 256.45,
+   "pe": 8.92,
+   "pb": 0.91,
+   "roe": 9.91,
+   "roce": 10.66,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 8.61,
+   "profit_cagr": null,
+   "operating_margin": 7.13,
+   "return_1y": 28.68,
+   "ret_3m": -21.83,
+   "ret_6m": 29.24,
+   "pct_from_high": 32.31,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "256",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 28.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.92,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "PODDARMENT",
+   "isin": "INE371C01013",
+   "name": "Poddar Pigments Ltd",
+   "market_cap": 228.63,
+   "pe": 15.19,
+   "pb": 0.6,
+   "roe": 3.92,
+   "roce": 5.45,
+   "dividend_yield": 1.86,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 7.53,
+   "profit_cagr": -9.0,
+   "operating_margin": 5.56,
+   "return_1y": -21.74,
+   "ret_3m": -25.75,
+   "ret_6m": -17.47,
+   "pct_from_high": 35.73,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "229",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "DUCOL",
+   "isin": "INE0LZO01015",
+   "name": "Ducol Organics & Colours Ltd",
+   "market_cap": 211.29,
+   "pe": 18.38,
+   "pb": 2.03,
+   "roe": 11.72,
+   "roce": 16.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 68.34,
+   "profit_cagr": 56.93,
+   "operating_margin": 10.51,
+   "return_1y": -27.93,
+   "ret_3m": -12.48,
+   "ret_6m": 3.59,
+   "pct_from_high": 31.18,
+   "sector": "Chemicals",
+   "market_cap_text": "211",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "HPIL",
+   "isin": "INE05X901010",
+   "name": "Hindprakash Industries Ltd",
+   "market_cap": 131.82,
+   "pe": 34.32,
+   "pb": 2.29,
+   "roe": 6.66,
+   "roce": 11.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.88,
+   "sales_cagr": 4.51,
+   "profit_cagr": 3.78,
+   "operating_margin": 6.48,
+   "return_1y": -15.49,
+   "ret_3m": -6.4,
+   "ret_6m": -12.31,
+   "pct_from_high": 26.97,
+   "sector": "Dyes And Pigments",
+   "market_cap_text": "132",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": 3.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.63,
+   "pe_stored_vs_ttm_pct": -3.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "PARAGON",
+   "isin": "INE0N4G01012",
+   "name": "Paragon Fine & Speciality Chemical Ltd",
+   "market_cap": 82.18,
+   "pe": 9.55,
+   "pb": 0.98,
+   "roe": 10.25,
+   "roce": 14.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 1.55,
+   "profit_cagr": -2.82,
+   "operating_margin": 11.05,
+   "return_1y": -11.67,
+   "ret_3m": -12.5,
+   "ret_6m": -13.4,
+   "pct_from_high": 35.29,
+   "sector": "Chemicals",
+   "market_cap_text": "82",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "UNILEX",
+   "isin": "INE0B2801011",
+   "name": "Unilex Colours & Chemicals Ltd",
+   "market_cap": 47.66,
+   "pe": 3.66,
+   "pb": 0.61,
+   "roe": 10.34,
+   "roce": 13.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.47,
+   "return_1y": 0.0,
+   "ret_3m": 32.14,
+   "ret_6m": 32.14,
+   "pct_from_high": 16.17,
+   "sector": "Chemicals",
+   "market_cap_text": "48",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "PROLIFE",
+   "isin": "INE994V01012",
+   "name": "Prolife Industries Ltd",
+   "market_cap": 25.79,
+   "pe": 5.42,
+   "pb": 0.55,
+   "roe": 10.13,
+   "roce": 13.79,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -12.18,
+   "profit_cagr": -14.96,
+   "operating_margin": 11.07,
+   "return_1y": -26.74,
+   "ret_3m": -24.64,
+   "ret_6m": 5.0,
+   "pct_from_high": 30.73,
+   "sector": "Chemicals",
+   "market_cap_text": "26",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "ARUNAYA",
+   "isin": "INE0TTG01017",
+   "name": "Arunaya Organics Ltd",
+   "market_cap": 22.36,
+   "pe": 5.98,
+   "pb": 0.48,
+   "roe": 7.97,
+   "roce": 15.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 10.57,
+   "profit_cagr": 28.58,
+   "operating_margin": 7.84,
+   "return_1y": -27.14,
+   "ret_3m": -10.84,
+   "ret_6m": -25.87,
+   "pct_from_high": 59.46,
+   "sector": "Chemicals",
+   "market_cap_text": "22",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "YCCL",
+   "isin": "INE08S201019",
+   "name": "Yasons Chemex Care Ltd",
+   "market_cap": 21.52,
+   "pe": 20.4,
+   "pb": 0.47,
+   "roe": 2.31,
+   "roce": 6.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 33.17,
+   "profit_cagr": -35.05,
+   "operating_margin": 2.98,
+   "return_1y": -2.19,
+   "ret_3m": 31.18,
+   "ret_6m": 9.31,
+   "pct_from_high": 17.41,
+   "sector": "Chemicals",
+   "market_cap_text": "22",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Dyes And Pigments",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SUDARSCHEM",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "KIRIINDUS",
+   "name": "Kiri Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    213.4,
+    173.6,
+    250.5,
+    312.4,
+    298.6
+   ],
+   "operating_profit": [
+    -13.7,
+    -48.6,
+    -142.4,
+    15.9,
+    -4.8
+   ],
+   "net_profit": [
+    19.6,
+    5022.0,
+    514.7,
+    290.2,
+    -22.6
+   ],
+   "other_income": [
+    0.6,
+    101.9,
+    38.8,
+    285.9,
+    -15.6
+   ],
+   "total_income": [
+    214.1,
+    275.5,
+    289.2,
+    598.3,
+    283.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 39.9,
+   "revenue_qoq_pct": -4.4,
+   "net_profit_yoy_pct": -215.0,
+   "op_margin_pct": [
+    -6.4,
+    -28.0,
+    -56.8,
+    5.1,
+    -1.6
+   ],
+   "revenue_text": [
+    "213",
+    "174",
+    "250",
+    "312",
+    "299"
+   ],
+   "net_profit_text": [
+    "20",
+    "5,022",
+    "515",
+    "290",
+    "−23"
+   ],
+   "other_income_text": [
+    "1",
+    "102",
+    "39",
+    "286",
+    "−16"
+   ],
+   "total_income_text": [
+    "214",
+    "276",
+    "289",
+    "598",
+    "283"
+   ],
+   "total_income_yoy_pct": 32.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1497,
+    945,
+    949,
+    740,
+    840
+   ],
+   "net_profit_yearly": [
+    389,
+    107,
+    133,
+    265,
+    5566
+   ],
+   "operating_profit_yearly": [
+    121,
+    -37,
+    -12,
+    -54,
+    -221
+   ],
+   "op_margin_yearly_pct": [
+    8.1,
+    -4.0,
+    -1.3,
+    -7.3,
+    -26.3
+   ],
+   "revenue_cagr_4y_pct": -13.5,
+   "ttm_net_profit": 5804.36,
+   "pe_ttm": 0.53
+  },
+  {
+   "symbol": "BODALCHEM",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "SHREEPUSHK",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "BHAGERIA",
+   "name": "Bhageria Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    204.4,
+    241.5,
+    270.6,
+    286.4,
+    455.7
+   ],
+   "operating_profit": [
+    23.1,
+    19.7,
+    30.6,
+    42.0,
+    84.7
+   ],
+   "net_profit": [
+    11.8,
+    11.2,
+    11.8,
+    34.1,
+    55.9
+   ],
+   "other_income": [
+    1.6,
+    3.0,
+    -4.3,
+    15.6,
+    4.0
+   ],
+   "total_income": [
+    206.0,
+    244.5,
+    266.3,
+    302.0,
+    459.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 123.0,
+   "revenue_qoq_pct": 59.1,
+   "net_profit_yoy_pct": 374.3,
+   "op_margin_pct": [
+    11.3,
+    8.2,
+    11.3,
+    14.7,
+    18.6
+   ],
+   "revenue_text": [
+    "204",
+    "242",
+    "271",
+    "286",
+    "456"
+   ],
+   "net_profit_text": [
+    "12",
+    "11",
+    "12",
+    "34",
+    "56"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "−4",
+    "16",
+    "4"
+   ],
+   "total_income_text": [
+    "206",
+    "244",
+    "266",
+    "302",
+    "460"
+   ],
+   "total_income_yoy_pct": 123.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    601,
+    501,
+    494,
+    595,
+    874
+   ],
+   "net_profit_yearly": [
+    71,
+    15,
+    19,
+    40,
+    46
+   ],
+   "operating_profit_yearly": [
+    116,
+    54,
+    43,
+    81,
+    91
+   ],
+   "op_margin_yearly_pct": [
+    19.4,
+    10.9,
+    8.7,
+    13.7,
+    10.4
+   ],
+   "revenue_cagr_4y_pct": 9.8,
+   "ttm_net_profit": 113.09,
+   "pe_ttm": 11.7
+  },
+  {
+   "symbol": "ULTRAMAR",
+   "name": "Ultramarine & Pigments Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    196.1,
+    195.6,
+    198.7,
+    240.0,
+    251.7
+   ],
+   "operating_profit": [
+    31.6,
+    34.4,
+    26.2,
+    45.5,
+    44.9
+   ],
+   "net_profit": [
+    19.4,
+    27.1,
+    14.2,
+    31.6,
+    29.3
+   ],
+   "other_income": [
+    2.4,
+    3.4,
+    3.0,
+    5.7,
+    3.3
+   ],
+   "total_income": [
+    198.5,
+    199.0,
+    201.7,
+    245.7,
+    254.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.4,
+   "revenue_qoq_pct": 4.9,
+   "net_profit_yoy_pct": 51.5,
+   "op_margin_pct": [
+    16.1,
+    17.6,
+    13.2,
+    18.9,
+    17.8
+   ],
+   "revenue_text": [
+    "196",
+    "196",
+    "199",
+    "240",
+    "252"
+   ],
+   "net_profit_text": [
+    "19",
+    "27",
+    "14",
+    "32",
+    "29"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "3",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "198",
+    "199",
+    "202",
+    "246",
+    "255"
+   ],
+   "total_income_yoy_pct": 28.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    490,
+    557,
+    561,
+    695,
+    775
+   ],
+   "net_profit_yearly": [
+    58,
+    69,
+    58,
+    75,
+    81
+   ],
+   "operating_profit_yearly": [
+    83,
+    101,
+    94,
+    118,
+    124
+   ],
+   "op_margin_yearly_pct": [
+    17.0,
+    18.1,
+    16.7,
+    17.0,
+    16.0
+   ],
+   "revenue_cagr_4y_pct": 12.1,
+   "ttm_net_profit": 102.17,
+   "pe_ttm": 10.48
+  },
+  {
+   "symbol": "SUDARCOLOR",
+   "name": "Sudarshan Colorants India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    183.1,
+    175.7,
+    211.1,
+    222.4,
+    269.8
+   ],
+   "operating_profit": [
+    17.8,
+    11.3,
+    4.4,
+    25.6,
+    34.5
+   ],
+   "net_profit": [
+    16.3,
+    -2.0,
+    13.2,
+    20.4,
+    24.1
+   ],
+   "other_income": [
+    9.5,
+    4.3,
+    8.9,
+    7.3,
+    3.5
+   ],
+   "total_income": [
+    192.6,
+    180.0,
+    220.0,
+    229.7,
+    273.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 47.3,
+   "revenue_qoq_pct": 21.3,
+   "net_profit_yoy_pct": 48.2,
+   "op_margin_pct": [
+    9.7,
+    6.4,
+    2.1,
+    11.5,
+    12.8
+   ],
+   "revenue_text": [
+    "183",
+    "176",
+    "211",
+    "222",
+    "270"
+   ],
+   "net_profit_text": [
+    "16",
+    "−2",
+    "13",
+    "20",
+    "24"
+   ],
+   "other_income_text": [
+    "9",
+    "4",
+    "9",
+    "7",
+    "4"
+   ],
+   "total_income_text": [
+    "193",
+    "180",
+    "220",
+    "230",
+    "273"
+   ],
+   "total_income_yoy_pct": 41.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    840,
+    766,
+    791,
+    825,
+    781
+   ],
+   "net_profit_yearly": [
+    43,
+    19,
+    41,
+    51,
+    45
+   ],
+   "operating_profit_yearly": [
+    62,
+    61,
+    72,
+    82,
+    58
+   ],
+   "op_margin_yearly_pct": [
+    7.3,
+    8.0,
+    9.1,
+    9.9,
+    7.4
+   ],
+   "revenue_cagr_4y_pct": -1.8,
+   "ttm_net_profit": 55.66,
+   "pe_ttm": 14.52
+  },
+  {
+   "symbol": "ASAHISONG",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "MAHICKRA",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "AKSHARCHEM",
+   "name": "AksharChem India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    89.3,
+    80.4,
+    105.8,
+    140.9,
+    160.5
+   ],
+   "operating_profit": [
+    2.4,
+    2.9,
+    5.3,
+    22.6,
+    21.0
+   ],
+   "net_profit": [
+    -1.4,
+    -4.6,
+    4.8,
+    15.2,
+    13.3
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    89.3,
+    80.4,
+    105.9,
+    140.9,
+    160.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 79.7,
+   "revenue_qoq_pct": 13.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    2.6,
+    3.7,
+    5.0,
+    16.1,
+    13.1
+   ],
+   "revenue_text": [
+    "89",
+    "80",
+    "106",
+    "141",
+    "160"
+   ],
+   "net_profit_text": [
+    "−1",
+    "−5",
+    "5",
+    "15",
+    "13"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "89",
+    "80",
+    "106",
+    "141",
+    "161"
+   ],
+   "total_income_yoy_pct": 79.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    380,
+    335,
+    302,
+    346,
+    372
+   ],
+   "net_profit_yearly": [
+    16,
+    -1,
+    -19,
+    5,
+    0
+   ],
+   "operating_profit_yearly": [
+    32,
+    15,
+    2,
+    25,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    8.3,
+    4.6,
+    0.5,
+    7.2,
+    4.6
+   ],
+   "revenue_cagr_4y_pct": -0.5,
+   "ttm_net_profit": 28.74,
+   "pe_ttm": 8.92
+  },
+  {
+   "symbol": "PODDARMENT",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "DUCOL",
+   "name": "Ducol Organics & Colours Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    81,
+    136
+   ],
+   "net_profit_yearly": [
+    5,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    10.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HPIL",
+   "name": "Hindprakash Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    31.3,
+    22.8,
+    30.8,
+    26.6,
+    37.5
+   ],
+   "operating_profit": [
+    0.4,
+    0.7,
+    -0.7,
+    -2.8,
+    0.1
+   ],
+   "net_profit": [
+    0.1,
+    0.4,
+    2.1,
+    0.9,
+    0.3
+   ],
+   "other_income": [
+    0.7,
+    1.2,
+    4.1,
+    4.6,
+    1.6
+   ],
+   "total_income": [
+    32.0,
+    23.9,
+    34.9,
+    31.1,
+    39.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.6,
+   "revenue_qoq_pct": 41.1,
+   "net_profit_yoy_pct": 142.9,
+   "op_margin_pct": [
+    1.4,
+    3.2,
+    -2.3,
+    -10.4,
+    0.3
+   ],
+   "revenue_text": [
+    "31",
+    "23",
+    "31",
+    "27",
+    "37"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "2",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "4",
+    "5",
+    "2"
+   ],
+   "total_income_text": [
+    "32",
+    "24",
+    "35",
+    "31",
+    "39"
+   ],
+   "total_income_yoy_pct": 22.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    101,
+    100,
+    102,
+    115
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "operating_profit_yearly": [
+    4,
+    4,
+    3,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    3.8,
+    3.9,
+    2.6,
+    0.9
+   ],
+   "ttm_net_profit": 3.7,
+   "pe_ttm": 35.63
+  },
+  {
+   "symbol": "PARAGON",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "UNILEX",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "PROLIFE",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ARUNAYA",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "YCCL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "FinLit has not yet assigned companies here; Sudarshan Chemical, now a global pigment maker after buying Heubach, is the largest listed name.",
+     "text": "Listed companies 18 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Sudarshan Chemical Pigments Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Sudarshan Chemical, now one of the world's largest pigment makers after buying Heubach, reported its first quarters as a combined group.",
+     "text": "6 Nov Sudarshan Chemical : the company says it has merged its original Indian business and the acquired Heubach pigment units into one organisation. Oct The Indian crude basket averaged $119.91 a barrel in October, raising costs for colour chemicals. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of dyes, which colour textiles and leather, and pigments, which colour paints, plastics, inks and cosmetics.",
+     "text": "India is one of the world's largest dye exporters, with makers clustered in Gujarat and Maharashtra. Sudarshan Chemical makes pigments i ; Kiri Industries and Bodal Chemicals make dyes and dye intermediates; Ultramarine Pigments makes blue pigments; Asahi Songwon and Sudarshan Colorants make pigments. Margins depend on oil-based raw materials, Chinese prices and textile demand."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 18 dye and pigment companies; FinLit keeps them without a sub-industry, so the table below shows each one's FinLit figures.",
+     "text": "Main listed dye and pigment makers, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Sudarshan Chemical ₹2,743 Cr, +14.9% ₹28 Cr, +136.2% Pigments, global FinLit Kiri Industries ₹299 Cr, +39.9% Loss ₹23 Cr Dyes and intermediates FinLit Bodal Chemicals ₹863 Cr, +79.7% ₹81 Cr, +1259.6% Dyes and intermediates FinLit Meghmani Organics ₹667 Cr, +15.5% ₹34 Cr, +193.3% Pigments and agrochemicals FinLit Ultramarine & Pigments ₹252 Cr, +28.4% ₹29 Cr, +51.5% Blue pigments FinLit Sudarshan Colorants ₹270 Cr, +47.3% ₹24 Cr, +48.2% Pigments FinLit Asahi Songwon Colors ₹201 Cr, +66.5% ₹15 Cr, +569.8% Pigments FinLit Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Several companies earn small profits, so large percentage changes come from small bases. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Paint, plastics and textiles drive colour demand; crude averaged $119.91 a barrel in October 2026, nearly double a year earlier.",
+     "text": "Measure Latest Period What it tells you Indian crude basket $119.91 a barrel Oct 2026 $65.08 a year earlier Consumer durables output (IIP) +21.4% Oct 2026 Plastics and coatings Capital goods output (IIP) +22.5% Oct 2026 Industrial coatings Retail inflation (CPI) 6.09% Oct 2026 Consumer demand Goods exports $49.47 billion Oct 2026 A record month Sources: PPAC ; MoSPI ; Ministry of Commerce."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Colour makers earn a margin over oil-based intermediates; speciality pigments i earn more than bulk dyes, where China sets prices.",
+     "text": "Raw materials. Benzene-based intermediates track crude. Chinese prices. Set the ceiling for bulk dyes. Customers. Paint, plastics, ink and textile makers. Exports. Europe and the Americas are big buyers."
+    },
+    {
+     "key": "read",
+     "title": "How to read a dye or pigment company",
+     "lead": "Read volumes, gross margin, raw material costs and export mix first; small profits make growth rates swing.",
+     "text": "Check What it tells you Volumes Demand Gross margin Pricing against intermediates Export share Europe, US demand Effluent compliance Plant risk Debt Acquisitions"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will the Heubach merger pay off for Sudarshan? The acquired units are now being run as one group with its Indian business.",
+     "text": "Supporting Pressuring One combined group Integration costs Global customer base Weak European demand Paint and plastics demand Crude costs What would answer it: Sudarshan's combined margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Colour makers' margins follow crude, Chinese prices, paint and plastics demand, and textile exports.",
+     "text": "Driver What it means for companies here The evidence so far Crude Raw material costs $119.91 a barrel in October Chinese supply Sets bulk dye prices Price pressure Paint and plastics Pigment demand Durables output +21.4% Textile exports Dye demand Exports at a record"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Sudarshan Chemical says it now runs its Indian and acquired pigment businesses as one group; no numeric guidance is shown here.",
+     "text": "Company What management said When Sudarshan Chemical Integration of the acquired Heubach units with its Indian business into one organisation. Results call, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Pollution rules, chemical import duties and anti-dumping cases shape colour makers.",
+     "text": "Rule What it does Source Chemicals policy Industry data and policy. Department of Chemicals and Petrochemicals Pollution Effluent rules for dye plants. CPCB Trade Anti-dumping duties on dyes. Ministry of Commerce Crude prices Indian crude basket. PPAC"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Chinese prices, effluent rules and crude costs would show first.",
+     "text": "Risk The number that would show it early Chinese prices Bulk dye margins Effluent rules Plant shutdowns Crude costs Gross margin European demand Exports"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget, with chemical duties, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "What is the difference between dyes and pigments? Dyes dissolve and colour textiles; pigments do not dissolve and colour paints and plastics. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. Who is the largest? Sudarshan Chemical, which bought Germany's Heubach pigment group."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : crude basket Department of Chemicals and Petrochemicals Sudarshan Chemical results and call, Nov 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

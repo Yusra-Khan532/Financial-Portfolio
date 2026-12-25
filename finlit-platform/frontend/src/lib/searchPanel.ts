@@ -53,7 +53,7 @@ export type StockE = {
   sector: string; industry: string; mc: number; rank: number;
   price: number | null; chg: number | null; date: string | null; held: boolean; ready: boolean; logo: string | null;
   /** Prism (Gold): the fundamental score 0-100 and its word, its four parts, the two technical scores (-100..+100) */
-  prism: number | null; label: string | null; parts: (number | null)[] | null; st: number | null; lt: number | null;
+  prism: number | null; label: string | null; parts: (number | null)[] | null; st: number | null; lt: number | null; score: ScoreState;
   _n: string; _w: string[]; _sym: string; _acr: string; _acr2: string;
 };
 export type FundE = {
@@ -84,7 +84,27 @@ export function prepStock(name: string, sym: string, bse: boolean): Pick<StockE,
 }
 
 /** What the panel knows of a company besides the search list: its price (one source for the row and the preview) and its Prism figures. */
+/** Task #879: why a company's score is there or not. "wait": the screener's list, where the stored scores come from, is still loading; "error": it or
+ *  its scores could not be read; "none": no stored rating; "declined": Prism looked, and the filed data was not enough. Only the last two say anything
+ *  about the company. */
+export type ScoreState = "rated" | "wait" | "error" | "none" | "declined";
+type ScoreRow = { prism_final?: number | null; prism_state?: string | null };
+export function scoreState(list: { data?: unknown; isError?: boolean }, row: ScoreRow | undefined): ScoreState {
+  if (row?.prism_final != null) return "rated";
+  if (!list.data) return list.isError ? "error" : "wait";
+  if (row?.prism_state === "stored") return "declined";
+  // null: the list was made for a plan without Prism (the server sends its fields empty), so it says nothing about a rating
+  return row && (row.prism_state === null || row.prism_state === "error") ? "error" : "none";
+}
+/** The row's words and the details' sentence for a score that is not there. */
+export const NO_SCORE: Record<Exclude<ScoreState, "rated">, { cell: string; note: string }> = {
+  wait: { cell: "…", note: "Reading the score…" },
+  error: { cell: "Could not load", note: "The Prism scores could not be loaded just now. The company’s full report says whether it has one." },
+  none: { cell: "Not rated yet", note: "Not rated yet. Ratings are added every night, largest companies first." },
+  declined: { cell: "Not rated", note: "Prism could not rate this company: its filed history or data is not enough for a rating." },
+};
 export type StockExtra = {
+  score?: ScoreState;
   price?: number | null; chg?: number | null; date?: string | null; logo?: string | null; mc?: number | null;
   prism?: number | null; label?: string | null; parts?: (number | null)[] | null; st?: number | null; lt?: number | null;
 };
@@ -107,7 +127,7 @@ export function stocksFromIndex(idx: IndexLike | undefined, extra: (sym: string)
     out.push({
       k: "stock", id: "s:" + sym, sym, name: r[1] || sym, bse, bseCode: r[2] || null, sector, industry, mc, rank: 0,
       price: x.price ?? null, chg: x.chg ?? null, date: x.date ?? null, held: held.has(sym), ready: !!r[3], logo: x.logo ?? null,
-      prism: x.prism ?? null, label: x.label ?? null, parts: x.parts ?? null, st: x.st ?? null, lt: x.lt ?? null,
+      prism: x.prism ?? null, label: x.label ?? null, parts: x.parts ?? null, st: x.st ?? null, lt: x.lt ?? null, score: x.score ?? "wait",
       ...prepStock(r[1] || sym, sym, bse),
     });
   });

@@ -48,7 +48,7 @@ const PACK_COMBINED: Record<string, string> = {
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
   "Concall monitor": "Y", "IPO": "Y", "News & filings": "Y", "News Journal": "Y",
-  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N",
+  "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "No FinLit Prism",   // 23 Dec 2026: free to install, term cards for everyone; the company card has FinLit Prism on Gold and Platinum (backend ext_api)
   // 21 Dec 2026 (the owner): Connect AI assistants is for administrators only until its plan is decided, so it is in no plan and off the table
 };
 
@@ -126,12 +126,12 @@ describe("task #411: the tour", () => {
     for (const f of ["finlit-tour-light-720p.mp4", "finlit-tour-dark-720p.mp4", "golive/tour-poster.jpg", "golive/tour-dark-poster.jpg"]) expect(statSync(join(PUB, f)).size, f).toBeGreaterThan(50_000);
     document.documentElement.setAttribute("data-theme", "light");
     let r = landing();
-    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849");
+    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849c");
     r.stop(); cleanup();
     document.documentElement.setAttribute("data-theme", "dark");
     r = landing();
     const v = r.container.querySelector("video.lp-tour") as HTMLVideoElement;
-    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849");
+    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849c");
     expect(v.getAttribute("poster")).toBe("/landing/finlit-tour-light-poster.webp");   // S6 (task #666): the same frame as golive/tour-poster.jpg, half the bytes
     r.stop();
   });

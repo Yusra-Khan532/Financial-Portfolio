@@ -53,7 +53,7 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
         ds_state = await data_source.sync(store.pool, store.redis)   # Part 13: a refused key found by any process is kept; the modes reach every process
         refused = (ds_state or {}).get("refused")
         alert = data_source.fallback_alert(ds_state)
-        if alert:   # one alert for the safety net, instead of "update the FinEdge key" (FinEdge ends on 20 Dec 2026)
+        if alert:   # one alert for the safety net, instead of "update the FinEdge key" (FinEdge's access has an end, finedge_end.py)
             out.append(alert)
         for p, detail in (await signals.credential_refused()).items():
             if p == "finedge" and refused:
@@ -182,7 +182,7 @@ async def supervise(settings: Any, once: bool = False, dry_run: bool = False, wa
 async def run_canary(settings: Any, store: Any) -> int:
     """Task #837: the comparison reads only the database (the exchange's own close as the reference, canary.run). One FinEdge quote is asked apart,
     only while FinEdge has a key, so a FinEdge that answers again still steps the data-source safety net back (Part 13); its answer is recorded as
-    `finedgeProbe` and never decides `ok`, so the canary keeps working after FinEdge ends (20 Dec 2026)."""
+    `finedgeProbe` and never decides `ok`, so the canary keeps working after FinEdge ends."""
     from datetime import datetime
     now = datetime.now(timezone.utc)
     previous = None
@@ -208,9 +208,12 @@ async def finedge_probe(settings: Any, store: Any) -> str:
     from ..finedge import FinEdgeClient
     try:
         async with FinEdgeClient(settings, routed=False) as client:   # FinEdge itself (Part 13)
-            await client.get("/quote", {"symbol": canary_mod.CORE[0]}, timeout=10)
+            body = await client.get("/quote", {"symbol": canary_mod.CORE[0]}, timeout=10)
     except Exception as exc:   # FinEdge down, refused or ended: reported, and the canary's result stands on the exchange's figures
         return f"FinEdge did not answer ({type(exc).__name__})"
+    from .. import dataplatform as dp
+    if not dp.has_rows(body):   # task #923: an empty answer is FinEdge gone dark in another form, never a reason to step the safety net back
+        return "FinEdge answered with no figures: the safety net stays as it is"
     await clear_credential(store.redis, "finedge")      # a call went through: the key is accepted
     from .. import data_source
     await data_source.clear_refused(store.pool, store.redis, "canary")   # Part 13: FinEdge answers again, so the safety net steps back

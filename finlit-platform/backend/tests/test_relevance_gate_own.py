@@ -49,6 +49,23 @@ def test_the_recall_check_a_piece_titled_with_the_questions_name_and_one_more_of
     assert "what" not in ladder.anchors_of("Is the US yield curve inverted now? What is the 2-year vs 10-year spread?"), "a later sentence's opening word"
 
 
+NBFC_FUNDING = {"doc": "Non Banking Financial Company (NBFC)", "heading": "Funding costs and interest rates",
+                "cite": "FinLit Learn: Non Banking Financial Company (NBFC) › Funding costs and interest rates",
+                "text": "Lenders that take no deposits borrow from banks and the bond market, so their costs follow market rates."}
+
+
+def test_a_plural_acronym_anchors_its_singular_and_a_common_word_never_does():
+    # the coordinator, 22 Dec 2026, after the recall check's BNK-12 miss ("NBFCs" in the question, "NBFC" in the title)
+    assert {"nbfc", "nbfcs"} <= ladder.anchors_of("How are NBFCs funded?")
+    assert {"reit", "fii", "psu", "etf"} <= ladder.anchors_of("Do REITs, FIIs, PSUs and ETFs pay out more?")
+    assert ladder.anchors_of("How do Banks and Funds compare?") == {"banks", "funds"}      # capitalised words: never cut to a singular
+    assert ladder.anchors_of("Why are BANKS falling?") == {"banks"}                         # all capitals: an "S" is part of the word
+    assert ladder.anchors_of("Is GDP up?") == {"gdp"} and ladder.anchors_of("What is the US GDP?") == {"us", "gdp"}
+    q = "How are NBFCs funded, and what happens when funding markets tighten?"
+    assert ladder.relevant([NBFC_FUNDING], q) == [NBFC_FUNDING]
+    assert ladder.relevant([NBFC_FUNDING], "How are banks funded, and what happens when funding markets tighten?") == []
+
+
 def test_the_facts_list_only_the_pieces_on_the_subject():
     lines, used = ladder.facts_of([("search_documents", {"query": "q"}, env(CARBON, GROWTH))], "What is the global growth outlook for 2027?")
     joined = "\n".join(lines)

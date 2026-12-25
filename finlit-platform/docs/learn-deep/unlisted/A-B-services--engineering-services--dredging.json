@@ -1,0 +1,926 @@
+{
+ "doc_id": "A-B-services--engineering-services--dredging",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "ipdpl",
+   "name": "Indian Ports Dredging Private Limited",
+   "cin": "U74999MH2017PTC292712",
+   "basic_industry": "Dredging",
+   "ownership": [
+    "private",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Knowledge Marine & Engineering Works Limited",
+   "what": "A subsidiary of Knowledge Marine & Engineering Works engaged in the business of dredging (Knowledge Marine annual report 2024-25); the parent's board approved a scheme to amalgamate it into the parent on 30 Jan 2026, and on 2 Dec 2026 the Mumbai bench of the National Company Law Tribunal dispensed with the shareholder and creditor meetings for the scheme.",
+   "aliases": [
+    "IPDPL",
+    "Indian Ports Dredging"
+   ],
+   "site": "kmew.in"
+  },
+  {
+   "key": "kippl",
+   "name": "Knowledge Infra Ports Private Limited",
+   "cin": "U74999MH2019PTC324093",
+   "basic_industry": "Dredging",
+   "ownership": [
+    "private",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Knowledge Marine & Engineering Works Limited",
+   "what": "A subsidiary of Knowledge Marine & Engineering Works engaged in the business of dredging (Knowledge Marine annual report 2024-25), part of the same scheme of amalgamation with the parent as Indian Ports Dredging.",
+   "aliases": [
+    "KIPPL",
+    "Knowledge Infra Ports"
+   ],
+   "site": "kmew.in"
+  },
+  {
+   "key": "kspl",
+   "name": "Knowledge Shipyard Private Limited",
+   "cin": null,
+   "basic_industry": "Ship Building & Allied Services",
+   "ownership": [
+    "private",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Knowledge Marine & Engineering Works Limited",
+   "what": "Formerly Kamal Marine & Engineering Works Private Limited, a subsidiary of Knowledge Marine & Engineering Works engaged in ship building, ship repairing and refitting (Knowledge Marine annual report 2024-25; its audited statements for 2025-26).",
+   "aliases": [
+    "Knowledge Shipyard",
+    "Kamal Marine & Engineering Works"
+   ],
+   "site": "kmew.in"
+  },
+  {
+   "key": "kmewoff",
+   "name": "KMEW Offshore Private Limited",
+   "cin": "U74999MH2017PTC291379",
+   "basic_industry": "Port & Port services",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Associate of Knowledge Marine & Engineering Works Limited",
+   "what": "An associate of Knowledge Marine & Engineering Works, a joint venture with Kamal Marine & Engineering Works that owns, operates and charters port ancillary crafts (Knowledge Marine annual report 2024-25).",
+   "aliases": [
+    "KMEW Offshore"
+   ],
+   "site": "kmew.in"
+  },
+  {
+   "key": "kdco",
+   "name": "Knowledge Dredging Co. W.L.L.",
+   "cin": null,
+   "basic_industry": "Dredging",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Knowledge Marine & Engineering Works Limited",
+   "what": "A Bahrain subsidiary of Knowledge Marine & Engineering Works engaged in quarrying and sand mining (Knowledge Marine annual report 2024-25).",
+   "aliases": [
+    "Knowledge Dredging Co"
+   ],
+   "site": "kmew.in"
+  }
+ ],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "dredged_major_ports",
+   "label": "Dredging (maintenance and capital) carried out across major ports, 2017-18 and 2018-19 together (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18 and 2018-19",
+   "value": 159.36,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 4,
+   "quote": "During 2017-18 and 2018-19, dredging (maintenance and capital) of about 159.36 million cum was carried out across major ports of which, the capital dredging accounted for about 20%"
+  },
+  {
+   "measure": "capital_share_of_dredging",
+   "label": "Capital dredging as a share of the dredging at major ports, 2017-18 and 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18 and 2018-19",
+   "value": 20,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 4,
+   "quote": "During 2017-18 and 2018-19, dredging (maintenance and capital) of about 159.36 million cum was carried out across major ports of which, the capital dredging accounted for about 20%"
+  },
+  {
+   "measure": "dredged_quantity_total",
+   "label": "Approximate yearly siltation, all clients in the table (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 84.26,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Grand Total 84.26 81.68 77.68 84.20"
+  },
+  {
+   "measure": "dredged_quantity_total",
+   "label": "Quantity dredged, all clients in the table, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 81.68,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Grand Total 84.26 81.68 77.68 84.20"
+  },
+  {
+   "measure": "dredged_quantity_total",
+   "label": "Quantity dredged, all clients in the table, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 77.68,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Grand Total 84.26 81.68 77.68 84.20"
+  },
+  {
+   "measure": "dredged_quantity_total",
+   "label": "Quantity dredged, all clients in the table, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 84.2,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Grand Total 84.26 81.68 77.68 84.20"
+  },
+  {
+   "measure": "maintenance_dredged_major_ports",
+   "label": "Approximate yearly siltation, major ports (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 78.46,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Major Ports) 78.46 59.58 71.83 77.40"
+  },
+  {
+   "measure": "maintenance_dredged_major_ports",
+   "label": "Maintenance dredging, major ports, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 59.58,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Major Ports) 78.46 59.58 71.83 77.40"
+  },
+  {
+   "measure": "maintenance_dredged_major_ports",
+   "label": "Maintenance dredging, major ports, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 71.83,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Major Ports) 78.46 59.58 71.83 77.40"
+  },
+  {
+   "measure": "maintenance_dredged_major_ports",
+   "label": "Maintenance dredging, major ports, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 77.4,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Major Ports) 78.46 59.58 71.83 77.40"
+  },
+  {
+   "measure": "dredged_other_clients",
+   "label": "Siltation and dredging, naval and shipyard clients (yearly siltation; 2019-20 dredged) (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly / 2019-20",
+   "value": 5.8,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Other): 5.80 3.50 4.65 5.80"
+  },
+  {
+   "measure": "dredged_other_clients",
+   "label": "Dredging for naval and shipyard clients, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 3.5,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Other): 5.80 3.50 4.65 5.80"
+  },
+  {
+   "measure": "dredged_other_clients",
+   "label": "Dredging for naval and shipyard clients, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 4.65,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Other): 5.80 3.50 4.65 5.80"
+  },
+  {
+   "measure": "capital_dredged",
+   "label": "Capital dredging at major ports, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 18.6,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Capital): - 18.60 1.20 1.00"
+  },
+  {
+   "measure": "capital_dredged",
+   "label": "Capital dredging at major ports, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 1.2,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Capital): - 18.60 1.20 1.00"
+  },
+  {
+   "measure": "capital_dredged",
+   "label": "Capital dredging at major ports, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 1.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "Sub Total (Capital): - 18.60 1.20 1.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Cochin Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 22.2,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "5 Cochin Port Trust 22.20 21.00 27.00 25.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Cochin Port: Quantity dredged, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 21.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "5 Cochin Port Trust 22.20 21.00 27.00 25.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Cochin Port: Quantity dredged, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 27.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "5 Cochin Port Trust 22.20 21.00 27.00 25.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Cochin Port: Quantity dredged, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 25.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "5 Cochin Port Trust 22.20 21.00 27.00 25.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Deendayal Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 14.95,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "10 Deendayal Port Trust 14.95 12.30 14.95 14.95"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Deendayal Port: Quantity dredged, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 12.3,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "10 Deendayal Port Trust 14.95 12.30 14.95 14.95"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Syama Prasad Mookerjee Port (Kolkata): Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 11.1,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "1 Syama Prasad Mookerjee Port 11.10 9.30 10.90 7.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Syama Prasad Mookerjee Port (Kolkata): Quantity dredged, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 9.3,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "1 Syama Prasad Mookerjee Port 11.10 9.30 10.90 7.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Syama Prasad Mookerjee Port (Kolkata): Quantity dredged, 2018-19 (read 22 Dec 2026 04:54 IST)",
+   "period": "2018-19",
+   "value": 10.9,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "1 Syama Prasad Mookerjee Port 11.10 9.30 10.90 7.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Syama Prasad Mookerjee Port (Kolkata): Quantity dredged, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 7.8,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "1 Syama Prasad Mookerjee Port 11.10 9.30 10.90 7.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Paradip Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 7.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "2 Paradip Port Trust (incl. sand 7.00 6.00 6.00 6.50"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Paradip Port: Quantity dredged, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 6.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "2 Paradip Port Trust (incl. sand 7.00 6.00 6.00 6.50"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Paradip Port: Quantity dredged, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 6.5,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "2 Paradip Port Trust (incl. sand 7.00 6.00 6.00 6.50"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "New Mangalore Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 6.5,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "6 New Mangalore Port Trust 6.50 6.00 6.00 7.60"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "New Mangalore Port: Quantity dredged, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 7.6,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "6 New Mangalore Port Trust 6.50 6.00 6.00 7.60"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Jawaharlal Nehru Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 10.0,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "9 Jawaharlal Nehru Port Trust * 10.00 - 2.00 10.00"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Mumbai Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 3.33,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "8 Mumbai Port Trust 3.33 3.33 3.33 3.33"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Mormugao Port: Approximate yearly siltation (read 22 Dec 2026 04:54 IST)",
+   "period": "yearly",
+   "value": 2.2,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "7 Mormugao Port Trust 2.20 1.40 1.40 1.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Mormugao Port: Quantity dredged, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 1.4,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "7 Mormugao Port Trust 2.20 1.40 1.40 1.80"
+  },
+  {
+   "measure": "port_dredging",
+   "label": "Mormugao Port: Quantity dredged, 2019-20 (read 22 Dec 2026 04:54 IST)",
+   "period": "2019-20",
+   "value": 1.8,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "7 Mormugao Port Trust 2.20 1.40 1.40 1.80"
+  },
+  {
+   "measure": "capital_dredged_jnpt",
+   "label": "Capital dredging at Jawaharlal Nehru Port, 2017-18 (read 22 Dec 2026 04:54 IST)",
+   "period": "2017-18",
+   "value": 17.5,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 5,
+   "quote": "19 Jawaharlal Nehru Port Trust 17.50"
+  },
+  {
+   "measure": "pmc_threshold",
+   "label": "Project size the guidelines treat as large enough to engage a project management consultant (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 100,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 8,
+   "quote": "Rs. 100 crores may be considered to be a large enough project for engagement of a PMC"
+  },
+  {
+   "measure": "prequalification_works",
+   "label": "Pre-qualification: three similar completed works, each at least this share of the estimated cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 40,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 45,
+   "quote": "Three similar completed works costing not less than the amount equal to 40% of the"
+  },
+  {
+   "measure": "prequalification_works",
+   "label": "Pre-qualification: two similar completed works, each at least this share of the estimated cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 50,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 45,
+   "quote": "Two similar completed works costing not less than the amount equal to 50% of the"
+  },
+  {
+   "measure": "prequalification_works",
+   "label": "Pre-qualification: one similar completed works, each at least this share of the estimated cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 45,
+   "quote": "One similar completed works costing not less than the amount equal to 80% of the"
+  },
+  {
+   "measure": "prequalification_turnover",
+   "label": "Pre-qualification: average annual turnover over the last 3 years as a share of the estimated cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 30,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 45,
+   "quote": "The average annual financial turnover during the last 3 years ending previous financial year shall be atleast30% of the estimated cost put to tender"
+  },
+  {
+   "measure": "mob_demob_capital",
+   "label": "Mobilisation and demobilisation allowance in a capital dredging estimate, share of project cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 10,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 44,
+   "quote": "c7, Mob and Demob 10% of project cost for"
+  },
+  {
+   "measure": "mob_demob_maintenance",
+   "label": "Mobilisation and demobilisation allowance in a maintenance dredging estimate, share of project cost (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 7.5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 44,
+   "quote": "7.5% of project cost for"
+  },
+  {
+   "measure": "insurance_cost",
+   "label": "Insurance in a dredging cost estimate, share of the dredger's depreciation and interest (c1) (read 22 Dec 2026 04:54 IST)",
+   "period": "Dredging Guidelines 2021",
+   "value": 1.6,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Dredging%20Guidelines%20for%20Major%20Ports%202021.pdf",
+   "page": 44,
+   "quote": "c4, Insurance 1.6% of c1"
+  },
+  {
+   "measure": "right_of_first_refusal",
+   "label": "Dredging policy of 12 Feb 2007: Indian-flag dredger owners could match the lowest bid if within this margin (read 22 Dec 2026 04:55 IST)",
+   "period": "from 1 Apr 2007 for 3 years",
+   "value": 10,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/78689882-DredgingPolicy.pdf",
+   "page": 1,
+   "quote": "shall have the right of first refusal if the rate is within 10% of the lowest valid offer"
+  },
+  {
+   "measure": "dci_new_dredger_cost",
+   "label": "Cost of the 12,000 cubic metre trailing suction hopper dredger Cochin Shipyard is building for Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "agreement of 17 Mar 2022",
+   "value": 104.59,
+   "unit": "million euros",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 106,
+   "quote": "The Cost of the dredger is 104.59 million EURO’s"
+  },
+  {
+   "measure": "dci_new_dredger_capacity",
+   "label": "Hopper capacity of the dredger being built for Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 12000,
+   "unit": "cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 106,
+   "quote": "procurement of TSHD of 12,000 m3 capacity"
+  },
+  {
+   "measure": "dci_new_dredger_delivery",
+   "label": "Delivery period of the contract for the new dredger, from its effective date of 14 Nov 2022 (read 22 Dec 2026 04:49 IST)",
+   "period": "2022-26",
+   "value": 34,
+   "unit": "months",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 106,
+   "quote": "with a delivery period of 34 months"
+  },
+  {
+   "measure": "dci_years_of_service",
+   "label": "Years Dredging Corporation of India has served the national maritime sector, per the Ministry (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 49,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 106,
+   "quote": "DCI has been rendering service to the National Maritime Sector for the past 49 years"
+  },
+  {
+   "measure": "csl_vessels_on_order",
+   "label": "Vessels on order at Cochin Shipyard, including one trailing suction hopper dredger for Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "Dec 2025",
+   "value": 46,
+   "unit": "vessels",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 90,
+   "quote": "As of December, 2025, CSL has 46 vessels on order"
+  },
+  {
+   "measure": "ner_waterways_investment",
+   "label": "Investment in 20 national waterways of the Northeastern Region (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 1665,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 11,
+   "quote": "with an investment of Rs. 1,665 crore across 20 National Waterways"
+  },
+  {
+   "measure": "nw2_assured_depth",
+   "label": "Assured depth sought on the Brahmaputra (NW-2) stretches dredged by Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 2.5,
+   "unit": "metres",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 131,
+   "quote": "Fairway development is progressing to ensure an assured depth of 2.5 meters through DCI"
+  },
+  {
+   "measure": "nw2_stretch_1",
+   "label": "Length of the Bangladesh border to Jogighopa stretch dredged by Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 108,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 131,
+   "quote": "dredging across B’Border–Jogighopa (108 km) and Jogighopa–Pandu (147 km) stretches"
+  },
+  {
+   "measure": "nw2_stretch_2",
+   "label": "Length of the Jogighopa to Pandu stretch dredged by Dredging Corporation of India (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 147,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 131,
+   "quote": "dredging across B’Border–Jogighopa (108 km) and Jogighopa–Pandu (147 km) stretches"
+  },
+  {
+   "measure": "nw2_departmental",
+   "label": "Length of the Pandu to Dibrugarh stretch kept open by seven departmental dredgers (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 513,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 131,
+   "quote": "Least Available Depth (LAD) from Pandu to Dibrugarh (513 km) is being maintained using seven departmental dredgers"
+  },
+  {
+   "measure": "nw1_length",
+   "label": "Length of National Waterway-1 (Haldia to Varanasi) under fairway development in 11 stretches (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 1390,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 130,
+   "quote": "a total length of 1,390 km, for creating a dedicated waterway corridor enabling seamless vessel"
+  },
+  {
+   "measure": "jmvp_cost",
+   "label": "Revised cost of the Jal Marg Vikas Project on National Waterway-1 (Nov 2025) (read 22 Dec 2026 04:49 IST)",
+   "period": "Nov 2025",
+   "value": 4600.58,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 11,
+   "quote": "its cost revised to Rs. 4,600.58 crore"
+  },
+  {
+   "measure": "ibp_funding",
+   "label": "Share of fairway development India funds on two stretches in Bangladesh (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 130,
+   "quote": "with 80% funding, though"
+  },
+  {
+   "measure": "green_tugs_phase1",
+   "label": "Green harbour tugs proposed for phase-I of the Green Tug Transition Programme (read 22 Dec 2026 04:49 IST)",
+   "period": "2025-26",
+   "value": 16,
+   "unit": "tugs",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 15,
+   "quote": "A phased procurement strategy has been proposed for deployment of 16 green harbor tugs under phase-I"
+  },
+  {
+   "measure": "major_ports_traffic_9m",
+   "label": "Traffic handled by the major ports, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 672.98,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The 12 Major Ports handled traﬃc of 672.98 MMT during April-December 2025 representing an increase of about 8.22% against 621.87 MMT"
+  },
+  {
+   "measure": "major_ports_traffic_growth",
+   "label": "Growth in major ports traffic, Apr–Dec 2025 on a year earlier (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 8.22,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The 12 Major Ports handled traﬃc of 672.98 MMT during April-December 2025 representing an increase of about 8.22% against 621.87 MMT"
+  },
+  {
+   "measure": "major_ports_traffic_9m_prev",
+   "label": "Traffic handled by the major ports, Apr–Dec 2024 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2024",
+   "value": 621.87,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 12,
+   "quote": "The 12 Major Ports handled traﬃc of 672.98 MMT during April-December 2025 representing an increase of about 8.22% against 621.87 MMT"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Cochin port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 28.43,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "7 Cochin 28.43 37.74"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Cochin port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 37.74,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "7 Cochin 28.43 37.74"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Deendayal (Kandla) port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 116.25,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "12 Deendayal (Kandla) 116.25 150.15"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Deendayal (Kandla) port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 150.15,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "12 Deendayal (Kandla) 116.25 150.15"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Paradip port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 115.26,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "3 Paradip 115.26 150.40"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Paradip port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 150.4,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "3 Paradip 115.26 150.40"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Kolkata port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 13.33,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "1 Kolkata 13.33 16.64"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Kolkata port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 16.64,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "1 Kolkata 13.33 16.64"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Haldia port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 37.65,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "2 Haldia 37.65 47.31"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Haldia port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 47.31,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "2 Haldia 37.65 47.31"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Jawaharlal Nehru port, Apr–Dec 2025 (read 22 Dec 2026 04:49 IST)",
+   "period": "Apr–Dec 2025",
+   "value": 75.43,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "10 Jawaharlal Nehru 75.43 92.11"
+  },
+  {
+   "measure": "port_traffic",
+   "label": "Traffic handled at Jawaharlal Nehru port, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 92.11,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "10 Jawaharlal Nehru 75.43 92.11"
+  },
+  {
+   "measure": "major_ports_traffic_fy25",
+   "label": "Traffic handled at all major ports, 2024-25 (read 22 Dec 2026 04:49 IST)",
+   "period": "2024-25",
+   "value": 854.86,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://shipmin.gov.in/sites/default/files/Annual%20Report%202025-26%20english.pdf",
+   "page": 54,
+   "quote": "Total 672.99 854.86"
+  }
+ ]
+}

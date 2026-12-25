@@ -7,6 +7,8 @@
 //   SCROLL=1 ...      (after the first view, scroll to the end of the page and count what loads as sections come into view)
 //   COLD_ONLY=1 ...   (one load per address, no second visit: use it for the live site)
 //   RUNS=3 node scripts/phone-speed.mjs ...                                    (the median of 3 runs per address)
+//   NOTICE=answered ...   (as a visitor who has answered the cookie notice: on a first visit the notice's text is the largest text on most pages, so
+//                          it is their "main content" in the numbers; this reads the page's own)
 //   HAR=/path/home.har node scripts/phone-speed.mjs https://finlitventures.com /   (also save what was fetched, to replay locally)
 //
 // Never point it at the live site in a loop: the server is small. One load to compare is enough.
@@ -43,6 +45,8 @@ async function visit(context, url) {
     new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__speed.lcp = e.startTime; const el = e.element; window.__speed.lcpEl = el ? `${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.split(" ").slice(0, 2).join(".") : ""} ${(el.textContent || "").trim().slice(0, 60)}` : e.url || ""; } }).observe({ type: "largest-contentful-paint", buffered: true });
     new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__speed.cls += e.value; }).observe({ type: "layout-shift", buffered: true });
   });
+  // the browser's "do not track me" signal counts as Decline (lib/analytics.ts), so the notice does not open
+  if (process.env.NOTICE === "answered") await page.addInitScript(() => { Object.defineProperty(navigator, "globalPrivacyControl", { value: true }); });
   const t0 = Date.now();
   await page.goto(url, { waitUntil: "load", timeout: CAP_MS }).catch(() => undefined);
   // settle: wait until no request has started for SETTLE_MS (or the cap)

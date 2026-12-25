@@ -24,7 +24,13 @@ def test_every_year_ties_out(symbol):
 def test_operating_profit_pbt_pat_recomputed(symbol):
     table = st.profit_and_loss(CONSOLIDATED[symbol])
     rows, n = table["rows"], len(table["periods"])
+    # 22 Dec 2026 (#899): a single year the provider does not hold is kept in its place blank, with its reason (HMVL: FY18, then FY20 on)
+    gaps = {m["period"] for m in table.get("missing") or []}
+    assert gaps == ({"FY19"} if symbol == "HMVL" else set())
     for i in range(n):
+        if table["periods"][i] in gaps:
+            assert all(v[i] is None for v in rows.values() if isinstance(v, list))
+            continue
         revenue, expenses, oi = rows["revenue"][i], rows["expenses"][i], rows.get("other_income", [0] * n)[i] or 0
         fin, dep = rows.get("finance_costs", [0] * n)[i] or 0, rows.get("depreciation", [0] * n)[i] or 0
         exc = rows.get("exceptional_items", [0] * n)[i] or 0

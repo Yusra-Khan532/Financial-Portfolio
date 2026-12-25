@@ -1,0 +1,553 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-services--commercial-services-supplies--data-processing-services",
+ "path": "/learn/sectors/services/commercial-services-supplies/data-processing-services",
+ "title": "Data Processing Services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "The two listed data processing companies, worth ₹257 Cr in all: Tracxn Technologies' private-market data platform and Megri Soft's web and digital services, their Jul–Sep 2026 results, balance sheets and cash flows, and the unlisted data firm Netscribes beside them, from FinLit data, the companies' annual reports and CareEdge's rationales.",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--commercial-services-supplies--data-processing-services.json",
+ "type": "full",
+ "questions": [
+  "Why is Tracxn Technologies making a loss while its revenue holds steady?",
+  "How does a private-market data platform earn its money?",
+  "Which unlisted data firms are there, and how large are they?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies make up Data Processing Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); Tracxn Technologies, a private-market data platform, holds <span class=\"lv\" data-lv=\"c:TRACXN:share_of_value_pct:1\">91.0</span>% of that value and lost ₹4.1 Cr in Jul–Sep 2026.",
+   "body_html": "<p><b>A very small group.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies in Data Processing Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr in all on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>: <a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a>, which sells subscriptions to a database of private companies, and <a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a>, a Chandigarh web and digital services firm. Both have four quarters of results stored on FinLit, but two companies are too few for a median or a sum to say much: every median in this report covers Tracxn Technologies alone (the one company worth ₹100 Cr or more), and the quarterly sums are almost entirely its figures. The report says so wherever it matters, and sets the one unlisted data firm with published accounts, Netscribes Data &amp; Insights, beside them.</p><ol class=\"kd-kf\"><li><b>Size.</b> <span>The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a> is worth ₹<span class=\"lv\" data-lv=\"c:TRACXN:market_cap:0g\">234</span> Cr, <span class=\"lv\" data-lv=\"c:TRACXN:share_of_value_pct:1\">91.0</span>% of the value, and <a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a> ₹<span class=\"lv\" data-lv=\"c:539012:market_cap:0g\">23</span> Cr, <span class=\"lv\" data-lv=\"c:539012:share_of_value_pct:1\">9.0</span>%.</span></li><li><b>The latest quarter.</b> <span>Their combined revenue was ₹22.4 Cr in Jul–Sep 2026, up 2.3% on a year earlier and 0.9% on Apr–Jun 2026, and their combined net profit attributable to shareholders was a loss of ₹4.0 Cr, against a loss of ₹5.5 Cr a year earlier.</span></li><li><b>Tracxn's margin.</b> <span>Tracxn Technologies' operating margin fell from −2.7% in Jul–Sep 2025 to −27.9% in Jul–Sep 2026 while its revenue held at ₹21.3 Cr; its standalone operating loss widened from ₹0.6 Cr to ₹6.0 Cr.</span></li><li><b>Four years.</b> <span>Tracxn Technologies' revenue was ₹78 Cr in FY23 and ₹84 Cr in both FY25 and FY26; its operating margin went from 5.5% in FY24 to −7.8% in FY26.</span></li><li><b>Valuation.</b> <span>Megri Soft trades at <span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>× its last four quarters' profit of ₹0.6 Cr; Tracxn Technologies has no P/E, because it lost ₹10.58 Cr over the four quarters, and trades at <span class=\"lv\" data-lv=\"c:TRACXN:pb:2\">5.13</span>× its book value (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).</span></li><li><b>The unlisted firm.</b> <span>Netscribes Data &amp; Insights, a data and research firm, reported total operating income of ₹116.59 Cr in FY25 and a profit after tax of ₹4.72 Cr, with term loans of ₹97.89 Cr (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a>).</span></li><li><b>Ownership.</b> <span>Promoters held 34.61% of Tracxn Technologies in Sep 2026, against 34.63% in Jun 2026, and 74.99% of Megri Soft; neither has any promoter shares pledged.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 378
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Data Processing Services holds <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>): Tracxn Technologies, a subscription database of private companies, is <span class=\"lv\" data-lv=\"c:TRACXN:share_of_value_pct:1\">91.0</span>% of that value; Megri Soft, a web and digital services firm, the rest.",
+   "body_html": "<p>Data processing services covers firms that collect, process and sell data or run data operations for clients, FinLit's Quick view of 11 Dec 2026 explains. The two listed members do this in quite different ways, and the one unlisted firm with published accounts in FinLit's sources does it in a third.</p><p><b>A private-market database.</b> Tracxn Technologies describes itself in its annual report for FY26 as a private market intelligence platform that helps investors and companies discover, monitor and track startups and private companies around the world. Its database holds company profiles, private company financials, revenue data, capitalisation tables, funding and M&amp;A transactions and maps of competitors. Its customers are venture capital and private equity funds, investment banks, the corporate development, strategy and innovation teams of large companies, consulting firms, universities and government agencies, who use it for deal sourcing, due diligence, market mapping and tracking funding trends. It was founded in 2012 by two former venture capital investors, Neha Singh and Abhishek Goyal, and runs all of its operations out of Bengaluru while selling worldwide, with much of its revenue earned abroad, its annual report states.</p><p><b>Web, digital and data entry services.</b> Megri Soft calls itself in its annual report for FY26 a listed IT/ITES services and consulting company. It is headquartered in Chandigarh, runs an IT facility in Mohali, and offers web design and development, e-commerce sites, mobile apps, web hosting and domain registration, search engine optimisation and other digital marketing, AI models and applications and accounting outsourcing; its own site lists data entry among its services. It reports a single business segment, IT/ITES services, and has a subsidiary in London.</p><p><b>Research data for hire.</b> Netscribes Data &amp; Insights, unlisted, runs two arms, CareEdge's rationale of 9 Oct 2025 explains: data solutions, which collect, validate and structure data through primary and secondary research, and insights, which analyse that data into reports. Its clients are in e-commerce, technology, media, market research and consulting, and it bills most of them by the full-time-equivalent analyst under multi-year contracts.</p><p><b>The value chain.</b> In all three, the raw material is information and the factory is people and software. Tracxn gathers private market data mainly from secondary sources, its annual report says, then identifies, classifies, removes duplicates and enriches it with analysts and AI tools, and sells access to the result by the seat. Netscribes collects data for a client to the client's brief and sells the work by the analyst. Megri Soft builds and runs websites and digital campaigns for clients in India and abroad. None of them needs plant, stock or a supply of goods.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr together on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a> is worth ₹<span class=\"lv\" data-lv=\"c:TRACXN:market_cap:0g\">234</span> Cr, <span class=\"lv\" data-lv=\"c:TRACXN:share_of_value_pct:1\">91.0</span>% of the value, and <a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a> ₹<span class=\"lv\" data-lv=\"c:539012:market_cap:0g\">23</span> Cr, <span class=\"lv\" data-lv=\"c:539012:share_of_value_pct:1\">9.0</span>%. The largest five are therefore the whole group, <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%. Only Tracxn Technologies is worth ₹100 Cr or more, so every median in this report covers one company and is that company's own figure. By revenue the gap is wider still: in Jul–Sep 2026 Tracxn Technologies earned ₹21.3 Cr of the group's ₹22.4 Cr and Megri Soft ₹1.1 Cr.</p><p><b>Where it sits.</b> Data Processing Services is one of NSE's basic industries inside Commercial Services &amp; Supplies, beside business process outsourcing, consulting, trading and diversified commercial services. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/services/commercial-services-supplies?view=full\">Commercial Services &amp; Supplies deep report</a> compares them; this report does not repeat it. In that industry report Tracxn Technologies, worth ₹<span class=\"lv\" data-lv=\"c:TRACXN:market_cap:0g\">234</span> Cr here, is still counted as not classified, while its classification on FinLit now places it here, with Megri Soft.</p><p><b>Listed and unlisted.</b> FinLit holds no official count of India's data processing firms, so the listed share of the business is not measured. The one unlisted data firm whose figures FinLit's sources hold is larger than either listed company: Netscribes reported total operating income of ₹116.59 Cr in FY25, against Tracxn Technologies' revenue of ₹84 Cr in FY26. CareEdge classifies Netscribes under IT Enabled Services; it is shown here because its data solutions arm does the work this sub-industry describes. Sums, shares of value and medians cover listed companies only. FinLit holds no official count of organised and unorganised firms either; CareEdge described the IT and IT-enabled services business, in its rationale on Data Ingenious Global of 2 Mar 2021, as fragmented, with a few organised players with established brands and many unorganised ones.</p><p><b>What they sell.</b> No official table splits the sub-industry's revenue by product, but the three firms' own sources show how differently it is made up. Tracxn Technologies derives all of its revenue from operations from subscriptions to its platform, its annual report for FY26 states. Megri Soft reports one segment, IT/ITES services, covering web, app, hosting, digital marketing and outsourcing work. Netscribes' research and information work brought in more than 50% of its revenue over the three years to FY25 and digital commerce more than 35%, with automation and AI, marketing and analytics the rest (CareEdge).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">2</span></td><td>23 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr</td><td>23 Dec 2026</td><td>Listed companies only</td></tr><tr><td>Companies worth ₹100 Cr or more</td><td>1</td><td>23 Dec 2026</td><td>Tracxn Technologies; the medians are its own figures</td></tr><tr><td>Combined revenue</td><td>₹22.4 Cr</td><td>Jul–Sep 2026</td><td>+2.3% on a year earlier</td></tr><tr><td>Combined net profit</td><td>−₹4.0 Cr</td><td>Jul–Sep 2026</td><td>A loss, against −₹5.5 Cr a year earlier</td></tr><tr><td>Tracxn Technologies' FY26 revenue</td><td>₹84 Cr</td><td>FY26</td><td>Standalone; ₹78 Cr in FY23</td></tr><tr><td>Netscribes' income (unlisted)</td><td>₹116.59 Cr</td><td>FY25</td><td>CareEdge, 9 Oct 2025</td></tr><tr><td>Rupee per US dollar</td><td>92.65</td><td>22 Dec 2026</td><td>Up 2.8% on 31 Dec 2025 (FBIL); most data revenue is earned abroad</td></tr><tr><td>FPI holdings, Services sector</td><td>₹1,99,533 Cr</td><td>15 Dec 2026</td><td>NSDL; the whole Services sector, not this sub-industry</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 830
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand comes from investors, companies and researchers buying data: Netscribes earned about 60% of its revenue from global clients over the three years to FY25, and Tracxn Technologies' revenue held at ₹84 Cr in FY25 and FY26.",
+   "body_html": "<p>The buyers of processed data are the people who must decide on companies and markets without a public record to lean on. Tracxn Technologies' annual report for FY26 groups its customer accounts in three: the investment industry (venture capital and private equity funds, investment banks, corporate venture arms, accelerators and family offices), corporates (innovation, corporate development and M&amp;A, strategy and sales teams, consulting firms and startups) and others (universities, government agencies and industry bodies). Its top countries by customer accounts are India, the USA, the UK, Singapore and Germany, and it names its largest new demand as private-company financials in India, one of the datasets its investment bank and private equity customers ask for most.</p><p><b>What the companies earn shows.</b> FinLit holds no official series of India's spending on data services, so the market's size in rupees cannot be given. The companies' own revenue is the measure FinLit has. Tracxn Technologies' revenue was ₹78 Cr in FY23, ₹83 Cr in FY24 and ₹84 Cr in FY25 and FY26, growth of 2.44% a year on FinLit's five-year measure; its quarters ran between ₹20.5 Cr and ₹21.3 Cr from Jul–Sep 2025 to Jul–Sep 2026. Megri Soft's revenue was ₹3 Cr in FY22 and ₹3 Cr again in FY26, with ₹4 Cr in FY25, and its quarterly revenue rose from ₹0.7 Cr in Jul–Sep 2025 to ₹1.1 Cr in Jul–Sep 2026, up 59.7%. Netscribes' income fell from ₹120.03 Cr in FY24 to ₹116.59 Cr in FY25 (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a>).</p><p><b>Segments.</b> Netscribes' research and information work brought in more than 50% of its revenue over the three years to FY25 and digital commerce more than 35%, CareEdge reports, with the rest from automation and AI, marketing and analytics services. Tracxn Technologies' growth in FY26 came in India, its annual report says, through vertical sales teams for investment banks, corporates and universities and new Indian datasets. Megri Soft's annual report names web development, e-commerce platforms, SaaS, digital marketing and AI applications as the parts of digital services that keep expanding.</p><p><b>Sold abroad.</b> Much of this work is an export of services. Netscribes' global clients brought in about 60% of its revenue over the three years to FY25; Tracxn Technologies sells worldwide and earned much of its FY26 revenue outside India, its annual report states; Megri Soft serves clients in the United Kingdom, the United States, Australia and Europe from Chandigarh and Mohali. FinLit holds no official services trade figures for data processing, so these companies' own shares are the only measure in this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue of the data firms with figures in FinLit's sources (₹ Cr)</caption><thead><tr><th>Company</th><th>Listed?</th><th class=\"kd-r\">Earlier year</th><th class=\"kd-r\">Latest year</th><th>Years</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a></td><td>Listed</td><td class=\"kd-r\">84</td><td class=\"kd-r\">84</td><td>FY25, FY26</td><td>FinLit results data (standalone)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a></td><td>Listed</td><td class=\"kd-r\">4</td><td class=\"kd-r\">3</td><td>FY25, FY26</td><td>FinLit results data</td></tr><tr><td>Netscribes Data &amp; Insights</td><td>Unlisted</td><td class=\"kd-r\">120.03</td><td class=\"kd-r\">116.59</td><td>FY24, FY25</td><td><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who buys, and what for</caption><thead><tr><th>Customer group</th><th>Uses named by the companies</th><th>Named by</th></tr></thead><tbody><tr><td>Venture capital and private equity funds</td><td>Deal sourcing, due diligence, portfolio monitoring</td><td>Tracxn Technologies' annual report, FY26</td></tr><tr><td>Investment banks</td><td>Private-company financials, comparables, M&amp;A scanning</td><td>Tracxn Technologies' annual report, FY26</td></tr><tr><td>Corporates and consulting firms</td><td>Strategy, innovation, partnerships, lead generation</td><td>Tracxn Technologies' annual report, FY26</td></tr><tr><td>Universities and government agencies</td><td>Research and teaching</td><td>Tracxn Technologies' annual report, FY26</td></tr><tr><td>E-commerce, technology, media and market research firms</td><td>Data collection and structuring, insights reports (about 60% of revenue from global clients)</td><td>CareEdge on Netscribes, 9 Oct 2025</td></tr><tr><td>Businesses wanting a web presence</td><td>Websites, apps, hosting, digital marketing</td><td>Megri Soft's annual report, FY26</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 422
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tracxn Technologies turned ₹21.3 Cr of Jul–Sep 2026 revenue into an operating loss of ₹6.0 Cr, a −27.9% margin, and a net loss of ₹4.1 Cr after ₹1.4 Cr of other income; Netscribes earned a 25.33% margin in FY25.",
+   "body_html": "<p>There are two ways to earn here. A data platform sells subscriptions: Tracxn Technologies' customers pay a recurring annual licence fee for seat-based access, typically billed upfront, and its annual report calls the business asset-light, with economics that scale with the number of seats in an account rather than with customers' assets or deal volumes. Once a dataset is built, another seat costs little, so profit depends on selling more seats over a cost base of analysts, engineers and sales staff. A data services firm sells people's time: Netscribes bills most clients by the full-time-equivalent analyst under multi-year contracts, so its revenue moves with the number of analysts it keeps busy. Megri Soft earns project and service fees for websites, apps and digital marketing.</p><p><b>A worked example: Tracxn Technologies, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹21.3 Cr, against ₹21.2 Cr a year earlier and ₹21.1 Cr in Apr–Jun 2026. After operating costs, operating profit (EBITDA: before interest, depreciation, other income and tax) was a loss of ₹6.0 Cr, an operating margin of −27.9%, against a loss of ₹0.6 Cr and −2.7% a year earlier. Other income, earnings outside the main business such as interest and gains, was ₹1.4 Cr, so total income was ₹22.7 Cr. After depreciation and tax, net profit attributable to shareholders was a loss of ₹4.1 Cr, against a loss of ₹5.6 Cr a year earlier. These are Tracxn Technologies' standalone statements, which FinLit uses for it; its consolidated results can differ.</p><p><b>Where the money goes.</b> With revenue flat at about ₹21 Cr a quarter, the whole swing in operating profit came from costs. Tracxn Technologies' annual report names employee benefit expense as by far its largest cost and says that in FY26 it made sizeable investments in its datasets, its regulatory data coverage, its specialised teams and its AI tools, and planned to enlarge its India closing-sales team. The quarter's operating loss is the result: costs rose while revenue did not. Its other income, ₹1.2 Cr to ₹1.7 Cr a quarter, beside investments of ₹87.2 Cr at the end of FY26, was the one line that kept the net loss below the operating loss.</p><p><b>The service firms' arithmetic.</b> Megri Soft earned ₹1.1 Cr of revenue in Jul–Sep 2026 and ₹0.1 Cr of operating profit, a margin of 10.3%, and its net profit was ₹0.1 Cr. Its yearly operating margin has been higher, 31.5% in FY26. Netscribes earned PBILDT (profit before interest, lease rentals, depreciation and tax, a rating agency's operating profit) of ₹29.54 Cr on ₹116.59 Cr of income in FY25, a margin of 25.33%, but interest on the debt it took to buy its business left a profit after tax of ₹4.72 Cr; in FY24 it lost ₹3.98 Cr (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a>).</p><p><b>Unit economics.</b> Revenue per customer account, per seat or per analyst would need the companies' operating figures in FinLit's data. Tracxn Technologies reports its customer accounts in its annual report and Netscribes bills by the analyst, but neither figure is in FinLit's data yet, so revenue per unit is not worked out here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Tracxn Technologies, Jul–Sep 2026 against a year earlier (₹ Cr, standalone)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">21.2</td><td class=\"kd-r\">21.3</td><td class=\"kd-r\"><span class=\"kd-up\">+0.2%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">−0.6</td><td class=\"kd-r\">−6.0</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">−2.7%</td><td class=\"kd-r\">−27.9%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">22.5</td><td class=\"kd-r\">22.7</td><td class=\"kd-r\"><span class=\"kd-up\">+0.8%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">−5.6</td><td class=\"kd-r\">−4.1</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 520
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the two companies' revenue was ₹22.4 Cr, up 2.3% on a year earlier and 0.9% on Apr–Jun, and their net profit a loss of ₹4.0 Cr, against a loss of ₹5.5 Cr a year earlier.",
+   "body_html": "<p>Both listed companies in FinLit's data of 23 Dec 2026 have their quarterly results stored, so the sums below cover the whole listed group. They are still, in practice, Tracxn Technologies' figures: it earned ₹21.3 Cr of the ₹22.4 Cr of revenue in Jul–Sep 2026. Netscribes, the unlisted firm, publishes no quarterly figures in the sources FinLit may use.</p><p><b>The sums.</b> Revenue was ₹22.4 Cr in Jul–Sep 2026, against ₹21.9 Cr a year earlier (+2.3%) and ₹22.2 Cr in Apr–Jun 2026 (+0.9%). Combined net profit attributable to shareholders was a loss of ₹4.0 Cr, against losses of ₹5.5 Cr a year earlier and ₹2.8 Cr in Apr–Jun; a growth rate is not given for a loss. The combined operating margin was −26.3%, against −1.8% a year earlier and −17.6% in Apr–Jun, the widest loss of the five quarters.</p><p><b>Who grew and who fell.</b> Both companies grew revenue on a year earlier: Megri Soft by 59.7%, from ₹0.7 Cr to ₹1.1 Cr, and Tracxn Technologies by 0.2%. Profit went the other way. Megri Soft's net profit fell 40.0% to ₹0.1 Cr, as its operating margin narrowed from 32.8% to 10.3%, so profit fell at 1 company; Tracxn Technologies was in a loss, its operating loss widening from ₹0.6 Cr to ₹6.0 Cr, so 1 company was in a loss. No company both grew revenue and widened its margin.</p><p><b>Five quarters.</b> Tracxn Technologies' revenue ran ₹21.2 Cr, ₹21.0 Cr, ₹20.5 Cr, ₹21.1 Cr and ₹21.3 Cr from Jul–Sep 2025 to Jul–Sep 2026, and its net profit −₹5.6 Cr, −₹0.8 Cr, −₹2.6 Cr, −₹3.0 Cr and −₹4.1 Cr. Megri Soft's revenue ran ₹0.7 Cr, ₹0.6 Cr, ₹0.9 Cr, ₹1.1 Cr and ₹1.1 Cr, and its profit stayed between ₹0.1 Cr and ₹0.2 Cr. Revenue moved within ₹20.5 Cr and ₹21.3 Cr at the larger company, so the five quarters show no seasonal swing in sales. What changed each quarter was cost.</p><p><b>In the companies' own words.</b> Tracxn Technologies' annual report for FY26 says that revenue from operations for the year stood at ₹84 crore and that FY26 did not show margin expansion, which it puts down to investment across its growth initiatives; it adds that two AI products launched just after the year closed and do not yet show up in revenue. Megri Soft's annual report records lower consolidated revenue in FY26 than in FY25 but higher profit, which matches FinLit's yearly figures of ₹4 Cr and ₹3 Cr of revenue. FinLit does not hold either company's statement on the Jul–Sep 2026 quarter itself.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter: sums of the two listed companies (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">21.9</td><td class=\"kd-r\">−5.5</td><td class=\"kd-r\">−1.8%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">21.6</td><td class=\"kd-r\">−0.7</td><td class=\"kd-r\">−7.4%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">21.4</td><td class=\"kd-r\">−2.4</td><td class=\"kd-r\">−17.8%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">22.2</td><td class=\"kd-r\">−2.8</td><td class=\"kd-r\">−17.6%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">22.4</td><td class=\"kd-r\">−4.0</td><td class=\"kd-r\">−26.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Each company in Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue vs a year earlier</th><th class=\"kd-r\">Revenue vs Apr–Jun</th><th class=\"kd-r\">Net profit</th><th>Net profit vs a year earlier</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a></td><td class=\"kd-r\">21.3</td><td class=\"kd-r\"><span class=\"kd-up\">+0.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+1.0%</span></td><td class=\"kd-r\">−4.1</td><td>Loss</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a></td><td class=\"kd-r\">1.1</td><td class=\"kd-r\"><span class=\"kd-up\">+59.7%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+1.9%</span></td><td class=\"kd-r\">0.1</td><td><span class=\"kd-dn\">−40.0%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 421
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tracxn Technologies is worth ₹234 Cr and Megri Soft ₹23 Cr (prices of 23 Dec 2026); the unlisted Netscribes earned ₹116.59 Cr of income in FY25, more than either listed company.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies side by side (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). P/E is on one basis, market value over the last four quarters' net profit attributable to shareholders; Tracxn Technologies has none because those four quarters add up to a loss. ROE, ROCE, operating margin, five-year sales growth and debt to equity are FinLit's trailing figures.</p><p><b>What the figures show.</b> The two are far apart in size and in results. Tracxn Technologies has an ROE of −22.77% and an ROCE of −20.81% on FinLit's trailing figures, with an operating margin of −11.18% and five-year sales growth of 2.44% a year. Megri Soft, a tenth of its value, earns positive but thin returns, an ROE of 2.63% and an ROCE of 3.53%, on an operating margin of 23.16% and sales growth of 6.12% a year; the high margin on a small revenue leaves little return on its ₹22.8 Cr of equity. Neither carries debt.</p><p><b>Shares of revenue.</b> In FY26 Tracxn Technologies had ₹84 Cr of revenue and Megri Soft ₹3 Cr. Over the five quarters Megri Soft's quarterly revenue rose from ₹0.7 Cr to ₹1.1 Cr while Tracxn Technologies' was ₹21.2 Cr and then ₹21.3 Cr, so Megri Soft's share of the pair's revenue grew, from a very small base; by value the order has not changed.</p><p><b>The unlisted firm beside them.</b> Netscribes Data &amp; Insights reported total operating income of ₹116.59 Cr in FY25 and ₹120.03 Cr in FY24, PBILDT of ₹29.54 Cr and ₹32.01 Cr, and a profit after tax of ₹4.72 Cr after a loss of ₹3.98 Cr (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a>). By income it is larger than Tracxn Technologies; by its debt, an overall gearing of 2.85 times its net worth in FY25, it is very different from two listed companies that carry none. It has no share price and is in no sum, share of value or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRACXN:market_cap:0g\">234</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRACXN:pb:2\">5.13</span>×</td><td class=\"kd-r\">−22.8%</td><td class=\"kd-r\">−20.8%</td><td class=\"kd-r\">−11.2%</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:TRACXN:return_1y:1s\">−44.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539012:market_cap:0g\">23</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539012:pb:2\">1.01</span>×</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">3.5%</td><td class=\"kd-r\">23.2%</td><td class=\"kd-r\">6.1%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539012:return_1y:1s\">−29.4</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted data firm with published figures (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Total operating income</th><th class=\"kd-r\">PBILDT</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">PBILDT margin</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Netscribes Data &amp; Insights</td><td class=\"kd-r\">116.59</td><td class=\"kd-r\">29.54</td><td class=\"kd-r\">4.72</td><td class=\"kd-r\">25.33%</td><td>FY25</td><td><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a></td></tr><tr><td>Netscribes Data &amp; Insights</td><td class=\"kd-r\">120.03</td><td class=\"kd-r\">32.01</td><td class=\"kd-r\">−3.98</td><td class=\"kd-r\">26.67%</td><td>FY24</td><td><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 318
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Tracxn Technologies' operating margin was 3.3% in FY23, 5.5% in FY24, 1.0% in FY25 and −7.8% in FY26, and fell every quarter from −2.7% in Jul–Sep 2025 to −27.9% in Jul–Sep 2026.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Tracxn Technologies' ran at −2.7% in Jul–Sep 2025, −8.1% in Oct–Dec 2025, −19.9% in Jan–Mar 2026, −20.1% in Apr–Jun 2026 and −27.9% in Jul–Sep 2026: five quarters, each lower than the last, on revenue that stayed between ₹20.5 Cr and ₹21.3 Cr. Megri Soft's margin moved between 10.3% and 37.0% over the same quarters, on revenue of ₹0.6 Cr to ₹1.1 Cr, where a single cost can move it by many points.</p><p><b>Four and five years.</b> Tracxn Technologies' yearly operating profit was ₹3 Cr in FY23, ₹5 Cr in FY24, ₹1 Cr in FY25 and a loss of ₹7 Cr in FY26, margins of 3.3%, 5.5%, 1.0% and −7.8%, while revenue went from ₹78 Cr to ₹84 Cr. Its net profit was ₹33 Cr in FY23, ₹6 Cr in FY24, a loss of ₹10 Cr in FY25 and a loss of ₹8 Cr in FY26. The FY23 profit is far above that year's operating profit, and FinLit's statements show that year's tax line as a credit; in FY25 the tax charge was 244.3% of pre-tax profit, turning a small pre-tax profit into a loss. Megri Soft's operating margin was 20.7% in FY22, 25.3% in FY23, 28.1% in FY24, 22.5% in FY25 and 31.5% in FY26, and it earned about ₹1 Cr of net profit in each year.</p><p><b>Pricing power and costs.</b> The record shows what happens when costs rise faster than prices. Tracxn Technologies' revenue rose only from ₹83 Cr to ₹84 Cr between FY24 and FY26 while its operating margin went from 5.5% to −7.8%, so it did not pass its higher costs on in that period. Its annual report names the pressure in its own risk list: wage pressures in India may require higher employee pay to manage attrition and, in turn, higher prices for its services, which it may not be able to pass on without losing customers to competitors. Megri Soft's annual report names intense competition and price pressure in the same way. People are the main cost of all three firms; FinLit's results data does not split staff costs from other operating costs, so the cost of labour is not shown with its figure.</p><p><b>Entry barriers.</b> They are low in money and high in data. A platform like Tracxn Technologies needs little plant: its spending on fixed assets was 0.4% of revenue in FY23 and 0.6% in FY26, and its fixed assets were ₹0.5 Cr at the end of FY26. What a new entrant must build is the dataset, and Tracxn's annual report argues that the coverage it has built over years is harder to replicate and is built at lower cost from India than abroad. For data services sold by the analyst, CareEdge described the IT and IT-enabled services business, in its rationale on Data Ingenious Global of 2 Mar 2021, as fragmented, with very low entry barriers because little capital or technology is needed; Netscribes' answer is long contracts, which brought it around 80% of its revenue.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Tracxn Technologies by year (₹ Cr, standalone)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY23</td><td class=\"kd-r\">78</td><td class=\"kd-r\">3</td><td class=\"kd-r\">3.3%</td><td class=\"kd-r\">33</td></tr><tr><td>FY24</td><td class=\"kd-r\">83</td><td class=\"kd-r\">5</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">6</td></tr><tr><td>FY25</td><td class=\"kd-r\">84</td><td class=\"kd-r\">1</td><td class=\"kd-r\">1.0%</td><td class=\"kd-r\">−10</td></tr><tr><td>FY26</td><td class=\"kd-r\">84</td><td class=\"kd-r\">−7</td><td class=\"kd-r\">−7.8%</td><td class=\"kd-r\">−8</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a></td><td class=\"kd-r\">−2.7%</td><td class=\"kd-r\">−8.1%</td><td class=\"kd-r\">−19.9%</td><td class=\"kd-r\">−20.1%</td><td class=\"kd-r\">−27.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a></td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">24.2%</td><td class=\"kd-r\">37.0%</td><td class=\"kd-r\">26.7%</td><td class=\"kd-r\">10.3%</td></tr><tr><td>All (combined sums)</td><td class=\"kd-r\">−1.8%</td><td class=\"kd-r\">−7.4%</td><td class=\"kd-r\">−17.8%</td><td class=\"kd-r\">−17.6%</td><td class=\"kd-r\">−26.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Megri Soft by year (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">3</td><td class=\"kd-r\">1</td><td class=\"kd-r\">20.7%</td><td class=\"kd-r\">1</td></tr><tr><td>FY23</td><td class=\"kd-r\">2</td><td class=\"kd-r\">1</td><td class=\"kd-r\">25.3%</td><td class=\"kd-r\">1</td></tr><tr><td>FY24</td><td class=\"kd-r\">3</td><td class=\"kd-r\">1</td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">1</td></tr><tr><td>FY25</td><td class=\"kd-r\">4</td><td class=\"kd-r\">1</td><td class=\"kd-r\">22.5%</td><td class=\"kd-r\">1</td></tr><tr><td>FY26</td><td class=\"kd-r\">3</td><td class=\"kd-r\">1</td><td class=\"kd-r\">31.5%</td><td class=\"kd-r\">1</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 511
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Neither listed company carries debt; Tracxn Technologies held investments of ₹87.2 Cr at 31 Mar 2026 against equity of ₹52.5 Cr, and the unlisted Netscribes had term loans of ₹97.89 Cr at 31 Mar 2025.",
+   "body_html": "<p><b>Debt and returns.</b> Both listed companies report debt of 0.00 times equity on FinLit's trailing figures; the sub-industry's median, over the one company worth ₹100 Cr or more, is the same 0.0. Tracxn Technologies' balance sheet is mostly financial investments: ₹87.2 Cr at 31 Mar 2026, out of total assets of ₹98.2 Cr, against equity of ₹52.5 Cr and other liabilities of ₹45.6 Cr. Its equity has fallen from ₹70.9 Cr in FY24 to ₹65.8 Cr in FY25 and ₹52.5 Cr in FY26, with the losses and, in FY26, its first share buyback as a listed company, which its annual report describes. FinLit's stored balance sheet does not state borrowings for either company, so net debt is not worked out. Megri Soft's equity was ₹22.8 Cr at 31 Mar 2026 and its liabilities ₹0.5 Cr. Netscribes is the exception: an overall gearing of 2.85 times its net worth in FY25 (3.80 in FY24), interest cover of 2.36 times (1.15 in FY24), term loans of ₹97.89 Cr taken to refinance the debentures that funded its purchase of Netscribes (India), and repayments of ₹16.84 Cr due in FY26 (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge, 9 Oct 2025</a>).</p><p><b>Working capital and cash conversion.</b> Subscriptions billed upfront need little working capital, Tracxn Technologies' annual report says, and its receivables show it: they fell from ₹9.8 Cr in FY23 to ₹2.5 Cr in FY26, from 46 days of revenue to 11 days (7 days in FY25). Its operating cash flow was ₹15.2 Cr in FY23, ₹11.2 Cr in FY24 and ₹14.3 Cr in FY25, so its cash conversion, operating cash flow over operating profit, was 45.9% in FY23 and 172.3% in FY24. In FY26 operating cash flow turned negative, −₹3.3 Cr, with the operating loss. Megri Soft converted 258.1% of its operating profit into operating cash in FY26 and 107.1% in FY25, with receivables of 25 days in FY26.</p><p><b>Capital spending.</b> Tracxn Technologies spends almost nothing on fixed assets: ₹0.3 Cr in FY23 and ₹0.5 Cr in FY26, 0.4% and 0.6% of revenue (FY24 and FY25 are withheld because the stored figure does not state it). Its free cash flow was ₹14.8 Cr in FY23 and −₹3.8 Cr in FY26. Megri Soft is the opposite: capital spending of ₹1.8 Cr in FY22, ₹1.9 Cr in FY23 and ₹2.4 Cr in FY24, 70.3%, 78.8% and 71.0% of revenue, the years in which it built up its IT/ITES facility in Mohali, which began commercial operations on 1 October 2023, its annual report states; its fixed assets rose from ₹6.2 Cr in FY23 to ₹12.2 Cr in FY24, and FinLit's data then shows ₹7.9 Cr in FY25 and FY26, a fall the data does not explain. Its capital work in progress was ₹1.8 Cr at 31 Mar 2026, with one floor of the facility working and the others being fitted out in phases.</p><p><b>The sub-industry's KPIs.</b> A commercial services company is judged by the business services family's measures, order book and headcount, and a data platform by paying customer accounts, renewal rate, revenue growth and cost control, as the Quick view lists. FinLit's KPI registry reads only generic operating measures for this sub-industry (capacity utilisation, installed capacity, production and sales volume), none of which a data firm reports, and holds no values yet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and cash (₹ Cr, at 31 Mar)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Tracxn FY25</th><th class=\"kd-r\">Tracxn FY26</th><th class=\"kd-r\">Megri Soft FY25</th><th class=\"kd-r\">Megri Soft FY26</th></tr></thead><tbody><tr><td>Total equity</td><td class=\"kd-r\">65.8</td><td class=\"kd-r\">52.5</td><td class=\"kd-r\">22.4</td><td class=\"kd-r\">22.8</td></tr><tr><td>Investments</td><td class=\"kd-r\">89.6</td><td class=\"kd-r\">87.2</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">1.8</td></tr><tr><td>Receivables</td><td class=\"kd-r\">1.7</td><td class=\"kd-r\">2.5</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">0.2</td></tr><tr><td>Fixed assets</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">0.5</td><td class=\"kd-r\">7.9</td><td class=\"kd-r\">7.9</td></tr><tr><td>Operating cash flow</td><td class=\"kd-r\">14.3</td><td class=\"kd-r\">−3.3</td><td class=\"kd-r\">0.6</td><td class=\"kd-r\">1.6</td></tr><tr><td>Capital spending</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−0.5</td><td class=\"kd-r\">−0.4</td><td class=\"kd-r\">−1.3</td></tr><tr><td>Receivable days</td><td class=\"kd-r\">7</td><td class=\"kd-r\">11</td><td class=\"kd-r\">31</td><td class=\"kd-r\">25</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Paying customer accounts</td><td>Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Data Processing Services yet (the registry's task, UPGRADE-PLAN layer L1a); Tracxn states its accounts in its annual report</td></tr><tr><td>Renewal rate</td><td>Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Data Processing Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Headcount</td><td>Business services family</td><td>Not read yet: FinLit's KPI registry does not cover Data Processing Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Order book</td><td>Business services family</td><td>Not read yet: FinLit's KPI registry does not cover Data Processing Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Revenue from long-term contracts</td><td>Rating rationale</td><td>Unlisted: Netscribes around 80% (FY25, CareEdge)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 542
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Private-market activity, AI, foreign clients and new datasets drive this sub-industry: Tracxn Technologies' revenue held at ₹84 Cr in FY26 while it invested, and Netscribes earned about 60% of its revenue abroad.",
+   "body_html": "<h3>Private markets and the investors who track them</h3><p>Tracxn Technologies' fortunes follow the private market investment industry. Its annual report names political, macroeconomic and demographic changes that weaken the private market investment industry as its first risk, and its customers are the funds, banks and corporate teams who invest in or buy private companies. Its revenue was ₹78 Cr in FY23, ₹83 Cr in FY24 and ₹84 Cr in FY25 and FY26, and its quarters stayed close to ₹21 Cr through FY26. The company calls India a high-momentum market, with its FY26 growth there led by investment bank and university customers and by its new dataset of Indian private-company financials.</p><h3>AI in the back end and the front end</h3><p>Tracxn calls FY26 the year of \"AI Everywhere\": AI now identifies, classifies, removes duplicates and enriches company records at scale, and the company says it added significant new datasets without a meaningful increase in headcount. It also moved AI to how customers read its data, launching a connector that lets paid users query its database inside Claude and other AI tools, and an AI assistant on its own platform, both just after FY26 closed. Megri Soft's annual report likewise lists AI models and applications among its services. The change is in how data is produced and read; the results so far show cost, an operating margin of −27.9% in Jul–Sep 2026, not yet revenue.</p><h3>Clients abroad and the world</h3><p>These firms sell from India to the world. Netscribes' global clients brought in about 60% of its revenue over the three years to FY25, from delivery centres in Mumbai, Kolkata and Gurgaon and an office in New York, across the United States, the United Kingdom, France, Japan, the Middle East, Australia and Africa (CareEdge). Tracxn earned much of its FY26 revenue outside India and plans data and sales expansion in the US and Europe, its annual report says. Megri Soft serves the United Kingdom, the United States and Europe and set up its London subsidiary to grow there. Spending by foreign clients, and the rupee, at 92.65 to the dollar on 22 Dec 2026, therefore reach all three.</p><h3>Past cycles and deals</h3><p>The listed record is short and mixed. Tracxn Technologies' operating margin rose from 3.3% in FY23 to 5.5% in FY24, then fell to 1.0% in FY25 and −7.8% in FY26 while revenue stood still; this is history, not a guide to the next turn. The deals that shaped the group are few. On 6 Sep 2021 Netscribes' holding company bought 80.07% of Netscribes (India) from Helix Investments of Mauritius, funded by debentures it later refinanced with term loans, and merged it in, taking its present name on 31 Dec 2022 (CareEdge). Tracxn Technologies made its first buyback as a listed company in FY26, when its financing cash flow was −₹8.4 Cr. Megri Soft's UK subsidiary ceased to be wholly owned in FY26 after it issued new shares, and FinLit's data shows a minority interest of ₹0.2 Cr for the first time that year.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 503
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Digital Personal Data Protection Act 2023 sets how these firms may collect and sell personal data; GST applies to their services, and Megri Soft paid tax of 26.2% of its pre-tax profit in FY26.",
+   "body_html": "<p>The rules that reach these businesses are data, tax and listing rules. FinLit's Quick view of 11 Dec 2026 names the Digital Personal Data Protection Act 2023 as the law that sets how such firms may collect and sell personal data, IT and data protection rules from the Ministry of Electronics and IT, GST on services, and company filings data kept by the Ministry of Corporate Affairs; it gives no rate or date beyond the Act's year, and this report adds none it has not read.</p><p><b>Data rules.</b> Tracxn Technologies' annual report lists among its risks that changes in laws, regulations and public perception about data privacy, or in how existing laws are enforced, could affect its ability to gather, process, update and provide the information it sells. The same report names its regulatory data coverage across its main countries as something it keeps deepening. Megri Soft's annual report names compliance with data protection laws in many jurisdictions, such as the European GDPR, as a threat for a firm with clients abroad.</p><p><b>Taxes.</b> The services are taxed under GST, which the Quick view names without a rate, and the companies pay income tax on their profits. Megri Soft's tax was 22.5% of its pre-tax profit in FY22, 25.7% in FY23, 25.3% in FY24, 24.3% in FY25 and 26.2% in FY26, FinLit's statements show. Tracxn Technologies' was 25.1% in FY24; in FY23 its tax line was a credit, and in FY26 it had no pre-tax profit, so no rate is worked out.</p><p><b>Listing rules and schemes.</b> As listed companies, both file quarterly results and shareholding patterns with the exchanges. Megri Soft's annual report says SEBI's corporate governance provisions do not apply to it because its paid-up capital and net worth are below the listing rules' thresholds; Tracxn's says it is not yet among the largest listed companies by value that must keep a risk management committee. No central scheme in FinLit's scheme table names this sub-industry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Digital Personal Data Protection Act</td><td>2023 (named in the Quick view of 11 Dec 2026)</td><td>Firms that collect, process or sell personal data</td></tr><tr><td>IT and data protection rules (Ministry of Electronics and IT)</td><td>Named in the Quick view of 11 Dec 2026</td><td>All data firms</td></tr><tr><td>GST on services</td><td>Named in the Quick view of 11 Dec 2026</td><td>All three firms' sales</td></tr><tr><td>Company filings data (Ministry of Corporate Affairs)</td><td>Named in the Quick view of 11 Dec 2026</td><td>Private-company databases such as Tracxn's</td></tr><tr><td>Data protection laws abroad (such as the GDPR)</td><td>Named in Megri Soft's annual report, FY26</td><td>Firms with clients in Europe</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 325
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Megri Soft trades at <span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>× its last four quarters' profit of ₹0.6 Cr and <span class=\"lv\" data-lv=\"c:539012:pb:2\">1.01</span>× book; Tracxn Technologies has no P/E after a four-quarter loss of ₹10.58 Cr and trades at <span class=\"lv\" data-lv=\"c:TRACXN:pb:2\">5.13</span>× book (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026). <a class=\"kd-lk2\" href=\"/stocks/539012\">Megri Soft</a> has a four-quarter profit of ₹0.6 Cr and a P/E of <span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Tracxn Technologies</a> lost ₹10.58 Cr over the same four quarters, so it has no P/E. Megri Soft is worth less than ₹100 Cr, and the fact file's medians cover only companies worth ₹100 Cr or more, so there is no median P/E for the sub-industry.</p><p><b>Book value and dividends.</b> Tracxn Technologies trades at <span class=\"lv\" data-lv=\"c:TRACXN:pb:2\">5.13</span>× its book value and Megri Soft at <span class=\"lv\" data-lv=\"c:539012:pb:2\">1.01</span>×, which is close to its book value. The sub-industry's median P/B, over the one company worth ₹100 Cr or more, is Tracxn's own <span class=\"lv\" data-lv=\"a:median_pb:1\">5.1</span>×. Against those figures, Tracxn earns an ROE of −22.77% and Megri Soft one of 2.63%, with five-year profit growth of 6.51% a year at Megri Soft; these are comparisons of the figures, not a view on the shares. Neither pays a dividend: both yields are <span class=\"lv\" data-lv=\"c:TRACXN:dividend_yield:2\">0.00</span>%, and Megri Soft's board recommended none for FY26, its annual report states.</p><p><b>Returns and breadth.</b> Tracxn Technologies' share moved <span class=\"lv\" data-lv=\"c:TRACXN:return_1y:1s\">−44.5</span>% over the year, <span class=\"lv\" data-lv=\"c:TRACXN:ret_3m:1s\">−30.0</span>% over three months and <span class=\"lv\" data-lv=\"c:TRACXN:ret_6m:1s\">−26.7</span>% over six months, and it is <span class=\"lv\" data-lv=\"c:TRACXN:pct_from_high:1\">47.8</span>% below its 52-week high. Megri Soft's moved <span class=\"lv\" data-lv=\"c:539012:return_1y:1s\">−29.4</span>% over the year, <span class=\"lv\" data-lv=\"c:539012:ret_3m:1s\">−6.4</span>% over three months and <span class=\"lv\" data-lv=\"c:539012:ret_6m:1s\">−5.4</span>% over six, and it is <span class=\"lv\" data-lv=\"c:539012:pct_from_high:1\">29.1</span>% below its high. Of the companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> with a one-year return fell, so the median one-year return is Tracxn's own, <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−44.5</span>%.</p><p><b>Ownership.</b> Promoters held 34.61% of Tracxn Technologies at Sep 2026, against 34.63% at Jun 2026; foreign institutions raised their stake from 0.72% to 0.96%, domestic institutions cut theirs from 3.44% to 2.90%, and retail and other shareholders held 61.53%, against 61.21%. Megri Soft's promoters held 74.99% in both quarters and the public 25.01%, with no institutions. No promoter shares are pledged at either. Weighted by market value, promoters held 38.26% of the pair at Sep 2026 and foreign institutions 0.87%.</p><p><b>Promoters' own filings.</b> Megri Soft publishes its takeover-code (SAST) disclosures on its own site. The latest is the yearly declaration under Regulation 31(4) for the year to 31 Mar 2026, filed on 4 Apr 2026 by its promoter Mohnesh Kohli for the promoter group; before it, in Dec 2023, the promoters disclosed an inter-se transfer of shares among themselves by transmission. Neither changed the promoter group's total, which stood at 74.99% in both Jun and Sep 2026. FinLit does not yet hold the exchanges' insider-trading disclosures for Tracxn Technologies, whose promoters' holding moved from 34.63% to 34.61%.</p><p><b>Flows.</b> Foreign portfolio investors bought a net ₹4,517 Cr of Services shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in five and selling in one (a net sale of ₹2,152 Cr in 1–15 Dec 2026), and held ₹1,99,533 Cr at the end, NSDL's figures show; those are the whole Services sector's figures, not this sub-industry's. FinLit does not yet hold mutual funds' holdings by company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns the two companies (% of shares)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Tracxn Jun 2026</th><th class=\"kd-r\">Tracxn Sep 2026</th><th class=\"kd-r\">Megri Soft Jun 2026</th><th class=\"kd-r\">Megri Soft Sep 2026</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">34.63</td><td class=\"kd-r\">34.61</td><td class=\"kd-r\">74.99</td><td class=\"kd-r\">74.99</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">0.72</td><td class=\"kd-r\">0.96</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.00</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">3.44</td><td class=\"kd-r\">2.90</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.00</td></tr><tr><td>Retail and others</td><td class=\"kd-r\">61.21</td><td class=\"kd-r\">61.53</td><td class=\"kd-r\">25.01</td><td class=\"kd-r\">25.01</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Foreign portfolio flows into the Services sector (₹ Cr, NSDL)</caption><thead><tr><th>Fortnight</th><th class=\"kd-r\">Net investment</th><th class=\"kd-r\">Holdings at the end</th></tr></thead><tbody><tr><td>16–30 Sep 2026</td><td class=\"kd-r\">1,397</td><td class=\"kd-r\">1,91,662</td></tr><tr><td>1–15 Oct 2026</td><td class=\"kd-r\">262</td><td class=\"kd-r\">1,86,896</td></tr><tr><td>16–31 Oct 2026</td><td class=\"kd-r\">658</td><td class=\"kd-r\">1,86,538</td></tr><tr><td>1–15 Nov 2026</td><td class=\"kd-r\">2,633</td><td class=\"kd-r\">2,03,796</td></tr><tr><td>16–30 Nov 2026</td><td class=\"kd-r\">1,719</td><td class=\"kd-r\">2,04,670</td></tr><tr><td>1–15 Dec 2026</td><td class=\"kd-r\"><span class=\"kd-dn\">−2,152</span></td><td class=\"kd-r\">1,99,533</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 521
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Costs ahead of revenue, renewals, data rules, the rupee and small size are the risks: Tracxn Technologies' operating margin fell to −27.9% in Jul–Sep 2026, and Netscribes carried debt of 2.85 times its net worth in FY25.",
+   "body_html": "<h3>Costs running ahead of revenue</h3><p>Tracxn Technologies' revenue was ₹21.3 Cr in Jul–Sep 2026, a year after ₹21.2 Cr, while its operating loss went from ₹0.6 Cr to ₹6.0 Cr. Its four-quarter loss is ₹10.58 Cr and its operating cash flow was −₹3.3 Cr in FY26. It is the most exposed: if the new datasets and sales teams do not lift revenue, the losses continue, with investments of ₹87.2 Cr to absorb them.</p><h3>Renewals and customer concentration</h3><p>A subscription business lives on renewals: Tracxn's annual report says a substantial portion of its revenue comes from existing customers, who may not renew or expand. Netscribes' top 10 clients brought in approximately 69% of its revenue in FY24, CareEdge notes, a concentration risk balanced by long contracts worth around 80% of revenue. Megri Soft's annual report names dependence on a limited number of clients or markets.</p><h3>Data and privacy rules</h3><p>All three collect and handle data, so a change in privacy law or its enforcement reaches them directly. The Digital Personal Data Protection Act 2023 governs personal data in India, and Tracxn's annual report warns that changes in data privacy rules could limit what it gathers and provides; security breaches are on its risk list too. Tracxn, with ₹84 Cr of FY26 revenue resting on its database, is the most exposed.</p><h3>The rupee and interest rates</h3><p>The rupee moved from 90.09 to the dollar on 31 Dec 2025 to 92.65 on 22 Dec 2026, so the dollar cost 2.8% more in rupees (FBIL). A weaker rupee raises the rupee value of foreign sales; Tracxn's annual report says exchange rate moves can have an asymmetric effect on its profits. The RBI's repo rate rose from 5.25% to 6.0% over the same period, which matters most to Netscribes, with term loans of ₹97.89 Cr and interest cover of 2.36 times in FY25; the listed pair carry no debt.</p><h3>Small size, thin data and disclosures</h3><p>The whole sub-industry is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), and Tracxn Technologies' share moved <span class=\"lv\" data-lv=\"c:TRACXN:return_1y:1s\">−44.5</span>% over the year. With <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies, one company's quarter is the group's quarter. Tracxn's Annual Report 2025-26 says SEBI's BRSR sustainability report, required of the largest listed companies by value, does not apply to it, and that it has no plant or machinery and uses very little energy; CareEdge marks ESG risks as not applicable to Netscribes.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 397
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: both companies' Oct–Dec 2026 results, due by 14 Feb 2027; then whether Tracxn Technologies' −27.9% operating margin narrows, the Dec 2026 shareholding filings and NSDL's fortnightly FPI figures.",
+   "body_html": "<p>The numbers that will show where the sub-industry is heading are the two companies' next results and the unlisted firm's next accounts. Both companies' Oct–Dec 2026 results are due by 14 Feb 2027. They will show whether Tracxn Technologies' revenue moves from about ₹21 Cr a quarter and whether its operating margin, −27.9% in Jul–Sep 2026, stops falling; Megri Soft's will show whether its revenue holds at ₹1.1 Cr. Tracxn's annual report for FY27 will show whether the AI products launched after FY26 earn revenue, as the company said it expects from FY27. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> The shareholding filings for Dec 2026 will show whether Tracxn's promoters still hold 34.61% and whether foreign institutions, at 0.96%, keep adding. A new CareEdge rationale on Netscribes, whose rating was withdrawn at its request on 9 Oct 2025, would give accounts after FY25; until then ₹116.59 Cr of income is its latest figure. NSDL's fortnightly figures will show whether foreign investors keep buying Services shares after a net ₹4,517 Cr over the six fortnights to 15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Tracxn's margin after −27.9%; Megri Soft's revenue after ₹1.1 Cr</td><td>By 14 Feb 2027</td></tr><tr><td>Shareholding filings for Dec 2026</td><td>Promoter holding, 34.61% at Tracxn in Sep 2026</td><td>Within weeks of the quarter's end</td></tr><tr><td>Annual reports for FY27</td><td>Revenue from AI products; customer accounts</td><td>After the year ends on 31 Mar 2027</td></tr><tr><td>NSDL fortnightly FPI figures</td><td>Foreign flows into Services</td><td>Every fortnight</td></tr><tr><td>CareEdge rationales</td><td>The unlisted firms' next accounts</td><td>At each new rating</td></tr><tr><td>RBI policy and FBIL rupee rate</td><td>Repo rate 6.0%; rupee 92.65 to the dollar</td><td>At each policy meeting; daily</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 191
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Both listed companies, largest first, then the unlisted data firms: Tracxn Technologies, a private-market data platform worth ₹234 Cr, earned ₹84 Cr of revenue in FY26 (prices of 23 Dec 2026).",
+   "body_html": "<p>Every listed company of the sub-industry is profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), then the unlisted data firm with published figures and those named without them.</p><h3>Tracxn Technologies</h3><p>A Bengaluru-based private market intelligence platform, founded in 2012 by two former venture capital investors, that sells subscriptions to its database of startups and private companies worldwide. In Jul–Sep 2026 its standalone revenue was ₹21.3 Cr (+0.2% on a year earlier), its operating margin −27.9% and its net loss ₹4.1 Cr. FY26 revenue was ₹84 Cr and its net loss ₹8 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:TRACXN:market_cap:0g\">234</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:TRACXN:share_of_value_pct:1\">91.0</span>% of the sub-industry, at <span class=\"lv\" data-lv=\"c:TRACXN:pb:2\">5.13</span>× book, with no P/E, an ROE of −22.8% and no debt. Promoters held 34.61% in Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/TRACXN\">Open the Tracxn Technologies report</a></p><p><b>The business.</b> Customers pay a recurring annual licence fee for seat-based access, typically billed upfront; they are venture capital and private equity funds, investment banks, corporate teams, consulting firms, universities and government agencies, and its annual report names Bain Capital, Lightspeed, Google, Deloitte, HSBC and the University of Sydney among them. It runs all its operations from India and sells worldwide through inside-sales shifts that follow customers' time zones. In FY26 it built vertical sales teams for its main customer groups, each run like a small business unit with its own sales pitch and offerings, added Indian private-company financials and other datasets, and embedded AI across data production and its customer interface. Its own list of risks begins with the private market investment cycle, renewals, competition from other data platforms, the accuracy of the secondary sources it relies on, and changes in data privacy law.</p><p><b>The record.</b> Revenue rose from ₹78 Cr in FY23 to ₹84 Cr in FY25 and FY26, while the operating margin went from 5.5% in FY24 to −7.8% in FY26 and −27.9% in Jul–Sep 2026. Other income, ₹1.4 Cr in the latest quarter, softens the loss. Its equity fell to ₹52.5 Cr at 31 Mar 2026 after the losses and its first buyback. The share moved <span class=\"lv\" data-lv=\"c:TRACXN:ret_6m:1s\">−26.7</span>% over six months and is <span class=\"lv\" data-lv=\"c:TRACXN:pct_from_high:1\">47.8</span>% below its 52-week high. Its annual report's own profit measure adds back deferred tax and IPO expenses, so it differs from FinLit's stored net profit; this report quotes FinLit's.</p><h3>Megri Soft</h3><p>A Chandigarh-based IT/ITES services and consulting company with an IT facility in Mohali and a subsidiary in London. It builds websites, e-commerce sites and mobile apps, hosts sites and registers domains, and sells search engine optimisation, pay-per-click and social media marketing, AI applications and accounting outsourcing, to clients in India and abroad. In Jul–Sep 2026 its revenue was ₹1.1 Cr (+59.7%), its operating margin 10.3% and its net profit ₹0.1 Cr (−40.0%). It is worth ₹<span class=\"lv\" data-lv=\"c:539012:market_cap:0g\">23</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), at <span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>× earnings and <span class=\"lv\" data-lv=\"c:539012:pb:2\">1.01</span>× book; promoters hold 74.99%. <a class=\"kd-lk2\" href=\"/stocks/539012\">Open the Megri Soft report</a></p><p><b>The record.</b> Revenue has stayed between ₹2 Cr and ₹4 Cr a year since FY22, with operating margins of 20.7% to 31.5% and about ₹1 Cr of net profit each year. Its capital spending was 70.3% to 78.8% of revenue in FY22 to FY24, the years up to and including the start of commercial operations at its Mohali facility on 1 October 2023; one floor was working at 31 Mar 2026. It carries no debt, converted 258.1% of its FY26 operating profit into cash and paid no dividend. Beside client work, it runs a portfolio of Indian and international web portals on varied subjects, its annual report says, and it plans to widen its digital marketing, web and app development and IT-enabled services in the UK and Europe through its London subsidiary. Its share moved <span class=\"lv\" data-lv=\"c:539012:return_1y:1s\">−29.4</span>% over the year and is <span class=\"lv\" data-lv=\"c:539012:pct_from_high:1\">29.1</span>% below its high.</p><h3>Netscribes Data &amp; Insights (unlisted)</h3><p>A data and research firm promoted in 2008 by Sourav Mukherjee, a former finance editor at the Economic Times, who is its chief executive. Its holding company bought 80.07% of Netscribes (India), a market intelligence firm founded in 2000, on 6 Sep 2021 and merged it in, taking its present name on 31 Dec 2022. Its data solutions arm collects, validates and structures data through primary and secondary research; its insights arm analyses it into reports, for e-commerce, technology, media, market research and consulting clients, about 60% of revenue from abroad. Total operating income was ₹116.59 Cr in FY25 against ₹120.03 Cr in FY24, PBILDT margin 25.33% and profit after tax ₹4.72 Cr. <a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge rationale, 9 Oct 2025</a></p><p><b>Its debt and rating.</b> The purchase was funded with debentures, refinanced with term loans of ₹97.89 Cr outstanding at 31 Mar 2025; its overall gearing was 2.85 times and its interest cover 2.36 times in FY25, with free cash of more than ₹30 Cr. Its top 10 clients brought in approximately 69% of revenue in FY24. CareEdge's rating continued as issuer not cooperating and was then withdrawn at the company's request on 9 Oct 2025, so FY25, unaudited, is its last published year in FinLit's sources. Its services span research and information, digital commerce, automation and AI, integrated marketing and data and analytics; research and information brought in more than 50% of revenue and digital commerce more than 35% over the three years to FY25. CareEdge classifies it under IT Enabled Services.</p><h3>Other data firms named</h3><p>Three more firms that process data for clients appear in CareEdge's rationales without figures this report can use. Spatial Planning and Analysis Research Centre of Bhubaneswar provides GIS mapping, remote sensing, geodatabase and data mining services, chiefly to government bodies; CareEdge reviewed its rating without its cooperation on 12 May 2026 and gave no figures (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202605130513_Spatial_Planning_And_Analysis_Research_Centre_Private_Limited.pdf\">12 May 2026</a>). Data Ingenious Global of Jaipur sells IT services to government and semi-government bodies alongside agricultural trading; its last rationale, of 2 Mar 2021, holds figures only up to FY20 (<a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/02032021083355_Data_Ingenious_Global_Limited.pdf\">2 Mar 2021</a>). Datamatics Business Solutions, whose services include data solutions, earns most of its revenue from lead generation and is profiled in FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/services/commercial-services-supplies/business-process-outsourcing-knowledge-process-outsourcing?view=full\">Business Process Outsourcing deep report</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1011
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Seven short answers, each with its figure: the sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).",
+   "body_html": "<details><summary>What does Data Processing Services cover?</summary><p>Firms that collect, process and sell data or run data operations for clients. Its <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, Tracxn Technologies and Megri Soft, are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">257</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).</p></details><details><summary>What does Tracxn Technologies sell?</summary><p>Subscriptions to its database of startups and private companies, paid as a yearly fee per seat by funds, banks, corporates and universities. Its revenue was ₹84 Cr in FY26.</p></details><details><summary>Why is Tracxn Technologies making a loss?</summary><p>Its revenue held at ₹21.3 Cr in Jul–Sep 2026 while its costs rose, so its operating margin fell to −27.9%. Its annual report puts FY26 down to investment in datasets, sales teams and AI; the data shows the cost, not yet the revenue.</p></details><details><summary>What is the P/E here?</summary><p>Megri Soft trades at <span class=\"lv\" data-lv=\"c:539012:pe_ttm:1\">38.7</span>× its last four quarters' profit of ₹0.6 Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). Tracxn Technologies has no P/E because it lost ₹10.58 Cr over the same four quarters, so there is no median P/E.</p></details><details><summary>Do these companies carry debt?</summary><p>The two listed companies report debt of 0.00 times equity. The unlisted Netscribes had term loans of ₹97.89 Cr at 31 Mar 2025.</p></details><details><summary>How much of their business is abroad?</summary><p>Much of it. Netscribes earned about 60% of its revenue from global clients over the three years to FY25, and Tracxn earned much of its FY26 revenue outside India, its annual report says.</p></details><details><summary>Who are the unlisted players?</summary><p>The one with published figures in FinLit's sources is Netscribes Data &amp; Insights, with ₹116.59 Cr of income in FY25 (CareEdge). A GIS data firm in Bhubaneswar and an IT services firm in Jaipur are named without current figures.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 280
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms used in this report, each in plain words; P/E here is market value over the last four quarters' profit.",
+   "body_html": "<dl><dt>Subscription data platform</dt><dd>An online service that clients pay for yearly to search and download data, such as company or market information.</dd><dt>Seat</dt><dd>One user's licence to a platform; a customer account can hold several seats.</dd><dt>Private market intelligence</dt><dd>Data on companies whose shares are not listed: their funding, owners, finances and competitors.</dd><dt>Full-time equivalent (FTE) billing</dt><dd>Charging a client for the analysts working on its project, counted as full-time staff.</dd><dt>IT/ITES</dt><dd>Information technology and IT-enabled services, such as web development, data entry and outsourced back-office work.</dd><dt>Standalone results</dt><dd>A company's own accounts, without its subsidiaries; FinLit uses them for Tracxn Technologies.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>PBILDT</dt><dd>A rating agency's operating profit: profit before interest, lease rentals, depreciation and tax.</dd><dt>Overall gearing</dt><dd>Debt divided by net worth, as rating agencies report it.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>Market value divided by the book value of shareholders' equity.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 173
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, with results to Jul–Sep 2026; the unlisted firm's figures are from CareEdge's rationale; words from the two companies' annual reports for FY26.",
+   "body_html": "<p><b>What FinLit's data holds, and what it lacks here.</b> Both listed companies have four quarters of results and their yearly statements stored in FinLit's data on 23 Dec 2026, so neither is left out of the sums or the P/E basis. What the data does not yet hold for this sub-industry: an official measure of the market's size or of data services exports, the companies' operating figures (customer accounts, renewals, headcount: FinLit's KPI registry does not cover it), the exchanges' insider and SAST disclosures (Megri Soft's own SAST filings are read from its site), BRSR operating figures, GST rates in force, and quarterly figures for the unlisted firms. Each is named below where an aspect is left out.</p><p><b>What the figures cover.</b> This report covers the 2 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Data Processing Services, in FinLit's data of 23 Dec 2026: Tracxn Technologies and Megri Soft. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 1 company worth ₹100 Cr or more, Tracxn Technologies, so each median is that company's own figure; it has no four-quarter profit, so there is no median P/E. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Tracxn Technologies' figures are its standalone statements, which FinLit uses because its consolidated ones are not stored for the same years; its consolidated results can differ, and this report never sets them beside a consolidated figure from a filing.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. For Megri Soft that four-quarter profit is ₹0.6 Cr; for Tracxn Technologies it is a loss of ₹10.58 Cr, so it has no P/E.</p><p><b>Results, statements and words.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; yearly figures are FY23 to FY26 for Tracxn Technologies and FY22 to FY26 for Megri Soft. A quarter label names the quarter's last month. Balance sheet, cash flow, receivable days, cash conversion, tax rates and capital spending are FinLit's stored statements and the ratios worked out from them; a figure the stored statement does not state (Tracxn's capital spending in FY24 and FY25, either company's borrowings) is left blank, never read as zero. The descriptions of the businesses, customers, risks, the AI products, the buyback, the Mohali facility and the London subsidiary are from Tracxn Technologies' and Megri Soft's annual reports for FY26 on their own sites, read on 23 Dec 2026 at 14:35 to 14:40 IST, and Megri Soft's own services page; their own rupee figures are not quoted unless FinLit's data holds the same figure. Descriptions of rules are from FinLit's Quick view of 11 Dec 2026, which names the law and the bodies but gives no rates.</p><p><b>Official figures.</b> The rupee's reference rate is FBIL's and the repo rate the RBI's, as FinLit stores them; foreign portfolio flows are NSDL's fortnightly figures for the whole Services sector, of which Data Processing Services is a part.</p><p><b>The unlisted firm.</b> Netscribes Data &amp; Insights' figures are reported figures from CareEdge Ratings' published rationale of 9 Oct 2025 (pages 1 to 3), a SEBI-registered rating agency, read on 23 Dec 2026 at 14:32 IST with a plain request; FY25 figures are unaudited, as the rationale marks them. CareEdge classifies it under IT Enabled Services; it is shown here because its data solutions work is what this sub-industry describes. Spatial Planning and Analysis Research Centre and Data Ingenious Global are named without figures, because their latest rationales give none or only FY20's. Datamatics Business Solutions is covered in the Business Process Outsourcing report. No unlisted firm is in any sum, share of value or median, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202510131027_Netscribes_Data_%26_Insights_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Netscribes Data &amp; Insights Private Limited, 9 Oct 2025</li><li><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202605130513_Spatial_Planning_And_Analysis_Research_Centre_Private_Limited.pdf\">CareEdge Ratings</a>: press release on Spatial Planning And Analysis Research Centre Private Limited, 12 May 2026</li><li><a href=\"https://www.careratings.com/uploads/CompanyFiles/PR/02032021083355_Data_Ingenious_Global_Limited.pdf\">CareEdge Ratings</a>: press release on Data Ingenious Global Limited, 2 Mar 2021</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnights 16–30 Sep 2026 to 1–15 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.fbil.org.in\">FBIL</a>: rupee reference rate, 31 Dec 2025 and 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in\">Reserve Bank of India</a>: repo rate, 31 Dec 2025 and 23 Dec 2026</li><li>Tracxn Technologies: <a class=\"kd-lk2\" href=\"https://cdn.tracxn.com/investor-relations/financials/Annual_Report_-_FY_25-26_B2NdcxckFBPdX5vqvYuUN.pdf\">Annual Report 2025-26</a>, on its own site (cdn.tracxn.com, investor relations), read 23 Dec 2026</li><li>Megri Soft: <a class=\"kd-lk2\" href=\"https://www.megrisoft.com/pdfs/annual-report-2025-26.pdf\">Annual Report 2025-26</a> and its Business &amp; Products Info page, on its own site (megrisoft.com), read 23 Dec 2026</li><li>Megri Soft: SAST disclosures page and its filings under <a class=\"kd-lk2\" href=\"https://megrisoft.com/pdfs/disclosure-under-regulation-31(4)-04.04.2026.pdf\">Regulation 31(4) of 4 Apr 2026</a> and Regulation 10(6) of 27 Dec 2023, on its own site (megrisoft.com), read 23 Dec 2026</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; results to Jul–Sep 2026; shareholding to Sep 2026; Quick view of 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 23 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Market size and growth:</b> FinLit holds no official series of India's spending on data processing services, so the market's size and growth cannot be given from official data</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split staff, power or other costs out of the companies' operating costs, so the cost of labour, the main cost here, is not shown with its figure</li><li><b>Unit economics:</b> FinLit does not yet hold customer accounts, seats or analysts from the companies' filings, so revenue or profit per customer or per analyst is not worked out; its KPI registry does not cover Data Processing Services</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Data Processing Services yet, so no per-company table of customer accounts, renewals and headcount for five quarters can be shown; the fact file's kpis hold no values for this sub-industry</li><li><b>Government schemes:</b> No central scheme in FinLit's scheme table names this sub-industry's industry, and FinLit does not yet hold the ministries' scheme pages for data services</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Named mid-size companies:</b> The sub-industry has only two listed companies, both profiled in full; there are no companies beyond the largest 15 to name</li><li><b>Raw materials and input costs:</b> a services business buys no raw materials; its main cost is people (under energy, labour and logistics)</li><li><b>Capacity and its use:</b> a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1276
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "listed companies are worth"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "describes itself in its annual report for FY26 as a private market intelligence platform"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the raw material is information and the factory is people and software"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The largest five are therefore the whole group"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is still counted as not classified"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "research and information work brought in more than 50% of its revenue"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "global clients brought in about 60% of its revenue over the three years to FY25; Tracxn Technologies sells"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹21.3 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was ₹22.4 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "so profit fell at 1 company"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "so the five quarters show no seasonal swing in sales"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "revenue from operations for the year stood at ₹84 crore"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Tracxn Technologies has an ROE of −22.77%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Megri Soft's share of the pair's revenue grew"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Netscribes Data &amp; Insights reported total operating income of ₹116.59 Cr in FY25"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "five quarters, each lower than the last"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Megri Soft's operating margin was 20.7% in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "so it did not pass its higher costs on in that period"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its spending on fixed assets was 0.4% of revenue in FY23"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Both listed companies report debt of 0.00 times equity"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "from 46 days of revenue to 11 days"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "its fixed assets rose from ₹6.2 Cr in FY23 to ₹12.2 Cr in FY24"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Unlisted: Netscribes around 80%"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "operating margin rose from 3.3% in FY23 to 5.5% in FY24"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "AI now identifies, classifies, removes duplicates and enriches company records"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "from delivery centres in Mumbai, Kolkata and Gurgaon"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "bought 80.07% of Netscribes (India) from Helix Investments"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Digital Personal Data Protection Act 2023"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Megri Soft's tax was 22.5% of its pre-tax profit in FY22"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "has a four-quarter profit of ₹0.6 Cr"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "with a one-year return fell"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 34.61% of Tracxn Technologies at Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign portfolio investors bought a net ₹4,517 Cr of Services shares"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The rupee moved from 90.09 to the dollar"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "top 10 clients brought in approximately 69% of its revenue in FY24"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "as fragmented, with a few organised players"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Netscribes' research and information work brought in more than 50% of its revenue over the three years to FY25 and digital commerce more than 35%, with automation"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "filed on 4 Apr 2026 by its promoter Mohnesh Kohli"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "BRSR sustainability report, required of the largest listed companies by value, does not apply to it"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Revenue has stayed between ₹2 Cr and ₹4 Cr a year since FY22"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 23 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit holds no official series of India's spending on data processing services, so the market's size and growth cannot be given from official data"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split staff, power or other costs out of the companies' operating costs, so the cost of labour, the main cost here, is not shown with its figure"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold customer accounts, seats or analysts from the companies' filings, so revenue or profit per customer or per analyst is not worked out; its KPI registry does not cover Data Processing Services"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Data Processing Services yet, so no per-company table of customer accounts, renewals and headcount for five quarters can be shown; the fact file's kpis hold no values for this sub-industry"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme in FinLit's scheme table names this sub-industry's industry, and FinLit does not yet hold the ministries' scheme pages for data services"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "The sub-industry has only two listed companies, both profiled in full; there are no companies beyond the largest 15 to name"
+  }
+ }
+}

@@ -79,6 +79,14 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   steal). Read `eventLoop` and `host` together: a hold in `eventLoop` is the website's own code; a slow minute with no hold but high `memFull`,
   `ioFull` or `swapInPerS` is the server around it. The last hour of samples (figures only) is also public in `GET /api/jobs/status`, field `host`,
   next to the disk figures in `system`.
+- **"FinLit server is short of memory" / "FinLit server disk is almost full" (task #674, 22 Dec 2026).** The website mails the team's own mailbox
+  (`finlit/hostalerts.py`; a check every 5 minutes on the samples above and one disk reading; nothing new runs and nothing on the server changes).
+  - Memory: 10 of the last 15 minutes with under 100 MB available, or with every task waiting for memory 20% of the time. Over when at most 3 of the
+    last 30 minutes were under 130 MB or at 10%. The `limits` above are not used: 51 of 60 minutes were over them on 22 Dec with pages served normally.
+  - Disk: 82% full on 3 checks in a row (the disk ladder in `jobs/resources.py`). Over below 80%.
+  - At most one alert a day for each cause, repeated the next day if it is still open, and one "all right again" mail.
+  - `HOST_ALERT_EMAIL` in `.env.aws`: empty = the errors mail's fallback mailbox (`FEEDBACK_NOTIFY_EMAIL`), other addresses (commas), or `-` for no mail. `GET /api/admin/monitoring`, `host.mailAlerts`: what is open and
+    when it was last mailed. A server that is down cannot mail: the outside check does that.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)

@@ -43,6 +43,11 @@ def _ordered(rows: List[Row]) -> List[Row]:
 
 
 YEAR_GAP_DAYS = 548    # about 18 months: a moved year end (Siemens: six months; Gillette: nine) is not a gap; a missing year is
+# 22 Dec 2026 (for #899, the coordinator: NMDC's FY19-FY24, then FY26, the provider holding no FY25): ONE missing year (two year ends about two
+# years apart: more than YEAR_GAP_DAYS, at most ONE_MISSING_MAX_DAYS) is kept as a gap shown blank in its place (with_missing_years), so the run
+# breaks only at two or more missing years in a row.
+ONE_MISSING_MAX_DAYS = 913   # about two and a half years
+MISSING_REASON = "{label} not in the data"
 
 
 def unbroken(ordered: List[Row]) -> List[Row]:
@@ -52,9 +57,44 @@ def unbroken(ordered: List[Row]) -> List[Row]:
     ends = [parse_date(r.get("period_end")) or (parse_date(f"{r.get('year')}-03-31") if r.get("year") else None) for r in ordered]
     start = 0
     for i in range(1, len(ends)):
-        if ends[i] and ends[i - 1] and (ends[i] - ends[i - 1]).days > YEAR_GAP_DAYS:
+        if ends[i] and ends[i - 1] and (ends[i] - ends[i - 1]).days > ONE_MISSING_MAX_DAYS:   # two or more missing years (one: with_missing_years)
             start = i
     return ordered[start:]
+
+
+def with_missing_years(table: dict) -> dict:
+    """A yearly table with each single missing year put back in its place as a blank column (every row null) and listed in `missing`
+    [{"period", "periodEnd", "reason"}], so a growth rate counted back by position lands on the right year and says nothing across the gap. Two
+    year ends in the same month, more than YEAR_GAP_DAYS and at most ONE_MISSING_MAX_DAYS apart, have exactly one year missing between them; a
+    changed year end (another month) is no gap. The same table, as it is,
+    when nothing is missing."""
+    ends = [parse_date(e) if e else None for e in table.get("periodEnds") or []]
+    # the same year-end month on both sides: Cockerill's March 2023 then December 2024 is a changed year end (21 months), no year missing
+    at = [i for i in range(1, len(ends)) if ends[i] and ends[i - 1] and ends[i].month == ends[i - 1].month
+          and YEAR_GAP_DAYS < (ends[i] - ends[i - 1]).days <= ONE_MISSING_MAX_DAYS]
+    if not at:
+        return table
+    periods, period_ends = list(table.get("periods") or []), list(table.get("periodEnds") or [])
+    rows = {k: (list(v) if isinstance(v, list) else v) for k, v in (table.get("rows") or {}).items()}
+    missing = list(table.get("missing") or [])
+    for i in reversed(at):
+        prev = ends[i - 1]
+        gap_end = _year_after(prev)
+        label = fiscal_year_label(gap_end)
+        periods.insert(i, label)
+        period_ends.insert(i, str(gap_end))
+        for v in rows.values():
+            if isinstance(v, list):
+                v.insert(i, None)
+        missing.append({"period": label, "periodEnd": str(gap_end), "reason": MISSING_REASON.format(label=label)})
+    return {**table, "periods": periods, "periodEnds": period_ends, "rows": rows, "missing": sorted(missing, key=lambda m: m["periodEnd"])}
+
+
+def _year_after(d):
+    """The same year end one year later (29 Feb becomes 28 Feb)."""
+    import calendar
+    last = calendar.monthrange(d.year + 1, d.month)[1]
+    return d.replace(year=d.year + 1, day=min(d.day, last)) if d.day <= last else d.replace(year=d.year + 1, day=last)
 
 
 def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[str]]:
@@ -149,6 +189,9 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
         table, near = duplicates.guard_table(table, kind)
         if near:
             log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(near)))
+    # the near-copy guard reads the periods FinEdge sent; the missing year is inserted blank after it
+    if period != "quarterly":
+        table = with_missing_years(table)   # 22 Dec 2026 (#899): one missing year shown blank in its place ("FY25 not in the data")
     # Drop rows that are entirely empty or zero (FinEdge sends many structural zeros).
     table["rows"] = {k: v for k, v in table["rows"].items() if any(x not in (None, 0) for x in v)}
     return table
@@ -228,8 +271,31 @@ def _operating_profit(r: Row) -> Optional[float]:
     return crore(revenue - operating_expenses)
 
 
+# 22 Dec 2026 (for #899, A3-odd-2 on live cd3b24f: IRFC served with operating profit before interest, a 98.7% margin against 24.0% after it):
+# a lender whose income is lease or other finance income, not "interest earned", failed the interest test below. A company the provider files
+# as one of these lender kinds (its profile's sector), whose interest is at least FINANCIER_SHARE of its expenses, is a lender too. A generic
+# "Financial Services" (investment and holding companies, whose subsidiaries may be manufacturers) is not: their interest is financing.
+LENDER_SECTORS = frozenset({"Non Banking Financial Company (NBFC)", "Financial Institution", "Housing Finance Company", "Microfinance Institutions"})
+FINANCIER_SHARE = 0.1   # measured 22 Dec 2026 on the 55 lender kinds in the top 2,500: SBICARD 18.5%, VIJIFIN 13.3%, IFCI 29.5%, IRFC 99.2% are lenders; AVONMORE 3.6% and DHUNINV 6.0% are investment companies
+
+
+def financier(sector: Any, rows: List[Row]) -> bool:
+    """A lender by its kind (LENDER_SECTORS) whose finance costs are at least FINANCIER_SHARE of its expenses in either of its two latest periods
+    (raw provider rows). Pure: tested."""
+    if str(sector or "").strip() not in LENDER_SECTORS:
+        return False
+    for r in _ordered(rows)[-2:]:
+        fin, exp = to_number(r.get("financeCosts")), to_number(r.get("expenses"))
+        if fin and exp and exp > 0 and fin / exp >= FINANCIER_SHARE:
+            return True
+    return False
+
+
 def lender_row(r: Row) -> bool:
-    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies)."""
+    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies), or the
+    row was marked a lender by its kind (financier, snapshot)."""
+    if r.get("_lender") is True:
+        return True
     interest = to_number(r.get("interestEarned")) or 0
     base = max(to_number(r.get("revenueFromOperations")) or 0, to_number(r.get("income")) or 0)
     return interest > 0 and (not to_number(r.get("revenueFromOperations")) or interest >= 0.5 * base)
@@ -256,7 +322,10 @@ PL_FIELDS = {
 def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
     table = with_continuing(_table(rows, period, PL_FIELDS, limit or (10 if period == "yearly" else 12), "pl"))
     ordered = _ordered(rows)[-(limit or (10 if period == "yearly" else 12)):]
-    fixed = [table["periods"][i] for i, r in enumerate(ordered) if eps_checked(r)[1]]
+    # each repaired year named by its own period end (the table can hold fewer years, or a blank missing one, so positions differ)
+    named = dict(zip(table.get("periodEnds") or [], table.get("periods") or []))
+    fixed = [named[str(parse_date(r.get("period_end")))] for r in ordered
+             if eps_checked(r)[1] and str(parse_date(r.get("period_end"))) in named]
     if fixed:   # shown nowhere to users; the quality report and the log carry it
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))

@@ -53,6 +53,8 @@ async def public_status(request: Request):
     return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
                  "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"), "etaPlannedHours": rep.get("etaPlannedHours"),
                  "observedPerHour": rep.get("observedPerHour"),
+                 # for #899: pending, finished in the last hour and the finish projected at that rate, as of the last run's end (finedge_capture.progress_line)
+                 "progress": rep.get("progress"),
                  "verification": {k: (rep.get("verification") or {}).get(k) for k in ("planned", "pending", "ok", "empty", "failed", "split")} if rep.get("verification") else None,
                  "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "fromYear")},
                              "notFinEdgeHost": bool((last.get("run") or {}).get("skippedHost"))},   # the host itself stays on the admin page
@@ -67,8 +69,11 @@ async def public_status(request: Request):
 def _export_view(ex: Dict[str, Any]) -> Dict[str, Any]:
     return {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
             "lines": sum(int(v.get("lines") or 0) for v in (ex.get("tiers") or {}).values()),
-            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
+            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "planFiles", "final", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
                       for k, v in sorted((ex.get("tiers") or {}).items())},
+            # 23 Dec 2026 (#899): a tier forced out while requests were still left to capture (manifest_tier<t>_..., partial: true, finished: false)
+            "interim": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "planFiles", "lines", "expected", "countsMatch", "pendingAtExport", "leftToCapture")}
+                        for k, v in sorted((ex.get("interim") or {}).items())},
             # a tier still being captured, exported as held (marked partial) so the platform can load it; the full export above supersedes it
             "partial": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "pendingAtExport", "partial")}
                         for k, v in sorted((ex.get("partial") or {}).items())}}

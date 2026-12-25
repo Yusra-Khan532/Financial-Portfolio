@@ -1,0 +1,147 @@
+{
+ "doc_id": "B76",
+ "path": "/learn/economy/recovering-from-a-loss",
+ "title": "Recovering from a loss: the gain needed to get back to where you started",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "Why a 50% loss needs a 100% gain, the gain needed for any loss, how long a steady return takes, and the Nifty 50's own falls and recoveries.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Nifty 50 closes</b>, 22 Dec 2026</span><span>Next release <b>Nifty 50 closes, each trading day</b></span><span>Source: FinLit (NSE index data)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Drawdown": "A fall from a peak value to a later low, given as a percentage of the peak.",
+  "Compounding": "Earning returns on earlier returns as well as on the original amount, so growth builds on itself."
+ },
+ "questions": [
+  "How much do I need to earn after a 50% loss to get back to where I started?",
+  "Why does a loss need a bigger gain to recover?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How much do I need to earn after a 50% loss to get back to where I started?",
+   "a": "100%: a 50% loss halves the value, so it must double. The gain needed is loss ÷ (1 − loss): 20% needs 25%, 75% needs 300%.",
+   "src": "From Recovering from a loss › The arithmetic · FinLit"
+  },
+  {
+   "q": "Why does a loss need a bigger gain to recover?",
+   "a": "The gain is on the smaller amount left: a 25% fall needs 33.3% to recover.",
+   "src": "From Recovering from a loss › The arithmetic · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A 50% loss needs a 100% gain to get back; a 25% loss needs 33.3%. The Nifty 50's three falls of 10% or more since 2022 each needed 18–20%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>After a 50% loss</small><b>+100%</b><span>Gain needed to get back</span></div><div class=\"kd-tile\"><small>After a 25% loss</small><b>+33.3%</b><span>Gain needed</span></div><div class=\"kd-tile\"><small>After a 75% loss</small><b>+300%</b><span>Gain needed</span></div><div class=\"kd-tile\"><small>Doubling at 10% a year</small><b>7.3 years</b><span>Undoes a 50% fall</span></div><div class=\"kd-tile\"><small>Nifty 50's largest fall, 2022–26</small><b>−16.5%</b><span>17 Jan to 17 Jun 2022 · FinLit</span></div><div class=\"kd-tile\"><small>Gain it then needed</small><b>+19.7%</b><span>Regained 11 Nov 2022 · FinLit</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The arithmetic",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The gain needed is the loss divided by what is left: loss ÷ (1 − loss). It rises faster than the loss, because the gain is earned on a smaller base.",
+   "body_html": "<p>A <span class=\"kd-term\">Drawdown</span><button type=\"button\" class=\"kd-i\" data-g=\"Drawdown\" aria-label=\"What is Drawdown?\">i</button> of 50% takes ₹100 to ₹50. To get back to ₹100, ₹50 has to gain ₹50: 100% of what is left. The same holds for any loss.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Loss</th><th>Value left of ₹100</th><th>Gain needed to get back</th></tr></thead><tbody><tr><td>10%</td><td>₹90</td><td>11.1%</td></tr><tr><td>20%</td><td>₹80</td><td>25%</td></tr><tr><td>25%</td><td>₹75</td><td>33.3%</td></tr><tr><td>30%</td><td>₹70</td><td>42.9%</td></tr><tr><td>40%</td><td>₹60</td><td>66.7%</td></tr><tr><td>50%</td><td>₹50</td><td>100%</td></tr><tr><td>60%</td><td>₹40</td><td>150%</td></tr><tr><td>75%</td><td>₹25</td><td>300%</td></tr><tr><td>90%</td><td>₹10</td><td>900%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 67
+  },
+  {
+   "no": 3,
+   "key": "nifty",
+   "title": "The Nifty 50's own falls",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In FinLit's five years of Nifty 50 closes, three falls of 10% or more each needed an 18–20% gain to recover; the latest, from 2 Jan 2026, had not recovered by 22 Dec 2026.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Peak close</th><th>Low close</th><th>Fall</th><th>Gain needed</th><th>Peak regained</th></tr></thead><tbody><tr><td>18,308.10 (17 Jan 2022)</td><td>15,293.50 (17 Jun 2022)</td><td>-16.5%</td><td>+19.7%</td><td>11 Nov 2022</td></tr><tr><td>26,216.05 (26 Sep 2024)</td><td>22,082.65 (4 Mar 2025)</td><td>-15.8%</td><td>+18.7%</td><td>2 Jan 2026</td></tr><tr><td>26,328.55 (2 Jan 2026)</td><td>22,231.80 (8 Oct 2026)</td><td>-15.6%</td><td>+18.4%</td><td>Not yet (22 Dec 2026)</td></tr></tbody></table></div><p>On 22 Dec 2026 the Nifty 50 closed at 25,465.20: 14.5% above its 8 Oct 2026 low and still 3.4% below its 2 Jan 2026 peak. Source: FinLit's daily Nifty 50 closes, 22 Dec 2021 to 22 Dec 2026. Every fall of 10% or more is listed in <a class=\"kd-lk2\" href=\"/learn/economy/how-often-the-market-falls-10-percent\">FinLit: How often the market falls 10% or more</a>; see also <a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">FinLit: Nifty 50</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 114
+  },
+  {
+   "no": 4,
+   "key": "time",
+   "title": "How long a steady return takes",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "With <span class=\"kd-term\">Compounding</span><button type=\"button\" class=\"kd-i\" data-g=\"Compounding\" aria-label=\"What is Compounding?\">i</button>, a constant 10% a year doubles a value in about 7.3 years, the time it would take to undo a 50% loss; returns are never steady in practice.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Steady return a year</th><th>Years to double (undo a 50% loss)</th></tr></thead><tbody><tr><td>5%</td><td>14.2</td></tr><tr><td>8%</td><td>9.0</td></tr><tr><td>10%</td><td>7.3</td></tr><tr><td>12%</td><td>6.1</td></tr><tr><td>15%</td><td>5.0</td></tr></tbody></table></div><p>These are worked figures for a steady return assumed for the example, not a forecast of any market.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 39
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a loss and a gain on the same starting value: a fall and a later rise of the same percentage leave a value lower than it began.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Example</th><th>What happens</th></tr></thead><tbody><tr><td>−20% then +20%</td><td>₹100 → ₹80 → ₹96: still 4% down</td></tr><tr><td>−50% then +50%</td><td>₹100 → ₹50 → ₹75: still 25% down</td></tr><tr><td>Index falls</td><td>The table above uses closes; a fund's own figures add costs and dividends</td></tr><tr><td>Recovery time</td><td>Depends on the returns that follow, which no figure here forecasts</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on recovering from a loss.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much do I need to earn after a 50% loss to get back to where I started?</summary><div><p>A 100% gain. A 50% loss halves the value, so it has to double to get back: ₹100 falls to ₹50, and ₹50 needs to gain ₹50, which is 100% of ₹50. The gain needed is the loss divided by what is left: a 20% loss needs 25%, 30% needs 42.9%, 75% needs 300%. At a constant 10% a year, doubling takes about 7.3 years. In the Nifty 50's last five years, each fall of 10% or more needed a gain of 18–20% to recover (FinLit's daily Nifty 50 closes, 22 Dec 2021 to 22 Dec 2026). This is arithmetic, not a forecast or advice.</p></div></details><details class=\"kd-dd\"><summary>Why does a loss need a bigger gain to recover?</summary><div><p>Because the gain is worked out on the smaller amount left after the loss. A 25% fall takes ₹100 to ₹75; getting back the ₹25 is a third of ₹75, 33.3%. The bigger the loss, the smaller the base, so the gain needed rises faster than the loss: 50% needs 100%, 90% needs 900%.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 187
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The arithmetic is exact; the Nifty 50 falls are from FinLit's daily closes, 22 Dec 2021 to 22 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">FinLit: Nifty 50</a>: daily closes, 22 Dec 2021 to 22 Dec 2026 (NSE index data), read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/how-often-the-market-falls-10-percent\">FinLit: How often the market falls 10% or more</a>: every fall of 10% or more in the same five years, read 22 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/oil/oil-storage-transportation",
+ "title": "Oil Storage & Transportation",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's three listed oil storage companies and the government's strategic reserve earn from tanks, caverns and pipelines: Aegis Vopak's 98% of the value, the Jul–Sep 2026 results on two bases, imports, LPG and debt.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--oil--oil-storage-transportation.json",
+ "type": "full",
+ "questions": [
+  "Why does Aegis Vopak's Jul–Sep 2026 profit read down 2.3% in its release and up 60.5% in FinLit's data?",
+  "How much crude does India import and store, and who owns the storage?",
+  "Which large storage owners are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Oil storage and transportation companies hold and move other companies' oil"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Crude, LPG and chemicals arrive by ship at a port"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the 3 companies in FinLit's data of 21 Dec 2026 are worth ₹35,466 Cr together"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the government's strategic reserve alone holds caverns for 5.33 million tonnes of crude"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "which here means all three, hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Aegis Vopak's liquid terminal revenue rose 21.5% to ₹129 Cr in Jul–Sep 2026"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India imported 246.6 million tonnes of crude oil in FY26"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Its business follows India's imports of crude"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the two companies' revenue was lowest in Jul–Sep 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Ganesh Benzoplast's yearly margin was 17.1% in FY22"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "crude pipelines of 10,443 km with 163.1 million tonnes a year of capacity"
+  },
+  "inputs": {
+   "status": "not_applicable",
+   "reason": "A storage company buys no raw material to turn into a product; it stores other companies' oil, gas and chemicals for a fee, so input prices do not set its costs (crude prices are under the world)."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's data does not split the storage companies' costs into power, staff, port charges and maintenance; it waits for the expense lines from filings (task #763)."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Aegis Vopak's margin held above 73% in every quarter"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "On FinLit's figures Aegis Vopak's revenue from operations was ₹271 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no tank capacity, volumes or utilisation for the listed storage companies, so revenue or profit per kilolitre or tonne of capacity cannot be worked out; it waits for the companies' filings (task #763)."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "an operating margin of 73.7% in FY25 and 74.4% in FY26"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Aegis Vopak's inventory was 7 days of FY26 revenue"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Aegis Vopak spent ₹701.4 Cr on fixed assets in FY26, 76.0% of its revenue"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Aegis Vopak carries the most debt, 0.56 times its equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹402 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Aegis Vopak's operating margin rose in four of five quarters: 73.3% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 1 of the 2 companies year on year"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Aegis Vopak gave no numeric guidance with its results of 26 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Aegis Vopak earns the widest operating margin, 53.5%"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Ganesh Benzoplast earned revenue of ₹131 Cr"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of the two companies' revenue rose"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Aegis Vopak is itself a joint venture of Aegis Logistics and Royal Vopak"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Weighted by market value (prices of 21 Dec 2026), promoters held 86.1% of the two"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "it earned revenue from operations of ₹5,030.93 lakh in FY25"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters' holdings were unchanged at both companies"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "when Odisha's High Level Clearance Authority approved in principle a 4.0 million tonne reserve"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's scheme table, read on 23 Dec 2026, names no central scheme for storage terminals or pipelines; the one scheme it lists in this file, the PLI scheme for the food processing industry, names packaged foods, edible oil and dairy products as its industries, and the strategic reserve's funding is described under policy."
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Crude oil carries a basic customs duty of ₹1 a tonne"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "LPG use fell 12.1% in October 2026 as supply from the Gulf stayed tight"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the rupee was 95.51 to the dollar"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Aegis Vopak trades at 123.0 times its last four quarters' profit"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose and"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so their weighted holding fell from 5.29% to 5.01%"
+  },
+  "technology": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no filing or official record of a change in how storage terminals or pipelines work; steel tanks and rock caverns are the settled technology, and any change waits for filings."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; their disclosures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Most exposed per the data: Aegis Vopak"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The listed companies report Oct–Dec 2026 results by 14 Feb"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the measures it holds are the margin (78.4% at Aegis Vopak in Jul–Sep 2026)"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is one of the sub-industries of FinLit's Oil industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Its liquid terminal revenue was ₹129 Cr in Jul–Sep 2026"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "A terminal needs waterfront land at a port, approvals and heavy capital before it earns"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions, energy, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of capacity, utilisation and throughput for five quarters cannot be shown; the measures FinLit holds are in the balance-sheet table."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "On its own comparison, Aegis Vopak's revenue rose 16.6%"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 3 listed companies, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed oil storage companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,466</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Aegis Vopak Terminals is <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of that, and its Jul–Sep 2026 revenue was ₹271 Cr, up 16.6% on the company's own comparison.",
+   "body_html": "<ul><li><b>One company is nearly all the value.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies of the Oil Storage &amp; Transportation sub-industry are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,466</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a> is worth ₹<span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span> Cr, <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of the total; <a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a> ₹<span class=\"lv\" data-lv=\"c:GANESHBE:market_cap:0g\">620</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a> ₹<span class=\"lv\" data-lv=\"c:544463:market_cap:0g\">61</span> Cr.</li><li><b>Two ways to read Aegis Vopak's quarter.</b> On its own comparison, Aegis Vopak's revenue rose 16.6% to ₹271 Cr in Jul–Sep 2026 and its profit slipped 2.3% to ₹86.6 Cr from a restated ₹88.6 Cr, as finance costs rose (results of 26 Oct 2026). FinLit, comparing with the year-ago quarter as first reported, shows revenue up 44.3% and net profit attributable to shareholders up 60.5%.</li><li><b>Very high margins.</b> Aegis Vopak kept 78.4% of its Jul–Sep 2026 revenue as operating profit, against 73.3% a year earlier; Ganesh Benzoplast kept 19.3%.</li><li><b>Fuel use was mixed.</b> Diesel use rose 11.7% in October 2026 while LPG use fell 12.1%; India imported 246.6 million tonnes of crude oil in FY26 and consumed 241.6 million tonnes of petroleum products (PPAC).</li><li><b>The nation's reserve is unlisted.</b> The government's Indian Strategic Petroleum Reserves holds caverns for 5.33 million tonnes of crude at three sites, and earned revenue of ₹5,030.93 lakh in FY25 with a loss of ₹4,950.47 lakh (its annual report).</li><li><b>The pipes and depots.</b> India's crude pipelines ran 10,443 km and product pipelines 24,864 km on 1 Nov 2026, and the oil companies had 314 fuel terminals and depots (PPAC).</li><li><b>Valuation.</b> Aegis Vopak trades at <span class=\"lv\" data-lv=\"c:AEGISVOPAK:pe_ttm:1\">123.0</span> times its last four quarters' profit and Ganesh Benzoplast at <span class=\"lv\" data-lv=\"c:GANESHBE:pe_ttm:1\">9.7</span> times; both companies worth ₹100 Cr or more rose over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+13.6</span>%.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 286
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed oil storage companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,466</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, Aegis Vopak Terminals <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of that; India imported 246.6 million tonnes of crude in FY26 and the government's reserve holds caverns for 5.33 million tonnes.",
+   "body_html": "<p>Oil storage and transportation companies hold and move other companies' oil, gas and liquid chemicals. They build tanks at ports, rent out the space, charge for each tonne that passes through, and in some cases run the pipelines or vessels that carry products between terminals and refineries. The team's notes describe Aegis Vopak Terminals as calling itself India's largest third-party tank storage owner, with liquid and LPG terminals at major ports, earning fees for storing customers' products, not from trading them. The customers are oil marketing companies, refiners, LPG importers, chemical makers and traders that need space to receive a ship's cargo and send it on by road, rail or pipeline.</p><p><b>Value chain.</b> Crude, LPG and chemicals arrive by ship at a port, are pumped into tanks at a terminal, then leave by pipeline, rail wagon or road tanker for a refinery, bottling plant, factory or fuel depot. The terminal owner sits between the importer and the user: it does not own the product, it earns for the space and the handling. Alongside the independent owners, the oil companies run their own captive terminals and depots (314 terminals and depots on 1 Nov 2026, 124 of them Indian Oil's, per PPAC), port operators run tanks, and the government holds a strategic crude reserve. The pipelines that carry crude and fuel across the country are mostly the oil companies' own.</p><p><b>Where this sub-industry sits.</b> Oil Storage &amp; Transportation, with 3 listed companies in FinLit's data of 21 Dec 2026, is one of the sub-industries of FinLit's Oil industry, beside the oil explorers and producers. The <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil\">Oil industry report</a> covers the industry as a whole, with crude production; this report goes deeper into storage and transport alone and does not repeat it. Aegis Vopak's parent, Aegis Logistics, is classified under Trading - Gas, in the Gas industry (see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas/trading-gas\">Trading - Gas report</a>).</p><p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,466</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a> is worth ₹<span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span> Cr, <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of the total; <a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a> ₹<span class=\"lv\" data-lv=\"c:GANESHBE:market_cap:0g\">620</span> Cr (<span class=\"lv\" data-lv=\"c:GANESHBE:share_of_value_pct:1\">1.7</span>%); and <a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a> ₹<span class=\"lv\" data-lv=\"c:544463:market_cap:0g\">61</span> Cr (<span class=\"lv\" data-lv=\"c:544463:share_of_value_pct:1\">0.2</span>%). Every median and count in this report is across the companies worth ₹100 Cr or more, each median over those with the figure, and no sum leaves a company out: no company here is inside another's results on FinLit's overlap list.</p><p><b>Concentration.</b> So the five largest, which here means all three, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value. By revenue Aegis Vopak is also the largest: ₹271 Cr in Jul–Sep 2026 against Ganesh Benzoplast's ₹131 Cr; Repono reports only yearly figures (₹65 Cr in FY26).</p><p><b>Parts and their weights.</b> NSE places all three in one basic industry, so there is no official split below this sub-industry: the 3 companies in FinLit's data of 21 Dec 2026 are worth ₹35,466 Cr together, one large port tank owner and two smaller companies, as the table below shows.</p><p><b>Organised and listed shares.</b> No official figure in FinLit's data gives the listed companies' share of India's storage capacity. The useful comparison is with the unlisted and captive capacity: the government's strategic reserve alone holds caverns for 5.33 million tonnes of crude, and the oil companies run 314 terminals and depots; the team's notes name IOT Infrastructure, IMC, port operators' own tanks and the oil companies' captive terminals as Aegis Vopak's competitors. FinLit holds no capacity figures for them.</p><p><b>Product split.</b> Aegis Vopak stores two kinds of product, liquids and LPG. Its liquid terminal revenue was ₹129 Cr in Jul–Sep 2026, up 21.5% from ₹106 Cr, of its total revenue of ₹271 Cr, the company reported; the rest came largely from LPG terminals.</p><p><b>Operating environment.</b> The year to December 2026 brought dearer crude, a weaker rupee and tight LPG supply. Brent averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier; LPG use fell 12.3% in October 2026 on PPAC's table, as supply from the Gulf stayed tight, the team's notes say; diesel use rose. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">0</span> fell, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+13.6</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Every listed company of the sub-industry by market value, 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Companies</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:market_cap:0g\">620</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:share_of_value_pct:1\">1.7</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a></td><td class=\"kd-r\">1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:market_cap:0g\">61</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:share_of_value_pct:1\">0.2</span></td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b>3</b></td><td class=\"kd-r\"><b>35,466</b></td><td class=\"kd-r\"><b>100.0</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">3</span></td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Oil Storage &amp; Transportation</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">35,466</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed only; Aegis Vopak <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>%</td></tr><tr><td>Crude oil imports</td><td class=\"kd-r\">246.6 million t</td><td>FY26</td><td>243.2 million t in FY25 (PPAC)</td></tr><tr><td>Petroleum products consumption</td><td class=\"kd-r\">241.6 million t</td><td>FY26</td><td>239.2 million t in FY25 (PPAC)</td></tr><tr><td>POL terminals and depots</td><td class=\"kd-r\">314</td><td>1 Nov 2026</td><td>oil companies' and others' (PPAC)</td></tr><tr><td>Strategic crude reserve built</td><td class=\"kd-r\">5.33 million t</td><td>31 Mar 2025</td><td>ISPRL, government-owned</td></tr><tr><td>Aegis Vopak liquid terminal revenue</td><td class=\"kd-r\">₹129 Cr</td><td>Jul–Sep 2026</td><td>+21.5% (company)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 698
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India imported 246.6 million tonnes of crude oil in FY26 and 46.8 million tonnes of products; LPG use fell 12.1% in October 2026 while diesel rose 11.7%, and Aegis Vopak's liquid terminal revenue rose 21.5% in Jul–Sep 2026.",
+   "body_html": "<p>Demand for storage comes from what India imports and moves. A terminal fills when ships bring crude, LPG, fuels and chemicals that must wait for a refinery, a bottling plant or a buyer, and when traders and companies want to hold stock. So the volumes that cross India's ports, and the swings in them, set how much tank space is needed.</p><p><b>The size of the flows.</b> India imported 246.6 million tonnes of crude oil in FY26, against 243.2 million in FY25, and 146.6 million tonnes in Apr–Oct 2026, against 142.8 million a year earlier (PPAC). Its import dependency for crude was 88.6% in FY26. Refineries processed 272.0 million tonnes of crude in FY26. India also imported 46.8 million tonnes of petroleum products in FY26 and exported 61.5 million tonnes; product imports fell to 15.1 million tonnes in Apr–Oct 2026 from 29.8 million a year earlier, the fall mostly in LPG, pet coke and fuel oil, PPAC wrote. India consumed 241.6 million tonnes of petroleum products in FY26 and 134.2 million tonnes in Apr–Oct 2026, less than the 138.7 million of a year earlier.</p><p><b>End markets and segments.</b> The sub-industry stores two broad kinds of product. Liquids, chemicals, fuels and edible oils, are its larger, steadier segment: Aegis Vopak's liquid terminal revenue rose 21.5% to ₹129 Cr in Jul–Sep 2026. LPG, the cooking gas imported in large volumes, is the second: LPG use fell 12.1% in October 2026 (PPAC's table writes 2,518 thousand tonnes, down 12.3%) and 15.1% in Apr–Oct 2026 to 16,212 thousand tonnes, as supply from the Gulf stayed tight, the team's notes say. Diesel use rose 11.7% in October 2026 to 8.51 million tonnes. A tank's customer is usually a company with a contract for space, so a month's fall in consumption does not move a terminal's revenue at once.</p><p><b>Capacity.</b> FinLit holds no tank capacity or utilisation for the listed companies. The official capacity figures it holds are the country's: crude pipelines of 10,443 km with 163.1 million tonnes a year of capacity, product pipelines of 24,864 km with 162.7 million tonnes a year, and 314 fuel terminals and depots, all on 1 Nov 2026 (PPAC). The strategic reserve's caverns hold 5.33 million tonnes: 1.33 million at Visakhapatnam, 1.5 million at Mangalore and 2.5 million at Padur. A second phase of 4.0 million tonnes at Chandikhol, Odisha, received in-principle approval from the state on 6 Jan 2025 (ISPRL).</p><p><b>Exports and imports.</b> The sub-industry does not export or import goods itself; it handles them. Its business follows India's imports of crude (246.6 million tonnes in FY26) and products (46.8 million tonnes), and exports of products (61.5 million tonnes).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Flows that fill India's tanks and pipes</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>Crude oil imports</td><td class=\"kd-r\">246.6 million t</td><td>FY26</td><td>243.2 million t in FY25</td></tr><tr><td>Crude oil imports</td><td class=\"kd-r\">146.6 million t</td><td>Apr–Oct 2026</td><td>142.8 million t a year earlier</td></tr><tr><td>Petroleum product imports</td><td class=\"kd-r\">46.8 million t</td><td>FY26</td><td>15.1 million t in Apr–Oct 2026, against 29.8</td></tr><tr><td>Petroleum product exports</td><td class=\"kd-r\">61.5 million t</td><td>FY26</td><td>products leaving by sea</td></tr><tr><td>Petroleum products consumption</td><td class=\"kd-r\">241.6 million t</td><td>FY26</td><td>134.2 million t in Apr–Oct 2026, against 138.7</td></tr><tr><td>LPG consumption</td><td class=\"kd-r\">2,518 thousand t</td><td>Oct 2026</td><td>−12.3% on Oct 2025</td></tr><tr><td>Diesel consumption</td><td class=\"kd-r\">8.51 million t</td><td>Oct 2026</td><td>+11.7%</td></tr><tr><td>Crude import dependency</td><td class=\"kd-r\">88.6%</td><td>FY26</td><td>share of crude needs met by imports</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 440
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Vopak Terminals turned ₹271 Cr of Jul–Sep 2026 revenue into ₹212.4 Cr of operating profit, a 78.4% margin, but kept ₹86.6 Cr as profit attributable to shareholders after depreciation, interest and tax.",
+   "body_html": "<p>A tank storage company earns fees, not trading margins. The team's notes list the parts: customers pay for leased tank space, often for years; throughput fees are charged on each tonne moved through; full tanks earn most, while empty tanks still cost money; and new terminals are funded with borrowing, so interest matters. Once a tank is built, extra volume costs little, which is why operating margins are high and why depreciation and interest take a large share of what is left.</p><p><b>Worked example: Aegis Vopak Terminals, Jul–Sep 2026.</b> On FinLit's figures Aegis Vopak's revenue from operations was ₹271 Cr (₹270.8 Cr). After paying for staff, power, maintenance and its other operating costs it kept an operating profit (EBITDA, before interest, depreciation, other income and tax) of ₹212.4 Cr, a margin of 78.4%. It added other income of ₹5.7 Cr, so total income was ₹277 Cr. Depreciation on the tanks, interest on the debt that built them and tax then took most of the rest: net profit attributable to shareholders was ₹87 Cr (₹86.6 Cr), about a third of revenue. A year earlier the quarter turned ₹188 Cr of revenue into ₹137.4 Cr of operating profit (73.3%) and ₹54 Cr of profit. On its own comparison, which restates the year-ago quarter, the company reported revenue up 16.6% and profit down 2.3% from ₹88.6 Cr, as finance costs rose.</p><p><b>A second model.</b> Ganesh Benzoplast's figures look different: revenue of ₹131 Cr in Jul–Sep 2026 with an operating profit of ₹25.2 Cr, a margin of 19.3%, and profit of ₹15.9 Cr. Its yearly margin ran 17.1-28.9% over FY22–FY26. FinLit's data does not describe its business mix, so the report does not say why its margins differ from Aegis Vopak's.</p><p><b>Unit economics.</b> FinLit holds no tank capacity for the listed companies, so revenue per kilolitre or per tonne of capacity cannot be worked out. The nearest unit figure is the strategic reserve's: ISPRL earned revenue from operations of ₹5,030.93 lakh in FY25 from caverns that hold 5.33 million tonnes, part of them leased to oil companies and ADNOC, against ₹1,047.74 lakh in FY24, and still made a loss.</p><p><b>Debt and interest.</b> Because terminals are built with borrowed money, interest decides what reaches shareholders. Aegis Vopak's debt is 0.56 times its equity and Repono's 0.20; Ganesh Benzoplast's is 0.01.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Aegis Vopak Terminals, Jul–Sep 2026: from revenue to profit (FinLit)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026 ₹ Cr</th><th class=\"kd-r\">Jul–Sep 2025 ₹ Cr</th><th class=\"kd-r\">Share of revenue, Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">270.8</td><td class=\"kd-r\">187.6</td><td class=\"kd-r\">100%</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">212.4</td><td class=\"kd-r\">137.4</td><td class=\"kd-r\">78.4%</td></tr><tr><td>Other income</td><td class=\"kd-r\">5.7</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">276.5</td><td class=\"kd-r\">189.1</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">86.6</td><td class=\"kd-r\">53.9</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Aegis Vopak's quarter on two bases</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Year-ago figure used</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue, FinLit</td><td class=\"kd-r\">₹271 Cr</td><td class=\"kd-r\">₹188 Cr, as first reported</td><td class=\"kd-r\">+44.3%</td></tr><tr><td>Net profit, FinLit</td><td class=\"kd-r\">₹86.6 Cr</td><td class=\"kd-r\">₹54 Cr, as first reported</td><td class=\"kd-r\">+60.5%</td></tr><tr><td>Revenue, company</td><td class=\"kd-r\">₹271 Cr</td><td class=\"kd-r\">the company's restated quarter</td><td class=\"kd-r\">+16.6%</td></tr><tr><td>Profit, company</td><td class=\"kd-r\">₹86.6 Cr</td><td class=\"kd-r\">₹88.6 Cr, restated</td><td class=\"kd-r\">−2.3%</td></tr><tr><td>Liquid terminal revenue, company</td><td class=\"kd-r\">₹129 Cr</td><td class=\"kd-r\">₹106 Cr</td><td class=\"kd-r\">+21.5%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 385
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the two companies with full results earned revenue of ₹402 Cr, up 40.2%, and profit of ₹102 Cr, up 32.3%; profit grew at Aegis Vopak and fell 32.5% at Ganesh Benzoplast.",
+   "body_html": "<p>Two of the three companies have five quarters of results in FinLit's data: Aegis Vopak Terminals and Ganesh Benzoplast. Together they earned revenue of ₹402 Cr in Jul–Sep 2026, 40.2% more than the ₹287 Cr of Jul–Sep 2025 and 14.4% more than in Apr–Jun 2026. Net profit attributable to shareholders was ₹102 Cr (₹102.5 Cr), up 32.3% on a year earlier and 23.9% on the quarter before. Their combined operating margin was 59.1%, against 55.6% a year earlier. Repono reports only yearly figures in FinLit's data, so it is outside the sums.</p><p><b>Who grew and who fell.</b> Profit grew at 1 of the 2 companies year on year and fell at 1; neither made a loss. Aegis Vopak's profit rose 60.5% on FinLit's comparison, to ₹87 Cr, on revenue up 44.3%. Ganesh Benzoplast's revenue rose 32.4% to ₹131 Cr, but its profit fell 32.5% to ₹15.9 Cr from ₹23.6 Cr, and its other income fell to ₹4.0 Cr from ₹7.5 Cr; its operating margin narrowed to 19.3% from 22.2%.</p><p><b>The two bases for Aegis Vopak.</b> The company reported revenue up 16.6% and profit down 2.3% to ₹86.6 Cr against a restated ₹88.6 Cr a year earlier, and its liquid terminal revenue up 21.5% to ₹129 Cr from ₹106 Cr. FinLit compares the quarter with the year-ago figures first reported in Nov 2025 (revenue ₹188 Cr, profit ₹54 Cr), so it shows revenue up 44.3% and profit up 60.5%. Both are correct on their own basis; this report gives both and names which is which. The group's sums use FinLit's figures.</p><p><b>Management's own words.</b> Aegis Vopak gave no numeric guidance with its results of 26 Oct 2026, the team's notes record; it named higher finance costs as the reason its profit slipped on its own comparison, and the team's notes point to new LPG terminals and utilisation as what Oct–Dec will show.</p><p><b>Seasonality.</b> Five quarters are too few to show a season, and storage earns largely on contracts. In these figures the two companies' revenue was lowest in Jul–Sep 2025 (₹287 Cr) and highest in Jul–Sep 2026 (₹402 Cr), with one dip, to ₹351 Cr in Apr–Jun 2026 from ₹355 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The two companies' quarters (FinLit)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Operating margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">287</td><td class=\"kd-r\">78</td><td class=\"kd-r\">55.6</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">303</td><td class=\"kd-r\">78</td><td class=\"kd-r\">55.4</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">355</td><td class=\"kd-r\">84</td><td class=\"kd-r\">56.3</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">351</td><td class=\"kd-r\">83</td><td class=\"kd-r\">58.8</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">402</td><td class=\"kd-r\">102</td><td class=\"kd-r\">59.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 against Jul–Sep 2025, by company (FinLit)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY %</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\">271</td><td class=\"kd-r\"><span class=\"kd-up\">+44.3</span></td><td class=\"kd-r\">87</td><td class=\"kd-r\"><span class=\"kd-up\">+60.5</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\">131</td><td class=\"kd-r\"><span class=\"kd-up\">+32.4</span></td><td class=\"kd-r\">16</td><td class=\"kd-r\"><span class=\"kd-dn\">−32.5</span></td></tr><tr><td><b>Total, two companies</b></td><td class=\"kd-r\"><b>402</b></td><td class=\"kd-r\"><b>+40.2</b></td><td class=\"kd-r\"><b>102</b></td><td class=\"kd-r\"><b>+32.3</b></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 360
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Vopak Terminals is worth ₹<span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of the sub-industry, with a 6.35% return on equity; the unlisted strategic reserve company ISPRL holds caverns for 5.33 million tonnes of crude.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in order of market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Aegis Vopak earns the widest operating margin, 53.5% over the trailing year on FinLit's ratio basis and 78.4% in Jul–Sep 2026, but low returns on its capital: 6.35% on equity and 7.5% on capital employed, because its tanks are new and large against today's profit. Ganesh Benzoplast earns 9.9% on equity and 12.5% on capital, Repono 14.6% and 22.3%. Aegis Vopak's sales grew 48.6% a year over five years, Repono's 102.7% from a small base and Ganesh Benzoplast's 8.8%.</p><p><b>Market-share moves.</b> FinLit holds no tank capacity or volumes, so share is measured by revenue. Aegis Vopak's revenue rose 44.3% year on year in Jul–Sep 2026 against 32.4% at Ganesh Benzoplast, so its share of the two companies' revenue rose. Over the year to FY26 Aegis Vopak's revenue rose from ₹621 Cr to ₹923 Cr, and Ganesh Benzoplast's from ₹374 Cr to ₹411 Cr.</p><p><b>Unlisted players.</b> The largest storage owner outside the market is the government. Indian Strategic Petroleum Reserves, a wholly owned subsidiary of the Oil Industry Development Board, built caverns for 5.33 million tonnes of crude at Visakhapatnam, Mangalore and Padur; it earned revenue from operations of ₹5,030.93 lakh in FY25, total income of ₹18,554.08 lakh and a loss of ₹4,950.47 lakh, smaller than its FY24 loss of ₹8,864.58 lakh (its annual report). The oil companies' captive terminals and pipelines report inside the results of Indian Oil, BPCL, HPCL and the other refiners, and the team's notes name IOT Infrastructure and IMC as competitors; FinLit holds no separate figures for them, so they are named but not sized. No unlisted figure is added to any listed sum, share or median.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The peers, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Sales growth 5-yr %</th><th class=\"kd-r\">1 year %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:pe_ttm:1\">123.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:pb:2\">7.77</span></td><td class=\"kd-r\">6.3</td><td class=\"kd-r\">7.5</td><td class=\"kd-r\">53.5</td><td class=\"kd-r\">48.6</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:return_1y:1s\">+19.8</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:market_cap:0g\">620</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:pe_ttm:1\">9.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:pb:2\">0.97</span></td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">12.5</td><td class=\"kd-r\">18.9</td><td class=\"kd-r\">8.8</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:return_1y:1s\">+7.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:market_cap:0g\">61</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:pb:2\">1.34</span></td><td class=\"kd-r\">14.6</td><td class=\"kd-r\">22.3</td><td class=\"kd-r\">12.5</td><td class=\"kd-r\">102.7</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:return_1y:1s\">−17.3</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted player: reported figures</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Indian Strategic Petroleum Reserves</td><td>Crude storage built</td><td class=\"kd-r\">5.33 million t</td><td>31 Mar 2025</td><td>Annual report 2024-25</td></tr><tr><td>Indian Strategic Petroleum Reserves</td><td>Revenue from operations</td><td class=\"kd-r\">₹5,030.93 lakh</td><td>FY25</td><td>Annual report 2024-25</td></tr><tr><td>Indian Strategic Petroleum Reserves</td><td>Total income</td><td class=\"kd-r\">₹18,554.08 lakh</td><td>FY25</td><td>Annual report 2024-25</td></tr><tr><td>Indian Strategic Petroleum Reserves</td><td>Profit for the year</td><td class=\"kd-r\">−₹4,950.47 lakh</td><td>FY25</td><td>Annual report 2024-25</td></tr><tr><td>Indian Strategic Petroleum Reserves</td><td>Planned Phase II, Chandikhol</td><td class=\"kd-r\">4.0 million t</td><td>approved in principle 6 Jan 2025</td><td>Annual report 2024-25</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 289
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Vopak's operating margin widened to 78.4% in Jul–Sep 2026 from 73.3% a year earlier, while Ganesh Benzoplast's narrowed to 19.3% from 22.2%; Aegis Vopak's yearly margin was 74.4% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> Aegis Vopak's operating margin rose in four of five quarters: 73.3% in Jul–Sep 2025, 73.9% in Oct–Dec 2025, 73.6% in Jan–Mar 2026, 76.8% in Apr–Jun 2026 and 78.4% in Jul–Sep 2026. Its profit went from ₹54 Cr to ₹62 Cr, ₹69 Cr, ₹66 Cr and ₹87 Cr. Ganesh Benzoplast's margin moved between 18.4% and 23.0%, ending at 19.3%, and its profit fell from ₹23.6 Cr to ₹15.9 Cr over the five quarters. As reported, Aegis Vopak named higher finance costs for its profit on its own basis; Ganesh Benzoplast's figures carry no statement in FinLit's data.</p><p><b>Margins over the years.</b> FinLit holds two years for Aegis Vopak: an operating margin of 73.7% in FY25 and 74.4% in FY26, with profit rising from ₹127 Cr to ₹310 Cr on revenue up from ₹621 Cr to ₹923 Cr. Ganesh Benzoplast's yearly margin was 17.1% in FY22, 20.8% in FY23, 20.0% in FY24, 28.9% in FY25 and 22.7% in FY26; its profit was ₹0 Cr in FY22, ₹55 Cr, ₹61 Cr, ₹37 Cr and ₹73 Cr after. Repono's margin was 15.3% in FY26.</p><p><b>Inputs and costs.</b> A storage company buys no raw material to turn into a product; its costs are staff, power, maintenance, insurance, port charges, depreciation and interest. The crude price matters only through its customers: Brent averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier (PPAC), which raises the value of the stock its customers hold, not the terminal's own costs. FinLit's data does not split the companies' costs into power, staff and port charges.</p><p><b>Pricing power, as history.</b> Aegis Vopak's margin held above 73% in every quarter and widened to 78.4% while LPG use was falling, which shows fees set by contract rather than by the month's volumes. Its profit on its own basis still slipped, by 2.3%, as finance costs rose.</p><p><b>Entry barriers.</b> A terminal needs waterfront land at a port, approvals and heavy capital before it earns: Aegis Vopak carries debt of 0.56 times equity and earns 7.5% on capital employed while its new tanks fill. The strategic reserve's second phase of 4.0 million tonnes waited from its land application of 30 Sep 2019 to the state's in-principle approval on 6 Jan 2025 (ISPRL), which shows how long such projects take.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin and profit, five quarters</caption><thead><tr><th>Company and measure</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Aegis Vopak, margin %</td><td class=\"kd-r\">73.3</td><td class=\"kd-r\">73.9</td><td class=\"kd-r\">73.6</td><td class=\"kd-r\">76.8</td><td class=\"kd-r\">78.4</td></tr><tr><td>Aegis Vopak, profit ₹ Cr</td><td class=\"kd-r\">54</td><td class=\"kd-r\">62</td><td class=\"kd-r\">69</td><td class=\"kd-r\">66</td><td class=\"kd-r\">87</td></tr><tr><td>Ganesh Benzoplast, margin %</td><td class=\"kd-r\">22.2</td><td class=\"kd-r\">20.8</td><td class=\"kd-r\">18.4</td><td class=\"kd-r\">23.0</td><td class=\"kd-r\">19.3</td></tr><tr><td>Ganesh Benzoplast, profit ₹ Cr</td><td class=\"kd-r\">23.6</td><td class=\"kd-r\">16.1</td><td class=\"kd-r\">15.3</td><td class=\"kd-r\">16.6</td><td class=\"kd-r\">15.9</td></tr><tr><td><b>Two companies, margin %</b></td><td class=\"kd-r\">55.6</td><td class=\"kd-r\">55.4</td><td class=\"kd-r\">56.3</td><td class=\"kd-r\">58.8</td><td class=\"kd-r\">59.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly results</caption><thead><tr><th>Company and measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Aegis Vopak, revenue ₹ Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">621</td><td class=\"kd-r\">923</td></tr><tr><td>Aegis Vopak, margin %</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">73.7</td><td class=\"kd-r\">74.4</td></tr><tr><td>Ganesh Benzoplast, revenue ₹ Cr</td><td class=\"kd-r\">358</td><td class=\"kd-r\">421</td><td class=\"kd-r\">477</td><td class=\"kd-r\">374</td><td class=\"kd-r\">411</td></tr><tr><td>Ganesh Benzoplast, margin %</td><td class=\"kd-r\">17.1</td><td class=\"kd-r\">20.8</td><td class=\"kd-r\">20.0</td><td class=\"kd-r\">28.9</td><td class=\"kd-r\">22.7</td></tr><tr><td>Repono, revenue ₹ Cr</td><td class=\"kd-r\">16</td><td class=\"kd-r\">13</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">65</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 381
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Vopak carries debt of 0.56 times equity and earns 7.5% on capital employed; the median ROCE across the companies worth ₹100 Cr or more is 10.0% and the median debt-to-equity 0.3.",
+   "body_html": "<p><b>Debt.</b> Aegis Vopak carries the most debt, 0.56 times its equity, because its terminals were built with borrowing; Repono's is 0.20 and Ganesh Benzoplast's 0.01. The median across the companies worth ₹100 Cr or more is 0.3. On its own comparison, Aegis Vopak's Jul–Sep 2026 profit slipped as finance costs rose, the team's notes record, so interest is the line between its high operating margin and its profit.</p><p><b>Returns on capital.</b> Aegis Vopak earns 7.5% on capital employed and 6.35% on equity, Ganesh Benzoplast 12.5% and 9.9%, Repono 22.3% and 14.6%. The median ROCE across the companies worth ₹100 Cr or more is 10.0% and the median ROE 8.1%. For a terminal owner, low early returns on new capacity are usual while tanks fill, but FinLit's data holds no utilisation to show how full they are.</p><p><b>Other income.</b> Ganesh Benzoplast's other income was ₹4.0 Cr in Jul–Sep 2026 against ₹7.5 Cr a year earlier, part of why its profit fell faster than its operating profit; Aegis Vopak's rose to ₹5.7 Cr from ₹1.4 Cr.</p><p><b>Cash conversion.</b> FinLit's stored statements (consolidated, ₹ crore) cover 2 of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies, Aegis Vopak (FY25 and FY26 only) and Ganesh Benzoplast (FY22 to FY26), which together hold almost all of the value; Repono has none. In FY26 Aegis Vopak's operating cash flow of ₹702.0 Cr was 226.1% of its net profit, and Ganesh Benzoplast's ₹79.3 Cr was 109.2%.</p><p><b>Working capital.</b> A storage company holds little stock: Aegis Vopak's inventory was 7 days of FY26 revenue and Ganesh Benzoplast's 34. Customers took 74 days to pay Aegis Vopak and 49 days to pay Ganesh Benzoplast.</p><p><b>Capital spending.</b> Aegis Vopak spent ₹701.4 Cr on fixed assets in FY26, 76.0% of its revenue, against ₹127.8 Cr (20.6%) in FY25, and its fixed assets rose from ₹4,586.6 Cr to ₹6,635.5 Cr. Its investing outflow was larger still, ₹3,077.4 Cr, and its free cash flow ₹0.6 Cr; the stored rows do not split the rest of the outflow. Ganesh Benzoplast spent ₹64.3 Cr, 15.6% of FY26 revenue, within a range of 5.5% to 17.3% over FY22 to FY26.</p><p><b>Net debt.</b> Net debt here is borrowings less the cash row only, at March 2026. Aegis Vopak's was ₹1,815.3 Cr (borrowings of ₹2,117.6 Cr, cash of ₹302.3 Cr), down from ₹1,892.5 Cr a year earlier, while its equity rose from ₹1,919.8 Cr to ₹4,290.6 Cr and it paid its first dividends in these rows, ₹186.2 Cr. Ganesh Benzoplast's net debt was ₹15.4 Cr. Its finance costs were ₹5.8 Cr in FY26 against Aegis Vopak's ₹109.7 Cr.</p><p>The unlisted reserve's accounts show the government's funding: the state approved a 4.0 million tonne second phase in principle on 6 Jan 2025, and ISPRL lost ₹4,950.47 lakh in FY25.</p><p><b>The sub-industry's own measures.</b> A storage company is judged by its capacity, its utilisation, its EBITDA per unit of capacity, its finance costs and its new terminals, the team's notes say. FinLit holds none of the listed companies' capacity or utilisation yet; the measures it holds are the margin (78.4% at Aegis Vopak in Jul–Sep 2026), debt and returns, in the table below.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (trailing year)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt/equity</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Dividend yield %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\">0.56</td><td class=\"kd-r\">6.35</td><td class=\"kd-r\">7.5</td><td class=\"kd-r\">53.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:dividend_yield:2\">0.06</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">12.5</td><td class=\"kd-r\">18.9</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:dividend_yield:2\">0.00</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a></td><td class=\"kd-r\">0.20</td><td class=\"kd-r\">14.6</td><td class=\"kd-r\">22.3</td><td class=\"kd-r\">12.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:dividend_yield:2\">0.00</span></td></tr><tr><td><b>Median, 2 worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">8.1</td><td class=\"kd-r\">10.0</td><td class=\"kd-r\">36.2</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Cash, capex and net debt, FY26 (stored statements, ₹ crore)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Operating cash flow</th><th class=\"kd-r\">Cash conversion %</th><th class=\"kd-r\">Capex</th><th class=\"kd-r\">Capex % of revenue</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Inventory days</th><th class=\"kd-r\">Net debt</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\">702.0</td><td class=\"kd-r\">226.1</td><td class=\"kd-r\">701.4</td><td class=\"kd-r\">76.0</td><td class=\"kd-r\">74</td><td class=\"kd-r\">7</td><td class=\"kd-r\">1,815.3</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\">79.3</td><td class=\"kd-r\">109.2</td><td class=\"kd-r\">64.3</td><td class=\"kd-r\">15.6</td><td class=\"kd-r\">49</td><td class=\"kd-r\">34</td><td class=\"kd-r\">15.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 518
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India imported 246.6 million tonnes of crude in FY26 and Aegis Vopak's revenue rose from ₹621 Cr in FY25 to ₹923 Cr in FY26: imports, new capacity, finance costs and supply shocks drive this sub-industry.",
+   "body_html": "<h3>India's imports and fuel use</h3><p>Every tonne that India imports needs tank space at a port. Crude imports rose to 246.6 million tonnes in FY26 from 243.2 million and were 146.6 million tonnes in Apr–Oct 2026, against 142.8 million a year earlier; import dependency for crude was 88.6% (PPAC). Product imports fell to 15.1 million tonnes in Apr–Oct 2026 from 29.8 million, mostly LPG, pet coke and fuel oil. Diesel use rose 11.7% in October 2026 and LPG use fell 12.1%, so the two products this sub-industry stores moved in opposite directions; Aegis Vopak's liquid terminal revenue still rose 21.5% in Jul–Sep 2026. Refineries processed 272.0 million tonnes of crude in FY26, and most of it passed through a port tank or a pipeline first.</p><h3>New capacity and utilisation</h3><p>Revenue grows when new tanks are built and filled. Aegis Vopak's revenue rose from ₹621 Cr in FY25 to ₹923 Cr in FY26, and its sales have grown 48.6% a year over five years; the team's notes point to new LPG terminals and to utilisation as what decides growth. The government's own storage is growing too: a second strategic reserve of 4.0 million tonnes at Chandikhol received in-principle approval on 6 Jan 2025, and ISPRL is studying a salt cavern of 5.625 million tonnes in Rajasthan (its annual report).</p><h3>Interest rates and finance costs</h3><p>Terminals are built with borrowed money, so interest decides profit. Aegis Vopak's debt is 0.56 times equity, and its profit on its own comparison slipped 2.3% in Jul–Sep 2026 as finance costs rose, even as its operating margin widened to 78.4%. Consumer prices rose 6.09% and wholesale prices 12.29% in October 2026, the team's notes record, which bears on the rates at which new terminals are funded.</p><h3>Deals, the world and supply shocks</h3><p>Aegis Vopak is itself a joint venture of Aegis Logistics and Royal Vopak, the team's notes say, and its promoters hold 86.94%. Global events reach the sub-industry through supply: LPG use fell 12.1% in October 2026 as supply from the Gulf stayed tight, and Brent averaged USD 124.77 a barrel against USD 64.75 a year earlier. The strategic reserve shows how storage is used in such times: ADNOC filled about 5.8 million barrels of crude in a Mangalore cavern in 2018 under an agreement that lets it sell half commercially in India while the rest stays as a reserve for emergencies (ISPRL). The settled technology is steel tanks at ports and rock caverns underground, and FinLit's data holds no change in how terminals work.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 420
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Odisha approved a 4.0 million tonne strategic crude reserve at Chandikhol in principle on 6 Jan 2025; PNGRB oversees pipelines and terminals, and crude carries a customs duty of ₹1 a tonne plus ₹50 of NCCD.",
+   "body_html": "<p>The rules that shape storage come from the petroleum ministry, the downstream regulator and the ports. The team's notes list four: fuel supply and oil and LPG imports (the Ministry of Petroleum and Natural Gas), pipelines and terminals (the Petroleum and Natural Gas Regulatory Board, PNGRB), monthly consumption data (PPAC) and port policy (the Ministry of Ports, Shipping and Waterways).</p><p><b>Strategic reserves.</b> The government's strategic crude reserve is run by ISPRL, a wholly owned subsidiary of the Oil Industry Development Board, with caverns for 5.33 million tonnes. Its second phase moved a step on 6 Jan 2025, when Odisha's High Level Clearance Authority approved in principle a 4.0 million tonne reserve at Chandikhol, and a memorandum with the state followed on 8 Apr 2025 (ISPRL). Part of the reserve is let commercially: ADNOC stores crude at Mangalore and HPCL leases capacity at Visakhapatnam, the annual report says.</p><p><b>Duties.</b> Crude oil carries a basic customs duty of ₹1 a tonne plus ₹50 a tonne of National Calamity Contingent Duty (PPAC, as on 1 Nov 2026); the duty falls on the importer, not on the terminal that stores the crude. FinLit holds no official GST rate for storage and handling services.</p><p><b>Schemes.</b> FinLit's scheme table, read on 23 Dec 2026, names no central scheme for storage terminals or pipelines. The one scheme it lists in this file, the PLI scheme for the food processing industry (Ministry of Food Processing Industries), names packaged foods, edible oil and dairy products as its industries. The strategic reserve is funded by the government and the Oil Industry Development Board.</p><p><b>Disclosure.</b> Listed companies above SEBI's size threshold publish a business responsibility and sustainability report (BRSR) with their annual report; FinLit does not yet hold those reports for this sub-industry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Measures that touch the sub-industry</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Phase II strategic reserve, 4.0 million t at Chandikhol, approved in principle</td><td>6 Jan 2025</td><td>ISPRL; crude storage capacity</td></tr><tr><td>Memorandum between Odisha and ISPRL for Chandikhol</td><td>8 Apr 2025</td><td>ISPRL</td></tr><tr><td>Customs duty on crude, ₹1 a tonne plus ₹50 a tonne NCCD</td><td>As on 1 Nov 2026</td><td>Crude importers whose cargo the terminals store</td></tr><tr><td>Pipelines and terminals (PNGRB)</td><td>In force</td><td>Pipeline and terminal operators</td></tr><tr><td>Port policy (Ministry of Ports, Shipping and Waterways)</td><td>In force</td><td>Port tank owners such as Aegis Vopak</td></tr><tr><td>Monthly consumption data (PPAC)</td><td>October 2026 data, Nov 2026 snapshot</td><td>Everyone reading demand</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 292
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> profitable companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">66.3</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, the midpoint of Aegis Vopak's and Ganesh Benzoplast's; both rose over the year, with a median move of <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+13.6</span>%.",
+   "body_html": "<p>The median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">66.3</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median price-to-book across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">4.4</span> times. With only two companies, the median is the midpoint of two very different multiples. P/E here is the market value over the last four quarters' profit attributable to shareholders.</p><p><b>Against growth and returns (prices of 21 Dec 2026).</b> Aegis Vopak trades at 123.0 times its last four quarters' profit of ₹282.8 Cr and 7.77 times book, beside a 6.35% return on equity, profit that rose from ₹127 Cr in FY25 to ₹310 Cr in FY26 and sales growth of 48.6% a year over five years. Ganesh Benzoplast trades at 9.7 times and 0.97 times book, beside a 9.9% return on equity and profit that fell 32.5% in Jul–Sep 2026. Repono has no P/E on this report's basis, with no quarterly results in FinLit's data; it trades at 1.34 times book. The team's notes put Aegis Vopak's EV/EBITDA at 49.8 times as of 10 Dec 2026.</p><p><b>Index and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">0</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+13.6</span>%. Aegis Vopak moved <span class=\"lv\" data-lv=\"c:AEGISVOPAK:return_1y:1s\">+19.8</span>% and Ganesh Benzoplast <span class=\"lv\" data-lv=\"c:GANESHBE:return_1y:1s\">+7.3</span>%; over three months they moved <span class=\"lv\" data-lv=\"c:AEGISVOPAK:ret_3m:1s\">−0.8</span>% and <span class=\"lv\" data-lv=\"c:GANESHBE:ret_3m:1s\">−31.5</span>%, and they are <span class=\"lv\" data-lv=\"c:AEGISVOPAK:pct_from_high:1\">3.6</span>% and <span class=\"lv\" data-lv=\"c:GANESHBE:pct_from_high:1\">39.3</span>% below their 52-week highs. Repono moved <span class=\"lv\" data-lv=\"c:544463:return_1y:1s\">−17.3</span>% over the year.</p><p><b>Ownership.</b> FinLit's shareholding data holds the Jun 2026 and Sep 2026 filings of Aegis Vopak and Ganesh Benzoplast; Repono is not in it. At Sep 2026 Aegis Vopak's promoters, Aegis Logistics and Vopak, held 86.94%, foreign institutions 5.09% and domestic institutions 5.27%, leaving a small free float; Ganesh Benzoplast's promoters held 39.02% and retail and other holders 58.89%. Weighted by market value (prices of 21 Dec 2026), promoters held 86.1% of the two. Neither company's promoters have pledged shares.</p><p><b>Promoter changes (insider).</b> Between the two filings promoters' holdings were unchanged at both companies, which hold almost all of the value: 86.94% at Aegis Vopak and 39.02% at Ganesh Benzoplast. These are the filings' totals: individual insider and substantial-acquisition (SAST) trades are not held in FinLit's data.</p><p><b>Fund flows.</b> Over Jun–Sep 2026 foreign institutions cut their holdings at both: Aegis Vopak's from 5.36% to 5.09% and Ganesh Benzoplast's from 1.13% to 0.53%, so their weighted holding fell from 5.29% to 5.01%. Domestic institutions raised theirs at Ganesh Benzoplast (+0.59 points, to 1.57%) and held Aegis Vopak's near 5.27% (−0.03). Over the year to 30 Sep 2026 foreign institutions cut their holding of Aegis Vopak by 0.98 points and domestic institutions raised theirs by 0.23 points, the team's notes record.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, prices of 21 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield %</th><th class=\"kd-r\">1 year %</th><th class=\"kd-r\">From 52-week high %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Aegis Vopak Terminals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:pe_ttm:1\">123.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:pb:2\">7.77</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:dividend_yield:2\">0.06</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:return_1y:1s\">+19.8</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISVOPAK:pct_from_high:1\">3.6</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Ganesh Benzoplast</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:pe_ttm:1\">9.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:pb:2\">0.97</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:return_1y:1s\">+7.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GANESHBE:pct_from_high:1\">39.3</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544463\">Repono</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:pb:2\">1.34</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:dividend_yield:2\">0.00</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:return_1y:1s\">−17.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544463:pct_from_high:1\">44.9</span></td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">66.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">4.4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+13.6</span></td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Aegis Vopak's shareholders, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share %</th><th class=\"kd-r\">Change in a year, points</th></tr></thead><tbody><tr><td>Promoters (Aegis Logistics and Vopak)</td><td class=\"kd-r\">86.94</td><td class=\"kd-r\">0.00</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">5.09</td><td class=\"kd-r\">−0.98</td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">5.27</td><td class=\"kd-r\">+0.23</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 466
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "LPG use fell 12.1% in October 2026 and Aegis Vopak's debt is 0.56 times equity: empty tanks, interest rates, supply shocks, competition at ports and concentration would show first, Aegis Vopak most exposed.",
+   "body_html": "<h3>Empty tanks</h3><p>A tank earns most when full and still costs money when empty. LPG use fell 12.1% in October 2026 and 15.1% in Apr–Oct 2026, and product imports fell to 15.1 million tonnes in Apr–Oct 2026 from 29.8 million (PPAC). Most exposed per the data: Aegis Vopak, the only company here with LPG terminals in the team's notes, whose revenue is ₹271 Cr a quarter; FinLit holds no utilisation figure, so how full its tanks are is not shown.</p><h3>Interest rates and debt</h3><p>New terminals are funded with borrowing, so higher rates cut profit. Aegis Vopak's debt is 0.56 times equity, and on its own comparison its Jul–Sep 2026 profit slipped 2.3% as finance costs rose, while its operating margin was 78.4%. Consumer prices rose 6.09% in October 2026, and the RBI repo rate was 6.0% on 23 Dec 2026 against 5.25% at the end of 2025; Aegis Vopak's finance costs were ₹109.7 Cr in FY26. Most exposed: Aegis Vopak; Ganesh Benzoplast's debt is 0.01 times equity.</p><h3>Supply shocks and the rupee</h3><p>Supply from the Gulf stayed tight in 2026, the team's notes say, and Brent averaged USD 124.77 a barrel in October 2026 against USD 64.75 a year earlier; the rupee was 95.51 to the dollar against 88.31 on average in FY26 (PPAC). On FinLit's macro series the FBIL reference rate was ₹92.65 to the dollar on 22 Dec 2026 against ₹90.09 on 31 Dec 2025, and daily Brent USD 83.33 a barrel on 15 Dec 2026 against USD 61.35 on 31 Dec 2025 (U.S. EIA). Dearer imports can cut volumes through the ports, though storage fees are charged in rupees. Most exposed: the port terminal owner, Aegis Vopak.</p><h3>Competition at ports</h3><p>The team's notes name IOT Infrastructure, port operators' own tanks, IMC and the oil companies' captive terminals as competitors; the oil companies alone run 314 terminals and depots (PPAC). New tanks at the same ports would compete for the same cargo. Most exposed: Aegis Vopak, whose margin of 78.4% in Jul–Sep 2026 is the widest here and would show any pressure on fees first.</p><h3>Concentration and thin data</h3><p>One company is 98.1% of the value (prices of 21 Dec 2026), so the sub-industry's figures are largely Aegis Vopak's. Its promoters hold 86.94%, leaving a small free float. Ganesh Benzoplast's profit fell 32.5% in Jul–Sep 2026, and Repono reports only yearly figures, ₹65 Cr of revenue in FY26.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 401
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results by 14 Feb 2027, PPAC's monthly LPG and diesel figures (LPG down 12.3% in October 2026) and the Union Budget on 1 Feb 2027 will show whether new tanks fill.",
+   "body_html": "<p>The next figures will show whether new tanks fill and whether finance costs keep eating into profit. The listed companies report Oct–Dec 2026 results by 14 Feb 2027; Aegis Vopak's Jul–Sep operating margin was 78.4% and its liquid terminal revenue ₹129 Cr. PPAC publishes consumption every month: LPG use was 2,518 thousand tonnes in October 2026, down 12.3%, and diesel 8,534 thousand tonnes, up 12.0%; its monthly snapshot also gives crude and product imports. The Union Budget on 1 Feb 2027 will set any change to duties and to funding for strategic reserves. ISPRL's next annual report will show its FY26 revenue and loss against FY25's ₹5,030.93 lakh and ₹4,950.47 lakh, and any progress at Chandikhol. Two smaller signals matter too: whether Ganesh Benzoplast's profit, down 32.5% in Jul–Sep 2026, recovers with its revenue, and whether Repono files results for the quarters FinLit does not yet hold. None of these is a forecast: they are the numbers that will show where the sub-industry stands.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Utilisation and finance costs: Aegis Vopak's margin 78.4% in Jul–Sep</td><td>By 14 Feb 2027</td></tr><tr><td>PPAC consumption of LPG and diesel</td><td>Volumes through the ports: LPG −12.3% in Oct 2026</td><td>Every month</td></tr><tr><td>PPAC crude and product imports</td><td>Cargo to store: crude 146.6 million t in Apr–Oct 2026</td><td>Every month</td></tr><tr><td>Union Budget</td><td>Duties and strategic reserve funding</td><td>1 Feb 2027</td></tr><tr><td>ISPRL annual report</td><td>The reserve's revenue, loss and Phase II</td><td>After its annual general meeting</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 164
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Vopak Terminals, worth ₹34,785 Cr (prices of 21 Dec 2026), earned ₹87 Cr in Jul–Sep 2026 on a 78.4% operating margin, Ganesh Benzoplast ₹15.9 Cr; the unlisted ISPRL holds caverns for 5.33 million tonnes of crude.",
+   "body_html": "<p>Every one of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies has a snapshot below, in order of market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, followed by the largest unlisted player. The sub-industry has fewer than 15 companies, so there are no further mid-size companies to name. Figures are FinLit's; results are for Jul–Sep 2026 against Jul–Sep 2025 unless named.</p><h3>Aegis Vopak Terminals</h3><p>A joint venture of Aegis Logistics and Royal Vopak, Aegis Vopak calls itself India's largest third-party tank storage owner, with liquid and LPG terminals at major ports; it earns fees for storing customers' products, not from trading them, the team's notes say. Its parent, Aegis Logistics, is classified under Trading - Gas. Worth ₹<span class=\"lv\" data-lv=\"c:AEGISVOPAK:market_cap:0g\">34,785</span> Cr, <span class=\"lv\" data-lv=\"c:AEGISVOPAK:share_of_value_pct:1\">98.1</span>% of the sub-industry, it earned revenue of ₹271 Cr in Jul–Sep 2026 and an operating profit of ₹212.4 Cr, a margin of 78.4% against 73.3% a year earlier. Net profit attributable to shareholders was ₹87 Cr: up 60.5% on FinLit's comparison with the year-ago quarter as first reported (₹54 Cr), down 2.3% on the company's comparison with a restated ₹88.6 Cr, as finance costs rose. Its liquid terminal revenue rose 21.5% to ₹129 Cr. In FY26 it earned ₹923 Cr of revenue and ₹310 Cr of profit, against ₹621 Cr and ₹127 Cr in FY25. Debt is 0.56 times equity; ROE 6.35%, ROCE 7.5%. P/E <span class=\"lv\" data-lv=\"c:AEGISVOPAK:pe_ttm:1\">123.0</span>, P/B <span class=\"lv\" data-lv=\"c:AEGISVOPAK:pb:2\">7.77</span>, one year <span class=\"lv\" data-lv=\"c:AEGISVOPAK:return_1y:1s\">+19.8</span>%, six months <span class=\"lv\" data-lv=\"c:AEGISVOPAK:ret_6m:1s\">+28.5</span>%. Its promoters hold 86.94%. Quarter by quarter its revenue went from ₹188 Cr in Jul–Sep 2025 to ₹197 Cr, ₹243 Cr, ₹234 Cr and ₹271 Cr, and its operating profit from ₹137.4 Cr to ₹145.9 Cr, ₹179.2 Cr, ₹179.4 Cr and ₹212.4 Cr; other income rose from ₹1.4 Cr to ₹5.7 Cr. Its last four quarters' profit was ₹282.8 Cr. What stands out is the gap between its operating margin, above 73% in every quarter, and its return on equity of 6.35%: the tanks earn well on each rupee of revenue, but the capital in them is large against today's profit. <a class=\"kd-lk2\" href=\"/stocks/AEGISVOPAK\">Open the company report</a>.</p><h3>Ganesh Benzoplast</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:GANESHBE:market_cap:0g\">620</span> Cr, <span class=\"lv\" data-lv=\"c:GANESHBE:share_of_value_pct:1\">1.7</span>% of the sub-industry, Ganesh Benzoplast earned revenue of ₹131 Cr in Jul–Sep 2026, up 32.4%, and 11.5% more than in Apr–Jun 2026. Its operating profit was ₹25.2 Cr, a margin of 19.3% against 22.2% a year earlier, and its profit fell 32.5% to ₹15.9 Cr from ₹23.6 Cr, with other income down to ₹4.0 Cr from ₹7.5 Cr. Its revenue has risen in every one of the five quarters, from ₹99 Cr. Over five years its yearly revenue went from ₹358 Cr in FY22 to a high of ₹477 Cr in FY24, then ₹374 Cr and ₹411 Cr, and its profit from nil in FY22 to ₹73 Cr in FY26; its margin peaked at 28.9% in FY25. FinLit's data does not describe its business, so the snapshot shows only what the figures show. It has almost no debt (0.01 times equity); ROE 9.9%, ROCE 12.5%. P/E <span class=\"lv\" data-lv=\"c:GANESHBE:pe_ttm:1\">9.7</span>, P/B <span class=\"lv\" data-lv=\"c:GANESHBE:pb:2\">0.97</span>, one year <span class=\"lv\" data-lv=\"c:GANESHBE:return_1y:1s\">+7.3</span>%, three months <span class=\"lv\" data-lv=\"c:GANESHBE:ret_3m:1s\">−31.5</span>%; it is <span class=\"lv\" data-lv=\"c:GANESHBE:pct_from_high:1\">39.3</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/GANESHBE\">Open the company report</a>.</p><h3>Repono</h3><p>Worth ₹61 Cr (prices of 21 Dec 2026), below the ₹100 Cr line used for medians, Repono has only yearly results in FinLit's data: revenue of ₹16 Cr in FY22, ₹13 Cr in FY23 and ₹65 Cr in FY26, with profit of ₹1 Cr, ₹1 Cr and ₹7 Cr and an operating margin of 15.3% in FY26. FinLit holds no results for FY24 and FY25 and no quarters, so its P/E on this report's basis is not shown. Its sales have grown 102.7% a year over five years from a small base. Debt is 0.20 times equity; ROE 14.6%, ROCE 22.3%, the highest returns here. P/B <span class=\"lv\" data-lv=\"c:544463:pb:2\">1.34</span>, one year <span class=\"lv\" data-lv=\"c:544463:return_1y:1s\">−17.3</span>%, three months <span class=\"lv\" data-lv=\"c:544463:ret_3m:1s\">−22.1</span>%. FinLit's data does not describe its business. With no quarterly figures, it is outside the quarter sums, and its weight in the sub-industry is <span class=\"lv\" data-lv=\"c:544463:share_of_value_pct:1\">0.2</span>% of the value. <a class=\"kd-lk2\" href=\"/stocks/544463\">Open the company report</a>.</p><h3>Indian Strategic Petroleum Reserves (unlisted, government)</h3><p>A wholly owned subsidiary of the Oil Industry Development Board, ISPRL built and runs India's strategic crude oil reserves in underground rock caverns: 5.33 million tonnes at three sites, Visakhapatnam (1.33 million), Mangalore (1.5 million) and Padur (2.5 million, in four caverns of 0.625 million tonnes each). Part of the capacity is let commercially: ADNOC filled about 5.8 million barrels of crude in a Mangalore cavern in 2018 and may sell half of it in India, and HPCL leases capacity at Visakhapatnam. ISPRL earned revenue from operations of ₹5,030.93 lakh in FY25, up from ₹1,047.74 lakh in FY24, and total income of ₹18,554.08 lakh, and lost ₹4,950.47 lakh, against ₹8,864.58 lakh in FY24. A second phase of 4.0 million tonnes at Chandikhol, Odisha, received in-principle approval on 6 Jan 2025, and a salt cavern of 5.625 million tonnes in Rajasthan is being studied. It has no share price, so no market value or P/E. <a class=\"kd-lk2\" href=\"https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf\">ISPRL Annual Report 2024-25</a>.</p><p>Its accounts show how the reserve is run: Padur, its largest site, was commissioned in December 2018; the agreement with ADNOC was signed on 10 Feb 2018 and a memorandum to extend it was signed in September 2024; and the reserve released crude to HPCL and MRPL between August 2021 and June 2023. Its revenue from operations, which its auditors list as including operating income from ADNOC and MRPL, rose more than four times in FY25, while its total income, at ₹18,554.08 lakh, was more than three times its revenue.</p><p><b>How the three listed companies compare.</b> Aegis Vopak is the scale player, with ₹923 Cr of revenue in FY26, margins above 73% and debt of 0.56 times equity; Ganesh Benzoplast earns ₹131 Cr a quarter at a margin near 19% with almost no debt; Repono is a small company with ₹65 Cr of yearly revenue. The quarter's profit rose at the first and fell at the second, so the sub-industry's sums move largely with Aegis Vopak.</p><p><b>Others named but not sized.</b> The team's notes name IOT Infrastructure, IMC and port operators' own tanks as Aegis Vopak's competitors, and the oil companies run 314 terminals and depots inside their own results. FinLit holds no free, official figures for these companies yet, so they are not given figures here.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1054
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: Aegis Vopak's revenue rose 16.6% in Jul–Sep 2026 on its own comparison and 44.3% on FinLit's.",
+   "body_html": "<details><summary>What do oil storage companies do?</summary><p>They rent out tanks at ports and charge for each tonne handled, storing crude, LPG, fuels and chemicals for other companies. Aegis Vopak Terminals, the largest listed one, earns fees, not trading margins, and kept 78.4% of its Jul–Sep 2026 revenue as operating profit.</p></details><details><summary>How did Aegis Vopak do in Jul–Sep 2026?</summary><p>On its own figures, revenue rose 16.6% to ₹271 Cr and profit slipped 2.3% to ₹86.6 Cr from a restated ₹88.6 Cr, as finance costs rose; liquid terminal revenue rose 21.5% to ₹129 Cr.</p></details><details><summary>Why does FinLit show faster growth for Aegis Vopak?</summary><p>FinLit compares the quarter with the year-ago figures first reported in Nov 2025 (revenue ₹188 Cr, profit ₹54 Cr), so it shows revenue up 44.3% and profit up 60.5%; the company compares with its restated year-ago quarter.</p></details><details><summary>Is Aegis Logistics in this sub-industry?</summary><p>No. FinLit classifies Aegis Logistics, Aegis Vopak's parent, under Trading - Gas; Aegis Vopak's promoters, Aegis Logistics and Vopak, held 86.94% at 30 Sep 2026.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> profitable companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">66.3</span> times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: Aegis Vopak's <span class=\"lv\" data-lv=\"c:AEGISVOPAK:pe_ttm:1\">123.0</span> and Ganesh Benzoplast's <span class=\"lv\" data-lv=\"c:GANESHBE:pe_ttm:1\">9.7</span>.</p></details><details><summary>How much does India store and import?</summary><p>India imported 246.6 million tonnes of crude oil in FY26 and depends on imports for 88.6% of its crude. The government's strategic reserve holds caverns for 5.33 million tonnes, and the oil companies run 314 terminals and depots (PPAC, ISPRL).</p></details><details><summary>Which large storage owners are not listed?</summary><p>The government's Indian Strategic Petroleum Reserves is the largest: it earned revenue of ₹5,030.93 lakh in FY25 and lost ₹4,950.47 lakh. The oil companies' captive terminals sit inside their own results, and IOT Infrastructure and IMC are named as competitors without figures.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 299
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms, from third-party tank storage and throughput to strategic reserve and operating margin, explained in plain English.",
+   "body_html": "<dl><dt>Third-party tank storage</dt><dd>Storage tanks at ports leased to oil, gas and chemical companies for a fee, rather than owned by the users themselves.</dd><dt>Throughput fee</dt><dd>A charge on each tonne of product moved through a terminal, on top of the rent for the space.</dd><dt>Utilisation</dt><dd>How much of a terminal's tank space is in use; full tanks earn most.</dd><dt>Strategic petroleum reserve</dt><dd>Crude oil the government keeps in underground caverns for emergencies such as supply disruptions.</dd><dt>LPG</dt><dd>Liquefied petroleum gas, used mainly as cooking gas; India imports much of it and stores it in pressurised or refrigerated tanks.</dd><dt>Revenue</dt><dd>Revenue from operations (sales); other income such as interest on cash is not in it.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests, the basis earnings per share is quoted on.</dd><dt>Price-to-earnings (P/E)</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>PNGRB</dt><dd>The Petroleum and Natural Gas Regulatory Board, the regulator of pipelines and downstream oil and gas infrastructure.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 182
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; imports, pipelines and terminals from PPAC; the strategic reserve from ISPRL's annual report for 2024-25.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 3 listed companies in FinLit's data of 21 Dec 2026 that FinLit's classification table (NSE Indices, July 2023) places in the Oil Storage &amp; Transportation sub-industry of the Oil industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. Aegis Vopak's own release compares Jul–Sep 2026 with a restated year-ago quarter (profit ₹88.6 Cr), where FinLit compares with the quarter as first reported (₹54 Cr); the report names which basis each growth figure is on, and the sums use FinLit's.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure.</li><li>Quarter sums cover the two companies with five quarters of results, Aegis Vopak Terminals and Ganesh Benzoplast. No company is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice. Aegis Vopak's parent, Aegis Logistics, is not in this sub-industry (FinLit classifies it under Trading - Gas).</li><li>Repono has yearly results only (FY22, FY23 and FY26) and no quarters in FinLit's data; it still has a market value, so it stays in the counts.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for all three).</li><li>Aegis Vopak's results statement, the diesel and LPG figures, the CPI and WPI and the shareholding are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named.</li><li><b>Unlisted players</b>: ISPRL's figures are from its own annual report for 2024-25, each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; it has no share price, so no market value, P/E or return is given, and it is left out of every listed-only sum, share and median. Official industry totals (imports, consumption, pipelines, terminals, crude prices, the rupee and duties) are from PPAC's tables.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Oil industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/oil\">Oil industry report</a>.</li><li><b>Statements</b>: cash conversion (operating cash flow over net profit), receivable and inventory days, capex as a share of revenue and net debt (borrowings less the cash row only, no investments) are from FinLit's stored consolidated statements, ₹ crore, for Aegis Vopak (FY25 and FY26) and Ganesh Benzoplast (FY22 to FY26); Repono has none. Capex rows failing FinLit's plausibility check (larger than the year's fixed assets plus work in progress, or than revenue where no fixed assets are stored, or nil against a large investing outflow) are left out and named; none was found here. Shareholding is from the Jun 2026 and Sep 2026 filings in FinLit's ownership data; the macro figures (FBIL rupee, RBI repo rate, EIA Brent) are from FinLit's macro series of 22 Dec 2026.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC, Snapshot of India's Oil &amp; Gas data</a>, Nov 2026 (October 2026 data): imports, consumption, pipelines, terminals, crude prices, the rupee, duties</li><li><a class=\"kd-lk2\" href=\"https://www.isprlindia.com/downloads/annual-reports/Annual_Report_Final_2025_Revised_English.pdf\">Indian Strategic Petroleum Reserves, 21st Annual Report 2024-25</a>, accounts for FY25 (year to 31 Mar 2025)</li><li>Aegis Vopak Terminals' results for Jul–Sep 2026 (26 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in\">PPAC</a>: petroleum products consumption, October 2026, through the team's notes of 11 Dec 2026</li><li>MoSPI (CPI) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Unit economics</b>: FinLit holds no tank capacity, volumes or utilisation for the listed storage companies, so revenue or profit per kilolitre or tonne of capacity cannot be worked out; it waits for the companies' filings (task #763).</li><li><b>Energy, labour and logistics</b>: FinLit's data does not split the storage companies' costs into power, staff, port charges and maintenance; it waits for the expense lines from filings (task #763).</li><li><b>Raw materials and input costs</b>: A storage company buys no raw material to turn into a product; it stores other companies' oil, gas and chemicals for a fee, so input prices do not set its costs (crude prices are under the world).</li><li><b>Government schemes</b>: FinLit's scheme table, read on 23 Dec 2026, names no central scheme for storage terminals or pipelines; the one scheme it lists in this file, the PLI scheme for the food processing industry, names packaged foods, edible oil and dairy products as its industries, and the strategic reserve's funding is described under policy.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; their disclosures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions, energy, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of capacity, utilisation and throughput for five quarters cannot be shown; the measures FinLit holds are in the balance-sheet table.</li><li><b>Named mid-size companies</b>: The sub-industry has only <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies, all with full snapshots; there are no companies beyond the top 15 to name.</li><li><b>Technology and disruption</b>: FinLit's file holds no filing or official record of a change in how storage terminals or pipelines work; steel tanks and rock caverns are the settled technology, and any change waits for filings.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1080
+  }
+ ]
+}

@@ -63,7 +63,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Real `lastmod` dates, a sitemap index, IndexNow pings for changed addresses only | S4 |
 | Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | Done 13 Dec (S2, task #662): each has its own head; ETFs, IPOs, tracked investors and F&O lessons indexed, the rest noindex |
 | Made-up addresses answering 200 (soft 404) | Done 13 Dec (S2, task #662): every value is looked up; a made-up one is a 404 |
-| `app.finlitventures.com` serving the whole site | Founder decision (301 or keep), then S-stage |
+| `app.finlitventures.com` serving the whole site | Built 18 Dec (task #706): pages and site files 301 to the same path and query on `finlitventures.com`; `/api`, `/mcp`, `/.well-known`, `/assets`, `/version.json`, `/sw.js` stay (the extension and open tabs call them); live after the coordinator's deploy |
 | Canonicals, real 404s, HTTPS, HSTS, www to apex | Done |
 | Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1, done 13 Dec 2026** (`/sip-calculator` not indexed yet: the founder asks for indexing) |
 | Google's crawl health (crawl stats, response codes, host status) | **P1, done 13 Dec 2026**; follow-ups task #681 (crawl waste) and #682 (old build files) |

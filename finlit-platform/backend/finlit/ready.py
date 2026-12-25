@@ -29,12 +29,20 @@ WARM_PATHS = ("/api/stocks/search-index", "/api/screener/universe", "/api/screen
               "/api/discovery/board", "/api/learn/hub")
 
 
-def warm_list(today) -> List[str]:
-    """WARM_PATHS and the results calendar's two whole-market ranges the pages ask first (task #728: the last three months to today, and the next
-    sixty days; both seen in the speed test of 14 Dec 2026), so the quarters behind them are built before the first visitor asks."""
+def calendar_ranges(today) -> List[tuple]:
+    """The results calendar's two whole-market ranges the pages ask first (task #728: the last three months to today, and the next sixty days; both
+    seen in the speed test of 14 Dec 2026), so the quarters behind them are built before the first visitor asks."""
     from datetime import timedelta
-    return [*WARM_PATHS, f"/api/results/calendar?from={(today - timedelta(days=91)).isoformat()}&to={today.isoformat()}",
-            f"/api/results/calendar?from={(today + timedelta(days=1)).isoformat()}&to={(today + timedelta(days=60)).isoformat()}"]
+    return [(today - timedelta(days=91), today), (today + timedelta(days=1), today + timedelta(days=60))]
+
+
+def calendar_paths(today) -> List[str]:
+    return [f"/api/results/calendar?from={lo.isoformat()}&to={hi.isoformat()}" for lo, hi in calendar_ranges(today)]
+
+
+def warm_list(today) -> List[str]:
+    """Everything the warm-up asks, in order: WARM_PATHS, then the calendar's ranges once their quarters are built (api.py start_warm_ups)."""
+    return [*WARM_PATHS, *calendar_paths(today)]
 WARM_PATH_TIMEOUT_S = 30.0
 
 
