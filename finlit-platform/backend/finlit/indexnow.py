@@ -75,6 +75,24 @@ def sitemap_paths(xml: str, base: str) -> List[str]:
     return list(out)
 
 
+async def listed_paths(client: httpx.AsyncClient, base: str) -> List[str]:
+    """Every address the live sitemap lists. Since task #664 part 3 /sitemap.xml is an index: each of its parts on the site's own host is read (a part
+    that does not answer 200 stops the job, so nothing is sent from half a list); a flat sitemap is read as it is."""
+    r = await client.get(f"{base}/sitemap.xml")
+    if r.status_code != 200:
+        return []
+    if "<sitemapindex" not in r.text:
+        return sitemap_paths(r.text, base)
+    out: Dict[str, None] = {}
+    for part in sitemap_paths(r.text, base):
+        rp = await client.get(base + part)
+        if rp.status_code != 200:
+            raise RuntimeError(f"the sitemap part {part} answered {rp.status_code}: nothing sent from half a list")
+        for p in sitemap_paths(rp.text, base):
+            out.setdefault(p, None)
+    return list(out)
+
+
 async def due(conn: Any, listed: List[str]) -> Tuple[List[str], List[str]]:
     """Of the listed paths: the company pages whose facts changed after they were sent (oldest change first), and those never sent (companies by their
     latest change, newest first, then the sitemap's order)."""
@@ -140,10 +158,14 @@ async def run(store: Any, settings: Any, client: Optional[httpx.AsyncClient] = N
             raise RuntimeError(f"the key file {base}/<key>.txt answered {r.status_code}, not the key: IndexNow would refuse the call")
         if "noindex" in r.headers.get("x-robots-tag", "").lower():
             raise RuntimeError(f"the key file {base}/<key>.txt carries noindex: IndexNow may refuse the call")
-        r = await client.get(f"{base}/sitemap.xml")
-        listed = sitemap_paths(r.text, base) if r.status_code == 200 else []
+        try:   # the companies' days for the sitemap, worked out here because a job may take the time the website may not (finlit/sitemapdays.py)
+            from . import sitemapdays
+            await sitemapdays.refresh(store)
+        except Exception:
+            log.warning("the companies' sitemap days could not be refreshed; the earlier ones stay", exc_info=True)
+        listed = await listed_paths(client, base)
         if not listed:
-            raise RuntimeError(f"the sitemap answered {r.status_code} with no address on {base}")
+            raise RuntimeError(f"the sitemap lists no address on {base}")
         async with store.pool.acquire() as conn:
             started = await conn.fetchval("SELECT now()")   # a change after this moment is sent on the next run
             again, never = await due(conn, listed)

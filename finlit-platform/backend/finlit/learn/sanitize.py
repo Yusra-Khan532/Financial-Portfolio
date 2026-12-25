@@ -177,9 +177,22 @@ def clean(text: str, link_for: Optional[Callable[[str], Optional[str]]] = None, 
     return p.result()
 
 
+_GLOSS_BUTTON = re.compile(r"<button\b[^>]*\bdata-(?:g|toast)=[^>]*>[\s\S]*?</button>", re.I)
+# an inline closing tag with a suffix or punctuation written straight after it: "Trading day</span>s", "Price index</span>, so"
+_GLUED = re.compile(r"</(?i:span|b|strong|i|em|a|small|sup|sub|time|abbr)>(?=[a-z,.;:!?)%’'])")
+
+
+def glue(text: str) -> str:
+    """HTML ready to be read as plain text: the glossary "i" buttons (and preview notes) go with their text, and an inline tag that closes straight
+    onto a lowercase letter or punctuation is taken out, so a converter that puts a space for every tag reads "Trading days" and "Price index,",
+    not "Trading day s" and "Price index ,". A capital after a closing tag (a tile's "<b>₹5 lakh</b><span>Per ...") still starts a new part.
+    Pure: tested (tests/test_learn_glued_terms.py)."""
+    return _GLUED.sub("", _GLOSS_BUTTON.sub("", text or ""))
+
+
 def plain(text: str) -> str:
     """The words of an HTML fragment, one space apart."""
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text or "")).split())
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", glue(text))).split())
 
 
 def sample_marks(text: str) -> int:

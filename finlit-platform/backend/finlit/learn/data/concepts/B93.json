@@ -1,0 +1,126 @@
+{
+ "doc_id": "B93",
+ "path": "/learn/economy/ipo-open-offer-delisting-qip-bonus",
+ "title": "Shareholder events: IPO applications, open offers, delisting, QIPs, bonus issues and splits",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "What SEBI's rules say happens to a shareholder in five company events: an IPO application through UPI, an open offer, a delisting, a QIP or rights issue, and a bonus issue or split.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI's texts as amended</b> up to 5 Dec 2025 (takeovers) and 21 Mar 2026 (ICDR)</span><span>Next release <b>Rules change only by SEBI notification</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Open offer": "An acquirer's offer to acquire shares from all public shareholders at a set price, required by SEBI's takeover rules.",
+  "Delisting": "Removing a company's shares from a stock exchange, so they no longer trade there.",
+  "QIP": "Qualified institutions placement: new shares sold only to qualified institutional buyers, priced by SEBI's formula.",
+  "Rights issue": "New shares offered to existing shareholders in proportion to their holdings.",
+  "Bonus issue": "Free new shares made out of a company's reserves, in proportion to holdings."
+ },
+ "questions": [
+  "How do I apply for an IPO through UPI, and how is allotment decided?",
+  "What is an open offer, and when must an acquirer make one in India?",
+  "What happens to my shares if the company delists?",
+  "What is a QIP, and why do companies use it instead of a rights issue?",
+  "What does the bonus issue or stock split mean for my holding?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How do I apply for an IPO through UPI, and how is allotment decided?",
+   "a": "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis of allotment is approve",
+   "src": "From Shareholder events › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is an open offer, and when must an acquirer make one in India?",
+   "a": "An open offer is an acquirer's offer to acquire shares from all public shareholders at a set price. Under the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, an acquirer must make one when its holding with persons acting with it reaches 25% of the voting rights (regulation ",
+   "src": "From Shareholder events › Questions people ask · FinLit"
+  },
+  {
+   "q": "What happens to my shares if the company delists?",
+   "a": "You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting succeeds only if the acquirer reaches 90% of the shares) or fixed at least 1",
+   "src": "From Shareholder events › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a QIP, and why do companies use it instead of a rights issue?",
+   "a": "A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices over the two weeks bef",
+   "src": "From Shareholder events › Questions people ask · FinLit"
+  },
+  {
+   "q": "What does the bonus issue or stock split mean for my holding?",
+   "a": "Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a dividend (ICDR regulation 294); a split divi",
+   "src": "From Shareholder events › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "An acquirer reaching 25% of a company's voting rights must make an open offer for at least 26% more; an oversubscribed IPO gives each retail applicant at least one lot while lots last, by lottery.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Open offer trigger</small><b>25%</b><span>Of voting rights</span></div><div class=\"kd-tile\"><small>Minimum offer size</small><b>26%</b><span>Of total shares</span></div><div class=\"kd-tile\"><small>Creeping limit above 25%</small><b>5%</b><span>A financial year</span></div><div class=\"kd-tile\"><small>IPO listing</small><b>T+3</b><span>Working days after closing</span></div><div class=\"kd-tile\"><small>Delisting, fixed price</small><b>≥ 15%</b><span>Above the floor price</span></div><div class=\"kd-tile\"><small>QIP discount</small><b>≤ 5%</b><span>On the formula price</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What SEBI's rules say",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An open offer is due at 25% of the voting rights, a delisting needs the acquirer to reach 90%, and a bonus issue comes only out of reserves: each event is fixed by a SEBI regulation.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Event</th><th>SEBI's rule</th><th>Where</th></tr></thead><tbody><tr><td>IPO application</td><td>Retail minimum application ₹10,000 to ₹15,000; at most ₹2 lakh a retail applicant; at least one lot each while lots last</td><td>ICDR 47(2), 49(3), 49(4)</td></tr><tr><td>IPO timeline</td><td>UPI mandate by 5 pm on T; allotment basis by T+1; unblocking and credit by T+2; listing on T+3</td><td>ICDR master circular, 9 Feb 2026</td></tr><tr><td>Open offer</td><td>At 25% of voting rights, more than 5% a year above 25%, or on control; for at least 26% of shares</td><td>Takeover regulations 3, 4, 7</td></tr><tr><td>Delisting</td><td>Reverse book building to 90%, or a fixed price at least 15% above the floor; exit window usually a year</td><td>Delisting Regulations, 2021</td></tr><tr><td>QIP</td><td>Qualified institutional buyers only; special resolution; two-week formula price, at most 5% below</td><td>ICDR 172, 176</td></tr><tr><td>Bonus issue</td><td>Out of free reserves, securities premium or capital redemption reserve; never in place of a dividend</td><td>ICDR 294</td></tr></tbody></table></div><p>An <span class=\"kd-term\">Open offer</span><button type=\"button\" class=\"kd-i\" data-g=\"Open offer\" aria-label=\"What is Open offer?\">i</button> protects public shareholders when control changes hands; a <span class=\"kd-term\">Delisting</span><button type=\"button\" class=\"kd-i\" data-g=\"Delisting\" aria-label=\"What is Delisting?\">i</button> gives them an exit at a price; a <span class=\"kd-term\">QIP</span><button type=\"button\" class=\"kd-i\" data-g=\"QIP\" aria-label=\"What is QIP?\">i</button> and a <span class=\"kd-term\">Rights issue</span><button type=\"button\" class=\"kd-i\" data-g=\"Rights issue\" aria-label=\"What is Rights issue?\">i</button> both raise new money, from different buyers; a <span class=\"kd-term\">Bonus issue</span><button type=\"button\" class=\"kd-i\" data-g=\"Bonus issue\" aria-label=\"What is Bonus issue?\">i</button> raises none.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 189
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on company events, as SEBI's rules set them.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do I apply for an IPO through UPI, and how is allotment decided?</summary><div><p>An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis of allotment is approved by T+1, unallotted money is unblocked and shares credited by T+2, and the shares list on T+3 (SEBI's ICDR master circular, updated 9 Feb 2026). Each retail applicant gets at least one minimum lot while shares last (ICDR regulation 49(4)); when applicants outnumber the lots, a lottery decides. In SEBI's own example, 35,00,000 retail shares in lots of 20 make 1,75,000 lots for 2,00,000 applicants, so 87.5% of applicants get one lot and the rest get none. The IPO's details are on sebi.gov.in and the exchanges' sites.</p></div></details><details class=\"kd-dd\"><summary>What is an open offer, and when must an acquirer make one in India?</summary><div><p>An open offer is an acquirer's offer to acquire shares from all public shareholders at a set price. Under the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, an acquirer must make one when its holding with persons acting with it reaches 25% of the voting rights (regulation 3(1)); when, already holding 25% or more, it acquires more than 5% in a financial year (3(2)); or when it takes control, whatever its holding (regulation 4). The offer is for at least 26% of the company's total shares (regulation 7(1)). As an illustration, in a company of 10 crore shares an acquirer acquiring 2.5 crore shares reaches 25% and must offer for at least 2.6 crore more.</p></div></details><details class=\"kd-dd\"><summary>What happens to my shares if the company delists?</summary><div><p>You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting succeeds only if the acquirer reaches 90% of the shares) or fixed at least 15% above the floor price: on a floor of ₹100, at least ₹115. If you do not tender, you can still sell to the promoters at the exit price, usually for at least one year. In a compulsory delisting, promoters must acquire the shares at a value set by an independent valuer within three months, unless you choose to keep them (SEBI's FAQs on the Delisting Regulations, 2021).</p></div></details><details class=\"kd-dd\"><summary>What is a QIP, and why do companies use it instead of a rights issue?</summary><div><p>A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices over the two weeks before the relevant date, and the discount can be at most 5% (regulation 176): on assumed weekly closes of ₹510 and ₹490, then ₹520 and ₹500, the floor is ₹505.00 and the lowest price ₹479.75. A rights issue offers new shares to every shareholder in proportion to what each holds. A QIP is placed with institutional buyers alone; a rights issue keeps each holder's share if they take it up. As an illustration, if a company of 100 crore shares places 10 crore in a QIP, a holder of 1% owns 0.91% after it.</p></div></details><details class=\"kd-dd\"><summary>What does the bonus issue or stock split mean for my holding?</summary><div><p>Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a dividend (ICDR regulation 294); a split divides each share into shares of lower face value. As an illustration, 100 shares at ₹1,000 are worth ₹1,00,000: after a 1:1 bonus they are 200 shares at about ₹500, and after a split from ₹10 to ₹2 face value 500 shares at about ₹200, still ₹1,00,000, before the market moves.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 690
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "SEBI's own texts on sebi.gov.in, read 24 Dec 2026; the illustrations are SEBI's own example or FinLit's arithmetic on stated assumptions.",
+   "body_html": "<ol class=\"kd-src\"><li>SEBI: SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, amended up to 5 Dec 2025, regulations 3, 4 and 7; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 Mar 2026, regulations 47, 49, 172, 176 and 294 and Schedule XIV (Example B); sebi.gov.in, read 24 Dec 2026</li><li>SEBI: master circular on the ICDR Regulations, issued 21 Jun 2023 and updated 9 Feb 2026, chapters 10 (UPI) and 11 (listing on T+3); sebi.gov.in, read 24 Dec 2026</li><li>SEBI: FAQs on the SEBI (Delisting of Equity Shares) Regulations, 2021, the version on sebi.gov.in dated Apr 2025, questions 3 and 4; read 24 Dec 2026</li><li>FinLit: the illustrations' arithmetic on stated assumptions, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 124
+  }
+ ]
+}

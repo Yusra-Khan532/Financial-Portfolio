@@ -1,0 +1,323 @@
+{
+ "doc_id": "A-B-textiles--textiles-apparels--trading-textile-products",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "gitl",
+   "name": "Gulabdas International Trading LLP",
+   "cin": null,
+   "basic_industry": "Trading - Textile Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Exports designed and dyed fabrics, mainly to African countries and the UAE, without its own manufacturing: it buys greige cloth and has it processed by job workers in Maharashtra and Gujarat; part of the Gulabdas Group, established in 2014.",
+   "aliases": [
+    "Gulabdas International",
+    "GITL",
+    "Gulabdas Group"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gitl",
+   "measure": "revenue",
+   "label": "Operating income, standalone, audited (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 499.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "revenue_fy24",
+   "label": "Operating income, standalone, audited, a year earlier (read 22 Dec 2026 04:50 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 578.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "revenue_9m_fy26",
+   "label": "Operating income, provisional, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 463.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, audited (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "net_profit_fy24",
+   "label": "Profit after tax, a year earlier (read 22 Dec 2026 04:50 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 14.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "net_profit_9m_fy26",
+   "label": "Profit after tax, provisional, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 19.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "operating_margin",
+   "label": "OPBDIT/OI (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4.4,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "operating_margin_fy24",
+   "label": "OPBDIT/OI, a year earlier (read 22 Dec 2026 04:50 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 4.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "operating_margin_9m_fy26",
+   "label": "OPBDIT/OI, Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 6.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Operating income 578.0 499.7 463.6 PAT 14.0 10.9 19.1 OPBDIT/OI 4.8% 4.4% 6.2%"
+  },
+  {
+   "company": "gitl",
+   "measure": "volume_growth_9m_fy26",
+   "label": "Sales volume growth on a year earlier (around), Apr-Dec 2025 (read 22 Dec 2026 04:50 IST)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 33,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 1,
+   "quote": "healthy sales volume growth of around 33% YoY in 9M FY2026"
+  },
+  {
+   "company": "gitl",
+   "measure": "volume_change_fy25",
+   "label": "Change in volumes (a fall) (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -16,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 1,
+   "quote": "Its volumes declined by 16% in FY2025"
+  },
+  {
+   "company": "gitl",
+   "measure": "total_debt",
+   "label": "Total debt (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 96.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 1,
+   "quote": "Its total debt increased to Rs. 96.8 crore in FY2025 from Rs. 84.4 crore in FY2024"
+  },
+  {
+   "company": "gitl",
+   "measure": "total_debt_fy24",
+   "label": "Total debt, a year earlier (read 22 Dec 2026 04:50 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 84.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 1,
+   "quote": "Its total debt increased to Rs. 96.8 crore in FY2025 from Rs. 84.4 crore in FY2024"
+  },
+  {
+   "company": "gitl",
+   "measure": "forex_hedged",
+   "label": "Share of forex exposure the group hedges (around) (read 22 Dec 2026 04:50 IST)",
+   "period": "Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 80,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 1,
+   "quote": "the group hedges around 80% of such forex exposure"
+  },
+  {
+   "company": "gitl",
+   "measure": "interest_cover",
+   "label": "Interest coverage (times) (read 22 Dec 2026 04:50 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4.0,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "Interest coverage (times) 3.8 4.0 7.0"
+  },
+  {
+   "company": "gitl",
+   "measure": "gearing",
+   "label": "Gearing (times), 31 Mar 2025 (read 22 Dec 2026 04:50 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 1.6,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142114",
+   "page": 2,
+   "quote": "with a gearing of 1.6 times and TOL/TNW of 2.5"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "gst_apparel_above",
+   "label": "GST on apparel of sale value above Rs 2,500 a piece, raised from 12% (56th GST Council, 3 Sep 2025) (read 22 Dec 2026 04:31 IST)",
+   "period": "From 22 Sep 2025",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+  },
+  {
+   "measure": "gst_apparel_above_before",
+   "label": "GST on apparel of sale value above Rs 2,500 a piece before the change (read 22 Dec 2026 04:31 IST)",
+   "period": "Before 22 Sep 2025",
+   "value": 12,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+  },
+  {
+   "measure": "gst_apparel_threshold",
+   "label": "Sale value per piece dividing the two GST rates on apparel (rupees) (read 22 Dec 2026 04:31 IST)",
+   "period": "From 22 Sep 2025",
+   "value": 2500,
+   "unit": "rupees a piece",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value exceeding Rs. 2500 per piece"
+  },
+  {
+   "measure": "gst_apparel_below",
+   "label": "GST on apparel of sale value up to Rs 2,500 a piece (no change in rate) (read 22 Dec 2026 04:31 IST)",
+   "period": "From 22 Sep 2025",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "Change in value. No change in rate (5%) S. No. Chapter / Heading Description of Goods / Sub-heading / Tariff item 1. 61 Articles of apparel and clothing accessories, knitted or crocheted, of sale value not exceeding Rs. 2500 per piece"
+  },
+  {
+   "measure": "gst_mmf_fibre_before",
+   "label": "GST on manmade fibre before the change (read 22 Dec 2026 04:31 IST)",
+   "period": "Before 22 Sep 2025",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+  },
+  {
+   "measure": "gst_mmf_yarn_before",
+   "label": "GST on manmade yarn before the change (read 22 Dec 2026 04:31 IST)",
+   "period": "Before 22 Sep 2025",
+   "value": 12,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+  },
+  {
+   "measure": "gst_mmf_after",
+   "label": "GST on manmade fibre and yarn after the change (read 22 Dec 2026 04:31 IST)",
+   "period": "From 22 Sep 2025",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "textile sector by reducing GST rate on manmade fibre from 18% to 5% and manmade yarn from 12% to 5%"
+  },
+  {
+   "measure": "gst_effective_day",
+   "label": "Day of September 2025 from which the new GST rates on goods apply (read 22 Dec 2026 04:31 IST)",
+   "period": "Sep 2025",
+   "value": 22,
+   "unit": "day of month",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "implemented with effect from 22nd September 2025"
+  }
+ ]
+}

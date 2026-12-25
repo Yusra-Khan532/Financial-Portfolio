@@ -17,7 +17,7 @@ from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
 from .. import indices as idx_mod
-from ..auth.entitlements import has
+from ..auth.entitlements import has, part_of
 from ..auth.routes import SYMBOL, fail, read_limit
 from ..auth.service import current
 from ..graphviews import limits_for
@@ -54,7 +54,7 @@ def _json(body: Any, headers: Optional[dict] = None) -> Response:
 
 def _need(plan: str, tier: str, what: str) -> None:
     if not has(plan, tier):
-        raise fail(403, "plan_required", f"{what} {'are' if what.endswith('s') else 'is'} part of the {tier.title()} plan.", plan=tier)
+        raise fail(403, "plan_required", f"{what} {'are' if what.endswith('s') else 'is'} part of {part_of(tier)}.", plan=tier)
 
 
 def _limit(plan: str, n: int) -> None:

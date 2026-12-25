@@ -1,4 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
+import { AdminDataAlert } from "../components/AdminDataAlert";
 import { AI_OUTSIDE_WARNING, AiModes, confirmOutsideOn } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
@@ -90,6 +91,7 @@ export function Features() {
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
     p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)",
+    guard_visitor_room: "Company limit: more room for visitors behind one shared address (off = the usual limits; turn on only when Monitoring shows many visitor addresses turned away)",   // task #720
     ai_cards_open: "FinLit AI: answer cards (no model) for visitors (3 a day) and the Free plan (30 a month); written answers stay paid" };
   if (q.isError) return null;
   return (
@@ -99,7 +101,7 @@ export function Features() {
       {!q.data ? <div className="skeleton" style={{ height: 50 }} /> : q.data.features.map((f) => (
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
-          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
+          <span className="muted">{f.enabled ? "On for everyone" : f.name === "guard_visitor_room" ? "Off" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
           <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending}
             onClick={() => { if (f.enabled || f.name !== "ai_outside" || confirmOutsideOn()) set.mutate({ name: f.name, enabled: !f.enabled }); }}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
           {f.name === "ai_outside" && f.enabled && <p className="aimd-warn" role="alert" style={{ flexBasis: "100%", margin: 0 }}>{AI_OUTSIDE_WARNING}</p>}{/* the owner, 22 Dec 2026 (PR #2163) */}
@@ -122,7 +124,8 @@ export function Console() {
   return (
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
-      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
+      {tab !== "data" && <AdminDataAlert onOpen={() => setTab("data")} />}   {/* task #928: on every Console tab; Data health shows the full banner */}
+      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18, marginTop: 12 }}>
         {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}

@@ -56,10 +56,15 @@ def test_the_insurance_kpis_each_say_which_insurer_they_are_for():
     assert [n for _, n in ins.levels] == ["Insurance", "Life Insurance", "General Insurance"]
     life = {k.id for k in ins.kpis if "Life Insurance" in k.applies}
     general = {k.id for k in ins.kpis if "General Insurance" in k.applies}
-    assert life == {"solvency", "expense_ratio", "persistency_13m", "persistency_61m", "conservation"}
+    assert life == {"solvency", "expense_ratio", "persistency_13m", "persistency_61m", "conservation",
+                    "ape", "vnb", "vnb_margin"}                                    # new business, from the presentation (the run 6 gap S3)
     assert general == {"solvency", "expense_ratio", "combined_ratio", "net_retention", "net_commission", "ronw"}
-    assert all(k.required and R.RESULTS in k.filed and k.read and k.not_filed for k in ins.kpis)
-    assert set(ins.kpi_ids) <= {k for k, _, _, _ in IR.LABELS}                          # every KPI has its rule
+    fmt = [k for k in ins.kpis if R.RESULTS in k.filed]                                   # IRDAI's results format: required, each with its rule
+    assert all(k.required and k.read and k.not_filed for k in fmt)
+    assert {k.id for k in fmt} <= {k for k, _, _, _ in IR.LABELS}
+    deck = [k for k in ins.kpis if R.RESULTS not in k.filed]                              # a life insurer's new business: its presentation only
+    assert {k.id for k in deck} == {"ape", "vnb", "vnb_margin"} and not any(k.required for k in deck)
+    assert {k.id for k in deck} <= {k for k, _, _, _ in __import__("finlit.kpireg.life_deck", fromlist=["LABELS"]).LABELS}
     words = " ".join(f"{k.name} {k.definition} {k.read} {k.not_filed}" for k in ins.kpis) + ins.note
     assert not re.findall(r"\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick|overvalued|undervalued)\b", words, re.I)
     assert R.find("life-insurance")[0] is ins and "Insurance" not in R.PLANNED
@@ -110,7 +115,8 @@ def test_a_kpi_for_the_other_kind_of_insurer_says_it_does_not_apply():
     broker = t["companies"][1]["kpis"]
     assert all(c["reason"] == "not_applicable" for lst in broker.values() for c in lst)
     cov = t["coverage"]
-    assert cov["byReason"]["not_applicable"] == (4 + 9) * 5 and cov["applicable"] == cov["cells"] - (4 + 9) * 5
+    # the life insurer: the 4 general-only KPIs; the broker: all 12
+    assert cov["byReason"]["not_applicable"] == (4 + 12) * 5 and cov["applicable"] == cov["cells"] - (4 + 12) * 5
 
 
 @pytest.mark.integration

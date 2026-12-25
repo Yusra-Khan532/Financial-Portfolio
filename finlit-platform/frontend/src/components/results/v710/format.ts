@@ -1,7 +1,7 @@
 // Task #710 (Results page pack of 13 Dec 2026, 04_data_rules_and_formats.md §1-§3): the number formats, company lines, result marks and the table's cell
 // rules, ported from the approved preview (reference/results_logic.js: money, rupee, pct, plain, pts, cell, rowObj). Pure functions, so the rules are tested
 // on their own. Every figure is the server's (GET /api/results/quarter); this file only writes it out. Describes; never advice.
-import { todayIST, type QRow } from "../../../lib/qresults";
+import { ENDED_WHY, todayIST, type QRow } from "../../../lib/qresults";
 import { displayName } from "../../../lib/displayName";
 import { shortName } from "../../../lib/companyLabel";
 /** Task #710 (team note of 17 Dec 2026, the page rulebook; as on the Dashboard, #748): a company name on Results drops a trailing "Ltd" / "Limited"; the
@@ -146,7 +146,7 @@ export function resultOf(r: Row): ResultKind {
   if (!r.hasNumbers) {
     if (r.status === "due") return { kind: "none", text: `Due ${dShort(r.date)}`, short: `Due ${dShort(r.date)}`, title: `Board meeting on ${dLong(r.date)}; the results are still to come` };
     const met = metLine(r);
-    return met ? { kind: "none", text: met, short: met, title: `Board meeting held on ${dLong(r.date)}; ${r.awaitingWhy === "provider" ? "the data provider has not published the figures yet" : "the figures are not in FinLit's data yet"}` }
+    return met ? { kind: "none", text: met, short: met, title: `Board meeting held on ${dLong(r.date)}; ${r.awaitingWhy === "ended" ? ENDED_WHY : r.awaitingWhy === "provider" ? "the data provider has not published the figures yet" : "the figures are not in FinLit's data yet"}` }
       : { kind: "none", text: "Figures not out yet", short: "Not out yet", title: `Board meeting on ${dLong(r.date)}; the figures are not published yet` };
   }
   if (r.verdict) return { kind: "judged", label: r.verdict, flag: !!r.flagged };

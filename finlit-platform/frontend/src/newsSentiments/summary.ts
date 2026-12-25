@@ -59,8 +59,9 @@ export function filingSummary(it: SummaryInput, today: string): string[] {
   const tpl = TEMPLATES[it.topic] ?? TEMPLATES.other;
   // a company files with the exchange; an item with no listed company (market news) is published by its source
   const who = it.company || it.symbol || "The source", verb = it.symbol ? "filed" : "published";
+  // task #867 (the owner's check of 22 Dec 2026): a BSE-only company's code (its symbol is all digits) reads "BSE 532124" beside its name, never bare
   const out: string[] = [];
-  out.push(`${who}${it.symbol && it.company && it.symbol !== it.company ? ` (${it.symbol})` : ""} ${verb} ${tpl.noun} ${filedOn(it.date, today)}: “${quoteOf(it.headline)}”.`);
+  out.push(`${who}${it.symbol && it.company && it.symbol !== it.company ? ` (${/^\d+$/.test(it.symbol) ? `BSE ${it.symbol}` : it.symbol})` : ""} ${verb} ${tpl.noun} ${filedOn(it.date, today)}: “${quoteOf(it.headline)}”.`);
   const sub = it.subtype.trim().toLowerCase();
   out.push(!sub ? `The exchange gave it no category of its own, so FinLit lists it under ${it.type}.`
     : sub === quoteOf(it.headline).toLowerCase() ? `Its headline is the exchange's category itself, with no subject line of its own; FinLit lists it under ${it.type}.`

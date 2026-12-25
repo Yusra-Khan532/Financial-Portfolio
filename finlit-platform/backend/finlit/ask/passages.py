@@ -350,22 +350,27 @@ async def _keyword(conn: Any, q: str, flt: str, fargs: List[Any]) -> List[int]:
     for w in words:
         df[w] = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE tsv @@ to_tsquery('simple', $1){flt}", "'" + w.replace("'", "''") + "'", *fargs)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
     rows = await conn.fetch(f"SELECT id, tsvector_to_array(tsv) AS lex, ts_rank_cd(tsv, to_tsquery('simple', $1)) AS r FROM doc_passages "   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
-                            f"WHERE tsv @@ to_tsquery('simple', $1){flt} ORDER BY r DESC, filed DESC NULLS LAST LIMIT {KW_POOL}", anyq, *fargs)
+                            f"WHERE tsv @@ to_tsquery('simple', $1){flt} ORDER BY r DESC, filed DESC NULLS LAST, link, page, part LIMIT {KW_POOL}", anyq, *fargs)
     weight = {w: idf(int(n), int(df[w] or 0)) for w in words}
     scored = []
     for r in rows:
         held = set(r["lex"]) & set(words)
         score = sum(weight[w] for w in held) * (1.5 if len(held) == len(words) else 1.0) + float(r["r"]) * 0.01
         scored.append((score, r["id"]))
+    # equal scores keep the query's order: the newest filing first, then reading order (document, page, part). Without that last part the
+    # order of equal rows was Postgres's physical order, which moves as deletes free space: the same question listed a different first page
+    # (OWN-AI, 22 Dec 2026, test_ask_615's flake). sort() is stable.
     scored.sort(key=lambda x: -x[0])
     return [pid for _, pid in scored[:CANDIDATES]]
 
 
 async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]]) -> List[str]:
-    """The newest kept document of each company and kind (Multibagg's latest-document-per-group; task #618)."""
+    """The newest kept document of each company and kind (Multibagg's latest-document-per-group; task #618). Two filed the same day (a presentation
+    and its revised copy) go to the one read last, then by link, so the answer never depends on the table's order (22 Dec 2026: the tie was left to
+    Postgres, which sometimes picked an older copy and the search found nothing)."""
     flt, fargs = _filters(symbols, kinds, None, 1)
     rows = await conn.fetch(f"SELECT DISTINCT ON (symbol, kind) link FROM document_pages WHERE passages_at IS NOT NULL{flt} "   # nosec B608 - fixed fragments (the filters of _filters), every value bound
-                            "ORDER BY symbol, kind, filed DESC NULLS LAST", *fargs)
+                            "ORDER BY symbol, kind, filed DESC NULLS LAST, read_at DESC NULLS LAST, link", *fargs)
     return [r["link"] for r in rows]
 
 

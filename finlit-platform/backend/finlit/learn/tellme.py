@@ -22,13 +22,15 @@ import re
 from collections import defaultdict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .sanitize import glue
+
 MAX_WATCHES = 30              # company and topic watches a member may keep
 TOPIC_WORDS = 4
 _STRIP = re.compile(r"\s*(?:\(india\)|\blimited\b|\bltd\b\.?|\bprivate\b|\bpvt\b\.?)\s*", re.I)
 
 
 def _plain(h: str) -> str:
-    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h or ""))).strip()
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", glue(h)))).strip()
 
 
 def short_name(name: str) -> str:

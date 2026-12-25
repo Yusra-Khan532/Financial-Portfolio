@@ -1,0 +1,148 @@
+{
+ "doc_id": "B80",
+ "path": "/learn/economy/oil-market-surplus-or-deficit",
+ "title": "Oil market surplus or deficit next year: what the EIA projects",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "The US EIA's projection of world oil production against consumption for 2026 and 2027, what a surplus or deficit means, and which agencies FinLit can quote.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>EIA Short-Term Energy Outlook</b>, 8 Dec 2026</span><span>Next release <b>12 Jan 2027</b></span><span>Source: US EIA</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Liquid fuels": "Crude oil plus other liquids used as fuel, such as natural gas liquids, biofuels and refinery gains.",
+  "Stock build": "A rise in oil held in storage, when production runs ahead of consumption; a fall is a stock draw.",
+  "Brent": "The North Sea crude oil price that most of the world's oil, including India's imports, is priced against."
+ },
+ "questions": [
+  "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
+  "What does an oil surplus or deficit mean?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
+   "a": "The EIA projects a 2027 surplus: production 108.2 against consumption 104.4 million barrels a day (8 Dec 2026). FinLit cannot read the IEA's or OPEC's reports.",
+   "src": "From Oil market surplus or deficit next year › The EIA's balance · FinLit"
+  },
+  {
+   "q": "What does an oil surplus or deficit mean?",
+   "a": "Production above consumption: stocks build (a surplus); below: stocks draw (a deficit), in million barrels a day.",
+   "src": "From Oil market surplus or deficit next year › What it means · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The EIA projects world oil production 3.8 million barrels a day above consumption in 2027, after a 0.6 million deficit in 2026 (8 Dec 2026).",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>2027 balance, EIA</small><b>+3.8 mb/d</b><span>Surplus · projected</span></div><div class=\"kd-tile\"><small>2026 balance, EIA</small><b>-0.6 mb/d</b><span>Deficit · projected</span></div><div class=\"kd-tile\"><small>Brent 2027, EIA</small><b>$85/b</b><span>Average · projected</span></div><div class=\"kd-tile\"><small>Brent 2026, EIA</small><b>$96/b</b><span>Average</span></div><div class=\"kd-tile\"><small>Stock build, H1 2027</small><b>3.4 mb/d</b><span>EIA projection</span></div><div class=\"kd-tile\"><small>Next EIA outlook</small><b>12 Jan 2027</b><span>Short-Term Energy Outlook</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  },
+  {
+   "no": 2,
+   "key": "eia",
+   "title": "The EIA's balance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Production minus consumption gives the balance. The EIA has production recovering in 2027 as Middle East output returns, so the 2026 deficit turns to a surplus.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Million barrels a day</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th></tr></thead><tbody><tr><td>World production of <span class=\"kd-term\">Liquid fuels</span><button type=\"button\" class=\"kd-i\" data-g=\"Liquid fuels\" aria-label=\"What is Liquid fuels?\">i</button></td><td>103.4</td><td>106.5</td><td>101.9</td><td>108.2</td></tr><tr><td>of which OPEC</td><td>28.4</td><td>29.3</td><td>24.5</td><td>28.3</td></tr><tr><td>World consumption</td><td>104.1</td><td>104.8</td><td>102.5</td><td>104.4</td></tr><tr><td>Balance (production − consumption)</td><td>-0.7</td><td>+1.7</td><td>-0.6</td><td>+3.8</td></tr><tr><td><span class=\"kd-term\">Brent</span><button type=\"button\" class=\"kd-i\" data-g=\"Brent\" aria-label=\"What is Brent?\">i</button>, US$ a barrel</td><td>81</td><td>69</td><td>96</td><td>85</td></tr></tbody></table></div><p>2026 and 2027 are projections. The EIA puts Middle East production shut-ins at 3.2 million barrels a day in November 2026, down from a 10.9 million peak in May, and expects Brent to average $77 a barrel in the fourth quarter of 2027. Source: <a class=\"kd-lk2\" href=\"https://www.eia.gov/outlooks/steo/report/global_oil.php\" target=\"_blank\" rel=\"noopener\">EIA, Short-Term Energy Outlook, global oil markets</a>, released 8 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 105
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What a surplus or deficit means",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A surplus adds to the oil held in storage and a deficit draws it down; agencies measure both in million barrels a day over a year or quarter.",
+   "body_html": "<p>When production runs ahead of consumption the extra goes into storage, a <span class=\"kd-term\">Stock build</span><button type=\"button\" class=\"kd-i\" data-g=\"Stock build\" aria-label=\"What is Stock build?\">i</button>. The balance is the agencies' estimate, and is revised as data come in.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Balance</th><th>Stocks</th><th>Usual pull on prices</th></tr></thead><tbody><tr><td>Surplus (production above consumption)</td><td>Build</td><td>Down</td></tr><tr><td>Deficit (consumption above production)</td><td>Draw</td><td>Up</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 47
+  },
+  {
+   "no": 4,
+   "key": "others",
+   "title": "The IEA and OPEC",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The IEA's Oil Market Report and OPEC's Monthly Oil Market Report also publish a balance each month; their sites refuse FinLit's reader, so FinLit does not quote them.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Agency</th><th>Report</th><th>FinLit</th></tr></thead><tbody><tr><td>US Energy Information Administration (EIA)</td><td>Short-Term Energy Outlook, monthly</td><td>Quoted here (8 Dec 2026)</td></tr><tr><td>International Energy Agency (IEA)</td><td>Oil Market Report, monthly</td><td>Not quoted: its site refuses FinLit's reader</td></tr><tr><td>OPEC</td><td>Monthly Oil Market Report</td><td>Not quoted: its site refuses FinLit's reader</td></tr></tbody></table></div><p>For what oil prices mean for India's imports, inflation and companies, see <a class=\"kd-lk2\" href=\"/learn/economy/crude-oil-and-india\">FinLit: Crude oil and India</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 62
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Treat a balance as a projection that moves each month: the EIA's own outlook stresses that supply disruptions make short-term prices more volatile than its forecast.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>The release date</td><td>Each monthly outlook revises the last</td></tr><tr><td>Supply assumptions</td><td>The 2027 surplus rests on Middle East output recovering</td></tr><tr><td>Demand revisions</td><td>The 8 Dec 2026 outlook raised past consumption estimates</td></tr><tr><td>Whose projection</td><td>Quote each agency as its own, with its date</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 44
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on the oil market balance.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?</summary><div><p>The US EIA projects a surplus in 2027: world production of 108.2 million barrels a day against consumption of 104.4 million, 3.8 million more, after a deficit of 0.6 million in 2026. It sees inventories building by 3.4 million barrels a day in the first half of 2027 and Brent averaging $85 a barrel (Short-Term Energy Outlook, 8 Dec 2026; next on 12 Jan 2027). The IEA's and OPEC's monthly reports are not on sites FinLit can read, so FinLit does not quote them. These are the EIA's projections, not FinLit's.</p></div></details><details class=\"kd-dd\"><summary>What does an oil surplus or deficit mean?</summary><div><p>A surplus means the world produces more oil than it uses over a period, so stocks held in tanks and at sea rise (a stock build); a deficit means it uses more than it produces, so stocks fall (a draw). Agencies give it in million barrels a day. Rising stocks tend to weigh on prices, falling stocks to support them.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 176
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "All figures are the EIA's Short-Term Energy Outlook released 8 Dec 2026 (forecast completed 3 Dec 2026); the next is due 12 Jan 2027.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.eia.gov/outlooks/steo/report/global_oil.php\" target=\"_blank\" rel=\"noopener\">EIA, Short-Term Energy Outlook, global oil markets</a>: production, consumption, Brent and stock builds, 2024–2027, released 8 Dec 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/crude-oil-and-india\">FinLit: Crude oil and India</a>: India's oil imports and prices, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 38
+  }
+ ]
+}

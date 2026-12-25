@@ -90,4 +90,4 @@ export const newChatId = (): string => `c${Date.now().toString(36)}${Math.random
 /** What a History click shows when a written answer was never kept on this device (asked before 6 Dec 2026, or on another device): the question
  *  goes into the box and nothing is sent, so a new answer is written, and counted, only when the member presses Send. */
 export const NOT_KEPT = "This answer is not saved on this device: it was given before FinLit AI kept answers here, or on another device. "
-  + "The question is in the box below. Press Send to ask it again: a new answer is written and it uses one of this month's written answers.";
+  + "The question is in the box below. Press Send to ask it again: a new answer is written and it uses one of this month's FinLit AI questions.";

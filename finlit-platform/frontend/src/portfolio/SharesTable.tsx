@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { ProviderMarks } from "../components/ProviderMark";   // task #923
 import { CoLogo } from "../components/CoLogo";
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
@@ -363,6 +364,7 @@ export function SharesTable(p: Props) {
       </div>
       {p.editSell && stuck && keep > 0 && <div className="pfh-keep" aria-hidden="true" style={{ height: keep }} />}
       {p.editSell && <FilterChips defs={defs} picks={picks} q={q} shown={shown.length} total={lines.length} onChange={setPicks} onClearQ={() => setQ("")} extra={p.theme ? { label: `Theme: ${p.theme.label}`, onClear: p.theme.onClear } : null} />}
+      <ProviderMarks items={lines.map((l) => ({ symbol: l.symbol, name: isReady(l.ov) ? l.ov.name : null, mark: isReady(l.ov) ? l.ov.provider : undefined }))} />{/* task #923 */}
       {p.state === "error" && <p className="pfx-warn" role="alert">{p.errorText || "The scores could not be loaded."} <RetryButton retry={p.retry} /></p>}
       {tab === "overview" && p.lots && p.editSell && <PhoneList lines={shown} total={lines.length} lots={p.lots} peerOf={p.peerOf} model={model} rule={CAP_PHONE_LIST} onEdit={p.editSell.onEdit} onSell={p.editSell.onSell}
         accounts={(sym) => accountSplit(p.lots!, sym)} onRemove={p.editSell.onRemove} />}

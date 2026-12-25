@@ -1,0 +1,52 @@
+name: Offload news sentiment
+# Task #899 (finlit-platform/backend/finlit/world/offload/sentiment_tasks.py): the news and filing sentiment on GitHub's free machines instead of
+# the 2 GB server. The server's own model (an int8 ONNX DistilRoBERTa) is rebuilt here from the same pinned revision with the same pinned
+# packages and checked against the SHA-256 of the server's model file; it reads the public news headlines and exchange filings the server has
+# not scored yet (from a signed, short-lived export address: never a member's data) for at most ten minutes, and posts the scores to the site's
+# authenticated, idempotent results route, where each score is kept only while the item's text is the one read. The server's offload-dispatch
+# job starts this from 00:30 IST (workflow_dispatch, with the run id it recorded); the schedule below is only a backup and stops at once when the
+# server already holds tonight's results. The server's own news-sentiment job is the fallback: it scores only when these results are older than
+# its 30-hour promise. Logs are public: the client prints counts and timings only, the runner prints nothing, and the first step fails this
+# workflow if any offload workflow could print rows.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The run id the server recorded (empty for a run started by hand)
+        required: false
+        default: ""
+  schedule: [{cron: "5 23 * * *"}]     # 04:35 IST, backup only, in the repository's second-quietest Actions hour inside the NIGHT window
+permissions:
+  contents: read
+concurrency: {group: offload-news-sentiment, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: finlit-platform/backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            finlit-platform/backend/finlit/world/offload
+            finlit-platform/backend/scripts
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: finlit-platform/backend/finlit/world/offload/runners/sentiment-requirements.txt
+      - name: Lint the offload workflows (counts only in public logs)
+        run: python -m finlit.world.offload.lint
+      - name: Install the model tools (the Dockerfile's sentiment stage pins)
+        run: python -m pip install -q -r finlit/world/offload/runners/sentiment-requirements.txt
+      - name: Read the items and send the scores
+        env:
+          OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}
+          OFFLOAD_BASE_URL: ${{ vars.FINLIT_SITE_URL }}
+          OFFLOAD_RUN_ID: ${{ github.event.inputs.run_id }}
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: python -m finlit.world.offload.client news-sentiment --runner github --skip-if-fresh-hours 20

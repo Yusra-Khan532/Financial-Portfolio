@@ -5,6 +5,7 @@ import type { Term } from "./glossary";
 
 export type Tab = "az" | "fw" | "nu";
 export const FINLIT_WORDS = "FinLit words";
+export const LETTERS = ["0–9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
 /** A count as the page writes it: 1,260 (task #381: the glossary passed a thousand terms). */
 export const fmtCount = (n: number) => n.toLocaleString("en-IN");
 export const DESC = (n: number) => `${fmtCount(n)} investing terms in plain words: what each means, why it matters, how to use it, and its formula.`;

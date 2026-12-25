@@ -16,14 +16,15 @@ import os
 import random
 import time
 from contextvars import ContextVar
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import quote as urlquote
 
 import httpx
 
 from .config import Settings, get_settings
+from .finedge_end import IST
 from .normalize.common import parse_date
 
 log = logging.getLogger("finlit.finedge")
@@ -32,6 +33,21 @@ from . import dataplatform as _dp  # noqa: E402  (Part 13: hides the key in http
 FIXTURE_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "finedge"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 OPTIONAL = object()  # marker: endpoint failure should not fail the bundle
+# task #899 (23 Dec 2026): the days (IST) FinLit's stored copy of the statement and shareholding answers of the bundle being loaded was fetched, so
+# the report can say the date of the figures it shows (provider_end.served_day). One list a load; the load's parallel requests share it.
+_STORED: ContextVar[Optional[List[str]]] = ContextVar("finedge_stored_days", default=None)
+STORED_DAY_PATHS = ("/financials/", "/shareholdings/")
+
+
+def _note_stored(path: str, fetched_at: Any) -> None:
+    days = _STORED.get()
+    if days is None or not str(path).startswith(STORED_DAY_PATHS):
+        return
+    try:
+        at = datetime.fromisoformat(str(fetched_at))
+    except ValueError:
+        return
+    days.append((at.astimezone(IST) if at.tzinfo else at).date().isoformat())
 
 
 THROTTLE_STATUS = {429, 503}      # "too many requests" / "busy": the provider is asking us to slow down, which is not a failure of the data
@@ -329,6 +345,9 @@ class FinEdgeClient:
         if self.pace_max < PACE_MAX:      # a time-bounded job never holds the whole client back for longer than its cap
             wait = min(wait, self.pace_max)
         self._next_at = max(self._next_at, self._clock() + wait)
+        # 23 Dec 2026 (for #899): a throttle was never logged, so a slow bulk run could not be told from a throttled one
+        log.warning("FinEdge asked this client to slow down (throttle %d): calls now %.1f s apart%s", self.throttled, self.pace,
+                    f", Retry-After {retry_after:g} s" if retry_after is not None else "")
 
     def _recovered(self) -> None:
         if self.pace:
@@ -370,26 +389,33 @@ class FinEdgeClient:
             return await self._get_finedge(path, params, timeout, retries, low, max_wait)
         from . import dataplatform as dp
         mode, refused = dp.route(path, self.settings)
-        if mode == "finedge" and not refused:
+        if refused:
+            dp.maybe_recover(self)       # task #923: a "dark" flag is checked again in the background, never on this call's path
+        if mode in ("finedge", "shadow") and not refused:
+            tee = None
+            if mode == "shadow":
+                if self._shadow is None:
+                    self._shadow = dp.ShadowLane(self.settings)
+                lane = self._shadow
+                tee = lambda body: lane.offer(path, params, body)   # noqa: E731
             try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+                body = await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=tee)
             except FinEdgeError as exc:
                 if exc.status in dp.PLAN_ENDED and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
-                raise
-        if mode == "shadow" and not refused:
-            if self._shadow is None:
-                self._shadow = dp.ShadowLane(self.settings)
-            lane = self._shadow
-            try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
-            except FinEdgeError as exc:
-                if exc.status in dp.PLAN_ENDED and await dp.confirm_refused(self, path, exc.status):
+                # task #923, B1: FinEdge gone dark without a refusal code (timeouts, refused connections, 5xx, 404 on the core datasets)
+                if dp.note_outcome(path, dp.outcome_of(exc.status)) and await dp.confirm_dark(self, path):
                     return await self._fallback(path, params, exc)
                 raise
+            # an empty answer on a core dataset counts too ("404 everywhere" may come as empty 200s); the empty answer itself is still returned
+            # unless the flag was just confirmed, in which case the platform and the stored copy answer instead
+            if dp.note_outcome(path, dp.outcome_of(200, body, answered=True)) and await dp.confirm_dark(self, path):
+                return await self._fallback(path, params, None)
+            return body
         if mode == "frozen":
             got = await dp.frozen(path, params)
             if got is not None:
+                _note_stored(path, got[1])
                 return got[0]
             return await self._fallback(path, params, None, stored=False)
         return await self._fallback(path, params, None)
@@ -402,7 +428,7 @@ class FinEdgeClient:
         The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
         the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
-        status = None
+        status, empty = None, None
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
@@ -419,12 +445,17 @@ class FinEdgeClient:
                 finally:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
-                return payload
+                if not dp.empty_for(path, payload):
+                    return payload
+                empty = payload      # task #923, B4: no figures where that means "missing": the stored copy first, this empty answer only if it has none
             if dp.cannot_answer(status) or status in (401, 403, 429):
                 dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
+            _note_stored(path, got[1])
             return got[0]
+        if empty is not None:
+            return empty
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
         if original is None and (dp.cannot_answer(status) or status in (401, 403, 429)):
@@ -526,6 +557,8 @@ class FinEdgeClient:
         `only` limits the load to those parts (ESSENTIAL_KEYS for a first paint); fetch_rest() gets the others. `on_part(key)` is awaited as each part arrives."""
         symbol = symbol.strip().upper()
         requests = bundle_requests(symbol, statement)
+        stored: List[str] = []
+        _STORED.set(stored)
         wanted = set(only) if only is not None else None
         if wanted is not None:
             requests = {k: v for k, v in requests.items() if k in wanted}
@@ -553,6 +586,8 @@ class FinEdgeClient:
             if bundle.get("basisChoice", {}).get("chosen") == "standalone":
                 effective = "standalone"
         bundle.update(symbol=symbol, statement=effective, requestedStatement=statement, errors=errors)
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def fetch_rest(self, bundle: Dict[str, Any], on_part=None) -> Dict[str, Any]:
@@ -561,6 +596,8 @@ class FinEdgeClient:
         symbol, basis = bundle["symbol"], bundle.get("statement") or "consolidated"
         wanted = {k: v for k, v in bundle_requests(symbol, basis).items() if k not in ESSENTIAL_KEYS and bundle.get(k) is None}
         errors = dict(bundle.get("errors") or {})
+        stored: List[str] = [bundle["storedAsOf"]] if bundle.get("storedAsOf") else []
+        _STORED.set(stored)
         if wanted:
             got, errs = await self._fetch_many(wanted, low=True, on_part=on_part)
             dropped = [k for k, why in errs.items() if why != "404"]
@@ -574,6 +611,8 @@ class FinEdgeClient:
                 errors.pop(k, None)
             errors.update(errs)
         bundle["errors"] = errors
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def _prefer_current_basis(self, symbol: str, bundle: Dict[str, Any], errors: Dict[str, str], wanted: Optional[set] = None) -> None:

@@ -91,7 +91,10 @@ function Tip() {
 /** 20a, under the classification row in the header card. `jump` scrolls below the sticky section bar (the report's own). */
 export function ThemeChips({ symbol, name, jump }: { symbol: string; name: string; jump?: (id: string) => void }) {
   const d = useDiscoverFor(symbol), co = short(name);
-  if (d.company === undefined || d.failed || (d.company && !d.ready)) return null;   // loading, or Discover could not be read: nothing rather than a wrong line
+  if (d.failed) return null;   // Discover could not be read: nothing rather than a wrong line
+  if (d.company === undefined || (d.company && !d.ready)) return (   // task #915: loading. Every company gets this row, so its room is kept (unseen, the size of the line below)
+    <div className="dth dth-none hx-room" aria-hidden="true"><span className="dth-k"><Spark /><span data-room="Discover themes" /></span>
+      <span className="dth-nil" data-room={`${co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ↗`} /></div>);
   if (d.company === null) return (
     <nav className="dth dth-none" aria-label="Discover themes"><span className="dth-k"><Spark />Discover themes</span>
       <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover<ExtMark /></Link></span></nav>);

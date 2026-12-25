@@ -1,0 +1,115 @@
+{
+ "doc_id": "B89",
+ "path": "/learn/economy/paint-makers-revenue-share",
+ "title": "Paint makers' revenue share: who gained and who lost, FY24 to FY26",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "Each listed paint maker's share of the ten listed makers' combined revenue, FY24 to FY26, from FinLit's own results, and what it leaves out.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FY26 annual results</b></span><span>Next release <b>FY27 annual results, April–May 2027</b></span><span>Source: FinLit (company results)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "Revenue share": "A company's revenue as a percentage of a group's combined revenue; here, of the ten listed paint makers'.",
+  "Percentage point": "The difference between two percentages: a share moving from 18% to 19% gains one percentage point.",
+  "Revenue from operations": "The sales of a company's main business, before other income."
+ },
+ "questions": [
+  "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
+  "Why isn't this the paint market's share?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
+   "a": "Of the ten listed paint makers' revenue, FY24 to FY26: Berger +0.81 pts, Kansai Nerolac +0.21 pts; Asian Paints −0.76 pts, JSW Dulux −0.69 pts (FinLit's results; not the whole market).",
+   "src": "From Paint makers' revenue share › Who gained and who lost · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "From FY24 to FY26 Berger Paints gained the most share of the ten listed paint makers' revenue (+0.81 pts) and Asian Paints lost the most (−0.76 pts), while the ten's revenue rose +1.6%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Asian Paints, FY26</small><b>57.47%</b><span>−0.76 pts since FY24</span></div><div class=\"kd-tile\"><small>Berger Paints, FY26</small><b>19.19%</b><span>+0.81 pts since FY24</span></div><div class=\"kd-tile\"><small>Kansai Nerolac, FY26</small><b>13.00%</b><span>+0.21 pts since FY24</span></div><div class=\"kd-tile\"><small>JSW Dulux, FY26</small><b>5.81%</b><span>−0.69 pts since FY24</span></div><div class=\"kd-tile\"><small>Ten makers' revenue, FY26</small><b>₹61,915 Cr</b><span>+1.6% on FY24</span></div><div class=\"kd-tile\"><small>Companies</small><b>10</b><span>Listed · FinLit's paints report</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 48
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What the share measures",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The share is each company's revenue as a percentage of the ten listed paint makers' combined revenue, not of India's whole paint market.",
+   "body_html": "<p>A <span class=\"kd-term\">Revenue share</span><button type=\"button\" class=\"kd-i\" data-g=\"Revenue share\" aria-label=\"What is Revenue share?\">i</button> here is a company's <span class=\"kd-term\">Revenue from operations</span><button type=\"button\" class=\"kd-i\" data-g=\"Revenue from operations\" aria-label=\"What is Revenue from operations?\">i</button> divided by the combined revenue of the ten listed companies in FinLit's paints report, and its change is in <span class=\"kd-term\">Percentage point</span><button type=\"button\" class=\"kd-i\" data-g=\"Percentage point\" aria-label=\"What is Percentage point?\">i</button>s. No regulator or industry body publishes the size of India's paint market, so a share of the whole market cannot be worked out from official figures. Three limits follow: Grasim Industries' paint business (a division of a company outside the paints group), JSW Paints (unlisted) and foreign groups' unlisted Indian arms are not in the total; company revenue includes non-paint and overseas businesses; and a sale or purchase of a business moves revenue without any change in what buyers chose.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 115
+  },
+  {
+   "no": 3,
+   "key": "share",
+   "title": "Who gained and who lost, FY24 to FY26",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Gains: Berger Paints (I), Sirca Paints India, Kansai Nerolac Paints, Indigo Paints and smaller makers; losses: Asian Paints, JSW Dulux and Kamdhenu Ventures.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Company</th><th>Revenue FY24</th><th>Revenue FY26</th><th>Change</th><th>Share FY24</th><th>Share FY25</th><th>Share FY26</th><th>Share change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BERGEPAINT\">Berger Paints (I)</a></td><td>₹11,199 Cr</td><td>₹11,880 Cr</td><td>+6.1%</td><td>18.37%</td><td>19.24%</td><td>19.19%</td><td>+0.81 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SIRCA\">Sirca Paints India</a></td><td>₹312 Cr</td><td>₹492 Cr</td><td>+58.0%</td><td>0.51%</td><td>0.62%</td><td>0.80%</td><td>+0.28 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KANSAINER\">Kansai Nerolac Paints</a></td><td>₹7,801 Cr</td><td>₹8,052 Cr</td><td>+3.2%</td><td>12.80%</td><td>13.03%</td><td>13.00%</td><td>+0.21 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIGOPNTS\">Indigo Paints</a></td><td>₹1,306 Cr</td><td>₹1,405 Cr</td><td>+7.6%</td><td>2.14%</td><td>2.23%</td><td>2.27%</td><td>+0.13 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHALPAINTS\">Shalimar Paints</a></td><td>₹535 Cr</td><td>₹576 Cr</td><td>+7.6%</td><td>0.88%</td><td>1.00%</td><td>0.93%</td><td>+0.05 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SIDDHIKA\">Siddhika Coatings</a></td><td>₹39 Cr</td><td>₹58 Cr</td><td>+48.2%</td><td>0.06%</td><td>0.08%</td><td>0.09%</td><td>+0.03 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543902\">Retina Paints</a></td><td>₹12 Cr</td><td>₹24 Cr</td><td>+103.6%</td><td>0.02%</td><td>0.03%</td><td>0.04%</td><td>+0.02 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMOPAINTS\">Kamdhenu Ventures</a></td><td>₹292 Cr</td><td>₹245 Cr</td><td>−15.9%</td><td>0.48%</td><td>0.44%</td><td>0.40%</td><td>−0.08 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JSWDULUX\">JSW Dulux</a></td><td>₹3,962 Cr</td><td>₹3,599 Cr</td><td>−9.1%</td><td>6.50%</td><td>6.82%</td><td>5.81%</td><td>−0.69 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASIANPAINT\">Asian Paints</a></td><td>₹35,495 Cr</td><td>₹35,584 Cr</td><td>+0.3%</td><td>58.23%</td><td>56.49%</td><td>57.47%</td><td>−0.76 pts</td></tr><tr><td>All ten</td><td>₹60,952 Cr</td><td>₹61,915 Cr</td><td>+1.6%</td><td>100%</td><td>100%</td><td>100%</td><td>—</td></tr></tbody></table></div><p>Revenue from operations, consolidated where the company reports it, for years to 31 March. JSW Dulux (formerly Akzo Nobel India) booked a gain on selling a business in Jul–Sep 2025, before JSW Paints bought about 61% of it in December 2025, and its FY26 revenue was lower than FY25's; part of its lower share may come from the business sold rather than from buyers' choices (<a class=\"kd-lk2\" href=\"/learn/sectors/consumer-durables/consumer-durables/paints\">FinLit: Paints</a>). Source: FinLit's company results, read 24 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 225
+  },
+  {
+   "no": 4,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on paint makers' revenue share.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?</summary><div><p>Market share by revenue, among India's ten listed paint makers, FY24 to FY26: Berger Paints gained +0.81 pts (to 19.19%), Sirca Paints +0.28 pts, Kansai Nerolac +0.21 pts and Indigo Paints +0.13 pts; Asian Paints lost 0.76 pts (to 57.47%), JSW Dulux 0.69 pts (it sold a business in Jul–Sep 2025) and Kamdhenu Ventures 0.08 pts. The ten's revenue rose +1.6% to ₹61,915 Cr. This is a share of the listed companies' revenue, from FinLit's own results; no official source measures India's whole paint market, and Grasim Industries' paint business and JSW Paints (unlisted) are outside it.</p></div></details><details class=\"kd-dd\"><summary>Why isn't this the paint market's share?</summary><div><p>Because no regulator or industry body publishes the size of India's paint market, listed and unlisted. The figure here is each company's share of the ten listed makers' combined revenue (₹61,915 Cr in FY26). It leaves out Grasim Industries' paint business, JSW Paints and foreign groups' unlisted Indian arms, and a company's revenue includes its non-paint and overseas businesses.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 183
+  },
+  {
+   "no": 5,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every figure is from FinLit's company results; the ten companies are those in FinLit's paints report of 18 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit company results: yearly revenue from operations FY24–FY26, consolidated where reported (finlitventures.com/api/stocks/&lt;symbol&gt;/financials), read 24 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/consumer-durables/consumer-durables/paints\">FinLit: Paints</a>: the ten listed paint makers, the JSW Dulux sale and the market's limits, industry report of 18 Dec 2026, read 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 43
+  }
+ ]
+}

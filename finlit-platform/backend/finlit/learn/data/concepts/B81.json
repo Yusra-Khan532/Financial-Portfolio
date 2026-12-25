@@ -1,0 +1,148 @@
+{
+ "doc_id": "B81",
+ "path": "/learn/economy/fiscal-deficit-and-sovereign-ratings",
+ "title": "Why rating agencies watch a country's fiscal deficit",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Government",
+ "sub": "How a deficit feeds a government's debt and the cost of servicing it, why that matters to a sovereign rating, and India's deficit and debt beside other economies.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>IMF World Economic Outlook</b>, Oct 2026</span><span>Next release <b>Union Budget 2027-28, 1 Feb 2027</b></span><span>Source: IMF; Union Budget</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Government",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Fiscal deficit": "What a government spends beyond its revenue in a year, which it borrows; given as a share of GDP.",
+  "Sovereign rating": "A rating agency's opinion of how likely a government is to repay its debt in full and on time.",
+  "General government": "The central government and the state (and local) governments taken together, as the IMF measures them."
+ },
+ "questions": [
+  "Why do credit rating agencies care about a country's fiscal deficit?",
+  "How large a deficit keeps a country's debt from rising?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Why do credit rating agencies care about a country's fiscal deficit?",
+   "a": "A rating judges whether a government can repay; the deficit adds to debt and its servicing cost. India: deficit 7.4% and debt 84.3% of GDP in 2025 (IMF, Oct 2026).",
+   "src": "From Why rating agencies watch a country's fiscal deficit › How a deficit reaches a rating · FinLit"
+  },
+  {
+   "q": "How large a deficit keeps a country's debt from rising?",
+   "a": "Deficit = debt ratio × nominal growth ÷ (1 + growth): about 7.7% of GDP for India's 84.3% debt at an assumed 10% growth.",
+   "src": "From Why rating agencies watch a country's fiscal deficit › The debt arithmetic · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A deficit adds to debt and its servicing cost, which a sovereign rating weighs. India's general government deficit was 7.4% of GDP in 2025, with debt at 84.3% (IMF).",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>India deficit, 2025</small><b>7.4% of GDP</b><span>Centre and states · IMF</span></div><div class=\"kd-tile\"><small>India debt, 2025</small><b>84.3% of GDP</b><span>IMF, Oct 2026</span></div><div class=\"kd-tile\"><small>India debt, 2026</small><b>83.1% of GDP</b><span>IMF projection</span></div><div class=\"kd-tile\"><small>Centre's target, 2026-27</small><b>4.3% of GDP</b><span>Budget 1 Feb 2026 · FinLit</span></div><div class=\"kd-tile\"><small>Centre's debt goal</small><b>50±1% of GDP</b><span>By 2030-31 · Budget</span></div><div class=\"kd-tile\"><small>Next Budget</small><b>1 Feb 2027</b><span>2027-28</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 56
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "How a deficit reaches a rating",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A <span class=\"kd-term\">Sovereign rating</span><button type=\"button\" class=\"kd-i\" data-g=\"Sovereign rating\" aria-label=\"What is Sovereign rating?\">i</button> asks whether a government can and will pay its debts on time. The deficit matters through the debt it adds, the cost of servicing that debt and the credibility of the plan to cut it.",
+   "body_html": "<p>A <span class=\"kd-term\">Fiscal deficit</span><button type=\"button\" class=\"kd-i\" data-g=\"Fiscal deficit\" aria-label=\"What is Fiscal deficit?\">i</button> is the year's borrowing. Year after year it builds the stock of debt, and servicing that debt is paid from revenue before anything else.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Channel</th><th>What agencies look at</th></tr></thead><tbody><tr><td>Debt level</td><td>Debt as a share of GDP, and whether it is rising or falling</td></tr><tr><td>Debt service</td><td>Payments on the debt as a share of revenue: what is left for everything else</td></tr><tr><td>Room for shocks</td><td>How much a government could borrow in a downturn without strain</td></tr><tr><td>Track record</td><td>Whether past deficit targets were met</td></tr><tr><td>Who lends</td><td>Debt in its own currency, held at home, is easier to roll over than foreign-currency debt</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 105
+  },
+  {
+   "no": 3,
+   "key": "cmp",
+   "title": "India beside other economies",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India's <span class=\"kd-term\">General government</span><button type=\"button\" class=\"kd-i\" data-g=\"General government\" aria-label=\"What is General government?\">i</button> deficit is among the larger ones, close to the US, China and Brazil, and its debt below theirs; Indonesia runs far less of both.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>2025, % of GDP</th><th>Balance (− deficit)</th><th>Gross debt</th><th>Debt 2026 (projected)</th></tr></thead><tbody><tr><td>India</td><td>-7.4</td><td>84.3</td><td>83.1</td></tr><tr><td>China</td><td>-7.9</td><td>98.6</td><td>104.4</td></tr><tr><td>United States</td><td>-7.1</td><td>124.4</td><td>126.8</td></tr><tr><td>Brazil</td><td>-7.4</td><td>93.3</td><td>97.0</td></tr><tr><td>Indonesia</td><td>-2.9</td><td>40.9</td><td>41.7</td></tr><tr><td>Mexico</td><td>-4.9</td><td>61.7</td><td>62.1</td></tr><tr><td>South Africa</td><td>-5.6</td><td>78.4</td><td>78.0</td></tr><tr><td>Germany</td><td>-2.9</td><td>62.7</td><td>64.6</td></tr></tbody></table></div><p>India's deficit was 7.8% and its debt 76.5% of GDP in 2019. Source: <a class=\"kd-lk2\" href=\"https://www.imf.org/external/datamapper/GGXCNL_NGDP@WEO\" target=\"_blank\" rel=\"noopener\">IMF, World Economic Outlook, October 2026: general government net lending/borrowing</a>; <a class=\"kd-lk2\" href=\"https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO\" target=\"_blank\" rel=\"noopener\">IMF, World Economic Outlook, October 2026: general government gross debt</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 81
+  },
+  {
+   "no": 4,
+   "key": "math",
+   "title": "The debt arithmetic",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Debt stops rising as a share of GDP once the deficit equals the debt ratio times nominal growth over one plus growth: about 7.7% for India at an assumed 10% growth.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Deficit, % of that year's GDP</th><th>Debt ratio after a year (from 84.3%, 10% nominal growth assumed)</th></tr></thead><tbody><tr><td>4%</td><td>80.6%</td></tr><tr><td>6%</td><td>82.6%</td></tr><tr><td>7.7%</td><td>84.3%</td></tr><tr><td>9%</td><td>85.6%</td></tr></tbody></table></div><p>A worked example, not a forecast: the growth rate is assumed. The Centre's own plan is in <a class=\"kd-lk2\" href=\"/learn/economy/union-budget\">FinLit: Union Budget</a>; its monthly accounts in <a class=\"kd-lk2\" href=\"/learn/economy/government-finances\">FinLit: Government finances</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 54
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Compare like with like: the Centre's deficit (4.3% of GDP target) is not the general government figure, which adds the states.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Figure</th><th>What it covers</th></tr></thead><tbody><tr><td>Centre's fiscal deficit</td><td>The Union government alone: the Budget's 4.3% target</td></tr><tr><td>General government deficit</td><td>Centre and states together: the IMF's 7.4%</td></tr><tr><td>Gross debt</td><td>All the government's debt, before netting any assets</td></tr><tr><td>A rating change</td><td>Moves the cost of government and company borrowing, not a company's own results</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 51
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on deficits and ratings.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do credit rating agencies care about a country's fiscal deficit?</summary><div><p>Because a sovereign rating judges whether a government can and will repay its debt on time, and the deficit is what it borrows each year. A deficit adds to debt, servicing the debt takes a share of revenue, and a high debt leaves less room to respond to a shock. So agencies look at the deficit's size, its trend and whether it is shrinking as promised. India's general government (Centre and states) deficit was 7.4% of GDP in 2025 and its debt 84.3%, against 2.9% and 40.9% for Indonesia (IMF, October 2026). The Centre aims at 4.3% of GDP in 2026-27 (Budget, 1 Feb 2026).</p></div></details><details class=\"kd-dd\"><summary>How large a deficit keeps a country's debt from rising?</summary><div><p>One that equals the debt ratio times nominal GDP growth, divided by one plus that growth. With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% of GDP leaves the ratio where it began, before any change in borrowing costs. A smaller deficit, or faster growth, brings it down. The growth figure is an assumption for the example, not a forecast.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 196
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Deficits and debt are the IMF's World Economic Outlook of October 2026; the Centre's targets are from the Union Budget of 1 Feb 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/external/datamapper/GGXCNL_NGDP@WEO\" target=\"_blank\" rel=\"noopener\">IMF, World Economic Outlook, October 2026: general government net lending/borrowing</a>: balances by country, 2019–2026, last modified 8 Oct 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO\" target=\"_blank\" rel=\"noopener\">IMF, World Economic Outlook, October 2026: general government gross debt</a>: gross debt by country, 2019–2026, last modified 8 Oct 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/union-budget\">FinLit: Union Budget</a>: the Centre's 4.3% target and 50±1% debt goal, Budget of 1 Feb 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 66
+  }
+ ]
+}
