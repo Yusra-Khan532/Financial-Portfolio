@@ -56,6 +56,7 @@ REASONS = {
     "no_key": "no engine has an API key",
     "local_mode": "outside AI is switched off for this feature (local mode)",
     "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
+    "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
