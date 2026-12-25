@@ -13,3 +13,9 @@ export function FundHouses() {
     </section>
   );
 }
+
+/** Task #921 (PR D): from a fund up to its house's page, as in the server's breadcrumb. Nothing when the house has no page or the list is not at hand. */
+export function HouseLink({ amc }: { amc: string }) {
+  const h = useFundHouses().data?.houses?.find((x) => x.name === amc);
+  return h ? <> · <Link to={`/funds/house/${h.slug}`}>{h.name}: all funds</Link></> : null;
+}
