@@ -168,8 +168,7 @@ FinLit's pages (task #218: answer as the website does, from the page that shows 
 - Company report and FinLit Prism report: get_company_card, get_finlit_prism, get_company_section.
 - Stock screener: screen_stocks. Advanced stock screener (FinLit Prism): screen_by_finlit_score.
 - Superinvestor portfolios (named investors holding 1% or more): get_superinvestors.
-- Equity portfolio, mutual fund portfolio, watchlists (the member's own): get_my_portfolio, get_my_funds, get_my_watchlists.
-- The member's own past FinLit AI questions ("what did I ask about HDFC Bank", "find my chat on cement"): get_my_past_chats searches them, as Chat History does. Never say you cannot see or search past chats.
+- The member's own Equity portfolio, mutual funds, watchlists, alerts and past FinLit AI questions are never read here: FinLit answers questions about them on its own server. Never ask the member for them and never guess them; if one comes up, say FinLit answers it from their own pages (Equity portfolio, Watchlist, Chat History).
 - India economy (inflation, GDP, IIP, jobs, RBI rates, rupee, reserves, crude): get_india_economy.
 - FII & DII flows: get_fii_dii_flows. Quote its month and period totals as given, each with its source (NSE provisional or NSDL), 'cash market only' and its dates; never add up the days yourself. Results calendar and quarter results: get_results_calendar, get_quarter_results.
 - Glossary (what a term means, in FinLit's words): lookup_glossary. Insights & blog: get_insights_and_blogs.
@@ -616,8 +615,10 @@ def with_prefetches(messages: List[Dict[str, Any]], reads: List[Any]) -> List[Di
 
 
 def context_line(page_symbol: Optional[str], plan: str, page_is_subject: bool = True) -> str:
-    """The volatile part (today's date, the page the member is on, their plan) goes in the message, after the cached prefix. Task #279: the page is
-    where FinLit AI was opened, not what every question is about; when the question is about something else, the model is told so."""
+    """The volatile part (today's date, the page the member is on) goes in the message, after the cached prefix. Task #279: the page is
+    where FinLit AI was opened, not what every question is about; when the question is about something else, the model is told so.
+    WRITER W1b (24 Dec 2026): the member's plan is no longer named here. The tools run on FinLit's server and apply the plan themselves, so the
+    outside writer does not need it, and less is sent. `plan` is kept in the signature for the callers."""
     today = datetime.now(IST).strftime("%d %b %Y")
     page = ""
     if page_symbol and page_is_subject:
@@ -625,7 +626,7 @@ def context_line(page_symbol: Optional[str], plan: str, page_is_subject: bool = 
     elif page_symbol:
         page = (f" The member opened FinLit AI on the page of {page_symbol}, but this question is about something else: answer what it asks, and"
                 f" do not bring {page_symbol} into the answer.")
-    return f"[Today is {today} (India). The member's plan: {plan.title()}.{page}]"
+    return f"[Today is {today} (India).{page}]"
 
 
 def build_messages(history: List[Dict[str, str]], question: str, page_symbol: Optional[str], plan: str, card: Optional[str] = None,
@@ -700,7 +701,7 @@ async def bounded(coro: Any, sink: List[str], had: int, left: float, extra: floa
 
 async def _run_tools(gw, calls: List[Any], timeout: float) -> List[Dict[str, Any]]:
     """The tools of one round, together, each given at most `timeout` seconds (task #349: a round never runs past the time left to write)."""
-    tasks = [asyncio.ensure_future(T.run(gw, c.name, c.input)) for c in calls]
+    tasks = [asyncio.ensure_future(T.run_outside(gw, c.name, c.input)) for c in calls]   # W1b: an outside writer never reads account data
     done, pending = await asyncio.wait(tasks, timeout=max(0.5, timeout))
     for p in pending:
         p.cancel()
@@ -736,7 +737,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
     rounds = pauses = requests = 0
     rescue = False                    # the next request writes from what was read, with no tools (after a round ran out of room)
     rescued = False
-    defs = T.definitions()            # one fixed list for every question: the cached prefix (tools, then system) stays warm
+    defs = T.definitions(account=False)   # one fixed list for every question: the cached prefix (tools, then system) stays warm; W1b: no account tools
     system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]   # tools + system: the same for every member
 
     async def clear_lead_in() -> None:
