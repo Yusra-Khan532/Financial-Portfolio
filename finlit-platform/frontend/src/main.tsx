@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import { apiGet } from "./lib/api";
+import { politeDelay } from "./lib/retryRules";
 import { filtersFromParams, listPath, summaryPath } from "./lib/deals";
 import { earlyAnswer } from "./lib/earlyData";
 import { startEarly } from "./lib/earlyStore";
@@ -74,7 +75,7 @@ installSvgTextFit();
 // Layout/behaviour flags written by releases before lib/persist.ts (raw, unversioned): drop them so stale values cannot reshape this release.
 purgeLegacy(["finlit-side", "finlit-side-groups", "finlit-dash-open", "finlit-etf-cols-v2", "finlit-mf-cols-v4"], ["finlit.side."]);
 
-const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
+const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retryDelay: politeDelay } } });
 
 // The IPO pages' data starts downloading with the main script instead of after the IPO page's own script has arrived (that waited about 1.7 s on a
 // desktop and 3.4 s on a phone, 27 Nov 2026). Same keys and requests as lib/ipo.ts (useIpos) and lib/ipoHistory.ts (useIpoHistory), so the page

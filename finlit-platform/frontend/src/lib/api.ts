@@ -1,5 +1,6 @@
 // Typed client for the FinLit API. Every stock section is a small precomputed JSON document,
 // served with an ETag; React Query caches them per stock and section.
+import { politeDelay } from "./retryRules";
 import type { ProviderMark } from "./providerMark";   // task #923
 import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
@@ -230,7 +231,7 @@ export const POLL_FAST_TRIES = 5;
 export const POLL_MAX_TRIES = 25;
 export const pollDelayMs = (attempt: number): number => (attempt < POLL_FAST_TRIES ? 1000 : 2000);
 export const shouldRetry = (count: number, err: ApiError): boolean => (err.status === 202 ? count < POLL_MAX_TRIES : err.status === 429 ? count < 8 : err.status === 503 && (err.body.status === "build_failed" || err.body.status === "build_rejected") ? false : err.status >= 500 && count < 2);
-export const retryDelayMs = (count: number, err: ApiError): number => (err.status === 202 ? pollDelayMs(count) : err.status === 429 ? Math.min(30, err.body.retryAfter || 10) * 1000 : 1500);
+export const retryDelayMs = (count: number, err: ApiError): number => (err.status === 202 ? pollDelayMs(count) : err.status === 429 ? Math.min(30, err.body.retryAfter || 10) * 1000 : politeDelay(count, err, () => 1500));
 
 /** S6 (task #666): the report sections a company page asks for together go in one call, GET /api/batch/stocks/{symbol}/sections?names=a,b,c
  *  (backend/finlit/section_batch.py), each part answered exactly as its own address answers it. The company page asked for six of them one by one
