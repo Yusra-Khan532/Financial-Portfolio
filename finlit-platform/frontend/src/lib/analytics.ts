@@ -17,6 +17,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router";
 import { loadUi, saveUi } from "./persist";
+import { pageTitle } from "./title";
 
 export const GA_ID = "G-5LBVRHGNM0";
 export const GA_SCRIPT = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -245,7 +246,7 @@ function flush(): void {
   pending = null;
   const ref = lastSent || cleanUrl(document.referrer);
   lastSent = loc;
-  lastTitle = document.title || "";
+  lastTitle = pageTitle();
   gtag("set", { page_location: loc, page_referrer: ref });
   gtag("event", "page_view", { page_location: loc, page_referrer: ref, page_title: lastTitle.slice(0, 300) });
 }
@@ -255,7 +256,7 @@ function tick(): void {
   timer = undefined;
   if (!pending) return;
   const now = Date.now();
-  const t = document.title || "";
+  const t = pageTitle();
   if (t !== seen) { seen = t; seenAt = now; }
   if ((t !== before && now - seenAt >= SETTLE) || now - notedAt >= CEILING) { flush(); return; }
   timer = setTimeout(tick, STEP);
@@ -276,7 +277,7 @@ export function notePage(href: string, now = false): void {
     pending = loc;
     if (now) { flush(); return; }
     before = lastTitle || bootTitle;
-    seen = document.title || "";
+    seen = pageTitle();
     notedAt = seenAt = Date.now();
     timer = setTimeout(tick, STEP);
   } catch { /* ignore */ }

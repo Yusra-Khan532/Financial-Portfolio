@@ -14,6 +14,9 @@ faults_of(financials, ratios=None) runs the SAME functions that serve each fault
                        taken out for it (snapshot._days_bound)
     de_not_shown       debt / equity not shown, with its reason (snapshot._de_checks: insurers, negative equity)
     de_two_periods     debt / equity kept with a note naming the provider's later balance sheet and the year's own figure
+    de_vs_statements   the provider's debt / equity (0.00 counted) against the latest year's own (borrowings over equity), 0.05 or more apart
+                       and more than twice the other or one of them 0 (23 Dec 2026, for A3-odd-2's stored_faults check "own_de")
+    borrowings_negative  a balance-sheet year whose borrowings are below zero as the provider sends them (snapshot._de_checks: not shown)
 
 Each entry: {"fault", "table", "period", "periodEnd", "reason"} (table: "yearly pl", "quarterly pl", "yearly bs", "yearly cf", "ratios").
 Pure: reads the sections it is given (stored or served bytes, already guarded or not), changes nothing.
@@ -24,6 +27,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional
 
 from . import duplicates, sanity
+from .ratios import RULE_PROVIDER
 
 TABLES = (("yearly", "pl"), ("quarterly", "pl"), ("yearly", "bs"), ("yearly", "cf"))
 
@@ -55,9 +59,48 @@ def faults_of(financials: Any, ratios: Any = None, today: Optional[date] = None)
                 s = t["stale"]
                 out.append(_entry("stale_quarters", label, s.get("newestQuarter"), s.get("newestQuarterEnd"), s.get("reason")))
         out.extend(_statement_days(f))
+        out.extend(_negative_borrowings(f))
     if isinstance(ratios, dict):
         out.extend(_ratio_faults(ratios))
+        if isinstance(financials, dict):
+            out.extend(_de_vs_statements(f, ratios))
     return out
+
+
+DE_APART = 0.05    # 23 Dec 2026: the least gap listed (MPS 0.00 against 0.07); DE_TIMES (snapshot) is the factor
+DE_VS_REASON = "Debt / equity {v} (the data provider's latest) against {own} from the {year} balance sheet (borrowings {b} against equity {e})"
+BORROWINGS_REASON = "Borrowings below zero ({b}) as the data provider sends them; debt / equity is not shown"
+
+
+def _yearly_bs(f: Dict[str, Any]) -> Dict[str, Any]:
+    y = f.get("yearly") if isinstance(f.get("yearly"), dict) else {}
+    return (y or {}).get("bs") if isinstance((y or {}).get("bs"), dict) else {}
+
+
+def _negative_borrowings(f: Dict[str, Any]) -> List[Dict[str, Any]]:
+    from ..snapshot import _cr
+    bs = _yearly_bs(f)
+    br = (bs.get("rows") or {}).get("borrowings") or []
+    return [_entry("borrowings_negative", "yearly bs", p, end, BORROWINGS_REASON.format(b=_cr(b)))
+            for p, end, b in zip(bs.get("periods") or [], bs.get("periodEnds") or [None] * len(br), br) if b is not None and b < 0]
+
+
+def _de_vs_statements(f: Dict[str, Any], r: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The provider's latest debt / equity (shown or not yet blanked; 0.00 counts) against the latest year's own figure from the (guarded) tables.
+    Nothing when either is unknown (no borrowings line, equity not above zero) or borrowings are below zero (listed on their own)."""
+    from ..snapshot import DE_TIMES, _cr, _own_de
+    e = (r.get("latest") or {}).get("debt_to_equity") or {}
+    if e.get("value") is None or e.get("rule") != RULE_PROVIDER:
+        return []
+    own = _own_de(_yearly_bs(f))
+    if own is None or own[3] < 0:
+        return []
+    v = float(e["value"])
+    lo, hi = min(v, own[2]), max(v, own[2])
+    if abs(v - own[2]) < DE_APART or not (lo <= 0 or hi > DE_TIMES * lo):
+        return []
+    return [_entry("de_vs_statements", "ratios", "debt_to_equity", own[1],
+                   DE_VS_REASON.format(v=f"{v:,.2f}", own=f"{own[2]:,.2f}", year=own[0], b=_cr(own[3]), e=_cr(own[4])))]
 
 
 def _statement_days(f: Dict[str, Any]) -> List[Dict[str, Any]]:

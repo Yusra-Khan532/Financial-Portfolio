@@ -27,6 +27,8 @@ from . import companies as C     # task #867: names for the codes a member saved
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
 from . import insider as IT      # task #842 (FinLit AI A10): insider and SAST trades as filed (get_insider_trades)
 from . import altdata as AD      # task #842 (FinLit AI A9): official monthly data, GST, vehicles, fund flows (get_official_monthly_data)
+from . import tradepolicy as TP  # task #884 (plan A8): DGFT's trade-policy notices, each with its number, date and official link
+from . import concalls as CC     # task #882 (plan A8): a company's earnings calls, their filings and the call summary FinLit stored
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -238,13 +240,34 @@ MINE = [
           "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8}}, get_my_past_chats),
     MX.tool(),       # task #769: exposure answers ("how much of my money is in companies whose profit fell", "which of my holdings depend on US sales")
 ]
-TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
+# WRITER W1b (24 Dec 2026): the member's account tools. An outside writer never gets them (definitions(account=False)) and run_outside()
+# refuses them: account data stays on FinLit's own server (ask/owndata.py).
+ACCOUNT = frozenset(t.name for t in MINE)
+# Fail closed (the coordinator, 24 Dec 2026): every tool is classed here by name, public or account. Only PUBLIC is offered to or run for an
+# outside writer; a tool in neither class is neither offered nor run, and tests/test_writer_w1b.py fails until it is classed. Public means it
+# reads only FinLit's shared data: what it returns is the same for every member on the same plan (the gateway reads as the member only for the
+# plan's limits), never their lists, saved screens, alerts, notes, history or account. Checked route by route on 24 Dec 2026.
+PUBLIC = frozenset({
+    "get_batch_quotes", "get_bulk_block_deals", "get_company_brief", "get_company_card", "get_company_profile", "get_company_section",
+    "get_data_freshness", "get_discovery", "get_earnings_calls", "get_etf", "get_fii_dii_flows", "get_finance_framework", "get_financials",
+    "get_finlit_prism", "get_finlit_score", "get_fund_details", "get_global_links", "get_government_schemes", "get_india_economy",
+    "get_insider_trades", "get_insights_and_blogs", "get_ipo_calendar", "get_market_overview", "get_market_series", "get_news_and_filings",
+    "get_official_monthly_data", "get_price_history", "get_quarter_results", "get_ratios", "get_results_calendar", "get_sector_heat",
+    "get_sector_history", "get_sector_pulse", "get_sector_rotation", "get_shareholding", "get_stock_quote", "get_superinvestors", "get_trade_policy",
+    "get_unlisted_company", "get_world_analogs", "get_world_brief", "get_world_driver", "get_world_stories", "get_world_story", "list_etfs",
+    "lookup_glossary", "portfolio_risk", "read_company_document", "read_finlit_page", "screen_by_finlit_score", "screen_shareholding",
+    "screen_stocks", "search_company_filings", "search_documents", "search_funds", "search_stocks",
+})
+ACCOUNT_ARGS = {"portfolio_risk": "use_my_portfolio"}   # a tool's argument that reads the member's own lists: dropped and refused the same way
+ACCOUNT_WORDS = {"portfolio_risk": ", or the member's own portfolio (use_my_portfolio: its saved quantities x latest prices)"}   # and its words
+TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, TP.tool(), *R.TOOLS, SP.tool()]   # TP: trade policy (task #884; before the risk tools, whose place at the end is pinned); P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
 TOOLS.insert(TOOLS.index(F.TOOL) + 1, U.TOOL)         # task #806: unlisted companies, with the company tools (after the filing history)
 TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["tool"]).tool())   # task #825 (plan A6): central government schemes from official releases
 TOOLS.insert(TOOLS.index(U.TOOL) + 1, IT.TOOL)        # task #842: insider and SAST trades, with the company tools (after the unlisted companies)
 TOOLS.insert(TOOLS.index(IT.TOOL) + 1, AD.TOOL)       # task #842: official monthly data (GST, vehicles, fund flows), after them
+TOOLS.insert(TOOLS.index(AD.TOOL) + 1, CC.tool())         # task #882: a company's earnings calls and their stored summaries, after the company tools (merged over main: after #842's insider and official-data tools)
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -257,7 +280,7 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_past_chats": "Searching your past chats", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
          "get_company_section": "Reading the company page", "get_company_brief": "Reading the company brief", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
-         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", **W.DOING, **U.DOING, **IT.DOING, **AD.DOING}   # task #560; Part 20: the Global Desk's tools
+         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", "get_trade_policy": "Reading DGFT's trade-policy notices", CC.NAME: "Reading the earnings calls", **W.DOING, **U.DOING, **IT.DOING, **AD.DOING}   # task #560; task #882; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;
@@ -271,17 +294,26 @@ WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2
               "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}, "blocked_domains": COMPETITOR_DOMAINS}
 
 
-def definitions(world: Optional[bool] = None) -> List[Dict[str, Any]]:
+def definitions(world: Optional[bool] = None, account: bool = True) -> List[Dict[str, Any]]:
     """The tool list sent to Claude: byte for byte the same for every question, member and plan, so the cached prompt prefix (tools come before
     the instructions) is one entry for all. FinLit's tools first, the web last. Task #349: the web search used to carry the question type's
     `allowed_domains` (task #253), which made one cache entry per type and re-sent the whole prefix uncached; the type's sites now go in the note
     with the question (routing.note), after the cached part.
     Global Desk Part 20 (task #649, D121): while the desk is open to the member (`world`, else the ask route's W.OPEN for this answer) the desk's
-    seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries."""
+    seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries.
+    WRITER W1b: `account=False` (every outside writer) offers only the PUBLIC tools (never ACCOUNT, never one not classed yet); still one fixed
+    list for every member."""
     out: List[Dict[str, Any]] = []
     for t in TOOLS + (W.TOOLS if (W.OPEN.get() if world is None else world) else []):
+        if not account and t.name not in PUBLIC:     # an account tool, or one not classed yet: never offered to the outside writer
+            continue
         schema = t.listing()["inputSchema"]
-        out.append({"name": t.name, "description": DESCRIBE.get(t.name, t.description), "input_schema": schema})
+        if not account and t.name in ACCOUNT_ARGS:
+            schema = {**schema, "properties": {k: v for k, v in schema.get("properties", {}).items() if k != ACCOUNT_ARGS[t.name]}}
+        words = DESCRIBE.get(t.name, t.description)
+        if not account and t.name in ACCOUNT_WORDS:
+            words = words.replace(ACCOUNT_WORDS[t.name], "")
+        out.append({"name": t.name, "description": words, "input_schema": schema})
     out.append(dict(WEB_SEARCH))
     return out
 
@@ -294,6 +326,17 @@ def label(name: str, args: Dict[str, Any]) -> str:
         what = f"Reading the {P.DOC_KINDS[args['document']].lower()}"
     sym = args.get("symbol") if isinstance(args, dict) else None
     return f"{what} ({str(sym).upper()[:20]})" if isinstance(sym, str) and sym else what
+
+
+REFUSED_OUTSIDE = {"text": "The member's own lists are not read for this answer.", "error": True}
+
+
+async def run_outside(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:
+    """WRITER W1b: a tool call an outside writer asked for. Anything but a PUBLIC tool (and an argument that reads the member's lists) is refused
+    without any read, as a second guard behind the list (definitions(account=False)); anything else is run() as usual."""
+    if name not in PUBLIC or (name in ACCOUNT_ARGS and isinstance(args, dict) and args.get(ACCOUNT_ARGS[name])):
+        return dict(REFUSED_OUTSIDE)
+    return await run(gw, name, args)
 
 
 async def run(gw: Gateway, name: str, args: Any) -> Dict[str, Any]:

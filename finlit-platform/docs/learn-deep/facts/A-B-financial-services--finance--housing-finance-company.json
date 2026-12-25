@@ -3,7 +3,7 @@
  "industry": "Finance",
  "path": null,
  "as_of": "2026-12-20",
- "fetched_at": "2026-12-22T17:07:10+00:00",
+ "fetched_at": "2026-12-23T06:44:14+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
@@ -1407,6 +1407,206 @@
     }
    },
    {
+    "symbol": "AAVAS",
+    "name": "Aavas Financiers Ltd",
+    "basicIndustry": "Housing Finance Company",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/AAVAS_26102026175528_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/AAVAS_26102026175528_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/AAVAS_26102026175528_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/AAVAS_26102026175528_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 26 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-10-26",
+        "link": "https://nsearchives.nseindia.com/corporate/AAVAS_26102026175528_merged.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Debt to equity is printed in the results filing; FinLit keeps only the investor presentation and call transcript of Aavas Financiers Ltd for Q2 FY27. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
     "symbol": "APTUS",
     "name": "Aptus Value Housing Finance India Ltd",
     "basicIndustry": "Housing Finance Company",
@@ -2877,6 +3077,181 @@
        "quarter": "Q1 FY27",
        "value": null,
        "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "RHFL",
+    "name": "Reliance Home Finance Ltd",
+    "basicIndustry": "Housing Finance Company",
+    "kpis": {
+     "gnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "nnpa": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "car": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "pcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "lcr": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "debt_equity": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "no_document",
+       "why": "FinLit keeps no results filing, investor presentation or call transcript of Reliance Home Finance Ltd for Q2 FY27."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "no_document"
       },
       {
        "quarter": "Q4 FY26",
@@ -3191,12 +3566,12 @@
    }
   ],
   "coverage": {
-   "companies": 13,
-   "cells": 390,
+   "companies": 15,
+   "cells": 450,
    "filled": 2,
-   "notFilled": 388,
+   "notFilled": 448,
    "companiesWithAValue": 1,
-   "asOf": "2026-12-22"
+   "asOf": "2026-12-23"
   },
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
@@ -3396,6 +3771,37 @@
     }
    },
    {
+    "symbol": "AAVAS",
+    "name": "Aavas Financiers Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.88,
+      "to": 48.88,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 16.27,
+      "to": 15.2,
+      "change": -1.07
+     },
+     "dii": {
+      "from": 22.15,
+      "to": 22.4,
+      "change": 0.25
+     },
+     "public": {
+      "from": 12.69,
+      "to": 13.53,
+      "change": 0.84
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
     "symbol": "APTUS",
     "name": "Aptus Value Housing Finance India Ltd",
     "holders": {
@@ -3582,6 +3988,42 @@
     }
    },
    {
+    "symbol": "RHFL",
+    "name": "Reliance Home Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Mar 2025)"
+     }
+    }
+   },
+   {
     "symbol": "SAMMAANCAP",
     "name": "Sammaan Capital Ltd",
     "holders": {
@@ -3617,50 +4059,50 @@
   "summary": {
    "promoter": {
     "label": "Promoters",
-    "companies": 13,
+    "companies": 14,
     "rose": 2,
     "fell": 2,
-    "held": 9,
+    "held": 10,
     "medianChange": 0.0,
-    "noData": 0
+    "noData": 1
    },
    "fii": {
     "label": "Foreign institutions (FII/FPI)",
-    "companies": 13,
+    "companies": 14,
     "rose": 1,
-    "fell": 6,
+    "fell": 7,
     "held": 6,
-    "medianChange": 0.0,
-    "noData": 0
+    "medianChange": -0.05,
+    "noData": 1
    },
    "dii": {
     "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
-    "companies": 13,
-    "rose": 5,
+    "companies": 14,
+    "rose": 6,
     "fell": 3,
     "held": 5,
     "medianChange": 0.0,
-    "noData": 0
+    "noData": 1
    },
    "public": {
     "label": "Retail & others",
-    "companies": 13,
-    "rose": 5,
+    "companies": 14,
+    "rose": 6,
     "fell": 4,
     "held": 4,
     "medianChange": 0.0,
-    "noData": 0
+    "noData": 1
    },
    "pledge": {
     "label": "Promoter shares pledged (% of promoter shares)",
-    "companies": 12,
+    "companies": 13,
     "rose": 1,
     "fell": 0,
-    "held": 11,
+    "held": 12,
     "medianChange": 0.0,
-    "noData": 1,
+    "noData": 2,
     "withPledge": 1,
-    "ofWithFigures": 12,
+    "ofWithFigures": 13,
     "medianPledgeAmongPledged": 0.11,
     "largest": [
      {
@@ -3683,28 +4125,28 @@
    "from": "Jun 2026",
    "to": "Sep 2026",
    "promoter": {
-    "from": 56.16,
-    "to": 56.58,
-    "change": 0.42,
-    "companies": 13
+    "from": 55.83,
+    "to": 56.23,
+    "change": 0.4,
+    "companies": 14
    },
    "fii": {
-    "from": 11.3,
-    "to": 10.24,
+    "from": 11.52,
+    "to": 10.46,
     "change": -1.06,
-    "companies": 13
+    "companies": 14
    },
    "dii": {
-    "from": 16.08,
-    "to": 16.43,
+    "from": 16.35,
+    "to": 16.7,
     "change": 0.35,
-    "companies": 13
+    "companies": 14
    },
    "public": {
-    "from": 16.32,
-    "to": 16.62,
-    "change": 0.3,
-    "companies": 13
+    "from": 16.15,
+    "to": 16.48,
+    "change": 0.33,
+    "companies": 14
    }
   }
  },
@@ -3772,15 +4214,121 @@
   "scope": "NSDL reports FPI investment by sector only: these are the figures of the Financial Services sector, of which Housing Finance Company is a part; never quote them as Housing Finance Company's own.",
   "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "pmay",
+    "name": "Pradhan Mantri Awas Yojana (housing)",
+    "ministry": "Ministry of Housing and Urban Affairs / Ministry of Rural Development",
+    "what": "Support for building affordable homes in towns and villages.",
+    "industries": [
+     "Cement & Cement Products",
+     "Residential, Commercial Projects",
+     "Housing Finance Company"
+    ],
+    "releases": []
+   },
+   {
+    "key": "mudra",
+    "name": "Pradhan Mantri MUDRA Yojana (small business loans)",
+    "ministry": "Department of Financial Services",
+    "what": "Collateral-free loans to micro and small businesses through banks and lenders.",
+    "industries": [
+     "Public Sector Bank",
+     "Private Sector Bank",
+     "Microfinance Institutions"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
  "results_not_stored": [
   {
    "symbol": "539017",
    "name": "Star Housing Finance Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "AAVAS",
-   "name": "Aavas Financiers Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -3796,11 +4344,6 @@
   {
    "symbol": "INDIASHLTR",
    "name": "India Shelter Finance Corporation Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "RHFL",
-   "name": "Reliance Home Finance Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -4317,8 +4860,8 @@
   "median_return_1y": -19.4,
   "median_dividend_yield": 0.7,
   "median_debt_to_equity": null,
-  "median_pe_ttm": 8.6,
-  "with_pe_ttm": 7,
+  "median_pe_ttm": 10.4,
+  "with_pe_ttm": 8,
   "rose_1y": 2,
   "fell_1y": 11,
   "with_return_1y": 13,
@@ -4327,6 +4870,8 @@
   "standalone_basis": [
    "BAJAJHFL",
    "CANFINHOME",
+   "AAVAS",
+   "RHFL",
    "523465",
    "530979",
    "511533",
@@ -4350,77 +4895,77 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 12,
+   "companies": 13,
    "revenue": [
-    17251.1,
-    17418.9,
-    16765.8,
-    17226.8,
-    18004.3
+    17918.1,
+    18093.1,
+    17480.5,
+    17935.5,
+    18740.6
    ],
    "net_profit": [
-    3737.1,
-    3795.7,
-    -4230.7,
-    3952.5,
-    4162.4
+    3901.0,
+    3965.8,
+    -4049.0,
+    4123.8,
+    4343.9
    ],
    "revenue_text": [
-    "17,251",
-    "17,419",
-    "16,766",
-    "17,227",
-    "18,004"
+    "17,918",
+    "18,093",
+    "17,480",
+    "17,936",
+    "18,741"
    ],
    "net_profit_text": [
-    "3,737",
-    "3,796",
-    "−4,231",
-    "3,952",
-    "4,162"
+    "3,901",
+    "3,966",
+    "−4,049",
+    "4,124",
+    "4,344"
    ],
-   "revenue_yoy_pct": 4.4,
+   "revenue_yoy_pct": 4.6,
    "revenue_qoq_pct": 4.5,
    "net_profit_yoy_pct": 11.4,
    "net_profit_qoq_pct": 5.3,
    "op_margin_pct": [
-    28.4,
-    28.7,
-    8.3,
-    29.6,
-    30.2
+    28.6,
+    28.9,
+    9.4,
+    29.7,
+    30.4
    ],
    "other_income": [
-    26.0,
-    9.3,
-    4.8,
-    51.8,
-    14.8
+    26.4,
+    9.7,
+    4.9,
+    52.2,
+    15.3
    ],
    "total_income": [
-    17277.4,
-    17428.5,
-    16770.3,
-    17278.7,
-    18018.8
+    17944.9,
+    18103.1,
+    17485.1,
+    17987.8,
+    18755.6
    ],
    "total_income_text": [
-    "17,277",
-    "17,428",
-    "16,770",
-    "17,279",
-    "18,019"
+    "17,945",
+    "18,103",
+    "17,485",
+    "17,988",
+    "18,756"
    ],
    "other_income_text": [
     "26",
-    "9",
+    "10",
     "5",
     "52",
     "15"
    ],
-   "total_income_yoy_pct": 4.3
+   "total_income_yoy_pct": 4.5
   },
-  "quarter_profit_grew": 8,
+  "quarter_profit_grew": 9,
   "quarter_profit_fell": 2,
   "quarter_in_loss": 0
  },
@@ -4719,12 +5264,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Housing Finance Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 704.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.22,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 4.2
   },
   {
@@ -4933,12 +5483,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Housing Finance Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 24.17,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": 2.91,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -5442,6 +5997,22 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      null,
+      null,
+      5979.3,
+      6759.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      21.9,
+      22.9
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -5800,6 +6371,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      14151.1,
+      16134.8,
+      18385.1,
+      19528.4,
+      19770.5
+     ],
+     "effective_tax_rate_pct": [
+      18.0,
+      18.8,
+      21.5,
+      20.9,
+      21.1
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -6195,6 +6780,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      4064.5,
+      3898.5,
+      4261.1,
+      4551.4,
+      5000.2
+     ],
+     "effective_tax_rate_pct": [
+      22.8,
+      23.1,
+      22.8,
+      22.1,
+      22.9
+     ],
      "capex_to_revenue_pct": [
       0.2,
       0.2,
@@ -6546,6 +7145,21 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      null,
+      986.7,
+      1173.8,
+      1364.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      21.9,
+      22.3,
+      22.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       0.6,
@@ -6890,6 +7504,24 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      6241.6,
+      5636.5,
+      5306.8,
+      4791.4,
+      5618.4
+     ],
+     "effective_tax_rate_pct": [
+      24.3,
+      29.7,
+      26.2,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       0.2,
       0.6,
@@ -7254,6 +7886,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      1153.5,
+      1700.9,
+      2231.4,
+      2488.2,
+      2563.2
+     ],
+     "effective_tax_rate_pct": [
+      25.8,
+      24.6,
+      21.6,
+      20.4,
+      16.7
+     ],
      "capex_to_revenue_pct": [
       null,
       0.3,
@@ -7331,20 +7977,364 @@
    "name": "Aavas Financiers Ltd",
    "unit": "₹ Cr",
    "lender": true,
-   "quarters": [],
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "lender_by": "NSE basic industry: Housing Finance Company",
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "revenue": [
+    667.0,
+    674.2,
+    714.7,
+    708.7,
+    736.3
+   ],
+   "operating_profit": [
+    221.5,
+    230.0,
+    242.6,
+    230.8,
+    247.3
+   ],
+   "net_profit": [
+    163.9,
+    170.1,
+    181.7,
+    171.3,
+    181.5
+   ],
+   "other_income": [
+    0.4,
+    0.4,
+    0.1,
+    0.4,
+    0.5
+   ],
+   "total_income": [
+    667.5,
+    674.6,
+    714.8,
+    709.1,
+    736.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": 3.9,
+   "net_profit_yoy_pct": 10.7,
+   "op_margin_pct": [
+    33.2,
+    34.1,
+    33.9,
+    32.5,
+    33.6
+   ],
+   "revenue_text": [
+    "667",
+    "674",
+    "715",
+    "709",
+    "736"
+   ],
+   "net_profit_text": [
+    "164",
+    "170",
+    "182",
+    "171",
+    "182"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "667",
+    "675",
+    "715",
+    "709",
+    "737"
+   ],
+   "total_income_yoy_pct": 10.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1304,
+    1608,
+    2018,
+    2355,
+    2683
+   ],
+   "net_profit_yearly": [
+    357,
+    430,
+    491,
+    574,
+    655
+   ],
+   "operating_profit_yearly": [
+    477,
+    576,
+    654,
+    765,
+    882
+   ],
+   "op_margin_yearly_pct": [
+    36.6,
+    35.8,
+    32.4,
+    32.4,
+    32.9
+   ],
+   "revenue_cagr_4y_pct": 19.8,
+   "ttm_net_profit": 704.51,
+   "pe_ttm": 12.22,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       78.9,
+       79.1,
+       79.1,
+       79.2,
+       79.3
+      ],
+      "reserves": [
+       2729.7,
+       3190.6,
+       3694.2,
+       4281.7,
+       4971.6
+      ],
+      "total_equity": [
+       2808.6,
+       3269.7,
+       3773.3,
+       4360.8,
+       5050.9
+      ],
+      "borrowings": [
+       7972.5,
+       9840.7,
+       12336.5,
+       13849.9,
+       15592.2
+      ],
+      "other_liabilities": [
+       239.2,
+       300.2,
+       409.6,
+       407.8,
+       569.5
+      ],
+      "total_liabilities": [
+       8211.7,
+       10140.9,
+       12746.1,
+       14257.6,
+       16161.7
+      ],
+      "total_assets": [
+       11020.4,
+       13410.5,
+       16519.5,
+       18618.5,
+       21212.5
+      ],
+      "fixed_assets": [
+       26.9,
+       31.6,
+       29.7,
+       30.4,
+       37.9
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       67.5,
+       123.1,
+       182.2,
+       230.0,
+       270.8
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       12.2,
+       11.4,
+       14.9
+      ],
+      "cash": [
+       42.3,
+       176.7,
+       20.6,
+       11.3,
+       228.6
+      ],
+      "current_assets": [
+       1535.9,
+       1384.6,
+       1821.8,
+       1572.8,
+       1858.2
+      ],
+      "current_liabilities": [
+       3.7,
+       8.6,
+       30.9,
+       4.9,
+       12.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1135.9,
+       -1910.2,
+       -1986.6,
+       -1660.1,
+       -1386.4
+      ],
+      "investing": [
+       -467.1,
+       186.3,
+       -646.8,
+       176.2,
+       -116.5
+      ],
+      "financing": [
+       1623.4,
+       1858.3,
+       2477.3,
+       1474.7,
+       1720.2
+      ],
+      "net_cash_flow": [
+       20.4,
+       134.4,
+       -156.1,
+       -9.2,
+       217.2
+      ],
+      "capex": [
+       -15.6,
+       -39.0,
+       -32.7,
+       -30.1,
+       -32.8
+      ],
+      "free_cash_flow": [
+       -1151.5,
+       -1949.2,
+       -2019.3,
+       -1690.2,
+       -1419.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      477.5,
+      591.0,
+      828.4,
+      1007.5,
+      1094.8
+     ],
+     "effective_tax_rate_pct": [
+      21.6,
+      21.7,
+      21.4,
+      21.6,
+      22.1
+     ],
+     "capex_to_revenue_pct": [
+      1.2,
+      2.4,
+      1.6,
+      1.3,
+      1.2
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "APTUS",
@@ -7651,6 +8641,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      208.6,
+      275.9,
+      387.9,
+      540.5,
+      648.5
+     ],
+     "effective_tax_rate_pct": [
+      22.9,
+      23.1,
+      22.9,
+      22.9,
+      22.1
+     ],
      "capex_to_revenue_pct": [
       0.4,
       0.3,
@@ -8028,6 +9032,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      689.9,
+      701.1,
+      845.6,
+      965.9,
+      984.2
+     ],
+     "effective_tax_rate_pct": [
+      26.2,
+      26.1,
+      24.8,
+      25.4,
+      22.9
+     ],
      "capex_to_revenue_pct": [
       0.8,
       0.6,
@@ -8111,20 +9129,345 @@
    "name": "Reliance Home Finance Ltd",
    "unit": "₹ Cr",
    "lender": true,
-   "quarters": [],
+   "quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
    "lender_by": "NSE basic industry: Housing Finance Company",
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "revenue": [
+    0.2,
+    0.2,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -6.8,
+    -0.4,
+    -0.7,
+    -2.3,
+    -0.7
+   ],
+   "net_profit": [
+    -6.8,
+    -0.4,
+    27.2,
+    -1.9,
+    -0.7
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    6.7,
+    0.3,
+    0.0
+   ],
+   "total_income": [
+    0.2,
+    0.2,
+    6.7,
+    0.3,
+    0.0
+   ],
+   "latest_quarter": "Mar 2025",
+   "revenue_yoy_pct": -100.0,
+   "revenue_qoq_pct": -100.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -3750.0,
+    -238.9,
+    -10.0,
+    -751.6,
+    null
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−7",
+    "−0",
+    "27",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "7",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "7",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    803,
+    291,
+    382,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    -1520,
+    -5440,
+    5419,
+    -4,
+    24
+   ],
+   "operating_profit_yearly": [
+    -2337,
+    -7697,
+    9284,
+    -4,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -278.1,
+    -2622.5,
+    2372.1,
+    -614.5,
+    -1872.7
+   ],
+   "revenue_cagr_4y_pct": -87.1,
+   "ttm_net_profit": 24.17,
+   "pe_ttm": 2.91,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2021-03-31",
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       485.1,
+       485.1,
+       485.1,
+       485.1,
+       485.1
+      ],
+      "reserves": [
+       -538.0,
+       -5977.5,
+       -558.9,
+       -562.2,
+       -538.1
+      ],
+      "total_equity": [
+       -53.0,
+       -5492.4,
+       -73.8,
+       -77.2,
+       -53.0
+      ],
+      "borrowings": [
+       12976.4,
+       12714.5,
+       87.0,
+       0.0,
+       9.2
+      ],
+      "other_liabilities": [
+       1974.6,
+       2922.3,
+       21.7,
+       107.0,
+       45.4
+      ],
+      "total_liabilities": [
+       14951.0,
+       15636.7,
+       108.7,
+       107.0,
+       54.6
+      ],
+      "total_assets": [
+       14898.0,
+       10144.3,
+       34.9,
+       29.8,
+       1.6
+      ],
+      "fixed_assets": [
+       43.0,
+       42.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       1007.4,
+       160.8,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       973.6,
+       2628.4,
+       17.5,
+       0.5,
+       0.5
+      ],
+      "current_assets": [
+       1362.3,
+       3002.5,
+       34.9,
+       29.8,
+       0.7
+      ],
+      "current_liabilities": [
+       17.4,
+       0.9,
+       0.0,
+       0.0,
+       31.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -597.4,
+       4103.0,
+       -21.1,
+       9.0
+      ],
+      "investing": [
+       848.3,
+       103.2,
+       0.0,
+       0.2
+      ],
+      "financing": [
+       -366.9,
+       -4243.1,
+       4.1,
+       -9.2
+      ],
+      "net_cash_flow": [
+       -116.0,
+       -36.9,
+       -17.1,
+       0.0
+      ],
+      "capex": [
+       0.0,
+       -0.7,
+       0.0,
+       0.0
+      ],
+      "free_cash_flow": [
+       -597.4,
+       4102.3,
+       -21.1,
+       9.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      1185.1,
+      31.3,
+      1.4,
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      39.9,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.2,
+      0.0,
+      0.0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "523465",
@@ -8384,6 +9727,27 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: tax or profit before tax not in the stored statements",
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -8720,6 +10084,23 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      16.5,
+      12.9,
+      9.6,
+      7.7,
+      7.3
+     ],
+     "effective_tax_rate_pct": [
+      51.8,
+      38.4,
+      null,
+      20.0,
+      47.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       1.7,
       0.4,
@@ -9076,6 +10457,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      4.9,
+      4.5,
+      3.7,
+      2.7,
+      1.6
+     ],
+     "effective_tax_rate_pct": [
+      18.3,
+      32.1,
+      24.3,
+      18.8,
+      12.5
+     ],
      "capex_to_revenue_pct": [
       0.0,
       null,
@@ -9428,6 +10823,26 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      0.0,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -9784,6 +11199,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      0.1,
+      0.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      24.5,
+      23.1,
+      21.3,
+      20.5,
+      22.1
+     ],
      "capex_to_revenue_pct": [
       6.0,
       5.0,
@@ -10043,6 +11472,119 @@
      "text": "Figures cover 5 companies of the 20 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources National Housing Bank : home loans outstanding, July 2026 RBI : monetary policy, 4 Dec 2026 MoSPI : CPI, October 2026 Company results for Jul–Sep 2026: Bajaj Housing Finance, LIC Housing Finance, PNB Housing Finance, Aadhar Housing Finance, Sammaan Capital FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
     }
    ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T06:45:44+00:00"
+ },
+ "lender_basis": {
+  "checked_at": "2026-12-23T06:46:52Z",
+  "source": "/api/batch/stocks/financials meta (lenderOp, generatedAt); a lender is after interest if lenderOp is 1 or it was built after #1845 deployed (20 Dec 2026 04:00 UTC), banks always",
+  "after_interest": 13,
+  "banks": 0,
+  "before_interest": 2,
+  "not_comparable": 5,
+  "items": {
+   "BAJAJHFL": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T07:59:49+00:00",
+    "lenderOp": 1
+   },
+   "LICHSGFIN": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T12:43:16+00:00",
+    "lenderOp": 1
+   },
+   "PNBHOUSING": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T08:14:10+00:00",
+    "lenderOp": 1
+   },
+   "AADHARHFC": {
+    "basis": "before interest: built 2026-12-18, before the after-interest rule's deploy (20 Dec 2026)",
+    "generatedAt": "2026-12-18T11:48:12+00:00",
+    "lenderOp": null
+   },
+   "SAMMAANCAP": {
+    "basis": "before interest: built 2026-12-19, before the after-interest rule's deploy (20 Dec 2026)",
+    "generatedAt": "2026-12-19T04:30:57+00:00",
+    "lenderOp": null
+   },
+   "CANFINHOME": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T07:52:40+00:00",
+    "lenderOp": 1
+   },
+   "HOMEFIRST": {
+    "basis": "not comparable: no stored statement summary to read its basis",
+    "generatedAt": null,
+    "lenderOp": null
+   },
+   "AAVAS": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T19:55:01+00:00",
+    "lenderOp": 1
+   },
+   "APTUS": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T09:48:09+00:00",
+    "lenderOp": 1
+   },
+   "INDIASHLTR": {
+    "basis": "not comparable: no stored statement summary to read its basis",
+    "generatedAt": null,
+    "lenderOp": null
+   },
+   "REPCOHOME": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T04:00:15+00:00",
+    "lenderOp": null
+   },
+   "GICHSGFIN": {
+    "basis": "not comparable: no stored statement summary to read its basis",
+    "generatedAt": null,
+    "lenderOp": null
+   },
+   "SRGHFL": {
+    "basis": "not comparable: no stored statement summary to read its basis",
+    "generatedAt": null,
+    "lenderOp": null
+   },
+   "RHFL": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T20:27:00+00:00",
+    "lenderOp": 1
+   },
+   "523465": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T23:24:04+00:00",
+    "lenderOp": 1
+   },
+   "530979": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T17:45:35+00:00",
+    "lenderOp": 1
+   },
+   "539017": {
+    "basis": "not comparable: no stored statement summary to read its basis",
+    "generatedAt": null,
+    "lenderOp": null
+   },
+   "511533": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T04:00:12+00:00",
+    "lenderOp": null
+   },
+   "530537": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-21T11:36:24+00:00",
+    "lenderOp": 1
+   },
+   "509650": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T02:18:52+00:00",
+    "lenderOp": 1
+   }
   }
  }
 }

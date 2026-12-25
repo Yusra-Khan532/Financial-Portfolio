@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import { MINUS, csvText, nf, dateFormat } from "./format";
+import { FEED_LAST_DAY_TEXT } from "./providerMark";
 
 export type QStatus = "declared" | "awaiting" | "due" | "missing";
 export type QRow = {
@@ -14,7 +15,7 @@ export type QRow = {
   /** Where the figures come from: the stored full report, or the light table (a smaller company, one provider call). Null without figures. */
   source?: "full" | "light" | null; basis?: "consolidated" | "standalone" | null;
   /** For an awaiting row: "provider" = we asked and the data provider has not published the quarter yet; "ours" = our own report is still being updated;
-   *  "ended" (task #923) = the provider's feed ended on 26 Dec 2026, so the figures are not in FinLit's data yet and no hourly check will bring them. */
+   *  "ended" (task #923) = the provider's feed has ended, so the figures are not in FinLit's data yet and no hourly check will bring them. */
   awaitingWhy?: "provider" | "ours" | "ended" | null;
   /** For an awaiting row: "recent" = declared today (the provider is normally still catching up), "late" = declared on an earlier day. */
   awaitingStage?: "recent" | "late" | null;
@@ -384,7 +385,7 @@ export const awaitingText = (date: string, why?: "provider" | "ours" | "ended" |
   why === "ended" ? `Declared on ${dayShort(date)}; ${ENDED_WHY}`
     : why === "provider" ? `Declared on ${dayShort(date)}; the data provider has not published the figures yet` : "Declared, report being updated";
 /** Task #923: why a declared company has no figures once the feed has ended. */
-export const ENDED_WHY = "the figures are not in FinLit's data yet: provider figures are as of 26 Dec 2026";
+export const ENDED_WHY = `the figures are not in FinLit's data yet: the data provider's feed ended on ${FEED_LAST_DAY_TEXT}`;
 const istTime = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : dateFormat({ timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(d) + " IST on " + dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short" }).format(d); };
 /** The sentence under a declared company that has no figures yet. Declared today: the usual lag. Declared on an earlier day: say it is still loading, that we are
  *  retrying, when we last asked and what the provider holds, so a stuck company is visible and not passed off as normal. */

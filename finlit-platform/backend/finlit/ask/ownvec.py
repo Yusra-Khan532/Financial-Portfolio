@@ -8,7 +8,7 @@ scripts/export_embed_model.py): no outside service, no key, no cost per word. Pe
 retrieval test shows ours find the right page as often (docs/finlit-ai/PLAN.md, B1); then the live search switches (B1b).
 
 Measured on 18 Dec 2026 with the image's own model file (one thread): loading it takes the process from 41 to 121 MB; a question (at most 64
-tokens) takes 8 ms; passages of 512 tokens take about 263 ms each, 312 MB at the peak in batches of 4 (587 MB in batches of 8, so 4 it is). The
+tokens) takes 8 ms; passages of 512 tokens take about 263 ms each, 312 MB at the peak in batches of 4 (587 MB in batches of 8; 2 since 24 Dec, BATCH). The
 server had 122 MB free at that hour (task #542), so the vectors are made by a job in the jobs container, in the night shift, under the supervisor's
 memory gate, and a run pauses and then stops (to continue the next night) whenever the host's free memory falls below OWN_EMBED_MIN_FREE_MB.
 
@@ -40,7 +40,20 @@ MODEL_DIR = Path(os.environ.get("EMBED_MODEL_DIR", "/app/models/embed"))
 DIMS = 384
 WINDOW = 512                 # the model's own limit, [CLS] and [SEP] included
 OVERLAP = 64                 # tokens shared by two windows of one text
-BATCH = 4                    # windows a model call: 312 MB at the peak (measured), 8 would be 587 MB
+
+
+def batch_from(env: Any) -> int:
+    """Windows per model call: OWN_EMBED_BATCH, default 2, never below 1. Measured 18 Dec 2026 (one thread, the arena off): 312 MB at the peak in
+    batches of 4, 587 MB in batches of 8, so about 69 MB a window over about 37 MB; 2 is about 175 MB. 24 Dec 2026 (for #899, the coordinator: on
+    the 2 GB host every MB a job really holds is the website's to lose): 2. The same windows, the same vectors (the attention mask makes the batch
+    invisible), about the same time per window on one thread, so a run's box and limit do the same work. MEM measures the first runs."""
+    try:
+        return max(1, int(env.get("OWN_EMBED_BATCH", "2")))
+    except (TypeError, ValueError):
+        return 2
+
+
+BATCH = batch_from(os.environ)
 MAX_WINDOWS = 6              # a passage is at most 3,000 characters (passages.PART_CHARS), about 2 windows; a Learn piece is about 1 (task #760)
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 QUERY_TOKENS = 64
@@ -221,9 +234,20 @@ async def _test_pages(conn: Any) -> List[Tuple[str, int]]:
     return [(str(i["link"]), int(i["page"])) for i in items if i.get("link") and i.get("page") is not None]
 
 
-async def pending_learn(conn: Any, model: str, limit: int) -> List[Dict[str, Any]]:
+# Task #899 (the coordinator, 22 Dec 2026): the free Learn pieces are also made on GitHub's free machines (world/offload/embed_tasks.py). Which
+# pieces the night job reads (learn_mode): "all" as before; "no-free" while the offload covers the free pieces (its results inside their promise
+# and at most one of its runs waiting); "reverse" while the offload is inside its promise but more waits: every piece, from the other end of
+# the order, so the two rarely read the same piece (the write's sha check and the replace keep one set of rows if they do).
+LEARN_MODES = ("all", "no-free", "reverse")
+_LEARN_WHERE = {"all": "", "no-free": "AND p.access <> 'free' ", "reverse": "", "free-only": "AND p.access = 'free' "}
+_LEARN_ORDER = {"all": "p.view = 'full' DESC, p.doc_id, p.piece_id", "no-free": "p.view = 'full' DESC, p.doc_id, p.piece_id",
+                "reverse": "p.view = 'full' ASC, p.doc_id DESC, p.piece_id DESC", "free-only": "p.view = 'full' DESC, p.doc_id, p.piece_id"}
+
+
+async def pending_learn(conn: Any, model: str, limit: int, mode: str = "all") -> List[Dict[str, Any]]:
     """Learn pieces (ai_piece, task #760) without our vector, or whose words changed since (the loader keeps each piece's embed_sha): the Full
-    reports first, the deep reports among them, as FinLit AI reads those for the longest answers. Only the `limit` rows asked are read."""
+    reports first, the deep reports among them, as FinLit AI reads those for the longest answers. Only the `limit` rows asked are read.
+    `mode` (task #899): LEARN_MODES, or "free-only" (what the offload exports: public Learn text only)."""
     from ..learn.chunker import embed_sha, embed_text
     rows = await conn.fetch(
         "SELECT p.piece_id, p.doc_id, p.view, p.section_key, p.heading, p.text, p.table_rows, p.embed_sha, d.title AS doc_title, "
@@ -231,8 +255,8 @@ async def pending_learn(conn: Any, model: str, limit: int) -> List[Dict[str, Any
         "FROM ai_piece p JOIN doc d ON d.doc_id = p.doc_id "
         "LEFT JOIN doc_section s ON s.doc_id = p.doc_id AND s.view = p.view AND s.section_key = p.section_key AND s.is_current "
         "WHERE NOT EXISTS (SELECT 1 FROM own_vectors v WHERE v.src = 'learn' AND v.model = $1 AND v.ref = p.piece_id AND v.win = 0 "
-        "                  AND v.sha = p.embed_sha) "
-        "ORDER BY p.view = 'full' DESC, p.doc_id, p.piece_id LIMIT $2", model, limit)
+        f"                  AND v.sha = p.embed_sha) {_LEARN_WHERE[mode]}"     # nosec B608 - constants chosen by key
+        f"ORDER BY {_LEARN_ORDER[mode]} LIMIT $2", model, limit)
     out = []
     for r in rows:
         context = learn_context(r["doc_title"], r["section_title"] or r["section_key"], r["heading"])
@@ -268,10 +292,15 @@ async def pending_passages(conn: Any, model: str, limit: int) -> List[Dict[str, 
 
 
 async def _store(conn: Any, src: str, ref: str, model: str, vecs: np.ndarray, sha_: Optional[str] = None) -> None:
+    await store_packed(conn, src, ref, model, [pack(v) for v in vecs], sha_)
+
+
+async def store_packed(conn: Any, src: str, ref: str, model: str, embs: Sequence[bytes], sha_: Optional[str] = None) -> None:
+    """A text's windows, already packed (pack()), in place of its earlier rows: the night job's write, and the offload's (task #899)."""
     async with conn.transaction():
         await conn.execute("DELETE FROM own_vectors WHERE src = $1 AND model = $2 AND ref = $3", src, model, ref)
         await conn.executemany("INSERT INTO own_vectors (src, ref, win, model, sha, emb) VALUES ($1, $2, $3, $4, $5, $6)",
-                               [(src, ref, i, model, sha_, pack(v)) for i, v in enumerate(vecs)])
+                               [(src, ref, i, model, sha_, bytes(e)) for i, e in enumerate(embs)])
 
 
 async def prune(conn: Any) -> int:
@@ -281,13 +310,13 @@ async def prune(conn: Any) -> int:
     return sum(int(str(x).split()[-1] or 0) for x in (a, b))
 
 
-async def has_work(store: Any) -> bool:
-    """True when the model is in the image and a Learn piece or a passage waits for our vector. Database only."""
+async def has_work(store: Any, learn_mode: str = "all") -> bool:
+    """True when the model is in the image and a Learn piece (of those `learn_mode` reads) or a passage waits for our vector. Database only."""
     enc = encoder()
     if enc is None:
         return False
     async with store.pool.acquire() as conn:
-        if await pending_learn(conn, enc.version, 1):
+        if await pending_learn(conn, enc.version, 1, learn_mode):
             return True
         return bool(await conn.fetchval(
             "SELECT EXISTS (SELECT 1 FROM doc_passages p WHERE NOT EXISTS (SELECT 1 FROM own_vectors v WHERE v.src = 'passage' "
@@ -295,7 +324,7 @@ async def has_work(store: Any) -> bool:
 
 
 async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free_mb: int = MIN_FREE_MB, enc: Optional[Encoder] = None,
-              free: Any = free_mb, sleep: Any = None) -> Dict[str, Any]:
+              free: Any = free_mb, sleep: Any = None, learn_mode: str = "all") -> Dict[str, Any]:
     """The own-embed job: our vectors for the Learn pieces (at most half the run while passages wait), then the passages (the test's pages first),
     then the rest of the pieces, until the time box or `limit` texts. Before each batch the host's free memory is read; below `min_free_mb` the run waits (3 x 20 s) and then stops as
     partial, to continue the next night: the website comes first. Resumable: each text is stored as soon as it is made."""
@@ -323,7 +352,7 @@ async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free
         # rest of the Learn pieces, use the other half (the run's limit and time box are unchanged)
         for src, cap in (("learn", limit // 2), ("passage", limit), ("learn", limit)):
             while time.monotonic() < deadline and sum((done["learn"], done["passage"])) < limit and (src == "passage" or done["learn"] < cap):
-                todo = (await pending_learn(conn, enc.version, min(50, cap - done["learn"])) if src == "learn"
+                todo = (await pending_learn(conn, enc.version, min(50, cap - done["learn"]), learn_mode) if src == "learn"
                         else await pending_passages(conn, enc.version, min(200, limit - done["learn"] - done["passage"])))
                 if not todo:
                     break
@@ -351,8 +380,9 @@ async def run(store: Any, max_minutes: float = 40.0, limit: int = 4000, min_free
             if reason:
                 break
     secs = time.monotonic() - started
-    left = await has_work(store)
+    left = await has_work(store, learn_mode)
     out: Dict[str, Any] = {"status": "partial" if reason else "ok", "made": done, "removed": removed,
+                           **({"learnMode": learn_mode} if learn_mode != "all" else {}),
                            "seconds": round(secs, 1), "perText": round(secs / max(1, done["learn"] + done["passage"]), 3),
                            "totals": await stats(store, enc.version), "moreToDo": left}
     if reason:

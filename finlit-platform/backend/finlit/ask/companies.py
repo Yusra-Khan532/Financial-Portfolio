@@ -9,6 +9,8 @@ The company list is the website's own search index (the same names and symbols a
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import re
 import time
 from typing import Dict, List, Optional, Tuple, Sequence
@@ -167,6 +169,27 @@ async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
     return names, symbols
 
 
+async def ensure(pool, seconds: float = 2.0) -> bool:
+    """FinLit's company-name index loaded in this process, for a grader that judges a Glossary definition (service.reads_like_advice with a
+    glossary_term; B3's read of #2540: a grading process that never answered, check.run's or a regrade hours later, had no list, so the
+    definition scored as advice). Read from the companies table within `seconds`; only the names are filled (load() still refreshes the rest).
+    True when an index is there. Never raises."""
+    if _cache.get("names"):
+        return True
+    try:
+        async def read():
+            async with pool.acquire() as conn:
+                return await conn.fetch("SELECT symbol, name FROM companies")
+        rows = await asyncio.wait_for(read(), timeout=seconds)
+        names, symbols = index_from([[r["symbol"], r["name"]] for r in rows])
+        if names:
+            _cache.update(names=names, symbols=symbols)
+        return bool(names)
+    except Exception:
+        logging.getLogger("finlit.ask.companies").warning("ask companies: the company list was not read for grading", exc_info=True)
+        return False
+
+
 def codes_from(rows: List[list]) -> Dict[str, Tuple[str, str]]:
     """Task #867 (point 3): every code a member may have saved (the symbol, the BSE code) -> (symbol, name), from the search index's rows
     [symbol, name, bse, ready]. A symbol wins over another company's BSE code. Pure: tested."""
@@ -187,6 +210,36 @@ async def names_of(gw: Gateway, codes: Sequence[str]) -> Dict[str, Tuple[str, st
     return {c: known[str(c).strip().upper()] for c in codes if str(c).strip().upper() in known}
 
 
+# OWN-AI (the owner's member run M9/M10, 25 Dec 2026): a company is named only when the question means it.
+# - A name made only of common words ("indian bank", "central bank of india") after "a", "an", "any", "every", ... is any such bank (M9 Q5:
+#   "how should I read it for an Indian bank versus an IT company?" was answered with the company Indian Bank).
+# - A short or one-word name that goes on as another proper name ("Embassy Office Parks"), or has REIT, InvIT, Fund, Trust or ETF beside it, is
+#   that instrument (M10 Q23: "Embassy Office Parks REIT's payouts" was answered with Embassy Developments).
+_ANY = re.compile(r"\b(?:a|an|any|every|each|another|such|no|one|typical|average)\s+$", re.I)
+_INSTRUMENT = re.compile(r"^(?:\W+\w+){0,3}?\W+(?:reits?|invits?|fund|funds|trust|etfs?)\b", re.I)
+_NAME_GOES_ON = re.compile(r"^[ \t]+(?-i:[A-Z])[a-z]+")
+
+
+def meant(question: str, key: str, short: bool, loose: bool = False) -> bool:
+    """False when every place the name `key` (a name key, as name_key gives it) stands in the question is not the company: a common-word name
+    after a word meaning any one of a kind; a short or one-word name with REIT, InvIT, Fund, Trust or ETF beside it; a loose short name (a
+    company's own first word, "Embassy") that goes on as another proper name. A whole name stays ("Titan Company"). Pure: tested."""
+    words = key.split()
+    pat = re.compile(r"\b" + r"\W+".join(re.escape(w) for w in words) + r"(?:'s|s)?\b", re.I)
+    spots = list(pat.finditer(question or ""))
+    if not spots:
+        return True                                      # matched on the normalised form only: as before
+    generic = all(w in COMMON for w in words)
+    for m in spots:
+        before, after = question[:m.start()], question[m.end():]
+        if generic and _ANY.search(before):
+            continue
+        if (short and _INSTRUMENT.match(after)) or (loose and _NAME_GOES_ON.match(after)):
+            continue
+        return True
+    return False
+
+
 def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit: int = 2) -> List[str]:
     q = norm(question)
     words = q.split()
@@ -204,6 +257,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             hit = False
         elif hit and (loose or one) and key in ORDINARY and not written_as_name(question, key) and not written_with_ending(question, key):
             hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
+        if hit and not meant(question, key, loose or one, loose):
+            hit = False                                  # M9 Q5 "an Indian bank", M10 Q23 "Embassy Office Parks REIT": not the company
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)

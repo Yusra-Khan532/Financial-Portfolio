@@ -1,0 +1,151 @@
+{
+ "doc_id": "B60",
+ "path": "/learn/economy/private-fund-fees-hurdle-and-carried-interest",
+ "title": "Private fund fees: \"2 and 20\", the hurdle rate and carried interest",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "How a private fund's management fee, hurdle rate and carried interest work together, and the rules SEBI sets on showing and changing them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI master circular for AIFs</b>, updated 5 Nov 2026</span><span>Next release <b>When SEBI amends it</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Alternative Investment Fund": "A privately pooled fund registered with SEBI, such as a private equity, venture capital or hedge fund.",
+  "Management fee": "A yearly fee to the fund's manager, usually a percentage of the money committed or invested.",
+  "Carried interest": "The manager's share of the fund's profit, paid once investors have their money back and the hurdle.",
+  "Hurdle rate": "The yearly return investors receive first, before the manager's carried interest.",
+  "Distribution waterfall": "The order in which money from investments is paid out: capital first, then the hurdle, then the profit split.",
+  "Private placement memorandum": "The offer document of an AIF, setting out its strategy, fees and terms."
+ },
+ "questions": [
+  "What are the \"2 and 20\" fees, hurdle rate and carried interest?",
+  "What is a catch-up in carried interest?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are the \"2 and 20\" fees, hurdle rate and carried interest?",
+   "a": "A 2% yearly management fee and a 20% share of profit as carried interest, paid after investors get the hurdle return first.",
+   "src": "From Private fund fees › How the fees work · SEBI"
+  },
+  {
+   "q": "What is a catch-up in carried interest?",
+   "a": "The manager takes the profit just above the hurdle until it has its full share; in FinLit's example, ₹20.00 lakh against ₹10.61 lakh.",
+   "src": "From Private fund fees › A worked example · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A private fund's \"2 and 20\" is a 2% yearly management fee and a 20% carried interest, paid after investors receive a hurdle return.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Management fee</small><b>2% a year</b><span>In \"2 and 20\"</span></div><div class=\"kd-tile\"><small>Carried interest</small><b>20% of profit</b><span>In \"2 and 20\"</span></div><div class=\"kd-tile\"><small>Hurdle rate</small><b>Each fund's own</b><span>Set in its PPM</span></div><div class=\"kd-tile\"><small>Fee example in PPM</small><b>Required</b><span>Para 2.2.1 · SEBI</span></div><div class=\"kd-tile\"><small>Fee rise</small><b>Exit option</b><span>Para 13.1 · SEBI</span></div><div class=\"kd-tile\"><small>Direct plan</small><b>No distribution fee</b><span>Para 16.1 · SEBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "How the fees work",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Money from a fund's investments is paid out in a set order, its <span class=\"kd-term\">Distribution waterfall</span><button type=\"button\" class=\"kd-i\" data-g=\"Distribution waterfall\" aria-label=\"What is Distribution waterfall?\">i</button>: capital, then the hurdle, then the profit split.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>Who receives it</th></tr></thead><tbody><tr><td>1. The capital put in</td><td>Investors</td></tr><tr><td>2. The <span class=\"kd-term\">Hurdle rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Hurdle rate\" aria-label=\"What is Hurdle rate?\">i</button> on that capital</td><td>Investors</td></tr><tr><td>3. A catch-up, if the terms have one</td><td>The manager, until it has its share of all the profit</td></tr><tr><td>4. The rest of the profit</td><td>Split: the manager's share is its <span class=\"kd-term\">Carried interest</span><button type=\"button\" class=\"kd-i\" data-g=\"Carried interest\" aria-label=\"What is Carried interest?\">i</button>, 20% in \"2 and 20\"</td></tr></tbody></table></div><p>The <span class=\"kd-term\">Management fee</span><button type=\"button\" class=\"kd-i\" data-g=\"Management fee\" aria-label=\"What is Management fee?\">i</button> is paid every year whatever the returns. No rule sets these levels: each <span class=\"kd-term\">Alternative Investment Fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Alternative Investment Fund\" aria-label=\"What is Alternative Investment Fund?\">i</button> sets its own in its <span class=\"kd-term\">Private placement memorandum</span><button type=\"button\" class=\"kd-i\" data-g=\"Private placement memorandum\" aria-label=\"What is Private placement memorandum?\">i</button>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 90
+  },
+  {
+   "no": 3,
+   "key": "example",
+   "title": "A worked example",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "₹1 crore that becomes ₹2 crore in five years, with an 8% hurdle and 20% carried interest, pays the manager ₹10.61 lakh or, with a catch-up, ₹20.00 lakh.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>FinLit's illustration</th><th>No catch-up</th><th>Full catch-up</th></tr></thead><tbody><tr><td>Invested, then sold after five years</td><td>₹1,00,00,000 → ₹2,00,00,000</td><td>₹1,00,00,000 → ₹2,00,00,000</td></tr><tr><td>Hurdle: 8% a year, compounded</td><td>₹46,93,281</td><td>₹46,93,281</td></tr><tr><td>Carried interest (20%)</td><td>₹10,61,344</td><td>₹20,00,000</td></tr><tr><td>Investors receive</td><td>₹1,89,38,656</td><td>₹1,80,00,000</td></tr><tr><td>Management fee, 2% a year for five years</td><td>₹10,00,000</td><td>₹10,00,000</td></tr><tr><td>Investors' profit after both</td><td>₹79,38,656</td><td>₹70,00,000</td></tr></tbody></table></div><p>An illustration on round figures, not any fund's terms. Without a catch-up, carried interest is 20% of the profit above the hurdle; with a full catch-up, it is 20% of all the profit. The fee is shown on its own; a fund's PPM says how its fee is charged.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 99
+  },
+  {
+   "no": 4,
+   "key": "sebi",
+   "title": "What SEBI requires",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "SEBI's master circular for AIFs sets how fees are shown and changed: a tabular fee example in the PPM, an exit option before a fee rise, and a direct plan.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule (SEBI Master Circular for Alternative Investment Funds, issued 3 Jun 2026, last updated 5 Nov 2026)</th><th>Para</th></tr></thead><tbody><tr><td>The PPM gives a detailed tabular example of how fees and charges apply to the investor, including the distribution waterfall</td><td>2.2.1</td></tr><tr><td>A change in fee structure or hurdle rate that may raise fees is a material change: existing unit holders get an exit option and at least a month to dissent</td><td>13.1</td></tr><tr><td>Each scheme offers a Direct Plan, which carries no distribution or placement fee</td><td>16.1.1</td></tr><tr><td>Category III AIFs pay distribution fees only as a trail, out of the management fee</td><td>16.2.2</td></tr><tr><td>Carried interest is an allowed exception to investors' pro-rata share of distributions</td><td>19.1.3</td></tr><tr><td>No management fee during a scheme's Dissolution Period</td><td>23.1.10</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793875212889.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>, SEBI Master Circular for Alternative Investment Funds, issued 3 Jun 2026, last updated 5 Nov 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 141
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read the fees",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a fund's fees from its PPM's tabular example, checking the base of the fee, the hurdle and whether there is a catch-up.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Fee on committed or invested money</td><td>The base the 2% is charged on</td></tr><tr><td>The hurdle and how it compounds</td><td>What investors get before carried interest</td></tr><tr><td>Catch-up</td><td>How fast the manager reaches its share</td></tr><tr><td>Direct plan</td><td>Whether a distribution fee applies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about private fund fees, the hurdle rate and carried interest.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are the \"2 and 20\" fees, hurdle rate and carried interest?</summary><div><p>\"2 and 20\" names a pair of private fund fees: a management fee of 2% a year of the money committed, and carried interest, a 20% share of the profit, paid to the manager. The hurdle rate is the yearly return investors get first, before any carried interest is paid; each fund sets its own fees and hurdle. In India these funds are Alternative Investment Funds; SEBI requires each to show in its placement memorandum a tabular example of how its fees apply, including the distribution waterfall (SEBI Master Circular for Alternative Investment Funds, issued 3 Jun 2026, last updated 5 Nov 2026, para 2.2.1). SEBI's circular sets how fees are shown and changed, not their level.</p></div></details><details class=\"kd-dd\"><summary>What is a catch-up in carried interest?</summary><div><p>A catch-up lets the manager take most or all of the profit just above the hurdle until its share reaches the agreed carried interest of all the profit. In FinLit's worked example, ₹1 crore that becomes ₹2 crore in five years with an 8% hurdle pays ₹10.61 lakh of 20% carried interest without a catch-up and ₹20.00 lakh with a full one.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 198
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The rules are SEBI's, from its master circular for AIFs; the worked example is FinLit's arithmetic.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793875212889.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: Master Circular for Alternative Investment Funds (HO/19/34/11(6)2025-AFD-POD1/I/12928/2026), issued 3 Jun 2026, last updated 5 Nov 2026, read 23 Dec 2026</li><li>FinLit: the worked example, arithmetic on round figures, Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 32
+  }
+ ]
+}

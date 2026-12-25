@@ -21,10 +21,19 @@ SHIP = ["manifest.json", "background.js", "content.js", "site.js", "popup.html",
 
 
 SITE_ZIP = HERE.parent / "frontend" / "public" / "extension" / "finlit-extension.zip"
+DESCRIPTION_MAX = 132   # the Chrome Web Store refuses a package whose manifest description is longer
+
+
+def check_manifest() -> None:
+    """Stop before anything is packed that the Chrome Web Store would refuse (23 Dec 2026: a description of 178 characters)."""
+    n = len(json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))["description"])
+    if not 0 < n <= DESCRIPTION_MAX:
+        sys.exit(f"extension/manifest.json: the description has {n} characters; the Chrome Web Store takes 1 to {DESCRIPTION_MAX}")
 
 
 def pack(dest: Path) -> None:
     """Every shipped file, in a fixed order with a fixed date, so the same sources always give the same zip."""
+    check_manifest()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as f:
         for rel in SHIP:

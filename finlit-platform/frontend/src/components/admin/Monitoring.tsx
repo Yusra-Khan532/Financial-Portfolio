@@ -8,6 +8,7 @@ import { recordLine, stateTone, stateWord, when } from "../../lib/monitorText";
 import { ExtMark } from "../../lib/icons";
 import { afterDot } from "../../lib/dots";
 import { CrawlerVisits } from "./CrawlerVisits";
+import { GuardCounts } from "./GuardCounts";
 import { ErrorsToday } from "./ErrorsToday";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : "The monitoring summary could not be loaded.");
@@ -44,6 +45,7 @@ export function Monitoring() {
       </section>
       <ErrorsToday />{/* task #672: server 5xx and browser errors by fingerprint, also mailed daily */}
       <CrawlerVisits />
+      <GuardCounts />{/* task #720: readers turned away by the company limit */}
       <section className="card acct-c">
         <h2>Outside check (GitHub, every 5 minutes)</h2>
         {m.outside ? <p className="muted">Last: <b>{m.outside.ok ? "the site answered" : "the site did NOT answer"}</b>{m.outside.status != null ? ` (HTTP ${m.outside.status}` : " ("}{m.outside.ms != null ? `, ${m.outside.ms} ms)` : ")"}{m.outside.version ? ` · Version ${m.outside.version}` : ""} · {when(m.outside.at)}. {m.outsideRecent.filter((x) => !x.ok).length} failed of the last {m.outsideRecent.length}.</p>

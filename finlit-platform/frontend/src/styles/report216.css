@@ -157,6 +157,9 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
 .hx-d .hx-cls .s4 { background: color-mix(in srgb, var(--gold) 22%, var(--s1)); border-color: color-mix(in srgb, var(--gold) 60%, var(--border)); }
 .hx-d .hx-cls .hc-a { font-style: normal; font-weight: 700; color: var(--gold-deep, var(--gold)); font-size: var(--fs-16, 16px); }
 .hx-d .hx-cls .hc-why { flex-basis: 100%; font: 400 var(--fs-12, 12px)/1.4 var(--sans); color: var(--muted); }
+/* task #915: a row's room while its answer is read: the same boxes, unseen (their words are in data-room, so no reader or search engine takes them for text) */
+.hx-d .hx-room, .hx-d .hx-room * { visibility: hidden; }
+.hx-d .hx-room [data-room]::before { content: attr(data-room); }
 /* row 4: trading details */
 .hx-d .tfacts { margin: 10px 0 0; }
 .hx-d .hxd-more { margin-top: 10px; }
@@ -169,6 +172,7 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
   .hx-d .hxd-px, .hx-d .hxd-top .hx-acts { grid-column: 1 / -1; }
   .hx-d .hxd-strip { grid-template-columns: 1fr 1fr; grid-template-areas: "rate rate" "peer peer" "cap list"; }
   .hx-d .hxd-strip .hxpeer { grid-column: 1 / -1; }
+  .hx-d .hxd-strip .ld-wait { min-height: 60px; }   /* task #915: the chip's line and the two 12-month figures under it */
   .hx-d .hxd-strip > .hx-cap { border-right: 1px solid var(--border); }
   .hx-d .hxd-strip > div { border-right: 0; border-bottom: 1px solid var(--border); }
   .hx-d .hxd-strip > div:last-child { border-bottom: 0; }

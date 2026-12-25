@@ -99,6 +99,13 @@ async def model_call(app):
     st = app.state.settings
     if not getattr(st, "anthropic_api_key", None):
         return None
+    # 23 Dec 2026 (memory headroom, task #912): the switch first. With outside AI off (the default since 22 Dec, migration 334) or this feature in
+    # local mode, the call would only be refused at the network (ai_modes), and the summary keeps the rules' sentences either way (writer.reword
+    # returns the same result for no call and for a refused one). Building the client loaded the Anthropic SDK and FinLit AI's modules into the
+    # website for nothing (about 49 MB, named by webmem heavyBy: GET /api/me/portfolio-summary, 23 Dec 03:35 UTC).
+    from .. import ai_modes
+    if not ai_modes.outside("swot_wording"):
+        return None
     from ..ask.api import client_for
     from ..ask.engine import claude_model
     from ..ask.engine import setting as engine_setting

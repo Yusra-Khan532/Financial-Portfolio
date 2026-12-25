@@ -3,7 +3,7 @@
  "industry": "Financial Services",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-22T16:59:32+00:00",
+ "fetched_at": "2026-12-23T06:34:36+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
@@ -45,7 +45,7 @@
   "name": "Financial Services",
   "from": "Jun 2026",
   "to": "Sep 2026",
-  "readAt": "2026-12-22",
+  "readAt": "2026-12-23",
   "companies": [
    {
     "symbol": "21STCENMGM",
@@ -251,28 +251,24 @@
     "name": "India Lease Devl Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.66,
+      "to": 71.66,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.34,
+      "to": 28.34,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -352,28 +348,24 @@
     "name": "Rama Petrochemicals Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 68.28,
+      "to": 68.28,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.11,
+      "to": 0.11,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 31.6,
+      "to": 31.6,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -777,34 +769,30 @@
     "name": "Tilak Ventures Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 61.98,
+      "to": 61.98,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 38.02,
+      "to": 38.02,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -879,28 +867,24 @@
     "name": "Satyam Silk Mills Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 72.36,
+      "to": 72.36,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 27.64,
+      "to": 27.64,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -945,28 +929,24 @@
     "name": "Longspur International Ventures Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 23.39,
+      "to": 16.74,
+      "change": -6.65
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 76.61,
+      "to": 83.26,
+      "change": 6.65
      },
      "pledge": {
       "from": 0.0,
@@ -1175,28 +1155,24 @@
     "name": "Terraform Magnum Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 35.81,
+      "to": 35.81,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 64.19,
+      "to": 64.19,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -1563,28 +1539,24 @@
     "name": "Voltaire Leasing & Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 2.91,
+      "to": 2.91,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 97.09,
+      "to": 97.09,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -1784,28 +1756,24 @@
     "name": "Yamini Investments Company Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 1.78,
+      "to": 1.78,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.04,
+      "to": 0.04,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 98.19,
+      "to": 98.19,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -2053,28 +2021,24 @@
     "name": "Sagar Systech Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 70.78,
+      "to": 70.78,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 29.22,
+      "to": 29.22,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -2279,28 +2243,24 @@
     "name": "Gujarat Credit Corporation Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 33.43,
+      "to": 33.43,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 66.57,
+      "to": 66.57,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -2602,28 +2562,24 @@
     "name": "Morarka Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 66.78,
+      "to": 66.78,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 33.22,
+      "to": 33.22,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
@@ -2739,28 +2695,24 @@
     "name": "Isl Consulting Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 60.06,
+      "to": 60.06,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 39.94,
+      "to": 39.94,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -2898,28 +2850,24 @@
     "name": "Mathew Easow Research Securities Limited",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 31.28,
+      "to": 31.28,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.61,
+      "to": 0.61,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 68.11,
+      "to": 68.11,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -3193,28 +3141,24 @@
     "name": "Mehta Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 73.63,
+      "to": 73.63,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 26.37,
+      "to": 26.37,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -3523,25 +3467,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2020)"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2020)"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2020)"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2020)"
      },
      "pledge": {
       "from": null,
@@ -4267,28 +4211,24 @@
     "name": "Morgan Ventures Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.8,
+      "to": 74.8,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.2,
+      "to": 25.2,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -4560,34 +4500,30 @@
     "name": "Titan Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 73.95,
+      "to": 73.95,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 26.05,
+      "to": 26.05,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -4666,28 +4602,24 @@
     "name": "Kreon Finnancial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 60.53,
+      "to": 60.53,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 39.47,
+      "to": 39.47,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -4701,28 +4633,24 @@
     "name": "Moongipa Capital Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 37.39,
+      "to": 40.11,
+      "change": 2.72
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 62.61,
+      "to": 59.89,
+      "change": -2.72
      },
      "pledge": {
       "from": 0.0,
@@ -4802,28 +4730,24 @@
     "name": "Fundviser Capital (India) Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 64.24,
+      "to": 64.24,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 9.69,
+      "to": 9.69,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.32,
+      "to": 0.32,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.76,
+      "to": 25.76,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -5249,28 +5173,24 @@
     "name": "Goyal Associates Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 4.72,
+      "to": 4.72,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 95.26,
+      "to": 95.26,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -5350,28 +5270,24 @@
     "name": "Challani Capital Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.99,
+      "to": 74.99,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.01,
+      "to": 25.01,
+      "change": 0.0
      },
      "pledge": {
       "from": 53.36,
@@ -5623,28 +5539,24 @@
     "name": "Ramsons Projects Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 53.94,
+      "to": 53.94,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 46.06,
+      "to": 46.06,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -5813,28 +5725,24 @@
     "name": "Libord Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.97,
+      "to": 74.97,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.75,
+      "to": 0.75,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 24.29,
+      "to": 24.29,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -5910,28 +5818,24 @@
     "name": "United Credit Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 57.31,
+      "to": 57.31,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 42.16,
+      "to": 42.16,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -6038,34 +5942,30 @@
     "name": "Glance Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.34,
+      "to": 74.34,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.66,
+      "to": 25.66,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -6269,28 +6169,24 @@
     "name": "Kinetic Trust Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.43,
+      "to": 71.43,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.57,
+      "to": 28.57,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -6401,28 +6297,24 @@
     "name": "Integra Capital Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 50.01,
+      "to": 50.01,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 49.99,
+      "to": 49.99,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -6696,28 +6588,24 @@
     "name": "Systematix Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 10.41,
+      "to": 10.41,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 89.59,
+      "to": 89.59,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -6766,28 +6654,24 @@
     "name": "Lyons Corporate Market Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 52.11,
+      "to": 52.11,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 47.89,
+      "to": 47.89,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -6867,28 +6751,24 @@
     "name": "Softrak Venture Investments Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -7057,28 +6937,24 @@
     "name": "Bampsl Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 10.83,
+      "to": 10.83,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 89.17,
+      "to": 89.17,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -7349,28 +7225,24 @@
     "name": "Munoth Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.14,
+      "to": 71.14,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 4.38,
+      "to": 4.38,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 24.47,
+      "to": 24.47,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -7578,28 +7450,24 @@
     "name": "Shree Metalloys Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 72.0,
+      "to": 72.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.0,
+      "to": 28.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -7873,28 +7741,24 @@
     "name": "Smc Credits Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 22.99,
+      "to": 22.99,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 77.01,
+      "to": 77.01,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -8075,28 +7939,24 @@
     "name": "Kjmc Corporate Advisors (India) Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 70.03,
+      "to": 70.03,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 1.67,
+      "to": 1.67,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.31,
+      "to": 28.31,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -8310,28 +8170,24 @@
     "name": "Futuristic Solutions Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 68.49,
+      "to": 68.49,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 31.51,
+      "to": 31.51,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -8575,28 +8431,24 @@
     "name": "Kifs Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.41,
+      "to": 74.41,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.37,
+      "to": 0.37,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.22,
+      "to": 25.22,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -8641,28 +8493,24 @@
     "name": "Money Masters Leasing & Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 34.65,
+      "to": 34.66,
+      "change": 0.01
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 65.35,
+      "to": 65.34,
+      "change": -0.01
      },
      "pledge": {
       "from": 77.28,
@@ -8995,31 +8843,31 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2018 to Sep 2026)"
      }
     }
    },
@@ -9028,28 +8876,24 @@
     "name": "West Leisure Resorts Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.08,
+      "to": 71.08,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.92,
+      "to": 28.92,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -9302,28 +9146,24 @@
     "name": "Tti Enterprise Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 18.57,
+      "to": 18.57,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 81.43,
+      "to": 81.43,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -9497,28 +9337,24 @@
     "name": "Sangam Finserv Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 63.08,
+      "to": 63.08,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 36.92,
+      "to": 36.92,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10155,28 +9991,24 @@
     "name": "Abhinav Leasing & Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 3.66,
+      "to": 3.66,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 96.34,
+      "to": 96.34,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10190,28 +10022,24 @@
     "name": "Shree Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10394,28 +10222,24 @@
     "name": "Sujala Trading & Holdings Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 15.57,
+      "to": 15.57,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 84.43,
+      "to": 84.43,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10491,28 +10315,24 @@
     "name": "Virat Leasing Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10655,28 +10475,24 @@
     "name": "Saumya Consultants Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 54.88,
+      "to": 54.88,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 45.12,
+      "to": 45.12,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10690,28 +10506,24 @@
     "name": "Surya India Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 67.45,
+      "to": 67.45,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 32.55,
+      "to": 32.55,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -10863,28 +10675,24 @@
     "name": "Acme Resources Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 73.43,
+      "to": 73.42,
+      "change": -0.01
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 26.57,
+      "to": 26.57,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
@@ -11058,28 +10866,24 @@
     "name": "Tirupati Fin-lease Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 59.77,
+      "to": 59.77,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 40.23,
+      "to": 40.23,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -11093,34 +10897,30 @@
     "name": "Garbi Finvest Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 59.28,
+      "to": 59.28,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 40.72,
+      "to": 40.72,
+      "change": 0.0
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -11187,7 +10987,7 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -11357,28 +11157,24 @@
     "name": "Shivansh Finserv Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 1.03,
+      "to": 0.0,
+      "change": -1.03
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 98.97,
+      "to": 100.0,
+      "change": 1.03
      },
      "pledge": {
       "from": 0.0,
@@ -11622,28 +11418,24 @@
     "name": "Shivkamal Impex Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -11657,28 +11449,24 @@
     "name": "Interactive Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 100.0,
+      "to": 100.0,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -11754,28 +11542,24 @@
     "name": "Mudra Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 53.74,
+      "to": 53.74,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 46.26,
+      "to": 46.26,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -11918,34 +11702,30 @@
     "name": "Sidh Automobiles Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 24.76,
+      "to": 0.0,
+      "change": -24.76
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 75.24,
+      "to": 100.0,
+      "change": 24.76
      },
      "pledge": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
      }
     }
    },
@@ -12020,28 +11800,24 @@
     "name": "Supra Pacific Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 32.17,
+      "to": 32.17,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 67.83,
+      "to": 67.83,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -12156,28 +11932,24 @@
     "name": "Marg Techno Projects Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 29.28,
+      "to": 29.28,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 9.22,
+      "to": 9.67,
+      "change": 0.45
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 6.4,
+      "to": 6.4,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 55.1,
+      "to": 54.65,
+      "change": -0.45
      },
      "pledge": {
       "from": 0.0,
@@ -12756,28 +12528,24 @@
     "name": "Rita Finance & Leasing Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 28.89,
+      "to": 19.18,
+      "change": -9.71
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.1,
+      "to": 80.81,
+      "change": 9.71
      },
      "pledge": {
       "from": 77.32,
@@ -12991,25 +12759,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "pledge": {
       "from": null,
@@ -13024,28 +12792,24 @@
     "name": "Nisus Finance Services Co Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 73.98,
+      "to": 73.98,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.14,
+      "to": 0.13,
+      "change": -0.01
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 2.55,
+      "to": 2.55,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 23.33,
+      "to": 23.35,
+      "change": 0.02
      },
      "pledge": {
       "from": 32.03,
@@ -13162,28 +12926,24 @@
     "name": "Seksaria Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 62.98,
+      "to": 67.69,
+      "change": 4.71
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 37.02,
+      "to": 32.31,
+      "change": -4.71
      },
      "pledge": {
       "from": null,
@@ -13292,28 +13052,24 @@
     "name": "Aavas Financiers Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 48.88,
+      "to": 48.88,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 16.27,
+      "to": 15.2,
+      "change": -1.07
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 22.15,
+      "to": 22.4,
+      "change": 0.25
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 12.69,
+      "to": 13.53,
+      "change": 0.84
      },
      "pledge": {
       "from": 0.0,
@@ -13452,28 +13208,24 @@
     "name": "Abans Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 71.11,
+      "to": 70.58,
+      "change": -0.53
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 20.71,
+      "to": 20.91,
+      "change": 0.2
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 8.18,
+      "to": 8.5,
+      "change": 0.32
      },
      "pledge": {
       "from": 0.0,
@@ -14772,28 +14524,24 @@
     "name": "BEML Land Assets Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 54.03,
+      "to": 54.03,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 8.21,
+      "to": 8.19,
+      "change": -0.02
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 37.76,
+      "to": 37.78,
+      "change": 0.02
      },
      "pledge": {
       "from": 0.0,
@@ -15475,28 +15223,24 @@
     "name": "CP Capital Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 63.8,
+      "to": 63.8,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.05,
+      "to": 0.25,
+      "change": 0.2
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.18,
+      "to": 0.0,
+      "change": -0.18
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 35.96,
+      "to": 35.94,
+      "change": -0.02
      },
      "pledge": {
       "from": 0.0,
@@ -16326,28 +16070,24 @@
     "name": "Fedbank Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 60.67,
+      "to": 60.64,
+      "change": -0.03
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 9.31,
+      "to": 9.69,
+      "change": 0.38
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 10.89,
+      "to": 11.88,
+      "change": 0.99
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 19.13,
+      "to": 17.79,
+      "change": -1.34
      },
      "pledge": {
       "from": 0.0,
@@ -16400,25 +16140,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "pledge": {
       "from": null,
@@ -17500,28 +17240,24 @@
     "name": "ICRA Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 51.86,
+      "to": 51.86,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 6.9,
+      "to": 8.0,
+      "change": 1.1
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 24.27,
+      "to": 20.12,
+      "change": -4.15
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 16.69,
+      "to": 19.78,
+      "change": 3.09
      },
      "pledge": {
       "from": 0.0,
@@ -19252,28 +18988,24 @@
     "name": "MAS Financial Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 66.65,
+      "to": 66.66,
+      "change": 0.01
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 3.68,
+      "to": 2.67,
+      "change": -1.01
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 19.69,
+      "to": 19.99,
+      "change": 0.3
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 9.97,
+      "to": 10.68,
+      "change": 0.71
      },
      "pledge": {
       "from": 0.0,
@@ -19357,28 +19089,24 @@
     "name": "Max India Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 49.77,
+      "to": 48.22,
+      "change": -1.55
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 7.06,
+      "to": 6.89,
+      "change": -0.17
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 1.66,
+      "to": 4.94,
+      "change": 3.28
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 41.51,
+      "to": 39.95,
+      "change": -1.56
      },
      "pledge": {
       "from": 0.0,
@@ -19428,28 +19156,24 @@
     "name": "Medi Assist Healthcare Services Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 4.61,
+      "to": 4.61,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.42,
+      "to": 24.55,
+      "change": -0.87
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 47.24,
+      "to": 46.08,
+      "change": -1.16
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 22.74,
+      "to": 24.77,
+      "change": 2.03
      },
      "pledge": {
       "from": 0.0,
@@ -19905,25 +19629,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Jun 2026 filing in FinLit's data"
      },
      "pledge": {
       "from": null,
@@ -20677,28 +20401,24 @@
     "name": "Pilani Investment & Industries Corporation Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 58.68,
+      "to": 58.68,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.42,
+      "to": 0.41,
+      "change": -0.01
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 1.41,
+      "to": 1.42,
+      "change": 0.01
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 39.49,
+      "to": 39.5,
+      "change": 0.01
      },
      "pledge": {
       "from": 0.0,
@@ -21301,25 +21021,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Mar 2025)"
      },
      "pledge": {
       "from": null,
@@ -21372,25 +21092,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "pledge": {
       "from": null,
@@ -22115,28 +21835,24 @@
     "name": "Steel City Securities Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 74.7,
+      "to": 74.7,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.17,
+      "to": 0.17,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 25.13,
+      "to": 25.13,
+      "change": 0.0
      },
      "pledge": {
       "from": 0.0,
@@ -22219,25 +21935,25 @@
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "fii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "dii": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "public": {
       "from": null,
       "to": null,
       "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
      },
      "pledge": {
       "from": null,
@@ -22645,28 +22361,24 @@
     "name": "Transwarranty Finance Ltd",
     "holders": {
      "promoter": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 53.99,
+      "to": 53.99,
+      "change": 0.0
      },
      "fii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "dii": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
      },
      "public": {
-      "from": null,
-      "to": null,
-      "change": null,
-      "why": "no shareholding filing in FinLit's data yet"
+      "from": 46.01,
+      "to": 46.01,
+      "change": 0.0
      },
      "pledge": {
       "from": 47.16,
@@ -23591,39 +23303,39 @@
   "summary": {
    "promoter": {
     "label": "Promoters",
-    "companies": 402,
-    "rose": 40,
-    "fell": 61,
-    "held": 301,
+    "companies": 474,
+    "rose": 44,
+    "fell": 69,
+    "held": 361,
     "medianChange": 0.0,
-    "noData": 313
+    "noData": 241
    },
    "fii": {
     "label": "Foreign institutions (FII/FPI)",
-    "companies": 402,
-    "rose": 84,
-    "fell": 87,
-    "held": 231,
+    "companies": 474,
+    "rose": 89,
+    "fell": 93,
+    "held": 292,
     "medianChange": 0.0,
-    "noData": 313
+    "noData": 241
    },
    "dii": {
     "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
-    "companies": 402,
-    "rose": 86,
-    "fell": 70,
-    "held": 246,
+    "companies": 474,
+    "rose": 91,
+    "fell": 74,
+    "held": 309,
     "medianChange": 0.0,
-    "noData": 313
+    "noData": 241
    },
    "public": {
     "label": "Retail & others",
-    "companies": 402,
-    "rose": 101,
-    "fell": 122,
-    "held": 179,
+    "companies": 474,
+    "rose": 113,
+    "fell": 129,
+    "held": 232,
     "medianChange": 0.0,
-    "noData": 313
+    "noData": 241
    },
    "pledge": {
     "label": "Promoter shares pledged (% of promoter shares)",
@@ -23702,28 +23414,28 @@
    "from": "Jun 2026",
    "to": "Sep 2026",
    "promoter": {
-    "from": 38.09,
-    "to": 37.77,
+    "from": 38.13,
+    "to": 37.81,
     "change": -0.32,
-    "companies": 400
+    "companies": 468
    },
    "fii": {
-    "from": 22.58,
-    "to": 22.26,
+    "from": 22.55,
+    "to": 22.23,
     "change": -0.32,
-    "companies": 400
+    "companies": 468
    },
    "dii": {
-    "from": 23.98,
-    "to": 24.67,
+    "from": 23.95,
+    "to": 24.64,
     "change": 0.69,
-    "companies": 400
+    "companies": 468
    },
    "public": {
-    "from": 15.24,
-    "to": 15.19,
+    "from": 15.26,
+    "to": 15.21,
     "change": -0.05,
-    "companies": 400
+    "companies": 468
    }
   }
  },
@@ -23791,6 +23503,90 @@
   "scope": "NSDL reports FPI investment by sector only: these are the figures of the Financial Services sector; never quote them as Financial Services's own.",
   "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
  },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
  "results_not_stored": [
   {
    "symbol": "500143",
@@ -23813,11 +23609,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "503663",
-   "name": "Tilak Ventures Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "511066",
    "name": "Sakthi Finance Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -23835,16 +23626,6 @@
   {
    "symbol": "526071",
    "name": "Stellant Securities (India) Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "530139",
-   "name": "Kreon Finnancial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "530197",
-   "name": "Fundviser Capital (India) Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -23873,18 +23654,8 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "535566",
-   "name": "Kifs Financial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "535916",
    "name": "Alacrity Securities Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "538714",
-   "name": "Sangam Finserv Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -23908,11 +23679,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "540168",
-   "name": "Supra Pacific Financial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "540199",
    "name": "Corporate Merchant Bankers Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -23930,21 +23696,6 @@
   {
    "symbol": "544340",
    "name": "Rikhav Securities Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "544907",
-   "name": "Seksaria Finance Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "AAVAS",
-   "name": "Aavas Financiers Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "AFSL",
-   "name": "Abans Financial Services Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -23983,11 +23734,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "BLAL",
-   "name": "BEML Land Assets Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "CAPITALSFB",
    "name": "Capital Small Finance Bank Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -23995,11 +23741,6 @@
   {
    "symbol": "CARERATING",
    "name": "Care Ratings Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "CPCAP",
-   "name": "CP Capital Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -24033,16 +23774,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "FEDFINA",
-   "name": "Fedbank Financial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "FINBUD",
-   "name": "Finbud Financial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "GAJA",
    "name": "Gaja Alternative Asset Management Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -24065,11 +23796,6 @@
   {
    "symbol": "HOMEFIRST",
    "name": "Home First Finance Company India Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "ICRA",
-   "name": "ICRA Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -24103,23 +23829,8 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "MASFIN",
-   "name": "MAS Financial Services Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "MASTERTR",
    "name": "Master Trust Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "MAXIND",
-   "name": "Max India Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "MEDIASSIST",
-   "name": "Medi Assist Healthcare Services Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -24198,11 +23909,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "PILANIINVS",
-   "name": "Pilani Investment & Industries Corporation Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "PNBGILTS",
    "name": "PNB Gilts Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -24228,11 +23934,6 @@
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
-   "symbol": "RSDFIN",
-   "name": "RSD Finance Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
    "symbol": "SGFIN",
    "name": "SG Finserve Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
@@ -24255,11 +23956,6 @@
   {
    "symbol": "STARTECK",
    "name": "Starteck Finance Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
-  },
-  {
-   "symbol": "STEELCITY",
-   "name": "Steel City Securities Ltd",
    "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
   },
   {
@@ -25053,11 +24749,11 @@
   "median_return_1y": -9.0,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 18.0,
-  "with_pe_ttm": 207,
-  "rose_1y": 116,
+  "median_pe_ttm": 16.6,
+  "with_pe_ttm": 223,
+  "rose_1y": 117,
   "fell_1y": 188,
-  "with_return_1y": 304,
+  "with_return_1y": 305,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 303,
   "standalone_basis": [
@@ -25086,10 +24782,12 @@
    "UJJIVANSFB",
    "CANFINHOME",
    "SBFC",
+   "AAVAS",
    "TFCILTD",
    "DCBBANK",
    "EQUITASBNK",
    "CSBBANK",
+   "FEDFINA",
    "FUSION",
    "UTKARSHBNK",
    "SCILAL",
@@ -25101,6 +24799,7 @@
    "FINOPB",
    "FINKURVE",
    "WELINV",
+   "BLAL",
    "MANBA",
    "BIRLAMONEY",
    "541358",
@@ -25119,10 +24818,15 @@
    "509470",
    "500069",
    "SAHLIBHFI",
+   "530139",
    "TEAMGTY",
+   "503663",
    "IBLFL",
    "BAIDFIN",
+   "540168",
+   "538714",
    "534060",
+   "535566",
    "511260",
    "532057",
    "543860"
@@ -25328,6 +25032,24 @@
     "differs_pct": 101.1
    },
    {
+    "symbol": "FEDFINA",
+    "pe_stored": 10.99,
+    "pe_ttm": 10.72,
+    "differs_pct": 2.5
+   },
+   {
+    "symbol": "MASFIN",
+    "pe_stored": 11.21,
+    "pe_ttm": 10.85,
+    "differs_pct": 3.3
+   },
+   {
+    "symbol": "PILANIINVS",
+    "pe_stored": 13.49,
+    "pe_ttm": 13.02,
+    "differs_pct": 3.6
+   },
+   {
     "symbol": "DHANI",
     "pe_stored": 93.09,
     "pe_ttm": 99.43,
@@ -25466,6 +25188,12 @@
     "differs_pct": 4.3
    },
    {
+    "symbol": "530197",
+    "pe_stored": 50.69,
+    "pe_ttm": 49.24,
+    "differs_pct": 2.9
+   },
+   {
     "symbol": "INDOTHAI",
     "pe_stored": 17.8,
     "pe_ttm": 19.27,
@@ -25538,6 +25266,18 @@
     "differs_pct": -14.9
    },
    {
+    "symbol": "503663",
+    "pe_stored": 13.78,
+    "pe_ttm": 14.77,
+    "differs_pct": -6.7
+   },
+   {
+    "symbol": "540168",
+    "pe_stored": 15.93,
+    "pe_ttm": 14.74,
+    "differs_pct": 8.1
+   },
+   {
     "symbol": "VGCL",
     "pe_stored": 4.44,
     "pe_ttm": 4.03,
@@ -25572,6 +25312,12 @@
     "pe_stored": 116.42,
     "pe_ttm": 82.43,
     "differs_pct": 41.2
+   },
+   {
+    "symbol": "535566",
+    "pe_stored": 13.58,
+    "pe_ttm": 12.98,
+    "differs_pct": 4.6
    },
    {
     "symbol": "THACKER",
@@ -25655,8 +25401,8 @@
      "value_cr": 2909579,
      "value_text": "29,09,579",
      "share_of_value_pct": 23.4,
-     "median_pe_ttm": 18.0,
-     "with_pe_ttm": 123,
+     "median_pe_ttm": 16.3,
+     "with_pe_ttm": 136,
      "symbols": [
       "BAJFINANCE",
       "BAJAJFINSV",
@@ -26237,8 +25983,8 @@
      "value_cr": 1978188,
      "value_text": "19,78,188",
      "share_of_value_pct": 15.9,
-     "median_pe_ttm": 35.5,
-     "with_pe_ttm": 35,
+     "median_pe_ttm": 32.0,
+     "with_pe_ttm": 37,
      "symbols": [
       "544937",
       "BSE",
@@ -26323,8 +26069,8 @@
      "value_cr": 1199368,
      "value_text": "11,99,368",
      "share_of_value_pct": 9.6,
-     "median_pe_ttm": 64.6,
-     "with_pe_ttm": 10,
+     "median_pe_ttm": 63.4,
+     "with_pe_ttm": 11,
      "symbols": [
       "LICI",
       "SBILIFE",
@@ -27159,7 +26905,7 @@
    "sales_cagr": 26.65,
    "profit_cagr": 29.58,
    "operating_margin": 73.73,
-   "return_1y": null,
+   "return_1y": 13.51,
    "ret_3m": -10.13,
    "ret_6m": -16.02,
    "pct_from_high": 20.17,
@@ -30991,13 +30737,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Housing Finance Company",
+   "ttm_net_profit": 704.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.18,
+   "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 0.1
   },
   {
@@ -31512,13 +31263,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ttm_net_profit": 433.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.72,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -31546,13 +31302,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ttm_net_profit": 417.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.85,
+   "pe_stored_vs_ttm_pct": 3.3,
+   "pe_stored_differs": true,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -31614,13 +31375,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "basic_industry": "Holding Company",
+   "ttm_net_profit": 337.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.02,
+   "pe_stored_vs_ttm_pct": 3.6,
+   "pe_stored_differs": true,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -31648,13 +31414,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Ratings",
+   "ttm_net_profit": 199.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.76,
+   "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -32709,7 +32480,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -32782,13 +32553,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Insurance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Insurance Distributors",
+   "ttm_net_profit": 106.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.55,
+   "pe_stored_vs_ttm_pct": -0.9,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -34058,13 +33834,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Holding Company",
+   "ttm_net_profit": 108.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.53,
+   "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -34540,13 +34321,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "basic_industry": "Holding Company",
+   "ttm_net_profit": -120.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -34837,13 +34623,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "basic_industry": "Investment Company",
+   "ttm_net_profit": -0.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -35022,7 +34813,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -35504,7 +35295,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -35679,7 +35470,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": "Asset Management Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -35713,7 +35504,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -36089,12 +35880,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Investment Company",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "ttm_net_profit": 7.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.24,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -36273,7 +36069,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -36341,7 +36137,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -36638,7 +36434,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": "Stockbroking & Allied",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -36784,13 +36580,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ttm_net_profit": 60.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.22,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -36857,7 +36658,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37042,7 +36843,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37076,7 +36877,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37149,7 +36950,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37183,7 +36984,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37218,12 +37019,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 10.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.63,
+   "pe_stored_vs_ttm_pct": -0.9,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -37330,7 +37136,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -37397,7 +37203,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37431,7 +37237,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": "Stockbroking & Allied",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37606,7 +37412,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37679,7 +37485,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37713,13 +37519,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "basic_industry": "Investment Company",
+   "ttm_net_profit": 11.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.77,
+   "pe_stored_vs_ttm_pct": -6.7,
+   "pe_stored_differs": true,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -37747,7 +37558,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -37889,12 +37700,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "ttm_net_profit": 10.33,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.74,
+   "pe_stored_vs_ttm_pct": 8.1,
+   "pe_stored_differs": true,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -37962,12 +37778,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 7.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.05,
+   "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -38068,7 +37889,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -38108,7 +37929,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -38287,13 +38108,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Stockbroking & Allied",
+   "ttm_net_profit": 18.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.76,
+   "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -38321,7 +38147,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -38467,7 +38293,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -38686,7 +38512,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -38754,13 +38580,18 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "ttm_net_profit": 15.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.89,
+   "pe_stored_vs_ttm_pct": -1.9,
    "pe_stored_differs": false,
-   "basis": null,
+   "basis": "consolidated",
    "share_of_value_pct": 0.0
   },
   {
@@ -38789,12 +38620,17 @@
    "cls_industry": "Finance",
    "nse_industry": "Finance",
    "basic_industry": "Non Banking Financial Company (NBFC)",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
-   "basis": null,
+   "ttm_net_profit": 8.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.98,
+   "pe_stored_vs_ttm_pct": 4.6,
+   "pe_stored_differs": true,
+   "basis": "standalone",
    "share_of_value_pct": 0.0
   },
   {
@@ -39255,7 +39091,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39289,7 +39125,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39425,7 +39261,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39493,7 +39329,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39527,7 +39363,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39595,7 +39431,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Other Financial Services",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39697,7 +39533,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -39833,7 +39669,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40309,7 +40145,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40411,7 +40247,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Housing Finance Company",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40479,7 +40315,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40547,7 +40383,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40819,7 +40655,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -40989,7 +40825,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": "Stockbroking & Allied",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41057,7 +40893,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41159,7 +40995,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41295,7 +41131,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41431,7 +41267,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41499,7 +41335,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41601,7 +41437,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Capital Markets",
    "nse_industry": "Capital Markets",
-   "basic_industry": "Other Capital Market related Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41737,7 +41573,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -41975,7 +41811,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42009,7 +41845,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42111,7 +41947,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42247,7 +42083,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42349,7 +42185,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42451,7 +42287,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42859,7 +42695,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42893,7 +42729,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -42927,7 +42763,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -43199,7 +43035,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -43335,7 +43171,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Other Financial Services",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -43641,7 +43477,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -43709,7 +43545,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -43811,7 +43647,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44015,7 +43851,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44049,7 +43885,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Housing Finance Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44321,7 +44157,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44525,7 +44361,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44797,7 +44633,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -44933,7 +44769,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -45137,7 +44973,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -45273,7 +45109,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -45307,7 +45143,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -45409,7 +45245,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -45613,7 +45449,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46055,7 +45891,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46259,7 +46095,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46395,7 +46231,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46497,7 +46333,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46599,7 +46435,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46701,7 +46537,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46792,7 +46628,7 @@
    "sales_cagr": 68.2,
    "profit_cagr": null,
    "operating_margin": 66.88,
-   "return_1y": null,
+   "return_1y": -27.65,
    "ret_3m": -14.5,
    "ret_6m": 66.17,
    "pct_from_high": 48.59,
@@ -46871,7 +46707,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -46905,7 +46741,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47143,7 +46979,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47202,7 +47038,7 @@
    "operating_margin": -25.43,
    "return_1y": 48.12,
    "ret_3m": -21.33,
-   "ret_6m": null,
+   "ret_6m": -39.69,
    "pct_from_high": 40.33,
    "sector": "Financial Services",
    "market_cap_text": "12",
@@ -47245,7 +47081,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47381,7 +47217,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47619,7 +47455,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47721,7 +47557,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -47925,7 +47761,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48265,7 +48101,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48299,7 +48135,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48435,7 +48271,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48571,7 +48407,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48639,7 +48475,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48809,7 +48645,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48843,7 +48679,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48877,7 +48713,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48911,7 +48747,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -48979,7 +48815,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49047,7 +48883,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49251,7 +49087,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49285,7 +49121,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Other Financial Services",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49387,7 +49223,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49557,7 +49393,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49591,7 +49427,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49625,7 +49461,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -49683,7 +49519,7 @@
    "profit_cagr": -5.79,
    "operating_margin": 59.92,
    "return_1y": -23.14,
-   "ret_3m": null,
+   "ret_3m": -21.93,
    "ret_6m": null,
    "pct_from_high": 45.31,
    "sector": "Financial Services",
@@ -49829,7 +49665,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50033,7 +49869,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50101,7 +49937,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50407,7 +50243,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50441,7 +50277,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50475,7 +50311,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Other Financial Services",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50713,7 +50549,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -50917,7 +50753,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51087,7 +50923,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51291,7 +51127,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Investment Company",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51359,7 +51195,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Other Financial Services",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51427,7 +51263,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": "Non Banking Financial Company (NBFC)",
+   "basic_industry": null,
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51631,7 +51467,7 @@
    "nse_sector": "Financial Services",
    "cls_industry": "Finance",
    "nse_industry": "Finance",
-   "basic_industry": null,
+   "basic_industry": "Non Banking Financial Company (NBFC)",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -51912,6 +51748,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      58584.3,
+      77779.9,
+      154138.5,
+      183894.2,
+      185491.2
+     ],
+     "effective_tax_rate_pct": [
+      25.0,
+      25.0,
+      14.8,
+      24.4,
+      23.2
+     ],
      "capex_to_revenue_pct": [
       1.6,
       2.0,
@@ -52213,6 +52063,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      41166.7,
+      50543.4,
+      74108.2,
+      89027.6,
+      89028.6
+     ],
+     "effective_tax_rate_pct": [
+      24.7,
+      25.5,
+      25.5,
+      25.3,
+      25.2
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -52521,6 +52385,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      156194.3,
+      189980.8,
+      259736.0,
+      300943.3,
+      315004.8
+     ],
+     "effective_tax_rate_pct": [
+      26.9,
+      25.0,
+      25.3,
+      25.7,
+      25.3
+     ],
      "capex_to_revenue_pct": [
       1.1,
       1.3,
@@ -52885,6 +52763,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      9748.2,
+      12559.9,
+      18724.7,
+      24770.8,
+      28666.0
+     ],
+     "effective_tax_rate_pct": [
+      26.0,
+      25.9,
+      25.2,
+      24.0,
+      25.1
+     ],
      "capex_to_revenue_pct": [
       2.0,
       2.1,
@@ -53131,6 +53023,17 @@
      "cash_conversion_pct": [
       -18.9,
       -45.6
+     ],
+     "finance_costs": [
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      16.4,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       0.1,
@@ -53448,6 +53351,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      11553.3,
+      14411.1,
+      22567.2,
+      28274.5,
+      29620.0
+     ],
+     "effective_tax_rate_pct": [
+      25.2,
+      24.8,
+      24.7,
+      24.3,
+      26.2
+     ],
      "capex_to_revenue_pct": [
       2.0,
       2.3,
@@ -53756,6 +53673,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      34922.7,
+      43389.2,
+      61390.7,
+      71036.3,
+      74075.0
+     ],
+     "effective_tax_rate_pct": [
+      25.2,
+      41.7,
+      24.9,
+      23.4,
+      18.0
+     ],
      "capex_to_revenue_pct": [
       2.0,
       1.6,
@@ -53903,16 +53834,16 @@
     9801
    ],
    "operating_profit_yearly": [
-    11801,
-    17487,
-    22266,
+    21299,
+    29688,
+    40665,
     24899,
     28511
    ],
    "op_margin_yearly_pct": [
-    17.3,
-    21.3,
-    20.2,
+    31.1,
+    36.2,
+    36.8,
     18.6,
     18.9
    ],
@@ -54125,6 +54056,20 @@
       -842.9,
       -700.1,
       -564.2
+     ],
+     "finance_costs": [
+      9498.3,
+      12201.4,
+      18399.5,
+      24309.7,
+      28231.8
+     ],
+     "effective_tax_rate_pct": [
+      26.2,
+      27.4,
+      27.0,
+      26.1,
+      26.8
      ],
      "capex_to_revenue_pct": [
       1.3,
@@ -54504,6 +54449,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      9734.3,
+      12931.3,
+      15521.8,
+      18454.6,
+      21521.0
+     ],
+     "effective_tax_rate_pct": [
+      23.7,
+      26.8,
+      25.8,
+      24.6,
+      24.8
+     ],
      "capex_to_revenue_pct": [
       0.2,
       0.6,
@@ -54747,6 +54706,22 @@
       1537.8,
       1058.6,
       1397.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      7.9,
+      6.3
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -55157,6 +55132,20 @@
       30.9,
       124.3
      ],
+     "finance_costs": [
+      22.1,
+      27.5,
+      15.1,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      31.3,
+      36.9,
+      24.2,
+      25.9,
+      25.5
+     ],
      "capex_to_revenue_pct": [
       4.3,
       17.6,
@@ -55518,6 +55507,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      46823.1,
+      51817.0,
+      68534.2,
+      80703.8,
+      88069.4
+     ],
+     "effective_tax_rate_pct": [
+      20.0,
+      36.9,
+      37.5,
+      33.1,
+      36.9
+     ],
      "capex_to_revenue_pct": [
       0.7,
       0.6,
@@ -55826,6 +55829,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      40178.5,
+      48032.8,
+      63363.7,
+      70733.3,
+      69477.3
+     ],
+     "effective_tax_rate_pct": [
+      39.2,
+      30.6,
+      36.3,
+      23.5,
+      22.7
+     ],
      "capex_to_revenue_pct": [
       1.1,
       3.8,
@@ -56143,6 +56160,23 @@
       null,
       -52.7,
       -1.0
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      45.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      26.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -56496,6 +56530,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      38815.5,
+      49942.2,
+      69899.1,
+      78264.9,
+      81859.9
+     ],
+     "effective_tax_rate_pct": [
+      23.1,
+      28.6,
+      28.6,
+      25.9,
+      21.9
+     ],
      "capex_to_revenue_pct": [
       4.3,
       1.0,
@@ -56853,6 +56901,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      4297.7,
+      5748.0,
+      9230.8,
+      12494.5,
+      14384.1
+     ],
+     "effective_tax_rate_pct": [
+      25.8,
+      25.9,
+      25.9,
+      25.8,
+      25.0
+     ],
      "capex_to_revenue_pct": [
       0.7,
       1.4,
@@ -57184,6 +57246,23 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      null,
+      null,
+      null,
+      15985.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      25.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       null,
@@ -57455,6 +57534,23 @@
       86.1,
       97.1,
       99.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      17.8
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      25.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -57823,6 +57919,21 @@
       -42.2,
       -625.3,
       -989.1
+     ],
+     "finance_costs": [
+      null,
+      10.3,
+      7.7,
+      745.1
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      23.0,
+      21.5,
+      22.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -58219,6 +58330,20 @@
       -30.0,
       26.6
      ],
+     "finance_costs": [
+      3.1,
+      6.9,
+      2.2,
+      1.5,
+      0.7
+     ],
+     "effective_tax_rate_pct": [
+      30.2,
+      19.0,
+      8.3,
+      19.8,
+      10.9
+     ],
      "capex_to_revenue_pct": [
       null,
       0.4,
@@ -58527,6 +58652,17 @@
      "cash_conversion_pct": [
       861.3,
       1183.1
+     ],
+     "finance_costs": [
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      4.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -58856,6 +58992,23 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      22129.2,
+      24717.3,
+      32340.8,
+      36826.2,
+      40538.7
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      11.0,
+      26.4,
+      26.1,
+      27.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, the tax line is a credit"
+     ],
      "capex_to_revenue_pct": [
       0.8,
       0.7,
@@ -59173,6 +59326,18 @@
       83.1,
       84.3,
       88.4
+     ],
+     "finance_costs": [
+      9.7,
+      9.1,
+      9.4,
+      13.3
+     ],
+     "effective_tax_rate_pct": [
+      23.9,
+      21.5,
+      25.1,
+      22.9
      ],
      "capex_to_revenue_pct": [
       0.7,
@@ -59520,6 +59685,20 @@
       "FY26"
      ],
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "finance_costs": [
+      43035.5,
+      52990.1,
+      72117.6,
+      82680.7,
+      89137.5
+     ],
+     "effective_tax_rate_pct": [
+      36.6,
+      25.1,
+      26.1,
+      24.7,
+      23.2
+     ],
      "capex_to_revenue_pct": [
       1.2,
       null,
@@ -59811,6 +59990,89 @@
      "text": "Figures cover 268 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources RBI, weekly statistical supplement, 15 Nov 2026 ; monetary policy, 4 Dec 2026 AMFI , monthly data for October 2026 IRDAI and Life Insurance Council, new business premium for October 2026 BSE , NSE listing, 24 Sep 2026 Company results for Jul–Sep 2026 (Bajaj Finance 19 Oct) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
     }
    ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T06:37:24+00:00"
+ },
+ "lender_basis": {
+  "checked_at": "2026-12-23T06:46:52Z",
+  "source": "/api/batch/stocks/financials meta (lenderOp, generatedAt); a lender is after interest if lenderOp is 1 or it was built after #1845 deployed (20 Dec 2026 04:00 UTC), banks always",
+  "after_interest": 4,
+  "banks": 10,
+  "before_interest": 0,
+  "not_comparable": 0,
+  "items": {
+   "HDFCBANK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T09:31:01+00:00",
+    "lenderOp": 1
+   },
+   "ICICIBANK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-21T10:06:30+00:00",
+    "lenderOp": 1
+   },
+   "SBIN": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-23T04:15:42+00:00",
+    "lenderOp": 1
+   },
+   "BAJFINANCE": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T19:40:51+00:00",
+    "lenderOp": 1
+   },
+   "KOTAKBANK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T21:26:03+00:00",
+    "lenderOp": 1
+   },
+   "AXISBANK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T19:40:39+00:00",
+    "lenderOp": 1
+   },
+   "SHRIRAMFIN": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T12:46:40+00:00",
+    "lenderOp": 1
+   },
+   "PNB": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T19:07:56+00:00",
+    "lenderOp": 1
+   },
+   "UNIONBANK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T19:00:15+00:00",
+    "lenderOp": 1
+   },
+   "BANKBARODA": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-23T04:15:52+00:00",
+    "lenderOp": 1
+   },
+   "CHOLAFIN": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T12:46:10+00:00",
+    "lenderOp": 1
+   },
+   "TATACAP": {
+    "basis": "after interest",
+    "generatedAt": "2026-12-22T12:46:11+00:00",
+    "lenderOp": 1
+   },
+   "INDIANB": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T05:07:58+00:00",
+    "lenderOp": 1
+   },
+   "CANBK": {
+    "basis": "bank (always after interest)",
+    "generatedAt": "2026-12-22T18:37:12+00:00",
+    "lenderOp": 1
+   }
   }
  }
 }

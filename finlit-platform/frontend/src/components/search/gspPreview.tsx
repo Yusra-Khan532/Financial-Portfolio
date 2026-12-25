@@ -6,7 +6,7 @@ import { apiGet, useSummary } from "../../lib/api";
 import { etfGet, type EtfList } from "../../lib/etf";
 import { dateIN } from "../../lib/format";
 import { useScores, type ScoreItem } from "../../lib/mfScore";
-import { alignOf, capBand, ratingKey, RATING_WORD, toneWord, type DocE, type EtfE, type FundE, type IndexE, type LearnE, type NewsE, type PageE, type StockE } from "../../lib/searchPanel";
+import { NO_SCORE, alignOf, capBand, ratingKey, RATING_WORD, toneWord, type DocE, type EtfE, type FundE, type IndexE, type LearnE, type NewsE, type PageE, type StockE } from "../../lib/searchPanel";
 import { PRISM_PARTS } from "../../lib/prismScores";
 import {
   IconTile, Logo, Range52, Ring, Spark, StarSvg, Tip, TrendIcon, TrendRing, cr, crFull, dir, inr, lockWord, num, pct, sgn, trendCls, trendWord, RATING_CLASS, type Locked,
@@ -18,6 +18,7 @@ export type Act = "report" | "prism" | "compare" | "open" | "guide" | "company";
 export type Card = { body: React.ReactNode; actions: { what: Act; label: React.ReactNode; pri?: boolean }[] };
 export type PreviewCtx = {
   today: string; pricesAt: number | null; locked: Locked; detail: boolean;
+  /** the lock of one company's score: the example company's is open to every signed-in member, as on its own page (task #879) */ lockOf: (sym: string) => Locked;
   uni: (sym: string) => UniRow | undefined; stock: (sym: string) => StockE | undefined;
   starred: (id: string) => boolean | null; onStar: (id: string) => void; onFill: (text: string) => void;
   indices: IndexE[]; news: NewsE[]; pages: PageE[]; docs: DocE[];
@@ -48,7 +49,7 @@ function StockBody({ s, ctx }: { s: StockE; ctx: PreviewCtx }) {
   const meta = [s.bse ? "BSE" : "NSE: " + s.sym, sub].filter(Boolean).join(" · ");
   const spark = d?.sparkline?.c?.filter((x) => Number.isFinite(x)) ?? [];
   const r1y = u?.return_1y ?? null;
-  const rk = ratingKey(s.prism, s.label);
+  const rk = ratingKey(s.prism, s.label), locked = ctx.lockOf(s.sym);
   const al = alignOf(s);
   const tw = (lbl: string, per: string, v: number | null) => (
     <div className="twr3"><TrendRing v={v} /><div className="twt"><span>{lbl}</span><b className={v == null ? "flat" : trendCls(scoreBand(v))}><TrendIcon v={v} />{trendWord(v)}</b><em>{per}</em></div></div>
@@ -68,8 +69,8 @@ function StockBody({ s, ctx }: { s: StockE; ctx: PreviewCtx }) {
         </div>
       )}
       {d && <Range52 lo={d.range52?.low ?? null} hi={d.range52?.high ?? null} v={s.price} />}
-      {ctx.locked ? (
-        <div className="pv-card"><div className="ctl">Prism Fundamental<Tip t="Prism Fundamental" /></div><p className="pv-note lockn">{ctx.locked === "visitor" ? "Prism Fundamental and the technical trends come with the Gold plan. Sign in to see your plan." : "Prism Fundamental and the technical trends come with the Gold plan."}</p></div>
+      {locked ? (
+        <div className="pv-card"><div className="ctl">Prism Fundamental<Tip t="Prism Fundamental" /></div><p className="pv-note lockn">{locked === "visitor" ? "Prism Fundamental and the technical trends come with the Gold plan. Sign in to see your plan." : "Prism Fundamental and the technical trends come with the Gold plan."}</p></div>
       ) : s.prism != null && rk ? (
         <div className="pv-card">
           <div className="ctl">Prism Fundamental <b className={RATING_CLASS[rk]}>{RATING_WORD[rk]}</b><Tip t="Prism Fundamental" /></div>
@@ -86,7 +87,7 @@ function StockBody({ s, ctx }: { s: StockE; ctx: PreviewCtx }) {
             </div>
           )}
         </div>
-      ) : <div className="pv-card"><div className="pv-note flush">Prism Fundamental not available yet — this company has too little filed data.</div></div>}
+      ) : <div className="pv-card"><div className="ctl">Prism Fundamental<Tip t="Prism Fundamental" /></div><p className="pv-note">{NO_SCORE[s.score === "rated" ? "error" : s.score].note}</p></div>}
       {u ? (
         <div className="kv num">
           <div>Market cap<b title={`${crFull(u.market_cap ?? s.mc)} · #${s.rank} by size`}>{cr(u.market_cap ?? s.mc)}</b></div>
@@ -192,7 +193,7 @@ function IndexBody({ x, ctx }: { x: IndexE; ctx: PreviewCtx }) {
 
 function NewsBody({ n, ctx }: { n: NewsE; ctx: PreviewCtx }) {
   const s = n.sym ? ctx.stock(n.sym) : undefined;
-  const rk = s ? ratingKey(s.prism, s.label) : null;
+  const rk = s ? ratingKey(s.prism, s.label) : null, locked = s ? ctx.lockOf(s.sym) : null;
   return (
     <>
       <div className="pv-h">{s ? <Logo name={s.name} src={s.logo} size="lg" /> : <IconTile kind="news" size="lg" />}<div className="pv-id"><h3 className="h-sm">{n.company || "Company news"}</h3><div className="meta">{dateIN(n.date, { day: "numeric", month: "short", year: "numeric" })} · {n.cat} · {n.external ? "Exchange filing" : "News"}</div></div></div>
@@ -201,14 +202,14 @@ function NewsBody({ n, ctx }: { n: NewsE; ctx: PreviewCtx }) {
       {s && (
         <div className="pv-card nco">
           <div className="nco-px num"><span>Price</span><b>{inr(s.price)}</b><em className={dir(s.chg)}>{pct(s.chg)}</em></div>
-          {!ctx.locked && (
+          {!locked && (
             <div className="nco-r">
               {s.prism != null && rk && <span className={`c-f stk ${RATING_CLASS[rk]}`}><Ring v={s.prism} rk={rk} /><span className="rw">{RATING_WORD[rk]}</span></span>}
               {s.st != null && <span className={`c-t stk dc ${trendCls(scoreBand(s.st))}`}><TrendRing v={s.st} /><span className="gsp-tw">Short</span></span>}
               {s.lt != null && <span className={`c-t stk dc ${trendCls(scoreBand(s.lt))}`}><TrendRing v={s.lt} /><span className="gsp-tw">Long</span></span>}
             </div>
           )}
-          {ctx.locked && <span className="nco-lock">{lockWord(ctx.locked)}</span>}
+          {locked && <span className="nco-lock">{lockWord(locked)}</span>}
         </div>
       )}
       <Rel title="More company news">{ctx.news.filter((m) => m.id !== n.id).slice(0, 3).map((m) => <RelRow key={m.id} fill={m.company || m.name} left={m.name} sub={`${m.company} · ${dateIN(m.date, { day: "numeric", month: "short" })}`} onFill={ctx.onFill} />)}</Rel>
