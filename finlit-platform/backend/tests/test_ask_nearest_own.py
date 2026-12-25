@@ -4,6 +4,8 @@ nearest fact FinLit holds on what was asked (the Glossary's own meaning of the t
 the gap; never a figure FinLit does not hold. With the switch off, the reply is unchanged."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from finlit.ask import explain, ladder, nearest
@@ -84,7 +86,7 @@ async def test_switch_on_a_figure_question_keeps_the_gap_first_and_the_meaning_f
     assert lines[1] == explain.HEADINGS[0] and lines[2].startswith("- Implied volatility"), lines[:4]           # then what the term means
     assert honest_gap(got["text"])                                              # still an honest gap: the meaning is not passed off as the answer
     assert sum(1 for x in lines if ladder.HAVE_INTRO in x) <= 1                 # the gap is said once
-    assert any("finlitventures.com/" in x for x in lines[2:])                  # the nearest pages still follow
+    assert any(re.search(r"\bfinlitventures\.com/[a-z]", x) for x in lines[2:])     # the nearest pages still follow
 
 
 async def test_switch_on_a_meaning_question_opens_with_the_held_meaning_then_one_gap_line(monkeypatch):
