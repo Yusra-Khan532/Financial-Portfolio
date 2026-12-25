@@ -207,8 +207,9 @@ export function AskEngine() {
       </fieldset>
 
       <fieldset className="aeng-box"><legend>Daily budget per engine (US dollars, India time)</legend>
-        <p className="muted aeng-p">At its budget an engine rests until midnight and the next one in the order answers; leave empty for no cap. If every engine is at
-          its budget, the first in the order still answers, so members are never left without an answer.</p>
+        <p className="muted aeng-p">At its budget an engine rests until midnight and the next one in the order answers; leave empty for no cap. If every engine with
+          a key is at its budget, members' answers come from FinLit's own data, without a model, until midnight: the budget is a hard cap, and
+          members are still never left without an answer.</p>
         <div className="aeng-budgets">
           {ENGINES.map((e) => { const spent = s.today[e]?.cost ?? 0, cap = f.budgets[e];
             return <label key={e} className="aeng-row">{NAME[e]}

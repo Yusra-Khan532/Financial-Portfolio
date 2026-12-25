@@ -222,7 +222,10 @@ def weekly_view(prices: Dict[str, Any], symbols: Sequence[str], sectors: Dict[st
     r_all = weekly_frame(prices, symbols, current_week)
     avail = r_all.drop(columns="__NIFTY").notna().sum() if len(r_all.columns) > 1 else pd.Series(dtype=int)
     eligible = [s for s in symbols if s in avail.index and avail[s] >= MIN_WEEKS]
-    excluded = [{"symbol": s, "reason": "history" if prices.get(s) and prices[s].get("t") else "noPrices", "weeks": int(avail.get(s, 0))} for s in symbols if s not in eligible]
+    flat = [s for s in eligible if not r_all[s].std() > 0]   # 24 Dec 2026: the same price every week has no correlation (NaN), which crashed the card
+    eligible = [s for s in eligible if s not in flat]
+    excluded = [{"symbol": s, "reason": "flat" if s in flat else "history" if prices.get(s) and prices[s].get("t") else "noPrices", "weeks": int(avail.get(s, 0))}
+                for s in symbols if s not in eligible]
     out: Dict[str, Any] = {"horizon": "weekly", "included": len(eligible), "excluded": excluded, "scoreVersion": SCORE_VERSION,
                            "spread": spread_by_count(symbols, sectors, groups, sizes, names)}
     if len(eligible) < MIN_STOCKS:
@@ -316,7 +319,9 @@ def horizon_view(prices_max: Dict[str, Any], symbols: Sequence[str], horizon: st
         r = (px / px.shift(12) - 1).iloc[12:] if len(px) > 12 else px.iloc[0:0]
         counts = have
     ok = [s for s in symbols if s in counts.index and counts[s] >= need]
-    excluded = [{"symbol": s, "reason": "history", "months": int(have.get(s, 0))} for s in symbols if s not in ok]
+    flat = [s for s in ok if not r[s].std() > 0]              # 24 Dec 2026: no price change, no correlation (see weekly_view)
+    ok = [s for s in ok if s not in flat]
+    excluded = [{"symbol": s, "reason": "flat" if s in flat else "history", "months": int(have.get(s, 0))} for s in symbols if s not in ok]
     out: Dict[str, Any] = {"horizon": horizon, "included": len(ok), "excluded": excluded, "scoreVersion": SCORE_VERSION}
     if len(ok) < MIN_STOCKS:
         return out

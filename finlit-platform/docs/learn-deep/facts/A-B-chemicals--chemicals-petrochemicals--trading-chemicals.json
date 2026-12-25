@@ -1,0 +1,3947 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--trading-chemicals",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:16:36+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Trading - Chemicals",
+  "column": "basic_industry",
+  "value": "Trading - Chemicals",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Trading - Chemicals",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "524444",
+    "name": "Evexia Lifecare Ltd",
+    "holders": {
+     "promoter": {
+      "from": 3.36,
+      "to": 8.6,
+      "change": 5.24
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.1,
+      "to": 0.08,
+      "change": -0.02
+     },
+     "public": {
+      "from": 96.54,
+      "to": 91.32,
+      "change": -5.22
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 10.49,
+      "change": 10.49
+     }
+    }
+   },
+   {
+    "symbol": "524522",
+    "name": "Laffans Petrochemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": 57.32,
+      "to": 57.37,
+      "change": 0.05
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.13,
+      "to": 0.13,
+      "change": 0.0
+     },
+     "public": {
+      "from": 42.55,
+      "to": 42.5,
+      "change": -0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539800",
+    "name": "Chd Chemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": 27.49,
+      "to": 27.49,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.2,
+      "to": 0.2,
+      "change": 0.0
+     },
+     "public": {
+      "from": 72.32,
+      "to": 72.32,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539939",
+    "name": "Yash Chemex Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "542012",
+    "name": "A-1 Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544272",
+    "name": "Shiv Texchem Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.65,
+      "to": 73.65,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.07,
+      "to": 0.07,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 6.99,
+      "to": 6.93,
+      "change": -0.06
+     },
+     "public": {
+      "from": 19.29,
+      "to": 19.36,
+      "change": 0.07
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544324",
+    "name": "Citichem India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544551",
+    "name": "Bhavik Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544772",
+    "name": "Aureate Tradde Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "DHARIWAL",
+    "name": "Dhariwalcorp Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "MYSORPETRO",
+    "name": "Mysore Petro Chemicals Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "SRD",
+    "name": "Shankar Lal Rampal Dye-Chem Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "UNIENTER",
+    "name": "Uniphos Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.78,
+      "to": 73.78,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 15.82,
+      "to": 15.82,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 10.39,
+      "to": 10.39,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "VINYLINDIA",
+    "name": "Vinyl Chemicals (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 5,
+    "rose": 2,
+    "fell": 0,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 9
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 9
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 2,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 9
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 5,
+    "rose": 1,
+    "fell": 2,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 9
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 8,
+    "rose": 1,
+    "fell": 0,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 6,
+    "withPledge": 1,
+    "ofWithFigures": 8,
+    "medianPledgeAmongPledged": 10.49,
+    "largest": [
+     {
+      "symbol": "524444",
+      "name": "Evexia Lifecare Ltd",
+      "pledgedPctOfPromoterShares": 10.49
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 57.91,
+    "to": 59.05,
+    "change": 1.14,
+    "companies": 5
+   },
+   "fii": {
+    "from": 9.0,
+    "to": 9.0,
+    "change": 0.0,
+    "companies": 5
+   },
+   "dii": {
+    "from": 1.37,
+    "to": 1.36,
+    "change": -0.02,
+    "companies": 5
+   },
+   "public": {
+    "from": 31.71,
+    "to": 30.59,
+    "change": -1.12,
+    "companies": 5
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "539939",
+   "name": "Yash Chemex Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "542012",
+   "name": "A-1 Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544324",
+   "name": "Citichem India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544772",
+   "name": "Aureate Tradde Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MYSORPETRO",
+   "name": "Mysore Petro Chemicals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "SRD",
+   "name": "Shankar Lal Rampal Dye-Chem Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "VINYLINDIA",
+   "name": "Vinyl Chemicals (India) Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-chemicals--chemicals-petrochemicals--trading-chemicals",
+  "checked_on": "2026-12-22",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "chem_imports",
+    "label": "India's imports of chemicals and petrochemicals, excluding pharmaceuticals and fertilizers (DCPC, Statistics at a Glance 2025) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 631898,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "The imports of Chemicals & Petrochemicals (excluding Pharmaceutical products and fertilizers) has increased from Rs. 3,17,855/- crores in the FY 2017-18 to Rs. 6,31,898/- crores in the FY 2024-25."
+   },
+   {
+    "measure": "chem_imports_fy18",
+    "label": "India's imports of chemicals and petrochemicals, excluding pharmaceuticals and fertilizers, FY18 (DCPC) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY18",
+    "value": 317855,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "The imports of Chemicals & Petrochemicals (excluding Pharmaceutical products and fertilizers) has increased from Rs. 3,17,855/- crores in the FY 2017-18 to Rs. 6,31,898/- crores in the FY 2024-25."
+   },
+   {
+    "measure": "chem_imports_share",
+    "label": "Share of chemicals and petrochemicals in India's total imports (DCPC) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 10.36,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "The percentage share of the imports of Chemicals & Petrochemicals (excluding Pharmaceutical products and fertilizers) in the total national imports decreased from 10.59% to 10.36% during the same period."
+   },
+   {
+    "measure": "chem_exports",
+    "label": "India's exports of chemicals and petrochemicals, excluding pharmaceuticals and fertilizers (DCPC) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 392770,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 32,
+    "quote": "The exports of chemicals & petrochemicals (excluding pharmaceutical products and fertilizers) have increased from Rs.2,19,282/- crores in the FY 2017-18 to Rs. 3,92,770/-crore in the FY 2024-25."
+   },
+   {
+    "measure": "chem_net_imports",
+    "label": "India's net imports of chemicals and petrochemicals, excluding pharmaceuticals and fertilizers (DCPC) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 239127,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 34,
+    "quote": "The net imports of Chemicals & Petrochemicals (excluding pharmaceutical products and fertilizers) have increased from Rs. 98,574/- crore in 2017-18 to Rs. 2,39,127/-crore in 2024-25."
+   },
+   {
+    "measure": "chem_net_imports_fy18",
+    "label": "India's net imports of chemicals and petrochemicals, FY18 (DCPC) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY18",
+    "value": 98574,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 34,
+    "quote": "The net imports of Chemicals & Petrochemicals (excluding pharmaceutical products and fertilizers) have increased from Rs. 98,574/- crore in 2017-18 to Rs. 2,39,127/-crore in 2024-25."
+   },
+   {
+    "measure": "vam_imports",
+    "label": "Imports of vinyl acetate monomer (VAM), DCPC Table 3.2 (products imported for more than ₹1,000 Cr) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 1598,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 34,
+    "quote": "Vinyl Acetate Monomer 1598"
+   },
+   {
+    "measure": "vam_net_imports",
+    "label": "Net imports of vinyl acetate monomer (VAM), DCPC Table 3.3 (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 1497,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 35,
+    "quote": "Vinyl Acetate Monomer 1497"
+   },
+   {
+    "measure": "methanol_imports",
+    "label": "Imports of methanol, the largest chemical import in DCPC Table 3.2 (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 7755,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "Methanol 7755"
+   },
+   {
+    "measure": "acetic_acid_imports",
+    "label": "Imports of acetic acid, DCPC Table 3.2 (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 4034,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 33,
+    "quote": "Acetic Acid 4034"
+   },
+   {
+    "measure": "vam_capacity",
+    "label": "Installed capacity for VAM in DCPC's monitored large and medium units, FY24 (Table 8, '000 tonnes) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY24",
+    "value": 30.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 163,
+    "quote": "VINYL ACETATE MONOMER 30.0 30.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"
+   },
+   {
+    "measure": "vam_production",
+    "label": "Production of VAM in DCPC's monitored large and medium units, FY25 (Table 8, '000 tonnes) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 0.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 163,
+    "quote": "VINYL ACETATE MONOMER 30.0 30.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"
+   },
+   {
+    "measure": "iip_chem_growth_fy25",
+    "label": "Production growth of chemicals and chemical products, index of industrial production (DCPC Table 35, source MoSPI) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY25",
+    "value": 1.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 229,
+    "quote": "2024-25 1.5 4.1 4.0"
+   },
+   {
+    "measure": "iip_chem_growth_fy24",
+    "label": "Production growth of chemicals and chemical products, index of industrial production (DCPC Table 35, source MoSPI) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY24",
+    "value": -1.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 229,
+    "quote": "2023-24 -1.5 5.5 5.9"
+   },
+   {
+    "measure": "iip_chem_growth_fy23",
+    "label": "Production growth of chemicals and chemical products, index of industrial production (DCPC Table 35, source MoSPI) (read 22 Dec 2026 03:59 IST)",
+    "period": "FY23",
+    "value": 6.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 229,
+    "quote": "2022-23 6.9 4.7 5.2"
+   },
+   {
+    "measure": "rupee_2025",
+    "label": "Rupee per US dollar, March 2025 (DCPC Table 29) (read 22 Dec 2026 03:59 IST)",
+    "period": "March 2025",
+    "value": 86.64,
+    "unit": "₹ per US$",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 221,
+    "quote": "March 2025 86.64"
+   },
+   {
+    "measure": "rupee_2024",
+    "label": "Rupee per US dollar, March 2024 (DCPC Table 29) (read 22 Dec 2026 03:59 IST)",
+    "period": "March 2024",
+    "value": 83.0,
+    "unit": "₹ per US$",
+    "source_kind": "regulator_table",
+    "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+    "page": 221,
+    "quote": "March 2024 83.00"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 14,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 3077,
+  "total_value_text": "3,077",
+  "top5_share_pct": 71.1,
+  "top10_share_pct": 96.5,
+  "median_pe": 18.4,
+  "median_pb": 2.0,
+  "median_roe": 15.3,
+  "median_roce": 21.3,
+  "median_operating_margin": 5.4,
+  "median_sales_cagr": 10.1,
+  "median_profit_cagr": 4.4,
+  "median_return_1y": -25.1,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 94.2,
+  "with_pe_ttm": 2,
+  "rose_1y": 2,
+  "fell_1y": 6,
+  "with_return_1y": 8,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    27.3,
+    2.4,
+    29.5,
+    2.9,
+    29.7
+   ],
+   "net_profit": [
+    18.8,
+    0.5,
+    -4.0,
+    3.7,
+    20.5
+   ],
+   "revenue_text": [
+    "27",
+    "2",
+    "30",
+    "3",
+    "30"
+   ],
+   "net_profit_text": [
+    "19",
+    "0",
+    "−4",
+    "4",
+    "20"
+   ],
+   "revenue_yoy_pct": 8.8,
+   "revenue_qoq_pct": 924.1,
+   "net_profit_yoy_pct": 9.0,
+   "net_profit_qoq_pct": 454.1,
+   "op_margin_pct": [
+    -6.2,
+    -66.7,
+    -5.8,
+    -69.0,
+    -10.4
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "UNIENTER",
+   "isin": "INE037A01022",
+   "name": "Uniphos Enterprises Ltd",
+   "market_cap": 719.3,
+   "pe": 37.27,
+   "pb": 0.31,
+   "roe": 0.82,
+   "roce": 0.79,
+   "dividend_yield": 3.39,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 107.59,
+   "profit_cagr": -3.27,
+   "operating_margin": 37.35,
+   "return_1y": -24.94,
+   "ret_3m": 15.7,
+   "ret_6m": -2.29,
+   "pct_from_high": 31.5,
+   "sector": "Trading - Chemicals",
+   "market_cap_text": "719",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": 19.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.23,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 23.4
+  },
+  {
+   "symbol": "VINYLINDIA",
+   "isin": "INE250B01029",
+   "name": "Vinyl Chemicals (India) Ltd",
+   "market_cap": 567.05,
+   "pe": 21.93,
+   "pb": 4.4,
+   "roe": 20.08,
+   "roce": 26.89,
+   "dividend_yield": 2.26,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.05,
+   "profit_cagr": 7.76,
+   "operating_margin": 5.41,
+   "return_1y": 35.82,
+   "ret_3m": 46.18,
+   "ret_6m": 27.88,
+   "pct_from_high": 10.07,
+   "sector": "Trading - Chemicals",
+   "market_cap_text": "567",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.4
+  },
+  {
+   "symbol": "SRD",
+   "isin": "INE01NE01012",
+   "name": "Shankar Lal Rampal Dye-Chem Ltd",
+   "market_cap": 337.77,
+   "pe": 13.45,
+   "pb": 2.23,
+   "roe": 16.63,
+   "roce": 22.59,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 21.22,
+   "profit_cagr": 12.07,
+   "operating_margin": 5.94,
+   "return_1y": -21.41,
+   "ret_3m": 19.68,
+   "ret_6m": 23.06,
+   "pct_from_high": 26.67,
+   "sector": "Chemicals",
+   "market_cap_text": "338",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.0
+  },
+  {
+   "symbol": "544551",
+   "isin": "INE18PB01017",
+   "name": "Bhavik Enterprises Ltd",
+   "market_cap": 288.57,
+   "pe": 6.92,
+   "pb": 1.74,
+   "roe": 8.18,
+   "roce": 11.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 8.57,
+   "profit_cagr": -4.48,
+   "operating_margin": 8.74,
+   "return_1y": 0.04,
+   "ret_3m": -1.56,
+   "ret_6m": -10.85,
+   "pct_from_high": 19.02,
+   "sector": "Chemicals",
+   "market_cap_text": "289",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.4
+  },
+  {
+   "symbol": "524444",
+   "isin": "INE313M01030",
+   "name": "Evexia Lifecare Ltd",
+   "market_cap": 275.04,
+   "pe": 151.12,
+   "pb": 0.63,
+   "roe": 0.37,
+   "roce": 0.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 0.68,
+   "profit_cagr": 4.37,
+   "operating_margin": 2.0,
+   "return_1y": -25.3,
+   "ret_3m": -32.97,
+   "ret_6m": -25.3,
+   "pct_from_high": 45.61,
+   "sector": "Chemicals",
+   "market_cap_text": "275",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": 1.82,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 151.12,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.9
+  },
+  {
+   "symbol": "544272",
+   "isin": "INE0YRO01015",
+   "name": "Shiv Texchem Ltd",
+   "market_cap": 244.47,
+   "pe": 2.96,
+   "pb": 0.73,
+   "roe": 24.48,
+   "roce": 34.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.23,
+   "sales_cagr": 35.39,
+   "profit_cagr": 69.32,
+   "operating_margin": 5.41,
+   "return_1y": -32.81,
+   "ret_3m": -7.26,
+   "ret_6m": -24.53,
+   "pct_from_high": 39.71,
+   "sector": "Chemicals",
+   "market_cap_text": "244",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.9
+  },
+  {
+   "symbol": "542012",
+   "isin": "INE911Z01025",
+   "name": "A-1 Ltd",
+   "market_cap": 215.74,
+   "pe": 21.55,
+   "pb": 3.85,
+   "roe": 17.9,
+   "roce": 28.63,
+   "dividend_yield": 1.07,
+   "debt_to_equity": 0.8,
+   "sales_cagr": 2.52,
+   "profit_cagr": -1.29,
+   "operating_margin": 2.64,
+   "return_1y": -89.89,
+   "ret_3m": -24.72,
+   "ret_6m": -49.73,
+   "pct_from_high": 90.76,
+   "sector": "Chemicals",
+   "market_cap_text": "216",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.0
+  },
+  {
+   "symbol": "DHARIWAL",
+   "isin": "INE0YRN01025",
+   "name": "Dhariwalcorp Ltd",
+   "market_cap": 165.46,
+   "pe": 15.17,
+   "pb": 2.7,
+   "roe": 13.99,
+   "roce": 19.97,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 4.76,
+   "return_1y": -51.77,
+   "ret_3m": -31.01,
+   "ret_6m": -49.17,
+   "pct_from_high": 63.56,
+   "sector": "Chemicals",
+   "market_cap_text": "165",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.4
+  },
+  {
+   "symbol": "MYSORPETRO",
+   "isin": "INE741A01011",
+   "name": "Mysore Petro Chemicals Ltd",
+   "market_cap": 77.36,
+   "pe": 4.0,
+   "pb": 0.32,
+   "roe": 8.08,
+   "roce": 1.1,
+   "dividend_yield": 1.7,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 17.98,
+   "profit_cagr": null,
+   "operating_margin": 4.52,
+   "return_1y": null,
+   "ret_3m": -8.72,
+   "ret_6m": null,
+   "pct_from_high": 35.44,
+   "sector": "Chemicals",
+   "market_cap_text": "77",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "544772",
+   "isin": "INE1KVL01010",
+   "name": "Aureate Tradde Ltd",
+   "market_cap": 77.2,
+   "pe": 11.14,
+   "pb": 4.24,
+   "roe": 28.9,
+   "roce": 44.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.85,
+   "sales_cagr": -10.78,
+   "profit_cagr": 66.97,
+   "operating_margin": 5.52,
+   "return_1y": null,
+   "ret_3m": 51.58,
+   "ret_6m": 6.31,
+   "pct_from_high": 15.07,
+   "sector": "Chemicals",
+   "market_cap_text": "77",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "539939",
+   "isin": "INE571U01010",
+   "name": "Yash Chemex Ltd",
+   "market_cap": 71.32,
+   "pe": 32.96,
+   "pb": 1.8,
+   "roe": 5.44,
+   "roce": 7.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": 20.59,
+   "profit_cagr": 1.2,
+   "operating_margin": 3.73,
+   "return_1y": -21.95,
+   "ret_3m": 46.34,
+   "ret_6m": 39.26,
+   "pct_from_high": 32.16,
+   "sector": "Chemicals",
+   "market_cap_text": "71",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "524522",
+   "isin": "INE919B01011",
+   "name": "Laffans Petrochemicals Ltd",
+   "market_cap": 20.04,
+   "pe": 14.84,
+   "pb": 0.3,
+   "roe": 2.02,
+   "roce": 1.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": -31.12,
+   "profit_cagr": null,
+   "operating_margin": 11.12,
+   "return_1y": -19.22,
+   "ret_3m": -18.67,
+   "ret_6m": -8.28,
+   "pct_from_high": 30.42,
+   "sector": "Chemicals",
+   "market_cap_text": "20",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": 1.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.84,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "544324",
+   "isin": "INE0A8401016",
+   "name": "Citichem India Ltd",
+   "market_cap": 9.69,
+   "pe": 13.64,
+   "pb": 0.51,
+   "roe": 3.71,
+   "roce": 6.65,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": -10.96,
+   "profit_cagr": 40.57,
+   "operating_margin": 16.8,
+   "return_1y": -44.44,
+   "ret_3m": -11.76,
+   "ret_6m": -19.14,
+   "pct_from_high": 47.22,
+   "sector": "Chemicals",
+   "market_cap_text": "10",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "539800",
+   "isin": "INE043U01010",
+   "name": "Chd Chemicals Ltd",
+   "market_cap": 7.99,
+   "pe": null,
+   "pb": 0.62,
+   "roe": -0.05,
+   "roce": 1.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": -23.69,
+   "profit_cagr": null,
+   "operating_margin": 2.68,
+   "return_1y": 42.34,
+   "ret_3m": 29.51,
+   "ret_6m": 40.82,
+   "pct_from_high": 12.03,
+   "sector": "Chemicals",
+   "market_cap_text": "8",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Trading - Chemicals",
+   "ttm_net_profit": -0.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "UNIENTER",
+   "name": "Uniphos Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    24.4,
+    0.1,
+    26.1,
+    0.2,
+    25.2
+   ],
+   "operating_profit": [
+    -1.1,
+    -1.0,
+    -0.8,
+    -1.2,
+    -2.8
+   ],
+   "net_profit": [
+    23.2,
+    -1.0,
+    -0.7,
+    -1.2,
+    22.2
+   ],
+   "other_income": [
+    24.4,
+    0.1,
+    0.4,
+    0.2,
+    25.2
+   ],
+   "total_income": [
+    24.4,
+    0.1,
+    26.6,
+    0.2,
+    25.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 3.1,
+   "revenue_qoq_pct": 15643.8,
+   "net_profit_yoy_pct": -4.1,
+   "op_margin_pct": [
+    -4.5,
+    -746.2,
+    -3.1,
+    -750.0,
+    -11.2
+   ],
+   "revenue_text": [
+    "24",
+    "0",
+    "26",
+    "0",
+    "25"
+   ],
+   "net_profit_text": [
+    "23",
+    "−1",
+    "−1",
+    "−1",
+    "22"
+   ],
+   "other_income_text": [
+    "24",
+    "0",
+    "0",
+    "0",
+    "25"
+   ],
+   "total_income_text": [
+    "24",
+    "0",
+    "27",
+    "0",
+    "25"
+   ],
+   "total_income_yoy_pct": 3.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    1,
+    51,
+    112,
+    32
+   ],
+   "net_profit_yearly": [
+    55,
+    39,
+    39,
+    0,
+    21
+   ],
+   "operating_profit_yearly": [
+    -3,
+    -3,
+    -3,
+    -4,
+    -4
+   ],
+   "op_margin_yearly_pct": [
+    -256.6,
+    -194.6,
+    -6.1,
+    -3.4,
+    -11.6
+   ],
+   "revenue_cagr_4y_pct": 126.3,
+   "ttm_net_profit": 19.32,
+   "pe_ttm": 37.23,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.9,
+       13.9,
+       13.9,
+       13.9,
+       13.9
+      ],
+      "reserves": [
+       3166.6,
+       2983.7,
+       2061.5,
+       2727.7,
+       2432.9
+      ],
+      "total_equity": [
+       3180.5,
+       2997.6,
+       2075.4,
+       2741.7,
+       2446.8
+      ],
+      "other_liabilities": [
+       121.0,
+       97.9,
+       2.0,
+       100.1,
+       172.1
+      ],
+      "total_liabilities": [
+       121.0,
+       97.9,
+       2.0,
+       100.1,
+       172.1
+      ],
+      "total_assets": [
+       3301.6,
+       3095.5,
+       2077.5,
+       2841.7,
+       2618.8
+      ],
+      "investments": [
+       3080.3,
+       2856.4,
+       1802.5,
+       2615.6,
+       2372.4
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.5,
+       0.0,
+       26.1
+      ],
+      "cash": [
+       1.6,
+       1.5,
+       3.0,
+       12.1,
+       15.1
+      ],
+      "current_assets": [
+       59.7,
+       53.2,
+       48.0,
+       16.3,
+       47.2
+      ],
+      "current_liabilities": [
+       0.6,
+       1.1,
+       2.0,
+       1.8,
+       28.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.5,
+       -1.5,
+       -3.5,
+       -2.7,
+       -3.4
+      ],
+      "investing": [
+       20.4,
+       40.6,
+       50.2,
+       52.8,
+       9.9
+      ],
+      "financing": [
+       -23.6,
+       -39.3,
+       -45.2,
+       -41.0,
+       -3.5
+      ],
+      "net_cash_flow": [
+       -2.7,
+       -0.1,
+       1.5,
+       9.1,
+       3.0
+      ],
+      "capex": [
+       0.0,
+       null,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "free_cash_flow": [
+       0.5,
+       null,
+       -3.5,
+       -2.7,
+       -3.4
+      ],
+      "dividends_paid": [
+       -23.6,
+       -39.3,
+       -45.2,
+       -39.6,
+       -3.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      0.9,
+      -3.8,
+      -9.1,
+      -964.3,
+      -16.4
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      1.3,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      1.0,
+      0.8,
+      null,
+      0.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, the tax line is a credit",
+      "FY25: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      null,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      0,
+      0,
+      4,
+      0,
+      298
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 9.0 is larger than the year's revenue 1.5 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 9.0 is larger than the year's revenue 1.5 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "VINYLINDIA",
+   "name": "Vinyl Chemicals (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SRD",
+   "name": "Shankar Lal Rampal Dye-Chem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544551",
+   "name": "Bhavik Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    491,
+    500,
+    531,
+    628
+   ],
+   "net_profit_yearly": [
+    16,
+    8,
+    6,
+    14
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    17
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    2.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       20.4
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       145.4
+      ],
+      "total_equity": [
+       84.2,
+       92.0,
+       97.7,
+       165.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       68.2
+      ],
+      "total_liabilities": [
+       76.6,
+       46.3,
+       75.3,
+       68.2
+      ],
+      "total_assets": [
+       160.8,
+       138.4,
+       173.0,
+       234.0
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       1.1
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       8.0
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       61.4
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       53.9
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       42.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       220.5
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       68.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       13.9,
+       -2.8,
+       -33.0,
+       15.4
+      ],
+      "investing": [
+       -1.5,
+       2.7,
+       -1.5,
+       1.3
+      ],
+      "financing": [
+       -0.0,
+       -0.0,
+       0.0,
+       54.5
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       71.2
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -0.1
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       15.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      89.3,
+      -35.5,
+      -582.0,
+      113.6
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      0.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      26.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      31
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      36
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "524444",
+   "name": "Evexia Lifecare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    22.1,
+    25.7,
+    25.2,
+    36.8,
+    30.9
+   ],
+   "operating_profit": [
+    1.1,
+    0.1,
+    0.2,
+    1.1,
+    0.5
+   ],
+   "net_profit": [
+    0.6,
+    0.4,
+    0.3,
+    0.8,
+    0.4
+   ],
+   "other_income": [
+    0.0,
+    0.4,
+    0.3,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    22.1,
+    26.2,
+    25.5,
+    36.9,
+    31.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 39.8,
+   "revenue_qoq_pct": -16.0,
+   "net_profit_yoy_pct": -34.9,
+   "op_margin_pct": [
+    4.9,
+    0.4,
+    1.0,
+    3.0,
+    1.7
+   ],
+   "revenue_text": [
+    "22",
+    "26",
+    "25",
+    "37",
+    "31"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "22",
+    "26",
+    "26",
+    "37",
+    "31"
+   ],
+   "total_income_yoy_pct": 40.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76,
+    70,
+    56,
+    110,
+    110
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    2,
+    1,
+    2,
+    4,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    3.2,
+    0.8,
+    3.5,
+    3.7,
+    2.6
+   ],
+   "revenue_cagr_4y_pct": 9.9,
+   "ttm_net_profit": 1.82,
+   "pe_ttm": 151.12,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       61.9,
+       66.4,
+       70.8,
+       187.7,
+       187.7
+      ],
+      "reserves": [
+       18.5,
+       24.1,
+       58.6,
+       271.6,
+       247.2
+      ],
+      "total_equity": [
+       80.5,
+       90.5,
+       129.4,
+       459.4,
+       434.9
+      ],
+      "minority_interest": [
+       0.1,
+       -0.2,
+       -0.0,
+       7.0,
+       -0.5
+      ],
+      "borrowings": [
+       5.8,
+       704.9,
+       686.3,
+       385.8,
+       2.9
+      ],
+      "other_liabilities": [
+       41.0,
+       52.3,
+       67.4,
+       68.2,
+       435.1
+      ],
+      "total_liabilities": [
+       46.8,
+       757.2,
+       753.6,
+       454.0,
+       438.0
+      ],
+      "total_assets": [
+       127.3,
+       847.5,
+       883.0,
+       920.4,
+       872.4
+      ],
+      "fixed_assets": [
+       9.0,
+       11.0,
+       10.7,
+       22.4,
+       18.0
+      ],
+      "cwip": [
+       2.2,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.9,
+       704.4,
+       723.8,
+       716.6,
+       710.8
+      ],
+      "inventories": [
+       1.4,
+       2.0,
+       1.1,
+       2.8,
+       2.6
+      ],
+      "receivables": [
+       61.2,
+       74.4,
+       91.1,
+       92.9,
+       114.5
+      ],
+      "cash": [
+       1.5,
+       0.5,
+       0.8,
+       4.1,
+       2.4
+      ],
+      "current_assets": [
+       83.4,
+       86.6,
+       97.1,
+       118.4,
+       94.2
+      ],
+      "current_liabilities": [
+       31.2,
+       46.6,
+       43.5,
+       79.3,
+       62.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -5.7,
+       -3.1,
+       17.0,
+       0.3,
+       -23.5
+      ],
+      "investing": [
+       7.7,
+       -696.6,
+       -17.3,
+       -28.9,
+       52.7
+      ],
+      "financing": [
+       -0.9,
+       698.7,
+       0.6,
+       32.0,
+       -27.6
+      ],
+      "net_cash_flow": [
+       1.0,
+       -1.1,
+       0.8,
+       3.4,
+       1.5
+      ],
+      "capex": [
+       -2.5,
+       null,
+       null,
+       null,
+       -3.2
+      ],
+      "free_cash_flow": [
+       -8.2,
+       null,
+       null,
+       null,
+       -26.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -662.8,
+      -462.7,
+      1231.9,
+      32.3,
+      -1478.0
+     ],
+     "finance_costs": [
+      0.1,
+      0.5,
+      0.5,
+      1.1,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      60.1,
+      56.2,
+      28.5,
+      35.4,
+      26.4
+     ],
+     "capex_to_revenue_pct": [
+      3.3,
+      null,
+      null,
+      null,
+      2.9
+     ],
+     "net_debt_cash_only": [
+      4.3,
+      704.4,
+      685.5,
+      381.7,
+      0.5
+     ],
+     "receivable_days": [
+      296,
+      390,
+      591,
+      307,
+      379
+     ],
+     "inventory_days": [
+      7,
+      10,
+      7,
+      9,
+      9
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 693.9 is larger than the year-end fixed assets plus capital work in progress 11.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 693.9 is larger than the year-end fixed assets plus capital work in progress 11.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 17.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 17.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 34.5 is larger than the year-end fixed assets plus capital work in progress 22.4: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 34.5 is larger than the year-end fixed assets plus capital work in progress 22.4: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544272",
+   "name": "Shiv Texchem Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    567.1
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    10.1
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1119,
+    1537,
+    2202,
+    2776
+   ],
+   "net_profit_yearly": [
+    16,
+    30,
+    48,
+    78
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    86,
+    136
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    3.9,
+    4.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       23.2,
+       23.2
+      ],
+      "reserves": [
+       null,
+       null,
+       309.7,
+       387.5
+      ],
+      "total_equity": [
+       122.8,
+       192.9,
+       332.8,
+       410.7
+      ],
+      "borrowings": [
+       null,
+       null,
+       409.2,
+       700.5
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       511.5,
+       371.5
+      ],
+      "total_liabilities": [
+       479.6,
+       605.8,
+       920.7,
+       1072.0
+      ],
+      "total_assets": [
+       602.4,
+       798.7,
+       1253.6,
+       1482.7
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       0.9,
+       0.8
+      ],
+      "investments": [
+       null,
+       null,
+       1.2,
+       2.0
+      ],
+      "inventories": [
+       null,
+       null,
+       495.1,
+       653.6
+      ],
+      "receivables": [
+       null,
+       null,
+       444.4,
+       561.3
+      ],
+      "cash": [
+       null,
+       null,
+       245.4,
+       174.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       1250.8,
+       1475.9
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       825.8,
+       820.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -162.5,
+       58.3,
+       -116.0,
+       -327.2
+      ],
+      "investing": [
+       -0.8,
+       -0.1,
+       -0.3,
+       0.1
+      ],
+      "financing": [
+       193.4,
+       -11.4,
+       181.0,
+       256.3
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       64.7,
+       -70.8
+      ],
+      "capex": [
+       null,
+       null,
+       -0.3,
+       -0.1
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -116.3,
+       -327.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -1013.7,
+      194.0,
+      -241.1,
+      -420.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      23.4,
+      35.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      26.7,
+      27.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      0.0,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      163.8,
+      525.9
+     ],
+     "receivable_days": [
+      null,
+      null,
+      74,
+      74
+     ],
+     "inventory_days": [
+      null,
+      null,
+      82,
+      86
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "542012",
+   "name": "A-1 Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DHARIWAL",
+   "name": "Dhariwalcorp Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    236
+   ],
+   "net_profit_yearly": [
+    9
+   ],
+   "operating_profit_yearly": [
+    6
+   ],
+   "op_margin_yearly_pct": [
+    2.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       18.8
+      ],
+      "reserves": [
+       42.5
+      ],
+      "total_equity": [
+       61.4
+      ],
+      "minority_interest": [
+       0.1
+      ],
+      "borrowings": [
+       7.5
+      ],
+      "other_liabilities": [
+       9.9
+      ],
+      "total_liabilities": [
+       17.4
+      ],
+      "total_assets": [
+       78.8
+      ],
+      "fixed_assets": [
+       14.9
+      ],
+      "cwip": [
+       7.0
+      ],
+      "investments": [
+       6.8
+      ],
+      "inventories": [
+       25.0
+      ],
+      "receivables": [
+       11.3
+      ],
+      "cash": [
+       1.6
+      ],
+      "current_assets": [
+       56.8
+      ],
+      "current_liabilities": [
+       15.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1.0
+      ],
+      "investing": [
+       -10.4
+      ],
+      "financing": [
+       12.9
+      ],
+      "net_cash_flow": [
+       1.4
+      ],
+      "capex": [
+       -10.9
+      ],
+      "free_cash_flow": [
+       -11.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -11.7
+     ],
+     "finance_costs": [
+      1.4
+     ],
+     "effective_tax_rate_pct": [
+      24.1
+     ],
+     "capex_to_revenue_pct": [
+      4.6
+     ],
+     "net_debt_cash_only": [
+      5.9
+     ],
+     "receivable_days": [
+      17
+     ],
+     "inventory_days": [
+      39
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "MYSORPETRO",
+   "name": "Mysore Petro Chemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544772",
+   "name": "Aureate Tradde Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539939",
+   "name": "Yash Chemex Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "524522",
+   "name": "Laffans Petrochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.8,
+    1.0,
+    1.9,
+    1.1,
+    2.7
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.5,
+    -0.8,
+    -0.7,
+    -0.5
+   ],
+   "net_profit": [
+    -4.3,
+    1.6,
+    -3.3,
+    5.0,
+    -1.9
+   ],
+   "other_income": [
+    -3.8,
+    2.3,
+    -2.7,
+    6.0,
+    -1.3
+   ],
+   "total_income": [
+    -2.1,
+    3.3,
+    -0.8,
+    7.1,
+    1.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 52.8,
+   "revenue_qoq_pct": 142.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -34.8,
+    -49.0,
+    -43.4,
+    -60.7,
+    -18.8
+   ],
+   "revenue_text": [
+    "2",
+    "1",
+    "2",
+    "1",
+    "3"
+   ],
+   "net_profit_text": [
+    "−4",
+    "2",
+    "−3",
+    "5",
+    "−2"
+   ],
+   "other_income_text": [
+    "−4",
+    "2",
+    "−3",
+    "6",
+    "−1"
+   ],
+   "total_income_text": [
+    "−2",
+    "3",
+    "−1",
+    "7",
+    "1"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    22,
+    17,
+    6,
+    8,
+    5
+   ],
+   "net_profit_yearly": [
+    -2,
+    1,
+    3,
+    2,
+    0
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -2,
+    -4,
+    -2,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -6.8,
+    -13.0,
+    -61.4,
+    -29.2,
+    -44.7
+   ],
+   "revenue_cagr_4y_pct": -31.1,
+   "ttm_net_profit": 1.35,
+   "pe_ttm": 14.84,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       8.0,
+       8.0,
+       8.0,
+       8.0,
+       8.0
+      ],
+      "reserves": [
+       50.2,
+       51.0,
+       53.6,
+       55.6,
+       56.0
+      ],
+      "total_equity": [
+       58.2,
+       59.0,
+       61.6,
+       63.6,
+       64.0
+      ],
+      "borrowings": [
+       0.0,
+       0.5,
+       0.3,
+       0.3,
+       0.4
+      ],
+      "other_liabilities": [
+       4.1,
+       2.6,
+       3.7,
+       4.0,
+       2.3
+      ],
+      "total_liabilities": [
+       4.1,
+       3.1,
+       4.0,
+       4.3,
+       2.7
+      ],
+      "total_assets": [
+       62.3,
+       62.1,
+       65.6,
+       67.9,
+       66.7
+      ],
+      "fixed_assets": [
+       7.0,
+       7.4,
+       7.0,
+       11.6,
+       11.7
+      ],
+      "investments": [
+       51.0,
+       51.2,
+       50.2,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       2.5,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       0.0,
+       0.8,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "current_assets": [
+       3.7,
+       1.5,
+       3.4,
+       0.4,
+       2.2
+      ],
+      "current_liabilities": [
+       4.0,
+       2.2,
+       2.6,
+       2.0,
+       0.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.7,
+       0.5,
+       -1.5,
+       -6.0,
+       0.1
+      ],
+      "investing": [
+       0.6,
+       -0.3,
+       0.7,
+       5.9,
+       0.0
+      ],
+      "financing": [
+       0.1,
+       0.6,
+       -0.0,
+       0.1,
+       -0.1
+      ],
+      "net_cash_flow": [
+       -0.0,
+       0.8,
+       -0.8,
+       -0.0,
+       0.0
+      ],
+      "capex": [
+       0.0,
+       -0.9,
+       -0.1,
+       0.0,
+       -0.4
+      ],
+      "free_cash_flow": [
+       -0.7,
+       -0.3,
+       -1.6,
+       -6.0,
+       -0.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      64.9,
+      -57.7,
+      -300.0,
+      24.4
+     ],
+     "finance_costs": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      42.5,
+      31.3,
+      21.9,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      5.4,
+      1.7,
+      0.0,
+      8.1
+     ],
+     "net_debt_cash_only": [
+      0.0,
+      -0.3,
+      0.3,
+      0.3,
+      0.4
+     ],
+     "receivable_days": [
+      42,
+      0,
+      0,
+      0,
+      0
+     ],
+     "inventory_days": [
+      0,
+      0,
+      60,
+      0,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544324",
+   "name": "Citichem India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "539800",
+   "name": "Chd Chemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.1,
+    1.3,
+    1.5,
+    1.6,
+    1.8
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.1,
+    -0.1,
+    -0.1,
+    0.2
+   ],
+   "net_profit": [
+    -0.1,
+    -0.1,
+    -0.0,
+    -0.1,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    1.2,
+    1.4,
+    1.6,
+    1.6,
+    1.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 58.4,
+   "revenue_qoq_pct": 10.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.0,
+    -7.6,
+    -3.9,
+    -5.6,
+    12.3
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": 55.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    5
+   ],
+   "net_profit_yearly": [
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    0.3,
+    -6.3
+   ],
+   "ttm_net_profit": -0.01,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.1,
+       10.1
+      ],
+      "reserves": [
+       3.0,
+       2.7
+      ],
+      "total_equity": [
+       13.1,
+       12.8
+      ],
+      "borrowings": [
+       6.7,
+       5.8
+      ],
+      "other_liabilities": [
+       1.4,
+       1.5
+      ],
+      "total_liabilities": [
+       8.1,
+       7.3
+      ],
+      "total_assets": [
+       21.2,
+       20.1
+      ],
+      "fixed_assets": [
+       0.5,
+       0.6
+      ],
+      "inventories": [
+       3.7,
+       2.6
+      ],
+      "receivables": [
+       15.4,
+       15.7
+      ],
+      "cash": [
+       0.0,
+       0.0
+      ],
+      "current_assets": [
+       20.7,
+       19.5
+      ],
+      "current_liabilities": [
+       3.2,
+       1.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       0.8
+      ],
+      "investing": [
+       0.0,
+       -0.1
+      ],
+      "financing": [
+       -0.1,
+       -1.1
+      ],
+      "net_cash_flow": [
+       -0.1,
+       -0.5
+      ],
+      "capex": [
+       -0.0,
+       -0.3
+      ],
+      "free_cash_flow": [
+       0.1,
+       0.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null
+     ],
+     "finance_costs": [
+      0.2,
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      5.7
+     ],
+     "net_debt_cash_only": [
+      6.7,
+      5.8
+     ],
+     "receivable_days": [
+      817,
+      1092
+     ],
+     "inventory_days": [
+      196,
+      181
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Vinyl Chemicals' revenue rose 43.9% and profit nearly quadrupled in Jul–Sep 2026; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 14 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Vinyl Chemicals Chemical trading Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Vinyl Chemicals' revenue rose 43.9% to ₹219 Cr and profit to ₹11.4 Cr from ₹2.9 Cr.",
+     "text": "26 Oct Vinyl Chemicals : revenue ₹218.6 Cr (+43.9%); profit ₹11.4 Cr against ₹2.9 Cr. Oct Goods exports reached a record $49.47 billion in October 2026. Ministry of Commerce (PIB)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that import or buy industrial chemicals in bulk and sell them to factories.",
+     "text": "Vinyl Chemicals, part of the Parekh group, mainly trades VAM i , used in paints, adhesives and textiles. Most listed chemical traders are small; their profit depends on the spread between import and selling prices and on how prices move while stock is held. Uniphos Enterprises, also in this group, is mainly a holding company."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 14 chemical trading companies, most of them small; FinLit keeps them without a sub-industry. Vinyl Chemicals is checked against its reported results.",
+     "text": "Listed chemical traders, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Vinyl Chemicals ₹218.6 Cr, +43.9% ₹11.4 Cr, +296% VAM trading 26 Oct Uniphos Enterprises ₹25 Cr, +3.1% ₹22 Cr, −4.1% Holding company FinLit Veritas (India) ₹712 Cr, −29.2% Loss ₹5 Cr Chemical and polymer trading FinLit Sources: Vinyl Chemicals results, 26 Oct 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Chemical traders follow demand from paints, adhesives and textiles; Vinyl Chemicals' revenue rose 43.9% in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Vinyl Chemicals revenue ₹218.6 Cr (+43.9%) Jul–Sep 2026 Volumes and prices Vinyl Chemicals profit ₹11.4 Cr Jul–Sep 2026 ₹2.9 Cr a year earlier Goods exports $49.47 billion Oct 2026 Trade Consumer durables output (IIP) +21.4% Oct 2026 Factory demand Sources: Vinyl Chemicals; Ministry of Commerce (PIB) ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Traders earn the spread between import and selling prices; for VAM i and similar chemicals, a price rise while stock is held lifts profit and a fall cuts it.",
+     "text": "Spread. Buying versus selling price. Inventory. Price moves on stock held. Currency. Imports are priced in dollars. Credit. Factories pay weeks after delivery."
+    },
+    {
+     "key": "read",
+     "title": "How to read a chemical trader",
+     "lead": "A trader's profit turns on four things: the spread it earns, stock held through price swings, the rupee and customer credit.",
+     "text": "Check What it tells you Revenue Volume and prices Margin Spread Inventory Price risk Currency Import costs Receivables Credit risk"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will chemical prices stay firm? Vinyl Chemicals' profit nearly quadrupled as revenue rose 44%.",
+     "text": "Supporting Pressuring Revenue +43.9% Price swings Paint and adhesive demand Thin margins Import supply Rupee moves What would answer it: margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit nearly quadrupled: chemical prices, factory demand, duties and the rupee drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Chemical prices VAM and others Margins Factory demand Paints, adhesives Volumes Duties Anti-dumping Import costs Rupee Dollar imports Costs"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Vinyl Chemicals gave no numeric guidance with its results.",
+     "text": "Company What management said When Vinyl Chemicals Revenue +43.9%, profit ₹11.4 Cr; no numeric guidance. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Import duties, anti-dumping duties and chemical safety rules shape this group.",
+     "text": "Rule What it does Source Chemicals Chemical industry policy. Department of Chemicals and Petrochemicals Trade Import and anti-dumping duties. Ministry of Commerce Standards Quality control orders. BIS Tax GST rates. GST rates (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price falls on stock held, duty changes and the rupee would show first.",
+     "text": "Risk The number that would show it early Price falls Inventory losses Duties Import costs Rupee Margins Credit Bad debts"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: trade data for November around 15 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 15 Dec 2026 Trade data for November · Ministry of Commerce Imports and exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Vinyl Chemicals do in Jul–Sep 2026? Revenue +43.9% to ₹218.6 Cr; profit ₹11.4 Cr against ₹2.9 Cr. What is VAM? Vinyl acetate monomer, used in paints, adhesives and textiles. How do chemical traders earn? On the spread between buying and selling prices."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Department of Chemicals and Petrochemicals Ministry of Commerce Vinyl Chemicals results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Trading%20-%20Chemicals&days=90",
+  "level": "basic_industry",
+  "name": "Trading - Chemicals",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 8,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:17:33+00:00",
+  "insider": "2026-12-23T15:17:33+00:00"
+ }
+}

@@ -6,9 +6,9 @@ from __future__ import annotations
 from finlit.kpireg import registry as R
 from finlit.learn import charts
 
-OWN = {"it": {"cc_growth", "deal_wins", "attrition", "utilisation", "geo_north_america", "geo_europe"},
+OWN = {"it": {"cc_growth", "deal_wins", "attrition", "utilisation", "geo_north_america", "geo_europe", "vertical_bfsi"},   # BFSI: M6-11
        "pharma": {"us_revenue", "india_revenue", "rnd_pct", "anda_filed"},
-       "cement": {"volume", "ebitda_per_tonne", "realisation"}}
+       "cement": {"volume", "ebitda_per_tonne", "realisation", "cost_per_tonne"}}                                    # cost per tonne: M6-04
 
 
 def test_each_own_basis_kpi_is_marked_not_comparable_and_the_api_says_so():

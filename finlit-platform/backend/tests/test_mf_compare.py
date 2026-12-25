@@ -17,6 +17,7 @@ from fastapi import FastAPI
 from finlit import mf, mf_compare as mc
 from finlit.config import Settings
 from finlit.store import Store
+from waits import settled
 
 END = date(2026, 10, 19)   # a Monday: the newest NAV date in the fixtures
 
@@ -377,10 +378,7 @@ async def test_category_average_pending_answer_is_not_cached(api, monkeypatch):
     d = r.json()
     assert d["pending"] is True and d["category"]["pending"] and "being worked out" in d["category"]["why"] and r.headers["cache-control"] == "no-store"
     assert d["returns"]["funds"]["a"]["value"] is not None            # the two funds' own figures do not wait for the average
-    for _ in range(100):
-        if not mc._tasks:
-            break
-        await asyncio.sleep(0.05)
+    await settled(asyncio.gather(*list(mc._tasks.values())))   # the category average worked out behind the answer (before: 5 s of polling)
     d = (await api.get(f"/api/mf-compare?a={A}&b={C}&period=1Y")).json()
     assert d["pending"] is False and d["returns"]["funds"]["cat"]["value"] is not None
 

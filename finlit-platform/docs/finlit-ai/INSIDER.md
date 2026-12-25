@@ -47,8 +47,12 @@ The exchange's archive does not answer the build container, so these were taken 
 
 Measured: 40 filings in 15.5 s (the 9 above, repeated), 165 MB peak for the whole process (on a local copy).
 
+## In the ownership pages and FinLit AI (task #842)
+
+- **The company report:** Ownership has a tab, "Insider & SAST trades" (`frontend/src/stock/own/OwnInsider.tsx`). It lists the latest 20 trades as filed: the date and form, who (the name and category as printed), acquired or disposed with how and the mode, the shares with the value as filed, the holding before and after, and the filing's link. It says so when none is held. It is not a signal: the source line ends with the disclaimer.
+- **FinLit AI:** the tool `get_insider_trades` (`backend/finlit/ask/insider.py`, after `get_unlisted_company`) reads `/api/insider/{symbol}` through the gateway. Its rule travels with the result: describe each trade as disclosed, never call it a buy or sell signal, never judge the person.
+
 ## Open
 
 - **The second source:** the exchanges' own insider and SAST lists (NSE `corporates-pit` and `corporate-sast-reg29`). They go into the same table as `source = 'exchange'` once the server's read-only fetch is on task #820. The exchanges refuse this build container.
-- **The ownership page's section and the FinLit AI tool:** after #1810 merges. #1810 changes the same pinned tool-list hashes, so adding a tool now would conflict.
 - **The live share of filings read:** the first night's `insider_read` counts by status, at `/api/insider` under `reader`.

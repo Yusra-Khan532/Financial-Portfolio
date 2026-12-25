@@ -133,9 +133,21 @@ FAMILIES: Dict[str, Dict[str, str]] = {
 }
 
 
+# Task #842 (A9 part 2): the economy documents (Learn family B) each figure belongs to: the document on its subject, and the economy hub.
+ECONOMY_DOCS: Dict[str, Tuple[str, ...]] = {
+    "B11": ("gst_gross", "gst_gross_domestic", "gst_gross_imports", "gst_refunds", "gst_net"),          # GST collections
+    "B19": ("veh_total", "veh_2w", "veh_pv", "veh_cv", "veh_3w", "veh_tractor", "veh_ce"),             # Auto sales and vehicle registrations
+    "B21": ("upi_volume", "upi_value"),                                                                # Digital payments
+    "B25": ("mf_net_flow", "mf_equity_net_flow", "mf_aum"),                                            # Mutual fund and SIP flows
+    "B01": ("gst_gross", "veh_total", "mf_net_flow", "upi_volume"),                                    # Indian economy hub
+}
+
+
 def for_doc(doc_id: str, makers: bool = False) -> Tuple[Series, ...]:
     """The series that describe one Learn document (the industry series; with makers=True, the makers' series instead, task #893). An industry gets every series naming it; a sub-industry gets the series naming it, and the
     industry-wide series of its parent (those naming the parent and none of the parent's other sub-industries)."""
+    if doc_id in ECONOMY_DOCS:              # task #842: an economy document (the makers' series describe no economy document)
+        return () if makers else tuple(BY_KEY[k] for k in ECONOMY_DOCS[doc_id])
     parent = None
     if doc_id.startswith("A-B-"):
         parts = doc_id[4:].split("--")

@@ -69,7 +69,7 @@ describe("task #701: plan names in words", () => {
       expect(s, f).not.toMatch(/recordings, transcripts/);
     }
     const ext = readFileSync(join(SRC, "pages/BrowserExtension.tsx"), "utf8");
-    expect(ext).not.toMatch(/\d+\+ terms/);
+    expect(ext).not.toMatch(/\d\+ (\w+ )?terms/);
     expect(ext).toContain("for every term in the FinLit glossary");
   });
 });

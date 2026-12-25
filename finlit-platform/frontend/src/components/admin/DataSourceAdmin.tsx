@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl, csrfToken } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
+import { FEED_LAST_DAY_TEXT } from "../../lib/providerMark";
 import "../../styles/data-source-admin.css";
 
 type Mode = "finedge" | "shadow" | "platform" | "frozen";
@@ -84,7 +85,7 @@ export function DataSourceAdmin() {
     <>
       <section className="card acct-c ds">
         <h2>Data source</h2>
-        <p className="muted">Where FinLit's company data comes from. FinEdge access ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec); by then every dataset must be on the FinLit Data platform or frozen (FinLit's stored copy, FinEdge never asked). The platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
+        <p className="muted">Where FinLit's company data comes from. FinEdge access ends on {FEED_LAST_DAY_TEXT} at 23:59 IST; by then every dataset must be on the FinLit Data platform or frozen (FinLit's stored copy, FinEdge never asked). The platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
         <div className="hstat">
           <div><b data-testid="ds-live">{r.live}</b><span>live now</span></div>
           <div><b>{r.platformKeySet ? "Set" : "Not set"}</b><span>platform key (DATA_PLATFORM_API_KEY)</span></div>

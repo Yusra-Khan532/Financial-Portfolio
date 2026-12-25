@@ -112,7 +112,7 @@ async def test_a_hold_is_kept_with_the_route_it_was_answering():
 
     @app.get("/api/held/{code}")
     async def held(code: str):
-        time.sleep(0.7)      # a blocking call inside the loop
+        time.sleep(1.0)      # a blocking call inside the loop (1.0 s against the 0.5 s asserted: room for a late watcher thread on a busy CPU)
         return {"ok": True}
 
     tagged = RequestTag(app)
@@ -125,11 +125,13 @@ async def test_a_hold_is_kept_with_the_route_it_was_answering():
     finally:
         w.stop()
     s = w.summary()
-    assert s["worst"] is not None and s["worst"]["seconds"] >= 0.5
-    assert s["worst"]["route"] == "GET /api/held/{code}"
+    # 24 Dec 2026: the hold is found by its route, not as "worst". On a busy CPU (1 run in 7 under load) another, unrelated hold could be the worst
+    # one, or the watcher thread was scheduled late and cut this one short; what this test pins is that the hold is kept with its route.
+    held_hold = [h for h in s["recent"] if h.get("route") == "GET /api/held/{code}"]
+    assert held_hold and held_hold[0]["seconds"] >= 0.5, s["recent"]
+    assert s["worst"] is not None and s["worst"]["seconds"] >= held_hold[0]["seconds"]
     text = str(s)
     assert "118955" not in text and "secret-value" not in text and "/home/" not in text and "/app/" not in text   # no values, no absolute paths
-    assert s["recent"][0] == s["worst"]
 
 
 async def test_short_waits_are_not_kept():

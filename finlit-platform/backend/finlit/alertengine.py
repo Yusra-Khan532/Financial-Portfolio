@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from .analytics.indicators import ema, rsi
 from . import mailpolicy, member_mail
 from .auth.mailer import Mailer
+from .feed import shown_title
 
 log = logging.getLogger("finlit.alertengine")
 
@@ -374,8 +375,9 @@ async def evaluate(pool, mailer: Mailer, site_url: str, kind: str = "all") -> in
                     if hits:
                         h = hits[0]
                         more = f" (+{len(hits) - 1} more)" if len(hits) > 1 else ""
-                        title = f"{a['symbol']} – {h['title']}{more}"
-                        body = f"{METRICS[a['metric']]['label']}: {h['title']} ({h['category'] or 'update'}, {h['item_date']})."
+                        name = shown_title(h["title"], h["category"])
+                        title = f"{a['symbol']} – {name}{more}"
+                        body = f"{METRICS[a['metric']]['label']}: {name} ({h['category'] or 'update'}, {h['item_date']})."
                         await deliver(conn, mailer, site_url, user, a, title, body, link)
                         fired += 1
                     await conn.execute("UPDATE alerts SET last_value = $2, last_checked = now(), fired_count = fired_count + $3, "

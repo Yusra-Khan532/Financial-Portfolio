@@ -350,13 +350,16 @@ async def _keyword(conn: Any, q: str, flt: str, fargs: List[Any]) -> List[int]:
     for w in words:
         df[w] = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE tsv @@ to_tsquery('simple', $1){flt}", "'" + w.replace("'", "''") + "'", *fargs)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
     rows = await conn.fetch(f"SELECT id, tsvector_to_array(tsv) AS lex, ts_rank_cd(tsv, to_tsquery('simple', $1)) AS r FROM doc_passages "   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
-                            f"WHERE tsv @@ to_tsquery('simple', $1){flt} ORDER BY r DESC, filed DESC NULLS LAST LIMIT {KW_POOL}", anyq, *fargs)
+                            f"WHERE tsv @@ to_tsquery('simple', $1){flt} ORDER BY r DESC, filed DESC NULLS LAST, link, page, part LIMIT {KW_POOL}", anyq, *fargs)
     weight = {w: idf(int(n), int(df[w] or 0)) for w in words}
     scored = []
     for r in rows:
         held = set(r["lex"]) & set(words)
         score = sum(weight[w] for w in held) * (1.5 if len(held) == len(words) else 1.0) + float(r["r"]) * 0.01
         scored.append((score, r["id"]))
+    # equal scores keep the query's order: the newest filing first, then reading order (document, page, part). Without that last part the
+    # order of equal rows was Postgres's physical order, which moves as deletes free space: the same question listed a different first page
+    # (OWN-AI, 22 Dec 2026, test_ask_615's flake). sort() is stable.
     scored.sort(key=lambda x: -x[0])
     return [pid for _, pid in scored[:CANDIDATES]]
 

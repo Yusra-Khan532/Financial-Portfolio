@@ -4,12 +4,16 @@
 #   ENV_FILE=/opt/finlit/.env.aws docker compose -p finlit -f deploy/aws/docker-compose.aws.yml --env-file /opt/finlit/.env.aws up -d
 #
 # Memory plan (2 GB total): Postgres shared_buffers 256 MB (limit 640 MB), Redis maxmemory 256 MB (limit 320 MB),
-# app 500 MB (website + research API + site backend) and jobs 800 MB (the job supervisor and the jobs it runs, the on-demand report lane, the commodity loop):
-# together 1300 MB, the 1200 MB the single container had plus room for the second Python process. APP_MEM_LIMIT / JOBS_MEM_LIMIT in the env file override them.
+# app 600 MB (website + research API + site backend; 500 MB until 24 Dec 2026, see below) and jobs 800 MB (the job supervisor and the jobs it runs, the on-demand report lane, the commodity loop):
+# together 1400 MB. APP_MEM_LIMIT / JOBS_MEM_LIMIT in the env file override them. Each container may also swap as much as its limit (Docker's default when
+# memswap_limit is not set), so the website's ceiling is 600 MB of RAM plus 600 MB of swap.
+# 24 Dec 2026 (task #912): the website's default went 500m -> 600m. On 23 Dec its own limit killed it (06:35 UTC, constraint MEMCG) at 876 to 884 MB
+# in all, its 500 MB of swap full for 30 minutes, and on 24 Dec it reached 845 MB of 1000 with the heavy libraries a member's portfolio page loads.
+# The server's pressure moves the website's pages into its own swap allowance, so that allowance is what runs out; 600m adds 100 MB of each.
 # Caddy about 40 MB; the rest is the OS and the 2 GB swapfile.
 # The limits are ceilings, not reservations: normal use is well below them.
 # Zero-downtime website deploys (11 Dec 2026, deploy.sh handoff_app): for the minute or two of a deploy a second website container, `app-b`, runs the new
-# build beside `app` (another 500 MB ceiling: the ceilings together are then 3.1 GB, more than the 2 GB of RAM, so the overlap leans on the swapfile
+# build beside `app` (another 600 MB ceiling: the ceilings together are then 3.3 GB, more than the 2 GB of RAM, so the overlap leans on the swapfile
 # bootstrap.sh makes, 2 GB by default; an older server keeps whatever swap it had). It is never assumed: before app-b starts, deploy.sh reads the
 # server's MemAvailable + SwapFree and needs app-b's whole ceiling plus 300 MB (HANDOFF_RESERVE_MB), so the overlap can never run the server out of
 # memory and make the kernel kill anything outside app-b's own limit (Postgres least of all, oom_score_adj -300); with less free, `app` is restarted
@@ -65,7 +69,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
-    mem_limit: ${APP_MEM_LIMIT:-500m}         # the website alone; the jobs have their own limit in the jobs service below
+    mem_limit: ${APP_MEM_LIMIT:-600m}         # the website alone; the jobs have their own limit in the jobs service below
     # The API and website keep the default OOM score; every job process the supervisor starts raises its own to +500 (finlit/jobs/runner.py), so when
     # memory runs out the kernel kills a job first (it is retried within 30 minutes) and the site keeps answering. db, redis and caddy are protected below.
     cap_drop: [ALL]
@@ -74,7 +78,7 @@ services:
     restart: unless-stopped
     logging: *logging
     # 11 Dec 2026: the check is a few bytes over bash's /dev/tcp instead of a Python process: Python cost about 23 MB and 0.15 s of CPU every 15 s
-    # INSIDE the website's 500 MB limit, the extra that can tip a busy website into the out-of-memory killer (a restart and a gap for visitors).
+    # INSIDE the website's memory limit (500 MB then), the extra that can tip a busy website into the out-of-memory killer (a restart and a gap for visitors).
     # Docker only reports the result (no restart on "unhealthy": this engine has no autoheal); deploy.sh asks /api/ping and /api/health itself.
     healthcheck: &app_healthcheck
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/ping HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && timeout 4 head -c 12 <&3 | grep -q ' 200'"]
@@ -230,7 +234,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
-    mem_limit: ${APP_MEM_LIMIT:-500m}
+    mem_limit: ${APP_MEM_LIMIT:-600m}
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     init: true

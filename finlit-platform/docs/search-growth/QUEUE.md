@@ -150,6 +150,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 
 | Item | Status | Next |
 |---|---|---|
+| The first screen of 12 entry pages, signed out (#918) | Measured 22 Dec, main faults fixed: `SXO-VISIT-2026-12-22.md` | The rest is listed there |
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Building | Worker 3, one PR per page |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Building | Worker 1 (given 18 Dec, 14:00 IST); two PRs |
 | Edge caching of public HTML (L7, #673) | Site's side built 22 Dec; the owner's Cloudflare step is open | `docs/launch-readiness/EDGE-CACHE.md` |

@@ -53,7 +53,7 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
         ds_state = await data_source.sync(store.pool, store.redis)   # Part 13: a refused key found by any process is kept; the modes reach every process
         refused = (ds_state or {}).get("refused")
         alert = data_source.fallback_alert(ds_state)
-        if alert:   # one alert for the safety net, instead of "update the FinEdge key" (FinEdge ends on 20 Dec 2026)
+        if alert:   # one alert for the safety net, instead of "update the FinEdge key" (FinEdge's access has an end, finedge_end.py)
             out.append(alert)
         for p, detail in (await signals.credential_refused()).items():
             if p == "finedge" and refused:
@@ -182,7 +182,7 @@ async def supervise(settings: Any, once: bool = False, dry_run: bool = False, wa
 async def run_canary(settings: Any, store: Any) -> int:
     """Task #837: the comparison reads only the database (the exchange's own close as the reference, canary.run). One FinEdge quote is asked apart,
     only while FinEdge has a key, so a FinEdge that answers again still steps the data-source safety net back (Part 13); its answer is recorded as
-    `finedgeProbe` and never decides `ok`, so the canary keeps working after FinEdge ends (26 Dec 2026)."""
+    `finedgeProbe` and never decides `ok`, so the canary keeps working after FinEdge ends."""
     from datetime import datetime
     now = datetime.now(timezone.utc)
     previous = None

@@ -1,0 +1,1216 @@
+{
+ "doc_id": "A-B-financial-services--insurance--insurance-distributors",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "link_k",
+   "name": "Link-K Insurance TPA Private Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Link-K Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "paramount",
+   "name": "Paramount Health Services & Ins. TPA Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Medi Assist Healthcare Services (listed): its site states that Medi Assist TPA acquired a 100% stake in Paramount TPA in 2025",
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Paramount Health Services & Ins. TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "mdindia",
+   "name": "MDIndia Health Insurance TPA Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "MDIndia Health Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "heritage",
+   "name": "Heritage Health Insurance TPA Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Heritage Health Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "health_india",
+   "name": "Health India Insurance TPA Services Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Health India Insurance TPA Services"
+   ],
+   "site": null
+  },
+  {
+   "key": "ericson",
+   "name": "Ericson Insurance TPA Pvt. Ltd",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Ericson Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "akna",
+   "name": "AKNA Health Insurance TPA Pvt. Ltd",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "AKNA Health Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "vidal",
+   "name": "Vidal Health Insurance TPA Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Vidal Health Insurance TPA"
+   ],
+   "site": null
+  },
+  {
+   "key": "safeway",
+   "name": "Safeway Insurance TPA Pvt. Ltd.",
+   "cin": null,
+   "basic_industry": "Insurance Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A third party administrator (TPA) registered with IRDAI that services health insurance claims for insurers through its network of hospital agreements.",
+   "aliases": [
+    "Safeway Insurance TPA"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "link_k",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 31141,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "11 Link-K Insurance TPA Private Ltd. 12,759 18,382 0 31,141"
+  },
+  {
+   "company": "link_k",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 12759,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "11 Link-K Insurance TPA Private Ltd. 12,759 18,382 0 31,141"
+  },
+  {
+   "company": "paramount",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 27045,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "15 Paramount Health Services & Ins. TPA Pvt. Ltd. 25,115 2,317 387 27,045"
+  },
+  {
+   "company": "paramount",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 25115,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "15 Paramount Health Services & Ins. TPA Pvt. Ltd. 25,115 2,317 387 27,045"
+  },
+  {
+   "company": "mdindia",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 24684,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "12 MDIndia Health Insurance TPA Pvt. Ltd. 24,103 4,772 4,191 24,684"
+  },
+  {
+   "company": "mdindia",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 24103,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "12 MDIndia Health Insurance TPA Pvt. Ltd. 24,103 4,772 4,191 24,684"
+  },
+  {
+   "company": "heritage",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 17888,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "10 Heritage Health Insurance TPA Pvt. Ltd. 15,260 3,500 872 17,888"
+  },
+  {
+   "company": "heritage",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 15260,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "10 Heritage Health Insurance TPA Pvt. Ltd. 15,260 3,500 872 17,888"
+  },
+  {
+   "company": "health_india",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 16979,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "8 Health India Insurance TPA Services Pvt. Ltd. 15,920 1,368 309 16,979"
+  },
+  {
+   "company": "health_india",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 15920,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "8 Health India Insurance TPA Services Pvt. Ltd. 15,920 1,368 309 16,979"
+  },
+  {
+   "company": "ericson",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 14464,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "4 Ericson Insurance TPA Pvt. Ltd 13,394 1,216 146 14,464"
+  },
+  {
+   "company": "ericson",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 13394,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "4 Ericson Insurance TPA Pvt. Ltd 13,394 1,216 146 14,464"
+  },
+  {
+   "company": "akna",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 14164,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "2 AKNA Health Insurance TPA Pvt. Ltd 6,118 8,046 0 14,164"
+  },
+  {
+   "company": "akna",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 6118,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "2 AKNA Health Insurance TPA Pvt. Ltd 6,118 8,046 0 14,164"
+  },
+  {
+   "company": "vidal",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 12766,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "19 Vidal Health Insurance TPA Pvt. Ltd. 12,150 823 207 12,766"
+  },
+  {
+   "company": "vidal",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 12150,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "19 Vidal Health Insurance TPA Pvt. Ltd. 12,150 823 207 12,766"
+  },
+  {
+   "company": "safeway",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2025 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 11624,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "18 Safeway Insurance TPA Pvt. Ltd. 10,156 1,773 305 11,624"
+  },
+  {
+   "company": "safeway",
+   "measure": "network_agreements",
+   "label": "Hospital network agreements at 31 Mar 2024 (Annexure 11) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 10156,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "18 Safeway Insurance TPA Pvt. Ltd. 10,156 1,773 305 11,624"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "active_tpas",
+   "label": "Active TPAs at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 17,
+   "unit": "TPAs",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 302,
+   "quote": "II.2.12.1 As on 31st March 2025 there are 17 active"
+  },
+  {
+   "measure": "tpa_network_total",
+   "label": "Hospital network agreements of all TPAs at 31 Mar 2025 (hospitals may tie up with more than one TPA) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 273816,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "Total Network Hospitals** 2,44,017 55,342 12,333 2,73,816"
+  },
+  {
+   "measure": "tpa_network_total_fy24",
+   "label": "Hospital network agreements of all TPAs at 31 Mar 2024 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "value": 244017,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "Total Network Hospitals** 2,44,017 55,342 12,333 2,73,816"
+  },
+  {
+   "measure": "tpa_network_added",
+   "label": "Network agreements added by TPAs in 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 55342,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "Total Network Hospitals** 2,44,017 55,342 12,333 2,73,816"
+  },
+  {
+   "measure": "tpa_network_removed",
+   "label": "Network agreements withdrawn or removed in 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 12333,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "Total Network Hospitals** 2,44,017 55,342 12,333 2,73,816"
+  },
+  {
+   "measure": "medi_tpa_network",
+   "label": "Medi Assist Insurance TPA's hospital network agreements at 31 Mar 2025 (a TPA inside the listed group) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 20204,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "13 Medi Assist Insurance TPA Pvt. Ltd. 19,305 2,187 1,288 20,204"
+  },
+  {
+   "measure": "medi_tpa_network_fy24",
+   "label": "Medi Assist Insurance TPA's hospital network agreements at 31 Mar 2024 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "value": 19305,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "13 Medi Assist Insurance TPA Pvt. Ltd. 19,305 2,187 1,288 20,204"
+  },
+  {
+   "measure": "raksha_network_fy24",
+   "label": "Raksha Health Insurance TPA's network agreements at 31 Mar 2024, before its merger into Medi Assist Insurance TPA (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2024",
+   "value": 12569,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "17 Raksha Health Insurance TPA Pvt. Ltd.@ 12,569 0 0 0"
+  },
+  {
+   "measure": "fhpl_network",
+   "label": "Family Health Plan Insurance TPA's network agreements at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 28257,
+   "unit": "agreements",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 413,
+   "quote": "5 Family Health Plan Insurance TPA Ltd. 26,644 1,830 217 28,257"
+  },
+  {
+   "measure": "tpa_claims_no",
+   "label": "Health claims settled through TPAs, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 224.08,
+   "unit": "lakh claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "tpa_claims_amt",
+   "label": "Health claims paid through TPAs, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 55090.59,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "inhouse_claims_no",
+   "label": "Health claims settled in-house by insurers, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 101.93,
+   "unit": "lakh claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "inhouse_claims_amt",
+   "label": "Health claims paid in-house, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 39157.02,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "health_claims_no",
+   "label": "All health claims settled by general and health insurers, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 326.01,
+   "unit": "lakh claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "health_claims_amt",
+   "label": "All health claims paid, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 94247.6,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Total 224.08 55,090.59 101.93 39,157.02 326.01 94,247.60"
+  },
+  {
+   "measure": "tpa_cashless_no",
+   "label": "Cashless-only claims settled through TPAs, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 136.33,
+   "unit": "lakh claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Only Cashless 136.33 37,574.02 52.62 24,963.30 188.95 62,537.32"
+  },
+  {
+   "measure": "tpa_cashless_amt",
+   "label": "Cashless-only claims paid through TPAs, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 37574.02,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "Only Cashless 136.33 37,574.02 52.62 24,963.30 188.95 62,537.32"
+  },
+  {
+   "measure": "avg_claim",
+   "label": "Average amount paid per health claim, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 28910,
+   "unit": "rupees",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "per claim was `28,910. In terms of number of claims"
+  },
+  {
+   "measure": "tpa_share_claims",
+   "label": "Share of health claims settled through TPAs, by number, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 69,
+   "unit": "% of claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "settled, 69 per cent of the claims were settled through"
+  },
+  {
+   "measure": "inhouse_share_claims",
+   "label": "Share settled in-house, by number, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 31,
+   "unit": "% of claims",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 274,
+   "quote": "TPAs and the balance 31 per cent of the claims were"
+  },
+  {
+   "measure": "health_premium",
+   "label": "Health insurance gross premium of general and health insurers, 2024-25 (excl. PA and travel) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 117504.82,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Total 268.29 264.90 5,728.71 5,806.47 1,07,680.74 1,17,504.82"
+  },
+  {
+   "measure": "health_premium_fy24",
+   "label": "Health insurance gross premium, 2023-24 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY24",
+   "value": 107680.74,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Total 268.29 264.90 5,728.71 5,806.47 1,07,680.74 1,17,504.82"
+  },
+  {
+   "measure": "health_lives",
+   "label": "Lives covered by health insurance, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 5806.47,
+   "unit": "lakh lives",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Total 268.29 264.90 5,728.71 5,806.47 1,07,680.74 1,17,504.82"
+  },
+  {
+   "measure": "health_policies",
+   "label": "Health insurance policies, 2024-25 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 264.9,
+   "unit": "lakh policies",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Total 268.29 264.90 5,728.71 5,806.47 1,07,680.74 1,17,504.82"
+  },
+  {
+   "brackets": "figure",
+   "measure": "health_premium_growth",
+   "label": "Growth in health insurance gross premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 9.12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "(Growth in %) (18.49) (-1.26) (4.15) (1.36) (20.32) (9.12)"
+  },
+  {
+   "measure": "group_health_premium",
+   "label": "Group health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 61434.68,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Group Business 37.29 13.05 2,559.09 2,751.01 55,666.01 61,434.68"
+  },
+  {
+   "measure": "indiv_health_premium",
+   "label": "Individual health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 46611.39,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Individual Business 230.99 251.85 558.57 601.46 41,501.06 46,611.39"
+  },
+  {
+   "measure": "govt_health_premium",
+   "label": "Government-sponsored health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 9458.75,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 272,
+   "quote": "Government 0.00025 0.00026 2,611.04 2,454.00 10,513.67 9,458.75"
+  },
+  {
+   "measure": "health_icr",
+   "label": "Incurred claims ratio, health insurance, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 86.98,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 273,
+   "quote": "Total 115.28 95.25 93.75 92.41 75.06 77.93 88.15 86.98"
+  },
+  {
+   "measure": "health_icr_fy24",
+   "label": "Incurred claims ratio, health insurance, 2023-24 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY24",
+   "value": 88.15,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 273,
+   "quote": "Total 115.28 95.25 93.75 92.41 75.06 77.93 88.15 86.98"
+  },
+  {
+   "measure": "brokers_registered",
+   "label": "Registered insurance brokers at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 954,
+   "unit": "brokers",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "II.2.3.1 The number of registered brokers is 954 as"
+  },
+  {
+   "measure": "brokers_valid",
+   "label": "Valid insurance brokers at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 771,
+   "unit": "brokers",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "stood at 771 and remaining 183 are not in force as"
+  },
+  {
+   "measure": "brokers_direct",
+   "label": "Direct brokers among valid brokers (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 690,
+   "unit": "brokers",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "of 690 direct brokers, 77 composite brokers and 4"
+  },
+  {
+   "measure": "brokers_composite",
+   "label": "Composite brokers among valid brokers (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 77,
+   "unit": "brokers",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "of 690 direct brokers, 77 composite brokers and 4"
+  },
+  {
+   "measure": "broker_new_cor",
+   "label": "New broker certificates of registration issued in 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 100,
+   "unit": "certificates",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "Total 100 new Certificate of Registrations (CoR) were"
+  },
+  {
+   "measure": "broker_renewed",
+   "label": "Broker registrations renewed in 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 215,
+   "unit": "registrations",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "brokers. During the period, 215 insurance broker"
+  },
+  {
+   "measure": "corporate_agents",
+   "label": "Active corporate agents at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 661,
+   "unit": "corporate agents",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "2025, there are 661 active Corporate Agents,"
+  },
+  {
+   "measure": "corporate_agents_banks",
+   "label": "Banks among active corporate agents (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 237,
+   "unit": "banks",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "Total 237 424 661"
+  },
+  {
+   "measure": "corporate_agents_others",
+   "label": "NBFCs and others among active corporate agents (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 424,
+   "unit": "entities",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 297,
+   "quote": "Total 237 424 661"
+  },
+  {
+   "measure": "web_agg_certified",
+   "label": "Certified insurance web aggregators at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 32,
+   "unit": "web aggregators",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 300,
+   "quote": "Insurance Web Aggregators is 32 and the active"
+  },
+  {
+   "measure": "web_agg_active",
+   "label": "Active insurance web aggregators at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 22,
+   "unit": "web aggregators",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 300,
+   "quote": "Insurance Web Aggregators are 22."
+  },
+  {
+   "measure": "web_agg_premium",
+   "label": "Premium procured by web aggregators, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 83.43,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Total premium procured: `83.43 Crore"
+  },
+  {
+   "measure": "web_agg_policies",
+   "label": "Policies issued through web aggregators, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 331498,
+   "unit": "policies",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Total number of policies issued: 3,31,498"
+  },
+  {
+   "measure": "posp_total",
+   "label": "Point of sales persons (POSPs) at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 2718487,
+   "unit": "persons",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Total 428 27,18,487"
+  },
+  {
+   "measure": "posp_brokers",
+   "label": "POSPs sponsored by insurance brokers at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 1481248,
+   "unit": "persons",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Insurance Brokers 302 14,81,248"
+  },
+  {
+   "measure": "posp_broker_sponsors",
+   "label": "Brokers sponsoring POSPs (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 302,
+   "unit": "brokers",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Insurance Brokers 302 14,81,248"
+  },
+  {
+   "measure": "misp_total",
+   "label": "Motor insurance service providers at 31 Mar 2025 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 26316,
+   "unit": "MISPs",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Total 57 26,316"
+  },
+  {
+   "measure": "misp_brokers",
+   "label": "MISPs sponsored by insurance brokers (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 16230,
+   "unit": "MISPs",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 301,
+   "quote": "Insurance Brokers 32 16,230"
+  },
+  {
+   "measure": "agents_life",
+   "label": "Individual agents of life insurers at 31 Mar 2025 (lakh) (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "31 Mar 2025",
+   "value": 31.23,
+   "unit": "lakh agents",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 295,
+   "quote": "March 31, 2025 was 31.23 lakhs as against 28.95"
+  },
+  {
+   "measure": "health_ch_brokers",
+   "label": "Brokers' share of health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 31.98,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "3 Brokers 0.00 52.99 10.77 31.98"
+  },
+  {
+   "measure": "health_ch_brokers_group",
+   "label": "Brokers' share of group health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 52.99,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "3 Brokers 0.00 52.99 10.77 31.98"
+  },
+  {
+   "measure": "health_ch_brokers_indiv",
+   "label": "Brokers' share of individual health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 10.77,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "3 Brokers 0.00 52.99 10.77 31.98"
+  },
+  {
+   "measure": "health_ch_agents",
+   "label": "Individual agents' share of health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 30.57,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "1 Individual Agents 0.00 3.70 72.19 30.57"
+  },
+  {
+   "measure": "health_ch_agents_indiv",
+   "label": "Individual agents' share of individual health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 72.19,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "1 Individual Agents 0.00 3.70 72.19 30.57"
+  },
+  {
+   "measure": "health_ch_banks",
+   "label": "Banks' share of health insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 8.21,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "i. Banks 0.00 11.25 5.85 8.21"
+  },
+  {
+   "measure": "health_ch_ca_others",
+   "label": "Other corporate agents' share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 3.47,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "ii. Others 0.07 5.83 1.04 3.47"
+  },
+  {
+   "measure": "health_ch_online",
+   "label": "Direct online share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 1.68,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "i. Online 0.00 0.26 3.88 1.68"
+  },
+  {
+   "measure": "health_ch_direct_other",
+   "label": "Direct sale other than online, share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 23.69,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "ii. Other than Online 99.93 25.90 5.34 23.69"
+  },
+  {
+   "measure": "health_ch_webagg",
+   "label": "Web aggregators' share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 0.05,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "7 Web aggregators 0.00 0.00 0.12 0.05"
+  },
+  {
+   "measure": "health_ch_pos",
+   "label": "Point of sales share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 0.2,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "9 Point of Sales 0.00 0.00 0.52 0.20"
+  },
+  {
+   "measure": "health_ch_imf",
+   "label": "Insurance marketing firms' share of health premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 0.13,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 306,
+   "quote": "8 Insurance Marketing Firms 0.00 0.04 0.29 0.13"
+  },
+  {
+   "measure": "gi_ch_brokers",
+   "label": "Brokers' share of general insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 40.08,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 305,
+   "quote": "3. Brokers 34.9 45.63 3.15 40.08"
+  },
+  {
+   "measure": "gi_ch_direct",
+   "label": "Direct business share of general insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 23.65,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 305,
+   "quote": "Direct Business (Total) 29.13 21.33 10.63 23.65"
+  },
+  {
+   "measure": "gi_ch_agents",
+   "label": "Individual agents' share of general insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 19.96,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 305,
+   "quote": "1. Individual Agents 31.37 14.64 0.00 19.96"
+  },
+  {
+   "measure": "gi_ch_ca",
+   "label": "Corporate agents' share of general insurance premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 8.69,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 305,
+   "quote": "Corporate Agents (Total) 0.91 13.83 0.01 8.69"
+  },
+  {
+   "measure": "gi_ch_brokers_private",
+   "label": "Brokers' share at private general insurers, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 45.63,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 305,
+   "quote": "3. Brokers 34.9 45.63 3.15 40.08"
+  },
+  {
+   "measure": "life_ch_agents",
+   "label": "Individual agents' share of life individual new business premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 49.44,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 304,
+   "quote": "1 Individual Agents 22.80 93.86 49.44 1.40 2.07 1.87"
+  },
+  {
+   "measure": "life_ch_banks",
+   "label": "Bank corporate agents' share of life individual new business premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 32.59,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 304,
+   "quote": "2 Corporate Agents- Banks 49.66 4.13 32.59 21.28 0.10 6.23"
+  },
+  {
+   "measure": "life_ch_brokers",
+   "label": "Brokers' share of life individual new business premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 3.72,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 304,
+   "quote": "4 Brokers 5.81 0.23 3.72 7.28 0.24 2.28"
+  },
+  {
+   "measure": "life_ch_brokers_group",
+   "label": "Brokers' share of life group new business premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 2.28,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 304,
+   "quote": "4 Brokers 5.81 0.23 3.72 7.28 0.24 2.28"
+  },
+  {
+   "measure": "life_ch_direct",
+   "label": "Direct business share of life individual new business premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 10.68,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 304,
+   "quote": "5 Direct Business 17.09 0.00 10.68 52.45 97.58 84.52"
+  },
+  {
+   "measure": "life_commission",
+   "label": "Commission paid by life insurers, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 60800,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 248,
+   "quote": "amount of `60,800 crore as commission. The"
+  },
+  {
+   "measure": "life_commission_ratio",
+   "label": "Life insurers' commission expenses ratio, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 6.86,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 248,
+   "quote": "increased to 6.86 per cent in 2024-25 from 6.21 per"
+  },
+  {
+   "measure": "life_commission_ratio_fy24",
+   "label": "Life insurers' commission expenses ratio, 2023-24 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY24",
+   "value": 6.21,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 248,
+   "quote": "increased to 6.86 per cent in 2024-25 from 6.21 per"
+  },
+  {
+   "measure": "nonlife_commission",
+   "label": "Gross commission expenses of the non-life industry, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 47266,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 252,
+   "quote": "expense of `47,266 crore for the entire non-life"
+  },
+  {
+   "measure": "health_share_nonlife",
+   "label": "Health's share of non-life premium, 2024-25 (IRDAI Annual Report 2024-25, read 22 Dec 2026 04:25 IST)",
+   "period": "FY25",
+   "value": 41.42,
+   "unit": "% of premium",
+   "source_kind": "regulator_table",
+   "link": "https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163",
+   "page": 251,
+   "quote": "largest segment with a contribution of 41.42 percent"
+  }
+ ]
+}

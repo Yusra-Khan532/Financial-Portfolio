@@ -36,11 +36,17 @@ def test_tega_keeps_the_providers_later_figure_with_a_note_naming_both():
 
 def test_ndtv_negative_provider_equity_is_not_shown_and_the_reason_names_the_march_figure():
     v = _view(-19.27)
-    snapshot._de_checks(v, NDTV, "NDTV")
+    # 23 Dec 2026: with its quarters since March (the losses that explain the provider's equity below zero; without them the note no longer
+    # claims it: tests/test_de_faults_899.py)
+    q = {"period": "quarterly", "periods": ["Mar 2026", "Jun 2026", "Sep 2026"], "periodEnds": ["2026-03-31", "2026-06-30", "2026-09-30"],
+         "rows": {"net_profit": [-97.84, -81.64, -63.27]}}
+    snapshot._de_checks(v, NDTV, "NDTV", q)
     assert "debt_to_equity" not in v["latest"]
     assert v["blanks"]["debt_to_equity"].startswith("Debt / equity is not shown: the latest balance sheet the data provider holds (after Mar 2026) "
                                                     "has shareholders' equity below zero")
-    assert v["blanks"]["debt_to_equity"].endswith("The FY26 balance sheet in the tables gives 1.45 (borrowings Rs 186.02 Cr against equity Rs 128.26 Cr).")
+    assert ("The FY26 balance sheet in the tables gives 1.45 (borrowings Rs 186.02 Cr against equity Rs 128.26 Cr)."
+            " Losses since then (Rs 144.91 Cr in the 2 quarters to Sep 2026) are more than that equity.") in v["blanks"]["debt_to_equity"]
+    assert v["blanks"]["debt_to_equity"].endswith("are more than that equity.")
 
 
 def test_an_insurer_shows_no_debt_to_equity_with_its_reason():

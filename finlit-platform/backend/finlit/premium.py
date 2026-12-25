@@ -33,7 +33,7 @@ router = APIRouter(prefix="/api/premium")
 
 FRESH_SECONDS = {"markets": 300, "commodities": 900, "fundamentals": 900, "search": 3600}
 STALE_SECONDS = 24 * 3600
-# Task #923, B5 (22 Dec 2026): FinEdge's feed ends on 26 Dec 2026. Every good answer is also kept, compressed, well past the day-long copy,
+# Task #923, B5 (22 Dec 2026): FinEdge's feed ends (finedge_end.py). Every good answer is also kept, compressed, well past the day-long copy,
 # so that once the provider stops a member sees the last figures with their date, never an error. Redis on the 2 GB server has a fixed
 # maxmemory (256 MB, allkeys-lru, deploy/aws/docker-compose.aws.yml) shared with the live caches and sessions, and the views a member can ask
 # for are unbounded (any company x basis x period, any search, any date window), so the kept copies have a hard total:
@@ -311,7 +311,7 @@ async def cached_get(request: Request, kind: str, path: str, params: Dict[str, s
         return Response(content=body, media_type="application/json", headers={**NO_STORE, "X-Cache": "miss"})
     if status in (400, 404, 422):
         return Response(content=body, status_code=status, media_type="application/json", headers=NO_STORE)
-    # Anything else (the provider refusing our key, timing out, failing; after 26 Dec 2026 its feed has ended) is the provider's problem, never the
+    # Anything else (the provider refusing our key, timing out, failing; after its last day its feed has ended) is the provider's problem, never the
     # member's session: the last copy FinLit kept, labelled with its date (task #923, B5); only with no copy at all the friendly error, which says so
     kept = await serve_kept(redis, key, getattr(app.state.store, "pool", None))
     if kept is not None:

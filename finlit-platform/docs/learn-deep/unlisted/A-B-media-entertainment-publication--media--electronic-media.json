@@ -1,0 +1,387 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--electronic-media",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "indianews",
+   "name": "Independent News Service Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channel India TV Speed News is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "Independent News Service"
+   ],
+   "site": null
+  },
+  {
+   "key": "directnew",
+   "name": "Direct New Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channels News X and NewsX World are listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "Direct New"
+   ],
+   "site": null
+  },
+  {
+   "key": "bbcgni",
+   "name": "BBC Global News India Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channels include BBC World News, by TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "BBC Global News India"
+   ],
+   "site": null
+  },
+  {
+   "key": "ibnlokmat",
+   "name": "IBN Lokmat News Private Ltd",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channel News 18 Marathi is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "IBN Lokmat News"
+   ],
+   "site": null
+  },
+  {
+   "key": "zeeakaash",
+   "name": "Zee Akaash News Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channel Zee 24 Ghanta is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "Zee Akaash News"
+   ],
+   "site": null
+  },
+  {
+   "key": "infotv",
+   "name": "Information TV Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private television broadcaster whose pay channel India News is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+   "aliases": [
+    "Information TV"
+   ],
+   "site": null
+  },
+  {
+   "key": "gnbpl",
+   "name": "Gujarat News Broadcasters Private Limited",
+   "cin": null,
+   "basic_industry": "Electronic Media",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The company behind VTV News, a 24x7 Gujarati news channel, whose advertising and marketing rights Sambhaav Media holds; an associate of Sambhaav Media from 4 Dec 2025, by Sambhaav Media's Annual Report 2025-26.",
+   "aliases": [
+    "Gujarat News Broadcasters",
+    "GNBPL"
+   ],
+   "site": "sambhaav.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "indianews",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 121,
+   "quote": "30. Independent News Service Pvt Limited 01"
+  },
+  {
+   "company": "directnew",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 2,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "20. Direct New Private Limited 02"
+  },
+  {
+   "company": "bbcgni",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 2,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "23. BBC Global News India Private Limited 02"
+  },
+  {
+   "company": "ibnlokmat",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 121,
+   "quote": "31. IBN Lokmat News Private Ltd 01"
+  },
+  {
+   "company": "zeeakaash",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 121,
+   "quote": "36. Zee Akaash News Private Limited 01"
+  },
+  {
+   "company": "infotv",
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels reported to TRAI",
+   "period": "30 Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 1,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "25. Information TV Private Limited 01"
+  },
+  {
+   "company": "gnbpl",
+   "measure": "stake_held_by_listed_group",
+   "label": "Share held by Sambhaav Media",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 36.85,
+   "unit": "%",
+   "source_kind": "annual_report",
+   "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+   "page": 36,
+   "quote": "Extend of Holding % 36.85"
+  },
+  {
+   "company": "gnbpl",
+   "measure": "net_worth_attributable",
+   "label": "Net worth attributable to Sambhaav Media's holding, latest audited balance sheet",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 2421.88,
+   "unit": "Rs lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+   "page": 36,
+   "quote": "Net worth attributable to Shareholding as per latest audited Balance Sheet 2421.88"
+  },
+  {
+   "company": "gnbpl",
+   "measure": "profit_share_consolidated",
+   "label": "Profit for the year of the associate considered in Sambhaav Media's consolidation",
+   "period": "FY26 (from 4 Dec 2025)",
+   "period_end": "2026-03-31",
+   "value": 2.38,
+   "unit": "Rs lakh",
+   "source_kind": "annual_report",
+   "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+   "page": 36,
+   "quote": "i. Considered in Consolidation 2.38 (net)"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "tv_channels_permitted",
+   "label": "TV channels permitted by the Ministry of Information and Broadcasting",
+   "period": "31 Dec 2025",
+   "value": 920,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 64,
+   "quote": "Currently, there are 920 permitted TV channels in India as on December 31, 2025."
+  },
+  {
+   "measure": "tv_news_channels",
+   "label": "News and current affairs TV channels permitted",
+   "period": "31 Dec 2025",
+   "value": 415,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 65,
+   "quote": "Out of the above total channels, the share of News and Non-News channels is 415 and 505 respectively."
+  },
+  {
+   "measure": "tv_non_news_channels",
+   "label": "Non-news TV channels permitted",
+   "period": "31 Dec 2025",
+   "value": 505,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 65,
+   "quote": "Out of the above total channels, the share of News and Non-News channels is 415 and 505 respectively."
+  },
+  {
+   "measure": "digital_arms_tv",
+   "label": "Digital arms of TV channels that furnished information under the IT Rules, 2021",
+   "period": "Annual Report 2025-26",
+   "value": 97,
+   "unit": "publishers",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 57,
+   "quote": "Digital arms of TV Channels 97"
+  },
+  {
+   "measure": "digital_publishers",
+   "label": "Digital publishers that furnished information under the IT Rules, 2021",
+   "period": "Annual Report 2025-26",
+   "value": 4359,
+   "unit": "publishers",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 57,
+   "quote": "TOTAL 4359"
+  },
+  {
+   "measure": "pay_broadcasters",
+   "label": "Pay broadcasters",
+   "period": "30 Sep 2026",
+   "value": 37,
+   "unit": "broadcasters",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "1. Number of pay Broadcasters 37"
+  },
+  {
+   "measure": "permitted_satellite_tv_channels",
+   "label": "Private satellite TV channels permitted",
+   "period": "30 Sep 2026",
+   "value": 918,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "2. Number of permitted private satellite TV channels 918"
+  },
+  {
+   "measure": "pay_tv_channels",
+   "label": "Pay TV channels",
+   "period": "30 Sep 2026",
+   "value": 342,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 116,
+   "quote": "3. Number of pay TV channels 342"
+  },
+  {
+   "measure": "downlink_channels",
+   "label": "Permitted satellite TV channels available for downlinking in India",
+   "period": "30 Sep 2026",
+   "value": 909,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 15,
+   "quote": "out of 909 permitted satellite TV channels that are available for downlinking in India, 342 TV channels are declared as pay TV channels as on 30th September 2026."
+  },
+  {
+   "measure": "fta_channels",
+   "label": "Free-to-air channels (approximate)",
+   "period": "30 Sep 2026",
+   "value": 567,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 15,
+   "quote": "remaining approximately 567 channels, permitted by MIB, are considered as Free-to-Air (FTA) channels."
+  },
+  {
+   "measure": "pay_news_channels",
+   "label": "Pay TV channels in the News and Current Affairs genre",
+   "period": "30 Sep 2026",
+   "value": 61,
+   "unit": "channels",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 120,
+   "quote": "3 News and Current Affairs 61"
+  },
+  {
+   "measure": "broadcasting_scheme_outlay",
+   "label": "Central sector scheme outlay, broadcasting sector (GBS)",
+   "period": "FY 2025-26",
+   "value": 556.63,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 149,
+   "quote": "3. Broadcasting (a+b) 556.63"
+  },
+  {
+   "measure": "bind_outlay",
+   "label": "Broadcasting Infrastructure Network Development (BIND) outlay",
+   "period": "FY 2025-26",
+   "value": 548.34,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 149,
+   "quote": "b. BIND 548.34"
+  },
+  {
+   "measure": "community_radio_outlay",
+   "label": "Supporting Community Radio Movement in India outlay",
+   "period": "FY 2025-26",
+   "value": 8.29,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 149,
+   "quote": "a. Supporting Community Radio Movement in India 8.29"
+  }
+ ]
+}

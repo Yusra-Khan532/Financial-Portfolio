@@ -74,6 +74,16 @@ def _mf_clock(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _capture_not_over(monkeypatch):
+    """The FinEdge capture sends nothing from finedge_end.CAPTURE_STOPS_AT on (#899). Its tests use the real clock, so they see an end far ahead and
+    still pass after that day; the stop itself is tested with an explicit instant (tests/test_finedge_plan_files_899.py)."""
+    from datetime import datetime, timezone
+    from finlit import finedge_capture
+    monkeypatch.setattr(finedge_capture, "CAPTURE_STOPS_AT", datetime(2099, 1, 1, tzinfo=timezone.utc))
+    monkeypatch.setattr(finedge_capture, "FINAL_EARLIEST", datetime(2098, 1, 1, tzinfo=timezone.utc))
+
+
+@pytest.fixture(autouse=True)
 def _no_instant_fill(monkeypatch):
     """Adding a fund starts a background fill of its returns from the public mirror; no test may reach the network."""
     try:
@@ -213,6 +223,30 @@ def _ai_outside_on_as_the_tests_were_written():
     ai_modes.reset()
 
 
+class rows_set_aside:
+    """async with rows_set_aside(pool, "company_classification"): the table's rows are copied, the table is emptied for the block, and afterwards
+    it holds exactly the copied rows again (whatever the block wrote is gone). For a test whose answer depends on a whole table that other tests
+    write to (22 Dec 2026: test_taxonomy's classify_all() left 5,745 classifications, and test_isin's industry list then started with
+    "Industrial Products"), and for a test that writes a whole table and must leave it as it found it."""
+
+    def __init__(self, pool, table: str):
+        assert table.replace("_", "").isalnum(), table
+        self.pool, self.table, self.rows = pool, table, []
+
+    async def __aenter__(self):
+        async with self.pool.acquire() as conn:
+            self.rows = await conn.fetch(f"SELECT * FROM {self.table}")   # nosec B608 - a table name checked above
+            await conn.execute(f"DELETE FROM {self.table}")                 # nosec B608
+        return self
+
+    async def __aexit__(self, *exc):
+        async with self.pool.acquire() as conn, conn.transaction():
+            await conn.execute(f"DELETE FROM {self.table}")                 # nosec B608
+            if self.rows:
+                await conn.copy_records_to_table(self.table, records=[tuple(r.values()) for r in self.rows], columns=list(self.rows[0].keys()))
+        return False
+
+
 @pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
@@ -295,3 +329,28 @@ def _let_old_apps_go():
     objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
     yield
     _forget_route_functions()
+
+
+# CI speed (22 Dec 2026): the Learn loader's two pure hot functions keep their answers for the session (tests/learn_memo.py).
+from learn_memo import _learn_memo  # noqa: E402,F401
+
+
+LEARN_MEASURE_SAMPLE = 6   # questions per kind
+
+
+@pytest.fixture
+def learn_measure_sample(monkeypatch):
+    """CI speed (23 Dec 2026): ask/passages.evaluate (the weekly retrieval test) also measures the Learn pieces (learn/evaluate.measure): every
+    question of the Learn set searched over every piece, inside a 300 s time box. Both grow with the Learn pack, so the work grows about as its
+    square: after train 20a (61 Learn files) test_ask_623 took 468 s on CI against 191 s the day before. The tests that use this fixture never read
+    that part of the answer; they get the same measure, through the same code, on the first LEARN_MEASURE_SAMPLE questions of each kind
+    (topic, company-deep, company, item) in the set's own order. The full set, and what it must find, is tested in test_learn_pieces_844.py,
+    which does not use this fixture."""
+    from finlit.learn import evaluate as learn_eval
+    whole = learn_eval.questions
+
+    async def sample(conn):
+        qs, per = await whole(conn), {}
+        return [q for q in qs if per.setdefault(q["kind"], []).append(q) or len(per[q["kind"]]) <= LEARN_MEASURE_SAMPLE]
+
+    monkeypatch.setattr(learn_eval, "questions", sample)

@@ -113,7 +113,7 @@ pg = pytest.mark.integration
 
 @pg
 async def test_a_company_is_dated_by_its_own_change_else_its_latest_results_before_its_build_else_not_at_all(store):  # noqa: F811
-    from finlit.web import COMPANY_DATES
+    from finlit.sitemapdays import COMPANY_DATES
     syms = ("ZZDCHG", "ZZDRES", "ZZDNONE")
     async with store.pool.acquire() as conn:
         async def clean():

@@ -1,0 +1,134 @@
+{
+ "doc_id": "B78",
+ "path": "/learn/economy/dupont-analysis-roe",
+ "title": "The DuPont breakdown of ROE: margin, turnover and leverage, with worked examples",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How return on equity splits into profit margin, asset turnover and leverage, and what the split shows for three of FinLit's companies.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FY26 results and the 23 Dec 2026 close</b></span><span>Next release <b>Q3 FY27 results, Jan–Feb 2027</b></span><span>Source: FinLit (company filings, NSE prices)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Return on equity": "Net profit as a percentage of shareholders' equity: how much profit each rupee of equity earned.",
+  "Asset turnover": "Sales divided by total assets: how many rupees of sales each rupee of assets produced.",
+  "Financial leverage": "Total assets divided by shareholders' equity: how many rupees of assets each rupee of equity supports."
+ },
+ "questions": [
+  "What is the DuPont breakdown of ROE?",
+  "Why can two companies with the same ROE be very different?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is the DuPont breakdown of ROE?",
+   "a": "ROE = net profit margin × asset turnover × leverage. FY26: ITC 23.0% × 0.96 × 1.29 = 28.5%; L&T 5.6% × 0.63 × 4.14 = 14.7% (FinLit).",
+   "src": "From The DuPont breakdown of ROE › The three parts · FinLit"
+  },
+  {
+   "q": "Why can two companies with the same ROE be very different?",
+   "a": "The same ROE can come from margin, turnover or debt; a return built on leverage moves more when profits fall.",
+   "src": "From The DuPont breakdown of ROE › How to read it · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "ROE = net profit margin × asset turnover × leverage. In FY26 ITC's ROE rested on margin, L&T's and HDFC Bank's on leverage.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>ITC ROE, FY26</small><b>28.5%</b><span>Margin 23.0% · FinLit</span></div><div class=\"kd-tile\"><small>L&T ROE, FY26</small><b>14.7%</b><span>Leverage 4.14× · FinLit</span></div><div class=\"kd-tile\"><small>HDFC Bank ROE, FY26</small><b>13.1%</b><span>Leverage 8.44× · FinLit</span></div><div class=\"kd-tile\"><small>Formula</small><b>M × T × L</b><span>Margin × turnover × leverage</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 36
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The three parts",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Multiplying the three parts cancels sales and assets, leaving net profit ÷ equity: the ROE itself.",
+   "body_html": "<p><span class=\"kd-term\">Return on equity</span><button type=\"button\" class=\"kd-i\" data-g=\"Return on equity\" aria-label=\"What is Return on equity?\">i</button> = (net profit ÷ sales) × (sales ÷ total assets) × (total assets ÷ equity). The middle part is <span class=\"kd-term\">Asset turnover</span><button type=\"button\" class=\"kd-i\" data-g=\"Asset turnover\" aria-label=\"What is Asset turnover?\">i</button>; the last is <span class=\"kd-term\">Financial leverage</span><button type=\"button\" class=\"kd-i\" data-g=\"Financial leverage\" aria-label=\"What is Financial leverage?\">i</button>.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Part</th><th>Worked out as</th><th>What it shows</th></tr></thead><tbody><tr><td>Net profit margin</td><td>Net profit ÷ sales</td><td>How much of each rupee of sales is kept as profit</td></tr><tr><td>Asset turnover</td><td>Sales ÷ total assets</td><td>How hard the assets work</td></tr><tr><td>Leverage</td><td>Total assets ÷ equity</td><td>How much of the assets is funded by borrowing and other liabilities</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 87
+  },
+  {
+   "no": 3,
+   "key": "worked",
+   "title": "Worked examples from FinLit's data",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "FY26 consolidated figures: ITC earns a high margin on little leverage; L&T a thin margin on more leverage; HDFC Bank's assets turn over slowly and are mostly funded by deposits.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>FY26</th><th>Net profit margin</th><th>Asset turnover</th><th>Leverage</th><th>ROE</th></tr></thead><tbody><tr><td>ITC</td><td>23.0%</td><td>0.96×</td><td>1.29×</td><td>28.5%</td></tr><tr><td>Larsen & Toubro</td><td>5.6%</td><td>0.63×</td><td>4.14×</td><td>14.7%</td></tr><tr><td>HDFC Bank</td><td>21.8%</td><td>0.07×</td><td>8.44×</td><td>13.1%</td></tr></tbody></table></div><p>Worked on year-end equity and assets, so the ROE differs from FinLit's trailing ROE on each company page, which uses the latest four quarters. For HDFC Bank the sales figure is FinLit's revenue line for the bank. Sources: <a class=\"kd-lk2\" href=\"/stocks/ITC\">FinLit: ITC</a>, <a class=\"kd-lk2\" href=\"/stocks/LT\">FinLit: Larsen & Toubro</a>, <a class=\"kd-lk2\" href=\"/stocks/HDFCBANK\">FinLit: HDFC Bank</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 76
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read the trend in each part over several years: a rising ROE from margin or turnover is a different thing from one that rises with borrowing.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Change</th><th>What it means</th></tr></thead><tbody><tr><td>Margin up</td><td>More profit kept from each rupee of sales</td></tr><tr><td>Turnover up</td><td>More sales from the same assets</td></tr><tr><td>Leverage up</td><td>More assets funded by liabilities: the return moves more with profit</td></tr><tr><td>Comparing sectors</td><td>Banks run high leverage by design; compare a bank with banks</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 48
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on the DuPont breakdown.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is the DuPont breakdown of ROE?</summary><div><p>It splits return on equity into three parts multiplied together: net profit margin (profit ÷ sales), asset turnover (sales ÷ assets) and leverage (assets ÷ equity). In FY26, ITC's 28.5% came mostly from a 23.0% margin, Larsen & Toubro's 14.7% from 4.14 times leverage on a 5.6% margin, and HDFC Bank's 13.1% from 8.44 times leverage on assets that turn over 0.07 times (FinLit, FY26 consolidated, year-end equity).</p></div></details><details class=\"kd-dd\"><summary>Why can two companies with the same ROE be very different?</summary><div><p>Because the same ROE can come from a high margin, from selling a lot for the assets used, or from funding assets with debt. A return built on leverage moves more when profits fall, since the borrowings stay the same; the DuPont split shows which part is doing the work.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 136
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Net profit, sales, total assets and equity are FY26 consolidated figures from FinLit's financials, year to 31 Mar 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/stocks/ITC\">FinLit: ITC</a>: FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/stocks/LT\">FinLit: Larsen & Toubro</a>: FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/stocks/HDFCBANK\">FinLit: HDFC Bank</a>: FY26 (year to 31 Mar 2026), consolidated profit and loss and balance sheet, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 63
+  }
+ ]
+}

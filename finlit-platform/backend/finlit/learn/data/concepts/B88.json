@@ -1,0 +1,129 @@
+{
+ "doc_id": "B88",
+ "path": "/learn/economy/xirr-return-on-dated-cash-flows",
+ "title": "XIRR: the yearly return on money put in and taken out on different dates",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How XIRR turns dated investments and withdrawals into one yearly rate: the equation, how it is solved, and a worked illustration.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>A method</b>; illustration on assumed cash flows</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: FinLit (arithmetic)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "XIRR": "The yearly rate of return that makes a set of dated cash flows, in and out, add to zero when each is discounted from its own date.",
+  "Cash flow": "Money put into an investment (counted as negative) or taken out of it (positive), on a given date.",
+  "Discounting": "Valuing an amount at an earlier date by dividing by (1 + rate) raised to the time between, in years."
+ },
+ "questions": [
+  "What is my portfolio's XIRR, given these dated cash flows?",
+  "Why is XIRR different from the simple return?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is my portfolio's XIRR, given these dated cash flows?",
+   "a": "XIRR is the yearly r with Σ CFᵢ ÷ (1 + r)^(daysᵢ ÷ 365) = 0, found by trial; in FinLit's illustration on assumed cash flows it is 7.7%.",
+   "src": "From XIRR › The method · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "XIRR is the one yearly rate at which all the dated money in and out adds to zero; in FinLit's illustration on assumed cash flows it is 7.7% a year, against a simple gain of 36.7%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Put in</small><b>₹1,50,000</b><span>Two dates · illustration</span></div><div class=\"kd-tile\"><small>Taken out or held</small><b>₹2,05,000</b><span>Two dates · illustration</span></div><div class=\"kd-tile\"><small>Simple gain</small><b>36.7%</b><span>Ignores the dates</span></div><div class=\"kd-tile\"><small>XIRR</small><b>7.7%</b><span>A year · illustration</span></div><div class=\"kd-tile\"><small>Period</small><b>5.0 years</b><span>3 Jan 2022 to 24 Dec 2026</span></div><div class=\"kd-tile\"><small>Day count</small><b>365</b><span>Days ÷ 365 = years</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The method",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "XIRR is the rate r that solves Σ CFᵢ ÷ (1 + r)^(daysᵢ ÷ 365) = 0, with money in negative, money out and today's value positive.",
+   "body_html": "<p>List every <span class=\"kd-term\">Cash flow</span><button type=\"button\" class=\"kd-i\" data-g=\"Cash flow\" aria-label=\"What is Cash flow?\">i</button> with its date: each amount put in as negative, each amount taken out as positive, and the holding's value today as a final positive amount. <span class=\"kd-term\">XIRR</span><button type=\"button\" class=\"kd-i\" data-g=\"XIRR\" aria-label=\"What is XIRR?\">i</button> is the yearly rate r at which the <span class=\"kd-term\">Discounting</span><button type=\"button\" class=\"kd-i\" data-g=\"Discounting\" aria-label=\"What is Discounting?\">i</button> of every amount back to the first date gives a total of zero:</p><p><b>Σ CFᵢ ÷ (1 + r)^(daysᵢ ÷ 365) = 0</b></p><p>where daysᵢ is the number of days from the first cash flow to the i-th. No formula gives r directly; it is found by trial: try a rate, and if the total is above zero the rate is too low, if below, too high; narrow it down until the total is zero. Spreadsheets do this in their XIRR function. With one amount in and one out, XIRR is the same as the compound annual growth rate.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 141
+  },
+  {
+   "no": 3,
+   "key": "example",
+   "title": "A worked illustration",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "As an illustration only, on assumed cash flows: ₹1,50,000 put in on two dates and ₹2,05,000 taken out or held gives an XIRR of 7.7% a year.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Date</th><th>Cash flow (assumed)</th><th>Days from first</th><th>Years</th><th>Discounted at 7.7%</th></tr></thead><tbody><tr><td>3 Jan 2022</td><td>In ₹1,00,000</td><td>0</td><td>0.000</td><td>−₹1,00,000</td></tr><tr><td>17 Jul 2023</td><td>In ₹50,000</td><td>560</td><td>1.534</td><td>−₹44,611</td></tr><tr><td>3 Mar 2025</td><td>Out ₹30,000</td><td>1,155</td><td>3.164</td><td>₹23,712</td></tr><tr><td>24 Dec 2026</td><td>Value today ₹1,75,000</td><td>1,816</td><td>4.975</td><td>₹1,20,899</td></tr></tbody></table></div><p>At the XIRR the discounted amounts add to zero. Trying rates shows the search:</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rate tried</th><th>Total of discounted cash flows</th></tr></thead><tbody><tr><td>5%</td><td>+₹16,596</td></tr><tr><td>10%</td><td>−₹12,092</td></tr><tr><td>7.72% (the XIRR)</td><td>₹0</td></tr><tr><td>15%</td><td>−₹33,766</td></tr></tbody></table></div><p>The amounts and dates are assumed for the illustration. FinLit's arithmetic, exact to the rupee.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 90
+  },
+  {
+   "no": 4,
+   "key": "limits",
+   "title": "What XIRR does not show",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "XIRR gives one yearly rate for the money's whole history; it does not show risk, and a recent large deposit carries little weight in it.",
+   "body_html": "<p>XIRR depends on the timing of the investor's own deposits and withdrawals, so two people in the same fund can have different XIRRs. A fund's own return (time-weighted) removes that timing. Where cash flows change sign more than once, the equation can have more than one solution. Over a few months XIRR can look very large or very small, because it is stated per year.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 65
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on XIRR.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is my portfolio's XIRR, given these dated cash flows?</summary><div><p>XIRR is the yearly rate r that makes the dated cash flows add to zero: Σ CFᵢ ÷ (1 + r)^(daysᵢ ÷ 365) = 0, where each CFᵢ is money put in (negative) or taken out (positive), today's value counts as a final amount taken out, and daysᵢ counts from the first cash flow. There is no closed formula: r is found by trial, raising or lowering it until the sum is zero (a spreadsheet's XIRR does this). As an illustration only, on assumed cash flows (₹1,00,000 in on 3 Jan 2022, ₹50,000 in on 17 Jul 2023, ₹30,000 out on 3 Mar 2025, worth ₹1,75,000 on 24 Dec 2026), XIRR is 7.7% a year. FinLit works the method; your own dates and amounts give your own figure.</p></div></details><details class=\"kd-dd\"><summary>Why is XIRR different from the simple return?</summary><div><p>Because it allows for when each amount went in or came out. In the illustration, ₹1,50,000 went in and ₹2,05,000 came back or is held, a simple gain of 36.7%; but the money was not all invested for the whole 5.0 years, so the yearly rate that fits the dates is 7.7%.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 198
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The method and the illustration are FinLit's arithmetic on assumed cash flows, written 24 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: the XIRR method and the worked illustration, arithmetic on assumed cash flows, 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 16
+  }
+ ]
+}

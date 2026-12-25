@@ -114,6 +114,12 @@ missed, the most missed first, graded like the bank's test set. `GET /api/admin/
 documents most missed questions should have answered) and how many missed questions no document answers. The answer ladder (task #771) counts its
 unanswered questions with `learning.note_unanswered` once it lands.
 
+Task #842 (FinLit AI A9 and A10, part 2): two more tools, listed with the company tools after `get_unlisted_company`:
+- **`get_insider_trades`** (`finlit/ask/insider.py`) reads `/api/insider/{symbol}`: a company's insider trades (SEBI Form C) and large-holding changes (Regulation 29) as filed, each with its filing link, described and never read as a signal.
+- **`get_official_monthly_data`** (`finlit/ask/altdata.py`) reads `/api/alt-data` and `/api/alt-data/industry/{doc_id}`: GST collections, vehicle registrations and fund flows by month with their official links, by topic or by Learn doc. It says why UPI is not held.
+
+The pinned tool-list hashes (`TOOLS_SHA256`, `OPEN_SHA256`) were updated for this, with the reason beside each.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.
@@ -350,6 +356,11 @@ An answer gave HDFC Bank's profit without saying it was standalone, and without 
   - `figcheck.profit_basis`: a profit figure on a line naming no basis is followed by the basis of the results read it is found in
     ("₹195.1 billion (standalone)"), `otherBasis`'s when found only there. A figure found in no read with a basis (a call's words alone) is left as
     written: its basis is not known, never guessed.
+  - `figcheck.both_bases` (point 5 c: both bases when the company files both): when an answer gives a profit figure on one basis, the results
+    read it is found in holds the other basis's figure for the same period (`otherBasis`), and the answer names that basis nowhere, one line under
+    the figure gives it from the read: "- Consolidated net profit, Sep 2026: ₹20,403 Cr (FinLit's results)". Once an answer; nothing worked out.
+    One place decides the basis line (`figcheck.basis_line`): with both bases read, this line, always on; with one basis read and the switch on,
+    the one-basis line (`say_basis`, #2088) for what the inline label could not close.
   - Tests: `backend/tests/test_ask_scale_slip_867.py`.
 
 ## Question memory (task #349, PR 2, 23 Nov 2026)
@@ -475,7 +486,9 @@ choice on cost); the extra tokens are a few lines in the note with the question,
     (`prefs.sectorAlerts`) on its NSE sector or industry.
   - Kept in Redis for 10 minutes: `ask:rel:v1:<user>:<user_state updated_at>:<symbols>` (a change to the member's lists moves `updated_at`, so it
     is read at once).
-- **Prompt.** A `<member_relation>` block per company and one instruction, in the per-question note (never the system prompt: the provider's
+- **WRITER W1b (24 Dec 2026): no longer sent.** Account data stays home: the block below is not added to a request for the outside writer;
+  the tags are still shown. See docs/finlit-ai/ANSWER-PIPELINE.md section 7.
+- **Prompt (until W1b).** A `<member_relation>` block per company and one instruction, in the per-question note (never the system prompt: the provider's
   cache stays warm, and PR 1's byte-identity test passes). Every figure carries its date. Example:
 
   ```
@@ -554,6 +567,10 @@ does not know is said to be a saved code FinLit could not match. What the member
   was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
   adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
   one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+- The watchlist PAGE (the owner's signed-in check, 22 Dec 2026: "Reliable Ventures India Ltd (532124)" beside the name): the "Not in Discover
+  yet" note under What changed (`frontend/src/lib/whatChanged.ts footnote`) and a filing's summary (`newsSentiments/summary.ts`) printed the
+  symbol in brackets after the name, so a BSE-only company showed its bare code. They now print "BSE 532124" (`companyLabel.codeText`, the rule
+  every other list follows); an NSE symbol is unchanged. Tests: `frontend/src/lib/whatChanged867.test.ts`.
 
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
@@ -768,7 +785,8 @@ multipl model working ... also its cost monitoring table" and "that should also 
   one engine by a hash of their id; the older "both" reads as a split); **route** (the engine by `routing.classify`'s kind of question, with a
   default; suggested: news, economy and rules to Perplexity, the rest to Claude). The **fallback order** names who stands in, in turn, when an
   engine fails before any word reached the member. A **daily budget** (US dollars, India time) per engine: at its cap the engine is skipped until
-  midnight; when every engine is at its cap the first in the order still answers. Never an engine without its key. Saved by administrators only,
+  midnight; when every engine with a key is at its cap, members' answers come from FinLit's own data without a model until midnight (a hard
+  cap since W1, 25 Dec 2026: `engine.capped`, reason "budget"; docs/finlit-ai/ANSWER-PIPELINE.md section 7). Never an engine without its key. Saved by administrators only,
   checked first (shares add up to 100%, known models and kinds, keys set), audited.
 - **The cost table** (`ask_cost_log`, Console > FinLit AI > Cost). One row per answer written fresh for a member: engine, model, the engine that
   failed first, the kind of question, tokens, web searches, the cost (Perplexity's own price; Claude's and ChatGPT's from the price lists),
@@ -1206,6 +1224,26 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   newest finished head-to-head run, the job's or a Console one: each prompt's verdict and score next to FinLit's 6 Dec grade, the change, the totals,
   whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
+- **Like with like (task #873, 23 Dec 2026):** run 6 (22 Dec) was asked on FinLit's own no-model path (`finlit-own`) and graded by code, yet its
+  "28 worse" was read against the 20 Dec grades, which were answers a model wrote on the live site, graded by a person. That is two changes at once.
+  `totals.comparison` now says what a run is compared with. An own-path run with an earlier own-path run of the set is compared with that run
+  (`kind: own`, `againstRun`), both graded again by today's code (`irischeck.regrade`, so a grader fix such as #2314's citations applies to both
+  sides), the question bank included (`totals.bank.baseline`). The first own-path run keeps the 20 Dec grades, labelled `cross-engine` (not like
+  for like). A model's run is compared with them as `model`. Run 6 is the own path's first baseline. The grader also counts the own path's Learn
+  citations, "(FinLit Learn: … , finlitventures.com/…)", as a named source (#2314). Tests: `tests/test_ask_873_engines.py`, `tests/test_ask_873_cite.py`.
+- **Learn read as the check's member (task #873, 23 Dec 2026; OWN-AI's finding on dev):** `irisjob.private_app` answered `secure_ctx` and `user_ctx`
+  with the check's member, but FinLit Learn's routes (`/api/learn/doc`, `/pieces`, `/ai`) read the member with `auth.service.current()`, which
+  knew only the session cookie the private app never sends. So every Learn read in a check ran as a signed-out visitor, with free sections only,
+  and run 6 measured the Gold admin's answers without a single paid Learn section. The private app now gives every request its member as
+  `request.state.ctx` (`irisjob._AsMember`, a plain ASGI wrapper), so a Gold check reads the paid sections and a Free one doesn't, as those
+  members' own requests would. The drill, smoke and own-writer runs that build the same private app read Learn as their member too. Tests:
+  `tests/test_ask_873_learn_ctx.py`.
+- **A clarify to a prompt with no anchor is a pass (task #873, the coordinator's decision, 23 Dec 2026):** when a prompt points at a company,
+  fund or IPO ("this stock") but names none, the own path asks back "Which company do you mean?" (B7, #2348; `done.engine == "clarify"`). In
+  the head-to-head that is the right answer, so it scores **pass**. To an anchored prompt (it names a company, or doesn't point at one) a clarify
+  scores **fail**. `irischeck.clarify_is_right` uses the serve path's own rule, `ask/clarify.unanchored`, with no page or history, plus the
+  prompt's own entities. It flags COM-31, MFD-10, NEW-17, EST-03 and EST-10. A clarify is recognised by its engine, never its wording, both when
+  asked (`check.run`) and when graded again (`irischeck.regrade`). Tests: `tests/test_ask_873_clarify.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
@@ -1223,6 +1261,20 @@ The set grows to **100 prompts**: the 13 Iris prompts and 87 of the question ban
 buckets from its 3rd), graded by the same pass rule. The bank's totals are kept apart (`totals.bank`); the head-to-head counts only the Iris
 prompts (scorecard row "Head-to-head"). The changed set makes the job due; it now starts only in the quiet hours (21:30 to 08:30 IST, `irisjob.quiet_hours`: about an
 hour of answers), within a 150-minute limit. Model cost: one answer and one grade per prompt, about 100 a run, weekly or when the set changes.
+
+## The owner's recheck as an Answer check set, and its scorecard row (task #867, 23 Dec 2026)
+
+- **The grader** (`ask/recheck867.py`, `scripts/recheck_867.py`): the owner's signed-in recheck returns a FINAL REPORT table (one row per check,
+  PASS / FAIL / NOT TESTABLE, a copied excerpt). The script checks each excerpt (or the whole answer) by code against the recheck prompt's own
+  rule, sets each row beside the 22 Dec result (fixed, still fails, regressed, new) and writes the workspace note: a LIVE PROOF summary when
+  every check passes, otherwise the fails with their excerpts. E-mail addresses and phone numbers are removed from excerpts.
+- **The set "recheck"** (Console > FinLit AI > Answer check, "Owner recheck (#867)"): the 9 recheck questions that need no member's own data
+  (checks 5, b, 6, d, d2, c, 1, 11, 12, 14, 8, 9), asked as the administrator with `check` on, each whole answer graded by code (no grader
+  model): pass only when every check it carries is met, plus "no internal tool names" (2) and "no competitor" (4) on every answer. Not kept as
+  training pairs. The owner keeps the member-data checks: f, g, f2, e, 7.
+- **The scorecard's 13th row, "Owner recheck"**: the newest "recheck" run: checks passed of those graded, the fails with their reason, the
+  questions asked, and the owner's remaining checks. Met when a whole run passes every check; short when any check fails; partial when the run
+  was cut short or an answer was not measured; not measured before the first run.
 
 ## Shareholding screen (task #561, 6 Dec 2026)
 
@@ -1306,6 +1358,9 @@ a written answer) and `counted: false`.
 | faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
 | section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
 | calc (task #843) | "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?", "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?" | the figures in the question alone, through the formula (`finlit/ask/calc.py`): SIP, lump sum, EMI, CAGR, present value, doubling time (rule of 72 and exact), gain needed after a loss, real return, a deal's IRR and multiple, a bond's yield to maturity, the duration estimate; the formula, the inputs and the assumptions are on the card, and it says it is not a forecast. No card when a figure the sum needs is missing (no rate: never an assumed return) or the question asks for advice |
+| profile (COM, 22 Dec 2026) | "What does Reliance do?", "What business is Infosys in?" | the company's published brief (the About section, written from its own filings, only when it passed its citation checks): up to four lines, each with its document, date and page, and its NSE classification (`ask/profilecards.py`); no published brief, no card |
+| mix (COM, 22 Dec 2026) | "What are TCS's business segments?", "Infosys revenue by geography" | the company's revenue by segment or geography in its newest quarter from its own results filing (`/api/company-mix`, task #889): each segment's share of the sum of the segments and its revenue as printed, with the filing, date and page; a company that prints only the other kind gets the reason, then that kind; no segment table read, no card |
+| kpi_table (M6, 22 Dec 2026) | "Which private banks have the highest CASA ratio, and how has it changed over the last four quarters?", "Compare gross and net NPA of the five largest public sector banks over the last five quarters.", "CASA of HDFC Bank and ICICI Bank" | a comparable KPI (one or two) for two to six named companies of one registry industry, or an NSE group (private or public sector banks, cement companies, IT companies ...) chosen by market value ("the five largest") or by the newest filed figure ("highest", "lowest"): only filed cells, each with its filing and page, a blank with its reason (`ask/kpitable.py`); a KPI each company prints on its own base (NIM, PCR, credit cost) gets the not-ranked card; any word the table does not answer (a measure the registry does not hold, such as cost per tonne) means no card |
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
@@ -1394,6 +1449,13 @@ the listed questions, and written answers stay on the paid plans of 27 Nov eithe
 - The panel (`components/Assistant.tsx`): a visitor's or Free member's own question that no listed answer covers goes to the card first (switch
   open); the card is drawn like a written answer, with its source chips, its links, the "Answer card" tag and the line of cards left.
 
+## The owner's recheck set asked by the server after each deploy (task #867, job ai-recheck)
+
+The Answer check's set "recheck" (the owner's recheck questions that need no member's own data, `ask/recheck867.py`) is asked by the job
+`ai-recheck` (`finlit/ask/recheckjob.py`, docs/JOBS.md) after each deploy (the code version changed since its last run) or once a week, in the
+quiet hours only, on FinLit's own path (no outside key), at most five questions a minute, each answer graded by code. The run shows in Console >
+Answer check (started by "ai-recheck job") and on the scorecard's Owner recheck row. The owner keeps only the member-data checks (f, g, f2, e, 7).
+
 ## The Answer check and the correctness test without a grader model (task #833, FinLit AI plan F3, rows 13-14 of docs/finlit-ai/NO-API.md)
 
 When no grader model can be asked (no key at all), the Answer check's graded part is given by code (`finlit/ask/graders_local.py`), never left
@@ -1450,6 +1512,13 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   last year") is not a ranking.
   The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
   and page alone.
+
+- **The reading order, measured** (22 Dec 2026, B3; `ask/owncheck.py`, applied by the check run after the fixed checks): when FinLit holds what a question asks, its own industry report
+  (the Learn doc ownreports reads first) or filed KPI registry values for the company asked about (a page company in the answer check, filed cells
+  only), an answer that uses neither loses 15 points per thing missed (at most two) in the answer check's code checks (`bankcheck.fixed`,
+  `check.fixed_score`), with the reason named ("FinLit's own report on Textiles & Apparels was not used"; "FinLit's filed Gross NPA for
+  CENTRALBK (2.39%, Q2 FY27) was not used"). Used means the report cited (FinLit Learn) or one of the KPI's last filed values in the text. A
+  fixed reply (guard, advice, no estimates) is never marked down for what it did not read; a store that cannot be read costs nothing.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
@@ -1512,6 +1581,8 @@ the member's own kept questions, each with when it was asked, its subject and, f
 gives the latest questions. The search matches the words as written, so a phrase that matches nothing is tried word by word (the three longest
 words of 3 letters or more). Memory switched off and nothing found are said in the notes. The instructions name the tool and say never to claim
 that past chats cannot be searched. Private: listed with the member's own data in the coverage map. Tests: `backend/tests/test_ask_past_chats_867.py`.
+**WRITER W1b (24 Dec 2026):** the outside writer no longer has this tool (account data stays home); a past-chats question is answered on
+FinLit's own server, and the instructions say so (never "cannot search past chats"). Open: a past-chats answer in FinLit's own ladder.
 
 ## Actions from chat and asking back (task #775, FinLit AI plan D16, 18 Dec 2026)
 
@@ -1536,6 +1607,10 @@ Until now every FinLit AI tool only read. A member can now ask the chat to do th
 - **Recorded**: every proposal and what the member did (`done`, `cancelled`, `failed` with the route's code, `undone`) is a row of `ask_actions`
   (migration 274, the member's own, 180 days, deleted with the account; POST /api/ask/actions/<id>); administrators read the totals by kind and
   outcome at GET /api/ask/actions/summary. Daily counts in `ask:served:<day>` as `action` and `clarify`.
+- **On the scorecard** (task #775, plan D16's open item): Console > FinLit AI has an "Actions and asking back" row for the last 7 days:
+  requests read as an action and questions asked back (`ask:served` "action", "clarify"), each proposal's outcome by kind from `ask_actions`
+  (done, undone, cancelled, failed, waiting for the member's press), and the share of confirmed actions carried out. Met when no confirmed action
+  failed; not measured when nothing was asked. `scorecard.actions_row`; tests: `backend/tests/test_ai_scorecard_actions_775.py`.
 
 **Asking back** (`ask/clarify.py`): before anything is counted and without the model, on a plan with written answers, only the first question of a
 chat, never a test question, never again once answered (`clarified`):
@@ -1672,7 +1747,8 @@ Nothing is ever inferred from questions.
   avoid, other) and where it came from; Edit, Delete, Add, "Delete all facts" with a confirm. "forget that I avoid tobacco" deletes the facts
   that match; "forget everything you know about me" deletes all; "what do you remember about me?" lists them.
 - Used only in the member's own written answers, in the note with the question after the cached prefix, with the rule to use a fact only where
-  it helps describe and never to advise. An answer that read the facts is never kept in or served from the shared answer cache.
+  it helps describe and never to advise. **WRITER W1b (24 Dec 2026): no longer sent to the outside writer** (account data stays home); they are
+  kept, shown and editable as before. An answer that read the facts is never kept in or served from the shared answer cache.
 - "Remember my FinLit AI questions" off: no new fact from the chat and none used; the kept ones stay listed until deleted.
 - At most 30 facts of 200 characters; a password, OTP, PIN or card number is never kept (`guard.find`, 422). Routes: `GET/POST/DELETE
   /api/ask/facts`, `PATCH/DELETE /api/ask/facts/{id}` (signed in, Origin and CSRF; another member's fact answers 404).
