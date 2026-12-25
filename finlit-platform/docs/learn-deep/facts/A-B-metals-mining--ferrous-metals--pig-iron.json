@@ -1840,5 +1840,12 @@
     }
    ]
   }
+ },
+ "insider": {
+  "status": "not available: /api/industry-facts/insider?level=sub&name=Pig%20Iron&days=90 answered 404"
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:13:51+00:00",
+  "insider": "2026-12-23T15:13:51+00:00"
  }
 }

@@ -10,7 +10,10 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 T="$(mktemp -d)"; DB="rt_live_$$"; SC="rt_scratch_$$"
 export PGHOST="${PGHOST:-localhost}" PGUSER="${PGUSER:-finlit}" PGPASSWORD="${PGPASSWORD:-finlit}" PGDATABASE="$DB" BACKUP_DIR="$T" SCRATCH_DB="$SC"
-unset OFFSITE_DUMPS CONFIRM REMOVE_DUMP MAX_RANK 2>/dev/null || true
+# step 0's guards: inside the quiet gap, plenty of memory, no long job running (each guard is tested below)
+printf 'MemTotal: 2000000 kB\nMemAvailable: 1500000 kB\nSwapTotal: 2000000 kB\nSwapFree: 1900000 kB\n' > "$T/meminfo"
+export NOW_HHMM=1630 MEMINFO="$T/meminfo"
+unset OFFSITE_DUMPS CONFIRM REMOVE_DUMP MAX_RANK FORCE QUIET_FROM QUIET_TO MIN_AVAIL_MB 2>/dev/null || true
 trap 'rm -rf "$T"; psql -d postgres -q -c "DROP DATABASE IF EXISTS $DB" -c "DROP DATABASE IF EXISTS $SC" >/dev/null 2>&1 || true' EXIT
 fail=0
 ok() { if [ "$2" = "$3" ]; then echo "PASS $1"; else echo "FAIL $1: expected [$3], got [$2]"; fail=1; fi; }
@@ -28,7 +31,8 @@ q "CREATE TABLE snapshots (symbol text NOT NULL, statement text NOT NULL, sectio
    CREATE TABLE scores (symbol text, market_cap numeric, updated_at timestamptz);
    CREATE TABLE ingest_runs (symbol text, status text, started_at timestamptz);
    CREATE TABLE finedge_plan (symbol text, endpoint text, state text);
-   CREATE TABLE price_daily (symbol text NOT NULL, day date NOT NULL, open numeric(14,2), high numeric(14,2), low numeric(14,2), close numeric(14,2) NOT NULL, volume bigint, PRIMARY KEY (symbol, day))" >/dev/null
+   CREATE TABLE price_daily (symbol text NOT NULL, day date NOT NULL, open numeric(14,2), high numeric(14,2), low numeric(14,2), close numeric(14,2) NOT NULL, volume bigint, PRIMARY KEY (symbol, day));
+   CREATE TABLE job_runs (id bigserial PRIMARY KEY, job text NOT NULL, started_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz, status text NOT NULL DEFAULT 'running')" >/dev/null
 # AAA kept by the prune; BBB (in the capture) and CCC lost, CCC rebuilt since; DDD lost but delisted (no successful load in 30 days);
 # EEE first built after the dump (no copy); FFF lost, the dump is its only copy (not in the capture)
 q "INSERT INTO companies SELECT s, s FROM unnest(ARRAY['AAA','BBB','CCC','DDD','EEE','FFF']) s;
@@ -64,6 +68,29 @@ ok "only there: nothing written, no scratch database" "$(q "SELECT count(*) FROM
 set +e; out="$(DUMP_BYTES=999999999999999 OFFSITE_DUMPS="finlit-2026-12-21_210834.dump" R check)"; rc=$?; set -e
 ok "only there, no room: it stops before the fetch" "$rc:$(echo "$out" | grep -c 'not enough room to fetch it')" "1:1"
 mv "$T/away.dump" "$T/finlit-2026-12-21_210834.dump"                                       # fetched
+
+# step 0: the host first. Each refusal stops before anything is read from a dump or written (no scratch database)
+sc0() { psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'"; }
+set +e; out="$(NOW_HHMM=0130 R check)"; rc=$?; set -e
+ok "outside the quiet gap (01:30 UTC): refused, nothing read or written" "$rc:$(echo "$out" | grep -c 'outside the quiet gap: it is 0130 UTC'):$(echo "$out" | grep -c 'TABLE DATA'):$(sc0)" "1:1:0:0"
+ok "the host's memory and swap are printed first" "$(echo "$out" | head -n 1 | grep -c 'host memory: MemAvailable 1464 MB, swap in use 97 MB (it stops under 400 MB available)')" "1"
+set +e; out="$(NOW_HHMM=1730 R check)"; rc=$?; set -e
+ok "17:30 UTC is already outside the gap (16:00-17:30)" "$rc" "1"
+set +e; out="$(NOW_HHMM=0130 FORCE=yes R check)"; rc=$?; set -e
+ok "FORCE=yes lets it go outside the gap, and says so" "$rc:$(echo "$out" | grep -c 'outside the quiet gap (1600-1730 UTC, 21:30-23:00 IST): FORCE=yes, going on')" "0:1"
+printf 'MemAvailable: 300000 kB\nSwapTotal: 2000000 kB\nSwapFree: 700000 kB\n' > "$T/meminfo_low"
+set +e; out="$(MEMINFO="$T/meminfo_low" FORCE=yes R check)"; rc=$?; set -e
+ok "under 400 MB available: refused even with FORCE=yes" "$rc:$(echo "$out" | grep -c 'only 292 MB available on the host (swap in use 1269 MB)'):$(sc0)" "1:1:0"
+set +e; out="$(MEMINFO="$T/none" R check)"; rc=$?; set -e
+ok "no MemAvailable to read: refused" "$rc:$(echo "$out" | grep -c 'cannot read MemAvailable')" "1:1"
+q "INSERT INTO job_runs (job, started_at) VALUES ('ingest', now() - interval '20 minutes')" >/dev/null
+set +e; out="$(FORCE=yes R check)"; rc=$?; set -e
+ok "a long job running (job_runs): refused even with FORCE=yes" "$rc:$(echo "$out" | grep -c 'a long job is running (ingest, from job_runs)'):$(sc0)" "1:1:0"
+q "UPDATE job_runs SET status = 'ok', finished_at = now(); INSERT INTO job_runs (job, started_at) VALUES ('quotes', now() - interval '2 minutes'), ('prism', now() - interval '7 hours')" >/dev/null
+out="$(R0 check)"
+ok "a light job running, or a long one's leftover row older than 6 hours, does not stop it" "$(echo "$out" | grep -c 'check only: nothing was written')" "1"
+ok "it runs at the lowest CPU priority (pg_restore and psql with it)" "$(echo "$out" | grep -c 'this script, pg_restore and psql run at lowest CPU priority')" "1"
+q "DELETE FROM job_runs" >/dev/null
 
 out="$(R0 check)"
 ok "check uses the dump before the cutoff, never the later one" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-21_210834.dump (the newest before 2026-12-21_211000')" "1"

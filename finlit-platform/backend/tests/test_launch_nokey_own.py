@@ -9,12 +9,14 @@ from FinLit's own AI or says plainly what is not covered, never an error and nev
 
 Any request to an outside AI host (ai_modes.AI_HOSTS) fails the test, whichever HTTP client sends it."""
 import json
+import time
+import types
 from datetime import date
 
 import httpx
 import pytest
 
-from finlit import ai_modes
+from finlit import ai_modes, security
 from finlit.ask import api as ask_api, quota
 from test_ask import events_of
 from test_auth import app, new_client, signed_in  # noqa: F401
@@ -122,8 +124,13 @@ async def test_a_free_member_gets_a_clear_reason_never_an_error(app, ingested): 
 
 
 @pg
-async def test_a_seventh_question_in_a_minute_gets_a_clear_wait_never_an_error(app, ingested):  # noqa: F811
+async def test_a_seventh_question_in_a_minute_gets_a_clear_wait_never_an_error(app, ingested, monkeypatch):  # noqa: F811
     m = await signed_in(app, "launch-burst@example.com", plan="gold")
+    # The member limiter counts in fixed one-minute windows (security.RateLimiter, keyed on the clock). Seven asks on a loaded test machine can
+    # take longer than the rest of the current minute, so the seventh fell into a fresh window and was let through (a flake, never the limit).
+    # The limiter's clock is held at the middle of one minute, so all seven count in the same window, whatever the machine's speed.
+    held = (int(time.time()) // 60) * 60 + 30
+    monkeypatch.setattr(security, "time", types.SimpleNamespace(time=lambda: held))
     await _open_limiter(app)
     for i in range(6):
         assert (await m.post("/api/ask", json={"question": f"What is the P/E ratio, part {i}?"})).status_code == 200

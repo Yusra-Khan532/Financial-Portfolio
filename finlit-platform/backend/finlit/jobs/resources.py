@@ -153,6 +153,12 @@ WEIGHT_RUNS = 20                      # the newest runs looked at, per job
 WEIGHT_DAYS = 14                      # ... of the last two weeks
 WEIGHT_CAP_MB = 4096                  # the cap when the container has no memory limit (a bad reading can never ask for more than this)
 WEIGHT_ROUND_MB = 10
+# 23 Dec 2026 (for #899; MEM's numbers, the coordinator's decision at 22:49 UTC): with max(declared, p95 x 1.1) a stale declared floor could never
+# come down (sectors 450 against a p95 of 206), and while such a job ran nothing fitted beside it. Once a job has WEIGHT_TRUST_RUNS measured runs
+# in WEIGHT_DAYS, its weight is what it measured: the larger of p95 x headroom and its largest recorded peak (out-of-memory runs included, their
+# peak a lower bound of what they needed), so it is never below a real peak; the declared weight is the cold-start default only. A job's documented
+# real-size peak (Job.peak_floor_mb) stays a floor. Under WEIGHT_TRUST_RUNS, max(declared, p95 x headroom) as before.
+WEIGHT_TRUST_RUNS = 20
 
 
 @dataclass(frozen=True)
@@ -181,16 +187,28 @@ def percentile(values: Iterable[float], q: float) -> Optional[float]:
     return v[k - 1]
 
 
+def _up10(x: float) -> int:
+    return int(math.ceil(round(x / WEIGHT_ROUND_MB, 6)) * WEIGHT_ROUND_MB)   # round(): 400 x 1.1 is 440, not 450
+
+
 def effective_weight(declared_mb: int, peaks: Sequence[float], cap_mb: Optional[int] = None, q: float = WEIGHT_PERCENTILE,
-                     headroom: float = WEIGHT_HEADROOM) -> Weight:
-    """max(declared, p95(peaks) x headroom), rounded up to 10 MB, never above the cap (the container's limit) and never below the declared weight."""
+                     headroom: float = WEIGHT_HEADROOM, peak_floor_mb: Optional[int] = None) -> Weight:
+    """Under WEIGHT_TRUST_RUNS measured runs: max(declared, p95(peaks) x headroom). From WEIGHT_TRUST_RUNS runs: max(p95 x headroom, the largest
+    recorded peak, peak_floor_mb), whatever the declared weight. Rounded up to 10 MB and never above the cap (the container's limit)."""
     declared = int(declared_mb)
     cap = int(cap_mb) if cap_mb and cap_mb > 0 else WEIGHT_CAP_MB
     p = percentile(peaks[:WEIGHT_RUNS], q)
     if p is None:
         return Weight(declared, "declared", declared)
-    measured = int(math.ceil(round(p * headroom / WEIGHT_ROUND_MB, 6)) * WEIGHT_ROUND_MB)   # round(): 400 x 1.1 is 440, not 450
-    n = len([x for x in peaks[:WEIGHT_RUNS] if x is not None and x > 0])
+    measured = _up10(p * headroom)
+    good = [float(x) for x in peaks[:WEIGHT_RUNS] if x is not None and x > 0]
+    n = len(good)
+    if n >= WEIGHT_TRUST_RUNS:
+        # enough runs to trust: what it measured, never below its largest recorded peak or its documented real-size peak
+        w = max(measured, _up10(max(good)), _up10(peak_floor_mb) if peak_floor_mb else 0)
+        if w > cap:
+            return Weight(cap, "measured", declared, int(round(p)), n, capped=True)
+        return Weight(w, "measured", declared, int(round(p)), n)
     if measured <= declared:
         return Weight(declared, "declared", declared, int(round(p)), n)
     if measured > cap:
@@ -198,9 +216,10 @@ def effective_weight(declared_mb: int, peaks: Sequence[float], cap_mb: Optional[
     return Weight(measured, "measured", declared, int(round(p)), n)
 
 
-def calibrate(declared: Mapping[str, int], peaks: Mapping[str, Sequence[float]], cap_mb: Optional[int] = None) -> Dict[str, Weight]:
-    """Every job's effective weight from its declared weight and its recent peaks (newest first)."""
-    return {name: effective_weight(mb, list(peaks.get(name) or ()), cap_mb) for name, mb in declared.items()}
+def calibrate(declared: Mapping[str, int], peaks: Mapping[str, Sequence[float]], cap_mb: Optional[int] = None,
+              floors: Optional[Mapping[str, Optional[int]]] = None) -> Dict[str, Weight]:
+    """Every job's effective weight from its declared weight, its recent peaks (newest first) and its documented real-size peak (floors)."""
+    return {name: effective_weight(mb, list(peaks.get(name) or ()), cap_mb, peak_floor_mb=(floors or {}).get(name)) for name, mb in declared.items()}
 
 
 # The runs that say how much memory a job takes: good runs (ok, partial) and runs the memory limit killed (their recorded peak is where they were

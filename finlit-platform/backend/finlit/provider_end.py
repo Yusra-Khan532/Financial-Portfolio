@@ -1,8 +1,10 @@
-"""Task #923: FinEdge's feed ends on 26 Dec 2026 at 23:59 IST (docs/finlit-ai/RESULTS-READER.md). What the site shows after that, honestly.
+"""Task #923: FinEdge's feed ends at finedge_end.ENDS (22 Jan 2027, 23:59 IST; docs/finlit-ai/RESULTS-READER.md). What the site shows after that, honestly.
 
 A series FinLit has no other source for yet keeps serving the copy it holds. Once a period is due under SEBI's rules and the copy does not have
-it, the answer says so in words ("provider figures as of 26 Dec 2026") and names the periods missing: never a blank, never an error, never a
-frozen figure passed off as current.
+it, the answer says so in words ("provider figures as of 9 Jan 2027") and names the periods missing: never a blank, never an error, never a
+frozen figure passed off as current. The day named is the day the figures served were fetched (task #899, 23 Dec 2026: the stored section's own
+date, `served_day`), never the feed's last day in its place; when that day is not known, the words claim no more than is true: "provider figures
+fetched by 22 Jan 2027".
 
 Shareholding (Reg 31(1)(b) of the SEBI LODR Regulations): the pattern of each quarter is filed within 21 days of the quarter's end, so the
 Dec 2026 quarter is due by 21 Jan 2027, the first one the copy will not have.
@@ -19,9 +21,10 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import finedge_end
+
 IST = timezone(timedelta(hours=5, minutes=30))
-PROVIDER_ENDED = date(2026, 12, 26)
-NOTE = "provider figures as of 26 Dec 2026"
+PROVIDER_ENDED = finedge_end.LAST_DAY
 SHAREHOLDING_DAYS = 21
 _MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 _LABEL = re.compile(r"^\s*([A-Za-z]{3})[a-z]*\.?\s*[-' ]?\s*(\d{2}|\d{4})\s*$")
@@ -34,6 +37,35 @@ def today_ist(now: Optional[datetime] = None) -> date:
 
 def ended(today: date) -> bool:
     return today > PROVIDER_ENDED
+
+
+def as_of(served: Optional[date] = None) -> str:
+    """The mark's `asOf`: the day the figures served were fetched, else (not known, or after the feed's end) the feed's last day. Pure."""
+    return (served if served and served <= PROVIDER_ENDED else PROVIDER_ENDED).isoformat()
+
+
+def note(served: Optional[date] = None) -> str:
+    """The words for `served`, the day the figures shown were fetched: "provider figures as of 9 Jan 2027"; a day after the feed's end or none at
+    all says only what is certain, "provider figures fetched by 22 Jan 2027". Pure."""
+    if served and served <= PROVIDER_ENDED:
+        return f"provider figures as of {finedge_end.day_text(served)}"
+    return f"provider figures fetched by {finedge_end.LAST_DAY_TEXT}"
+
+
+def served_day(meta: Any) -> Optional[date]:
+    """The day a stored report's figures were fetched, from its `meta`: providerAsOf (the oldest stored answer it was built from, snapshot.build),
+    else generatedAt (the report was built from the provider's live answers that day, India time). None when neither says. Pure."""
+    m = meta if isinstance(meta, dict) else {}
+    for key in ("providerAsOf", "generatedAt"):
+        v = str(m.get(key) or "")
+        if len(v) == 10 and _iso_day(v):
+            return _iso_day(v)
+        try:
+            at = datetime.fromisoformat(v.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        return (at if at.tzinfo else at.replace(tzinfo=timezone.utc)).astimezone(finedge_end.IST).date()
+    return None
 
 
 def quarter_end(label: Any) -> Optional[date]:
@@ -68,15 +100,16 @@ def shareholding_due_missing(last_label: Any, today: date) -> List[str]:
     return out
 
 
-def shareholding_mark(last_label: Any, today: date) -> Optional[Dict[str, Any]]:
-    """The mark a shareholding answer carries once the feed has ended and a quarter is due and missing, else None. Pure."""
+def shareholding_mark(last_label: Any, today: date, served: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """The mark a shareholding answer carries once the feed has ended and a quarter is due and missing, else None. `served`: the day the figures
+    were fetched. Pure."""
     if not ended(today):
         return None
     missing = shareholding_due_missing(last_label, today)
     if not missing:
         return None
-    return {"asOf": PROVIDER_ENDED.isoformat(), "note": NOTE, "lastQuarter": str(last_label), "missingQuarters": missing,
-            "text": f"Shareholding to {last_label}: {NOTE}. The {', '.join(missing)} filing{'s are' if len(missing) > 1 else ' is'} due and "
+    return {"asOf": as_of(served), "note": note(served), "lastQuarter": str(last_label), "missingQuarters": missing,
+            "text": f"Shareholding to {last_label}: {note(served)}. The {', '.join(missing)} filing{'s are' if len(missing) > 1 else ' is'} due and "
                     "not in FinLit's data yet."}
 
 
@@ -121,8 +154,9 @@ def results_due_missing(last_quarter_end: Optional[date], last_year_end: Optiona
     return {"quarters": quarters, "years": years}
 
 
-def results_mark(last_quarter_end: Optional[date], last_year_end: Optional[date], today: date) -> Optional[Dict[str, Any]]:
-    """The mark a company's results carry once the feed has ended and results are due and missing, else None. Pure."""
+def results_mark(last_quarter_end: Optional[date], last_year_end: Optional[date], today: date, served: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """The mark a company's results carry once the feed has ended and results are due and missing, else None. `served`: the day the figures were
+    fetched. Pure."""
     if not ended(today):
         return None
     missing = results_due_missing(last_quarter_end, last_year_end, today)
@@ -131,9 +165,9 @@ def results_mark(last_quarter_end: Optional[date], last_year_end: Optional[date]
     held = label(last_quarter_end) if last_quarter_end else (label(last_year_end) if last_year_end else "")
     parts = [f"the {q} quarter" for q in missing["quarters"]] + [f"the year to {y}" for y in missing["years"]]
     named = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
-    return {"asOf": PROVIDER_ENDED.isoformat(), "note": NOTE, "lastPeriod": held, "missingQuarters": missing["quarters"],
+    return {"asOf": as_of(served), "note": note(served), "lastPeriod": held, "missingQuarters": missing["quarters"],
             "missingYears": missing["years"],
-            "text": f"Results to {held}: {NOTE}. The results for {named} are due and not in FinLit's data yet."}
+            "text": f"Results to {held}: {note(served)}. The results for {named} are due and not in FinLit's data yet."}
 
 
 def mark_financials(body: Dict[str, Any], today: date) -> Dict[str, Any]:
@@ -144,7 +178,7 @@ def mark_financials(body: Dict[str, Any], today: date) -> Dict[str, Any]:
     def last_end(view: str) -> Optional[date]:
         ends = (((body.get(view) or {}).get("pl") or {}).get("periodEnds")) or []
         return _iso_day(ends[-1]) if ends else None
-    mark = results_mark(last_end("quarterly"), last_end("yearly"), today)
+    mark = results_mark(last_end("quarterly"), last_end("yearly"), today, served_day(body.get("meta")))
     return {**body, "provider": mark} if mark else body
 
 
@@ -152,7 +186,7 @@ def mark_ownership(body: Dict[str, Any], today: date) -> Dict[str, Any]:
     """The stored ownership section with its mark when one is due (a new dict; the stored one is left as it is). Pure."""
     if not isinstance(body, dict):
         return body
-    mark = shareholding_mark(body.get("asOf") or ((body.get("periods") or [None])[-1]), today)
+    mark = shareholding_mark(body.get("asOf") or ((body.get("periods") or [None])[-1]), today, served_day(body.get("meta")))
     return {**body, "provider": mark} if mark else body
 
 

@@ -60,7 +60,7 @@ _SNAP_SQL = (
     "'profile', jsonb_build_object('name', j #> '{profile,name}', 'sector', j #> '{profile,sector}', 'industry', j #> '{profile,industry}', "
     "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}'), "
     "'isBank', j #> '{dataQuality,isBank}', 'chosen', j #> '{dataQuality,basis,chosen}', 'statement', j #> '{meta,statement}', "
-    "'generatedAt', j #> '{meta,generatedAt}') "
+    "'generatedAt', j #> '{meta,generatedAt}', 'providerAsOf', j #> '{meta,providerAsOf}') "
     "WHEN 'ratios' THEN jsonb_build_object('latest', " + _obj(list(RATIO_KEYS), "latest") + ", 'blanks', j #> '{blanks}') "
     "WHEN 'financials' THEN jsonb_build_object('yearly', jsonb_build_object('periods', j #> '{yearly,pl,periods}', 'ends', j #> '{yearly,pl,periodEnds}', "
     "'rows', " + _obj(list(PL_ROWS), "yearly,pl,rows") + ", 'equity', j #> '{yearly,bs,rows,total_equity}'), "
@@ -179,7 +179,7 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
             today=None) -> Dict[str, Any]:
     """One stored company as the page's row. `prism` is read only for Gold; a plan without FinLit Prism gets no score (task #283 PR C).
     `latest` (task #338): the company's latest quote, laid over the report's when newer, so the portfolio shows the price every other page shows.
-    Task #923: after FinEdge's feed ended (26 Dec 2026), a company whose results are due and missing carries the results mark (`provider`,
+    Task #923: after FinEdge's feed ended (finedge_end.py), a company whose results are due and missing carries the results mark (`provider`,
     provider_end.results_mark, SEBI Reg 33), as the stock page's financials do."""
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
     prof, quote = s.get("profile") or {}, s.get("quote") or {}
@@ -207,7 +207,8 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     def last_end(table: Dict[str, Any]):
         ends = [e for e in (table.get("ends") or []) if e]
         return provider_end._iso_day(ends[-1]) if ends else None
-    mark = provider_end.results_mark(last_end(f.get("quarterly") or {}), last_end(yearly), today or provider_end.today_ist())
+    mark = provider_end.results_mark(last_end(f.get("quarterly") or {}), last_end(yearly), today or provider_end.today_ist(),
+                                     provider_end.served_day(s))
     if mark:
         out["provider"] = mark
     return out

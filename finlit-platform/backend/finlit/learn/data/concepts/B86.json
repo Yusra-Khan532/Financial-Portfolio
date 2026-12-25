@@ -1,0 +1,129 @@
+{
+ "doc_id": "B86",
+ "path": "/learn/economy/sebi-board-meeting-decisions",
+ "title": "SEBI's board meeting of 22 December 2026: what it changed",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "The eight decisions of SEBI's 216th board meeting: new SME IPO rules, use-of-proceeds monitoring, AIF consent, FPI disclosure and more, from SEBI's own release.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI board meeting</b>, 22 Dec 2026</span><span>Next release <b>SEBI's next board meeting (about quarterly)</b></span><span>Source: SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-24",
+ "reviewed": "2026-12-24",
+ "glossary": {
+  "SME platform": "The stock exchanges' separate segment for small and medium enterprises, with its own listing rules (NSE Emerge, BSE SME).",
+  "Monitoring agency": "An agency that checks how a company uses the money it raised in an issue and reports it quarterly.",
+  "Alternative investment fund": "A privately pooled fund registered with SEBI, such as a venture, private equity or hedge fund, sold to a limited set of investors."
+ },
+ "questions": [
+  "What did SEBI change at its latest board meeting?",
+  "What are SEBI's new SME IPO rules?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What did SEBI change at its latest board meeting?",
+   "a": "On 22 Dec 2026 SEBI approved new SME IPO rules (listing by market value, ₹1,000 crore and ₹4,000 crore thresholds; minimum application ₹1 lakh), a monitoring agency for every issue, one 75% AIF consent threshold, and removed the FPI additional disclosure framework.",
+   "src": "From SEBI's board meeting of 22 December 2026 › What it changed · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "SEBI's board approved eight sets of changes on 22 Dec 2026; the largest rewrites the SME IPO rules, cutting the minimum application from ₹2 lakh to ₹1 lakh.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Meeting</small><b>216th</b><span>SEBI board, 22 Dec 2026</span></div><div class=\"kd-tile\"><small>SME platform ceiling</small><b>₹1,000 crore</b><span>Market value after the issue</span></div><div class=\"kd-tile\"><small>Main board above</small><b>₹4,000 crore</b><span>Choice in between</span></div><div class=\"kd-tile\"><small>Minimum SME application</small><b>₹1 lakh</b><span>Was ₹2 lakh</span></div><div class=\"kd-tile\"><small>SME trading lot</small><b>1 share</b><span>Date to be set by circular</span></div><div class=\"kd-tile\"><small>AIF investor consent</small><b>75%</b><span>Of investors by value</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What it changed",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The board approved changes to SME IPOs, the monitoring of issue proceeds, AIF consent, FPI disclosure, exchange governance and ETF custody (SEBI, 22 Dec 2026).",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Decision</th><th>What changes</th><th>Rules amended</th></tr></thead><tbody><tr><td>A. SME IPO framework</td><td>Listing by market value after the issue (up to ₹1,000 crore SME platform; above ₹4,000 crore main board); profit test ₹3 crore average over three years; minimum application ₹2 lakh to ₹1 lakh; at least 500 allottees; trading lot of one share; compulsory market making and 100% underwriting removed, 90% minimum subscription</td><td>ICDR Regulations</td></tr><tr><td>B. Use of issue proceeds</td><td>A monitoring agency for every issue, whatever its size (was over ₹100 crore, ₹50 crore for SME IPOs); it reports to the exchanges within 45 days of each quarter; ₹50,000 fine per instance of non-cooperation</td><td>LODR and ICDR Regulations</td></tr><tr><td>C. Alternative investment funds</td><td>One threshold of 75% of investors by value for investor consent (was two-thirds or 75%); a wider set of conflicted transactions covered</td><td>AIF Regulations</td></tr><tr><td>D. Foreign portfolio investors</td><td>The Additional Disclosure Framework of 2023 (full look-through ownership disclosure for concentrated FPIs) removed</td><td>FPI framework</td></tr><tr><td>E. Exchange and depository governance</td><td>Stronger governance of market infrastructure institutions: board renewal, senior leadership and independent oversight</td><td>SECC and Depositories Regulations</td></tr><tr><td>F. Related activities of exchanges</td><td>An automatic approval route for exchanges and depositories to take up related or incidental activities</td><td>SECC and Depositories Regulations</td></tr><tr><td>G. Gold and silver ETFs</td><td>Custodians must use a SEBI-registered vault manager to hold the gold or silver of gold and silver ETFs</td><td>Custodian Regulations</td></tr><tr><td>H. NISM</td><td>SEBI to apply to the UGC for deemed-to-be-university status for the National Institute of Securities Markets</td><td>—</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf\" target=\"_blank\" rel=\"noopener\">SEBI PR No. 85/2026</a>, 22 Dec 2026. Rule changes take effect when notified in the Official Gazette or by the circulars SEBI names.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 270
+  },
+  {
+   "no": 3,
+   "key": "sme",
+   "title": "The SME IPO rules in detail",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Listing on the <span class=\"kd-term\">SME platform</span><button type=\"button\" class=\"kd-i\" data-g=\"SME platform\" aria-label=\"What is SME platform?\">i</button> now follows market value after the issue, the profit test averages ₹3 crore over three years, and applications start at ₹1 lakh.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Who lists where</td><td>Paid-up capital after the issue</td><td>Market value after the issue: up to ₹1,000 crore SME platform; ₹1,000–4,000 crore either; above ₹4,000 crore main board</td></tr><tr><td>Profit test</td><td>Operating profit of ₹1 crore in two of three years</td><td>Average operating profit of ₹3 crore over three years, or an alternative route with at least 75% of the offer to institutions</td></tr><tr><td>Minimum application</td><td>₹2 lakh</td><td>₹1 lakh (four lots of ₹25,000)</td></tr><tr><td>Allotment</td><td>—</td><td>At least one lot to each retail applicant where shares allow</td></tr><tr><td>Minimum allottees</td><td>200</td><td>500</td></tr><tr><td>Trading lot after listing</td><td>Lots</td><td>One share</td></tr><tr><td>Underwriting</td><td>100%, plus 15% by the lead manager</td><td>As on the main board; 90% minimum subscription</td></tr><tr><td>Market making</td><td>Compulsory</td><td>Removed</td></tr><tr><td>General corporate purposes</td><td>Up to 15% and ₹10 crore</td><td>Up to 15%</td></tr></tbody></table></div><p>A 90-day transition follows notification, during which issuers may use either framework. SEBI's consultation paper of 14 Oct 2026 had 51 proposals and drew comments from 36 entities. FinLit's IPO tool is at <a class=\"kd-lk2\" href=\"/learn/tools/ipo\">FinLit: IPOs</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 166
+  },
+  {
+   "no": 4,
+   "key": "proc",
+   "title": "Use of proceeds, AIFs and FPIs",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Every issue now needs a <span class=\"kd-term\">Monitoring agency</span><button type=\"button\" class=\"kd-i\" data-g=\"Monitoring agency\" aria-label=\"What is Monitoring agency?\">i</button>; an <span class=\"kd-term\">Alternative investment fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Alternative investment fund\" aria-label=\"What is Alternative investment fund?\">i</button> needs 75% of investors by value to consent; FPIs' extra ownership disclosure ends.",
+   "body_html": "<p>A monitoring agency was needed only for issues above ₹100 crore (₹50 crore for SME IPOs); now every issue but an offer for sale needs one, and it reports straight to the exchanges within 45 days of each quarter (half-yearly for SME companies), with a fine of ₹50,000 per instance when a company does not cooperate. AIFs get one consent threshold of 75% of investors by value in place of two-thirds or 75%. The Additional Disclosure Framework of 2023, which made foreign portfolio investors holding more than 50% of their Indian equity in one corporate group disclose every owner, is removed.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 101
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on SEBI's latest board meeting.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What did SEBI change at its latest board meeting?</summary><div><p>At its 216th board meeting on 22 Dec 2026, SEBI approved eight sets of changes; the largest rewrites the SME IPO rules. Companies worth up to ₹1,000 crore after the issue must list on the SME platform and those above ₹4,000 crore on the main board, with a choice in between; the profit test becomes an average operating profit of ₹3 crore over three years; the minimum SME IPO application falls from ₹2 lakh to ₹1 lakh; and the SME trading lot becomes one share. SEBI also made a monitoring agency compulsory for every issue's use of proceeds, set one 75% investor-consent threshold for AIFs, removed the extra ownership disclosures for foreign portfolio investors, tightened stock exchange and depository governance, and changed custody of gold and silver ETF holdings. Source: SEBI PR No. 85/2026.</p></div></details><details class=\"kd-dd\"><summary>What are SEBI's new SME IPO rules?</summary><div><p>Listing follows market value after the issue: up to ₹1,000 crore on the SME platform, ₹1,000–4,000 crore either platform, above ₹4,000 crore the main board. The profit test is an average operating profit of at least ₹3 crore over three years (was ₹1 crore in two of three years), with an alternative route that puts at least 75% of the offer with institutions. The minimum application is ₹1 lakh (four lots of ₹25,000), each retail applicant gets at least one lot where shares allow, and an IPO needs at least 500 allottees (was 200). They apply after notification in the Official Gazette, with a 90-day transition (SEBI, 22 Dec 2026).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 260
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every decision and figure is from SEBI's own press release of 22 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797943932566.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: PR No. 85/2026, Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026, 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html\" target=\"_blank\" rel=\"noopener\">SEBI</a>: press release page, read 24 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 29
+  }
+ ]
+}

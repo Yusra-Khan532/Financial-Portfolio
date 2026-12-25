@@ -48,7 +48,7 @@ def definitions() -> List[Dict[str, Any]]:
     """FinLit's tools as OpenAI function tools (the same names, descriptions and argument schemas as for Claude; the tools check their own
     arguments, so strict mode is off), then OpenAI's web search, Indian results first."""
     out: List[Dict[str, Any]] = []
-    for d in T.definitions():
+    for d in T.definitions(account=False):     # WRITER W1b: no account tools for an outside writer
         if "input_schema" in d:
             out.append({"type": "function", "name": d["name"], "description": d["description"], "parameters": d["input_schema"], "strict": False})
     out.append({"type": "web_search", "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}})
@@ -308,7 +308,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         for c, a, _ok in parsed:
             await emit("status", {"text": T.label(c.name, a)})
         ok_calls = [(c, a) for c, a, ok in parsed if ok]
-        results = await asyncio.gather(*[asyncio.wait_for(T.run(gw, c.name, a), timeout=max(0.5, started + budget.tools_until - time.monotonic()))
+        results = await asyncio.gather(*[asyncio.wait_for(T.run_outside(gw, c.name, a), timeout=max(0.5, started + budget.tools_until - time.monotonic()))
                                          for c, a in ok_calls], return_exceptions=True)
         by_id: Dict[str, Dict[str, Any]] = {}
         late = {"text": "This was not read in time; answer from what has been read.", "error": True}

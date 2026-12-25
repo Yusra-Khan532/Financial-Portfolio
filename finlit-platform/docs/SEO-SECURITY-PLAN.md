@@ -41,6 +41,9 @@ Gaps and the plan, by size of risk:
 6. **Trust signals Google checks for money sites (E-E-A-T).** Real company name, address, registration and any SEBI status on About and Contact; who writes and reviews; how scores are made (Research disclosures exists). These need the owner's real facts.
 
 ## Phase 4 built: model-copy guard (`backend/finlit/modelguard.py`)
+
+*A switch for busy days and a count of refusals (task #720): `guard_visitor_room` (Console > Feature switches, off by default, no deploy) and Console > Monitoring (`guardcount.py`). Turn it on when many different visitor addresses are being turned away, not when one is.*
+
 Counts the DISTINCT companies each visitor opens: 300 a day for a visitor, 1,500 for a signed-in member, 30 once flagged; and at most 40 (visitor), 90 (member) or 4 (flagged) NEW companies a minute, so a fast sequential crawl is slowed with a 429 and `Retry-After`. Re-opening a company already counted today is free; prices and trading data are not counted. Trap addresses (`/api/stocks/_all`, `/api/scores`, `/api/v1/scores`, `/api/stocks/export`, `/api/prism/export`) are linked nowhere and forbidden in robots.txt: a client that asks for one is flagged for 7 days and gets the low budget. Log lines start with `model guard:`. Redis down: the guard steps aside. Already in place and verified: login throttling per account and per address (`/auth/login`), scores locked for visitors, no weights or cut-offs sent to the browser. Not done on purpose: fictitious canary companies (they would appear in search and the directory and break the "never show an invented number" rule); a owner decision is needed before any.
 
 ## Needed from the owner

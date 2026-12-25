@@ -127,8 +127,23 @@ async def test_no_doc_is_listed_while_the_learn_switch_is_off(monkeypatch):
     assert await seo_lists.of(app_of(), "learn") == ""
 
 
-# /learn lists the pack's 372 published pages and every repo concept doc (learn/data/concepts/, B42 onwards)
-LEARN_LISTED = 372 + len(pack.concept_files())
+def learn_expected() -> set:
+    """Every address /learn must link, from the doc list itself (no count kept here to go stale): each doc the loader writes live (phase 1),
+    the pack's pages and the repo's concept docs (learn/data/concepts/, B42 onwards), at the address the hub serves it at (a single-child
+    sub-industry is its industry's page, so the two share one address). A draft (D45, Connect AI assistants, unpublished 21 Dec 2026) is not."""
+    from finlit.learn.api import _hub_to
+    return {_hub_to(d) for d in tree.phase1()}
+
+
+def test_every_live_doc_has_a_hub_address_and_every_concept_doc_its_own_and_a_draft_none():
+    from finlit.learn.api import _hub_to
+    assert all(_hub_to(d) for d in tree.phase1())
+    assert all(not _hub_to(d) for d in tree.doc_list() if d not in tree.phase1())
+    concepts = [tree.by_id()[i] for i in pack.concept_files()]
+    assert concepts and len({_hub_to(d) for d in concepts}) == len(concepts)
+
+
+LEARN_LISTED = len(learn_expected())
 
 
 async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_at_hand(tmp_path):
@@ -143,6 +158,8 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
             assert r.status_code == 200 and a in r.text, path
             kinds = [x for x in links(r.text) if (tree.by_slug().get(x) if path == "/learn" else x.startswith(path + "/"))]
             assert len(set(kinds)) == n, (path, len(set(kinds)))
+            if path == "/learn":          # strict both ways: every doc the loader writes is linked, and nothing else is
+                assert set(kinds) == learn_expected(), (sorted(learn_expected() - set(kinds))[:5], sorted(set(kinds) - learn_expected())[:5])
         app.state.store.redis.raw, app.state.seo_lists = None, None
         r = await c.get("/etfs")
         assert r.status_code == 200 and "<h1>" in r.text and "/etfs/ZETF004" not in r.text

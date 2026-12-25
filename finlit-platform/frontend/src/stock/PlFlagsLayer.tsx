@@ -160,6 +160,9 @@ function Box({ kind, note, title, g, lender, sentence, extra }: { kind: "qoq" | 
   );
 }
 
+/** Under the figures of a company with no year-ago quarter in FinLit's data. */
+export const NO_YEAR_AGO = "There is no result for the same quarter a year earlier to compare with yet, and one quarter can be seasonal.";
+
 /** A quarter shows both comparisons as boxes (against the previous quarter, then against the same quarter a year earlier); the year shows the year,
  *  and says in one line how the latest quarter has moved since (`recent`), so a year that fell is not read without the newest quarter. */
 export function Block({ v, lender, recent }: { v: PeriodView; lender: boolean; recent?: PeriodView }) {
@@ -169,10 +172,10 @@ export function Block({ v, lender, recent }: { v: PeriodView; lender: boolean; r
   return (
     <div className="plf-blk" role="tabpanel">
       {q && v.qoq && line(v.qoq.growth, lender) && (
-        <Box kind="qoq" note={`${v.qoq.period} compared with ${v.qoq.against} (the quarter before).`} g={v.qoq.growth} lender={lender} />
+        <Box kind="qoq" note={`${v.qoq.period} compared with ${v.qoq.against} (the quarter before).`} g={v.qoq.growth} lender={lender} sentence={v.against == null ? flagged : null} />
       )}
-      <Box kind="yoy" note={`${v.period} compared with ${v.against}${q ? " (the same quarter a year earlier)" : ""}.`} title={`${v.period} compared with ${v.against}.${ended}`.trim()} g={v.growth} lender={lender} sentence={flagged}
-        extra={!q && recent && line(recent.growth, lender) ? <p className="plf-qoq">Since then, the latest quarter ({recent.period}) against the same quarter a year earlier: {line(recent.growth, lender)}.</p> : null} />
+      {v.against == null ? <p className="plf-qoq">{NO_YEAR_AGO}</p> : <Box kind="yoy" note={`${v.period} compared with ${v.against}${q ? " (the same quarter a year earlier)" : ""}.`} title={`${v.period} compared with ${v.against}.${ended}`.trim()} g={v.growth} lender={lender} sentence={flagged}
+        extra={!q && recent && line(recent.growth, lender) ? <p className="plf-qoq">Since then, the latest quarter ({recent.period}) against the same quarter a year earlier: {line(recent.growth, lender)}.</p> : null} />}
       {!v.triggered && <p className="plf-sum">{`This situation does not show in the ${q ? "latest quarter" : "latest year"}.`}</p>}
     </div>
   );
@@ -223,7 +226,7 @@ export function CompareTable({ v, lender, recent }: { v: PeriodView; lender: boo
   const q = v.scope === "quarterly";
   const cols: { k: "q" | "y"; h: string; sub: string; g: Growth }[] = [];
   if (q && v.qoq && line(v.qoq.growth, lender)) cols.push({ k: "q", h: "Quarter on quarter", sub: `${v.qoq.period} vs ${v.qoq.against}`, g: v.qoq.growth });
-  cols.push({ k: "y", h: "Year on year", sub: `${v.period} vs ${v.against}`, g: v.growth });
+  if (v.against != null) cols.push({ k: "y", h: "Year on year", sub: `${v.period} vs ${v.against}`, g: v.growth });
   const rows: [string, keyof Growth][] = [["Revenue", "revenue"], ["Net profit", "profit"], ...(!lender ? [["Operating profit", "operating"] as [string, keyof Growth]] : [])];
   const shown = rows.filter(([, k]) => cols.some((c) => c.g[k] != null));
   const faster = (g: Growth) => { const r = g.revenue, p = g.profit; if (r == null || p == null) return "—"; if (r > 0 && p > 0) { const m = p / r; return m >= 1 ? `${m.toFixed(1)}x faster` : `${(r / p).toFixed(1)}x slower`; } return p > r ? "Net profit ahead" : p < r ? "Net profit behind" : "Same pace"; };
@@ -237,6 +240,7 @@ export function CompareTable({ v, lender, recent }: { v: PeriodView; lender: boo
           </div>))}
         <div className="plft-r plft-x" role="row"><span className="plft-l" role="rowheader">Net profit against revenue</span>{cols.map((c) => <span key={c.k} role="cell" className="plft-v plft-px"><em>{faster(c.g)}</em></span>)}</div>
       </div>
+      {v.against == null && <p className="plf-qoq">{NO_YEAR_AGO}</p>}
       {!q && recent && line(recent.growth, lender) ? <p className="plf-qoq">Since then, the latest quarter ({recent.period}) against the same quarter a year earlier: {line(recent.growth, lender)}.</p> : null}
       {!v.triggered && <p className="plf-sum">{`This situation does not show in the ${q ? "latest quarter" : "latest year"}.`}</p>}
     </div>

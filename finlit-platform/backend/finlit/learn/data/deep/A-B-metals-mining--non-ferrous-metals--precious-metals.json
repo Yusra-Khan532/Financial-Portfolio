@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-metals-mining--non-ferrous-metals--precious-metals",
+ "path": "/learn/sectors/metals-mining/non-ferrous-metals/precious-metals",
+ "title": "Precious Metals",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed gold and silver businesses earn, from bullion and refining to exploration, what Augmont's Jul–Sep 2026 results, India's gold output and imports, two unlisted refiners' accounts, debt and valuations show, from FinLit data, the Indian Bureau of Mines, ICRA and filings.",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-metals-mining--non-ferrous-metals--precious-metals.json",
+ "type": "full",
+ "questions": [
+  "How did Augmont do in Jul–Sep 2026?",
+  "How much gold does India produce and import?",
+  "Why are gold refiners' margins so thin?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed precious metals companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), Augmont Enterprises <span class=\"lv\" data-lv=\"c:AUGMONT:share_of_value_pct:1\">72.8</span>% of it; Augmont's Jul–Sep 2026 revenue was ₹15,836 Cr, and India imported 879010 kg of gold in FY22.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a> holds <span class=\"lv\" data-lv=\"c:AUGMONT:share_of_value_pct:1\">72.8</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a> <span class=\"lv\" data-lv=\"c:DECNGOLD:share_of_value_pct:1\">26.7</span>%.</span></li><li><b>The bullion business.</b> <span>Augmont's net profit attributable to shareholders was ₹118.4 Cr in Jul–Sep 2026 in FinLit's stored results (₹120 Cr, +7%, as the company reported) on revenue of ₹15,836 Cr (−27%), with scrap gold at 24.5% of its supply against about 3% a year earlier, as FinLit's Quick view of 11 Dec 2026 records.</span></li><li><b>Five years of growth.</b> <span>Augmont's revenue rose from ₹31,307 Cr in FY23 to ₹94,282 Cr in FY26 and its net profit from ₹44 Cr to ₹348 Cr, in FinLit's stored results.</span></li><li><b>India's gold.</b> <span>India mined 1,251 kg of primary gold in FY22 and produced 9931 kg of gold bullion, against imports of 879010 kg, the Indian Bureau of Mines' Indian Minerals Yearbook 2022 shows; Karnataka made 99% of the mined gold.</span></li><li><b>The largest refiner.</b> <span>MMTC-PAMP India, unlisted, can refine 300 tonnes of gold a year; its consolidated operating income was ₹80,237.6 Cr in FY26 at an operating margin of 1.2% (ICRA, 28 Jul 2026).</span></li><li><b>Thin margins.</b> <span>Established gold refiners' operating margins are less than 1%, ICRA wrote on 22 Jan 2026; domestic refiners earn a duty differential of 0.65% on gold dore against imported refined gold.</span></li><li><b>The explorer.</b> <span>Deccan Gold Mines lost ₹53 Cr in FY26 on revenue of ₹1 Cr while it moved from exploring towards producing gold; its equity rose to ₹495.9 Cr from ₹240.9 Cr a year earlier.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 257
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies sit in Precious Metals, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>): a gold and silver platform, a gold explorer and two very small traders; India meets its gold demand mainly through imports, IBM states.",
+   "body_html": "<p>Precious metals companies buy, refine, mine and sell gold and silver. Gold is a dense, soft, malleable metal that resists corrosion; the Indian Bureau of Mines (IBM), the Ministry of Mines' technical arm, describes it as a relatively scarce metal in the world and a scarce commodity in India, whose domestic demand is mainly met through imports. Jewellery accounts for most of the gold India uses, IBM states, with smaller uses in electronics, dentistry and medicine, and gold is also held as an investment and as bank reserves.</p><p><b>The value chain.</b> Gold reaches an Indian buyer by three routes. A mine digs ore and recovers gold from it; India's mines produced 1,251 kg of primary gold in FY22, almost all of it at the Hutti Gold Mines Company in Karnataka. A refinery buys gold dore, the impure gold bar a mine abroad casts, or old jewellery and scrap, and refines it to standard purity; MMTC-PAMP India, the largest refiner, imports dore on consignment and also makes coins and bars. Banks, nominated agencies and traders import refined gold directly. Bullion dealers then supply the bars to jewellers, investors and, through digital gold plans and exchange-traded funds, to savers. Gold is also recovered as a by-product when copper concentrate is smelted: Hindalco's Dahej plant can recover 15 tonnes a year.</p><p><b>Who is in the group.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in the sub-industry. <a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a> is an integrated gold and silver platform, in refining, bullion trading, digital gold, jewellery making and gold-backed financial services, and an NSE partner for Electronic Gold Receipts, FinLit's Quick view states. <a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a> explores for gold and has begun producing gold dore at a mine abroad, as its annual report for 2026 describes. <a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a> trades diamonds and precious stones, its own site says, and <a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a> is a very small company whose business FinLit's sources do not describe; NSE classifies both here.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), so the top-5 share is <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%. Ranked by value (prices of 23 Dec 2026), Augmont holds 72.8%, Deccan Gold Mines 26.7%, Nanavati Ventures 0.3% and Utique Enterprises 0.2%. By revenue the group is almost wholly one company: Augmont's FY26 revenue of ₹94,282 Cr against ₹53 Cr for Utique, ₹19 Cr for Nanavati and ₹1 Cr for Deccan Gold Mines.</p><p><b>Where it sits.</b> Precious Metals is one of NSE's basic industries inside Non - Ferrous Metals. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals?view=full\">Non - Ferrous Metals deep report</a> covers the whole industry, its aluminium, zinc and copper makers and the duty structure that shapes the gold refiners; the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/copper\">Copper report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/non-ferrous-metals/zinc\">Zinc report</a> cover two of its siblings. This report goes into the gold businesses themselves and does not repeat those reports. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), are the gold and silver part of that industry.</p><p><b>Listed and unlisted.</b> The largest refiners are not listed. This report profiles two from ICRA's rating rationales: MMTC-PAMP India, owned 72.65% by PAMP Ventures SA of the MKS PAMP Group and 26.00% by the government company MMTC Limited, and Sovereign Metals of Ahmedabad, which ICRA places among the top five domestic gold refiners by capacity. The Hutti Gold Mines Company, which IBM calls the only public sector company producing gold, is unlisted too; FinLit holds no accounts for it. Sums, shares of value and medians cover the listed companies only; IBM's figures cover every producer.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">4</span></td><td>23 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr</td><td>23 Dec 2026</td><td>Listed companies only</td></tr><tr><td>Augmont's revenue</td><td>₹15,836 Cr</td><td>Jul–Sep 2026</td><td>−27% on a year earlier (as reported)</td></tr><tr><td>Augmont's share of supply from scrap gold</td><td>24.5%</td><td>Jul–Sep 2026</td><td>About 3% a year earlier</td></tr><tr><td>India's primary gold production</td><td>1,251 kg</td><td>FY22</td><td>+11% (IBM)</td></tr><tr><td>India's gold bullion production</td><td>9931 kg</td><td>FY22</td><td>+34% (IBM)</td></tr><tr><td>India's gold imports</td><td>879010 kg</td><td>FY22</td><td>+35% (IBM)</td></tr><tr><td>MMTC-PAMP's gold refining capacity</td><td>300 tonnes a year</td><td>Jul 2026</td><td>The largest refiner (ICRA)</td></tr><tr><td>Retail inflation (CPI)</td><td>6.09%</td><td>Oct 2026</td><td>Gold is bought as a hedge (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 580
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India imported 879010 kg of gold in FY22, up 35%, against 9931 kg of bullion made at home, IBM's figures show; MMTC-PAMP's gold sales volume rose 40% in FY26 on ETF, coin and digital gold demand.",
+   "body_html": "<p>Demand for gold in India comes from jewellery, investment and industry. IBM names jewellery as the major use, with industrial demand in electrical goods for gold's thermal and electrical properties and a significant amount in dentistry and medicine; it notes rising demand from the ornamental and electronic sectors and calls gold a valuable asset for investment and for bank reserves. FinLit holds no official series of India's gold consumption, so the size of demand is read from what India makes and imports.</p><p><b>Imports carry the market.</b> India imported 879010 kg of gold (monetary and non-monetary) in FY22, up 35% from 651238 kg in FY21, IBM's trade tables show; all of it was non-monetary. Switzerland supplied 41%, the UAE 11%, Guinea 7%, South Africa 6% and Peru 5%. Imports of gold ores and concentrates, the refiners' raw material, rose to 799178 kg from 10742 kg. Exports were small beside imports: 4191 kg of non-monetary gold in FY21.</p><p><b>What India makes.</b> Gold bullion production, primary and secondary together and including gold recovered from imported copper concentrate by Hindalco, was 9931 kg in FY22, up 34% from 7387 kg. Mined (primary) gold was 1,251 kg, up 11%, from six reporting mines; Karnataka made 99% and Jharkhand the rest. Gold ore production was 491 thousand tonnes, up 12%, at an average grade of 3.20 grams a tonne.</p><p><b>Where demand is growing, as the companies report it.</b> MMTC-PAMP's sales volume of gold rose 40% and of silver 73% in FY26, despite a steep rise in precious metal prices, on demand linked to exchange-traded funds (ETFs), branded coins and bars and digital gold, ICRA's rationale of 28 Jul 2026 states; its revenue grew by around 115%. Augmont said the opposite pull worked on its volumes: higher gold and silver prices cut the volumes it could fund in Jul–Sep 2026, when its revenue fell 27%, FinLit's Quick view records. The two do not cover the same period, and FinLit's data does not reconcile them.</p><p><b>Capacity.</b> Refining capacity is large beside the gold refined. MMTC-PAMP can process 300 tonnes of gold and 600 tonnes of silver a year and mint 25 lakh coins; its output was more than 80 tonnes in FY26, around 10% of the gold India imported. Sovereign Metals has capacity for 100 tonnes of gold and 250 tonnes of silver and refined 16 tonnes of gold and 36 tonnes of silver in Apr–Sep 2025. FinLit holds no official count of India's total refining capacity.</p><p><b>Reserves.</b> India's gold ore reserves and resources were 518.23 million tonnes on 1 Apr 2020, holding 607.26 tonnes of primary gold, of which 92.76 tonnes were in the reserves category, IBM reports; Bihar holds the largest share of ore and Karnataka the most metal. World reserves were about 52,000 tonnes of metal and world mine production 3,282 tonnes in 2021.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's gold: official figures (IBM, Indian Minerals Yearbook 2022)</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Note</th></tr></thead><tbody><tr><td>Primary (mined) gold</td><td>1,251 kg</td><td>FY22</td><td>+11%; Karnataka 99%</td></tr><tr><td>Gold bullion production</td><td>9931 kg</td><td>FY22</td><td>7387 kg in FY21</td></tr><tr><td>Gold ore production</td><td>491 thousand tonnes</td><td>FY22</td><td>+12%; grade 3.20 g/t</td></tr><tr><td>Gold imports (monetary and non-monetary)</td><td>879010 kg</td><td>FY22</td><td>651238 kg in FY21</td></tr><tr><td>Imports of gold ores and concentrates</td><td>799178 kg</td><td>FY22</td><td>10742 kg in FY21</td></tr><tr><td>Gold ore reserves and resources</td><td>518.23 million tonnes</td><td>1 Apr 2020</td><td>607.26 tonnes of metal</td></tr><tr><td>World mine production</td><td>3,282 tonnes</td><td>2021</td><td>3,188 tonnes in 2020</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 469
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Bullion earns a thin spread on large volumes: Augmont turned ₹15,835.5 Cr of Jul–Sep 2026 revenue into ₹164.3 Cr of operating profit and ₹118.4 Cr of net profit in FinLit's stored results; refiners' margins are below 1%, ICRA writes.",
+   "body_html": "<p>A bullion business handles a great deal of metal for a small margin. FinLit's Quick view describes four sources of profit: the bullion spread, under 1% on large volumes; refining fees for purifying gold and silver; consumer products such as digital gold and coins, which earn more per gram; and working capital, since high prices tie up more cash. Revenue moves with the price of gold, so the Quick view reads a precious metals company by its volumes, margin, sourcing mix and working capital rather than its revenue.</p><p><b>How a refiner earns.</b> ICRA describes precious metal refining as an inherently low-margin business, because the products are of high value and little is added to them: trades are done at a premium or a discount to the world gold price, and a domestic refiner also earns a duty differential of 0.65% on imported gold dore against refined gold. For MMTC-PAMP that differential, 65 basis points, is the primary source of profit, ICRA's rationale of 28 Jul 2026 states. Both refiners fix the price of metal with supplier and buyer at the time of sale, which ICRA says hedges the gold price and the rupee.</p><p><b>A worked example: Augmont Enterprises, Jul–Sep 2026.</b> FinLit's stored results hold revenue from operations of ₹15,835.5 Cr, against ₹18,945.6 Cr in Apr–Jun 2026. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹164.3 Cr against ₹53.1 Cr. Other income was ₹16.5 Cr, so total income was ₹15,852.0 Cr. Net profit attributable to shareholders was ₹118.4 Cr against ₹57.7 Cr. The company's own release, as FinLit's Quick view carries it, gave revenue of ₹15,836 Cr (−27% on a year earlier), operating profit of ₹181 Cr (+16%) and profit of ₹120 Cr (+7%). The operating profit figures differ; FinLit's data does not say why, and this report does not guess.</p><p><b>What moved the quarter.</b> The Quick view links the lower revenue to high gold and silver prices that cut volumes, and the higher profit to a better mix: scrap gold made up 24.5% of Augmont's supply in Jul–Sep 2026, against about 3% a year earlier, and consumer products and Electronic Gold Receipts were on the supporting side. Revenue is huge but margins are around 1%, so the mix of products and how gold is sourced decide profit, the Quick view states.</p><p><b>An unlisted refiner's year.</b> MMTC-PAMP's consolidated operating income was ₹80,237.6 Cr in FY26 against ₹37,358.5 Cr in FY25, and its profit after tax ₹667.6 Cr against ₹107.2 Cr. Its operating margin rose to 1.2% from 0.8% as the bullion business fell to around 80% of revenue from over 90% a few years earlier and minted products and digital metal plans grew, ICRA notes. Sovereign Metals ran at 0.6% in FY25 and 0.3% in Apr–Sep 2025.</p><p><b>The explorer's model.</b> Deccan Gold Mines works the other way: it spends on exploration and development long before it sells gold. Its revenue was ₹1 Cr in FY26 and its operating loss ₹58 Cr; other income such as interest on its cash and investments, ₹8.7 Cr in Jan–Mar 2026, is its main income in FinLit's results. Its annual report describes its shift from explorer to producer at Altyn Tor in Kyrgyzstan.</p><p><b>Unit economics.</b> FinLit does not hold tonnes sold, margin per gram or realisation from the listed companies' filings, so revenue or profit per unit is not worked out here.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 559
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 2 companies with five quarters stored, Deccan Gold Mines and Utique Enterprises, made revenue of ₹16 Cr in Jul–Sep 2026, down 53.8% on a year earlier; Augmont, with two quarters stored, made ₹15,835.5 Cr.",
+   "body_html": "<p>The group's quarter has to be read company by company, because the one company with large revenue, Augmont Enterprises, has only two quarters in FinLit's stored results (Apr–Jun and Jul–Sep 2026), so it cannot be compared with a year earlier from FinLit's own data and is left out of the five-quarter sums. Nanavati Ventures has yearly figures but no quarters in FinLit's data.</p><p><b>The sums.</b> The 2 companies with all five quarters, Deccan Gold Mines and Utique Enterprises, reported revenue of ₹16 Cr in Jul–Sep 2026, down 53.8% on Jul–Sep 2025 (₹34 Cr) and up 183.6% on Apr–Jun 2026 (₹6 Cr), and a combined net profit of ₹2 Cr, against a loss of ₹17 Cr a year earlier. Those sums are almost wholly Utique's revenue and Deccan Gold Mines' result; they say little about the gold business as a whole.</p><p><b>Augmont.</b> Augmont's revenue fell from ₹18,945.6 Cr in Apr–Jun 2026 to ₹15,835.5 Cr in Jul–Sep 2026 in FinLit's stored results, while its operating profit rose from ₹53.1 Cr to ₹164.3 Cr and its net profit from ₹57.7 Cr to ₹118.4 Cr. Against a year earlier, the company reported revenue down 27%, operating profit up 16% and profit up 7%, the Quick view records from its results of 4 Nov 2026.</p><p><b>Who grew and who fell.</b> Of the 2 companies with five quarters, 1 was in loss in Jul–Sep 2026: Utique Enterprises lost ₹0.5 Cr, as it did a year earlier. Deccan Gold Mines made a net profit of ₹2.2 Cr against a loss of ₹16.6 Cr, though its operating loss was ₹11.4 Cr; other income of ₹2.4 Cr does not by itself bridge the two, and FinLit's data does not say what else did, so this report does not guess. Utique's revenue fell to ₹15.6 Cr from ₹33.8 Cr.</p><p><b>Management's words.</b> Augmont said on its results call of November 2026 that scrap gold would stay a large share of supply, after 24.5% in Jul–Sep 2026, and that its margins vary from quarter to quarter with prices and mix, the Quick view records. The Quick view frames the quarter's question as whether Augmont can keep raising margins as volumes fall, to be answered by the Oct–Dec festival quarter.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and net profit by quarter, ₹ Cr (FinLit's stored results)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Augmont Enterprises, revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">18,945.6</td><td class=\"kd-r\">15,835.5</td></tr><tr><td>Augmont Enterprises, net profit</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">57.7</td><td class=\"kd-r\">118.4</td></tr><tr><td>Deccan Gold Mines, revenue</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.6</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">0.0</td></tr><tr><td>Deccan Gold Mines, net profit</td><td class=\"kd-r\">−16.6</td><td class=\"kd-r\">−18.9</td><td class=\"kd-r\">7.6</td><td class=\"kd-r\">−6.6</td><td class=\"kd-r\">2.2</td></tr><tr><td>Utique Enterprises, revenue</td><td class=\"kd-r\">33.8</td><td class=\"kd-r\">5.6</td><td class=\"kd-r\">−2.4</td><td class=\"kd-r\">5.3</td><td class=\"kd-r\">15.6</td></tr><tr><td>Utique Enterprises, net profit</td><td class=\"kd-r\">−0.5</td><td class=\"kd-r\">3.6</td><td class=\"kd-r\">−2.5</td><td class=\"kd-r\">2.3</td><td class=\"kd-r\">−0.5</td></tr><tr><td>Sum of the 2 with five quarters, revenue</td><td class=\"kd-r\">33.8</td><td class=\"kd-r\">5.6</td><td class=\"kd-r\">−1.8</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">15.6</td></tr><tr><td>Sum of the 2 with five quarters, net profit</td><td class=\"kd-r\">−17.1</td><td class=\"kd-r\">−15.3</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">−4.3</td><td class=\"kd-r\">1.7</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 367
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Augmont is worth ₹7,766 Cr at 8.33× book and Deccan Gold Mines ₹2,851 Cr at 6.25× (prices of 23 Dec 2026); MMTC-PAMP, unlisted, had FY26 operating income of ₹80,237.6 Cr.",
+   "body_html": "<p>The peer table sets the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies side by side, with the two unlisted refiners after them. Augmont and Deccan Gold Mines are the only ones worth ₹100 Cr or more, so the group's medians are over those two. Augmont's revenue is so much larger than the others' that ratios rather than sizes are the useful comparison.</p><p><b>The listed companies.</b> <a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:AUGMONT:pb:2\">8.33</span>× its book value; FinLit's trailing ROE, ROCE, operating margin and debt figures are not stored for it, and its five-year sales and profit growth are 44.4% and 99.8% a year on FinLit's figures. <a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a> trades at <span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>× book, with an ROE of −3.3%, an ROCE of −10.0% and debt 0.33 times its equity, the provider's stored figure, which disagrees with its own FY26 balance sheet: borrowings of ₹51.0 Cr against equity of ₹495.9 Cr. <a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a> trades at <span class=\"lv\" data-lv=\"c:543522:pb:2\">1.50</span>× book with an ROE of 0.3%, and <a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a> at <span class=\"lv\" data-lv=\"c:500014:pb:2\">0.24</span>× with an ROE of 4.0% and no debt. Utique is the only one with a P/E on this report's basis: <span class=\"lv\" data-lv=\"c:500014:pe_ttm:1\">6.2</span>×, on a four-quarter profit of ₹2.97 Cr; it is worth less than ₹100 Cr, so it is in no median.</p><p><b>The unlisted refiners.</b> MMTC-PAMP's FY26 consolidated operating income of ₹80,237.6 Cr is close to Augmont's FY26 revenue of ₹94,282 Cr; its profit after tax was ₹667.6 Cr against Augmont's net profit of ₹348 Cr. The two are on different bases (ICRA's operating income and profit after tax for MMTC-PAMP, FinLit's revenue and profit attributable to shareholders for Augmont), so the comparison is of scale, not of margins. Sovereign Metals' operating income was ₹4,496.7 Cr in FY25 and ₹15,331.7 Cr in Apr–Sep 2025 (provisional).</p><p><b>Share moves.</b> FinLit holds two quarters for Augmont and no official total of India's bullion trade, so no change in market share is given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">FY26 revenue ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:market_cap:0g\">7,766</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:share_of_value_pct:1\">72.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:pb:2\">8.33</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">94,282</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:market_cap:0g\">2,851</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:share_of_value_pct:1\">26.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−3.3%</td><td class=\"kd-r\">−10.0%</td><td class=\"kd-r\">0.33</td><td class=\"kd-r\">1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:market_cap:0g\">33</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:share_of_value_pct:1\">0.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:pb:2\">1.50</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">0.7%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">19</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:market_cap:0g\">19</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:share_of_value_pct:1\">0.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:pb:2\">0.24</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:pe_ttm:1\">6.2</span>×</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">53</td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span></td><td class=\"kd-r\">100.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted refiners (ICRA rationales)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Operating income ₹ Cr</th><th>Period</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Operating margin</th><th>Gold refining capacity</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567\">MMTC-PAMP India</a> (unlisted)</td><td class=\"kd-r\">80,237.6</td><td>FY26, consolidated</td><td class=\"kd-r\">667.6</td><td class=\"kd-r\">1.2%</td><td>300 tonnes a year</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421\">Sovereign Metals</a> (unlisted)</td><td class=\"kd-r\">4,496.7</td><td>FY25, standalone</td><td class=\"kd-r\">13.8</td><td class=\"kd-r\">0.6%</td><td>100 tonnes</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421\">Sovereign Metals</a> (unlisted)</td><td class=\"kd-r\">15,331.7</td><td>Apr–Sep 2025, provisional</td><td class=\"kd-r\">39.4</td><td class=\"kd-r\">0.3%</td><td>100 tonnes</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 290
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Margins are thin where the metal is traded and negative where it is still being found: MMTC-PAMP's operating margin rose to 1.2% in FY26 from 0.8%, while Deccan Gold Mines lost ₹58 Cr at the operating level.",
+   "body_html": "<p>Profitability in this group is set by the business each company is in. A bullion dealer or refiner keeps a fraction of a per cent of what it sells; an explorer has costs and almost no sales until a mine produces; the two smallest companies' margins swing on very small revenue.</p><p><b>Margins over five years.</b> FinLit does not store Augmont's yearly operating profit, so its operating margin over five years is not given; its net profit rose from ₹44 Cr in FY23 to ₹76 Cr, ₹227 Cr and ₹348 Cr in FY26, on revenue that tripled from ₹31,307 Cr to ₹94,282 Cr. Deccan Gold Mines' operating loss grew from ₹3 Cr in FY22 to ₹63 Cr in FY25 and ₹58 Cr in FY26. Nanavati Ventures' operating margin ran between −0.2% and 1.4% from FY22 to FY26, and Utique's between −25.8% and −0.4%, with −4.5% in FY26.</p><p><b>Five quarters.</b> Augmont's operating profit was ₹53.1 Cr in Apr–Jun 2026 and ₹164.3 Cr in Jul–Sep 2026 on lower revenue, so its margin widened between the two quarters; the Quick view ties the gain to more scrap gold and consumer products. Deccan Gold Mines' operating loss stayed between ₹10.0 Cr and ₹12.3 Cr in each of the five quarters to Jul–Sep 2026. Utique's operating result was a loss of ₹0.4 Cr to ₹0.7 Cr in each quarter, and its net result swung with other income.</p><p><b>Input costs.</b> The input is the metal itself. A refiner buys gold dore abroad, ICRA explains, on an unpriced basis, fixing the price when it sells, so the gold price passes through to revenue rather than to margin. Augmont's mix of sources moved: scrap gold, old gold sold back by households and refined, rose to 24.5% of its supply from about 3%. FinLit holds no gold price series, so the price itself is not given.</p><p><b>Energy, labour and logistics.</b> For the miners, labour is a real cost: IBM counts 3,086 workers a day in gold mining in FY22, against 3,247 a year earlier, and the Hutti mine processes ore in a plant of 2,000 tonnes a day. For the refiners these costs are small beside the metal; FinLit's data does not split power, staff or freight costs for any company here.</p><p><b>Pricing power.</b> The history shows little: MMTC-PAMP, the largest refiner, raised its operating margin from 0.8% to 1.2% in a year by shifting towards coins, bars and digital gold, not by charging more for bullion, and ICRA expects its margin to stay in a band below 1%. Sovereign Metals' margin was 0.3% in Apr–Sep 2025 against 0.6% in FY25.</p><p><b>Entry barriers.</b> MMTC-PAMP, the only Indian refiner with LBMA 'Good Delivery' accreditation for gold and silver, can refine 300 tonnes of gold a year; ICRA notes that a gold dore import needs a licence from the Directorate General of Foreign Trade, granted after the Bureau of Indian Standards audits the refinery, and that the business needs large working capital limits. For a miner the barrier is time: Deccan Gold Mines reported operating losses in each of the five years to FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years, ₹ Cr (FinLit's stored results)</caption><thead><tr><th>Company and measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Augmont, revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\">31,307</td><td class=\"kd-r\">34,949</td><td class=\"kd-r\">66,252</td><td class=\"kd-r\">94,282</td></tr><tr><td>Augmont, net profit</td><td class=\"kd-r\">–</td><td class=\"kd-r\">44</td><td class=\"kd-r\">76</td><td class=\"kd-r\">227</td><td class=\"kd-r\">348</td></tr><tr><td>Deccan Gold Mines, operating profit</td><td class=\"kd-r\">−3</td><td class=\"kd-r\">−3</td><td class=\"kd-r\">−16</td><td class=\"kd-r\">−63</td><td class=\"kd-r\">−58</td></tr><tr><td>Deccan Gold Mines, net profit</td><td class=\"kd-r\">−3</td><td class=\"kd-r\">−3</td><td class=\"kd-r\">−64</td><td class=\"kd-r\">−33</td><td class=\"kd-r\">−53</td></tr><tr><td>Nanavati Ventures, revenue</td><td class=\"kd-r\">19</td><td class=\"kd-r\">16</td><td class=\"kd-r\">26</td><td class=\"kd-r\">9</td><td class=\"kd-r\">19</td></tr><tr><td>Utique Enterprises, revenue</td><td class=\"kd-r\">21</td><td class=\"kd-r\">60</td><td class=\"kd-r\">68</td><td class=\"kd-r\">102</td><td class=\"kd-r\">53</td></tr><tr><td>Utique Enterprises, operating margin</td><td class=\"kd-r\">−25.8%</td><td class=\"kd-r\">−2.7%</td><td class=\"kd-r\">−1.7%</td><td class=\"kd-r\">−0.4%</td><td class=\"kd-r\">−4.5%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 512
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Augmont's equity rose to ₹932.8 Cr in FY26 from ₹414.7 Cr while its liabilities fell to ₹324.2 Cr from ₹1,442.6 Cr; Deccan Gold Mines' borrowings fell to ₹51.0 Cr from ₹147.9 Cr, in FinLit's stored statements.",
+   "body_html": "<p>Bullion is a working-capital business and exploration is a capital one, so the balance sheets here show two different strains: how much cash a trader ties up in metal, and how an explorer funds years of spending before it sells gold.</p><p><b>Augmont's balance sheet.</b> FinLit's stored consolidated statements show total assets of ₹1,257.0 Cr at 31 Mar 2026, against ₹1,857.3 Cr a year earlier, with equity of ₹932.8 Cr against ₹414.7 Cr and liabilities of ₹324.2 Cr against ₹1,442.6 Cr. The statements do not split the liabilities into borrowings and other items, so its net debt is not worked out. The equity rose by more than the year's net profit of ₹348 Cr; the stored statements do not say from what, and this report does not guess.</p><p><b>Working capital and cash conversion.</b> Augmont's cash from operations was −₹55.0 Cr in FY23, ₹96.7 Cr in FY24, ₹105.5 Cr in FY25 and −₹42.2 Cr in FY26, so its cash conversion (operating cash flow as a share of net profit) was −125.9%, 127.3%, 46.4% and −12.1%. The Quick view names working capital as the limit on volume: high prices tie up more cash. The unlisted refiners report the opposite end: Sovereign Metals' net working capital was 0.9% of operating income at 30 Sep 2025 because it refines in days and sells against orders, and MMTC-PAMP buys dore on consignment and, since May 2023, defers customs duty under the special warehouse rules, ICRA states.</p><p><b>Deccan Gold Mines.</b> Its equity rose from ₹42.1 Cr in FY22 to ₹495.9 Cr in FY26 as its share capital went from ₹9.3 Cr to ₹19.8 Cr, and its borrowings fell to ₹51.0 Cr from ₹147.9 Cr in FY25; net debt (borrowings less cash) was ₹40.5 Cr and finance costs ₹14.9 Cr. It held investments of ₹191.8 Cr, capital work in progress of ₹72.8 Cr and inventories of ₹52.2 Cr. Its cash from operations was −₹52.3 Cr, investing −₹103.9 Cr and financing ₹150.1 Cr in FY26.</p><p><b>Capital spending.</b> FinLit withholds Deccan Gold Mines' stored capital spending for FY24 to FY26, because each year's figure is larger than its fixed assets and work in progress at the year end. Utique's stored capital spending was ₹28.4 Cr in FY26, 53.6% of its revenue, while its investments rose to ₹59.7 Cr.</p><p><b>The small two.</b> Nanavati Ventures' receivables stood at 346 days of revenue and its inventory at 324 days in FY26, and Utique held no inventory at 31 Mar 2026 against ₹19.4 Cr a year earlier. Both report no debt on FinLit's figures.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and cash, FY26, ₹ Cr (FinLit's stored statements)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Equity</th><th class=\"kd-r\">Total assets</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Operating cash flow</th><th>Basis</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a></td><td class=\"kd-r\">932.8</td><td class=\"kd-r\">1,257.0</td><td class=\"kd-r\">Not stated</td><td class=\"kd-r\">−42.2</td><td>Consolidated</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a></td><td class=\"kd-r\">495.9</td><td class=\"kd-r\">562.8</td><td class=\"kd-r\">51.0</td><td class=\"kd-r\">−52.3</td><td>Consolidated</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a></td><td class=\"kd-r\">22.5</td><td class=\"kd-r\">39.6</td><td class=\"kd-r\">Not stated</td><td class=\"kd-r\">−0.0</td><td>Standalone</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a></td><td class=\"kd-r\">71.9</td><td class=\"kd-r\">74.1</td><td class=\"kd-r\">Not stated</td><td class=\"kd-r\">19.2</td><td>Standalone</td></tr></tbody></table></div><h3>The industry's KPIs and where FinLit stands</h3><p>Metals companies are judged by production, sales volume, EBITDA per tonne and realisation; the Quick view adds tonnes traded, margin, the sourcing mix of scrap against imports and working capital, and FinLit's registry lists capacity and its use. The table gives each with what FinLit and the sources this report may use hold: Augmont's scrap gold was 24.5% of its supply in Jul–Sep 2026, the one KPI value for a listed company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Augmont Enterprises</th><th>Deccan Gold Mines</th><th>Unlisted refiners (ICRA)</th></tr></thead><tbody><tr><td>Production or tonnes refined</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>MMTC-PAMP more than 80 tonnes of gold (FY26); Sovereign Metals 16 tonnes (Apr–Sep 2025)</td></tr><tr><td>Sales volume</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>MMTC-PAMP gold +40%, silver +73% (FY26)</td></tr><tr><td>EBITDA per tonne or per gram</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not reported</td></tr><tr><td>Realisation</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not reported</td></tr><tr><td>Installed capacity</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Precious Metals yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>MMTC-PAMP 300 tonnes of gold a year; Sovereign Metals 100 tonnes</td></tr><tr><td>Scrap share of supply</td><td>24.5% (Jul–Sep 2026, as the company reported)</td><td>Not applicable (a miner)</td><td>Not reported</td></tr><tr><td>Operating margin</td><td>Around 1% (Quick view)</td><td>Operating loss</td><td>MMTC-PAMP 1.2% (FY26); Sovereign Metals 0.6% (FY25)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 499
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Metal prices, scrap sourcing, product mix and capital drive this group: Augmont's scrap share rose to 24.5% and MMTC-PAMP's bullion share fell to around 80% of revenue, while India's mines made just 1,251 kg of gold in FY22.",
+   "body_html": "<h3>Gold and silver prices</h3><p>Prices move revenue and, through working capital, volumes. Augmont's revenue fell 27% in Jul–Sep 2026 as high gold and silver prices cut the volumes it could fund, the Quick view records, while its profit rose 7%. MMTC-PAMP's volumes rose in FY26 despite a steep rise in prices, ICRA writes, and ICRA warns that periods of high price volatility can mute demand for gold. Gold is also held against inflation: the Quick view lists retail inflation of 6.09% in October 2026 under gold as a hedge. FinLit holds no gold price series of its own.</p><h3>Scrap gold and recycling</h3><p>Old gold sold back by households is a growing source of supply. Augmont took 24.5% of its gold from scrap in Jul–Sep 2026, against about 3% a year earlier, and expects scrap to stay a large share, it said on its results call; the Quick view counts scrap among the drivers of its higher margin. MMTC-PAMP's subsidiary, PAMP Precision Manufacturing India, moved in FY2024 into recovering precious metals from sludge, ashes, sweeps and e-waste in Haryana, ICRA states. IBM writes that domestic supply has to be boosted through mining, recycling and refining to cut the dependence on imports.</p><h3>Consumer products and digital gold</h3><p>The refiners are moving from bullion towards products that earn more per gram. MMTC-PAMP's bullion business fell to around 80% of its revenue from over 90% over a few years as coins, bars and its digital multi-metal plan grew, and its operating margin rose to 1.2% from 0.8%, ICRA notes. Augmont runs digital gold and gold-backed financial services and is an NSE partner for Electronic Gold Receipts, the exchange-traded form of gold held in a vault. ETF-linked demand lifted MMTC-PAMP's gold volume by 40% in FY26. The technology here is in selling: digital plans and exchange receipts let savers buy small amounts without taking metal home.</p><h3>Mining at home and abroad</h3><p>India mines little gold: 1,251 kg in FY22, from six reporting mines, against 879010 kg imported. IBM names the Hutti Gold Mines Company as the only public sector producer and Manmohan Mineral Industries as a private one in Jharkhand, and records a mining lease of 597.82 hectares granted to Geomysore Services at Jonnagiri in Andhra Pradesh. Deccan Gold Mines, an associate of Geomysore, says in its annual report for 2026 that Jonnagiri was inaugurated in June 2026 as India's first private gold mine since Independence, and that it produced its first gold dore at Altyn Tor in Kyrgyzstan in August 2026.</p><h3>The world and the trade routes</h3><p>Gold is a world market. World mine production was 3,282 tonnes in 2021, led by China, Russia and Australia with about 10%, 10% and 9%, and world reserves about 52,000 tonnes, IBM reports. India's imports came mainly from Switzerland (41%) and the UAE (11%) in FY22, and refiners buy dore from mining countries: Sovereign Metals' volumes rose on a medium-term dore supply contract with a key supplying country, ICRA writes, and MMTC-PAMP draws on the MKS PAMP Group's global sourcing network. International refiners that ship fine gold to India are generally LBMA accredited, which ICRA counts as competition for Indian refiners.</p><h3>Capital and working capital</h3><p>Volume needs money. The Quick view names capital as a driver because working capital limits cap how much metal a dealer can trade, and Augmont's operating cash flow was −₹42.2 Cr in FY26. ICRA says a timely increase in Sovereign Metals' working capital limits is a key sensitivity as its scale grows, and calls MMTC-PAMP's liquidity adequate, with ₹6,007 Cr of rated bank facilities and cash of around ₹1,521 Cr. Deccan Gold Mines raised equity to fund its projects: its share capital rose from ₹9.3 Cr in FY22 to ₹19.8 Cr in FY26.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 621
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "For refiners the duty structure is the business: a differential of 0.65% between imported refined gold and gold dore; FDI of up to 100% is allowed in mining, and since June 2018 a dore import needs a licence and a BIS audit.",
+   "body_html": "<p>Gold is one of the most regulated commodities in India's trade, and the rules decide who can profit from it. The Quick view lists four sets of rules: gold import duties (Ministry of Commerce), Electronic Gold Receipts (SEBI), monetary and foreign exchange rules (RBI) and hallmarking (BIS). The official sources this report may use give the rules below; FinLit holds no notification of the import duty or GST rates in force.</p><p><b>Trade rules.</b> Under the Foreign Trade Policy, gold ores and concentrates are freely importable, and non-monetary gold under its customs heading is free subject to RBI regulations, while monetary gold is restricted, IBM states. Since June 2018 the Directorate General of Foreign Trade has required a licence to import gold dore, granted after the Bureau of Indian Standards audits the refinery and its process, ICRA's rationale for Sovereign Metals of 22 Jan 2026 states.</p><p><b>The duty differential.</b> Domestic refiners pay less duty on gold dore than importers pay on refined gold. ICRA puts the differential at 0.65% (22 Jan 2026) and at 65 basis points (28 Jul 2026), calls it the main source of MMTC-PAMP's profit and says an unfavourable change, as seen in the past, could hurt refiners' profits materially.</p><p><b>Special warehouses.</b> MMTC-PAMP registered in May 2023 under the Manufacturing and Other Operations in Special Warehouse Regulations, 2020, which let it defer customs duty on imported gold until the gold is cleared for sale in India, cutting its working capital needs, ICRA states.</p><p><b>Mining.</b> Foreign direct investment of up to 100% is allowed in mining, IBM states. A NITI Aayog committee on transforming India's gold market recommended single-window clearances, risk capital for long mining projects, exit options, better geological data and a taxation policy suited to gold mining.</p><p><b>Schemes and taxes.</b> FinLit's scheme table names no central scheme for this group's industry. The Union Budget on 1 Feb 2027 is the next date for gold duties, the Quick view notes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Gold dore import needs a DGFT licence after a BIS audit of the refinery</td><td>June 2018</td><td>Refiners (ICRA)</td></tr><tr><td>Manufacturing and Other Operations in Special Warehouse Regulations</td><td>2020; MMTC-PAMP registered May 2023</td><td>Refiners' working capital (ICRA)</td></tr><tr><td>Duty differential on dore against refined gold: 0.65%</td><td>In force, 28 Jul 2026</td><td>Refiners' profit (ICRA)</td></tr><tr><td>FDI up to 100% in mining</td><td>In force (IMYB 2022)</td><td>Gold miners and explorers (IBM)</td></tr><tr><td>Gold ores free to import; non-monetary gold free subject to RBI rules</td><td>Foreign Trade Policy 2015-20</td><td>Importers and refiners (IBM)</td></tr><tr><td>Union Budget, with gold duties</td><td>1 Feb 2027</td><td>All gold businesses</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 322
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median price to book of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">7.3</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); neither has four quarters of profit stored, so the group has no median P/E.",
+   "body_html": "<p>Valuation here rests on price to book, because the P/E needs four quarters of profit. The <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more have a median price to book of <span class=\"lv\" data-lv=\"a:median_pb:1\">7.3</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). Augmont has two quarters stored and Deccan Gold Mines a loss over the last four, so neither has a P/E on this report's basis, and FinLit counts <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">0</span> companies with one. The P/E on a stock page may come from a data provider on its own date and is not quoted here.</p><p><b>Against their own figures.</b> <a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:AUGMONT:pb:2\">8.33</span>× book, beside five-year sales growth of 44.4% a year and profit growth of 99.8% on FinLit's figures. <a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a> trades at <span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>× book while its ROE is −3.3%: its book holds investments and projects, not yet earnings. <a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:500014:pb:2\">0.24</span>× book and <span class=\"lv\" data-lv=\"c:500014:pe_ttm:1\">6.2</span>× its four-quarter profit; <a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a> at <span class=\"lv\" data-lv=\"c:543522:pb:2\">1.50</span>× book. FinLit draws no conclusion from these comparisons.</p><p><b>Price moves.</b> Over three months to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, Augmont's share moved <span class=\"lv\" data-lv=\"c:AUGMONT:ret_3m:1s\">−1.2</span>%, Deccan Gold Mines' <span class=\"lv\" data-lv=\"c:DECNGOLD:ret_3m:1s\">−31.6</span>%, Nanavati's <span class=\"lv\" data-lv=\"c:543522:ret_3m:1s\">−14.8</span>% and Utique's <span class=\"lv\" data-lv=\"c:500014:ret_3m:1s\">−10.4</span>%. Over a year Nanavati moved <span class=\"lv\" data-lv=\"c:543522:return_1y:1s\">−28.5</span>% and Utique <span class=\"lv\" data-lv=\"c:500014:return_1y:1s\">−30.1</span>%; FinLit holds no one-year return for the two larger companies, so no count of how many rose or fell is given for the companies worth ₹100 Cr or more. All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> pay no dividend on FinLit's figures.</p><p><b>Ownership.</b> Augmont's promoters held 81.91% at 30 Sep 2026, unchanged from 30 Jun 2026; foreign institutions held 1.79% (1.9% in June), domestic institutions 2.92% (3.8%) and retail and other shareholders 13.38% (12.39%), with no promoter shares pledged. Utique has no promoter holding: retail and other shareholders held 93.99%. Deccan Gold Mines' Sep 2026 filing and Nanavati's Jun 2026 filing were not yet in FinLit's data.</p><p><b>Fund flows.</b> NSDL reports foreign portfolio flows by sector only. Foreign investors sold a net ₹12,339 Cr of Metals &amp; Mining shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 and selling in 5, and held ₹2,51,675 Cr at 15 Dec 2026; these are the whole Metals &amp; Mining sector's figures, not Precious Metals' own.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Augmont Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:pb:2\">8.33</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:ret_3m:1s\">−1.2</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AUGMONT:pct_from_high:1\">39.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Deccan Gold Mines</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:ret_3m:1s\">−31.6</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DECNGOLD:pct_from_high:1\">42.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543522\">Nanavati Ventures</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:pb:2\">1.50</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:ret_3m:1s\">−14.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:return_1y:1s\">−28.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543522:pct_from_high:1\">44.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500014\">Utique Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:pb:2\">0.24</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:pe_ttm:1\">6.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:ret_3m:1s\">−10.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:return_1y:1s\">−30.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500014:pct_from_high:1\">42.1</span>%</td></tr><tr><td>Median of the 2 worth ₹100 Cr or more</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">7.3</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 366
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A change in the 0.65% duty differential would hit refiners first; Augmont's revenue fell 27% in Jul–Sep 2026 on high prices, and Deccan Gold Mines lost ₹53 Cr in FY26 while bringing its mines into production.",
+   "body_html": "<h3>Duty and regulatory changes</h3><p>The refiners' profit depends on the duty differential of 0.65% between dore and refined gold. ICRA calls an adverse change the key monitorable for MMTC-PAMP and a downgrade trigger for Sovereign Metals, and notes that a BIS issue could delay a dore import licence. The Quick view names import duties among Augmont's risks; FinLit holds no split of its profit by source, so its exposure is not measured.</p><h3>Price swings and volumes</h3><p>High or volatile prices cut volumes. Augmont's revenue fell 27% in Jul–Sep 2026 as high gold and silver prices cut the volumes it could fund, and ICRA writes that volatile periods can mute demand for gold. The Quick view names volumes as the number that would show this first. The small traders, with revenue of ₹19 Cr (Nanavati) and ₹53 Cr (Utique) in FY26, have little room to absorb a fall.</p><h3>Working capital and funding</h3><p>Bullion needs cash. Augmont's operating cash flow was −₹42.2 Cr in FY26 and −₹55.0 Cr in FY23, and the Quick view names working capital as the limit on growth. Sovereign Metals' total outside liabilities were 7.6 times its tangible net worth at 30 Sep 2025 and MMTC-PAMP's 6.5 times at 31 Mar 2026, though ICRA notes the liabilities are largely against liquid gold inventory.</p><h3>Thin margins</h3><p>With operating margins around 1%, small changes in spreads or costs decide profit. Established refiners run at less than 1%, ICRA writes, and Sovereign Metals' margin was 0.3% in Apr–Sep 2025. Augmont's operating profit moved from ₹53.1 Cr to ₹164.3 Cr between two quarters, which shows how much one quarter's mix can move it. MMTC-PAMP's interest cover fell to 2.2 times in FY25 when its margin was 0.8%, before recovering to 5.2 times in FY26, ICRA's table shows.</p><h3>Exploration and project risk</h3><p>An explorer's value rests on projects not yet earning. Deccan Gold Mines has made operating losses in every year from FY22 to FY26, ₹58 Cr in FY26, and trades at <span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>× book; its annual report notes that work in Tanzania, Finland and Mozambique was deferred while it brought Altyn Tor into production, and that a mine redesign there needs approval from the authorities. It is the group's most exposed company to project delays.</p><h3>Currency and interest rates</h3><p>Gold is priced in US dollars, so a weaker rupee raises its rupee price: the rupee was ₹92.65 per US dollar on 22 Dec 2026 against ₹90.09 at the end of 2025 (FBIL), 2.8% more rupees per dollar. The RBI's repo rate was 6.0% on 23 Dec 2026, 0.75 points above a year earlier; bullion dealers carry metal on working capital, though FinLit holds no company's cost of borrowing. The refiners hedge both, ICRA states, by fixing prices with suppliers and buyers at the time of sale.</p><h3>Environmental rules in mining</h3><p>Gold mining uses cyanide, which IBM calls highly toxic and in need of special handling: its solution must be kept alkaline to stop it releasing a deadly gas. Older amalgamation methods left mercury in many mining areas. Less toxic substitutes are known, IBM notes, but it is not yet clear whether they are cost-effective or better for the environment. Deccan Gold Mines, the group's miner, is the company these rules touch; the listed companies' BRSR disclosures under SEBI's rules are not yet in FinLit's data, so no emissions or safety figure is given.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 561
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results, the festival quarter, by 14 Feb 2027, and the Union Budget on 1 Feb 2027, which sets gold duties beside the refiners' 0.65% differential.",
+   "body_html": "<p>These are the numbers and dates that will show where the gold businesses stand. They are indicators, not forecasts.</p><p><b>Results.</b> The Oct–Dec 2026 results, due by 14 Feb 2027, cover the festival quarter; the Quick view says Augmont's volumes and margins in that quarter will show whether it can keep raising margins as volumes fall, after operating profit rose 16% on revenue down 27% in Jul–Sep 2026. Augmont's scrap share, 24.5% in Jul–Sep 2026, is the sourcing number to read. Deccan Gold Mines' results will show whether revenue from Altyn Tor begins to appear beside its operating loss of ₹11.4 Cr in Jul–Sep 2026.</p><p><b>Policy.</b> The Union Budget on 1 Feb 2027 carries any change to gold duties, and with it to the refiners' differential of 0.65%.</p><p><b>Money and prices.</b> The RBI's repo rate (6.0%) and the rupee (₹92.65 per US dollar on 22 Dec 2026) move the cost of carrying gold, and retail inflation (6.09% in October 2026) the case for holding it. NSDL's fortnightly sector figures show foreign flows into Metals &amp; Mining.</p><p><b>The unlisted refiners.</b> ICRA's next rationales on MMTC-PAMP and Sovereign Metals will show their next year's operating income and margins.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Volumes and margins in the festival quarter</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Gold import duties and the dore differential</td><td>1 Feb 2027</td></tr><tr><td>Consumer prices (MoSPI)</td><td>Gold as a hedge</td><td>Around the 12th of each month</td></tr><tr><td>RBI repo rate and the rupee (FBIL)</td><td>Cost of carrying gold; rupee price of gold</td><td>Each policy meeting; daily</td></tr><tr><td>NSDL sector flows</td><td>Foreign buying of Metals &amp; Mining shares</td><td>Fortnightly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 195
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies are profiled, from Augmont, worth ₹7,766 Cr, to Utique, worth ₹19 Cr (prices of 23 Dec 2026), followed by two unlisted gold refiners from ICRA's rationales.",
+   "body_html": "<p>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies are profiled largest first by value (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), each followed by a longer look at what FinLit's sources hold for it; the two unlisted refiners with published figures come after them.</p><h3>Augmont Enterprises</h3><p>Augmont Enterprises is an integrated gold and silver platform: refining, bullion trading, digital gold, jewellery making and gold-backed financial services, and an NSE partner for Electronic Gold Receipts, FinLit's Quick view states. In Jul–Sep 2026 it reported revenue of ₹15,836 Cr (−27%) and profit of ₹120 Cr (+7%), with scrap gold at 24.5% of supply. Its FY26 revenue was ₹94,282 Cr and net profit ₹348 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:AUGMONT:market_cap:0g\">7,766</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), at <span class=\"lv\" data-lv=\"c:AUGMONT:pb:2\">8.33</span>× book; its promoters hold 81.91%. <a class=\"kd-lk2\" href=\"/stocks/AUGMONT\">Open the Augmont Enterprises report</a></p><h3>Augmont Enterprises in more detail</h3><p><b>Results in FinLit's data.</b> FinLit stores two of its quarters: revenue of ₹18,945.6 Cr and ₹15,835.5 Cr, operating profit of ₹53.1 Cr and ₹164.3 Cr and net profit of ₹57.7 Cr and ₹118.4 Cr in Apr–Jun and Jul–Sep 2026, on a consolidated basis. Its revenue rose from ₹31,307 Cr in FY23 to ₹34,949 Cr, ₹66,252 Cr and ₹94,282 Cr, and its net profit from ₹44 Cr to ₹348 Cr. With two quarters stored it has no P/E on this report's basis.</p><p><b>Balance sheet and the share.</b> Its equity was ₹932.8 Cr at 31 Mar 2026 and its operating cash flow −₹42.2 Cr in FY26. Foreign institutions held 1.79% and domestic institutions 2.92% at 30 Sep 2026. Over three months to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> its share moved <span class=\"lv\" data-lv=\"c:AUGMONT:ret_3m:1s\">−1.2</span>%, and it stood <span class=\"lv\" data-lv=\"c:AUGMONT:pct_from_high:1\">39.1</span>% below its 52-week high.</p><h3>Deccan Gold Mines</h3><p>Deccan Gold Mines explores for gold and is moving into production: IBM describes it as a listed gold exploration company working mainly in Karnataka and Andhra Pradesh, which has explored 6,574 sq km in Karnataka, Andhra Pradesh and Kerala. In Jul–Sep 2026 it made a net profit of ₹2.2 Cr on almost no revenue, after an operating loss of ₹11.4 Cr; in FY26 it lost ₹53 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:DECNGOLD:market_cap:0g\">2,851</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), at <span class=\"lv\" data-lv=\"c:DECNGOLD:pb:2\">6.25</span>× book, with debt 0.33 times its equity. <a class=\"kd-lk2\" href=\"/stocks/DECNGOLD\">Open the Deccan Gold Mines report</a></p><h3>Deccan Gold Mines' projects, as its annual report describes them</h3><p><b>Gold.</b> Its annual report for 2026 groups its gold projects as Jonnagiri, Altyn Tor, Finland, Tanzania and Ganajur. At Altyn Tor in the Naryn region of Kyrgyzstan, operated by its subsidiary Avelum Partner LLC, it produced its first gold dore in August 2026 from a new intensive leach system and planned to commission the full plant in September or October 2026. Jonnagiri in Andhra Pradesh, owned by its associate Geomysore Services (India) with Thriveni Earth Moving and Lloyds Enterprise, was inaugurated in June 2026 as India's first private gold mine since Independence. At Ganajur in Karnataka the company made what it calls the first new gold discovery, and IBM records its MoU with the Government of Karnataka for a gold mining project there.</p><p><b>Critical minerals.</b> Its second vertical holds the Bhalukona nickel, copper and platinum-group project in Chhattisgarh, tungsten at Logrosan in Spain, and projects in Mozambique; it calls the Bhalukona find the first nickel discovery in India.</p><p><b>Funding and the share.</b> Its share capital rose from ₹15.7 Cr to ₹19.8 Cr in FY26 and its borrowings fell to ₹51.0 Cr. Over six months to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> its share moved <span class=\"lv\" data-lv=\"c:DECNGOLD:ret_6m:1s\">−30.9</span>%; its Sep 2026 shareholding filing was not yet in FinLit's data.</p><h3>Nanavati Ventures</h3><p>Nanavati Ventures is engaged in the trading of diamonds and offers precious stones and certified jewellery, its own site states; NSE classifies it under Precious Metals. FinLit holds its yearly figures but no quarters: revenue of ₹19 Cr in FY26, against ₹26 Cr in FY24 and ₹9 Cr in FY25, with net profit close to zero and an operating margin of 1.0%. Its figures are standalone. It is worth ₹<span class=\"lv\" data-lv=\"c:543522:market_cap:0g\">33</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), at <span class=\"lv\" data-lv=\"c:543522:pb:2\">1.50</span>× book, with no debt; its share moved <span class=\"lv\" data-lv=\"c:543522:return_1y:1s\">−28.5</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/543522\">Open the Nanavati Ventures report</a></p><h3>Nanavati Ventures in more detail</h3><p>Its receivables grew to ₹17.7 Cr and its inventory to ₹16.6 Cr at 31 Mar 2026, against total assets of ₹39.6 Cr, so most of its balance sheet is stock and money owed by customers: 346 days of revenue in receivables and 324 days in inventory in FY26. Its equity was ₹22.5 Cr. It is worth less than ₹100 Cr, so it is in no median here, and its Jun 2026 shareholding filing was not in FinLit's data.</p><h3>Utique Enterprises</h3><p>Utique Enterprises is a very small company that NSE classifies under Precious Metals; FinLit's sources do not describe its business. Its revenue was ₹15.6 Cr in Jul–Sep 2026 against ₹33.8 Cr a year earlier, with a net loss of ₹0.5 Cr; over four quarters it earned ₹2.97 Cr, while its operating result was a loss in each quarter. Its figures are standalone. It is worth ₹<span class=\"lv\" data-lv=\"c:500014:market_cap:0g\">19</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), at <span class=\"lv\" data-lv=\"c:500014:pb:2\">0.24</span>× book and a P/E of <span class=\"lv\" data-lv=\"c:500014:pe_ttm:1\">6.2</span>×, with no debt. <a class=\"kd-lk2\" href=\"/stocks/500014\">Open the Utique Enterprises report</a></p><h3>Utique Enterprises in more detail</h3><p>Its stored revenue was negative, −₹2.4 Cr, in Jan–Mar 2026; the results data does not say why, and this report does not guess. Its yearly revenue rose from ₹21 Cr in FY22 to ₹102 Cr in FY25 and fell to ₹53 Cr in FY26, and its investments rose to ₹59.7 Cr while its inventory went to zero. Retail and other shareholders held 93.99% at 30 Sep 2026 and promoters none.</p><h3>MMTC-PAMP India (unlisted)</h3><p>MMTC-PAMP India, a joint venture of PAMP Ventures SA of the MKS PAMP Group (72.65%) and the government company MMTC Limited (26.00%), is India's largest refiner of gold and silver, at a refinery in Haryana that can process 300 tonnes of gold and 600 tonnes of silver a year and mint 25 lakh coins. It is the only Indian refiner with LBMA 'Good Delivery' accreditation for both metals. Its consolidated operating income was ₹80,237.6 Cr in FY26 (₹37,358.5 Cr in FY25) and its profit after tax ₹667.6 Cr. ICRA rates its ₹6,007 Cr of facilities. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567\">Source: ICRA rationale, 28 Jul 2026</a>.</p><h3>Sovereign Metals (unlisted)</h3><p>Sovereign Metals refines and trades gold and silver at Naroda, Ahmedabad, with capacity for 100 tonnes of gold and 250 tonnes of silver. Set up by the Edelweiss Group in 2012 as Edelweiss Metals, it was taken over in October 2017 by the Shreeji Group with the Lakhi and Mehta families. Its standalone operating income was ₹4,496.7 Cr in FY25, with profit after tax of ₹13.8 Cr, and ₹15,331.7 Cr in Apr–Sep 2025 (provisional), when it refined 16 tonnes of gold. ICRA rates its ₹350 Cr of facilities. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421\">Source: ICRA rationale, 22 Jan 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1137
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Augmont reported Jul–Sep 2026 revenue of ₹15,836 Cr, down 27%.",
+   "body_html": "<details><summary>Which listed companies are in precious metals?</summary><p>FinLit's classification places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> here: Augmont Enterprises, Deccan Gold Mines, Nanavati Ventures and Utique Enterprises, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">10,669</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). Augmont holds <span class=\"lv\" data-lv=\"c:AUGMONT:share_of_value_pct:1\">72.8</span>% of that value.</p></details><details><summary>How did Augmont do in Jul–Sep 2026?</summary><p>It reported revenue of ₹15,836 Cr, down 27% on a year earlier, operating profit of ₹181 Cr (+16%) and profit of ₹120 Cr (+7%); FinLit's stored results hold operating profit of ₹164.3 Cr and net profit of ₹118.4 Cr. High prices cut its volumes and scrap gold rose to 24.5% of its supply.</p></details><details><summary>What does Deccan Gold Mines do?</summary><p>It explores for gold in India and abroad and is moving into production: it made its first gold dore at Altyn Tor in Kyrgyzstan in August 2026, its annual report states. It lost ₹53 Cr in FY26 on revenue of ₹1 Cr.</p></details><details><summary>How much gold does India produce?</summary><p>India's mines produced 1,251 kg of primary gold in FY22, 99% of it in Karnataka, and total bullion production was 9931 kg, against imports of 879010 kg (IBM).</p></details><details><summary>Why are gold refiners' margins so thin?</summary><p>Refining adds little to a very valuable product: established refiners' operating margins are less than 1%, ICRA writes. MMTC-PAMP ran at 1.2% in FY26 and Sovereign Metals at 0.6% in FY25; the duty differential of 0.65% on dore is a main source of their profit.</p></details><details><summary>What is scrap gold?</summary><p>Old gold sold back by households and refined. It made up 24.5% of Augmont's supply in Jul–Sep 2026, against about 3% a year earlier.</p></details><details><summary>What is the gold price today?</summary><p>FinLit holds no gold price series, so this report gives none; it notes that gold is priced in US dollars and that the rupee was ₹92.65 per US dollar on 22 Dec 2026.</p></details><details><summary>What is the group's valuation?</summary><p>The median price to book of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">7.3</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); neither has four quarters of profit stored, so there is no median P/E.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 340
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms used in this report, each in plain words; gold dore is the impure gold bar a mine casts for refining.",
+   "body_html": "<dl><dt>Bullion</dt><dd>Gold or silver in bars or coins, traded by weight and purity.</dd><dt>Gold dore</dt><dd>An impure bar of gold, usually with silver, cast at a mine and refined later.</dd><dt>Refining</dt><dd>Removing impurities so that gold or silver reaches a standard purity.</dd><dt>Scrap gold</dt><dd>Old jewellery and gold sold back by households, melted and refined.</dd><dt>Duty differential</dt><dd>The gap between the import duty on refined gold and on gold dore, which domestic refiners earn.</dd><dt>LBMA Good Delivery</dt><dd>The London Bullion Market Association's accreditation that a refiner's bars meet its quality standards.</dd><dt>Electronic Gold Receipt (EGR)</dt><dd>A receipt for gold held in a vault that trades on a stock exchange.</dd><dt>Digital gold</dt><dd>Gold bought online in small amounts and held in a vault for the buyer.</dd><dt>Operating margin</dt><dd>Operating profit before depreciation, interest and tax as a share of revenue; ICRA's OPBDIT over operating income.</dd><dt>Price to book (P/B)</dt><dd>Market value divided by the book value of shareholders' equity.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 175
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies, results to Jul–Sep 2026; India's gold figures are IBM's, from the Indian Minerals Yearbook 2022; the unlisted refiners' from ICRA.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 4 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Precious Metals, in FinLit's data of 23 Dec 2026. Market values, P/B, P/E, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; returns are price changes without dividends. Medians cover the 2 companies worth ₹100 Cr or more, each over those with the figure; neither has a P/E or a one-year return in FinLit's data, so only the median price to book is given. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results and none has stopped trading. FinLit's ownership data for the basic industry also lists Amanaya Ventures, which FinLit's classification table does not place here; it is in no figure of this report.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA). Net profit is consolidated net profit attributable to shareholders, after minority interests. Nanavati Ventures' and Utique Enterprises' results are their standalone statements, which FinLit uses when a company has no consolidated statements or they stop a year or more earlier. Augmont's Jul–Sep 2026 changes on a year earlier are the figures it reported on 4 Nov 2026, carried in FinLit's Quick view of 11 Dec 2026; they differ from FinLit's stored operating profit.</p><p><b>P/E.</b> Every P/E here is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material discontinued gain or loss, worked out by FinLit from its stored results. Only Utique Enterprises has one; Augmont has two quarters stored, Nanavati none, and Deccan Gold Mines a loss. The P/E on a stock page may come from a data provider on its own date and is not used.</p><p><b>Results.</b> The quarter sums add the 2 companies with all five quarters in FinLit's data, Deccan Gold Mines and Utique Enterprises. No company's statements were left unstored when the fact file was built on 23 Dec 2026, so none is listed as not stored. Augmont has two quarters and Nanavati Ventures yearly figures only. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month.</p><p><b>Official and unlisted figures.</b> India's gold production, ore, reserves, trade, mining labour and the world figures are from IBM's Indian Minerals Yearbook 2022, Part II, chapter 8 (Gold), advance release of February 2024 (pages 2, 6, 8, 9 and 11 of the file), read on 23 Dec 2026 at 14:47 IST; its data years are FY21 and FY22 (provisional). MMTC-PAMP's figures are from ICRA's rationale of 28 Jul 2026, read at 14:37 IST, and Sovereign Metals' from ICRA's rationale of 22 Jan 2026, read at 14:38 IST. ICRA's rationale for P. C. Chandra &amp; Sons, a jeweller, was read and not used. The Hutti Gold Mines Company and other unlisted refiners were left out because no source this report may use gives their figures. RBI's gold reserve figures were not used: the RBI document host gave an empty reply on 23 Dec 2026. Deccan Gold Mines' annual report and Nanavati Ventures' own site are used for words only, because FinLit's number check accepts a listed company's figures only from FinLit's data.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ibm.gov.in/writereaddata/files/17125759396613d5c375d13Gold_2022.pdf\">Indian Bureau of Mines</a>: Indian Minerals Yearbook 2022, Part II, Gold (advance release, Feb 2024)</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=144567\">ICRA</a>: MMTC - Pamp India Private Limited, ratings upgraded, 28 Jul 2026, pages 1 to 4</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=140421\">ICRA</a>: Sovereign Metals Limited, ratings upgraded, 22 Jan 2026, pages 1 to 3</li><li><a class=\"kd-lk2\" href=\"https://deccangoldmines.com/wp-content/uploads/2026/09/Annual-Report-2026.pdf\">Deccan Gold Mines</a>: Annual Report 2026 (published Sep 2026), summary of operations</li><li><a class=\"kd-lk2\" href=\"http://www.nventures.co.in/\">Nanavati Ventures</a>: home page, page read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnights of 16–30 Sep 2026 to 1–15 Dec 2026 (latest 15 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fbil.org.in\">FBIL</a>: rupee reference rate, 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in\">RBI</a>: repo rate, 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: consumer price index, October 2026 (released Nov 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Augmont's results of 4 Nov 2026 in FinLit's Quick view of 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 4 listed companies in FinLit's data of 23 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official share of organised against unorganised bullion dealing, refining or gold mining; IBM counts six reporting gold mines but no count of dealers or refiners</li><li><b>Seasonality:</b> Augmont, almost all of the group's revenue, has only two quarters in FinLit's stored results, so no seasonal pattern can be read; the Quick view calls Oct–Dec the festival quarter</li><li><b>Unit economics:</b> FinLit does not hold tonnes sold, margin per gram or realisation from the listed companies' filings; its KPI registry does not cover Precious Metals yet</li><li><b>Market-share moves:</b> Augmont has two quarters in FinLit's stored results and FinLit holds no official total of India's bullion trade, so no change in market share can be measured</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes:</b> No central scheme in FinLit's scheme table names this group's industry, and the official pages this report may use name none for gold refiners or miners</li><li><b>Taxes and duties:</b> No official page this report may use gives the customs duty or GST rate on gold in force (the CBIC sites are closed to FinLit's writers or fail TLS); ICRA's rationales give only the refiners' duty differential of 0.65%</li><li><b>Index and breadth:</b> FinLit holds no one-year return for Augmont or Deccan Gold Mines, the 2 companies worth ₹100 Cr or more, so no rose/fell count or median one-year return can be given for the group</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Precious Metals yet, so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the fact file's kpis hold no rows for this family</li><li><b>Named mid-size companies:</b> The sub-industry has 4 listed companies in FinLit's data of 23 Dec 2026, fewer than 15, so there are no mid-size companies beyond the top 15 to name; all are profiled in Company snapshots</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1193
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Precious metals companies buy, refine, mine and sell gold and silver"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Gold reaches an Indian buyer by three routes"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the top-5 share is"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the gold and silver part of that industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "as the bullion business fell to around 80% of revenue"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "MMTC-PAMP's sales volume of gold rose 40% and of silver 73% in FY26"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India imported 879010 kg of gold (monetary and non-monetary) in FY22"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Switzerland supplied 41%"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "MMTC-PAMP can process 300 tonnes of gold and 600 tonnes of silver a year"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "FinLit's stored results hold revenue from operations of ₹15,835.5 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "reported revenue of ₹16 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "1 was in loss in Jul–Sep 2026"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Augmont said on its results call of November 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "with an ROE of −3.3%, an ROCE of −10.0%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "MMTC-PAMP's FY26 consolidated operating income of ₹80,237.6 Cr"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Nanavati Ventures' operating margin ran between −0.2%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Deccan Gold Mines' operating loss stayed between ₹10.0 Cr and ₹12.3 Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its net profit rose from ₹44 Cr in FY23"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "rose to 24.5% of its supply from about 3%"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "IBM counts 3,086 workers a day in gold mining in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "raised its operating margin from 0.8% to 1.2% in a year"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "can refine 300 tonnes of"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "so its cash conversion (operating cash flow as a share of net profit) was −125.9%"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Utique's stored capital spending was ₹28.4 Cr in FY26"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "its borrowings fell to ₹51.0 Cr from ₹147.9 Cr in FY25"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Augmont's scrap gold was 24.5% of its supply in Jul–Sep 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "World mine production was 3,282 tonnes in 2021"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The technology here is in selling"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Foreign direct investment of up to 100% is allowed in mining"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more have a median price to book of"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Augmont's promoters held 81.91% at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors sold a net ₹12,339 Cr of Metals &amp; Mining shares"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Augmont's revenue fell 27% in Jul–Sep 2026 as high gold and silver prices cut the volumes it could fund"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the rupee was ₹92.65 per US dollar on 22"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue of ₹19 Cr in FY26, against ₹26 Cr in FY24"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 4 listed companies in FinLit's data of 23 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official share of organised against unorganised bullion dealing, refining or gold mining; IBM counts six reporting gold mines but no count of dealers or refiners"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "Augmont, almost all of the group's revenue, has only two quarters in FinLit's stored results, so no seasonal pattern can be read; the Quick view calls Oct–Dec the festival quarter"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not hold tonnes sold, margin per gram or realisation from the listed companies' filings; its KPI registry does not cover Precious Metals yet"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "Augmont has two quarters in FinLit's stored results and FinLit holds no official total of India's bullion trade, so no change in market share can be measured"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme in FinLit's scheme table names this group's industry, and the official pages this report may use name none for gold refiners or miners"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "No official page this report may use gives the customs duty or GST rate on gold in force (the CBIC sites are closed to FinLit's writers or fail TLS); ICRA's rationales give only the refiners' duty differential of 0.65%"
+  },
+  "index_breadth": {
+   "status": "no_data",
+   "reason": "FinLit holds no one-year return for Augmont or Deccan Gold Mines, the 2 companies worth ₹100 Cr or more, so no rose/fell count or median one-year return can be given for the group"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Precious Metals yet, so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 4 listed companies in FinLit's data of 23 Dec 2026, fewer than 15, so there are no mid-size companies beyond the top 15 to name; all are profiled in Company snapshots"
+  }
+ },
+ "standard": 2
+}

@@ -1,0 +1,12 @@
+# Task #899: what the news-sentiment runner needs on a free machine (GitHub Actions), never on FinLit's server: the same packages, at the same
+# versions, as the Dockerfile's sentiment stage, so scripts/export_sentiment_model.py rebuilds the server's model file byte for byte (two exports
+# with these pins gave the same SHA-256, measured 22 Dec 2026; the runner checks it against the server's own file before it reads anything).
+# PyTorch's CPU-only wheels (no GPU libraries) come from PyTorch's own index; everything else from PyPI.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+torch==2.5.1
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime==1.20.1
+transformers==4.46.3
+tokenizers==0.20.3
