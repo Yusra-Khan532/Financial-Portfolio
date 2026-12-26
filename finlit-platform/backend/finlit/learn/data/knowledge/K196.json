@@ -1756,238 +1756,281 @@
    "rule": "The Income-tax Act, 2025 is in force and the Income-tax Act, 1961 is repealed; income is charged for a 'tax year' (the financial year from 1 April). Replaces the 'previous year'/'assessment year' scheme of the 1961 Act (1961 Act repealed by s.536).",
    "instrument": "Income-tax Act, 2025 (No. 30 of 2025), s.1(3), s.3, s.536(1)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "persons chargeable to income-tax in India"
   },
   {
    "id": "r2",
    "rule": "Holding period: a capital asset is short-term if held not more than 24 months; 12 months for listed securities (on a recognised stock exchange in India), UTI units, equity-oriented fund units and zero-coupon bonds. Replaces s.2(42A) of the 1961 Act (24-month period from 23 July 2024 under Finance (No. 2) Act, 2024 s.3(b)).",
    "instrument": "Income-tax Act, 2025, s.2(101)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "23 July 2024 is when the same 24-month period began under the 1961 Act, which this section replaces; the 2025 Act carries it from 1 April 2026",
+   "applies_to": "capital assets held by any assessee"
   },
   {
    "id": "r3",
    "rule": "Cost and holding period of securities held in a depository follow first-in-first-out.",
    "instrument": "Income-tax Act, 2025, s.67(7)(c)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "securities held in a depository"
   },
   {
    "id": "r4",
    "rule": "STCG on STT-chargeable sales of equity shares, equity-oriented fund units and business trust units: 20%. Replaces s.111A of the 1961 Act (20% for transfers on or after 23 July 2024).",
    "instrument": "Income-tax Act, 2025, s.196",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "23 July 2024 is when the same 20% rate began under the 1961 Act, which this section replaces; the 2025 Act carries it from 1 April 2026",
+   "applies_to": "assessees selling equity shares, equity-oriented fund units and business trust units on which STT is charged"
   },
   {
    "id": "r5",
    "rule": "LTCG on equity shares (STT on acquisition and transfer), equity-oriented fund units and business trust units (STT on transfer): 12.5% on gains exceeding ₹1,25,000. Replaces s.112A of the 1961 Act (12.5% and ₹1.25 lakh from 23 July 2024).",
    "instrument": "Income-tax Act, 2025, s.198(1)-(2)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "23 July 2024 is when the same 12.5% rate and ₹1.25 lakh limit began under the 1961 Act, which this section replaces; the 2025 Act carries it from 1 April 2026",
+   "applies_to": "assessees transferring equity shares, equity-oriented fund units and business trust units with STT paid as required"
   },
   {
    "id": "r6",
    "rule": "Other LTCG: 12.5% without indexation; for land or building acquired before 23 July 2024 by a resident individual/HUF, tax is limited to tax at 20% with indexation. Replaces s.112 of the 1961 Act as amended by Finance (No. 2) Act, 2024 s.30.",
    "instrument": "Income-tax Act, 2025, s.197(1), (3); s.72(2), (8)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "23 July 2024 is the acquisition date that decides whether the 20%-with-indexation limit applies (a condition)",
+   "applies_to": "long-term capital gains other than those under section 198; the indexation limit for resident individuals and HUFs with land or building acquired before 23 July 2024"
   },
   {
    "id": "r7",
    "rule": "Grandfathering: cost of section 198 equity/fund/business-trust assets acquired before 1 February 2018 is the higher of actual cost and the lower of FMV on 31 January 2018 and sale consideration.",
    "instrument": "Income-tax Act, 2025, s.90(7)-(8)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "1 February 2018 and 31 January 2018 are the grandfathering dates (conditions), not starts",
+   "applies_to": "section 198 assets acquired before 1 February 2018"
   },
   {
    "id": "r8",
    "rule": "Gains on Specified Mutual Fund units acquired on or after 1 April 2023 and on Market Linked Debentures are deemed short-term, whatever the holding period; a Specified Mutual Fund invests more than 65% in debt and money market instruments (or 65% or more in such funds). Replaces s.50AA of the 1961 Act.",
    "instrument": "Income-tax Act, 2025, s.76(1), (2)(a), (5)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "1 April 2023 is the acquisition date that decides which units the rule covers (a condition)",
+   "applies_to": "Specified Mutual Fund units acquired on or after 1 April 2023, and Market Linked Debentures"
   },
   {
    "id": "r9",
    "rule": "Gains on unlisted bonds or debentures transferred, redeemed or maturing on or after 23 July 2024 are deemed short-term.",
    "instrument": "Income-tax Act, 2025, s.76(2)(b)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "23 July 2024 is the transfer date from which unlisted bonds and debentures are covered (a condition)",
+   "applies_to": "unlisted bonds and debentures transferred, redeemed or maturing on or after 23 July 2024"
   },
   {
    "id": "r10",
    "rule": "Equity-oriented fund: at least 65% in domestic listed equity (or 90%/90% for a fund of exchange-traded equity funds).",
    "instrument": "Income-tax Act, 2025, s.198(8)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds and their units, for the equity-oriented fund test"
   },
   {
    "id": "r11",
    "rule": "Sovereign Gold Bond redemption is not a transfer only if held by an individual from original issue till maturity (any SGB scheme).",
    "instrument": "Income-tax Act, 2025, s.70(1)(x) as substituted by Finance Act, 2026 s.43",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "individuals holding a Sovereign Gold Bond from original issue till maturity"
   },
   {
    "id": "r12",
    "rule": "Conversion of gold into an Electronic Gold Receipt and back is not a transfer.",
    "instrument": "Income-tax Act, 2025, s.70(1)(y)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "holders converting gold into an Electronic Gold Receipt or back"
   },
   {
    "id": "r13",
    "rule": "Business trust (REIT/InvIT) distributions keep their character in unit holders' hands. A unit holder's distributed income is exempt except the proportion of the nature of SPV interest and of a REIT's rent from directly owned real estate, which is taxable. The SPV-dividend proportion (taxable as enacted where the SPV opted for s.200) is not taxable from 1 April 2026 (deemed), after Schedule V Sl.5(b) was omitted (r14). Other distributions reduce unit cost, and any excess over issue price is taxed as 'specified sum' under Income from other sources. TDS to residents: 10%, no threshold, on distributions of Schedule V Sl.3 and Sl.4 nature, but none on the SPV-dividend part where the SPV has not opted for s.200.",
    "instrument": "Income-tax Act, 2025, s.223(1); s.72(4); s.92(2)(k); Schedule V Sl.3-5; s.393(1) Table Sl.4(ii); s.393(4) Table Sl.5",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "unit holders of business trusts (REITs and InvITs)"
   },
   {
    "id": "r14",
    "rule": "Schedule V Sl.5 column D clause (b) (SPV dividend where SPV opted for s.200) omitted.",
    "instrument": "Taxation and Other Laws (Amendment) Act, 2026, s.5",
    "effective": "2026-04-01",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "business trust distributions of SPV dividend"
   },
   {
    "id": "r15",
    "rule": "Dividends are taxed in the holder's hands under 'Income from other sources'; no deduction of any expenditure is allowed against dividend or mutual fund unit income.",
    "instrument": "Income-tax Act, 2025, s.92(2)(a); s.93(2) as substituted by Finance Act, 2026 s.44",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "shareholders and unit holders receiving dividends or mutual fund income"
   },
   {
    "id": "r16",
    "rule": "TDS on dividend to residents: 10%; no TDS for an individual paid by non-cash mode where the year's dividend does not exceed ₹10,000.",
    "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.7; s.393(4) Table Sl.10(f)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "companies paying dividends to resident shareholders"
   },
   {
    "id": "r17",
    "rule": "Dividend to non-residents (not companies) and foreign companies taxed at 20% (10% from an IFSC unit); TDS rates in force for an NRI: 20% (10% for IFSC-unit dividend).",
    "instrument": "Income-tax Act, 2025, s.207(1); Finance Act, 2026 First Schedule Part II item 1(b)(i)(M)-(N)",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "non-resident shareholders (not companies) and foreign companies receiving dividends"
   },
   {
    "id": "r18",
    "rule": "TDS on interest to residents: interest on securities above ₹10,000; bank, co-operative bank and post-office interest above ₹50,000 (₹1,00,000 for senior citizens); other interest above ₹10,000; rate in force 10%. No TDS on Central/State Government securities other than specified taxable bonds (incl. Floating Rate Savings Bonds, 2020 (Taxable)).",
    "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.5; s.393(4) Table Sl.6(a); Finance Act, 2026 First Schedule Part II item 1(a)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "payers of interest to residents"
   },
   {
    "id": "r19",
    "rule": "Interest on Government securities and capital gains on them are exempt for Foreign Institutional Investors and the Bank for International Settlements, subject to furnishing information.",
    "instrument": "Income-tax Act, 2025, Schedule IV Sl.13D-13E, inserted by Income-tax (Amendment) Ordinance, 2026 and Taxation and Other Laws (Amendment) Act, 2026 s.4(c)",
    "effective": "2026-04-01",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "Foreign Institutional Investors and the Bank for International Settlements"
   },
   {
    "id": "r20",
    "rule": "Interest on Central Government securities/bonds/certificates/deposits notified for exemption (Sl.11), on notified local authority or State Pooled Finance Entity bonds (Sl.13), and any income covered by s.10(15)(iii), 10(15)(iv)(c)-(h) or 10(36) of the 1961 Act on the 1961 conditions (Sl.17), is excluded from total income (tax-free bonds).",
    "instrument": "Income-tax Act, 2025, Schedule II Sl.11, 13 and 17",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "holders of the notified securities, bonds, certificates and deposits"
   },
   {
    "id": "r21",
    "rule": "LTCG on land or building invested within six months in NHAI/REC (or notified) bonds redeemable after five years is exempt up to ₹50 lakh; transfer, conversion or loan within five years claws back the exemption.",
    "instrument": "Income-tax Act, 2025, s.85",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees investing long-term capital gains on land or building in the specified bonds"
   },
   {
    "id": "r22",
    "rule": "Buyback: from 1 April 2026 buyback consideration is no longer a dividend; the shareholder is taxed on capital gains (consideration less cost) and promoters pay additional tax of 2%/10% on STCG and 9.5%/17.5% on LTCG. Replaces the 1 October 2024 to 31 March 2026 position (buyback payments as dividend under s.2(22)(f) of the 1961 Act and s.2(40)(f) of the 2025 Act as enacted, with consideration deemed nil for capital gains under s.46A proviso / s.69(2)).",
    "instrument": "Income-tax Act, 2025, s.69 as amended, s.2(40)(f) omitted, by Finance Act, 2026 s.35(b)(A) and s.42",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "other_dates": "1 October 2024 to 31 March 2026 is the earlier position this rule replaces",
+   "applies_to": "shareholders whose shares are bought back by the company, and its promoters"
   },
   {
    "id": "r23",
    "rule": "Buyback payments treated as dividend and buyback consideration deemed nil for capital gains (1961 Act).",
    "instrument": "Finance (No. 2) Act, 2024 s.3(a) (s.2(22)(f)) and s.18 (s.46A proviso)",
    "effective": "2024-10-01",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "shareholders in buybacks under the 1961 Act"
   },
   {
    "id": "r24",
    "rule": "Set-off: STCL against any capital gains; LTCL only against LTCG; capital loss not against any other head; house property loss against other heads up to ₹2,00,000 (outside the new regime; under the new regime no such set-off, s.202(2)(b)(ii)); business loss not against salary.",
    "instrument": "Income-tax Act, 2025, s.108(2), s.109; s.202(2)(b)(ii)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees setting off losses"
   },
   {
    "id": "r25",
    "rule": "Carry-forward: capital losses and non-speculative business losses for eight tax years; speculation business losses for four tax years; only if the loss is determined in a return filed under s.263(1). Losses brought forward under 1961 Act ss.71B, 72, 73, 73A, 74, 74A continue under s.536(2)(m)-(n).",
    "instrument": "Income-tax Act, 2025, s.111, 112, 113, 121, 536(2)(m)-(n)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees carrying forward losses, if the return was filed in time"
   },
   {
    "id": "r26",
    "rule": "Exchange-traded derivatives meeting the 'specified derivative transaction' conditions are not speculative transactions; non-delivery settled share transactions otherwise are speculative and a speculation business is a separate business.",
    "instrument": "Income-tax Act, 2025, s.66(31), (33); s.26(3)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees trading in exchange-traded derivatives and in shares settled without delivery"
   },
   {
    "id": "r27",
    "rule": "Dividend stripping: loss on securities or units bought within three months before the record date and sold within three (securities) or nine (units) months after it is ignored to the extent of exempt dividend or income. Bonus stripping: where securities or units are bought within three months before the record date, bonus securities or units are allotted on them, and all or any of the original holding is sold within nine months while all or any of the bonus holding is kept, the loss is ignored and added to the cost of the bonus securities or units held.",
    "instrument": "Income-tax Act, 2025, s.175(8)-(10)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees buying securities or units near a record date"
   },
   {
    "id": "r28",
    "rule": "Surcharge on tax on capital gains under ss.196-198 and on dividends is capped at 15% for individuals, HUFs, AOPs, BOIs and AJPs (both regimes); Health and Education Cess 4% on tax plus surcharge.",
    "instrument": "Finance Act, 2026 s.3(4)(b) Table Sl.10; First Schedule Part I-B Paragraph F Table 1 Sl.1; s.3(15)-(16)",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "individuals, HUFs, AOPs, BOIs and AJPs with capital gains under sections 196 to 198 or dividends"
   },
   {
    "id": "r29",
    "rule": "STT on sale of options 0.15% of premium; on sale of options exercised 0.15% of intrinsic price; on sale of futures 0.05% of traded price. Section 159 is not named in the Finance Act, 2026's commencement clause (s.1(2)(a)), so it applies from assent on 30 March 2026; the Bill's Notes on Clauses gave 1 April 2026.",
    "instrument": "Finance (No. 2) Act, 2004 s.98 Table Sl.4, as amended by Finance Act, 2026 s.159",
    "effective": "2026-03-30",
-   "source": "s2"
+   "source": "s2",
+   "other_dates": "1 April 2026 is the date the Bill's Notes on Clauses gave; under the Act's commencement clause the section applies from assent, 30 March 2026",
+   "applies_to": "sellers of options and futures on a recognised stock exchange"
   },
   {
    "id": "r30",
    "rule": "TDS on mutual fund unit income to residents 10% above ₹10,000, but none where the income is of the nature of capital gain; to non-residents: unit income 20% (or treaty rate), and capital gains at rates in force (STCG s.196 20%; LTCG s.198 above ₹1,25,000 12.5%; other LTCG 12.5%).",
    "instrument": "Income-tax Act, 2025, s.393(1) Table Sl.4(i); s.393(4) Table Sl.4; s.393(2) Table Sl.10, 17 and Note 2; Finance Act, 2026 First Schedule Part II item 1(b)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds paying unit income to resident and non-resident unit holders"
   },
   {
    "id": "r31",
    "rule": "New tax regime is the default for individuals: slabs from Nil up to ₹4,00,000 to 30% above ₹24,00,000; rebate up to ₹60,000 where income does not exceed ₹12,00,000; rebate is computed on tax excluding tax on s.198 gains and may not exceed income-tax payable at the s.202(1) slab rates.",
    "instrument": "Income-tax Act, 2025, s.202(1); s.156(2)-(3); s.198(7)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "individuals under the new tax regime, the default"
   },
   {
    "id": "r32",
    "rule": "Home-loan interest on a self-occupied house (old regime): capped at ₹2,00,000 where acquired or built with the loan, completed within five years from the end of the tax year of borrowing, and certified by the lender; ₹30,000 otherwise. The cap includes prior-period (pre-construction) interest claimed in five instalments under s.22(1)(c), by the Finance Act, 2026 s.38. Not deductible under the new regime (s.202(2)(a)(v)).",
    "instrument": "Income-tax Act, 2025, s.22(1)(b)-(c), (2), (5), as amended by Finance Act, 2026 s.38; s.202(2)(a)(v)",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "individuals under the old regime with home-loan interest on a self-occupied house"
   },
   {
    "id": "r33",
    "rule": "STT paid on taxable securities transactions entered into in the course of a business, whose income is computed under 'Profits and gains of business or profession', is deductible in computing that income; STT is not deductible in computing capital gains (s.72(3)).",
    "instrument": "Income-tax Act, 2025, s.32(k); s.72(3)",
    "effective": "2026-04-01",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "assessees whose securities transactions are business income"
   },
   {
    "id": "r34",
    "rule": "Surcharge on income-tax of a domestic company chargeable under s.200 or 201: 10%, or 25% where the company is a special purpose vehicle referred to in Schedule V [Note 2].",
    "instrument": "Finance Act, 2026 s.3(4)(b) and s.3(12)(b) Table Sl.9 and 9A, as substituted by Taxation and Other Laws (Amendment) Act, 2026 s.6",
    "effective": "2026-04-01",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "domestic companies taxed under section 200 or 201"
   }
  ],
  "announced_changes": [
