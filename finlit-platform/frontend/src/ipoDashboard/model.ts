@@ -5,6 +5,7 @@
 // visitor's own time zone, so the countdowns read the same for everyone.
 import { issuePriceOf, listingMove, minInvest, type Ipo } from "../lib/ipo";
 import { shortName } from "../lib/ipoCalendar";
+import { dateFormat } from "../lib/format";
 
 export type Board = "mainboard" | "sme";
 export type Status = "upcoming" | "open" | "closed";
@@ -21,7 +22,7 @@ export type Issue = {
   minInvestment: number | null;                                               // lotSize × priceHigh, or null
   minProvided: number | null;                                                 // the provider's own minimum, when the lot size is not sent
   issueSizeCr: number | null; subscribedX: number | null; split: Split | null;
-  gmp: { premium: number; pct: number } | null;
+  gmp: { premium: number; pct: number; asOf?: string | null } | null;
   facts: Facts; updatedAt: string | null; source: string | null; note: string | null;
 };
 export type Facts = {
@@ -63,7 +64,7 @@ function build(r: Ipo): Omit<Issue, "status"> & { status: Ipo["status"] } {
     priceLow: num(r.priceLow), priceHigh: num(r.priceHigh), lotSize: num(r.lotSize) || null,
     minInvestment: minInvest(r), minProvided: num(d.minInvestmentProvided),
     issueSizeCr: num(r.issueSizeCr), subscribedX: num(s?.overall), split,
-    gmp: d.gmp && num(d.gmp.rupees) != null && num(d.gmp.pct) != null ? { premium: d.gmp.rupees, pct: d.gmp.pct } : null,
+    gmp: d.gmp && num(d.gmp.rupees) != null && num(d.gmp.pct) != null ? { premium: d.gmp.rupees, pct: d.gmp.pct, asOf: d.gmp.asOf ?? null } : null,
     facts: {
       issueType: d.issueType || null, faceValue: num(d.faceValue), registrar: d.registrar || null,
       allotmentOn: d.allotmentDate || null, refundsOn: d.refundDate || null, creditOn: d.creditDate || null,
@@ -110,7 +111,10 @@ export const times = (x: number | null | undefined) => (x == null ? "—" : x.to
 export const lots = (n: number) => n.toLocaleString("en-IN");
 export const price = (i: Pick<Issue, "priceLow" | "priceHigh">) => (i.priceHigh == null ? "Not announced" : i.priceLow == null || i.priceLow === i.priceHigh ? money(i.priceHigh) : `${money(i.priceLow)} – ${money(i.priceHigh)}`);
 export const priceLabel = (i: Pick<Issue, "priceLow" | "priceHigh">) => (i.priceHigh != null && (i.priceLow == null || i.priceLow === i.priceHigh) ? "Issue price" : "Price band");
-export const gmpText = (g: Issue["gmp"]) => (g ? `${money(g.premium)} · ${pct(g.pct)}` : "not recorded");
+/** Task #931: a GMP more than two days old is never shown without its own date. */
+export const gmpText = (g: Issue["gmp"], now: number = Date.now()) => (g
+  ? `${money(g.premium)} · ${pct(g.pct)}${g.asOf && now - Date.parse(g.asOf) > 2 * 86_400_000 ? ` on ${dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date(g.asOf))}` : ""}`
+  : "not recorded");
 
 export function initials(name: string): string {
   const w = name.replace(/\(.*?\)/g, "").replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean);
