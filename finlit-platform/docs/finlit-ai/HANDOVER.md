@@ -22,7 +22,33 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 26 Dec 2026, 17:55 UTC (23:25 IST): answers first, the landing order, the gates (read first)
+## 26 Dec 2026, 19:50 UTC (01:20 IST 27 Dec): the 23 are tested, sealed set 5 failed (read first)
+
+Newer than the 17:55 section below where the two differ.
+- **Live and main:** 6cb245d5. **The MERGE HOLD for #2598 stands**; nothing is merged. The owner has been asked, unanswered: may the search
+  group's eight and our fifteen go live before #2598? If yes: the eight first (they write it on #796), then train 35, a :20 to :54 slot, live
+  proof, then train 36A. If wait: after the site is live on #2598, rebuild and test again.
+- **Train 35 is green** with the eight in it: #2210, head 4930f395, tree ad985dfe, run 51988202175 (attempt 2). Attempt 1 failed one test only:
+  the drill test compared two India days while the run crossed midnight. #2709 fixes the test, nothing loosened.
+- **Train 36A is in CI** on lane 4 (#2224, head 0168d24e, tree 7e3ff0b9 = the 23 plus these 15, in this order): #2684 #2709 #2702 #2693 #2705
+  #2703 #2686 #2678 #2692 #2695 squash; #2694 #2691 #2697 #2698 #2707 MERGE commits (others are stacked on them).
+- **Train 36B (later):** #2706 lands by itself after 35 (one JOBS.md line moves); #2677 merges main in after 35; #2689 after the owner's cover
+  output; #2700 after #2694 and the owner's count; #2708 and #2710 in review; #2699 when its gate passes; and six REOPENED after approval:
+  #2685 #2688 #2690 #2696 #2701 #2704. B3's probe found 17 questions these cards took wrongly (one company, another measure, two groups). The
+  fix is one shared whole-phrase reader. **Lesson:** a card is approved only after near-miss questions, not only after its own.
+- **Sealed set 5: NOT PASSED** (2 of 8; two first lines said "didn't find" a held figure). `ask_explain` stays OFF. #2699's claim checking is
+  good (123 trick claims, none false), but its matching looks for a measure's NAME, and the 60 known questions (47 good) hid that. **Lesson:**
+  a bank that people have tuned to proves nothing; only an unseen set does. B7 rebuilds: one test setup for the WHOLE live chain; a plain-words
+  meaning and everyday phrasings for every measure, a third held out; when unsure, show the industry's held measures with their meaning. Set 6
+  is for OWN-AI's explanations, set 7 for B7's rebuild; the coordinator keeps both and nobody is given a hint.
+- **Outside writer:** WRITER is measuring, with no key, whether the fact that answers each question is in the evidence it would be sent.
+- **Knowledge Centre:** 25 of 199 written. The "finished" count is being restated: the six pilots and K066 get new openings (plain answer first,
+  45 words at most) and every date in the pilots is read again (K194's SCORES start was wrong). With all 25 loaded, search dilutes common words
+  ("option", "exit", "NAV"); KC-PLAN measures weights from a fixed reference set, and a run at 199. Nothing merges before that is settled.
+- **FinEdge copy:** four approved blocks are on #899 (update 7300) for the owner on 27 Dec, one at a time, after #938's first command.
+- **Repository:** it is still public. Making it private is the owner's step (#930); it needs a deploy token first, and never during a test or a deploy.
+
+## 26 Dec 2026, 17:55 UTC (23:25 IST): answers first, the landing order, the gates
 
 - **Priority (the owner, 25 Dec): FinLit AI's answers come first, before anything else.** Progress is reported as "how many of the owner's 35
   M9 questions are really answered", never as a percentage of code-grader points: the code grader is not comparable with the owner's own run
