@@ -876,7 +876,7 @@ async def _pieces(conn, q: str, plan: str, doc_ids: Optional[List[str]], limit: 
         qv, model = piece_search.query_vector(q)
         got = await piece_search.search(conn, q, plan, doc_ids=doc_ids, limit=limit, qv=qv, model=model)
         remember_pieces(q, got)
-        return got
+        return content.mark_passed_pieces(got)
     except Exception:
         import logging
         logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
@@ -905,6 +905,7 @@ async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "",
             qv, model = piece_search.query_vector(q)
             got = await piece_search.search(conn, q, access.doc_plan(ctx), doc_ids=docs, limit=max(1, min(10, limit)), qv=qv, model=model, symbols=syms)
             remember_pieces(q, got)
+            got = content.mark_passed_pieces(got)
         except Exception:
             import logging
             logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
