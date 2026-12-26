@@ -3117,7 +3117,7 @@
   {
    "id": "r2",
    "rule": "The cap of the band is at most 120% of the floor price.",
-   "instrument": "ICDR Regulations 2018, Reg 29(2); first set for the band in a red herring prospectus by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
+   "instrument": "ICDR Regulations 2018, Reg 29(2), in force from 10 November 2018; first set for the band in a red herring prospectus by Circular No. 11 of 14 August 2003, DIP Guidelines 2000, cl. 11.3.1",
    "applies_to": "an issuer that sets a price band, on the main board (the SME regulation, Reg 250(2), has the same limit)",
    "effective": "2003-08-14",
    "source": "dip03",
