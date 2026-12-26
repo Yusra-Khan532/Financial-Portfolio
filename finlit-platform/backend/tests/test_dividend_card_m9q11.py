@@ -194,3 +194,18 @@ async def test_a_bank_gets_no_operating_cash_flow_or_cash_cover_and_one_line_why
     assert not any(l.startswith("- Cash cover: the cash paid") for l in lines)
     assert any(l.startswith("- Cash cover: not shown for a bank: its operating cash flow moves with its lending and deposits") for l in lines)
     assert any(l.startswith("| FY26 | ₹14.35 | 85.4% | ₹17,900 Cr |") and l.count("|") == 5 for l in lines)
+
+
+# The whole-phrase probe (26 Dec 2026): a fund, the member's own money, another country are not this card; another measure is said, never
+# dropped silently; "my ITC shares" keeps the card (the company's record is the same for everyone).
+@pytest.mark.parametrize("q", ["What is the dividend history of an ITC mutual fund?", "How much dividend did I get from ITC last year?",
+                               "What is the dividend history of Apple in the US?", "What is the dividend history of the Nifty 50 ETF?"])
+def test_a_fund_my_money_and_another_country_are_not_this_card(q):
+    assert not D.asks_dividends(q)
+
+
+async def test_my_shares_keep_the_card_and_another_measure_is_said():
+    assert (await D.dividend_card(_gw(), "What is the dividend history of my ITC shares?"))["kind"] == "dividends"
+    lines = (await D.dividend_card(_gw(), "What is ITC's dividend payout history versus its debt?"))["text"].splitlines()
+    assert lines[1] == ("- This card answers the dividend record only; the debt part of the question is not answered here. "
+                        "[FinLit company report]")

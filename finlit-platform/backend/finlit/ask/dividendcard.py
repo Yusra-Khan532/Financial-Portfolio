@@ -15,16 +15,21 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from ..report_format import fmt_unit
 from . import companies as C
+from . import phrase as F
 
 DIVIDEND = re.compile(r"\bdividends?\b", re.I)
 RECORD = re.compile(r"\b(?:history|histories|record|track record|over the (?:last|past)|each year|every year|per year|paid|payouts?|payout ratio|"
                     r"kitna|kya hai|stock|so far|years?)\b", re.I)
 NOT_THIS = re.compile(r"\b(?:next|when|date|record date|ex[- ]date|which|highest|top|best|will|forecast\w*|expect\w*|raise|cut|what is a|"
                       r"what is dividend|what does dividend|meaning|define|mean)\b", re.I)
+# "How much dividend did I get?": the member's own money, not the company's record. "My ITC shares" keeps the card: the company's dividend
+# record is the same for everyone (the coordinator, 26 Dec 2026).
+OWN_MONEY = re.compile(r"\b(?:did i|have i|will i|i got|i get|i received|i receive|i earned|me paid|paid me)\b", re.I)
+OWN = ("dividend", "profit", "price")      # the card's own measures: dividends with the profit and the price they are read against
 VIEW = re.compile(r"\b(?:good|achha|accha|acha|safe|reliable|great|worth)\b", re.I)
 # Banks, NBFCs and insurers (NSE's industries): their operating cash flow moves with lending and deposits, so it does not show whether a dividend
 # is covered; the card leaves that column and the cash cover out for them, with one line saying why (the coordinator, 26 Dec 2026).
@@ -35,6 +40,8 @@ YEARS = 6                     # six complete financial years, as the company rep
 def asks_dividends(question: str) -> bool:
     """A question about a company's dividend record (not a date ahead, a list, a definition or a forecast). Pure: tested."""
     q = question or ""
+    if F.fund(q) or F.abroad(q) or OWN_MONEY.search(q):
+        return False                         # a fund, another country, or the member's own dividends received (the shared reader, ask/phrase.py)
     return len(q) <= 200 and bool(DIVIDEND.search(q)) and bool(RECORD.search(q)) and not NOT_THIS.search(q)
 
 
@@ -61,7 +68,7 @@ def _row(view: Dict[str, Any], key: str) -> Dict[str, Any]:
 
 def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view: bool,
                    gloss: Optional[Dict[str, Dict[str, Any]]] = None, industry: Optional[str] = None,
-                   listed: Optional[date] = None) -> Optional[List[str]]:
+                   listed: Optional[date] = None, others: Sequence[str] = ()) -> Optional[List[str]]:
     """The card's lines, or None when FinLit holds neither the dividends declared nor any year's dividends paid. Pure: tested.
 
     Line 1 is the answer (the latest complete year's dividend per share against the first year in the row, and how many years had one); a view
@@ -126,6 +133,9 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
         sofar = f"; {_rs(dps[running[0]])} so far for {running[0]}" if running and dps.get(running[0], 0) > 0 else ""
         lead = f"{who} {now}{then}; {count}{notes}{sofar}. [FinLit company report, dividends]"
     lines = [lead]
+    if others:
+        lines.append(f"- This card answers the dividend record only; the {' and '.join(others)} part of the question is not answered here. "
+                     "[FinLit company report]")
     if view:
         lines.append("- Whether it is a good dividend stock is a judgement FinLit does not make; below is the company's own record. [FinLit company report]")
     lender = (industry or "") in LENDERS
@@ -227,7 +237,7 @@ async def dividend_card(gw: Any, question: str, page_symbol: Optional[str] = Non
         tax = None
     from .cards import glossary_index
     lines = dividend_lines(name, sym, fin, ratios, events, bool(VIEW.search(question)), glossary_index(),
-                           (tax or {}).get("industry") if isinstance(tax, dict) else None, listed)
+                           (tax or {}).get("industry") if isinstance(tax, dict) else None, listed, F.other_measures(question, OWN))
     if not lines:
         return None
     return {"kind": "dividends", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}],
