@@ -88,20 +88,21 @@ async def test_a_build_takes_a_fresh_stored_answer_notes_its_day_and_asks_live_f
     frozen_asked = []
 
     async def frozen(path, params):
-        frozen_asked.append(path)
-        return {"financials": [{"year": 2026}]}, iso(10)
+        frozen_asked.append((path, params.get("period")))
+        return {"financials": [{"period_end": "2026-09-30", "year": 2027}]}, iso(10)
     monkeypatch.setattr(finedge._dp, "frozen", frozen)
     monkeypatch.setattr(finedge, "_utcnow", lambda: NOW)
     c, days = _Client(), []
-    tok = finedge.KEEP_PARTS.set(PartKeeper(FakeRedis(), "ZZC", read=False, results_at=RESULTS, capture=True))
+    tok = finedge.KEEP_PARTS.set(PartKeeper(FakeRedis(), "ZZC", read=False, results_at=RESULTS, capture=True, results_quarter=(2026, 9)))
     stok = finedge._STORED.set(days)
     try:
         got, errors = await c._fetch_many(REQS)
     finally:
         finedge.KEEP_PARTS.reset(tok)
         finedge._STORED.reset(stok)
-    assert got["pl_annual"] == {"financials": [{"year": 2026}]} and not errors
-    assert sorted(c.asked) == ["/corporate-actions/all", "/quote"] and frozen_asked == ["/financials/ZZC"]   # prices and actions never looked up
+    assert got["pl_annual"] == {"financials": [{"period_end": "2026-09-30", "year": 2027}]} and not errors
+    assert sorted(c.asked) == ["/corporate-actions/all", "/quote"]                    # prices and actions never looked up in the stored copy
+    assert {p for p, _ in frozen_asked} == {"/financials/ZZC"}
     assert days == [(NOW - timedelta(days=10)).date().isoformat()]                                          # the stored answer's own day
 
 
@@ -145,11 +146,12 @@ from test_integration import store  # noqa: E402,F401
 
 @pytest.mark.integration
 async def test_ingest_many_takes_from_the_capture_only_for_a_company_with_no_stored_report_or_cut_last_time(store, monkeypatch):  # noqa: F811
-    seen = {}
+    seen, quarters = {}, {}
 
     async def quick(client, store_, symbol, statement="consolidated", slim=False, low=False):
         k = finedge.KEEP_PARTS.get()
         seen[symbol] = (k.capture, k.read, k.results_at)
+        quarters[symbol] = k.results_quarter
         return {"symbol": symbol, "status": "ok", "errors": {}}
     monkeypatch.setattr(worker, "ingest_one", quick)
     async with store.pool.acquire() as conn:
@@ -172,6 +174,7 @@ async def test_ingest_many_takes_from_the_capture_only_for_a_company_with_no_sto
     assert seen["ZZCBUILT"] == (False, False, None)                                 # a stored report is refreshed live
     assert seen["ZZCNEW"][:2] == (True, False) and seen["ZZCNEW"][2] == datetime(2026, 11, 20, 10, tzinfo=timezone.utc).timestamp()
     assert seen["ZZCCUT"][:2] == (True, True)                                       # cut last time: its kept parts and the capture
+    assert quarters["ZZCNEW"] == (2026, 9)                                          # filed 20 Nov 2026: it reports on the September quarter
 
 
 async def test_no_part_comes_from_the_capture_when_the_stored_reports_cannot_be_read(monkeypatch):
@@ -189,3 +192,74 @@ async def test_no_part_comes_from_the_capture_when_the_stored_reports_cannot_be_
         calls, throttled = 0, 0
     await worker.ingest_many(_C(), _S(), [("ZZX", "consolidated")], parallel=1, company_timeout_s=1.0)
     assert seen == [False]
+
+
+
+def _frozen_with(quarter_end, annual_end, fetched=10):
+    async def frozen(path, params):
+        end = quarter_end if params.get("period") == "quarterly" else annual_end
+        return {"financials": [{"period_end": end}]}, iso(fetched)
+    return frozen
+
+
+STATEMENTS = {"pl_annual": ("/financials/ZZC", {"statement_type": "c", "statement_code": "pl", "period": "annual"}, 5),
+              "pl_quarterly": ("/financials/ZZC", {"statement_type": "c", "statement_code": "pl", "period": "quarterly"}, 5),
+              "bs_annual": ("/financials/ZZC", {"statement_type": "c", "statement_code": "bs", "period": "annual"}, 5),
+              "segments": ("/segment-revenue/ZZC", {"statement_type": "c", "statement_code": "pl", "period": "annual"}, 5)}
+
+
+async def _run(monkeypatch, frozen, quarter):
+    monkeypatch.setattr(finedge._dp, "frozen", frozen)
+    monkeypatch.setattr(finedge, "_utcnow", lambda: NOW)
+    c = _Client()
+    tok = finedge.KEEP_PARTS.set(PartKeeper(FakeRedis(), "ZZC", read=False, results_at=RESULTS, capture=True, results_quarter=quarter))
+    try:
+        got, _ = await c._fetch_many(STATEMENTS)
+    finally:
+        finedge.KEEP_PARTS.reset(tok)
+    return c.asked
+
+
+async def test_statements_stored_before_the_filings_quarter_are_all_asked_live(monkeypatch):
+    """The coordinator: an answer stored after the filing can still end at the quarter before (the provider takes days to add it). Then every
+    statement part is asked live, so one report never mixes parts from before and after a quarter."""
+    asked = await _run(monkeypatch, _frozen_with("2026-06-30", "2026-03-31"), (2026, 9))
+    assert sorted(asked) == ["/financials/ZZC", "/financials/ZZC", "/financials/ZZC", "/segment-revenue/ZZC"]
+
+
+async def test_statements_holding_the_filings_quarter_are_taken_from_the_capture(monkeypatch):
+    assert await _run(monkeypatch, _frozen_with("2026-09-30", "2026-03-31"), (2026, 9)) == []
+
+
+async def test_a_march_quarter_filing_also_needs_the_years_columns(monkeypatch):
+    assert len(await _run(monkeypatch, _frozen_with("2026-03-31", "2025-03-31"), (2026, 3))) == 4        # FY26 missing: all live
+    assert await _run(monkeypatch, _frozen_with("2026-03-31", "2026-03-31"), (2026, 3)) == []             # FY26 there: captured
+
+
+async def test_no_filing_quarter_known_means_live_statements(monkeypatch):
+    assert len(await _run(monkeypatch, _frozen_with("2026-09-30", "2026-03-31"), None)) == 4
+
+
+async def test_a_captured_part_is_not_kept_so_a_cut_rebuild_still_shows_the_stored_day(monkeypatch):
+    """The coordinator: a captured part written to the keeper got at = now, and a cut build's next try read it back as a kept part with no stored
+    day, so the report looked fresher than it was. Captured parts are not kept (they are in the database already)."""
+    monkeypatch.setattr(finedge._dp, "frozen", _frozen_with("2026-09-30", "2026-03-31"))
+    monkeypatch.setattr(finedge, "_utcnow", lambda: NOW)
+    r = FakeRedis()
+    for _ in range(2):                                                          # the first build is cut; the second builds again
+        days, c = [], _Client()
+        tok = finedge.KEEP_PARTS.set(PartKeeper(r, "ZZC", read=True, results_at=RESULTS, capture=True, results_quarter=(2026, 9)))
+        stok = finedge._STORED.set(days)
+        try:
+            await c._fetch_many({"pl_quarterly": STATEMENTS["pl_quarterly"]})
+        finally:
+            finedge.KEEP_PARTS.reset(tok)
+            finedge._STORED.reset(stok)
+        assert days == [(NOW - timedelta(days=10)).date().isoformat()] and c.asked == []
+    assert not [k for k in r.kv if k.startswith("ingest:part:")]
+
+
+@pytest.mark.parametrize("filed, want", [("2026-11-12", (2026, 9)), ("2026-10-01", (2026, 9)), ("2026-05-20", (2026, 3)), ("2027-01-05", (2026, 12))])
+def test_the_filings_quarter_is_the_newest_quarter_end_before_its_date(filed, want):
+    from datetime import date
+    assert finedge.quarter_before(date.fromisoformat(filed)) == want

@@ -481,6 +481,20 @@ async def _step_aside(store: Store, patience: float = 240.0) -> None:
             STEPPED_ASIDE["times"] += 1
 
 
+async def _results_quarter(store: Store, symbols: Collection[str]) -> Dict[str, Tuple[int, int]]:
+    """The quarter each company's latest results filing reports on: the newest quarter end before the filing's date (feed_items, kind 'result',
+    item_date; the feed holds no period for most). {} when it cannot be read: then no captured statement is used (task #938)."""
+    from .finedge import quarter_before
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT symbol, max(item_date) AS d FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
+                                    "GROUP BY symbol", [str(x).upper() for x in symbols])
+        return {r["symbol"]: quarter_before(r["d"]) for r in rows if r["d"] is not None}
+    except Exception:
+        log.warning("results filings' quarters not read; no captured statement is used this run")
+        return {}
+
+
 async def _unbuilt(store: Store, symbols: List[str], statement: str) -> set:
     """Of `symbols`, those with no stored report (no summary section): their build may take parts from the FinEdge capture (task #938). An empty
     set when it cannot be read (the build asks live, as before)."""
@@ -522,6 +536,7 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
     unbuilt = await _unbuilt(store, [s for s, _ in items], items[0][1] if items else "consolidated")
     capture_for = set(long_for or ()) | unbuilt
     results_at = await _results_at(store, capture_for) if capture_for else {}
+    filed_q = await _results_quarter(store, capture_for) if capture_for else {}
 
     async def run(symbol, statement):
         async with sem:
@@ -540,7 +555,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
         throttled_before = getattr(client, "throttled", 0) or 0
         # task #938: what this build fetches is kept, and a company whose last run was cut takes what that run kept (finedge.PartKeeper)
         keeper = PartKeeper(getattr(store, "redis", None), symbol, read=cut_last and results_at is not None,
-                            results_at=(results_at or {}).get(symbol), capture=symbol in capture_for and results_at is not None)
+                            results_at=(results_at or {}).get(symbol), capture=symbol in capture_for and results_at is not None,
+                            results_quarter=(filed_q or {}).get(symbol))
         phases: Dict[str, Any] = {}
         tokens = (KEEP_PARTS.set(keeper), PHASES.set(phases))
         try:

@@ -266,6 +266,14 @@ def _latest_due_quarter(now: datetime) -> Tuple[int, int]:
     return newest.year, newest.month
 
 
+def quarter_before(filed: date) -> Tuple[int, int]:
+    """(year, month) of the newest quarter end strictly before a results filing's date: the quarter it reports on when the feed holds no period
+    (a late filer reads as a later quarter, so its statements are asked live: the safe side). Pure: tested."""
+    ends = [date(y, m, d) for y in (filed.year, filed.year - 1) for m, d in ((12, 31), (9, 30), (6, 30), (3, 31))]
+    newest = max(e for e in ends if e < filed)
+    return newest.year, newest.month
+
+
 def capture_fit(part: str, payload: Any, fetched_at: Any, results_at: Optional[float], now: Optional[datetime] = None) -> bool:
     """Is the capture's stored answer for `part`, fetched at `fetched_at` (ISO), fresh enough to build with? Pure: tested."""
     now = now or _utcnow()
@@ -301,18 +309,49 @@ class PartKeeper:
     PART = "ingest:part:{symbol}:{req}"
     COMPANIES = "ingest:parts:companies"    # sorted set: each company keeping parts, by when it started keeping them (the cap drops the oldest)
 
-    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None, capture: bool = False):
+    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None, capture: bool = False,
+                 results_quarter: Optional[Tuple[int, int]] = None):
         """`results_at`: when FinLit learned of the company's latest results filing (epoch seconds; feed_items, kind 'result'). A part kept before
         it may hold the old statements, so it is not used."""
         self.redis, self.symbol, self.read, self._now = redis, symbol.strip().upper(), bool(read), now
         self.results_at = results_at
         self.capture = bool(capture)      # task #938: take fresh-enough parts from the FinEdge capture's stored answers (capture_fit)
+        # the quarter the latest results filing reports on: the captured statements are taken only when they hold it (_statements_ok)
+        self.results_quarter = results_quarter
+        self._statements: Dict[str, bool] = {}
         self.reused = self.fetched = self.from_capture = 0
+
+    async def _statements_ok(self, basis: str) -> bool:
+        """The coordinator: an answer stored after the filing can still end at the quarter before (the provider takes days to add it). The
+        captured statements of one basis are taken only when the captured quarterly P&L's newest quarter is at least the quarter the latest results
+        filing reports on, and, for a March-quarter filing, the yearly P&L holds that year too. Otherwise every statement part of that basis is asked
+        live, so one report never mixes statement parts from before and after a quarter. Decided once per basis per build."""
+        if basis in self._statements:
+            return self._statements[basis]
+        ok = False
+        if self.results_quarter is not None:
+            try:
+                y, m = self.results_quarter
+                req = bundle_requests(self.symbol, "consolidated" if basis == "c" else "standalone")
+                q = await _dp.frozen(*req["pl_quarterly"][:2])
+                need = date(y, m, {3: 31, 6: 30, 9: 30, 12: 31}[m])
+                q_end = latest_period_end(q[0]) if q and capture_fit("pl_quarterly", q[0], q[1], self.results_at) else None
+                ok = bool(q_end and q_end >= need)
+                if ok and m == 3:
+                    a = await _dp.frozen(*req["pl_annual"][:2])
+                    a_end = latest_period_end(a[0]) if a and capture_fit("pl_annual", a[0], a[1], self.results_at) else None
+                    ok = bool(a_end and a_end >= need)
+            except Exception:
+                ok = False
+        self._statements[basis] = ok
+        return ok
 
     async def stored(self, name: str, path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[Any, str]]:
         """(the capture's stored answer, its fetch time ISO) when this keeper takes from the capture and the answer is fresh enough for `name`;
         None otherwise. Never raises: a stored copy that cannot be read means a live call."""
         if not self.capture or name in NEVER_KEPT or not (name in CAPTURE_AFTER_RESULTS or name in CAPTURE_MAX_AGE_S or name == CAPTURE_SHAREHOLDING):
+            return None
+        if name in CAPTURE_AFTER_RESULTS and not await self._statements_ok(str((params or {}).get("statement_type") or "c")):
             return None
         try:
             got = await _dp.frozen(path, params)
@@ -705,7 +744,7 @@ class FinEdgeClient:
                     got = stored[0]
                     keeper.from_capture += 1
                     _note_stored(path, stored[1])      # the report's as-of is the stored answer's own day (meta.providerAsOf)
-                    await keeper.put(key, path, params, got)
+                    # not kept (#2694's keeper would date it now, and a cut build's next try would lose the stored day): it is in the database
                 else:
                     got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
                     if keeper is not None and got is not None:
