@@ -22,18 +22,35 @@ const versionFile = (): Plugin => ({
 // The theme script runs before the first paint, so the page waits for it. As /theme-init.js it was cached at Cloudflare for only four hours and
 // then fetched again from the origin, which took up to 16 s while the server was busy (27 Nov 2026). The build also ships it under a hashed name
 // in assets/ (cached for a year, like the bundles) and the page asks for that one; /theme-init.js stays for pages cached before.
+// Task #926: the landing page is a file of its own (src/landing/r926/Landing926.tsx, loaded by pages/Home.tsx). Its script and style addresses are
+// written into the hashed copy, which asks for them on "/" only, so the landing page does not wait one more round trip for them.
 const themeInit = (): Plugin => {
-  const source = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8");
-  const fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
-  let building = false;
+  const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/";
+  let building = false, base = "/", source = "", fileName = "";
+  type Out = Record<string, { type: string; fileName: string; facadeModuleId?: string | null; moduleIds?: string[]; viteMetadata?: { importedCss: Set<string> } }>;
+  const write = (bundle: Out) => {
+    if (fileName) return;
+    if (!plain.includes(MARK)) throw new Error("public/theme-init.js lost its landing-files mark");
+    const c = Object.values(bundle).find((x) => x.type === "chunk" && x.moduleIds?.some((m) => m.endsWith("/landing/r926/Landing926.tsx")));
+    if (!c) throw new Error("the landing page's own file is missing from the build");
+    source = plain.replace(MARK, [c.fileName, ...(c.viteMetadata?.importedCss ?? [])].map((f) => JSON.stringify(base + f)).join(", "));
+    fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
+  };
   return {
     name: "finlit-theme-init",
-    configResolved(c) { building = c.command === "build"; },
+    configResolved(c) { building = c.command === "build"; base = c.base; },
     transformIndexHtml: {
       order: "post",
-      handler(html) { return building ? html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, base, b) => `${a}${base}${fileName}${b}`) : html; },
+      handler(html, ctx) {
+        if (!building) return html;
+        write(ctx.bundle as unknown as Out);
+        return html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+      },
     },
-    generateBundle() { if (building) this.emitFile({ type: "asset", fileName, source }); },
+    generateBundle: {
+      order: "post",
+      handler(_o, bundle) { if (building) { write(bundle as unknown as Out); this.emitFile({ type: "asset", fileName, source }); } },
+    },
   };
 };
 

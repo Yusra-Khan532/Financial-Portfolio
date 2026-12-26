@@ -11,8 +11,13 @@ const index = readFileSync(resolve(__dirname, "..", "..", "index.html"), "utf8")
 describe("the footer's legal line and the home description", () => {
   it("shows the legal line in both footers and keeps it out of search snippets", () => {
     const lines = layout.match(/<span[^>]*>\{COMPANY\.disclaimer\} Market data may be delayed\./g) ?? [];
-    expect(lines).toHaveLength(2);
+    expect(lines).toHaveLength(1);   // the full footer
     for (const l of lines) expect(l).toContain('data-nosnippet=""');
+    // task #926: the landing page's footer has it as one small dropdown, all of it out of the snippets
+    const drop = layout.match(/<details className="fx-dd"[^>]*>[\s\S]*?<\/details>/g) ?? [];
+    expect(drop).toHaveLength(1);
+    expect(drop[0]).toMatch(/^<details className="fx-dd" data-nosnippet="">/);
+    for (const t of ["Information only · Not investment advice", "is not registered with SEBI or AMFI", "Market data may be delayed. Past performance does not indicate future results.", "subject to market risks"]) expect(drop[0]).toContain(t);
   });
 
   it("names FinLit Ventures first in the home description, within 160 characters", () => {
