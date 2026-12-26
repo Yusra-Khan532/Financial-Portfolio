@@ -23,7 +23,7 @@ from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
-from . import livequote, provider_end
+from . import livequote, provider_end, settled_shares
 from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
 from .auth.routes import SYMBOL, Ctx, fail, secure_ctx
@@ -182,7 +182,8 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     Task #923: after FinEdge's feed ended (finedge_end.py), a company whose results are due and missing carries the results mark (`provider`,
     provider_end.results_mark, SEBI Reg 33), as the stock page's financials do."""
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
-    prof, quote = s.get("profile") or {}, s.get("quote") or {}
+    prof, quote = dict(s.get("profile") or {}), dict(s.get("quote") or {})
+    settled_shares.on_summary({"profile": prof, "quote": quote}, sym)       # task #935: read straight from the table, so the settled count is laid here
     quote = livequote.overlay(quote, latest) or quote
     lender = bool(s.get("isBank"))
     yearly = f.get("yearly") or {}
