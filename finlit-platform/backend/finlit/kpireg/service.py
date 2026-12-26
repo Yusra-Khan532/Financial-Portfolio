@@ -95,9 +95,14 @@ def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
 
 def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
     """A document is read for a KPI once a reader of that KPI read it: a KPI kept from the segment table (Kpi.segment) counts a results filing as
-    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); every other KPI by its own readers."""
+    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); a KPI the regulator's format requires counts a
+    results filing as read only once the rule reader read it; every other KPI by its own readers."""
     if kpi.segment and d["kind"] == R.RESULTS:
         return ("seg:" + d["link"]) in read
+    if kpi.required and d["kind"] == R.RESULTS:
+        # a ratio the regulator's format requires is read by the rule reader: a filing only the older model reader read is not read yet,
+        # never "could not read by rules" (the owner's member run, 25 Dec 2026, M9 Q2: HDFC Bank)
+        return read.get(d["link"]) == "rules"
     return d["link"] in read
 
 
