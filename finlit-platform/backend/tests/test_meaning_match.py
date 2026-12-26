@@ -73,3 +73,19 @@ def test_the_data_is_small_shared_and_fast():
     per = (time.perf_counter() - t0) / 200
     print(f"\nper question: {per * 1000:.2f} ms; data {size} bytes")
     assert per < 0.02
+
+
+def _bank_block(filed=None):
+    k = IND["Banks"]
+    return {"symbol": "TESTBANK", "industry": "Banks", "kpis": [{"id": x.id, "name": x.name, "definition": x.definition} for x in k.kpis],
+            "company": {"name": "Testco Bank Ltd", "symbol": "TESTBANK", "kpis": filed or {}}}
+
+
+def test_wired_a_bank_question_is_matched_by_meaning_and_its_name_wins_first():
+    from finlit.ask import companyexplain as X
+    blk = _bank_block()
+    assert X.match_measures("How is Testco Bank's CASA ratio moving?", blk, "Testco Bank Ltd", "TESTBANK") == ["casa"]
+    assert X.match_measures("How is Testco Bank's NIM?", blk, "Testco Bank Ltd", "TESTBANK") == ["nim"]
+    assert X.match_measures("is Testco Bank getting cheap funding from savings accounts", blk, "Testco Bank Ltd", "TESTBANK") == ["casa"]
+    assert X.match_measures("How is Testco Bank doing?", blk, "Testco Bank Ltd", "TESTBANK") == []          # nothing meant: none guessed
+    assert X.match_measures("Testco Bank's retail NIM", blk, "Testco Bank Ltd", "TESTBANK") == []          # a qualifier: never the plain measure
