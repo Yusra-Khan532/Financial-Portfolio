@@ -3666,7 +3666,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await refresh_deals(store, backfill_months=args.backfill_months, max_minutes=args.max_minutes))
             elif args.cmd == "refresh-ipo-gmp":
                 from .ipogmp import refresh as refresh_ipo_gmp
-                print(await refresh_ipo_gmp(store, limit=args.limit, max_minutes=args.max_minutes, nse_limit=args.nse_limit, pause_s=max(0.5, args.pause)))
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                res = await refresh_ipo_gmp(store, limit=args.limit, max_minutes=args.max_minutes, nse_limit=args.nse_limit, pause_s=max(0.5, args.pause))
+                await record_run(store, args.cmd, res)
+                print(res)
+                if res["status"] != "ok":                  # pages that give nothing are a fault to look at, never a quiet "ok" (task #931)
+                    return PARTIAL_EXIT if res["status"] == "partial" else 1
             elif args.cmd == "refresh-calendars":
                 from .calendars import refresh_calendars
                 rep: dict = {}
