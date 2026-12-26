@@ -347,3 +347,49 @@ async def test_the_writer_s_first_message_holds_the_company_block(app, ingested)
 
 from test_auth import app, signed_in  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
+
+
+# ------------------------------------------------------------------------------------------------ B7's five, for FinLit's own fallback
+def test_each_measure_carries_its_plain_meaning_and_its_definition():
+    measures, _ = B.measures_of(BANK_REG, "", plain=lambda ind, mid: "How much the bank earns on its loans, after what it pays." if mid == "nim" else None)
+    nim = next(m for m in measures if m["id"] == "nim")
+    casa = next(m for m in measures if m["id"] == "casa")
+    assert nim["meaning"].startswith("How much the bank earns") and nim["definition"].startswith("Net interest income as a share")
+    assert casa["meaning"] == casa["definition"]                                   # no plain meaning: the registry definition
+    assert "Meaning: How much the bank earns" in B.render(B.build("SAHYBANK", SUMMARY, None, BANK_REG, None, None,
+                                                                   plain=lambda ind, mid: "How much the bank earns on its loans." if mid == "nim" else None))
+
+
+def test_the_measure_the_question_seems_to_mean_comes_first_marked_and_limit_widens_the_list():
+    measures, _ = B.measures_of(BANK_REG, "how is it doing", meant="casa")
+    assert measures[0]["id"] == "casa" and measures[0]["meant"] is True and not measures[1].get("meant")
+    assert "(the measure the question seems to mean)" in B.render(B.build("SAHYBANK", SUMMARY, None, BANK_REG, None, None, meant="casa"))
+    assert len(B.measures_of(BANK_REG, "", limit=1)[0]) == 1 and len(B.measures_of(BANK_REG, "", limit=10)[0]) == 2   # two are filed
+
+
+def test_results_carry_the_operating_margin_for_a_non_lender_and_never_for_a_bank():
+    r = B.results_of(FIN)
+    om = next(x for x in r["rows"] if x["key"] == "operating_margin")
+    assert om == {"key": "operating_margin", "label": "Operating margin", "unit": "%", "latest": 31.0, "prior": 36.0, "changePts": -5.0}
+    assert "changePct" not in om and r["lender"] is False
+    assert not any(x["key"] == "operating_margin" for x in B.results_of(FIN, lender=True)["rows"])
+    bank = B.build("SAHYBANK", SUMMARY, FIN, BANK_REG, None, None)
+    assert bank["lender"] is True and not any(x["key"] == "operating_margin" for x in bank["results"]["rows"])
+    shop = B.build("MADHUBAN", {"profile": {"name": "Madhuban Foods Ltd", "industry": "Packaged Foods"}}, FIN, None, None, None)
+    assert shop["lender"] is False and "operating margin 31.0% against 36.0% (-5.0 percentage points)" in B.render(shop)
+
+
+def test_results_say_their_periods_and_which_comparison_it_is():
+    r = B.results_of(FIN)
+    assert r["latestLabel"] == "Sep 2026 quarter" and r["priorLabel"] == "Sep 2025 quarter" and r["against"] == "year"
+    fin = json.loads(json.dumps(FIN))
+    pl = fin["quarterly"]["pl"]
+    pl["periods"], pl["periodEnds"] = pl["periods"][1:], pl["periodEnds"][1:]
+    pl["rows"] = {k: v[1:] for k, v in pl["rows"].items()}
+    r = B.results_of(fin)
+    assert r["priorLabel"] == "Jun 2026 quarter" and r["against"] == "quarter"
+
+
+def test_no_brief_line_is_no_about_never_the_classification():
+    block = B.build("SAHYBANK", SUMMARY, FIN, BANK_REG, None, None)
+    assert block["about"] is None and "What it does" not in B.render(block)
