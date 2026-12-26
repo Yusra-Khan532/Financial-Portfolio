@@ -137,6 +137,17 @@ def line_key(doc_id: str, when: date, text_html: str) -> str:
     return hashlib.sha1(f"{doc_id}|{when.isoformat()}|{sanitize.plain(text_html)}".encode(), usedforsecurity=False).hexdigest()[:20]
 
 
+# A dated "What changed" line found wrong and rewritten in the pack: doc_change keeps a line by a hash of its text (line_key), so the rewritten
+# line is added as a new row and the old one would stay on the page and in the hub feed. Each line here is held at the next sync (loader._write),
+# never deleted (the row and its text stay for the record), with why. Name a line here only with its correction already in the pack.
+RETIRED_LINES: Dict[Tuple[str, str], str] = {
+    # B41: "Solution-oriented schemes (children's and retirement) stopped taking new money and are to merge with similar schemes; life cycle funds
+    # replace them." SEBI's Master Circular of 20 Mar 2026 (in force 1 Apr 2026, Annexure 1B, life cycle funds para 5) replaced that rule; the
+    # pack's line now gives both rules with their dates (coordinator and KC-1, 24 Dec 2026)
+    ("B41", "f9a855343971837eb0f2"): "replaced by the 20 Mar 2026 master circular's rule on children's and retirement funds",
+}
+
+
 def all_changes() -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for doc_id, view in every_view():
@@ -146,7 +157,7 @@ def all_changes() -> List[Dict[str, Any]]:
             rows.append({**c, "doc_id": doc_id})
     for r in rows:
         r["line_key"] = line_key(r["doc_id"], r["happened_on"], r["text_html"])
-    return rows
+    return [r for r in rows if (r["doc_id"], r["line_key"]) not in RETIRED_LINES]
 
 
 def eyebrow(d: Dict[str, Any], view: str) -> str:
