@@ -4641,15 +4641,17 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.8.1 item 5; set by circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
    "effective": "2017-10-06",
    "effective_basis": "issue",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "open-ended equity schemes in the Small Cap Fund category"
   },
   {
    "id": "r2",
-   "rule": "Small cap means the 251st company onwards by full market capitalisation; funds rebalance within one month of AMFI's updated list; one scheme per category per fund house, except index funds and ETFs, funds of funds, and sectoral or thematic funds.",
+   "rule": "Small cap means the 251st company onwards by full market capitalisation; funds rebalance within one month of AMFI's updated list; one scheme per category per fund house, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.",
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, paras 3.9.1(c), 3.9.3, 3.10.1; set by circular SEBI/HO/IMD/DF3/CIR/P/2017/114",
    "effective": "2017-10-06",
    "effective_basis": "issue",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "mutual funds, for open-ended schemes; index funds, ETFs, funds of funds and sectoral or thematic funds may be several only if they differ; Life Cycle Funds, a category added in 2026, have their own limit of six open for subscription at a time"
   },
   {
    "id": "r3",
@@ -4657,7 +4659,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.9.2; set by circular SEBI/HO/IMD/DF3/CIR/P/2017/126",
    "effective": "2017-12-04",
    "effective_basis": "issue",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "AMFI, when it prepares the single consolidated list of stocks"
   },
   {
    "id": "r4",
@@ -4665,7 +4668,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, paras 3.8 to 3.10",
    "effective": "2026-04-01",
    "effective_basis": "start",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "mutual funds with schemes in SEBI's categories, and AMFI as the body that prepares the size list"
   },
   {
    "id": "r5",
@@ -4673,7 +4677,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.8.9",
    "effective": "2026-08-26",
    "effective_basis": "start",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "existing schemes, small cap schemes among them"
   },
   {
    "id": "r6",
@@ -4681,7 +4686,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 3.11; circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39",
    "effective": "2022-07-01",
    "effective_basis": "start",
-   "source": "s6"
+   "source": "s6",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds, for the main portfolio and not segregated portfolios"
   },
   {
    "id": "r7",
@@ -4689,7 +4695,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10 (in the 1996 Regulations since 8 December 1999); now SEBI Master Circular for Mutual Funds, 20 March 2026, para 13.1, item 1",
    "effective": "1999-12-08",
    "effective_basis": "start",
-   "source": "s73"
+   "source": "s73",
+   "applies_to": "mutual fund schemes other than index funds, exchange traded funds and sector or industry specific schemes"
   },
   {
    "id": "r19",
@@ -4697,7 +4704,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10, proviso (footnote 392); now SEBI Master Circular for Mutual Funds, 20 March 2026, para 13.1, item 1",
    "effective": "2021-03-05",
    "effective_basis": "start",
-   "source": "s73"
+   "source": "s73",
+   "applies_to": "exchange traded funds"
   },
   {
    "id": "r17",
@@ -4705,7 +4713,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 2 (in the 1996 Regulations since 9 December 1996); now SEBI Master Circular for Mutual Funds, 20 March 2026, para 13.1, item 5",
    "effective": "1996-12-09",
    "effective_basis": "start",
-   "source": "s73"
+   "source": "s73",
+   "applies_to": "a mutual fund across all its schemes; stakes in an asset management or trustee company follow a separate regulation"
   },
   {
    "id": "r8",
@@ -4713,7 +4722,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, regulation 44(2) (in the 1996 Regulations since 9 December 1996); now SEBI (Mutual Funds) Regulations, 2026, regulation 42(1)",
    "effective": "1996-12-09",
    "effective_basis": "start",
-   "source": "s73"
+   "source": "s73",
+   "applies_to": "mutual funds borrowing for a scheme; equity oriented index funds and ETFs may also borrow to settle under-executed sell trades, within the same limits; intraday borrowing has its own provisions"
   },
   {
    "id": "r9",
@@ -4721,15 +4731,27 @@
    "instrument": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026, para 3, in supersession of Master Circular clause 5.9.1 and a circular of 25 March 2026",
    "effective": "2026-09-01",
    "effective_basis": "start",
-   "source": "s11"
+   "source": "s11",
+   "applies_to": "mutual funds that avail intraday borrowings, and their AMCs"
   },
   {
    "id": "r10",
-   "rule": "Redemptions may be restricted only in circumstances leading to a systemic crisis, or an event that severely constricts market liquidity or the efficient functioning of markets; at most 10 working days in 90 calendar days, with ₹2 lakh always payable (existing schemes had until 1 July 2016).",
+   "rule": "Redemptions may be restricted only in circumstances leading to a systemic crisis, or an event that severely constricts market liquidity or the efficient functioning of markets; at most 10 working days in 90 calendar days, with ₹2 lakh always payable.",
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 5.3; circular SEBI/HO/IMD/DF2/CIR/P/2016/57",
    "effective": "2016-05-31",
-   "effective_basis": "issue",
-   "source": "s9"
+   "effective_basis": "start",
+   "source": "s9",
+   "applies_to": "schemes launched on or after 31 May 2016"
+  },
+  {
+   "id": "r20",
+   "rule": "The same limits on restricting redemptions apply to schemes that already existed on 31 May 2016.",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); now Master Circular para 5.3",
+   "effective": "2016-07-01",
+   "effective_basis": "start",
+   "source": "s9",
+   "applies_to": "existing schemes on the date of the circular",
+   "other_dates": "31 May 2016 is the circular's date, which marks the schemes covered, not a second start"
   },
   {
    "id": "r18",
@@ -4737,15 +4759,17 @@
    "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630, Annexure A, with circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2, which moved its start to 1 April 2022; now SEBI Master Circular for Mutual Funds, 20 March 2026, Annexure 4",
    "effective": "2022-04-01",
    "effective_basis": "start",
-   "source": "s76"
+   "source": "s76",
+   "applies_to": "mutual fund schemes other than close-ended and interval schemes"
   },
   {
    "id": "r11",
    "rule": "Fund houses publish stress test results for small and mid cap schemes every month, and an investor protection policy.",
-   "instrument": "SEBI email to AMFI, item 137 of the policy letters",
-   "effective": "2024-02-27",
-   "effective_basis": "issue",
-   "source": "s3"
+   "instrument": "SEBI email to AMFI of 27 February 2024 (item 137 of the policy letters)",
+   "effective": "2026-03-20",
+   "effective_basis": "consolidated",
+   "source": "s3",
+   "applies_to": "AMCs with small cap and mid cap schemes; their trustees put the investor protection policy in place"
   },
   {
    "id": "r12",
@@ -4753,7 +4777,8 @@
    "instrument": "SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230, regulation 25(31) of the 1996 Regulations (notified as 25(30) and renumbered by a corrigendum of 4 March 2025); now SEBI (Mutual Funds) Regulations, 2026, AMC obligations, clause (e)",
    "effective": "2025-04-01",
    "effective_basis": "start",
-   "source": "s69"
+   "source": "s69",
+   "applies_to": "asset management companies, for the schemes SEBI specifies"
   },
   {
    "id": "r13",
@@ -4761,7 +4786,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 7.22; circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, para 5",
    "effective": "2021-12-01",
    "effective_basis": "start",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "growth and equity oriented schemes; sectoral and thematic schemes, index funds and ETFs have a single benchmark instead"
   },
   {
    "id": "r14",
@@ -4769,7 +4795,8 @@
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, risk-o-meter annexure; circular SEBI/HO/IMD/DF3/CIR/P/2020/197, para 5",
    "effective": "2021-01-01",
    "effective_basis": "start",
-   "source": "s8"
+   "source": "s8",
+   "applies_to": "equity securities held by mutual fund schemes"
   },
   {
    "id": "r15",
@@ -4777,15 +4804,17 @@
    "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025, para 1(a)",
    "effective": "2026-01-01",
    "effective_basis": "start",
-   "source": "s10"
+   "source": "s10",
+   "applies_to": "investments in REITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered"
   },
   {
    "id": "r16",
-   "rule": "Redemption money is paid within three working days; schemes with at least 80% of their assets in permitted overseas investments have five.",
-   "instrument": "SEBI (Mutual Funds) (Third Amendment) Regulations, 2022, regulation 53 of the 1996 Regulations, with circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(II); now SEBI Master Circular for Mutual Funds, 20 March 2026, paras 15.3.1 and 15.3.2",
-   "effective": "2023-01-14",
-   "effective_basis": "start",
-   "source": "s73"
+   "rule": "Redemption money is paid within three working days; schemes with at least 80% of their assets in permitted overseas investments have five. AMFI lists exceptional circumstances with their own time frame.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(II), which prints no start date; the new regulation 53 of the 1996 Regulations behind it took effect in January 2023; now SEBI Master Circular for Mutual Funds, 20 March 2026, paras 15.3.1 and 15.3.2",
+   "effective": "2022-11-25",
+   "effective_basis": "issue",
+   "source": "s70",
+   "applies_to": "unitholders redeeming units; schemes facing the exceptional circumstances on the AMFI list have a separate time frame"
   }
  ],
  "announced_changes": [
