@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
+import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
 // It is compiled into the bundle (__APP_VERSION__) and written to dist/version.json, which the server sends with no-cache.
@@ -27,13 +28,11 @@ const versionFile = (): Plugin => ({
 const themeInit = (): Plugin => {
   const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/";
   let building = false, base = "/", source = "", fileName = "";
-  type Out = Record<string, { type: string; fileName: string; facadeModuleId?: string | null; moduleIds?: string[]; viteMetadata?: { importedCss: Set<string> } }>;
+  type Out = Record<string, BuiltFile>;
   const write = (bundle: Out) => {
     if (fileName) return;
     if (!plain.includes(MARK)) throw new Error("public/theme-init.js lost its landing-files mark");
-    const c = Object.values(bundle).find((x) => x.type === "chunk" && x.moduleIds?.some((m) => m.endsWith("/landing/r926/Landing926.tsx")));
-    if (!c) throw new Error("the landing page's own file is missing from the build");
-    source = plain.replace(MARK, [c.fileName, ...(c.viteMetadata?.importedCss ?? [])].map((f) => JSON.stringify(base + f)).join(", "));
+    source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "));
     fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
   };
   return {
