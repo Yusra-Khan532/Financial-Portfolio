@@ -4,7 +4,9 @@ Real Postgres and Redis, signed-in Silver and Gold members and the scripted mode
 after a while carries a <since_last_asked> block (price before and after with both dates, FinLit Prism moves, new filings since then) in the note
 with the question, and a `since` event reaches the member before the words; <said_before> only for the same topic; nothing within the hour, with
 remembering off, for a follow-up, or with `fresh`; a plan downgrade is said as "not included in your plan now", never as a change; a member with no
-earlier question gets the very same request and cache key as before; the 30-minute cache is skipped only when the since block applies."""
+earlier question gets the very same request and cache key as before; the 30-minute cache is skipped only when the since block applies.
+WRITER W1b (24 Dec 2026, the coordinator): an earlier chat is not sent to the outside writer (the notice names only the chat in use), so the
+since block is worked out and shown to the member (the `since` event) but never put in the writer's request; the tests below check both."""
 
 import dataclasses
 import inspect
@@ -62,7 +64,7 @@ async def ask_q(m, q="prism score?", **kw):
 # ------------------------------------------------------------------------------------------------------------------ 1. two hours apart
 
 @pg
-async def test_the_same_question_two_hours_later_carries_the_since_block_and_the_event_comes_before_the_words(app):
+async def test_the_same_question_two_hours_later_shows_the_since_event_before_the_words_and_never_sends_it(app):
     await store_prism(app, final=71, label="Strong")
     client = FakeClient([{"text": ["Since you last asked (…): FinLit Prism rose."]}])
     enable(app, client)
@@ -76,9 +78,9 @@ async def test_the_same_question_two_hours_later_carries_the_since_block_and_the
     price = next(c for c in s["changes"] if c.startswith("Price"))
     assert re.match(r"Price ₹1,000 → ₹[\d,.]+, [+−]₹[\d,.]+ \([+−±][\d.]+%\) \(20 Sep 2026 → \d{1,2} \w{3} \d{4}\)$", price), price
     assert s["question"] == "prism score?" and s["match"] == "strong" and s["said"] == ["FinLit Prism 80 (Strong) [FinLit company page]"]
-    text = sent(client)
-    assert "<since_last_asked asked=\"" in text and "</since_last_asked>" in text and price in text
-    assert "Since you last asked (" in text and "Do not repeat a <said_before> point unless its figure changed." in text
+    text = json.dumps(client.calls[0], default=str)                                               # the whole request (W1b)
+    assert "<since_last_asked" not in text and "<said_before>" not in text and "Since you last asked (" not in text and price not in text
+    assert text.count("prism score?") == 1                                                       # the question asked now; the earlier one is not sent
     rows = await rows_of(app, await uid_of(m))
     assert len(rows) == 2 and rows[-1]["topic_key"] == "company:RELIANCE:prism"                    # the repeat is kept: the next one compares with it
 
@@ -139,7 +141,7 @@ async def test_a_plan_downgrade_is_said_as_not_included_never_as_a_change(app):
     ch = since_of(ev)["changes"]
     assert "FinLit Prism: not included in your plan now" in ch
     assert not any(re.search(r"Prism \d", c) or "68" in c for c in ch)
-    assert "FinLit Prism: not included in your plan now" in sent(client)
+    assert "FinLit Prism: not included in your plan now" not in sent(client)                       # shown to the member only (W1b)
 
 
 def test_a_downgrade_without_a_marker_and_a_figure_simply_not_read():
@@ -169,7 +171,7 @@ async def test_a_filing_after_the_earlier_question_is_listed_and_an_older_one_is
     items = since_of(ev)["newItems"]
     assert [i["title"] for i in items] == ["Outcome of board meeting on fund raising"]            # older, and the same day as the question: not new
     assert items[0]["to"] == "/stocks/RELIANCE#news" and items[0]["date"] == (today - timedelta(days=1)).isoformat()   # on-site link, never the exchange's
-    assert "New filing: Outcome of board meeting on fund raising (" in sent(client)
+    assert "New filing: Outcome of board meeting on fund raising (" not in sent(client)            # shown to the member only (W1b)
 
 
 def test_new_items_compares_days_in_india_time():
@@ -215,7 +217,7 @@ async def test_another_economy_question_gets_no_since_block_and_the_same_one_doe
     m2 = await signed_in(app, "since-8@example.com", plan="gold")
     await earlier(app, await uid_of(m2), topic=topic, question="RBI repo rate decision?", figures={})
     _, ev = await asked(m2, q)
-    assert any(e == "since" for e, _ in ev) and "<said_before>" in sent(client, 1)
+    assert any(e == "since" for e, _ in ev) and "<said_before>" not in sent(client, 1)              # the event, never the writer (W1b)
 
 
 def test_two_questions_on_a_broad_subject_are_the_same_only_by_their_words():

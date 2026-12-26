@@ -1,0 +1,52 @@
+name: Offload own embed
+# Task #899 (finlit-platform/backend/finlit/world/offload/embed_tasks.py): FinLit's own vectors (task #759) for the free Learn pieces on
+# GitHub's free machines instead of the 2 GB server. The server's own embedding model (BAAI's bge-small-en-v1.5, int8 ONNX) is rebuilt here
+# from the same pinned revision with the same pinned packages and checked against the SHA-256 of the server's model file; the server's own code
+# (finlit/ask/ownvec.py) makes each piece's vectors for at most ten minutes, from a signed, short-lived export address (Learn text every reader
+# may open: never a paid section or a member's data), and posts them to the site's authenticated, idempotent results route, where each piece's
+# vectors are kept only while its words are the ones read. The server's offload-dispatch job starts this from 23:00 IST (workflow_dispatch,
+# with the run id it recorded); the schedule below is only a backup and stops at once when the server already holds tonight's results. The
+# server's own-embed job is the fallback. Logs are public: the client prints counts and timings only, the runner prints nothing, and the first
+# step fails this workflow if any offload workflow could print rows.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The run id the server recorded (empty for a run started by hand)
+        required: false
+        default: ""
+  schedule: [{cron: "35 23 * * *"}]     # 05:05 IST, backup only, in one of the repository's quietest Actions hours of the night
+permissions:
+  contents: read
+concurrency: {group: offload-own-embed, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: finlit-platform/backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            finlit-platform/backend/finlit/world/offload
+            finlit-platform/backend/finlit/ask
+            finlit-platform/backend/scripts
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: finlit-platform/backend/finlit/world/offload/runners/embed-requirements.txt
+      - name: Lint the offload workflows (counts only in public logs)
+        run: python -m finlit.world.offload.lint
+      - name: Install the model tools (the Dockerfile's model stage pins)
+        run: python -m pip install -q -r finlit/world/offload/runners/embed-requirements.txt
+      - name: Make the vectors and send them
+        env:
+          OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}
+          OFFLOAD_BASE_URL: ${{ vars.FINLIT_SITE_URL }}
+          OFFLOAD_RUN_ID: ${{ github.event.inputs.run_id }}
+        run: python -m finlit.world.offload.client own-embed-learn --runner github --skip-if-fresh-hours 20

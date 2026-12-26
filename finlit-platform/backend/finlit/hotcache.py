@@ -56,9 +56,10 @@ class HotCache:
         self._items.move_to_end(key)
         return hit[2], hit[0] > now
 
-    def peek(self, key: str) -> Optional[bytes]:
+    def peek(self, key: str, stale: bool = False) -> Optional[bytes]:
+        """The kept answer while it is fresh (`stale`: while it is usable at all), or None. Never builds."""
         body, fresh = self._lookup(key)
-        return body if fresh else None
+        return body if fresh or stale else None
 
     def _store(self, key: str, ttl: float, stale: float, body: bytes, gen: int) -> None:
         if gen != self._gen:

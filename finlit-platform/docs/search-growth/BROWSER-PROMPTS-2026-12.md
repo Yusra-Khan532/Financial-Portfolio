@@ -1677,6 +1677,45 @@ FINAL REPORT (plain text):
     - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
 
 
+### P1-F. Search Console: two company pages, "Validate fix" and five indexing requests
+
+  - *Report (22 Dec 2026, about 06:50 IST); the report's data was of 18 Dec:*
+    - **Totals:** 10,037 indexed, 9,649 not indexed, 11 reasons.
+
+      | Reason | Pages |
+      |---|---|
+      | Excluded by a noindex tag | 2,767 |
+      | Discovered, not indexed | 2,248 |
+      | Blocked by robots.txt | 2,038 |
+      | Alternate page with proper canonical | 1,207 |
+      | Page with redirect | 713 |
+      | Duplicate without user-selected canonical | 299 |
+      | Duplicate, Google chose a different canonical | 211 |
+      | Soft 404 | 89 |
+      | Crawled, not indexed | 60 |
+      | Not found (404) | 12 |
+      | Server error (5xx) | 5 |
+
+    - **Company pages** /stocks/539149 and /stocks/TALBROAUTO: the last crawls (14 and 13 Dec) were still "Soft 404". The live tests fetched both, and both showed the company's name and text. Above the text stood "Many reports are being prepared right now" with empty boxes. #2123, live since 22 Dec, puts the text right under that card.
+    - **"Validate fix" started** for Soft 404 and Server error (5xx).
+    - **Indexing requested:** /etfs/NIFTYBEES, /editorial-policy, /data-sources, /corrections and the first data story.
+
+### P1-G. Search Console: example addresses behind eight reasons (read only)
+
+  - *Report (22 Dec 2026, about 07:25 IST):*
+    - **Duplicate without user-selected canonical (299):** the newest 25 are all CSV downloads of `/api/deals`; the oldest are `www` pages last crawled on 5 Nov. API answers carry noindex since #2132, and CSV links are nofollow since #2148.
+    - **Google chose another canonical (211):** mostly fund plan pages. The five inspected:
+      - /funds/152645 went to /funds/120662, and /funds/112347 to /funds/106212;
+      - two /learn/sectors pages went to /learn/tools/discussion-forums;
+      - /stocks/M&MFIN went to its `www` address.
+      - #2154 keeps the page's own text when its data is slow or refused.
+    - **Not found (404), 12:** old, lapsed or mistyped addresses. None has a page that replaces it, so they stay 404.
+    - **noindex and robots.txt:** /funds/compare and /research/stress-lab addresses appear under both. Google cannot read a noindex tag on a page that robots.txt blocks.
+    - **Discovered, not indexed:** ETF, fund, company and A to Z pages, never crawled yet. #2140 links ETFs, investors and Learn pages from other pages; #2152 and #2159 do the same for fund houses and IPO years.
+    - **Sitemap:** Success, read 21 Dec, 11,414 pages.
+    - **Core Web Vitals:** not enough usage data in the last 90 days, on mobile and on desktop.
+
+
 ## P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)
 
 Given on 18 Dec 2026 (about 09:40 IST), in parallel with P1-E. No sign-in. Each of the 7 pages answered 200 to a single check as Googlebot at 09:35 IST. They carry these types: Organization, WebSite, Corporation, DefinedTerm, InvestmentFund, WebApplication, Article, FAQPage and BreadcrumbList. The live build is 0abe85c, before PR #1708's alternateName change.

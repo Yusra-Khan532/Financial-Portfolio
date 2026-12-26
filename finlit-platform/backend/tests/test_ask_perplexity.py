@@ -91,7 +91,7 @@ async def px_collect(client, gw, question="What is TCS's ROE?", model="perplexit
 
 def test_perplexity_gets_finlits_own_tools_then_its_web_search_indian_results_first():
     defs = PX.definitions()
-    assert [d["name"] for d in defs if d["type"] == "function"] == [d["name"] for d in T.definitions() if "input_schema" in d]
+    assert [d["name"] for d in defs if d["type"] == "function"] == [d["name"] for d in T.definitions(account=False) if "input_schema" in d]   # W1b
     web = [d for d in defs if d["type"] == "web_search"]
     assert web == [{"type": "web_search", "user_location": {"country": "IN"}, "max_results": 8}]
     assert PX.BASE_URL == "https://api.perplexity.ai/v1" and PX.DEFAULT_MODEL in PX.MODELS

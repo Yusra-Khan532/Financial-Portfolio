@@ -32,6 +32,7 @@ import time
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
+import asyncpg
 import httpx
 from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
@@ -363,7 +364,10 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members", "recheck") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}),
-                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}), **extra}),
+                                    **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}),
+                                    **({"level": info.get("level")} if info.get("level") else {}),
+                                    # the qualitative shape's follow-ups, kept so the ten-point grade (ask/explainsgrade.py) reads them later
+                                    **({"followups": list(info.get("followups"))[:3]} if isinstance(info.get("followups"), list) else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
                     if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
                         qbank_pair(qset, qid, question, got["text"], score, info)
@@ -560,10 +564,12 @@ async def held_for(pool: Any, question: str, symbol: Optional[str], engine: Opti
     cannot be read, so a store that cannot be read never costs an answer points."""
     if engine in FIXED_ENGINES:
         return None
+    from . import owncheck      # 24 Dec 2026: imported here, as own_apply does (it was missing, so every call raised NameError, swallowed below)
     try:
         async with pool.acquire() as conn:
             return await owncheck.holds(conn, question, symbol)
-    except Exception as e:      # the registry tables missing on an older database, or a busy pool
+    except (asyncpg.exceptions.PostgresError, asyncpg.exceptions.InterfaceError, OSError, asyncio.TimeoutError) as e:
+        # the registry tables missing on an older database, or a busy pool: not read. A fault in the code raises (it is never "not read").
         log.warning("ask check: what FinLit holds was not read (%s)", type(e).__name__)
         return None
 

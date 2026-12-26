@@ -25,3 +25,16 @@
 .aclr-opt[aria-pressed="true"] { border-color: var(--aif-g, var(--gold)); background: var(--s2); }
 .aclr-opt:disabled:not([aria-pressed="true"]) { opacity: .55; cursor: default; }
 .aclr-skip { font-weight: 500; color: var(--muted); }
+
+/* The qualitative answer shape (24 Dec 2026): follow-up questions under the latest answer (components/AskFollowups.tsx). Chips wrap on a phone;
+   each is a 40px touch target whose text wraps instead of being cut. */
+.aif-fu { margin: 12px 0 0; }
+.aif-fu-l { margin: 0 0 6px; color: var(--muted); font-size: var(--fs-12); font-weight: 600; letter-spacing: .02em; }
+.aif-fu ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aif-fu li { margin: 0; max-width: 100%; }
+.aif-fu-q { min-height: 40px; max-width: 100%; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1);
+  color: var(--text); font: inherit; font-size: var(--fs-14); line-height: 1.35; text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+.aif-fu-q:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+.aif-fu-q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.aif-fu-q[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
+.aif-fu-q:disabled:not([aria-pressed="true"]) { opacity: .55; cursor: default; }

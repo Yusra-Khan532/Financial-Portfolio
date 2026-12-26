@@ -15,7 +15,7 @@ Console > Data health > FinLit AI modes (GET/PUT /api/admin/ai-modes).
 The guarantee is made at the network, not by trusting each caller: `install()` wraps httpx's transports (every AI SDK FinLit uses, Anthropic,
 OpenAI, Perplexity, Gemini over REST and the router's providers, sends through httpx), and a request to an AI host is refused before any
 connection is opened unless the feature on whose behalf it runs (`using(feature)`, a context variable; asyncio tasks inherit it) is in outside
-mode. The refusal is an httpx.ConnectError, which every caller already handles as "the provider could not be reached". Requests to every other
+mode (a request that names no feature is refused). The refusal is an httpx.ConnectError, which every caller already handles as "the provider could not be reached". Requests to every other
 host pass untouched. Each refusal is counted (`blocked`), so the drill and the tests can prove that local mode called no outside host.
 """
 from __future__ import annotations
@@ -137,12 +137,13 @@ def set_feature(feature: str) -> None:
 
 
 def allowed(url: Any) -> bool:
-    """Whether a request to `url` may go out now: any host that is not an AI host; an AI host only for a feature in outside mode (a request
-    with no feature named follows the global switch)."""
+    """Whether a request to `url` may go out now: any host that is not an AI host; an AI host only for a feature in outside mode. A request
+    with no feature named is refused (W1, 25 Dec 2026, docs/finlit-ai/ANSWER-PIPELINE.md: with ai_outside on, only "ask" may reach an outside
+    model, so a call that names no feature never goes out; with the switch off it was refused already)."""
     if not is_ai_host(url):
         return True
     f = _feature.get()
-    return mode_of(f) == "outside" if f else bool(_state["outside"])
+    return bool(f) and mode_of(f) == "outside"
 
 
 def _refuse(request: Any, stack: str = "httpx") -> None:
