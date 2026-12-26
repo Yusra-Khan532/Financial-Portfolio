@@ -103,6 +103,17 @@ DEMERGED = {"tata motors": "Since the Tata Motors demerger, \"Tata Motors\" is t
                            "Cover both, each in its own part, or say which one the answer is for; name the company beside every figure."}
 
 
+# M9 Q4: the one company of a demerged name the question names by its business ("Tata Motors passenger vehicles", "Tata Motors trucks")
+DEMERGED_PICK = {"tata motors": ((re.compile(r"\b(?:passenger|jlr|jaguar|land rover)\b", re.I), "TMPV"),
+                                 (re.compile(r"\b(?:commercial|trucks?|buses|bus)\b", re.I), "TMCV"))}
+
+
+def demerged_pick(name: str, question: str) -> Optional[str]:
+    """The one company of a demerged name the question names by its business, else None (both are read). Pure: tested."""
+    hits = {sym for rx, sym in DEMERGED_PICK.get(name, ()) if rx.search(question or "")}
+    return hits.pop() if len(hits) == 1 else None
+
+
 def alias_symbols(value) -> tuple:
     """An ALIASES value as a tuple of symbols (one, or each company of a demerged name)."""
     return value if isinstance(value, tuple) else (value,)
@@ -259,6 +270,9 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
         if hit and not meant(question, key, loose or one, loose):
             hit = False                                  # M9 Q5 "an Indian bank", M10 Q23 "Embassy Office Parks REIT": not the company
+        if hit and key in DEMERGED:
+            hit = False                                  # M9 Q4 (26 Dec 2026): a listed name that is itself a demerged name ("Tata Motors Ltd", TMCV's
+            #                                              name in FinLit's list) is the demerger's alias below: both companies, never one silently
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)
@@ -269,7 +283,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
         #                                                       the company; a two-word name ("HCL Tech on growth") is never the English word
         if english or not (f" {alias} " in exact or f" {alias} " in plural) or any(alias in t for t in taken):
             continue
-        for sym in alias_symbols(val):                         # task #867: a demerged name gives each of its companies
+        pick = demerged_pick(alias, question) if alias in DEMERGED else None
+        for sym in ((pick,) if pick else alias_symbols(val)):  # task #867: a demerged name gives each of its companies (M9 Q4: or the one named by its business)
             if len(found) < limit and sym in symbols and sym not in found:
                 found.append(sym)
                 if alias not in taken:
