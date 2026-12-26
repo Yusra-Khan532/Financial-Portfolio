@@ -39,6 +39,10 @@ FELL = re.compile(r"\b(?:cut|cuts|cutting|reduced?|reduces|reducing|reduction|lo
 ROSE = re.compile(r"\b(?:rose|rise|risen|rises|rising|increas\w*|added|raised|took on|taken on|grew|grown|piled up|jumped|went up)\b", re.I)
 MOST = re.compile(r"\b(?:most|biggest|largest|highest|top|maximum|which|whose|who|sabse|kis|kaun)\b", re.I)
 NOT_THIS = re.compile(r"\b(?:should|buy|sell|will|forecast\w*|next year|target|my portfolio|ratio|to equity|per share)\b", re.I)
+# A lender's loans are the other side of its balance sheet (the coordinator, 26 Dec 2026): "Which Nifty 500 banks' loans grew the most?" asks a
+# loan book, not borrowings, and is not this card.
+LENDING = re.compile(r"\b(?:banks?|banking|nbfcs?|lenders?|lending|loan books?|gross loans|advances|home loans?|gold loans?|housing finance|"
+                     r"microfinance|deposits?|credit growth)\b", re.I)
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "a": 1}
 SPAN = re.compile(r"\b(?:(?:last|past|previous|pichhle|pichle)\s+(one|two|three|four|five|[1-5])\s+(?:financial\s+|fiscal\s+)?(?:years?|saal)|(one|two|three|four|five|[1-5])[- ]years?|"
                   r"(?:last|past|previous)\s+(year)|(?:in|over)\s+(a)\s+year)\b", re.I)
@@ -69,6 +73,8 @@ def asks_debt_change(question: str) -> Optional[Tuple[str, str, int, str]]:
     from ..screener.catalog import INDEX_LISTS
     q = " ".join((question or "")[:300].split())
     if not q or not DEBT.search(q) or not MOST.search(q) or NOT_THIS.search(q):
+        return None
+    if LENDING.search(re.sub(r"\bnifty\s+(?:bank|private bank|psu bank|financial services)\b|\bbank\s+nifty\b", " ", q, flags=re.I)):
         return None
     fell, rose = FELL.search(q), ROSE.search(q)
     if not fell and not rose:
@@ -115,6 +121,7 @@ def compare(rows: Sequence[Dict[str, Any]], years: int) -> Dict[str, Any]:
     lenders: List[str] = []
     missing: List[str] = []
     changed_end: List[str] = []
+    unknown: List[str] = []
     apart: List[str] = []
     none_both: List[str] = []
     moved: List[Dict[str, Any]] = []
@@ -124,6 +131,9 @@ def compare(rows: Sequence[Dict[str, Any]], years: int) -> Dict[str, Any]:
         name = str(r.get("name") or r.get("symbol"))
         if r.get("industry") in LENDERS:
             lenders.append(name)
+            continue
+        if not r.get("industry"):                # an unclassified NBFC must never be ranked as an ordinary borrower
+            unknown.append(name)
             continue
         bs = r.get("bs") if isinstance(r.get("bs"), dict) else None
         per = [p for p in (bs or {}).get("periods") or []]
@@ -147,8 +157,10 @@ def compare(rows: Sequence[Dict[str, Any]], years: int) -> Dict[str, Any]:
         i0, i1 = per.index(s_lab), per.index(f_lab)
         e0 = _end(ends[i0]) if i0 < len(ends) else None
         e1 = _end(ends[i1]) if i1 < len(ends) else None
-        if not e0 or not e1 or e0.month != e1.month:
-            changed_end.append(f"{name} (year end {'not held' if not e0 or not e1 else f'moved from {e0:%b} to {e1:%b}'})")
+        if not e0 or not e1 or e0.month != e1.month or abs((e1 - e0).days - 365.25 * years) > 20:
+            why = ("not held" if not e0 or not e1 else f"moved from {e0:%b} to {e1:%b}" if e0.month != e1.month
+                   else f"{e0:%d %b %Y} to {e1:%d %b %Y} is not {years} year{'s' if years != 1 else ''}")
+            changed_end.append(f"{name} (year end {why})")
             continue
 
         def at(key: str, i: int) -> Optional[float]:
@@ -170,8 +182,8 @@ def compare(rows: Sequence[Dict[str, Any]], years: int) -> Dict[str, Any]:
         moved.append({"symbol": sym, "name": name, "statement": r.get("statement") or "", "b0": b0, "b1": b1, "change": b1 - b0, "pct": pct,
                       "nd0": b0 - c0 if c0 is not None else None, "nd1": b1 - c1 if c1 is not None else None, "end": e1, "start_end": e0,
                       "mark": mark})
-    return {"finish": finish, "lenders": lenders, "missing": missing, "changed_end": changed_end, "apart": apart, "none_both": none_both,
-            "moved": moved}
+    return {"finish": finish, "lenders": lenders, "unknown": unknown, "missing": missing, "changed_end": changed_end, "apart": apart,
+            "none_both": none_both, "moved": moved}
 
 
 def card_parts(label: str, total: int, years: int, way: str, got: Dict[str, Any], gloss: Optional[Dict[str, Dict[str, Any]]] = None) -> A.Parts:
@@ -184,7 +196,8 @@ def card_parts(label: str, total: int, years: int, way: str, got: Dict[str, Any]
     down = sorted([m for m in moved if m["change"] < 0], key=lambda m: m["change"])
     up = sorted([m for m in moved if m["change"] > 0], key=lambda m: -m["change"])
     ranked, other = (down, up) if way == "fell" else (up, down)
-    verb, other_verb = ("cut", "raised") if way == "fell" else ("raised", "cut")
+    # "fell" and "rose", never "cut" or "raised": a fall can come from a demerger, and the cause is not held (the coordinator, 26 Dec 2026)
+    verb, other_verb = ("fell", "rose") if way == "fell" else ("rose", "fell")
     ends = Counter(m["end"] for m in moved)
     when = ends.most_common(1)[0][0] if ends else None
     src = f"[FinLit company reports, balance sheets{f' to {day_text(when)}' if when else ''}]"
@@ -192,18 +205,19 @@ def card_parts(label: str, total: int, years: int, way: str, got: Dict[str, Any]
     span = f"over {years} year{'s' if years != 1 else ''}, {s_lab} to {f_lab}"
     if ranked:
         t = ranked[0]
-        lead = (f"{of}: {t['name']} {verb} its total borrowings the most {span}, by {_cr(abs(t['change']))}, from {_cr(t['b0'])} ({s_lab}) "
+        lead = (f"{of}: {t['name']}'s total borrowings {verb} the most {span}, by {_cr(abs(t['change']))}, from {_cr(t['b0'])} ({s_lab}) "
                 f"to {_cr(t['b1'])} ({f_lab})" + (" (marked: check the filing: a demerger or a changed basis can do this)" if t["mark"] else "")
                 + f". {src}")
     else:
-        lead = f"{of}: none {verb} its total borrowings {span}. {src}"
+        lead = f"{of}: no company's total borrowings {verb} {span}. {src}"
     points: List[str] = []
     if got["lenders"]:
         n = len(got["lenders"])
         why = "borrowing is the raw material of their business, so their debt is not compared this way"
         points.append(f"Left out: {_names(got['lenders'])} (banks, NBFCs and insurers: {why})." if n <= NAMED
                       else f"Left out: {n} banks, NBFCs and insurers ({why}).")
-    for key, head in (("missing", "Not compared, a year not held"), ("changed_end", "Not compared, the year end changed")):
+    for key, head in (("unknown", "Not compared, industry not held (so a lender cannot be told apart)"), ("missing", "Not compared, a year not held"),
+                      ("changed_end", "Not compared, the year end changed")):
         items = got[key]
         if items:
             points.append(f"{head}: {_names(items)}." if len(items) <= NAMED else f"{head}: {len(items)} companies.")
@@ -215,7 +229,7 @@ def card_parts(label: str, total: int, years: int, way: str, got: Dict[str, Any]
         points.append(f"No borrowings in either year: {_names(got['none_both']) if n <= NAMED else f'{n} companies'} (counted as compared).")
     if other:
         o = other[0]
-        points.append(f"{other_verb.capitalize()} the most: {o['name']}, by {_cr(abs(o['change']))}, from {_cr(o['b0'])} ({s_lab}) to "
+        points.append(f"{other_verb.capitalize()} the most: {o['name']}'s total borrowings, by {_cr(abs(o['change']))}, from {_cr(o['b0'])} ({s_lab}) to "
                       f"{_cr(o['b1'])} ({f_lab}). {src}")
     table: List[str] = []
     if ranked:
@@ -247,10 +261,12 @@ def card_parts(label: str, total: int, years: int, way: str, got: Dict[str, Any]
         meaning.append(f"Net debt: {nd['meaning']} [FinLit Glossary: {nd.get('term')}]")
     context = [f"The members are the {label}'s list today, from NSE Indices' published constituents; a company that joined or left in between "
                "is compared on today's list. [FinLit index lists]"]
-    fu = (f"Which {label} companies' debt rose the most in the last {years} years?" if way == "fell"
-          else f"Which {label} companies cut debt the most in the last {years} years?")
+    yrs = f"{years} year{'s' if years != 1 else ''}"
+    fu = (f"Which {label} companies' debt rose the most in the last {yrs}?" if way == "fell"
+          else f"Which {label} companies cut debt the most in the last {yrs}?")
+    other_n = 5 if years != 5 else 1
     return A.Parts(lead=lead, lead_points=points, table=table, meaning=meaning, context=context,
-                   followups=[fu, f"Which {label} companies cut debt the most in the last {5 if years != 5 else 1} year{'s' if years != 1 else ''}?"])
+                   followups=[fu, f"Which {label} companies cut debt the most in the last {other_n} year{'s' if other_n != 1 else ''}?"])
 
 
 async def read(conn: Any, code: str) -> List[Dict[str, Any]]:

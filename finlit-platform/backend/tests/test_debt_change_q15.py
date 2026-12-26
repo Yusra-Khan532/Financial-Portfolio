@@ -76,11 +76,11 @@ def _parts(rows=ROWS, way="fell", years=3):
 
 def test_line_one_answers_with_the_count_and_the_balance_sheets_date_and_marks_a_split():
     p = _parts()
-    assert p.lead == ("Of the 50 companies in the NIFTY 50 today, FinLit compared 7: Tata Motors Passenger Vehicles Ltd cut its total borrowings "
+    assert p.lead == ("Of the 50 companies in the NIFTY 50 today, FinLit compared 7: Tata Motors Passenger Vehicles Ltd's total borrowings fell "
                       "the most over 3 years, FY23 to FY26, by ₹128,000 Cr, from ₹140,000 Cr (FY23) to ₹12,000 Cr (FY26) (marked: check the "
                       "filing: a demerger or a changed basis can do this). [FinLit company reports, balance sheets to 31 Mar 2026]")
     plain = _parts(rows=[r for r in ROWS if r["symbol"] != "TMPV"])
-    assert plain.lead == ("Of the 50 companies in the NIFTY 50 today, FinLit compared 6: Reliance Industries Ltd cut its total borrowings the most "
+    assert plain.lead == ("Of the 50 companies in the NIFTY 50 today, FinLit compared 6: Reliance Industries Ltd's total borrowings fell the most "
                           "over 3 years, FY23 to FY26, by ₹70,000 Cr, from ₹320,000 Cr (FY23) to ₹250,000 Cr (FY26). "
                           "[FinLit company reports, balance sheets to 31 Mar 2026]")
 
@@ -111,7 +111,8 @@ def test_the_table_holds_only_real_falls_with_the_split_marked_and_the_other_way
     assert "Larsen" not in " ".join(rows)                                     # a rise is never in the "fell" table
     assert "lease liabilities are not included" in p.table[8]
     assert p.table[9].startswith("† A change above 90%, or total assets that moved by more than half: check the filing: a demerger or a changed basis")
-    assert "Raised the most: Larsen & Toubro Ltd, by ₹10,000 Cr, from ₹120,000 Cr (FY23) to ₹130,000 Cr (FY26)." in " ".join(p.lead_points)
+    assert "Rose the most: Larsen & Toubro Ltd's total borrowings, by ₹10,000 Cr, from ₹120,000 Cr (FY23) to ₹130,000 Cr (FY26)." in " ".join(p.lead_points)
+    assert " cut " not in A.render(p) and "raised" not in A.render(p).lower()          # "fell" and "rose": the card holds no cause
 
 
 def test_what_it_means_names_no_cause_and_quotes_the_glossary_net_debt_and_no_judgement():
@@ -126,12 +127,12 @@ def test_what_it_means_names_no_cause_and_quotes_the_glossary_net_debt_and_no_ju
 
 def test_the_opposite_question_and_none_moved():
     p = _parts(way="rose")
-    assert p.lead.startswith("Of the 50 companies in the NIFTY 50 today, FinLit compared 7: Larsen & Toubro Ltd raised its total borrowings the most")
+    assert p.lead.startswith("Of the 50 companies in the NIFTY 50 today, FinLit compared 7: Larsen & Toubro Ltd's total borrowings rose the most")
     assert p.table[0] == "The 1 whose total borrowings rose the most in rupees (only 1 rose):"
-    assert any(x.startswith("Cut the most: Tata Motors Passenger Vehicles Ltd") for x in p.lead_points)
+    assert any(x.startswith("Fell the most: Tata Motors Passenger Vehicles Ltd's total borrowings") for x in p.lead_points)
     flat = [co("A", "A Ltd", [0, 0, 5.0, 0, 0, 5.0])]
     q = D.card_parts("NIFTY 50", 50, 3, "fell", D.compare(flat, 3))
-    assert q.lead.startswith("Of the 50 companies in the NIFTY 50 today, FinLit compared 1: none cut its total borrowings over 3 years") and not q.table
+    assert q.lead.startswith("Of the 50 companies in the NIFTY 50 today, FinLit compared 1: no company's total borrowings fell over 3 years") and not q.table
 
 
 def test_more_than_fifteen_lenders_are_counted_with_the_rule():
@@ -214,3 +215,37 @@ async def test_the_card_chain_answers_each_wording_with_it(monkeypatch, q, expla
         redis, pool = _Redis(), _Pool(Conn([dict(r, bs=json.dumps(r["bs"])) for r in ROWS]))
     got = await cards.card_for(S(), FakeGateway({"/api/stocks/search-index": {"rows": [["ITC", "ITC Ltd"]]}}), q, ["free"])
     assert got is not None and got["kind"] == "debtchange", q
+
+
+def test_a_member_with_no_industry_held_is_never_ranked():
+    rows = ROWS + [co("NOIND", "Unclassified Finance Ltd", [0, 0, 1000.0, 0, 0, 900000.0], industry=None)]
+    p = _parts(rows=rows, way="rose")
+    assert "Not compared, industry not held (so a lender cannot be told apart): Unclassified Finance Ltd." in p.lead_points
+    assert "Unclassified" not in p.lead and not any("Unclassified" in l for l in p.table)
+
+
+@pytest.mark.parametrize("q", ["Which Nifty 500 banks' loans grew the most in the last 3 years?", "Which Nifty 50 NBFCs grew their loan book the most?",
+                               "Which Nifty 500 lenders' advances rose the most?", "Which Nifty 100 companies' gold loans increased the most?",
+                               "Which Nifty 500 housing finance companies' loans grew the most?"])
+def test_a_lenders_loan_book_is_not_this_card(q):
+    assert D.asks_debt_change(q) is None
+
+
+@pytest.mark.parametrize("q", ["Which Nifty Bank companies cut debt the most?", "Which Nifty 500 companies reduced their loans the most?"])
+def test_an_index_named_bank_or_plain_loans_still_reads(q):
+    assert D.asks_debt_change(q) is not None
+
+
+@pytest.mark.parametrize("years, second", [(1, "in the last 5 years?"), (3, "in the last 5 years?"), (5, "in the last 1 year?")])
+def test_the_follow_ups_plural_follows_its_own_number(years, second):
+    p = _parts(years=years)
+    assert p.followups[0].endswith(f"in the last {years} year{'s' if years != 1 else ''}?")
+    assert p.followups[1].endswith(second)
+
+
+def test_year_ends_must_be_n_years_apart_not_only_the_same_month():
+    relabelled = co("RELAB", "Relabelled Ltd", [0, 0, 500.0, 0, 0, 100.0],
+                    ends=["2021-03-31", "2022-03-31", "2024-03-31", "2024-03-31", "2025-03-31", "2026-03-31"])
+    got = D.compare(ROWS + [relabelled], 3)
+    assert "Relabelled Ltd (year end 31 Mar 2024 to 31 Mar 2026 is not 3 years)" in got["changed_end"]
+    assert not any(m["name"] == "Relabelled Ltd" for m in got["moved"])
