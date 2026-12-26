@@ -1,0 +1,602 @@
+"""General explanation questions, answered from FinLit's Learn pages and Glossary with no model (OWN-AI, the coordinator's go, 26 Dec 2026).
+
+The 623-question bank, run with ASK_EXPLAIN on (26 Dec 2026), had about 83 questions that ask how something works, why, what the difference is,
+what something is or what its risks are, with no company and no figure in them: "How does an ETF keep its price close to its NAV?", "What is
+the difference between GDP and GVA?". FinLit's Learn pages explain many of them, but the open search ranked other pages' snippets first, so the
+reply only reshaped data lines or said FinLit held nothing. This path answers them from the one Learn page whose topic the question names.
+
+  recognise   kind_of(question): "what" | "how" | "why" | "risks" | "diff" | "choice", or None. None for a question about the member's own money,
+              one asking a count or a list of companies, or "what is X now" / "why did it fall today" (a figure or a day's move: the data rungs).
+  the page    pick_page(question): the Learn page (not a sector or company page) whose WHOLE name, or one of its listed synonyms, the question
+              names. A synonym listed on three or more pages says nothing about which, a short lowercase word ("units") counts only written as an
+              acronym ("NAV"), and two pages tied, or none, give no page: the reply stays as it was. A wrong page is worse than a gap. The pages
+              and their synonyms come from the Learn index (learn/tree.py), so a new page needs only its name and synonyms there, no code.
+  the order   "what": the Glossary meaning first, then the page. "how" / "why" / "risks": the page's own answering part first (the best piece of
+              that page for the question, read through /api/learn/pieces, which keeps no question text), the meanings after it as support.
+              "diff": both sides from the Glossary, in a table only when both are held; when one is not, the first line says which.
+              "choice": the no-advice line first, then both sides; never which to pick.
+  never       a Yes or No, a forecast, a view on what to choose, or a figure the page does not print. A claim in the question is not judged here:
+              the page's own words are shown, as written.
+
+answer(gw, question, who, until) gives {"text", "pages", "calls", "page"} or None. kind_of, sides_of, pick_page, terms_in and compose are pure:
+tested (tests/test_general_explain_own.py). Called at one place, ladder.no_model, behind ASK_EXPLAIN, for a question naming no company.
+"""
+from __future__ import annotations
+
+import asyncio
+import html
+import logging
+import re
+import time
+from collections import Counter
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+log = logging.getLogger(__name__)
+
+SITE = "finlitventures.com"
+LEAD_WORDS = 90             # the answering part's words in the first line
+MORE_WORDS = 70             # a second part's words
+MEANING_WORDS = 45
+TERMS = 3                   # Glossary meanings given as support, at most
+PIECES = 3
+SECONDS = 2.0               # the most this path adds to a reply (one search of one page's pieces, in the website process)
+SHARED = 3                  # a synonym listed on this many pages names none of them
+# the company and industry tree's pages: a sector's page is not where a general question is explained (its sections are the sector's figures)
+_TREE_LEVELS = {"sub", "industry", "sector", "macro", "index"}
+
+NO_ADVICE = ("FinLit AI describes; it does not advise which to choose, as that depends on a person's own needs, taxes and time. "
+             "How the two differ, from FinLit's own pages:")
+NOT_HELD_SIDE = "FinLit's Glossary holds no entry for {miss}, so the two are not set side by side here; what FinLit holds on {held} follows."
+NOT_HELD_NAME = "FinLit does not hold figures for {name}. What FinLit's pages explain on the rest of the question follows."
+READ_MORE = "Read more: FinLit Learn, {doc} ({site}{slug})"
+
+# ------------------------------------------------------------------------------------------------ recognising a general question
+_HI_WHAT = r"(?:kya\s+(?:hai|hota\s+hai|hoti\s+hai|hote\s+hain|h)|matlab\s+kya|ka\s+matlab|ki\s+paribhasha)"
+_HI_HOW = r"(?:kaise\s+(?:kaam\s+kar(?:ta|ti|te)|chal(?:ta|ti|te)|hota|hoti|banta|milta|nikal(?:ta|ti))|kaise\s+(?:hai|h)\b|kis\s+tarah)"
+_HI_WHY = r"(?:kyun|kyon|kyu)\b"
+_HI_DIFF = r"(?:fark|farak|farq|antar|difference)\s+(?:kya|hai|h)\b|\bmein\s+(?:kya\s+)?(?:fark|farak|farq|antar)\b"
+_HI_CHOICE = r"\b(?:kaun\s*sa|kaunsa|konsa|kon\s*sa)\b[^?]{0,40}\b(?:better|accha|achha|sahi)\b|\b(?:better|accha|achha)\s+(?:hai|h)\b[^?]{0,10}\??\s*$"
+
+_CHOICE = re.compile(r"\b(?:is|are)\s+(?:an?\s+|the\s+)?[^?]{2,60}?\s+(?:better|safer|worse)\s+(?:than|or)\b|\bwhich\s+is\s+(?:better|safer)\b|"
+                     r"\b(?:should\s+i|shall\s+i)\s+(?:pick|choose|go\s+for|prefer|take)\b|\bor\b[^?]{2,40}:\s*which\b|" + _HI_CHOICE, re.I)
+_DIFF = re.compile(r"\bdifferen(?:ce|ces|t)\s+(?:between|from)\b|\bcompared?\s+(?:with|to)\b|\bhow\s+(?:is|are|does|do)\s+[^?]{2,60}?\s+differ\b|\b(?:vs\.?|versus|v/s)\s|"
+                   + _HI_DIFF, re.I)
+_RISKS = re.compile(r"^\s*(?:what\s+are\s+(?:the\s+)?(?:main\s+|biggest\s+|key\s+)?risks?\b|what\s+(?:is|are)\s+the\s+risks?\b|"
+                    r"what\s+can\s+go\s+wrong\b|risks?\s+(?:of|in)\b)|\b(?:risks?|khatre|jokhim)\s+(?:kya|hain|hai)\b", re.I)
+_WHY = re.compile(r"^\s*why\s+(?:do|does|is|are|did|would|can)\b|^\s*what\s+makes\b|" + _HI_WHY, re.I)
+_HOW = re.compile(r"^\s*(?:how\s+(?:does|do|can|is|are)\s+(?:an?\s+|the\s+)?[^?]{2,80}?\s+(?:work|works|affect|affects|move|moves|matter|set|"
+                  r"decided|calculated|worked\s+out|taxed|regulated|used|reach|feed|differ|happen|make\s+money|earn)\b|"
+                  r"how\s+(?:does|do)\s+(?:an?\s+|the\s+)?[^?]{2,60}?\s+work\b|explain\b|walk\s+me\s+through\b|"
+                  r"what\s+happens\s+(?:to|when|if)\b|what\s+does\s+[^?]{2,60}?\s+mean\s+for\b|tell\s+me\s+(?:about|how)\b)|" + _HI_HOW, re.I)
+_WHAT = re.compile(r"^\s*(?:what(?:'s|s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?!difference|risk|best|top|price|level|rate\b|yield\b|current|latest|"
+                   r"outlook|forecast|probability)[a-z]|what\s+does\s+[^?]{2,60}?\s+(?:mean|stand\s+for)\b|define\b|meaning\s+of\b)|" + _HI_WHAT, re.I)
+
+# what makes it NOT general: the member's own money, a count or a list of companies, a forecast; for "what" and "why", a figure or a day's move
+_MINE = re.compile(r"\b(?:my|mine|i\s+(?:own|hold|bought|invested)|i\s+have\s+(?:a|an|some|\d|₹|rs|shares?|stocks?|units|money|invested)|our\s+portfolio)\b|\bmera\b|\bmeri\b|\bmere\b", re.I)
+_LISTING = re.compile(r"\bhow\s+(?:much|many)\b|\bwhich\s+(?:stocks?|shares?|companies|company|funds?|banks?|sectors?|etfs?|ipos?|countries)\b|"
+                      r"\btop\s+\d+\b|\bname\s+(?:the|some)\b|\blist\s+(?:the|of)\b", re.I)
+_FORECAST = re.compile(r"\b(?:outlook|forecasts?|will\s+(?:the|it|they|rates?|prices?|markets?)|going\s+to|expected\s+to|next\s+(?:year|month|quarter)|"
+                       r"targets?|predictions?|predict|implying|signall?ing|showing)\b", re.I)
+_NOW = re.compile(r"\b(?:now|today|right\s+now|this\s+(?:week|month|year|quarter)|latest|current(?:ly)?|at\s+the\s+moment|so\s+far\s+this|aaj|abhi|"
+                  r"doing|happening)\b", re.I)
+_THIS = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|share|fund|etf|bank|deal|ipo|scheme)(?:'s)?\b", re.I)
+_YESNO = re.compile(r"^\s*(?:is|are|has|have|does|do|did|was|were|can|could|will|would)\s", re.I)
+_EVENT = re.compile(r"^\s*why\s+did\b", re.I)          # one event's reason ("why did India restrict rice exports"): not a general mechanism
+_ENTITY = re.compile(r"\b[A-Z][\w&.-]*(?:'s|s')(?=\s)|\b(?:of|for)\s+(?:the\s+)?[A-Z][a-z]", 0)
+
+
+_POLITE = re.compile(r"^\s*(?:(?:hi|hello|hey)[,!]?\s+)?(?:(?:can|could|would)\s+you\s+(?:please\s+)?|please\s+|pls\s+|kindly\s+)+", re.I)
+
+
+def _plain(question: str) -> str:
+    """The question without a polite opening ("Can you explain ...": a request, not a Yes-or-No question)."""
+    return _POLITE.sub("", " ".join((question or "").split()))
+
+
+def kind_of(question: str) -> Optional[str]:
+    """The kind of general question, or None. Pure: tested."""
+    q = _plain(question)
+    if len(q) < 6 or _MINE.search(q) or _LISTING.search(q) or _FORECAST.search(q) or _THIS.search(q) or _EVENT.search(q):
+        return None
+    if _CHOICE.search(q):
+        return "choice"
+    if _YESNO.search(q):
+        return None                       # a claim to judge: no Yes or No is given here
+    if _DIFF.search(q):
+        return "diff"
+    if _RISKS.search(q):
+        return "risks"
+    if _WHY.search(q):
+        return None if _NOW.search(q) else "why"
+    if _HOW.search(q):
+        return "how"
+    if _WHAT.search(q):
+        subj = " ".join(subjects_of(q, "what"))
+        return None if _NOW.search(q) or _ENTITY.search(subj) else "what"
+    return None
+
+
+_SIDES = [re.compile(p, re.I) for p in (
+    r"\bdifferen(?:ce|ces)\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|\s+(?:and|in|for|when|why)\b|$)",
+    r"\b(?:is|are)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+(?:better|safer|worse|different)\s+(?:than|from|or)\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|\s+(?:over|for|in|when)\b|$)",
+    r"^\s*(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+(?:vs\.?|versus|v/s|or|ya)\s+(?:an?\s+|the\s+)?(?P<b>[^?,:]{2,40}?)(?:\s*[,?.:]|\s+(?:mein|me|kaun|which|kya)\b|$)",
+    r"\bhow\s+(?:is|are|does|do)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,50}?)\s+differ\s+from\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,50}?)(?:\s*[,?.]|$)",
+    r"\b(?:pick|choose|prefer|take)\s+(?:an?\s+|the\s+)?(?P<a>[^?,]{2,40}?)\s+or\s+(?:an?\s+|the\s+)?(?P<b>[^?,]{2,40}?)(?:\s*[,?.]|$)",
+)]
+_IT = {"it", "they", "this", "that", "them", "ye", "yeh"}
+
+
+def sides_of(question: str) -> Optional[Tuple[str, str]]:
+    """The two things a "difference" or "which is better" question sets side by side, or None. "It" is the thing the question's first clause
+    asks about ("What is private equity, and how is it different from venture capital?"); "direct and regular plans" are two plans. Pure: tested."""
+    q = " ".join((question or "").split())
+    for rx in _SIDES:
+        m = rx.search(q)
+        if not m:
+            continue
+        a, b = (re.sub(r"^(?:what\s+is\s+the\s+|is\s+|an?\s+|the\s+)", "", m.group(x).strip(" '\"")) for x in ("a", "b"))
+        if a.lower() in _IT:
+            first = _WHAT_SUBJ.search(q)
+            a = first.group("x").strip() if first else ""
+        if b.lower() in _IT:
+            first = _WHAT_SUBJ.search(q)
+            b = first.group("x").strip() if first else ""
+        if a and b and a.lower() != b.lower():
+            return a, b
+    return None
+
+
+_WHAT_SUBJ = re.compile(r"^\s*(?:what(?:'s|s|\s+is|\s+are)\s+(?:the\s+meaning\s+of\s+)?|what\s+does\s+|define\s+|meaning\s+of\s+)(?:an?\s+|the\s+)?(?P<x>[^?,;:]+?)"
+                        r"(?:\s*[,;:?(]|\s+and\s+(?:how|why|what|when|where|does|do|is|are|which|who)\b|\s+(?:mean|stand\s+for|explained|in\s+plain|"
+                        r"in\s+simple|with\s+an?|work|works)\b|$)", re.I)
+_HI_SUBJ = re.compile(r"^\s*(?P<x>[^?,]{2,60}?)\s+(?:kya\s+(?:hai|hota|hoti|hote|h)|ka\s+matlab|kaise|kyun|kyon|mein\s+(?:kya\s+)?(?:fark|farak|farq))\b", re.I)
+_HOW_SUBJ = re.compile(r"^\s*how\s+(?:does|do|can|is|are)\s+(?:an?\s+|the\s+)?(?P<x>[^?,]+?)\s+(?:work|works|affect|affects|move|moves|matter|set|"
+                       r"decided|calculated|worked\s+out|taxed|regulated|used|reach|feed|differ|happen|make\s+money|earn|change)\b", re.I)
+_RISK_SUBJ = re.compile(r"\brisks?\s+(?:of|for|in|to|with)\s+(?:an?\s+|the\s+)?(?P<x>[^?,]+?)(?:\s+(?:right\s+now|now|today|investors?)\b|\s*[,?]|$)", re.I)
+
+
+def subjects_of(question: str, kind: str) -> List[str]:
+    """What the question is about: the sides of a difference, the X of "what is X" / "how does X work" / "the risks of X", else its first clause.
+    A page is picked by what these name, never by a word elsewhere in the question. Pure: tested."""
+    q = _plain(question)
+    if kind in ("diff", "choice"):
+        s = sides_of(q)
+        if s:
+            a, b = s
+            if len(a.split()) == 1 and len(b.split()) > 1:
+                a = f"{a} {b.split()[-1]}"        # "direct and regular plans": the direct plan
+            return [a, b, f"{s[0]} and {s[1]}"]
+    for rx in (_HI_SUBJ, _WHAT_SUBJ if kind == "what" else None, _HOW_SUBJ if kind == "how" else None, _RISK_SUBJ if kind == "risks" else None):
+        m = rx.search(q) if rx is not None else None
+        if m and m.group("x").strip():
+            return [m.group("x").strip()]
+    return [re.split(r"\?|,\s+and\s+|;\s", q)[0]]
+
+
+# ------------------------------------------------------------------------------------------------ the Glossary
+def _glossary() -> Dict[str, Dict[str, Any]]:
+    from .cards import glossary_index
+    return glossary_index()
+
+
+def meaning_of(term: str) -> Optional[Dict[str, Any]]:
+    """The Glossary entry named exactly by the term (an article, a plural or 'ratio' around it allowed), or None."""
+    try:
+        from .cards import term_of
+        t = term_of(term)
+    except Exception:  # noqa: BLE001  (the Glossary not read: no meanings, the page alone)
+        return None
+    return t if t and str(t.get("meaning") or "").strip() else None
+
+
+_GLOSS_RX: Dict[str, Any] = {}
+
+
+def _gloss_forms() -> List[Tuple["re.Pattern[str]", Dict[str, Any], bool]]:
+    if "forms" not in _GLOSS_RX:
+        from .pages import glossary_terms
+        forms = []
+        for t in glossary_terms():
+            if not str(t.get("meaning") or "").strip():
+                continue
+            for name in {t.get("term", ""), *(t.get("aliases") or []), re.sub(r"\s*\([^)]*\)\s*", " ", t.get("term", "")).strip()}:
+                n = " ".join(str(name or "").split())
+                if len(n) < 2:
+                    continue
+                short = " " not in n and len(n) <= 5
+                forms.append((re.compile(r"(?<![\w-])" + re.escape(n) + r"s?(?![\w-])", 0 if short else re.I), t, short))
+        forms.sort(key=lambda f: -len(f[0].pattern))
+        _GLOSS_RX["forms"] = forms
+    return _GLOSS_RX["forms"]
+
+
+def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Dict[str, Any]]:
+    """The Glossary entries the question names, in the question's order, each once, never two over the same words (the longest name wins). A
+    name of five letters or fewer with no space counts only as written (NAV, REIT, CRR), so 'units' or 'cost' never pulls an entry in; strict,
+    a one-word name counts only in capitals ('payouts' is no Glossary term then). Pure over the Glossary: tested."""
+    q = question or ""
+    taken: List[Tuple[int, int]] = []
+    found: List[Tuple[int, Dict[str, Any]]] = []
+    try:
+        forms = _gloss_forms()
+    except Exception:  # noqa: BLE001
+        return []
+    for rx, t, short in forms:
+        m = rx.search(q)
+        if not m or any(m.start() < e and s < m.end() for s, e in taken):
+            continue
+        one_word = " " not in m.group(0).strip()
+        if (short or (strict and one_word)) and not m.group(0).rstrip("s").isupper():
+            continue
+        taken.append((m.start(), m.end()))
+        if all(x.get("term") != t.get("term") for _, x in found):
+            found.append((m.start(), t))
+    return [t for _, t in sorted(found, key=lambda x: x[0])][:limit]
+
+
+def _meaning_line(t: Dict[str, Any], words: int = MEANING_WORDS, bullet: bool = True) -> str:
+    text = _clip(str(t.get("meaning") or ""), words)
+    return ("- " if bullet else "") + f"{t.get('term')}: {text} (FinLit Glossary: {t.get('term')}, {SITE}/glossary#{t.get('id')})"
+
+
+# ------------------------------------------------------------------------------------------------ the page
+_PAGES: Dict[str, Any] = {}
+
+
+def learn_pages() -> List[Dict[str, Any]]:
+    """Every Learn page a general question can be explained from, with its name and synonyms: the Learn index's published pages that are not a
+    sector's, an industry's or an index's (a page added to the index later, the Knowledge Centre's included, is in this list with no code)."""
+    if "rows" not in _PAGES:
+        from ..learn import tree
+        _PAGES["rows"] = [d for d in tree.phase1() if not d.get("canonical") and str(d.get("level") or "") not in _TREE_LEVELS]
+    return _PAGES["rows"]
+
+
+def _forms_of(doc: Dict[str, Any]) -> List[str]:
+    name = " ".join(str(doc.get("name") or "").split())
+    out = [name, name.split(":")[0].strip()] + [" ".join(str(s or "").split()) for s in doc.get("synonyms") or []]
+    return [f for f in dict.fromkeys(out) if len(f) >= 2]
+
+
+def _form_rx(form: str) -> Tuple["re.Pattern[str]", bool]:
+    short = " " not in form and len(form) <= 5
+    rx = re.escape(form).replace(r"\ ", r"[\s-]+").replace(r"\-", r"[\s-]?")
+    return re.compile(r"(?<![\w-])" + rx + r"s?(?![\w-])", re.I), short      # a short one is checked for capitals where it is matched
+
+
+_QUALIFIERS = {"us", "american", "japanese", "chinese", "european", "uk", "british", "global", "world", "fed", "ecb", "foreign", "korean",
+               "german", "other", "non"}
+
+
+def _bare(text: str) -> str:
+    t = re.sub(r"^(?:an?|the)\s+", "", " ".join((text or "").lower().split()).strip(" '\"?.!"))
+    return re.sub(r"(?<=[a-z])s$", "", t)
+
+
+def _form_hits(form: Tuple[str, "re.Pattern[str]", bool], subjects: Sequence[str]) -> bool:
+    """A page's name or synonym is named by the question's subject: a form of two or more words inside a subject; a one-word form only as the
+    whole subject ("What is inflation?"), or written in capitals inside a short one ("What is NAV", "growth and IDCW options")."""
+    text, rx, short = form
+    for subj in subjects:
+        m = rx.search(subj)
+        if not m:
+            continue
+        words = subj[:m.start()].split()
+        near = [(i, w.strip(",'\"").lower(), w) for i, w in enumerate(words) if i >= len(words) - 2]
+        if any((i > 0 and w[:1].isupper() and lw not in text.lower()) or lw in _QUALIFIERS for i, lw, w in near):
+            continue                      # "Japanese government bond yields", "a Fed rate cut": another country's or body's, not the page's
+        if " " in text.strip() and not short:
+            return True
+        if _bare(subj) == _bare(text):
+            return True
+        if m.group(0).rstrip("s").isupper() and len(m.group(0)) >= 2 and len(subj.split()) <= 4:
+            return True
+    return False
+
+
+def _compiled(rows: Sequence[Dict[str, Any]]) -> List[Tuple[Dict[str, Any], List[Tuple[str, "re.Pattern[str]", bool]]]]:
+    """Each page with its forms compiled, less any form listed on SHARED or more pages (it names none of them)."""
+    forms = [(d, _forms_of(d)) for d in rows]
+    shared = Counter(f.lower() for _, fs in forms for f in set(x.lower() for x in fs))
+    return [(d, [(f, *_form_rx(f)) for f in fs if shared[f.lower()] < SHARED]) for d, fs in forms]
+
+
+def pick_page(question: str, pages: Optional[Sequence[Dict[str, Any]]] = None, kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The one Learn page whose whole name or a listed synonym the question's subject names, or None (none, or two pages tied). Scored by the
+    longest form matched (its words, then its letters), then how many forms matched. Pure over the pages: tested."""
+    if pages is None:
+        rows = learn_pages()
+        if _PAGES.get("compiled_for") is not rows:      # compiled once for the index's list (a new list, a new table)
+            _PAGES["compiled"], _PAGES["compiled_for"] = _compiled(rows), rows
+        table = _PAGES["compiled"]
+    else:
+        table = _compiled(list(pages))
+    q = _plain(question)
+    k = kind or kind_of(q)
+    if not q or not table or not k:
+        return None
+    subjects = subjects_of(q, k)
+    low = " ".join(subjects).lower()
+    scored: List[Tuple[Tuple[int, int, int], Dict[str, Any]]] = []
+    for d, forms in table:
+        best: Tuple[int, int] = (0, 0)
+        hits = 0
+        for f in forms:
+            if f[0].split()[0].lower().rstrip("s")[:4] not in low or not _form_hits(f, subjects):
+                continue
+            hits += 1
+            best = max(best, (len(f[0].split()), len(f[0])))
+        if hits:
+            scored.append(((best[0], best[1], hits), d))
+    if not scored:
+        return None
+    scored.sort(key=lambda x: x[0], reverse=True)
+    if len(scored) > 1 and scored[0][0][:2] == scored[1][0][:2]:
+        return None                       # two pages name the same topic as well as each other: no page, the reply stays as it was
+    return scored[0][1]
+
+
+def side_meanings(names: Optional[Tuple[str, str]]) -> Optional[Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]]:
+    """Each side's Glossary entry: the side as written, then with the other side's last word ("direct" and "regular plans": "direct plans"),
+    then less its last word ("WPI inflation": "WPI"). Pure over the Glossary: tested."""
+    if not names:
+        return None
+    a, b = names
+
+    def one(x: str, other: str) -> Optional[Dict[str, Any]]:
+        cands = [x]
+        if len(x.split()) == 1 and len(other.split()) > 1:
+            cands.append(f"{x} {other.split()[-1]}")
+        if len(x.split()) > 1:
+            cands.append(" ".join(x.split()[:-1]))
+        for c in cands:
+            t = meaning_of(c)
+            if t:
+                return t
+        return None
+    return one(a, b), one(b, a)
+
+
+# ------------------------------------------------------------------------------------------------ composing
+def _clip(text: str, words: int) -> str:
+    t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text or "")).split())
+    w = t.split()
+    if len(w) <= words:
+        return t
+    cut = " ".join(w[:words])
+    end = max(cut.rfind(". "), cut.rfind("; "))
+    return cut[:end + 1] if end > len(cut) // 2 else cut + "…"
+
+
+def _short(t: Dict[str, Any]) -> str:
+    """A Glossary term as a reader says it: its bracketed short form when it has one ("REIT"), else the name."""
+    m = re.search(r"\(([^)]{2,12})\)\s*$", str(t.get("term") or ""))
+    return m.group(1) if m and " " not in m.group(1).strip() else str(t.get("term") or "")
+
+
+def _cite(p: Dict[str, Any]) -> str:
+    cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading")) if x)
+    link = str(p.get("link") or "")
+    return f"({cite}" + (f", {SITE}{link}" if link.startswith("/") else "") + ")"
+
+
+_FIGURE = re.compile(r"\d+(?:\.\d+)?\s*%|[₹$€£¥]\s?\d|\bUS\$|\b(?:rs\.?|inr)\s?\d|\b\d{1,3}(?:,\d{2,3})+\b|\b\d+(?:\.\d+)?\s*(?:lakh|crore|cr|billion|"
+                     r"trillion|bn|basis points|bps)\b|\b(?:19|20)\d\d\b", re.I)
+
+
+def _first_sentence(text: str) -> str:
+    t = " ".join(html.unescape(text or "").split())
+    m = re.search(r"(?<=[.!?])\s+(?=[A-Z])", t)
+    return t[:m.start()] if m else t
+
+
+def _usable(pieces: Any) -> List[Dict[str, Any]]:
+    out = []
+    for p in pieces if isinstance(pieces, list) else []:
+        if not isinstance(p, dict) or not str(p.get("text") or "").strip():
+            continue
+        if re.search(r"#src\b", str(p.get("link") or "")) or str(p.get("section") or "").lower().startswith("sources"):
+            continue                      # the page's list of sources explains nothing
+        if _FIGURE.search(_first_sentence(str(p["text"]))):
+            continue                      # a general question asks no figure: a part that opens with this period's figure is the page's data
+        out.append(p)
+    return out
+
+
+def on_topic(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The pieces the on-topic guard (ask/ontopic.py, the one the data rung uses) finds about the question, each judged as the reply shows it
+    (its text and cite, never its heading: a heading that repeats the question would let a part through that does not answer it); a guard
+    that cannot run keeps none."""
+    try:
+        from .ontopic import ON_TOPIC, on_topic as score
+    except Exception:  # noqa: BLE001
+        return []
+    return [p for p in pieces if score(question, f"- {_clip(str(p.get('text') or ''), LEAD_WORDS)} {_cite(p)}") >= ON_TOPIC]   # as it is shown
+
+
+_NAMED = re.compile(r"\b((?:[A-Z][\w&.]*\s+){1,5}(?:REIT|InvIT|Fund|Trust|Ltd|Limited|Bank|ETF|[A-Z][\w&.]*))'s\b")
+
+
+def unheld_name(question: str) -> Optional[str]:
+    """A name the question asks figures of ("Embassy Office Parks REIT's payouts") that is no Glossary term: with no listed company named, FinLit
+    does not hold its figures, and the first line says so. Pure: tested."""
+    m = _NAMED.search(question or "")
+    if not m:
+        return None
+    name = m.group(1).strip()
+    first = name.split()[0].lower()
+    if first in {"what", "how", "why", "is", "are", "the", "india", "india's", "sebi", "rbi"} or meaning_of(name):
+        return None
+    return name
+
+
+def compose(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Sequence[Dict[str, Any]],
+            terms: Sequence[Dict[str, Any]], sides: Optional[Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]] = None,
+            side_names: Optional[Tuple[str, str]] = None) -> Optional[Dict[str, Any]]:
+    """The reply's lines in the order the question asks for, or None when nothing on its topic is held. Pure: tested."""
+    lines: List[str] = []
+    pieces = list(pieces)[:PIECES]
+    used_terms: List[str] = []
+    name = unheld_name(question)
+    if name:
+        lines.append(NOT_HELD_NAME.format(name=name))
+    if kind in ("diff", "choice"):
+        a, b = sides or (None, None)
+        na, nb = side_names or ("", "")
+        if kind == "choice":
+            lines.append(NO_ADVICE)
+        if a and b and a.get("term") != b.get("term"):
+            lines.append(f"{_short(a)}: {_clip(str(a['meaning']), MEANING_WORDS)} {_short(b)}: {_clip(str(b['meaning']), MEANING_WORDS)} "
+                         f"(FinLit Glossary: {a['term']}; FinLit Glossary: {b['term']}, {SITE}/glossary)")
+            lines += ["", f"| | {a['term']} | {b['term']} |", "|---|---|---|",
+                      f"| What it is | {_clip(str(a['meaning']), MEANING_WORDS)} | {_clip(str(b['meaning']), MEANING_WORDS)} |",
+                      f"(FinLit Glossary: {a['term']}, {SITE}/glossary#{a.get('id')}; FinLit Glossary: {b['term']}, {SITE}/glossary#{b.get('id')})"]
+            used_terms += [a["term"], b["term"]]
+        elif (a or b) and pieces:
+            held, miss = (a, nb) if a else (b, na)
+            lines.append(NOT_HELD_SIDE.format(miss=miss, held=held["term"]))
+            lines.append(_meaning_line(held))
+            used_terms.append(held["term"])
+        elif not pieces:
+            return None                   # one side or neither held, and nothing from the page: both sides or neither
+        if pieces:
+            lines += [""] + [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[:2]]
+    elif kind == "what":
+        main = next(iter(terms), None)
+        if main is None and not pieces:
+            return None
+        if main is not None:
+            lines.append(_meaning_line(main, bullet=False))
+            used_terms.append(main["term"])
+        if pieces:
+            lines.append(("" if main is None else "- ") + f"{_clip(str(pieces[0]['text']), LEAD_WORDS)} {_cite(pieces[0])}")
+            lines += [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
+    else:                                  # how / why / risks: the page's answering part first, the meanings as support
+        if not pieces:
+            return None
+        lines.append(f"{_clip(str(pieces[0]['text']), LEAD_WORDS)} {_cite(pieces[0])}")
+        lines += [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
+    support = [t for t in terms if t.get("term") not in used_terms][:TERMS]
+    if support:
+        lines += ["", "What the terms mean"] + [_meaning_line(t) for t in support]
+    if page:
+        lines += ["", READ_MORE.format(doc=page.get("name"), site=SITE, slug=page.get("slug"))]
+    pages = ([{"to": page["slug"], "label": f"Learn: {str(page.get('name'))[:48]}"}] if page else []) + \
+        [{"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"} for t in terms if t.get("term") in used_terms
+         or t in support]
+    return {"text": "\n".join(lines).strip(), "pages": pages}
+
+
+def shaped(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Sequence[Dict[str, Any]], terms: Sequence[Dict[str, Any]],
+           out: Dict[str, Any], sides: Optional[Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]] = None) -> Dict[str, Any]:
+    """An explanation in the house's explained shape (ask/explain.py: the answer, What it means, Context, what to ask next), as every other
+    no-model answer is shown with ASK_EXPLAIN on. The page's parts are Learn lines; "what" has the meaning first; a difference or a choice leads
+    with both meanings in one sourced line and keeps its table under it (the choice's no-advice line above all). The page is in the reply's
+    links, so no "Read more" line is added. A shape that cannot be made keeps the lines as composed."""
+    a, b = sides or (None, None)
+    both = kind in ("diff", "choice") and a is not None and b is not None and a.get("term") != b.get("term")
+    if kind == "what" or (kind in ("diff", "choice") and not both):
+        return out                        # the meaning leads a "what": the house shape would put the page's part first
+    try:
+        from . import explain
+        if both:
+            head = [f"- {_short(a)}: {_clip(str(a['meaning']), MEANING_WORDS)} {_short(b)}: {_clip(str(b['meaning']), MEANING_WORDS)} "
+                    f"(FinLit Glossary: {a['term']}; FinLit Glossary: {b['term']}, {SITE}/glossary#{a.get('id')})"]
+        elif kind == "what" and terms:
+            head = [_meaning_line(terms[0])]
+        else:
+            head = []
+        lines = head + [f"- {_clip(str(p['text']), LEAD_WORDS if i == 0 and not head else MORE_WORDS)} {_cite(p)}" for i, p in enumerate(list(pieces)[:2])]
+        got = explain.compose(question, lines) if lines else None
+    except Exception:  # noqa: BLE001
+        got = None
+    if not got:
+        return out
+    body = list(got["lines"])
+    if both:
+        table = [x for x in out["text"].split("\n") if x.startswith("|")]
+        body = body[:1] + [""] + table + body[1:]
+    first = out["text"].split("\n")[0]
+    pre = [first] if first.startswith("FinLit does not hold figures for") else []
+    pre += [NO_ADVICE] if kind == "choice" else []
+    return {**out, "text": "\n".join(pre + ([""] if pre else []) + body).strip(), "parts": got.get("parts"), "followups": got.get("followups")}
+
+
+def _lead_from(text: str, page: Dict[str, Any]) -> bool:
+    """Whether a reply's first cited line is already from this page (then it already reads the right page: it is kept)."""
+    first = next((x for x in (text or "").split("\n") if "(FinLit " in x or "[FinLit " in x), "")
+    name = str(page.get("name") or "")
+    return bool(name) and name.split(":")[0].lower() in first.lower()
+
+
+def replaceable(res: Dict[str, Any], page: Optional[Dict[str, Any]]) -> bool:
+    """Whether a reply from the rungs leaves the question unanswered, so an explanation may take its place: the honest "FinLit has" reply, or a
+    data reply made only of the open search's Learn lines whose first line is from another page than the one the question names. A card, a
+    kept answer, a company's or an industry's figures, a written FAQ answer from the page itself are kept. Pure: tested."""
+    rung = res.get("rung")
+    if rung == "have":
+        return True
+    if rung != "data" or page is None:
+        return False
+    calls = list(res.get("calls") or [])
+    learn_only = bool(calls) and all(isinstance(c, (list, tuple)) and c and c[0] == "search_documents" and not (c[1] or {}).get("industry_doc")
+                                     for c in calls)
+    return learn_only and not _lead_from(str(res.get("text") or ""), page)
+
+
+async def instead(gw: Any, question: str, res: Dict[str, Any], until: Optional[float] = None) -> Dict[str, Any]:
+    """The rungs' reply, or the explanation in its place when that reply leaves a general question unanswered. Never raises."""
+    try:
+        kind = kind_of(question)
+        if kind is None or res.get("rung") not in ("have", "data"):
+            return res
+        page = pick_page(question, kind=kind)
+        if not replaceable(res, page):
+            return res
+        gen = await answer(gw, question, (), until)
+        if gen is None:
+            return res
+        return {"rung": "data", "text": gen["text"], "calls": gen["calls"], "tools": [n for n, _ in gen["calls"]], "pages": gen["pages"],
+                "general": gen["kind"], **({"parts": gen["parts"], "followups": gen["followups"]} if gen.get("parts") else {})}
+    except Exception:  # noqa: BLE001
+        log.warning("ask general: the reply was kept as the rungs gave it", exc_info=True)
+        return res
+
+
+# ------------------------------------------------------------------------------------------------ the one call
+async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    """The explanation of a general question from its Learn page and the Glossary, or None (not a general question, a company named, no page and
+    no Glossary side: the reply stays as it was). Never raises."""
+    try:
+        if who:
+            return None
+        kind = kind_of(question)
+        if kind is None:
+            return None
+        page = pick_page(question, kind=kind)
+        subj = " ; ".join(subjects_of(question, kind))
+        terms = terms_in(subj)            # the meanings of what the question is about, never of a word elsewhere in it
+        names = sides_of(question) if kind in ("diff", "choice") else None
+        sides = side_meanings(names)
+        if page is None and not (sides and all(sides)):
+            pair = terms_in(question, strict=True)
+            if kind in ("diff", "choice") and len(pair) >= 2:
+                terms, kind, sides, names = pair, "choice" if kind == "choice" else "diff", (pair[0], pair[1]), (pair[0]["term"], pair[1]["term"])
+            else:
+                return None               # no page names the topic (and no two Glossary terms): today's reply stays; a wrong page is worse than a gap
+        pieces: List[Dict[str, Any]] = []
+        if page is not None and gw is not None and hasattr(gw, "json"):
+            left = max(0.5, (until - time.monotonic()) if until else 3.0)
+            got = await asyncio.wait_for(gw.json("/api/learn/pieces", {"q": question[:200], "id": page["slug"], "limit": PIECES + 1}), timeout=left)
+            pieces = on_topic(question, _usable((got or {}).get("pieces")))
+            if not pieces and kind not in ("diff", "choice"):
+                return None               # the page holds no part on this question: today's reply stays
+        out = compose(question, kind, page, pieces, terms, sides, names)
+        if out is None:
+            return None
+        out = shaped(question, kind, page, pieces, terms, out, sides)
+        return {**out, "kind": kind, "page": (page or {}).get("doc_id"),
+                "calls": [("search_documents", {"query": question[:200], "page": (page or {}).get("slug")})] if pieces else []}
+    except Exception:  # noqa: BLE001  (never the reason a reply fails: the ladder goes on as before)
+        log.warning("ask general: the explanation could not be made", exc_info=True)
+        return None
