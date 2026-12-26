@@ -82,3 +82,9 @@ async def test_with_no_pe_years_held_as_on_live_data_the_pe_now_and_the_peers_st
     assert lines[1].startswith("- P/E now: 70.00× (TTM)")
     assert lines[2].startswith("- P/E by financial year: FinLit's company report holds none for this company, so no average is worked out")
     assert "| Berger Paints India Ltd (BERGEPAINT) | 55.20× | TTM |" in lines
+
+
+def test_a_question_that_asks_other_parts_too_is_not_this_card():
+    from finlit.ask import nearest
+    assert V.asks_value(nearest.advice_facts_question("INFY")) is None     # #2615's facts question: results, valuation, risks, what to watch
+    assert V.asks_value("Asian Paints' latest results and its valuation against its peers") is None

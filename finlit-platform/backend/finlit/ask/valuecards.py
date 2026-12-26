@@ -38,6 +38,8 @@ VALUE_WORD = re.compile(r"\b(?:expensive|pricey|valuation|valuations|valued)\b")
 HISTORY_WORD = re.compile(r"\b(?:its own |own )?(?:history|past|historical)\b|\b(?:its )?(?:own )?(?:long[- ]term |\d{1,2}[- ]year )?average\b")
 PEERS_WORD = re.compile(r"\b(?:peers?|competitors?|rivals?)\b")
 ADVICE_V = re.compile(r"\b(?:should|buy|sell|worth|which|most|least|target|will|forecast\w*)\b")
+# a question that also asks other parts (results, risks, what to watch, news: #2615's facts question) is not this card's: never one part of four
+ALSO_ASKS = re.compile(r"\b(?:results?|risks?|watch|news|dividends?|outlook|business|quarter\w*)\b")
 POINTS = re.compile(r"\bits?\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")   # these asks are a company's: "does it have" is the page's
 NUMBERS = {"five": 5, "ten": 10, "fifteen": 15}
 MOST_PEERS = 5
@@ -55,6 +57,7 @@ def asks_value(question: str) -> Optional[str]:
     if not q or len(q) > 200 or NOT.search(q):
         return None
     if (VALUE_WORD.search(q) and (PEERS_WORD.search(q) or HISTORY_WORD.search(q)) and not ADVICE_V.search(q) and not PE_HIST.search(q)
+            and not ALSO_ASKS.search(q)
             and not (HISTORY_WORD.search(q) and not PEERS_WORD.search(q) and re.search(r"\bp ?e\b", q))):
         return "valuation" if not wrong_subject(q) else None
     if PE_HIST.search(q):
