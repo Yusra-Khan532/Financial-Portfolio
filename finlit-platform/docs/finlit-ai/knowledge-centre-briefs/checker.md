@@ -25,6 +25,8 @@ You get only the finished document (JSON). Your job is to find every error.
     Who did what? A firm's act is not its director's act: a director held liable for what the firm did is said to be held liable, not to
     have done it (KC-2's K074).
     Check the writer's orders table line by line against the orders, and that every running matter has its pending/as-of line.
+    A figure in an order's table may be the firm's own, and the order may reject it: read the findings before using the table (KC-2's K073).
+    A rule that names only a circular rescinded by a master circular's appendix needs "now Master Circular ..., para ..." (KC-1).
 4b. Synonyms: are there 4 to 8, in words a member would type (English and Hinglish), each about this page and none naming another page's
    topic? List any that fail. And does any section lead or FAQ answer open its first sentence with a figure, or lack the topic's own words?
    Quote each one.
