@@ -64,3 +64,57 @@ async def test_each_share_gets_its_own_price_match_and_isin(store, caplog):  # n
         found = {i: x["symbol"] for i, x in (await isin.resolve(conn, [SHARE, SECOND])).items()}
         assert found == {SHARE: "GATECH", SECOND: "GATECHDVR"}                                                          # a holdings file
     assert await dhan.security_map(store, ["GATECH", "GATECHDVR"]) == {"GATECH": ("NSE_EQ", "17888"), "GATECHDVR": ("NSE_EQ", "17")}   # the live price
+
+
+# ---------------------------------------------------------------- migration 347: the copy before the correction
+MIGRATION = __import__("pathlib").Path(dhan.__file__).parent / "migrations" / "347_second_share_copy.sql"
+SRC = "SELECT to_jsonb(x)::text AS j FROM {t} x WHERE x.symbol = 'GATECHDVR' ORDER BY 1"
+
+
+async def _stored(conn):
+    return {t: [r["j"] for r in await conn.fetch(SRC.format(t=t))] for t in ("daily_candles", "price_daily", "companies")}
+
+
+@pytest.mark.integration
+async def test_the_copy_is_exact_made_once_and_can_be_put_back(store):  # noqa: F811
+    text = MIGRATION.read_text()
+    async with store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM second_share_copy_936") == 0          # a database without the share: nothing to copy
+        for sym in ("GATECH", "GATECHDVR"):
+            await conn.execute("INSERT INTO companies (symbol, name, nse_code) VALUES ($1, 'GACM Technologies Ltd', 'GATECH')", sym)
+            for t in ("daily_candles", "price_daily"):
+                more = (", exch", ", 'NSE'") if t == "daily_candles" else ("", "")
+                await conn.execute(f"INSERT INTO {t} (symbol, day, open, high, low, close, volume{more[0]}) "
+                                   f"SELECT $1, current_date - g, 0.1 * g, NULL, 0.44, 0.44 + 0.01 * g, 1000 + g{more[1]} FROM generate_series(1, 30) g", sym)
+        await conn.execute("UPDATE price_daily SET close = 9 WHERE symbol = 'GATECH' AND day = current_date - 1")
+        before = await _stored(conn)
+        async with conn.transaction():
+            await conn.execute(text)
+        assert await _stored(conn) == before                                                    # the source is only read
+        import json
+        check = json.loads(await conn.fetchval("SELECT was FROM second_share_copy_936 WHERE src = 'check'"))
+        assert (check["daily_candles"]["rows"], check["daily_candles"]["sameCloseAsGATECH"]) == (30, 30)
+        assert (check["price_daily"]["rows"], check["price_daily"]["sameCloseAsGATECH"], check["companies"]["rows"]) == (30, 29, 1)
+        # the correction, then the file once more: the first copy stands
+        await conn.execute("UPDATE daily_candles SET close = 0.39 WHERE symbol = 'GATECHDVR'")
+        await conn.execute("DELETE FROM price_daily WHERE symbol = 'GATECHDVR' AND day < current_date - 10")
+        await conn.execute("UPDATE companies SET nse_code = 'GATECHDVR' WHERE symbol = 'GATECHDVR'")
+        await conn.execute(text)
+        assert await conn.fetchval("SELECT count(*) FROM second_share_copy_936") == 62
+        # the way back, word for word from the file
+        back = "\n".join(line[5:] for line in text.splitlines() if line.startswith("--   "))
+        assert back.startswith("BEGIN;") and back.rstrip().endswith("COMMIT;")
+        await conn.execute(back)
+        assert await _stored(conn) == before
+
+
+@pytest.mark.integration
+async def test_a_copy_that_differs_stops_the_release_and_keeps_nothing(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO daily_candles (symbol, day, close, exch) SELECT 'GATECHDVR', current_date - g, 0.44, 'NSE' FROM generate_series(1, 5) g")
+        await conn.execute("CREATE FUNCTION spoil() RETURNS trigger LANGUAGE plpgsql AS $f$ BEGIN NEW.was := NEW.was || '{\"close\": 1}'; RETURN NEW; END $f$")
+        await conn.execute("CREATE TRIGGER spoil BEFORE INSERT ON second_share_copy_936 FOR EACH ROW EXECUTE FUNCTION spoil()")
+        with pytest.raises(Exception, match="not the same as its source"):
+            async with conn.transaction():
+                await conn.execute(MIGRATION.read_text())
+        assert await conn.fetchval("SELECT count(*) FROM second_share_copy_936") == 0
