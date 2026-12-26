@@ -22,6 +22,13 @@ it("a house with no page is not linked", async () => {
   await new Promise((r) => setTimeout(r, 50));
   expect(screen.getByTestId("p").textContent).toBe("Up");
 });
+it("while the list loads, the link's own words keep its room, unseen and unread, then the link alone is there (task #666)", async () => {
+  show("Alpha Mutual Fund");
+  const p = screen.getByTestId("p"), wait = p.querySelector(".room-kept")!;
+  expect([p.textContent, wait.getAttribute("aria-hidden"), p.querySelector("a")]).toEqual(["Up · Alpha Mutual Fund: all funds", "true", null]);
+  await screen.findByRole("link", { name: "Alpha Mutual Fund: all funds" });
+  expect([p.textContent, p.querySelector(".room-kept")]).toEqual(["Up · Alpha Mutual Fund: all funds", null]);
+});
 it("an IPO report opened from a year's list goes back to it, and only to addresses of the IPO pages", () => {
   expect(backTo({ from: "/ipo/year/2025" })).toEqual({ to: "/ipo/year/2025", label: "IPO list 2025" });
   expect(backTo({ from: "/ipo?tab=listed" }).to).toBe("/ipo?tab=listed");
