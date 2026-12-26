@@ -30,7 +30,7 @@ from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
-from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
+from .finedge import ESSENTIAL_KEYS, KEEP_PARTS, PREWARM, FinEdgeClient, FinEdgeError, PartKeeper, _has_rows, bundle_requests
 from .normalize import market
 from .normalize.common import bad_dates
 from .store import BY_HAND_COMMAND_TIMEOUT_S, REFUSED_HOLD_S, Store, code_version, refused_key
@@ -262,12 +262,36 @@ async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
         log.exception("exchange candles skipped for %s", symbol)
 
 
+# 26 Dec 2026 (task #938): where one company's build spends its time, kept in its ingest_runs row (errors.timing): fetchMs (the provider parts),
+# buildMs (the checks and the report), saveMs (the store), keptParts and fetchedParts (what a cut build kept and what this try asked for), and
+# throttles (the shared client's 429/503 count during the build; with --parallel it includes the other company's). ingest-all sets the dict per
+# company, so a run cut at the cap still writes what it measured up to then.
+from contextvars import ContextVar  # noqa: E402
+PHASES: ContextVar[Optional[Dict[str, Any]]] = ContextVar("ingest_phases", default=None)
+
+
+def _phase(name: str, since: float) -> None:
+    ph = PHASES.get()
+    if ph is not None:
+        ph[name] = int((time.perf_counter() - since) * 1000)
+
+
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
     with bad_dates() as seen:   # 23 Dec 2026 (for #899): the provider's dates read as missing are named in the run (errors.badDates)
         result = await _ingest_one(client, store, symbol, statement, slim, low, seen)
     return result
+
+
+def _timing() -> Dict[str, Any]:
+    """The build's phases and parts for its run row (errors.timing), when ingest-all measured them; {} otherwise. Never raises."""
+    ph = PHASES.get()
+    keeper = KEEP_PARTS.get()
+    out = dict(ph or {})
+    if keeper is not None:
+        out.update(keptParts=keeper.reused, fetchedParts=keeper.fetched)
+    return {"timing": out} if out else {}
 
 
 BAD_DATES_REASON = ("dates the provider sent that are no usable date (a placeholder such as 0001-01-01 or 9999-12-31, or no calendar date); "
@@ -280,21 +304,28 @@ def _bad_dates_error(seen: List[str]) -> Dict[str, Any]:
 
 async def _ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str, slim: bool, low: bool, seen: List[str]) -> dict:
     started, calls_before = time.perf_counter(), client.calls
+    throttled_before = getattr(client, "throttled", 0) or 0
     symbol = symbol.strip().upper()
     company = await store.company(symbol)
     try:
+        t = time.perf_counter()
         bundle = await client.fetch_bundle(symbol, statement, low=low)
+        _phase("fetchMs", t)
+        t = time.perf_counter()
         if not slim:   # task #325 (file 26, 5.5): the exchange's own daily candles (NSE first) in place of the provider's series, when they are stored: see candles.py
             await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company, slim=slim)
+        _phase("buildMs", t)
         checks = sections["summary"]["dataQuality"]["checks"]
         row = snapshot.score_row(sections)
+        t = time.perf_counter()
         if slim:
             await store.save_score_only(symbol, statement, row)
         else:
             # Saved once, under the basis that was asked for (a company with only standalone accounts is not stored twice).
             await store.save_snapshot(symbol, statement, sections, row, sections["price"]["daily"])
         await seofacts.keep(store, symbol, statement, sections)   # task #663: the company page's own figures, kept after its report is pruned (never raises)
+        _phase("saveMs", t)
         try:
             cov = sections["summary"]["dataQuality"]["coverage"]
             if not slim:
@@ -313,7 +344,9 @@ async def _ingest_one(client: FinEdgeClient, store: Store, symbol: str, statemen
     except Exception as exc:  # one bad stock must never stop a batch
         log.exception("ingest %s failed", symbol)
         status, errors = "failed", {"error": failure_text(exc)}
-    errors = {**errors, **_bad_dates_error(seen)}
+    if PHASES.get() is not None:
+        PHASES.get()["throttles"] = (getattr(client, "throttled", 0) or 0) - throttled_before
+    errors = {**errors, **_bad_dates_error(seen), **_timing()}
     if seen:
         log.warning("ingest %s %s: dates read as missing (no usable date): %s", symbol, statement, ", ".join(sorted(set(seen))[:10]))
     await _after_load(store, symbol, statement)
@@ -448,6 +481,19 @@ async def _step_aside(store: Store, patience: float = 240.0) -> None:
             STEPPED_ASIDE["times"] += 1
 
 
+async def _results_at(store: Store, symbols: Collection[str]) -> Optional[Dict[str, float]]:
+    """When FinLit learned of each company's latest results filing (feed_items, kind 'result', created_at, epoch seconds), for the companies
+    whose kept parts may be read; None when it cannot be read, and then no kept part is read (the build asks live, as before task #938)."""
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT symbol, max(created_at) AS at FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
+                                    "GROUP BY symbol", [str(x).upper() for x in symbols])
+        return {r["symbol"]: r["at"].timestamp() for r in rows if r["at"] is not None}
+    except Exception:
+        log.warning("results filings not read; kept parts are not used this run")
+        return None
+
+
 async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple[str, str]], parallel: int = 2, yield_to_readers: bool = False,
                       slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None,
                       long_for: Optional[Collection[str]] = None, long_timeout_s: Optional[float] = None) -> List[dict]:
@@ -455,6 +501,8 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
     sem = asyncio.Semaphore(parallel)
+    # task #938: a company cut last time reads what that run kept, unless a results filing came in since (its statements may have changed)
+    results_at = await _results_at(store, long_for) if long_for else {}
 
     async def run(symbol, statement):
         async with sem:
@@ -467,22 +515,38 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
     async def _one(symbol, statement):
         if company_timeout_s is None:
             return await ingest_one(client, store, symbol, statement, slim=slim)
-        cap = long_timeout_s if long_for and long_timeout_s and symbol in long_for else company_timeout_s   # last run cut at the cap: the long one
+        cut_last = bool(long_for and symbol in long_for)
+        cap = long_timeout_s if cut_last and long_timeout_s else company_timeout_s   # last run cut at the cap: the long one
         calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
+        throttled_before = getattr(client, "throttled", 0) or 0
+        # task #938: what this build fetches is kept, and a company whose last run was cut takes what that run kept (finedge.PartKeeper)
+        keeper = PartKeeper(getattr(store, "redis", None), symbol, read=cut_last and results_at is not None,
+                            results_at=(results_at or {}).get(symbol))
+        phases: Dict[str, Any] = {}
+        tokens = (KEEP_PARTS.set(keeper), PHASES.set(phases))
         try:
-            return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
+            result = await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
+            if isinstance(result, dict) and result.get("status") in ("ok", "warnings", "rejected"):
+                await keeper.clear()          # finished: the next build asks live
+            return result
         except asyncio.TimeoutError:
             # 23 Dec 2026 (for #899): ingest_one was cancelled before it wrote its ingest_runs row, so a run cut at the cap left no row at all
             # and the company looked untried since its last one (VINATIORGA's 19 Dec build took 130.6 s against this 150 s cap). The cap writes it.
             reason = f"timed out after {cap:g} s"
-            log.warning("%s: no answer within %g s, tried again next run", symbol, cap)
-            errors = {"error": reason}
+            log.warning("%s: no answer within %g s, tried again next run (%d parts kept for it)", symbol, cap, keeper.fetched)
+            phases.update(throttles=(getattr(client, "throttled", 0) or 0) - throttled_before)
+            timing = {**{k: v for k, v in phases.items() if v}, **({"keptParts": keeper.reused, "fetchedParts": keeper.fetched}
+                                                                      if keeper.reused or keeper.fetched else {})}
+            errors = {"error": reason, **({"timing": timing} if timing else {})}
             try:
                 await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
                                     errors)
             except Exception:   # the run's row is a record; never a reason to stop the batch
                 log.exception("ingest %s: the timed-out run's row was not written", symbol)
             return {"symbol": symbol, "status": "failed", "error": reason, "errors": errors}
+        finally:
+            KEEP_PARTS.reset(tokens[0])
+            PHASES.reset(tokens[1])
 
     return await asyncio.gather(*(run(s, st) for s, st in items))
 
