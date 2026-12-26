@@ -47,6 +47,36 @@ B7_MONEY_20 = ["Freshfield Power profit today, as filed?", "How has Freshfield P
                "How has Freshfield Power performed lately?", "What was Freshfield Power's net income in the latest results?"]
 
 
+# The coordinator (26 Dec 2026, on b7cc2904): 11 of 22 fresh people / news / filing questions were owned by mistake because a question the
+# patterns did not know was owned. Turned round: owned only on a positive sign (own_sign). Their 11, then 11 more of the kind, none owned.
+COORD_FRESH_LET_GO = ["Has Freshfield Power's rating been downgraded?", "Which agency rates Freshfield Power?", "Who is Freshfield Power's new CFO?",
+                      "Did Freshfield Power's CEO quit?", "Has SEBI penalised Freshfield Power?", "When are Freshfield Power's results?",
+                      "Who bought Freshfield Power shares recently, insiders?", "What did Freshfield Power file today?",
+                      "Who are Freshfield Power's biggest shareholders?", "Freshfield Power ka malik kaun hai", "Freshfield Power ke baare mein koi khabar?",
+                      "Is Freshfield Power's chairman stepping down?", "Who audits Freshfield Power?", "Did Freshfield Power get a GST notice?",
+                      "Is there a strike at Freshfield Power?", "Has Freshfield Power changed its name?", "Where is Freshfield Power headquartered?",
+                      "Is Freshfield Power in the F&O list?", "When did Freshfield Power last hold a board meeting?",
+                      "Freshfield Power ka CEO kaun hai", "Did any director buy Freshfield Power shares?", "What did Freshfield Power tell the exchange?"]
+
+
+@pytest.mark.parametrize("q", COORD_FRESH_LET_GO)
+def test_no_positive_sign_no_ownership_the_ladder_answers(three, q):
+    assert X.owns(q) is False, (q, X.own_sign(q), X.asked_no_line(q))
+
+
+@pytest.mark.parametrize("q,owned", [
+    ("What dividend did Freshfield Power pay?", False),          # the explainer's first line is not the last dividend with its date: let go
+    ("Has Freshfield Power declared a dividend?", False),
+    ("Freshfield Power dividend yield", True),                   # one figure: owned
+    ("Is Freshfield Power able to pay dividends from its cash?", True),
+    ("What does Freshfield Power do?", True), ("How is Freshfield Power doing?", True), ("Freshfield Power ke baare mein batao", True),
+    ("Freshfield Power kya karti hai", True), ("Give me an overview of Freshfield Power", True), ("Freshfield Power's gross NPA", True),
+    ("Is Freshfield Power's business under pressure?", True), ("How does Freshfield Power make money?", True),
+])
+def test_the_positive_signs(three, q, owned):
+    assert X.owns(q) is owned, (q, X.own_sign(q), X.asked_no_line(q))
+
+
 @pytest.mark.parametrize("q", COORD_MONEY + B7_MONEY_20)
 def test_a_money_question_stays_the_explainers_whatever_else_it_mentions(three, q):
     assert X.owns(q) is True and X.asked_no_line(q) is None, (q, X.asked_no_line(q))
@@ -58,7 +88,7 @@ def test_the_25_go_to_the_ladder_when_the_thing_asked_has_no_explainer_line(thre
 
 
 def test_the_lists_are_as_long_as_asked():
-    assert len(COORD_MONEY) >= 20 and len(B7_25) == 25 and len(B7_MONEY_20) == 20
+    assert len(COORD_MONEY) >= 20 and len(B7_25) == 25 and len(B7_MONEY_20) == 20 and len(COORD_FRESH_LET_GO) == 22
 
 
 @pytest.mark.parametrize("q,owned", [
