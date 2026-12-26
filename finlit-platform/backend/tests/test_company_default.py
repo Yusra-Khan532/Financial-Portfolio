@@ -497,3 +497,15 @@ def test_the_carried_suffix_match_stays_linear_on_a_long_run_of_spaces():
     assert time.monotonic() - t0 < 0.5
     assert X.own_part("Why is its margin so low? (about Freshfield Power Ltd)  ") == "Why is its margin so low?"
     assert X.own_part("Tell me about Freshfield Power (the generator).") == "Tell me about Freshfield Power (the generator)."
+
+
+def test_the_definition_and_cite_matches_stay_linear_on_long_runs_of_spaces():
+    import time
+    t0 = time.monotonic()
+    for q in ("What does " + " " * 20000 + "x", "What is " + "a " * 10000 + "?", "What does x" + "\t" * 20000 + "mean"):
+        X.concept_term(q)
+    X._fit("A meaning." + " " * 20000 + "(FinLit Glossary: X)")
+    X._fit("A meaning. (FinLit Glossary:" + " " * 20000)
+    assert time.monotonic() - t0 < 0.5
+    assert X.concept_term("What   does   operating leverage mean?  I saw it") == "operating leverage"
+    assert X._fit("A meaning. (FinLit Glossary: Net income, finlitventures.com/glossary#net-income)  ").endswith("(FinLit Glossary: Net income, finlitventures.com/glossary#net-income)")

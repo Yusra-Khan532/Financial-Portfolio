@@ -241,9 +241,10 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
 def _fit(line: str, most: int = 40) -> str:
     """A Glossary meaning kept to its sentences that fit in `most` words (a point over 45 words reads as a wall, D7), its cite kept; the first
     sentence always stays. Removes words only. Pure: tested."""
-    m = re.search(r"\s*\((?:FinLit Glossary:[^()]*)\)\s*$", line or "")
-    cite = m.group(0).strip() if m else ""
-    body = (line or "")[:m.start()] if m else (line or "")
+    line = (line or "").rstrip()                     # CodeQL: no \s* at either end of the cite match (quadratic on a run of spaces)
+    m = re.search(r"\((?:FinLit Glossary:[^()]*)\)$", line)
+    cite = m.group(0) if m else ""
+    body = line[:m.start()] if m else line
     out: List[str] = []
     for sent in re.split(r"(?<=[.!?])\s+", body.strip()):
         if out and len(" ".join(out + [sent]).split()) > most:
@@ -820,15 +821,17 @@ def own_part(question: str) -> str:
 
 # the coordinator's (a), 26 Dec 2026: a definition question that names a company only as where the member met the term ("What does operating
 # leverage mean? I saw it in X's report") is a concept question, for any term, in the glossary or not
-_DEFINE_FORM = re.compile(r"^\s*(?:what\s+(?:does|do)\s+(?P<a>.+?)\s+(?:mean|stand for)\b|what\s+is\s+meant\s+by\s+(?P<b>[^?.!,;]+)|"
-                          r"(?:define|meaning\s+of|explain\s+the\s+(?:term|concept|idea)(?:\s+of)?)\s+(?P<c>[^?.!,;]+)|"
-                          r"what\s+(?:is|are)\s+(?:an?\s+|the\s+)?(?P<d>[^?.!]+?)\s*\?)", re.I)
+# CodeQL care (26 Dec 2026): matched on the question with its whitespace collapsed to single spaces, so the pattern uses single literal spaces
+# and no part of it can match the same run of spaces as the next (no \s+ beside a lazy group: linear)
+_DEFINE_FORM = re.compile(r"^(?:what (?:does|do) (?P<a>[^?]+?) (?:mean|stand for)\b|what is meant by (?P<b>[^?.!,;]+)|"
+                          r"(?:define|meaning of|explain the (?:term|concept|idea)(?: of)?) (?P<c>[^?.!,;]+)|"
+                          r"what (?:is|are) (?:an? |the )?(?P<d>[^?.!]+?) ?\?)", re.I)
 
 
 def concept_term(question: str) -> Optional[str]:
     """The term of a definition-shaped first sentence ("What does X mean", "What is meant by X", "Define X", "What is X?"), else None. The
     caller decides whether the term itself names the company. Pure: tested."""
-    m = _DEFINE_FORM.match(question or "")
+    m = _DEFINE_FORM.match(" ".join((question or "").split()))
     if not m:
         return None
     return next((g for g in m.groups() if g), None)
