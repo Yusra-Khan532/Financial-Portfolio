@@ -49,7 +49,7 @@ Newer than the two sections below where they differ.
   reads all of them before the next batch.
 - **Outside writer:** it was given the answering fact in 0 of 12 questions, so WRITER builds a company fact block (PR 1) and a check that cuts any
   figure, date, rule or name not in the evidence (PR 2). `ai_outside` stays OFF until #2676, #2684 and PR 2 are live, with a cap of $2 a day.
-- **Knowledge Centre: 16 of 199 finished.** K089 to K091 need only #2695. With 199 loaded, 3 of 198 search checks fail: one document can take four
+- **Knowledge Centre: 15 of 199 finished.** K089 to K091 need only #2695; K093 needs only a "no link" field on one source. With 199 loaded, 3 of 198 search checks fail: one document can take four
   places by its title words. A cap of two places helps (13 short questions become 5) but isn't enough yet. Nothing merges before that is solved.
 - **Sunday 27 Dec, the owner's server commands, one at a time, each read before the next:** #923 results count; #938 command 1; FinEdge block 1; #938
   command 2; #887 bank layouts; #938 command 3; FinEdge blocks 2 to 4 (update 7300 on #899; the expected total stays 616,713).
