@@ -1270,7 +1270,7 @@ def ist_today():
 
 def _led_by(resp: Any, symbol: str, refusal_text: str, refusal_done: Dict[str, Any],
             settle: Optional[Callable[[bool], Awaitable[Dict[str, Any]]]] = None) -> Any:
-    """The facts answer to an advice question, with one not-advice line after its first figure (ask/nearest.with_not_advice), in its text and
+    """The facts answer to an advice question, with the one not-advice line first (ask/nearest.with_not_advice), in its text and
     in every "replace" event (a fallback or a figure check rewrites the whole bubble: B7's review, point 1). When the facts could not be read (a
     have reply: FinLit holds no figure on it, or an error) the fixed refusal is given instead, as before this change, with the refusal's own
     done.check. `settle(refused)` gives back a question the inner answer took and returns the quota for the meta event.
@@ -1455,12 +1455,13 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:
     """The explained shape's extras on a FinLit-data answer (ask/explain.py, ASK_EXPLAIN on): done.followups for the panel's chips (#2584) and
     done.parts for the panel and the graders, exactly as the card answers send them. Empty when the answer was not shaped. Pure: tested."""
-    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {})}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"parts": fb["parts"]} if fb.get("parts") else {}),
+            **({"level": fb["level"]} if fb.get("level") else {})}      # the company explainer's own level (a full answer, judged as one)
 
 
 def shaped_check(fb: Dict[str, Any]) -> Dict[str, Any]:
     """done.check's copy of the follow-ups, which the graders' explains check reads (the shape library's followups_of). Pure: tested."""
-    return {"followups": list(fb["followups"])} if fb.get("followups") else {}
+    return {**({"followups": list(fb["followups"])} if fb.get("followups") else {}), **({"level": fb["level"]} if fb.get("level") else {})}
 
 
 def answer_subject(kind: str, question: str, early: Optional[Dict[str, Any]], symbol: Optional[str], wn: Optional[Dict[str, Any]]) -> Dict[str, str]:
