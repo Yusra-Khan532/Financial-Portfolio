@@ -23,8 +23,21 @@ export function DiscoveryRedirect() {
 
 const ABOUT = "Companies grouped by what they are building: the themes their own investor presentations talk about (AI, defence, solar, batteries, data centres, EVs and more), with the stage, recent filings, NSE sectors and industries, Sector Rotation, Sector Pulse and FinLit's readings. Information only, not advice.";
 
-/** The title and description of the page at this address: a theme's page has its own, as the server sends them (seo.render_theme). */
+/** A macro sector's, a sector's or an industry's page: its companies on the board, in the words the server sends (seo.render_sector_page). */
+function levelHead(pathname: string, board: Board | undefined): [string, string] | null {
+  const [view, a, b, ...more] = pathname.split("/").filter(Boolean).slice(1);
+  if (!board || !a || more.length || (view !== "sectors" && (view !== "industries" || b))) return null;
+  const is = (name: string | null | undefined, at: string) => !!name && slug(name) === at;
+  const rows = board.rows.filter((r) => (view === "industries" ? is(r.ind, a) : is(r.mac, a) && (!b || is(r.sc, b)))), n = rows.length;
+  if (!n) return null;
+  const [name, kind, said] = view === "industries" ? [rows[0].ind, "industry", `${rows[0].ind} Industry`] : b ? [rows[0].sc, "sector", `${rows[0].sc} Sector`] : [rows[0].mac, "macro sector", `${rows[0].mac} (Macro Sector)`];
+  return [`${said}: Listed Indian Companies`, `${n} listed Indian ${n === 1 ? "company" : "companies"} on FinLit Discover ${n === 1 ? "is" : "are"} in NSE's ${name} ${kind}. With the themes of their own investor presentations. Information only.`];
+}
+
+/** The title and description of the page at this address: a theme's page and a sector's have their own, as the server sends them (seo.render_theme). */
 export function headOf(pathname: string, board: Board | undefined): [string, string] {
+  const level = levelHead(pathname, board);
+  if (level) return level;
   const at = pathname.match(/^\/discover\/themes\/([^/]+)\/*$/)?.[1], t = at ? board?.themes.find((x) => slug(x.name) === at) : undefined;
   if (!t) return ["Discover", ABOUT];
   const what = t.n ? `${t.n} listed Indian ${t.n === 1 ? "company has" : "companies have"} ${t.label} as ${t.n === 1 ? "its" : "their"} main theme${t.also ? `, and ${alsoWords(t.also)}` : ""}.`
