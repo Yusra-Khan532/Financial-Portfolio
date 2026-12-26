@@ -361,7 +361,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if spent is not None and not await engines.seed(store.redis, store.pool):
         spent = None                    # the day's spend vanished from Redis and could not be restored from ask_cost_log: fails closed
     cap_redis = None if (is_admin and body.engine) else store.redis     # an administrator's own engine check is not capped (W1)
-    holds: List[Tuple[Any, int]] = []   # this answer's reservations, given back once its cost is recorded
+    holds: List[Tuple[Any, ...]] = []   # this answer's reservations (keys, held, cost, engine, model), given back once its cost is recorded
     # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
     qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
@@ -373,6 +373,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # before the writer would start opens the card gate instead of failing at the reservation.
     over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
     cap_why = (engines.cap_reason(st, cfg, spent) or "budget") if over_cap else None
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng) and not engines.price_known(engines.model_of(eng, st, cfg)):
+        over_cap, cap_why = True, "no_price"     # the cap is only as right as the price table: a model with no price never answers
     if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng):
         # room for this question's first request at its own level (the coordinator, 26 Dec 2026: not the heaviest answer; each later request
         # is topped up before it is sent, ask/meter.py)
@@ -1292,14 +1294,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
     async def close_holds() -> None:
         """The daily cap: an answer whose cost record() did not write (not shown, a test question, the member left, an error) still cost
-        money: added to the day's spend as "extra", then its reservations given back."""
-        r = state["result"]
-        try:
-            if holds and not state["recorded"] and r and (r.get("usage") or {}):
-                await engines.settle(store.redis, r.get("engine") or eng, engines.cost(str(r.get("model") or ""), r.get("usage") or {}), store.pool,
-                                     str(r.get("model") or ""))
-        finally:
-            await engines.release_holds(store.redis, holds)
+        money: each finished attempt's cost added to the day's spend as "extra", then its reservations given back."""
+        await engines.release_holds(store.redis, holds, store.pool, unrecorded=not state["recorded"])
 
     async def guarded() -> AsyncIterator[bytes]:
         """Task #312: a summary the member did not receive is given back: the client left (Stop, a closed page) or the stream was cut (a deploy)
@@ -1794,6 +1790,11 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
     """Daily totals for the Console (questions, tokens, dollars): the cost of FinLit AI can be watched without the providers' dashboards. Kept in
     all and per engine (ask:usage:<day>:claude / :openai / :perplexity, with the model that answered; spent_micro is the day's cost in millionths
     of a dollar, which the daily budgets read), and one row per answer in ask_cost_log (Console > FinLit AI > Cost)."""
+    # the daily cap (the coordinator, 26 Dec 2026): the durable row first, then the Redis counter, so a Redis restart between the two makes a
+    # restore from ask_cost_log (engines.seed) count this answer twice at most, never miss it
+    if ctx is not None and getattr(store, "pool", None) is not None:
+        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
+                               qtypes, seconds, first_seconds)
     try:
         day = datetime.now(service.IST).date().isoformat()
         u = result["usage"]
@@ -1814,9 +1815,6 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
         counted = True
     except Exception:   # nosec B110 - a counter must never break an answer
         counted = False
-    if ctx is not None and getattr(store, "pool", None) is not None:
-        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
-                               qtypes, seconds, first_seconds)
     if not counted:
         # the daily cap (26 Dec 2026): the day's spend in Redis missed this answer, so its marks go and the next check restores the spend from
         # ask_cost_log (engines.seed); if Redis cannot even do this, the next check cannot read it either and nothing outside starts

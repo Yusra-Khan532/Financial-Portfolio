@@ -234,7 +234,7 @@ def wanted(cfg: Dict[str, Any], user_id: str, qtypes: Optional[List[str]] = None
 # In each case FinLit's own data answers, as at the budget before. Each engine has its own budget, and every engine together has one daily
 # total (budgets["total"], else the sum of the engines' budgets): an answer starts only under both, so the day's spend across engines never
 # passes the total by more than one answer's excess over its reservation.
-CAP_REASONS = ("no_budget", "spend_unknown", "budget")
+CAP_REASONS = ("no_budget", "no_price", "spend_unknown", "budget")
 
 
 class Capped(Exception):
@@ -399,7 +399,8 @@ async def reserve(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Tuple[
     return None, keys_
 
 
-TOKEN_CHARS = 3                 # characters per token for the estimate of a request's input (FinLit's text: about 3.5 to 4; 3 errs high)
+TOKEN_CHARS = 3                 # ASCII characters per token for the estimate (English: about 4; 3 errs high); any other character: one token
+_CLOSERS: set = set()           # the settle-and-release tasks of attempts cut off (kept here so they finish even after the request is gone)
 
 
 def request_usd(model: str, input_tokens: int, max_tokens: int) -> float:
@@ -416,12 +417,19 @@ class Meter:
         self.redis, self.cfg, self.engine, self.model = redis, cfg, engine, model
         self.keys: Optional[Tuple[str, ...]] = None
         self.held = 0           # millionths of a dollar reserved
-        self.cost = 0           # millionths of a dollar spent so far (all its requests)
+        self.cost = 0           # millionths of a dollar spent so far (all its finished requests)
         self.requests = 0
+        self.flight: Optional[Tuple[int, int]] = None   # the request sent and not finished: (its estimated input tokens, its output room)
+        self.streamed = 0       # characters of answer text that request has streamed so far
 
     async def before(self, messages: Any, max_tokens: int, extra: Any = None) -> None:
-        from .meter import chars
-        worst = int(round(request_usd(self.model, chars(messages) // TOKEN_CHARS, max_tokens) * 1e6))
+        from .meter import tokens
+        _, known = prices_of(self.model)
+        if not known:                                   # the cap is only as right as the price table: no price, no outside answer
+            log.warning("ask engine: no price is known for %s, so it does not answer", self.model)
+            raise Capped("no_price")
+        est = tokens(messages)
+        worst = int(round(request_usd(self.model, est, max_tokens) * 1e6))
         need = self.cost + worst - self.held
         if need > 0:
             why, keys_ = await reserve(self.redis, self.cfg, self.engine, need / 1e6)
@@ -430,13 +438,47 @@ class Meter:
                 raise Capped(why)
             self.keys, self.held = keys_, self.held + need
         self.requests += 1
+        self.flight, self.streamed = (est, int(max_tokens)), 0
 
     def spent_by(self, usage: Dict[str, Any]) -> None:
         self.cost = int(round(cost(self.model, usage) * 1e6))
+        self.flight = None
+
+    def in_flight(self) -> int:
+        """What the request sent and not finished has cost, in millionths of a dollar: its estimated input (the prefix as if written again)
+        and the answer text it streamed (its whole output room when it streamed none: its thinking is not seen)."""
+        if self.flight is None:
+            return 0
+        est, room = self.flight
+        out = self.streamed // TOKEN_CHARS + 1 if self.streamed else room
+        p, _ = prices_of(self.model)
+        return int(round(est * p[0] + RESERVE_PREFIX * p[0] * 1.25 + out * p[2]))
+
+    def close_later(self, pool, include_flight: bool = True) -> None:
+        """For an attempt cut off (the member pressed Stop, a time-out, any error once a request went out): its finished requests and the one
+        in flight added to the day's spend (Redis and ask_cost_log), then its reservation given back, in a task of its own, so a second
+        cancellation cannot cut the write."""
+        lost = self.cost + (self.in_flight() if include_flight else 0)
+        held, keys_ = self.held, self.keys
+        self.held = 0
+
+        async def run() -> None:
+            try:
+                if lost:
+                    await settle(self.redis, self.engine, lost / 1e6, pool, self.model)
+            finally:
+                await release(self.redis, keys_, held)
+        t = asyncio.get_running_loop().create_task(run())
+        _CLOSERS.add(t)
+        t.add_done_callback(_CLOSERS.discard)
 
     async def give_back(self) -> None:
         await release(self.redis, self.keys, self.held)
         self.held = 0
+
+
+def price_known(model: str) -> bool:
+    return prices_of(model)[1]
 
 
 async def headroom(redis, cfg: Dict[str, Any], engine: str, usd: float) -> Optional[str]:
@@ -478,11 +520,17 @@ async def settle(redis, engine: str, usd: float, pool=None, model: str = "") -> 
             log.warning("ask engine: a thrown-away attempt's cost could not be written to ask_cost_log", exc_info=True)
 
 
-async def release_holds(redis, holds: Optional[List[Tuple[Any, int]]]) -> None:
-    """Gives back the reservations an answer kept until its cost was recorded (ask/api.py, after record())."""
+async def release_holds(redis, holds: Optional[List[Tuple[Any, ...]]], pool=None, unrecorded: bool = False) -> None:
+    """Gives back the reservations an answer kept until its cost was recorded (ask/api.py, after record()). `unrecorded`: record() did not
+    write it (the member left, a test question, an answer not shown): each attempt's cost is added to the day's spend first, as "extra"."""
     while holds:
-        keys_, micro = holds.pop()
-        await release(redis, keys_, micro)
+        h = holds.pop()
+        keys_, micro = h[0], h[1]
+        try:
+            if unrecorded and len(h) >= 5 and h[2]:
+                await settle(redis, h[3], h[2] / 1e6, pool, h[4])
+        finally:
+            await release(redis, keys_, micro)
 
 
 async def release(redis, keys_: Optional[Tuple[str, ...]], micro: int) -> None:
@@ -562,7 +610,7 @@ def no_answer(result: Dict[str, Any]) -> Optional[str]:
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
                  claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None,
                  spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None, on_failure=None, redis=None, pool=None,
-                 holds: Optional[List[Tuple[Any, int]]] = None) -> Dict[str, Any]:
+                 holds: Optional[List[Tuple[Any, ...]]] = None) -> Dict[str, Any]:
     """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it (each stand-in tried once, in
     turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the engine that failed first); when every engine failed,
     the last provider error reaches the caller, or the last result with no text (the caller's no-model rungs answer then, ask/ladder.py).
@@ -587,6 +635,9 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
         nonlocal wrote
         if event == "text" and data.get("text"):
             wrote = True
+            mm = meter_mod.METER.get()
+            if mm is not None:
+                mm.streamed += len(str(data.get("text")))
         elif event == "replace":
             wrote = bool(data.get("text"))
         await emit(event, data)
@@ -621,8 +672,9 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
         except provider_errors() as e:
             meter_mod.METER.reset(token)
             if m is not None:
-                # what the attempt's finished requests cost is known; a request cut by the error, after words, is counted at its worst
-                lost = m.held if wrote else m.cost
+                # the coordinator's decision (26 Dec 2026): count what is known. The finished requests' real cost; the request the error cut
+                # only when words had come (it was paid for); an error in the first request adds nothing, so an outage cannot stop answers
+                lost = m.cost + (m.in_flight() if wrote else 0)
                 if lost:
                     await settle(redis, now, lost / 1e6, pool, m.model)
                 await m.give_back()
@@ -631,16 +683,14 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
                 raise
         except BaseException:
             meter_mod.METER.reset(token)
-            if m is not None:
-                if m.cost:
-                    await settle(redis, now, m.cost / 1e6, pool, m.model)
-                await m.give_back()
+            if m is not None:              # cancelled (the member pressed Stop) or any other error once a request went out: counted, then given back
+                m.close_later(pool)
             raise
         else:
             meter_mod.METER.reset(token)
             why = no_answer(result)
             if m is not None and m.held and holds is not None and (why is None or not allow_fallback):
-                holds.append((m.keys, m.held))       # given back once its cost is recorded (or added as "extra" when it is not)
+                holds.append((m.keys, m.held, m.cost, m.engine, m.model))   # given back once its cost is recorded (else added as "extra")
             elif m is not None:
                 await m.give_back()
             if why is None:

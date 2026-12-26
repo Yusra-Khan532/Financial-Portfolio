@@ -139,7 +139,13 @@ again, its whole output room, two web searches), atomically against the engine's
 refused request is not sent. The first request of a question is checked before the answer cards, at the question's own level. The
 reservation is held until `record()` has written the answer's cost. The worst overshoot: one request costing more than its estimate (input
 over 3 characters a token), so a few cents at most on the $2 cap, never the number of answers running. Near the cap a running answer can be
-refused at a later request: its finished requests are added to the spend and the member gets the answer card or FinLit's own answer. Tests: `backend/tests/test_writer_cap.py`.
+refused at a later request: its finished requests are added to the spend and the member gets the answer card or FinLit's own answer.
+An answer cut off (the member presses Stop, a time-out, any error once a request went out) is counted too: its finished requests and the
+request in flight (its estimated input, and the text it streamed, or its whole output room when none came), written in a task of its own and
+then given back. A provider error counts what is known: an error in the first request adds nothing, so an outage cannot stop answers.
+`record()` writes the ask_cost_log row before the Redis counter. The estimate counts three ASCII characters a token and every other character
+(Hindi in Devanagari, the rupee sign) as a token. A model not in the price table never answers ("no_price"); the prices in `ask/engine.py`
+were checked on each provider's own current price page on 26 Dec 2026 (all matched). Tests: `backend/tests/test_writer_cap.py`.
 The day's spend survives Redis (the coordinator's holes, 26 Dec 2026): on the server Redis keeps nothing on disk and can be restarted by a
 deploy, so every check needs each engine's counter marked as restored from `ask_cost_log` (the durable record, which now also holds a row of
 kind `extra` for every attempt no answer row records); a missing mark restores it once, atomically, to the larger of the two (`engine.seed`),
@@ -187,6 +193,10 @@ One step at a time; check each one before the next.
    "Daily budget per engine": **2** for that engine (US dollars a day, India time), and "All engines together": **2**. Never 0 to mean
    "no limit": 0 or empty means that engine does not answer. Press Save. Check: under the budget it reads "spent today $0.00 of $2", no
    "Set a daily budget first" line for the writer's engine, and "Last changed" shows your name.
+2a. **The model (the coordinator's decision, 26 Dec 2026: not on price alone).** Before the switch, the administrator's engine check
+   (Answer check with an engine named, not capped) runs the SAME ten questions of the live check on the small model and on the $2 / $10 one
+   (about $0.70 in all), scored blind by FinLit's grader and read by the coordinator. The small model is chosen unless the larger one really
+   answers at least two more of the ten; then `route` mode, with the larger model only for comparisons and "why" questions, still inside $2.
 3. **The switch.** Console > Data health > FinLit AI modes: press **Switch outside AI on** and confirm. Check: "Outside AI: on"; the row
    "FinLit AI answers" reads "Outside"; every other row still reads "Local". The server reads the modes once a minute, so wait one minute.
 4. **A live answer.** As a member on a paid plan, ask FinLit AI: "What is P/E, and why does it differ between banks and IT companies?" Check: a

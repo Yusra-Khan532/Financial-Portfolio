@@ -518,3 +518,102 @@ async def test_answers_at_once_on_a_costly_and_a_small_model_and_never_past_the_
     st, cfg = dataclasses.replace(_settings(), ask_model=SMALL), {**cfg, "claudeSelected": SMALL}
     assert (await asyncio.gather(*[member() for _ in range(10)])).count("answered") == 10
     await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+# ------------------------------------------------------------------------------------------------------------------ a stopped answer is counted
+def _held_loop(first_usage=None, text: str = ""):
+    """request 1 (when first_usage is given) finishes; the next request is sent and hangs until it is cancelled (the member presses Stop)."""
+    async def run(*a, **k):
+        from finlit.ask import meter
+        emit = a[5]
+        if first_usage:
+            await meter.before([{"role": "user", "content": "x" * 3_000}], 6000)
+            meter.spent(dict(first_usage))
+        await meter.before([{"role": "user", "content": "x" * 3_000}], 6000)
+        if text:
+            await emit("text", {"text": text})
+        await asyncio.sleep(30)
+    return run
+
+
+async def _extra_rows(pool):
+    async with pool.acquire() as c:
+        return await c.fetchval("SELECT coalesce(sum(cost_usd), 0) FROM ask_cost_log WHERE kind = 'extra' AND engine = 'claude' AND day = $1",
+                                __import__("datetime").date.fromisoformat(engines.today_ist()))
+
+
+@pg
+@pytest.mark.parametrize("case", ["before the first word", "mid-answer", "in request 2"])
+async def test_a_member_who_presses_stop_is_counted(app, monkeypatch, case):  # noqa: F811
+    r, day, pool = app.state.store.redis, engines.today_ist(), app.state.store.pool
+    await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+    await counters(r)
+    usage1 = {"input": 4_000, "output": 300, "cache_read": 21_000, "cache_write": 0, "web_searches": 0}
+    monkeypatch.setattr(engines, "_run_one", _held_loop(usage1 if case == "in request 2" else None, "word " * 60 if case == "mid-answer" else ""))
+    st = _settings()
+    model = engines.model_of("claude", st, {"mode": "claude"})
+    before_pg = float(await _extra_rows(pool))
+    task = asyncio.ensure_future(engines.answer("claude", st, {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, None, [], _emit, [],
+                                                "low", None, redis=r, pool=pool, holds=[]))
+    await asyncio.sleep(0.2)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    await asyncio.sleep(0.3)                                                           # the settle runs in a task of its own
+    from finlit.ask import meter
+    p, _ = engines.prices_of(model)
+    est = meter.tokens([{"role": "user", "content": "x" * 3_000}])
+    out = (len("word " * 60) // engines.TOKEN_CHARS + 1) if case == "mid-answer" else 6000
+    flight = int(round(est * p[0] + engines.RESERVE_PREFIX * p[0] * 1.25 + out * p[2]))
+    want = flight + (int(round(engines.cost(model, usage1) * 1e6)) if case == "in request 2" else 0)
+    assert int(await r.hget(f"ask:usage:{day}:claude", "spent_micro")) == want > 0             # in Redis
+    assert round(float(await _extra_rows(pool)) - before_pg, 6) == round(want / 1e6, 6)       # and in ask_cost_log
+    assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0                            # nothing stays reserved
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+@pg
+async def test_a_provider_error_counts_what_is_known(app, monkeypatch):  # noqa: F811
+    """The coordinator's decision: an error in the first request adds nothing (an outage cannot stop answers); after a finished request, that
+    request's real cost is added."""
+    import anthropic
+    import httpx
+    r, day, pool = app.state.store.redis, engines.today_ist(), app.state.store.pool
+    usage1 = {"input": 4_000, "output": 300, "cache_read": 21_000, "cache_write": 0, "web_searches": 0}
+    st = _settings()
+    model = engines.model_of("claude", st, {"mode": "claude"})
+    for finished in (0, 1):
+        await r.delete(f"ask:reserved:{day}:claude", f"ask:reserved:{day}:total")
+        await counters(r)
+
+        async def run(*a, **k):
+            from finlit.ask import meter
+            for _ in range(finished):
+                await meter.before([{"role": "user", "content": "x"}], 6000)
+                meter.spent(dict(usage1))
+            await meter.before([{"role": "user", "content": "x"}], 6000)
+            raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com"))
+        monkeypatch.setattr(engines, "_run_one", run)
+        with pytest.raises(anthropic.APIConnectionError):
+            await engines.answer("claude", st, {"mode": "claude", "budgets": {"claude": 2.0}, "fallback": False}, None, [], _emit, [], "low", None,
+                                 allow_fallback=False, redis=r, pool=pool, holds=[])
+        got = int(await r.hget(f"ask:usage:{day}:claude", "spent_micro") or 0)
+        assert got == (int(round(engines.cost(model, usage1) * 1e6)) if finished else 0)
+        assert int(await r.get(f"ask:reserved:{day}:claude") or 0) == 0
+    await r.delete(*[f"ask:usage:{day}:{e}" for e in engines.ENGINES])
+
+
+def test_hindi_counts_a_token_a_character():
+    from finlit.ask import meter
+    hindi = "रिलायंस का मुनाफा कैसा रहा?"
+    assert meter.tokens(hindi) == (len(hindi) - hindi.count(" ") - 1) + (hindi.count(" ") + 1) // 3        # Devanagari: one each; spaces and "?": three a token
+    assert meter.tokens(hindi) > 3 * meter.tokens("How did Reliance profit do?") / 2
+    assert meter.tokens("₹" * 30) == 30 and meter.tokens("x" * 30) == 10
+
+
+async def test_a_model_with_no_price_never_answers():
+    m = engines.Meter(None, {"budgets": {"claude": 2.0}}, "claude", "claude-made-up-9")
+    with pytest.raises(engines.Capped) as e:
+        await m.before([{"role": "user", "content": "x"}], 6000)
+    assert e.value.reason_code == "no_price" and "no_price" in engines.CAP_REASONS and "no_price" in ladder.REASONS
+    assert engines.price_known("claude-haiku-5-5") and not engines.price_known("claude-made-up-9")

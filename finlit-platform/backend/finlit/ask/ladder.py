@@ -58,6 +58,7 @@ REASONS = {
     "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
     "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
     "no_budget": "no daily budget is set for an engine with a key: set a daily budget first (Console > FinLit AI > Engine)",
+    "no_price": "no price is known for the engine's model, so its cost cannot be capped: no outside answer starts (choose a model in the list)",
     "spend_unknown": "today's spend could not be read, so no outside answer starts (the daily cap fails closed)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",

@@ -28,6 +28,21 @@ def spent(usage: Dict[str, Any]) -> None:
         m.spent_by(usage)
 
 
+def tokens(*parts: Any) -> int:
+    """An estimate of the tokens in `parts` that errs high: three ASCII characters a token (English text is nearer four), and every other
+    character a token of its own (Hindi in Devanagari, the rupee sign: these take far more tokens per character than English)."""
+    import json
+    n_ascii = n_other = 0
+    for p in parts:
+        if p is None:
+            continue
+        t = p if isinstance(p, str) else json.dumps(p, default=str, ensure_ascii=False)
+        other = sum(1 for ch in t if ord(ch) > 127)
+        n_other += other
+        n_ascii += len(t) - other
+    return n_ascii // 3 + n_other
+
+
 def chars(*parts: Any) -> int:
     import json
     n = 0
@@ -38,4 +53,4 @@ def chars(*parts: Any) -> int:
     return n
 
 
-__all__: List[str] = ["METER", "before", "spent", "chars"]
+__all__: List[str] = ["METER", "before", "spent", "chars", "tokens"]
