@@ -10,8 +10,9 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from .normalize.common import parse_date
 
@@ -52,6 +53,27 @@ def withhold_unbelievable(summary: dict, checks: dict) -> None:
 
 def _gap(a: float, b: float) -> float:
     return abs(a - b) / max(abs(a), abs(b), 1e-9) * 100
+
+
+def _latest_end(table: dict, key: str) -> Optional[date]:
+    """The period end of the newest value of a row."""
+    row, ends = (table.get("rows") or {}).get(key) or [], table.get("periodEnds") or []
+    return next((parse_date(ends[i]) for i in range(min(len(row), len(ends)) - 1, -1, -1) if row[i] is not None), None)
+
+
+def _share_action_since(events: Any, end: Optional[date]) -> bool:
+    """A bonus or split on record after `end`: in the corporate actions, or a notice of its record date or allotment among the announcements."""
+    if not end or not isinstance(events, dict):
+        return False
+    for a in events.get("actions") or []:
+        d = parse_date(a.get("date"))
+        if a.get("type") in ("bonus", "split") and d and d > end:
+            return True
+    for a in events.get("announcements") or []:
+        d, text = parse_date(a.get("date")), str(a.get("description") or "")
+        if d and d > end and re.search(r"record date|allotment", text, re.I) and re.search(r"\bbonus\b|\bsplit\b|sub-?\s?division", text, re.I):
+            return True
+    return False
 
 
 def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
@@ -109,9 +131,14 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)
-        # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere.
-        check("market_cap_consistent", gap <= 25, CRITICAL if gap > 60 else WARNING,
-              f"Price × shares differs from market cap by {gap:.1f}%.", value=round(gap, 2))
+        # A 10x or 100x gap means a crore/lakh/rupee unit slip somewhere. Task #935, C5: the annual count is the old one after a bonus or split (a 2:1
+        # bonus is 67% apart, a 10:1 split 90%) and the report was refused until the next annual accounts: with a newer quarter's count that agrees, or
+        # a bonus or split on record since that year's end, the gap is explained and only a warning.
+        qpl = sections.get("financials", {}).get("quarterly", {}).get("pl", {})
+        newer = _latest(qpl, "diluted_shares_cr")
+        explained = bool(newer and _gap(price * newer, market_cap) <= 25) or _share_action_since(sections.get("events"), _latest_end(pl, "diluted_shares_cr"))
+        check("market_cap_consistent", gap <= 25, CRITICAL if gap > 60 and not explained else WARNING,
+              f"Price × shares differs from market cap by {gap:.1f}%." + (" A newer share count, bonus or split explains it." if explained and gap > 25 else ""), value=round(gap, 2))
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")

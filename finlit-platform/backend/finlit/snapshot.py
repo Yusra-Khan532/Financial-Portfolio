@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import candles, coverage, settled_shares
+from . import candles, capmove, coverage, settled_shares
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -115,6 +115,12 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     settled = settled_shares.covers(symbol)
     if settled:
         live, prof["marketCapCr"] = settled_shares.on_quote(live, symbol), None
+    ahead = capmove.action_days(events.announcements(bundle.get("announcements")), date.today())
+    if live.get("price"):               # task #935: the record dates of a bonus or split still to come (and of the last days)
+        live = {**{k: v for k, v in live.items() if k != "actionDays"}, **({"actionDays": ahead} if ahead else {})}
+    hold = None if settled else live.get("capHold")
+    if hold:
+        prof["marketCapCr"] = None
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
@@ -154,6 +160,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if settled:
         _, prof["marketCapSource"], prof["marketCapNote"] = settled_shares.value(symbol, live.get("price"))
         prof["marketCapShares"] = settled_shares.ROWS[symbol.upper()].full      # this report is built on that count (settled_shares.built)
+    if hold:
+        capmove.on_profile(prof, hold)
     lender = statements.is_bank(pl_rows)
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
     growth_from_quarter = computed.pop("growth_basis", None) == "quarter"
@@ -199,7 +207,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
-    if settled and not market_cap:
+    if hold:                          # the provider's own multiples may rest on the old count and the new price: blank as well
+        for k in ("market_cap", *settled_shares.MULTIPLES):
+            ratio_view["latest"].pop(k, None)
+            ratio_view["blanks"][k] = prof["marketCapNote"]
+    if (settled or hold) and not market_cap:
         computed.update({k: None for k in settled_shares.MULTIPLES})
     _de_checks(ratio_view, bs, symbol, pl_q)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
     _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason

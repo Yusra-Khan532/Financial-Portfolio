@@ -25,16 +25,22 @@ export function isNewer(live: LiveQuote | null | undefined, base: Partial<Quote>
   if (!base?.price) return true;
   const a = time(live.asOf), b = time(base.asOf);
   if (b != null && (a == null || a < b)) return false;
-  const ref = base.previousClose || base.price, cur = live.previousClose || live.price;
-  return !ref || !cur || Math.abs(cur / ref - 1) <= 0.25;
+  const cur = live.previousClose || live.price;   // against the held previous close or the held price (task #935: the day after a bonus)
+  return !cur || [base.previousClose, base.price].some((ref) => !!ref && Math.abs(cur / ref - 1) <= 0.25);
 }
+
+/** A price this far from the one before it is a bonus, a split or a consolidation: 30% down, or 43% up. */
+export const capJump = (ratio: number) => ratio <= 0.7 || ratio >= 1 / 0.7;
+const CAP_WAIT = "Not available, being checked: the share price moved as it does after a bonus or a split, and the new number of shares is not confirmed yet.";
 
 /** `base` with the latest quote laid over it (market cap moves with the price; the 52-week range widens; an older price band is dropped), or `base`. */
 export function withLatest(base: Quote, live: LiveQuote | null | undefined): Quote {
   if (!live || !isNewer(live, base)) return base;
   const q: Quote = { ...base };
   for (const [k, v] of Object.entries(live)) if (v != null) (q as Record<string, unknown>)[k] = v;
-  if (base.marketCapCr && base.price && live.price) q.marketCapCr = Math.round((base.marketCapCr * live.price / base.price) * 100) / 100;
+  // task #935: over a bonus or a split (the server's rule, finlit/capmove.py) the value is held back, never moved with the price
+  if (base.marketCapCr && base.price && live.price && capJump(live.price / base.price)) q.marketCapCr = null;
+  else if (base.marketCapCr && base.price && live.price) q.marketCapCr = Math.round((base.marketCapCr * live.price / base.price) * 100) / 100;
   if (base.high52 && live.high && live.high > base.high52) q.high52 = live.high;
   if (base.low52 && live.low && live.low < base.low52) q.low52 = live.low;
   if (live.upperCircuit == null) delete q.upperCircuit;
@@ -59,6 +65,7 @@ export function useWithLatest(s: Summary | undefined): Summary | undefined {
     if (!s || !live) return s;
     const quote = withLatest(s.quote, live);
     if (quote === s.quote) return s;
+    if (s.quote.marketCapCr != null && quote.marketCapCr == null) return { ...s, quote, profile: { ...s.profile, marketCapCr: null, marketCapNote: CAP_WAIT } };
     return { ...s, quote, profile: quote.marketCapCr != null && s.profile.marketCapCr != null ? { ...s.profile, marketCapCr: quote.marketCapCr } : s.profile };
   }, [s, live]);
 }

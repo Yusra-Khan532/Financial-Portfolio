@@ -56,10 +56,11 @@ async def refresh_metrics_for(store, pairs) -> int:
             if not got:
                 continue
             m = compute({**inputs.get((sym, st), {}), "summary": json.loads(got[0])})
-            updates.append((sym, st, jsonx.dumps(m).decode(), m.get("price"), m.get("market_cap"), m.get("ret_1d"), m.get("pe"), m.get("pb"), m.get("dividend_yield")))
+            updates.append((sym, st, jsonx.dumps(m).decode(), m.get("price"), m.get("market_cap"), m.get("ret_1d"), m.get("pe"), m.get("pb"), m.get("dividend_yield"),
+                            (json.loads(got[0]).get("profile") or {}).get("marketCapSource") == "checking"))     # task #935: no value while the share count is checked
         if updates:   # the flat columns the company list shows move with the quote too
             async with store.pool.acquire() as conn:
-                await conn.executemany("UPDATE scores SET metrics = $3::jsonb, price = COALESCE($4, price), market_cap = COALESCE($5, market_cap), "
+                await conn.executemany("UPDATE scores SET metrics = $3::jsonb, price = COALESCE($4, price), market_cap = CASE WHEN $10 THEN NULL ELSE COALESCE($5, market_cap) END, "
                                        "change_pct = COALESCE($6, change_pct), pe = $7, pb = $8, dividend_yield = $9, changed_at = now() WHERE symbol = $1 AND statement = $2", updates)
         done += len(updates)
     return done

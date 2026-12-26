@@ -133,15 +133,24 @@ def newest_count(out: dict, live: Optional[dict], held: Optional[dict]) -> dict:
     day at 15:30 against a price held from 15:59, was dropped, and the page kept the old count for good.
 
     `live` is the provider's quote (its count is of its own day), `held` the stored report's (`sharesDay`, kept through every price move; one stored
-    before this field has no day and gives way to a dated one). On the same day the provider's count is taken. Neither has one: nothing changes. Pure."""
+    before this field has no day and gives way to a dated one). On the same day the provider's count is taken. Neither has one: nothing changes.
+    On the day of a bonus or split the value is held back until the new count is in (capmove, step C3). Pure."""
+    from .. import capmove
     counts = []
     for q, day in ((live, shares_day(live)), (held, (held or {}).get("sharesDay"))):
         if q and q.get("price") and q.get("marketCapCr"):
             counts.append((str(day or ""), q))
+    hold = capmove.begin(held, out.get("price"), out.get("asOf"))
+    if hold:
+        day_ = shares_day(live)
+        if day_ and capmove.ends(hold, live["marketCapCr"] / live["price"], day_, out["price"]):        # type: ignore[index]
+            counts = [c for c in counts if c[1] is live]          # the new count is in: from now on only that one
+        else:
+            return capmove.lay(dict(out), {**{k: held[k] for k in ("sharesDay", "actionDays") if held.get(k)}, "capHold": hold})      # type: ignore[index]
     if not counts or not out.get("price"):
         return out
     day, src = max(counts, key=lambda c: c[0])                   # the provider's is first in the list, so it wins a tie
-    res = {k: v for k, v in out.items() if k != "sharesDay"}
+    res = {k: v for k, v in out.items() if k not in ("sharesDay", "capHold")}
     if out.get("marketCapCr") is None or out["price"] != src["price"] or out["marketCapCr"] != src["marketCapCr"]:
         res["marketCapCr"] = round(src["marketCapCr"] * out["price"] / src["price"], 2)
     return {**res, **({"sharesDay": day} if day else {})}
