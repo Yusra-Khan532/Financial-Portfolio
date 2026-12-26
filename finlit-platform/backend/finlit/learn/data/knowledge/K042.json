@@ -5396,7 +5396,8 @@
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, equity table item 4; restated by the circular of 26 February 2026 and now Master Circular para 3.8.1",
    "effective": "2017-10-06",
    "source": "s5",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "open-ended equity schemes in the Mid Cap Fund category"
   },
   {
    "id": "r3",
@@ -5404,35 +5405,41 @@
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/126; now Master Circular para 3.9.2",
    "effective": "2017-12-04",
    "source": "s6",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "AMFI, when it prepares the single consolidated list of stocks"
   },
   {
    "id": "r4",
    "rule": "AMFI classifies newly listed companies, including those listed through a demerger or similar scheme, every month against the last list's cut-offs.",
    "instrument": "SEBI letter of 2 February 2022 (item 71); now Master Circular para 3.9.4",
    "effective": "2022-03-01",
-   "source": "s4"
+   "source": "s4",
+   "applies_to": "AMFI, for newly listed stocks and listings arising from schemes of arrangement such as demergers"
   },
   {
    "id": "r5",
    "rule": "Existing schemes had to comply with the 2026 categorisation rules by this date, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
    "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.3.7 and 2.6.7 (six months from its date); now Master Circular para 3.8.9, which prints the date",
    "effective": "2026-08-26",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "existing schemes; existing sectoral and thematic schemes have longer to meet the portfolio overlap limit"
   },
   {
    "id": "r6",
    "rule": "Monthly website disclosure of category-wise portfolio overlap; existing schemes had until 26 August 2026.",
    "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.8 and 3; now Master Circular para 3.8.10, and para 3.8.9 (date for existing schemes)",
    "effective": "2026-02-26",
-   "source": "s1"
+   "source": "s1",
+   "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
   },
   {
    "id": "r7",
    "rule": "In schemes other than index funds, ETFs and overnight funds, a passive breach of the asset allocation is corrected within 30 business days, extendable by the investment committee by up to 60 business days.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; now Master Circular para 3.11",
    "effective": "2022-07-01",
-   "source": "s7"
+   "source": "s7",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds, for the main portfolio and not segregated portfolios"
   },
   {
    "id": "r22",
@@ -5440,7 +5447,8 @@
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para 9; now Master Circular para 3.9.3; kept separate by SEBI's letter of 29 June 2022 (policy letters, item 84.2)",
    "effective": "2017-10-06",
    "effective_basis": "issue",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "mutual funds whose portfolios need rebalancing after the AMFI size list is updated"
   },
   {
    "id": "r8",
@@ -5448,7 +5456,8 @@
    "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92, para 3.1",
    "effective": "2025-06-26",
    "source": "s8",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "actively managed mutual fund schemes; overnight funds have no set rebalancing period"
   },
   {
    "id": "r9",
@@ -5456,7 +5465,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10; now SEBI (Mutual Funds) Regulations, 2026, regulation 41 and Sixth Schedule clause 9, with Master Circular para 13.1, item 1",
    "effective": "1999-12-08",
    "effective_basis": "start",
-   "source": "s78"
+   "source": "s78",
+   "applies_to": "mutual fund schemes other than index funds, exchange traded funds and sector or industry specific schemes"
   },
   {
    "id": "r23",
@@ -5464,7 +5474,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10, proviso; now SEBI (Mutual Funds) Regulations, 2026, Sixth Schedule clause 9, with Master Circular para 13.1, item 1",
    "effective": "2021-03-05",
    "effective_basis": "start",
-   "source": "s78"
+   "source": "s78",
+   "applies_to": "exchange traded funds"
   },
   {
    "id": "r19",
@@ -5472,7 +5483,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 2; now SEBI (Mutual Funds) Regulations, 2026, regulation 41 and Sixth Schedule clause 9, with Master Circular para 13.1, item 5",
    "effective": "1996-12-09",
    "effective_basis": "start",
-   "source": "s78"
+   "source": "s78",
+   "applies_to": "a mutual fund across all its schemes; stakes in an asset management or trustee company follow a separate regulation"
   },
   {
    "id": "r10",
@@ -5480,7 +5492,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, regulation 44(2); now SEBI (Mutual Funds) Regulations, 2026, regulation 42(1)",
    "effective": "1996-12-09",
    "effective_basis": "start",
-   "source": "s78"
+   "source": "s78",
+   "applies_to": "mutual funds borrowing for a scheme; equity oriented index funds and ETFs may also borrow to settle under-executed sell trades, within the same limits; intraday borrowing has its own provisions"
   },
   {
    "id": "r20",
@@ -5488,7 +5501,8 @@
    "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulations 1(2) and 42(1)",
    "effective": "2026-04-01",
    "effective_basis": "start",
-   "source": "s3"
+   "source": "s3",
+   "applies_to": "equity oriented index funds and equity oriented exchange traded funds"
   },
   {
    "id": "r25",
@@ -5496,14 +5510,16 @@
    "instrument": "Master Circular para 5.9.2(b), from the date the closing auction session circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 of 16 January 2026 applies (para 6.1)",
    "effective": "2026-08-03",
    "effective_basis": "start",
-   "source": "s82"
+   "source": "s82",
+   "applies_to": "equity-oriented index funds and equity-oriented ETFs borrowing for under-executed sell trades"
   },
   {
    "id": "r11",
    "rule": "New conditions for intraday borrowing, replacing earlier ones: use, limit, repayment by the end of the day or, for anything carried overnight, compliance with the borrowing limit, cost borne by the AMC, policy on the website.",
    "instrument": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026",
    "effective": "2026-09-01",
-   "source": "s13"
+   "source": "s13",
+   "applies_to": "mutual funds that avail intraday borrowings, and their AMCs"
   },
   {
    "id": "r21",
@@ -5511,15 +5527,17 @@
    "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, Annexure A; start moved from 1 January 2022 to 1 April 2022 by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular Annexure 4",
    "effective": "2022-04-01",
    "effective_basis": "start",
-   "source": "s81"
+   "source": "s81",
+   "applies_to": "mutual fund schemes other than close-ended and interval schemes"
   },
   {
    "id": "r12",
-   "rule": "AMCs publish monthly stress test and liquidity results for mid cap and small cap schemes, and an investor protection policy.",
+   "rule": "AMCs publish monthly stress test results for mid cap and small cap schemes, and an investor protection policy.",
    "instrument": "SEBI email to AMFI of 27 February 2024 (item 137 of the policy letters)",
-   "effective": "2024-02-27",
+   "effective": "2026-03-20",
    "source": "s4",
-   "effective_basis": "issue"
+   "effective_basis": "consolidated",
+   "applies_to": "AMCs with small cap and mid cap schemes; their trustees put the investor protection policy in place"
   },
   {
    "id": "r13",
@@ -5527,28 +5545,32 @@
    "instrument": "SEBI (Mutual Funds) (Amendment) Regulations, 2025, No. SEBI/LAD-NRO/GN/2025/230, inserting regulation 25(30) in the 1996 Regulations, renumbered 25(31) by a corrigendum of 4 March 2025; now SEBI (Mutual Funds) Regulations, 2026, AMC obligations, scheme management and valuation, clause (e)",
    "effective": "2025-04-01",
    "source": "s77",
-   "effective_basis": "start"
+   "effective_basis": "start",
+   "applies_to": "asset management companies, for the schemes SEBI specifies"
   },
   {
    "id": "r14",
    "rule": "Growth and equity oriented schemes use a first-tier benchmark that reflects the category, chosen from AMFI's list.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 2(ii), 3(a) and 5; now Master Circular para 7.22",
    "effective": "2021-12-01",
-   "source": "s9"
+   "source": "s9",
+   "applies_to": "growth and equity oriented schemes; sectoral and thematic schemes, index funds and ETFs have a single benchmark instead"
   },
   {
    "id": "r15",
    "rule": "The risk-o-meter scores each equity holding on market capitalisation, volatility and impact cost.",
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/197; now Master Circular annexure",
    "effective": "2021-01-01",
-   "source": "s10"
+   "source": "s10",
+   "applies_to": "equity securities held by mutual fund schemes"
   },
   {
    "id": "r16",
    "rule": "REIT units count as equity related instruments.",
    "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a)",
    "effective": "2026-01-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "investments in REITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered"
   },
   {
    "id": "r24",
@@ -5556,22 +5578,35 @@
    "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(c); now Master Circular para 3.9.2",
    "effective": "2025-11-28",
    "effective_basis": "issue",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "AMFI, when it classifies scrips by market capitalisation"
   },
   {
    "id": "r17",
    "rule": "Equity indices may include REITs from this date.",
    "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(e)",
    "effective": "2026-07-01",
-   "source": "s12"
+   "source": "s12",
+   "applies_to": "equity indices that include REITs"
   },
   {
    "id": "r18",
-   "rule": "Redemption may be restricted only in circumstances leading to a systemic crisis or event that severely constricts market liquidity or the efficient functioning of markets (market-wide illiquidity; market failures and exchange closures, including from political, economic, military, monetary or other emergencies; unpredictable operational issues), for at most 10 working days in 90 calendar days, with the first ₹2 lakh always payable (existing schemes had until 1 July 2016).",
+   "rule": "Redemption may be restricted only in circumstances leading to a systemic crisis or event that severely constricts market liquidity or the efficient functioning of markets (market-wide illiquidity; market failures and exchange closures, including from political, economic, military, monetary or other emergencies; unpredictable operational issues), for at most 10 working days in 90 calendar days, with the first ₹2 lakh always payable.",
    "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4 (applicable immediately); now Master Circular para 5.3",
    "effective": "2016-05-31",
    "source": "s11",
-   "effective_basis": "issue"
+   "effective_basis": "start",
+   "applies_to": "schemes launched on or after 31 May 2016"
+  },
+  {
+   "id": "r26",
+   "rule": "The same limits on restricting redemptions apply to schemes that already existed on 31 May 2016.",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); now Master Circular para 5.3",
+   "effective": "2016-07-01",
+   "effective_basis": "start",
+   "source": "s11",
+   "applies_to": "existing schemes on the date of the circular",
+   "other_dates": "31 May 2016 is the circular's date, which marks the schemes covered, not a second start"
   }
  ],
  "announced_changes": [
