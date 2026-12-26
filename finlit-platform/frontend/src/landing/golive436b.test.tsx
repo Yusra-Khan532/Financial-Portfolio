@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 
 const src = (p: string) => readFileSync(join(__dirname, p), "utf8");
@@ -31,9 +31,9 @@ afterEach(() => { cleanup(); setWidth(1024); paused = true; });
 
 function landing(width = 1440) {
   setWidth(width);
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive(noop); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop }); });
   return { container, stop: () => stop() };
 }
 
@@ -42,7 +42,7 @@ describe("29 Nov pack: the top of the page", () => {
     const { container, stop } = landing();
     expect(container.textContent).not.toMatch(/Create (free )?account/);
     expect(container.querySelector(".hh-top .cta-row .hh-go")!.textContent!.trim()).toBe("Start free");
-    expect(container.querySelector(".lp-cta .cta-row .hh-go")!.textContent!.trim()).toBe("Start free");
+    expect(container.querySelector("#start a.hh-go, #start #letsStart")!.textContent!.trim()).toBe("Let’s start");   // task #926: the closing section opens its three ways to start (sign up, plans, the team)
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     expect([...container.querySelectorAll("#lp-cq a, #lp-cq button")].some((b) => b.textContent!.trim() === "Start free")).toBe(true);
     // task #553: the one header's Start free (computer and phone bars, the phone menu) opens the sign-up form
@@ -75,8 +75,8 @@ describe("29 Nov pack: the top of the page", () => {
     stop();
   });
   it("16. the tab title loses its full stops", () => {
-    const home = src("../pages/Home.tsx");
-    expect(home).toContain('useDocTitle("Research deeper, invest with clarity",');
+    const home = src("r926/Landing926.tsx");   // task #926: each of its three views has its own title
+    expect(home).toContain('home: "Research deeper, invest with clarity",');
     expect(home).not.toContain("Research deeper. Invest with clarity.");
   });
 });
@@ -100,31 +100,17 @@ describe("29 Nov pack: the hero video", () => {
     expect(fig.classList.contains("is-paused")).toBe(true);
     stop();
   });
-  it("6. phones: the tour sits under the button row, so the search and Start free show first", () => {
+  it("6. phones: the tour comes after the button row, so the search and Start free show first", () => {
     const { container, stop } = landing(390);
-    const fig = container.querySelector("#lp-vid")!;
-    expect(fig.previousElementSibling).toBe(container.querySelector(".hh-top .cta-row"));
+    const row = container.querySelector(".hh-top .cta-row")!, fig = container.querySelector("#lp-vid")!;
+    expect(container.querySelector("#lp-co")!.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(row.compareDocumentPosition(fig) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // task #926: the page's own order, nothing is moved
     stop();
   });
 });
 
 describe("29 Nov pack: the scores", () => {
-  it("7. a pillar box pins its highlight on click, Enter or Space; another box moves the pin; the pinned box again unpins it", () => {
-    const { container, stop } = landing();
-    const [a, b] = [...container.querySelectorAll("#mf-score .hpz-feats .hpz-feat")] as HTMLElement[];
-    expect(a.getAttribute("aria-current")).toBe("false");
-    act(() => { fireEvent.click(a); });
-    expect(a.getAttribute("aria-current")).toBe("true");
-    act(() => { fireEvent.mouseLeave(a); });
-    expect(a.classList.contains("lit")).toBe(true);                                 // stays lit after the mouse leaves
-    act(() => { fireEvent.keyDown(b, { key: "Enter" }); });
-    expect(a.getAttribute("aria-current")).toBe("false");
-    expect(a.classList.contains("lit")).toBe(false);
-    expect(b.getAttribute("aria-current")).toBe("true");
-    act(() => { fireEvent.keyDown(b, { key: " " }); });
-    expect(b.getAttribute("aria-current")).toBe("false");
-    stop();
-  });
+  // 7 (a pillar box pins its highlight) went with task #926: hover, focus or a tap lights a pillar and its row (golive411.test, "hover lights the right part")
   it("8. What it tells you: grey dots in place of green ticks (CSS)", () => {
     const css = src("golive.css");
     expect(css).toContain("#scores .lp-tl li>svg{display:none!important}");
@@ -173,7 +159,7 @@ describe("29 Nov pack: the platform explorer, the dialog, Where to begin, the pl
   it("14. Where to begin: every card names its plan; no Price coming soon line", () => {
     const { container, stop } = landing();
     const cards = [...container.querySelectorAll("#begin [data-goplan] .lp-go-p")];
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(3);   // task #926: the redesign asks three questions (Gold, Platinum, Mutual Fund + ETF)
     for (const c of cards) { expect(c.textContent).not.toContain("Price coming soon"); expect(c.querySelector("span")!.textContent!.length).toBeGreaterThan(2); }
     expect(src("golive.css")).toContain("#begin .lp-go-q{display:none!important}");
     stop();

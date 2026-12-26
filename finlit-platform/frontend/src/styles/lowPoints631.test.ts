@@ -25,12 +25,12 @@ describe("task #631 H3: the home page's own text is on the type scale", () => {
 });
 
 describe("task #631 H10: one way to offer the sample report", () => {
-  const markup = read("landing/GoLiveMarkup.tsx"), css = read("landing/golive.css");
+  const markup = read("landing/r926/page.html"), css = read("landing/golive.css");
   it("the closing section has the hero's link with the arrow, not an outlined button", () => {
-    const links = markup.match(/<a className="[^"]*" href="\/stocks\/RELIANCE">See a sample company report[^<]*(<span aria-hidden="true"> →<\/span>)?<\/a>/g) ?? [];
+    const links = markup.match(/<a class="[^"]*" href="\/stocks\/RELIANCE">See a sample company report[^<]*(<span aria-hidden="true"> →<\/span>)?<\/a>/g) ?? [];
     expect(links).toHaveLength(2);
-    for (const a of links) expect(a).toBe('<a className="lp-sample" href="/stocks/RELIANCE">See a sample company report<span aria-hidden="true"> →</span></a>');
-    expect(markup).not.toContain('className="btn lg hh-ghost" href="/stocks/RELIANCE"');
+    for (const a of links) expect(a).toBe('<a class="lp-sample" href="/stocks/RELIANCE">See a sample company report<span aria-hidden="true"> →</span></a>');
+    expect(markup).not.toContain('class="btn lg hh-ghost" href="/stocks/RELIANCE"');
   });
   it("the link style covers both rows", () => {
     expect(css).toContain(":is(.hh-top,.lp-cta) .cta-row .lp-sample{display:inline-flex;align-items:center;gap:2px;font:600 var(--fs-16)/1.3 var(--sans);color:var(--gain);text-decoration:underline;");
@@ -81,9 +81,9 @@ describe("task #631 SIP3: the three SIP boxes are one width", () => {
 });
 
 describe("task #631 H6, H7: the home page's example scores", () => {
-  const markup = read("landing/GoLiveMarkup.tsx"), css = read("landing/golive.css");
+  const markup = read("landing/r926/page.html"), css = read("landing/golive.css");
   it("H7: the trend alignment's mark leads its verdict, not alone at the right of the heading", () => {
-    expect(markup).toContain('<span className="nx-pn">Trend alignment<small>Short against long</small></span></div><p className="nx-al-b"><i className="nx-dia" aria-hidden="true"></i>Bounce in a downtrend</p>');
+    expect(markup.replace(/ data-r[xg]="[^"]*"/g, "")).toMatch(/<span class="nx-pn">Trend alignment<small>Short against long<\/small><\/span><\/div><p class="nx-al-b"><i [^>]*class="nx-dia"[^>]*><\/i>Bounce in a downtrend<\/p>/);
     expect(css).toContain(".lp-sh2 .nx-al-b { display: flex; align-items: center; gap: 10px; }");
   });
   it("H6: a fact's last word does not wrap alone", () => {
