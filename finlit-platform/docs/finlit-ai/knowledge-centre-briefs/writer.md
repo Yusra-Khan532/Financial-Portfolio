@@ -20,8 +20,9 @@ Copy sources, facts, rules and announced_changes from the pack into the document
   plain words a beginner understands, with no figure, date or case ("An IPO is a company's first sale of its shares to the public, after
   which they trade on an exchange."; "A large-cap fund must keep most of its money in India's 100 biggest listed companies." passes, and
   SEBI's "at least 80%" goes in the second sentence). The key figure with its source comes in
-  the SECOND sentence; dates, rules and cases after. The summary lead may be two sentences (≤60 words together). Every other section's
-  lead keeps the one-sentence rule above.
+  the SECOND sentence; dates, rules and cases after. The summary lead may be two sentences, but stays within 45 words together (the
+  site-wide check, learn/checks.py and test_learn_640_checks, holds every one-line answer to 45). Every other section's lead keeps the
+  one-sentence rule above.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
 - Depth: total ≥ 5,000 words of prose (tables don't count), minimums per section in MIN_SECTION_WORDS. No padding: every sentence
   carries a fact, a mechanism or an example. Explain mechanisms step by step; define every term at first use.
