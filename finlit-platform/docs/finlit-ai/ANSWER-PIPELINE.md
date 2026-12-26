@@ -79,6 +79,7 @@ price date), and "nothing new" said when nothing changed; 10. a close with the s
 - A failed check: one repair by the writer, else the composer. Never a half answer.
 
 ### S6. Present (B3, A14)
+**Replaced on 27 Dec 2026 by `ANSWER-PRESENTATION.md` (the owner: presentation as one full system). The lines below are the older plan.**
 Markdown tables drawn in the panel; source chips muted under each line, the full source on tap; at most 2 or 3 Glossary terms; a chart where
 a series over time is the point; follow-up chips under "To go deeper:"; the figure check line ("12 of 12 figures found in FinLit's data").
 
