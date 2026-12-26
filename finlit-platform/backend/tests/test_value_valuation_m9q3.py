@@ -112,3 +112,16 @@ async def test_dividend_yield_against_peers_only_when_the_table_holds_it():
                                "Is the Parag Parikh mutual fund expensive compared with its history?"])
 def test_mine_abroad_and_a_fund_are_not_these_cards(q):
     assert V.asks_value(q) is None
+
+
+async def test_roe_against_peers_only_when_the_table_holds_it():
+    q = "How does Asian Paints's ROE compare with peers?"
+    assert V.asks_value(q) == "peers"
+    assert await V.value_card(gw(), q) is None                          # no ROE held for the company: no card
+    g = gw()
+    for sym, v in (("ASIANPAINT", 28.1), ("BERGEPAINT", 21.4), ("KANSAINER", 12.9)):
+        r = dict(g.answers[f"/api/stocks/{sym}/ratios"])
+        r["latest"] = dict(r.get("latest") or {}, roe={"value": v, "unit": "%", "period": "FY26", "label": "ROE"})
+        g.answers[f"/api/stocks/{sym}/ratios"] = r
+    c = await V.value_card(g, q)
+    assert c is not None and "ROE" in c["text"]
