@@ -22,7 +22,44 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 24 Dec 2026, 18:50 UTC (00:20 IST 25 Dec): launch items proven live; answer quality next (read first)
+## 26 Dec 2026, 17:55 UTC (23:25 IST): answers first, the landing order, the gates (read first)
+
+- **Priority (the owner, 25 Dec): FinLit AI's answers come first, before anything else.** Progress is reported as "how many of the owner's 35
+  M9 questions are really answered", never as a percentage of code-grader points: the code grader is not comparable with the owner's own run
+  (FinLit 22.8 of 50, Iris about 39). Live today: 0 of the 35 with a new written answer. Expected from code reading, not proof: 2 after train
+  35 with `ask_explain` off; the outside writer can reach the facts for 19, partly for 13, not for 2 (debt cut, B3's card is built; REIT
+  against FD, no data held), and 1 is refused as advice.
+- **Live and main:** 6cb245d5. **MERGE HOLD:** PR #2598 (frozen prices, Pranjal's decision on #796) goes before every other merge. It was not
+  merged on 26 Dec; its chat plans to propose 27 Dec 21:30 IST (#796 note 7292). The owner has been asked whether the search group's eight
+  (#2663 #2665 #2664 #2666 #2669 #2672 #2674 #2659) and train 35 may go first. Nobody merges until that is answered. Rehearsed: either order
+  gives the same final tree.
+- **Train 35 (15, all approved and frozen):** #2679 #2680 #2681 #2682 #2683 #2687 #2630 #2636 #2639 #2638 #2637 #2676 #2640 #2633 #2635. Merge
+  commits: #2679, #2680, #2681, #2633, #2635; the rest squash (#2636 squash only). **Lesson:** a PR that another waiting PR is stacked on must
+  land as a merge commit; a squash of #2680 or #2681 would have put #2686 and #2691 in conflict. Lane 3 (#2210) tests main + the eight + the 15.
+  The first run was red on one CodeQL alert (a quadratic pattern in #2681), fixed at 5c928d3d. **Lesson:** CodeQL runs only on PRs based on
+  main, so a stacked PR has never been scanned; its author checks every regex by hand.
+- **Train 36 (after 35 is live):** approved #2685 (merge main in first) #2688 #2689 (after the owner's market-cap check) #2690 #2691 #2693
+  #2686 #2694 (merge commit) #2698 #2678; #2677 merges main in first; still to read or finish #2684 #2692 #2695 #2696 #2697 #2699 #2700.
+- **Two switches, two gates.**
+  - `ask_explain` (our own AI's better answers; Console, Data health, Feature switches): OFF until #2699 is live and passes sealed set 5 in one
+    run: nothing false, at least 6 of its 8 questions really answered, every other one honest in its first line. Results so far: set 3, 1 of 7;
+    set 4, 2 of 8. Both are used up and may be shown to anyone. The coordinator keeps set 5.
+  - `ai_outside` (the capped outside writer, FinLit AI answers only; Console, Data health, FinLit AI modes): the owner chose it on 25 Dec with a
+    hard cap of $2 a day. OFF until #2676 (the Privacy notice, wording approved by the owner) and #2684 (the cap, whole) are live, a key and a
+    model are set, and both the engine's budget and "All engines together" are 2. The model is chosen by the same ten questions on a small and a
+    larger one, scored blind. A budget of 0 never means "no limit". `p1_ai_card` is never turned off.
+- **Measured faults and their fixes.** 21 wrong and 18 unproven industry figures are on the site until #2680 is live (nothing is deleted; 38 of
+  77 audited values were right). Stored reports: 977 of the top 1,000 (target 98%) and 2,259 of the top 2,500 (target 95%); #2694 and #2700
+  address it. The usage-limit outage of 24 to 26 Dec stopped every session; nothing was lost. Nightly backups do NOT hold FinEdge's raw answers,
+  so the last off-server copy is 21 Dec's; C2's copy plan follows the tier 0 export (#2683).
+- **FinEdge:** the capture is practically complete. `finedge_end.py` says 22 Jan 2027 (provisional); 26 Dec 23:59 IST is treated as possible.
+- **Knowledge Centre round two (phase two; merges wait for the coordinator's "ready"):** 6 of 199 fully finished, 23 written. An earlier count of
+  6 was withdrawn when the new date checks found 116 errors; these 6 (K039 K062 K084 K190 K194 K196) pass the new checks, an independent checker
+  and a database run. A rule's date is the date of the text actually held; every earlier date is shown to the reader.
+- **For the owner on 27 Dec, one at a time, read-only, each sent only after the coordinator has read the last output:** the results count (#923),
+  the coverage check (#938), the market-cap check (#938), the six banks' layout (#887), then the optional estimate for #2700 (#938).
+
+## 24 Dec 2026, 18:50 UTC (00:20 IST 25 Dec): launch items proven live; answer quality next
 - **Live:** web 8605bf2 (since 18:05:52Z), jobs 0086b44 (since 15:31:48Z). Every launch item is proven live. #2607 (one date per
   sentence and table, A14) passed A14's proof (5 baseline places to 0, 20 sampled reports clean) and A3-odd's 25-report re-check (0 mixed
   units from 23; sections 25/25, advice words 0, links 256/256, disclaimer 25/25). Train 32 (#2600, the holiday pace for the capture on
