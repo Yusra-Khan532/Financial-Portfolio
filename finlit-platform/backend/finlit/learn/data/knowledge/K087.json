@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "An Indian IPO moves from a draft offer document, through checks by SEBI and the stock exchanges, to bidding, allotment of shares and the first day of trading. In 2025-26 the median public draft waited 118.5 calendar days for SEBI's observations (FinLit's count of SEBI's archive); from closing to trading takes three working days.",
+   "lead": "An Indian IPO moves from a draft offer document, through checks by a stock exchange and, for main board issues, SEBI, to bidding, allotment of shares and the first day of trading. In 2025-26 the median public draft waited 118.5 calendar days for SEBI's observations (FinLit's count of SEBI's archive); SEBI allows three working days from closing to trading.",
    "body_html": "<p>An Indian IPO runs on two clocks. The first is slow and has no fixed length: the company appoints its lead managers, writes a draft offer document, answers questions from SEBI and the stock exchanges, and then waits for a moment to open. The second clock is short and runs by the hour. Once the issue closes, on a day the rules call T, the money, the shares and the listing papers all move to a printed schedule that ends with trading on T+3.</p><p>This document follows one issue along that whole line and says, at each step, who acts, which rule governs and how many days are allowed. The rules come from the SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, called the ICDR here, as amended up to 21 March 2026, and from SEBI's master circular on them of 9 February 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Phase</th><th>Starts with</th><th>Ends with</th><th>How long</th></tr></thead><tbody><tr><td>1. Preparation</td><td>Lead managers appointed</td><td>Draft offer document filed</td><td>No limit; accounts at most six months old when the issue opens</td></tr><tr><td>2. Review</td><td>Draft received by SEBI</td><td>Observation letter</td><td>Median 118.5 calendar days in 2025-26 (IPO drafts filed in public)</td></tr><tr><td>3. The company's choice of date</td><td>Observation letter</td><td>Issue opens</td><td>Up to 12 months; 18 months after a pre-filed draft</td></tr><tr><td>4. Launch</td><td>Red herring prospectus filed</td><td>Issue opens</td><td>At least three working days</td></tr><tr><td>5. Offer</td><td>Issue opens</td><td>Issue closes (T)</td><td>Three to ten working days</td></tr><tr><td>6. Completion</td><td>T</td><td>Trading starts</td><td>T+3</td></tr></tbody></table></div><p>The slow phase varies widely. Among the issues in this document, one reached observations in 84 days and another took 397. Svatantra Microfin opened 19 days after its observation letter; Innovision opened 363 days after, two days before the twelve months ran out. The fast phase does not vary by design: every prospectus read for this document prints the same T+3 timetable.</p><p>Not every draft reaches the end. FinLit counted 14 withdrawn and 4 returned among the 239 rows of SEBI's processing archive for 2025-26, all of them drafts for IPOs. An issue can also stop later than that: Trafiksol's was halted after its shares had already reached investors' accounts.</p><p>What an IPO is, and who receives the money, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to IPOs</a>. Issues that are open, upcoming, closed or listed, with their application windows, are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</p>"
   },
   {
@@ -2977,8 +2977,8 @@
   "date": "2026-12-26",
   "sources_reread": 32,
   "calcs_recomputed": 26,
-  "findings": 30,
-  "fixed": 30,
+  "findings": 31,
+  "fixed": 31,
   "notes": 22,
   "notes_open": [
    "the Oravel case does not mention the corrigendum of 10 December 2026 to its red herring prospectus (optional)",

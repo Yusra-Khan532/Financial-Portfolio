@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "An IPO's shares are divided between institutions, larger applicants and small investors, and subscription shows how many shares each group asked for against those set aside for it. In six of eleven large Indian IPOs that SEBI tabulated, retail or non-institutional bids fell short, although all eleven were covered at least 1.6 times overall.",
+   "lead": "An IPO's shares are divided between institutions, larger applicants and small investors, and subscription shows how many shares each group asked for against those set aside for it. In six of eleven large Indian IPOs that SEBI tabulated in July 2025, retail or non-institutional bids fell short, although all eleven were covered at least 1.6 times overall.",
    "body_html": "\n<p>An IPO is not one queue. Its shares are divided between groups before bidding starts, and demand is counted separately in each group. When someone says an issue was “subscribed 20 times”, the first question is which group, and the second is 20 times what.</p>\n<p>In a main board IPO built through bids, three groups matter most. <b>Retail individual investors</b> apply for up to ₹2 lakh. <b>Qualified institutional buyers</b>, or QIBs, are on a closed list of funds, banks and insurers. <b>Non-institutional investors</b>, or NIIs, are everyone else: large individual applicants, companies and family offices. An issuer that meets SEBI's profit test keeps at least 35% of the net offer for retail and at least 15% for NIIs. One that does not meet it gives at least 75% to institutions.</p>\n<p>A <b>subscription multiple</b> is shares bid for divided by shares offered. The sum is easy and the inputs are not. The official table for an open issue leaves out <b>anchor investors</b>, institutions that commit the day before. It counts shares and not people. It is drawn up before faulty applications are thrown out. SEBI has the table carry a note that it “does not necessarily convey the subscription to the issue”.</p>\n<p>So a high number answers a narrow question: how many shares were asked for, in that group, on that base, at that hour. It does not say how many people applied, whether the bids were good, or what the company is worth. In a SEBI example, retail demand of 9.37 times still left seven applicants in eight with shares.</p>\n<p>Three checks make the number readable. Find the group it belongs to. Find the shares it was divided by, and whether anchors are inside. Then ask whether it was taken during bidding or after rejections. A figure that comes without these three facts cannot be compared with any other.</p>\n<p>This document covers the groups, their shares, where unfilled shares go, and how each multiple is worked out. How the winners within a group are picked belongs to <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">IPO allotment and basis of allotment</a>. Figures for issues open now are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which lists each issue with its dates, size and subscription.</p>\n"
   },
   {
@@ -3734,7 +3734,7 @@
   "calcs_recomputed": 78,
   "findings": 16,
   "fixed": 16,
-  "notes": 12,
+  "notes": 13,
   "notes_open": [
    "The 2022 order in the Vaswani matter also refers to an order of 13 March 2015 on the broker, which was not read; the text gives no date for it.",
    "The 2009 regulations behind rule r21 are held only as amended to 15 February 2017; no later change is claimed."

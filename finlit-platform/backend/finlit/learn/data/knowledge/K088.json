@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "Book building finds an IPO's price by asking investors how many shares they want and at what price, then setting one price from the bids. In a worked book printed in a 2009 prospectus, bids for 7,500 shares meet an offer of 3,000, and the price comes out at ₹22, the highest that sells every share.",
+   "lead": "Book building finds an IPO's price by asking investors how many shares they want and at what price, then setting one price from the bids. In a worked book printed in a 2009 prospectus, bids for 7,500 shares meet an offer of 3,000, and the book cuts off at ₹22, the highest that sells every share.",
    "body_html": "<p>Before a company lists, no market price exists for its shares. Book building is the method that most large Indian offers use to find one. The issuer publishes a range of prices, investors say how many shares they want and at what price, and the exchanges record every bid. When bidding ends, the issuer and its lead managers read the record, called the book, and settle one price.</p><p>The idea at the centre is a <b>demand curve</b>. Bids are sorted from the highest price down and added up. At a high price few shares are wanted; at each lower price the earlier bidders stay in and new ones join. The point at which the running total first covers the shares on offer is where the book cuts off. In the example above, demand is 1,500 shares at ₹23, half of what is offered, and 3,000 at ₹22, exactly enough.</p><p>The cut-off is a ceiling, not an order. The prospectuses that print such examples say the issuer finalises the price at or below it. The regulation says only that the price is determined on the basis of the bids received. No public authority sets it.</p><p>Real books do not always behave like the example. DLF priced in the middle of its band in 2007, Godrej Properties at the floor in 2009, and Innovision at the top of a band that had been lowered in 2026. In the United Kingdom, the book for Royal Mail in 2013 was still covered 27.6 times at the top of the range, so it could not show where demand would have run out.</p><p>What follows builds the curve one bid at a time, changes the bids to see what moves the price, sets out the Indian rules on how a book is run and shown, and closes with five offers. In one of them the book shrank after it closed. The Securities and Exchange Board of India (SEBI) issued interim directions in 2011, a tribunal changed them, and later orders split: one of 2022 found a charge of inflating the book not established against the four bidders it covered, while another records that a broker was restrained for four years for being instrumental in inflating it. The basics of a public offer are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p>"
   },
   {
@@ -3315,7 +3315,7 @@
   "calcs_recomputed": 59,
   "findings": 25,
   "fixed": 25,
-  "notes": 11,
+  "notes": 12,
   "notes_open": [
    "the order that restrained the broker in the Vaswani matter was not read; its outcome comes from a SEBI order of 29 November 2024, and its date is given two ways",
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",

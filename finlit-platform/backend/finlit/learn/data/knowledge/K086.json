@@ -11,7 +11,7 @@
    "key": "summary",
    "title": "Executive summary",
    "access": "free",
-   "lead": "In a fresh issue the company creates new shares and receives the money; in an offer for sale, existing owners sell shares they already hold and are paid themselves. SEBI's figures for India's 366 IPOs of 2025-26 show ₹1,08,584 crore (57.6%) going to selling shareholders and ₹80,032 crore to the companies.",
+   "lead": "In a fresh issue the company creates new shares and receives the money; in an offer for sale, existing owners sell shares they already hold and are paid themselves. FinLit's sums from SEBI's annual report put ₹1,08,584 crore (57.6%) of the ₹1,88,616 crore raised in 2025-26 with selling shareholders and ₹80,032 crore with the companies.",
    "body_html": "<p>The headline size of an IPO says how much investors pay. It does not say who is paid. Behind one number sit two separate transactions. In a fresh issue the company creates shares that did not exist before and takes the money. In an offer for sale, existing holders pass on shares they already own and take the money themselves. Many offers combine the two at a single price, so an applicant cannot tell from the allotted share which kind it was. The offer document can.</p><p>Three questions open it up. Who receives the money? Whose share count rises? Who is leaving, and how much of the holding goes? In a fresh issue the answers are the company, the company's own total, and nobody. In an offer for sale they are the sellers, nobody's, and the named sellers to the extent printed.</p><p>Three offers of late 2026 show the range. Jio Platforms made only new shares and raised ₹30,187.6 crore. Reliance Industries, its promoter, sold nothing and still went from 66.43% to 64.48% of the paid-up capital, because the total grew. Mahanadi Coalfields made no new share: Coal India sold 10% of it for ₹8,981.12 crore, and the prospectus states that the company receives no proceeds. Zetwerk did both, with ₹2,830.00 crore for the company and ₹2,182.33 crore for its sellers.</p><p>The split also decides which rules apply. The duty to reach 90% subscription on the Main Board, the monitoring of how money is spent and the caps on loosely described purposes all attach to the money a company raises, not to what sellers receive. Sellers have tests of their own, chiefly a one-year holding period on the Main Board and, in some offers, a ceiling on how much they can offer.</p><p>What follows shows where each figure sits in an offer document, works one real offer through from share count to cash, sets out the Indian rules in force and the changes SEBI's board announced on 22 December 2026, and ends with cases in which the stated use of the money went wrong. What an IPO is, and its steps up to listing, are in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to initial public offerings</a>.</p>"
   },
   {
@@ -3536,8 +3536,8 @@
   "date": "2026-12-26",
   "sources_reread": 26,
   "calcs_recomputed": 83,
-  "findings": 32,
-  "fixed": 32,
+  "findings": 33,
+  "fixed": 33,
   "notes": 30,
   "notes_open": [
    "the text does not say that the 75% institutional portion of a Regulation 6(2) issue cannot be underwritten (optional)",
