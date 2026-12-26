@@ -7,7 +7,8 @@ yet is a draft: no page, no search, no sitemap).
 The source file (schema version 1):
   doc_id, path, title, category (slug), sub (one line), as_of (ISO date: "data as of"), schema: 1,
   sections   the 13 sections, in order, each {key, title, access, lead, body_html}; keys and access as SECTIONS below;
-  sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
+  sources    [{id, publisher, document, section, url, published, read, no_link?}]: every source with its publication date and the date it was read;
+             no_link (a reason in words) cites the source in full without printing its address (kept in the file for checkers);
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
   rules      [{id, rule, instrument, effective, source, applies_to, effective_basis?, other_dates?, start_read?}]: the rules in force (circular number and effective date);
@@ -117,12 +118,60 @@ NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel
 # ------------------------------------------------------------------------------------------------ the list
 @lru_cache(maxsize=1)
 def registry() -> Tuple[Dict[str, str], ...]:
-    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary."""
+    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary,
+    synonyms (';'-separated: the words members type for the page, 4 to 8 for a written document; see synonym_faults)."""
     if not LIST.exists():
         return ()
     with open(LIST, newline="", encoding="utf-8") as f:
         rows = tuple(dict(r) for r in csv.DictReader(f))
     return rows
+
+
+SYNONYMS_MIN, SYNONYMS_MAX, SYNONYM_PAGES_MAX = 4, 8, 2
+
+
+def _topic_names(name: str) -> List[str]:
+    """A page's name and its parts on either side of ':' or a dash, as FinLit AI's explanation path matches them."""
+    parts = [name] + [x for x in re.split(r"\s*:\s*|\s+[–—-]\s+", name) if x]
+    return [p.strip().casefold() for p in parts if p.strip()]
+
+
+def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
+    """The synonyms column's rules over the whole doc list (tree.doc_list()): a written K document lists 4 to 8, each 1 to 60 characters; no
+    synonym of a K document is listed on 3 or more pages (FinLit AI ignores it then); and none names another page's topic (its name, or a part
+    of its name on either side of ':' or a dash); and a published K document's form is on no other published page. Returns the faults, empty
+    when sound."""
+    out: List[str] = []
+    written = set(files())
+    published = {d["doc_id"] for d in docs if d.get("phase") == 1 or (d.get("family") == "K" and d["doc_id"] in written)}
+    pages: Dict[str, set] = {}
+    for d in docs:
+        for w in d.get("synonyms") or []:
+            pages.setdefault(w.casefold(), set()).add(d["doc_id"])
+    names: Dict[str, set] = {}
+    for d in docs:
+        for n in _topic_names(d.get("name") or ""):
+            names.setdefault(n, set()).add(d["doc_id"])
+    for d in docs:
+        if d.get("family") != "K":
+            continue
+        syn = d.get("synonyms") or []
+        if d["doc_id"] in written and not SYNONYMS_MIN <= len(syn) <= SYNONYMS_MAX:
+            out.append(f"{d['doc_id']}: {len(syn)} synonyms; a written document lists {SYNONYMS_MIN} to {SYNONYMS_MAX}")
+        for w in syn:
+            if not 0 < len(w) <= 60:
+                out.append(f"{d['doc_id']}: synonym {w!r} is not 1 to 60 characters")
+            if len(pages.get(w.casefold(), ())) > SYNONYM_PAGES_MAX:
+                out.append(f"{d['doc_id']}: synonym {w!r} is listed on {len(pages[w.casefold()])} pages ({', '.join(sorted(pages[w.casefold()]))}); FinLit AI ignores it")
+            # one page per form (the coordinator, 26 Dec 2026): FinLit AI's picker gives no page on a tie, so a K document's form may not sit on
+            # another published page; a form moves to a K page in the same pull request that publishes the page, and leaves the B row there
+            shared = sorted(x for x in pages.get(w.casefold(), ()) if x != d["doc_id"] and x in published)
+            if d["doc_id"] in published and shared:
+                out.append(f"{d['doc_id']}: synonym {w!r} is also on published page(s) {', '.join(shared)}; one page per form")
+            other = names.get(w.casefold(), set()) - {d["doc_id"]}
+            if other:
+                out.append(f"{d['doc_id']}: synonym {w!r} names another page's topic ({', '.join(sorted(other))})")
+    return out
 
 
 def primaries(doc_id: str) -> List[str]:
@@ -204,6 +253,9 @@ def _src_html(doc: Dict[str, Any]) -> str:
         if s.get("section"):
             bits.append(_html.escape(s["section"]))
         link = f'<a class="kd-lk2" href="{_html.escape(s.get("url") or "")}" rel="noopener">{_html.escape(s.get("url") or "")}</a>'
+        if str(s.get("no_link") or "").strip():
+            # cited in full without its address (the coordinator, 26 Dec 2026): the address stays in the file for checkers, never on the page
+            link = f"Not linked: {_html.escape(str(s['no_link']).strip())}."
         items.append(f'<li id="src-{_html.escape(s.get("id") or "")}">{", ".join(b for b in bits if b)}. Published {_html.escape(published_text(s.get("published")))}; '
                      f'read {s.get("read")}. {link}</li>')
     return '<h3>Sources</h3><ol class="kd-src">' + "".join(items) + "</ol>" if items else ""
@@ -627,6 +679,11 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         for f in ("publisher", "document", "url"):
             if not s.get(f):
                 err.append(f"source_date: source {sid} has no {f}")
+        if "no_link" in s:
+            if len(str(s.get("no_link") or "").strip()) < 10:
+                err.append(f"no_link: source {sid} withholds its address but gives no reason in words")
+            elif s.get("url") and s["url"] in json.dumps({**doc, "sources": [x for x in doc.get("sources") or [] if x is not s]}, ensure_ascii=False):
+                err.append(f"no_link: source {sid}'s address appears elsewhere in the document; a withheld address is kept only in its source entry")
         pub = _published(s.get("published"))
         if pub is None:
             err.append(f"source_date: source {sid} has no publication date (a day, or the month or year the page prints)")

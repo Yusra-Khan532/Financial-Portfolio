@@ -588,3 +588,80 @@ def test_a_figure_in_the_summarys_first_sentence_is_listed_for_the_checker():
     assert [w for w in run(d)[1] if w.startswith("lead_first")]
     summ["lead"] = "An IPO is a company's first sale of its shares to the public. India listed 366 companies through IPOs in 2025-26."
     assert not [w for w in run(d)[1] if w.startswith("lead_first")]
+
+
+def test_the_synonyms_column_is_sound_over_the_whole_doc_list():
+    """knowledge_docs.csv's synonyms (the words members type for a page, carried into tree.knowledge_docs for FinLit AI's explanation path):
+    a written document lists 4 to 8; none is on 3 or more pages; none names another page's topic (coordinator, 26 Dec 2026)."""
+    from finlit.learn import tree
+    docs = list(tree.doc_list())
+    k = {d["doc_id"]: d for d in docs if d["family"] == "K"}
+    assert len(k) == 199 and all(isinstance(d["synonyms"], list) for d in k.values())
+    assert knowledge.synonym_faults(docs) == []
+
+
+def test_a_synonym_on_three_pages_or_naming_another_topic_is_a_fault():
+    base = [{"doc_id": "K900", "family": "K", "name": "Share Buybacks", "synonyms": ["buyback", "shares wapas kharidna"]},
+            {"doc_id": "X1", "family": "B", "name": "Bond Prices: How Yields Move", "synonyms": ["buyback"]},
+            {"doc_id": "X2", "family": "B", "name": "Dividends", "synonyms": []}]
+    assert knowledge.synonym_faults(base) == []
+    three = [dict(d) for d in base]
+    three[2]["synonyms"] = ["buyback"]
+    assert any("listed on 3 pages" in f for f in knowledge.synonym_faults(three))
+    shared = [dict(d, phase=1) for d in base]                  # K900 and X1 both published with "buyback": one page per form
+    assert any("also on published page(s) X1" in f for f in knowledge.synonym_faults(shared))
+    other = [dict(d) for d in base]
+    other[0]["synonyms"] = ["buyback", "bond prices"]          # a part of X1's name before ':'
+    assert any("names another page's topic (X1)" in f for f in knowledge.synonym_faults(other))
+    other[0]["synonyms"] = ["Dividends"]
+    assert any("(X2)" in f for f in knowledge.synonym_faults(other))
+
+
+def _all_k_published(monkeypatch, synonyms=None):
+    """The page finder as it will be with all 199 K documents written (phase 1), optionally with synonyms for some."""
+    from finlit.learn import tree
+    base = list(tree.phase1())
+    ks = []
+    for d in tree.knowledge_docs():
+        d = dict(d, phase=1)
+        if synonyms and d["doc_id"] in synonyms:
+            d["synonyms"] = synonyms[d["doc_id"]]
+        ks.append(d)
+    monkeypatch.setattr(tree, "phase1", lambda: tuple(base + ks))
+
+
+def test_a_plain_word_keeps_the_trees_docs_ahead_of_the_knowledge_centre(monkeypatch):
+    from finlit.learn import api as learn_api
+    _all_k_published(monkeypatch)
+    comp = {"kind": "company", "symbol": "BANKX", "name": "Bank X", "title": "Bank X", "to": "/learn/sectors/financial-services/banks/private-sector-bank",
+            "sub": "Opens its doc: Private Sector Bank"}
+    titles = [r["title"] for r in learn_api.rank_docs("bank", [comp])]
+    assert set(titles[:2]) == {"Banks", "Bank credit and deposits"}
+    assert titles.index("Bankruptcy and Insolvency") > titles.index("Banks")
+
+
+def test_an_exact_name_or_synonym_still_opens_the_knowledge_centre_page(monkeypatch):
+    from finlit.learn import api as learn_api
+    _all_k_published(monkeypatch, {"K093": ["GMP", "grey market premium"]})
+    assert learn_api.rank_docs("bankruptcy and insolvency", [])[0]["title"] == "Bankruptcy and Insolvency"
+    assert learn_api.rank_docs("ipo allotment and basis of allotment", [])[0]["title"] == "IPO Allotment and Basis of Allotment"
+    assert learn_api.rank_docs("grey market premium", [])[0]["title"] == "Grey Market Premium (GMP)"
+    # a synonym B93 (an economy-level concept page) also lists goes to B93 first, the K page next: "ipo allotment"
+    titles = [r["title"] for r in learn_api.rank_docs("ipo allotment", [])]
+    assert titles[0].startswith("Shareholder events") and titles[1] == "IPO Allotment and Basis of Allotment"
+
+
+def test_a_source_cited_without_its_address_never_shows_the_address():
+    """no_link (the coordinator, 26 Dec 2026: some sources are cited in full without a link; the reason is printed, so it must not point readers to the material): the address
+    stays in the file for checkers and appears nowhere in the built page; the audit wants a reason in words and the address nowhere else."""
+    d = good()
+    url = d["sources"][0]["url"] = "https://www.iima.ac.in/grey-market-study.pdf"
+    d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
+    assert not [e for e in run(d)[0] if e.startswith("no_link")]
+    built = json.dumps(knowledge.to_pack(d), ensure_ascii=False)
+    assert url not in built and "Not linked: FinLit follows SEBI&#x27;s advisory of December 2026 on grey market premium material." in built
+    d["sources"][0]["no_link"] = "x"
+    assert any(e.startswith("no_link") and "no reason" in e for e in run(d)[0])
+    d["sources"][0]["no_link"] = "FinLit follows SEBI's advisory of December 2026 on grey market premium material"
+    d["sections"][1]["body_html"] += f'<p>See {url}.</p>'
+    assert any(e.startswith("no_link") and "elsewhere" in e for e in run(d)[0])
