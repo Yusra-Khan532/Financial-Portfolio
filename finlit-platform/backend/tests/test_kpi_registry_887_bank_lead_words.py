@@ -87,6 +87,8 @@ from finlit.kpireg import nbfc_deck as ND          # noqa: E402
     (DM.reader_for("airlines"), "We carried over 5 million passengers in the quarter.", "passengers"),
     (DM.reader_for("airlines"), "We now have a 2.5x larger fleet than at listing.", "fleet"),
     (BD.read, "3yr CAGR: CASA Domestic – 7.5%.", "casa"),
+    (DM.reader_for("airlines"), "200+ fleet", "fleet"), (BD.read, "PCR as at Sep-26 – above 85% across segments", "pcr"),
+    (DR.read_pharma, "R&D Investment (Rs Cr) – More than doubled during the last 4 years", "rnd_spend"),
 ])
 def test_a_sentences_cumulative_average_bounded_or_guided_figure_is_never_the_quarters(fn, sentence, kpi):
     vals, checks = fn([sentence], F)

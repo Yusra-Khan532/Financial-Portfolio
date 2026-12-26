@@ -46,6 +46,7 @@ class Spec:
     context: Optional[Pattern[str]] = None  # words the page must hold (a geography or market split)
     rows_only: bool = False                 # never from a sentence
     implied: str = ""                       # the unit the label itself says ("EBITDA/t" is per tonne), used when nothing else is printed
+    cumulative: bool = False                # the measure is a running total ("ANDAs filed" to date): "cumulative" is its own word, not a doubt
     lead: Optional[Pattern[str]] = None     # when set, the only words allowed before the label (a bullet, a number, "Bank", "Total"): any other
     #                                         word ("Retail GNPA", "Domestic NIM", "AMC subsidiary RoA") is another measure, dropped and counted
 
@@ -60,8 +61,9 @@ _ENUM = re.compile(r"^\s*\(?(?:\d{1,2}|[a-h]|[ivx]{1,4})[.):]\s+", re.I)   # "1.
 
 # a sentence whose figure is not the quarter's own exact level (the live audit of 26 Dec 2026): cumulative or to date, an average or a monthly
 # figure, a bound ("over", "above", "more than", "nearly", "approximately"), a multiple ("3.5x"), guidance, or an analyst's question
-_VAGUE = re.compile(r"\bcumulative|\bto\s+date\b|\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\d|\babove\b|\bmore\s+than\b|"
-                    r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|\d\s*x\b|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
+_CUMULATIVE = re.compile(r"\bcumulative|\bto\s+date\b|\bsince\s+inception\b", re.I)
+_VAGUE = re.compile(r"\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\d|\babove\b|\bmore\s+than\b|"
+                    r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|\d\s*x\b|\d\+|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
 
 
 def lead_ok(spec: "Spec", before: str) -> bool:
@@ -111,7 +113,7 @@ PHARMA_SPECS: Tuple[Spec, ...] = (
     Spec("anda_pending", _p(r"\bandas?\b[^.\n%]{0,40}?pending|pending\s+(?:us\s*fda\s+|usfda\s+|fda\s+)?approvals?"), "count", 0.0, 3000.0,
          skip=_p(r"approved|received|tentative|nda\b(?!s)")),
     Spec("anda_filed", _p(r"\bandas?\s+(?:filed|filings)|cumulative\s+(?:anda|filings)|anda\s+filings?|total\s+andas?"), "count", 1.0, 3000.0,
-         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter")),
+         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter"), cumulative=True),
 )
 
 CEMENT_SPECS: Tuple[Spec, ...] = (
@@ -384,7 +386,8 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                     drop(f"{spec.kpi}: not a row")
                     break
                 text = ln if row_form else next((s for s in _sentences(ln) if (k := spec.label.search(s)) and lead_ok(spec, s[:k.start()])), ln)
-                if not row_form and _VAGUE.search(text):
+                rest = spec.label.sub(" ", text)          # the label's own words ("Average ticket price", "Cumulative ANDAs") are the measure
+                if not row_form and (_VAGUE.search(rest) or (not spec.cumulative and _CUMULATIVE.search(rest))):
                     drop(f"{spec.kpi}: not the quarter's own figure")
                     break
                 if bps and not row_form:
