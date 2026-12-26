@@ -27,6 +27,8 @@ You get only the finished document (JSON). Your job is to find every error.
     Check the writer's orders table line by line against the orders, and that every running matter has its pending/as-of line.
     A figure in an order's table may be the firm's own, and the order may reject it: read the findings before using the table (KC-2's K073).
     A rule that names only a circular rescinded by a master circular's appendix needs "now Master Circular ..., para ..." (KC-1).
+    Read the sentences too, not only the rules: a rescinded circular must not be told in the present tense as if it still speaks (KC-2's K072).
+    An industry body's guideline may have been revised by its own later circulars (AMFI's factsheet guidelines of 2007 by Nos. 61 and 64 of 2015-16): look for them.
 4b. Synonyms: are there 4 to 8, in words a member would type (English and Hinglish), each about this page and none naming another page's
    topic? List any that fail. And does any section lead or FAQ answer open its first sentence with a figure, or lack the topic's own words?
    Quote each one.
