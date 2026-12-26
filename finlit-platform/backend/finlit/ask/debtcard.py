@@ -52,10 +52,13 @@ TIMEOUT_MS = 4000
 MARK = "†"
 
 # One query: the members, their names and NSE industry, and the balance-sheet part of one stored "financials" section each (consolidated first).
-SQL = ("SELECT m.symbol, c.name, cc.industry, s.statement, s.bs FROM index_members m "
+# The statement is chosen first (a key lookup), and only that one stored section is parsed: one JSON per member, each parsed and dropped in turn
+# inside Postgres, and only its balance-sheet part (about 1 KB) sent back.
+SQL = ("SELECT m.symbol, c.name, cc.industry, st.statement, (s.body::jsonb) #> '{yearly,bs}' AS bs FROM index_members m "
        "LEFT JOIN companies c ON c.symbol = m.symbol LEFT JOIN company_classification cc ON cc.symbol = m.symbol "
-       "LEFT JOIN LATERAL (SELECT x.statement, (x.body::jsonb) #> '{yearly,bs}' AS bs FROM snapshots x WHERE x.section = 'financials' "
-       "AND x.symbol = m.symbol ORDER BY (x.statement = 'consolidated') DESC LIMIT 1) s ON true "
+       "LEFT JOIN LATERAL (SELECT x.statement FROM snapshots x WHERE x.section = 'financials' AND x.symbol = m.symbol "
+       "ORDER BY (x.statement = 'consolidated') DESC LIMIT 1) st ON true "
+       "LEFT JOIN snapshots s ON s.symbol = m.symbol AND s.statement = st.statement AND s.section = 'financials' "
        "WHERE m.index_code = $1 ORDER BY m.symbol")
 
 

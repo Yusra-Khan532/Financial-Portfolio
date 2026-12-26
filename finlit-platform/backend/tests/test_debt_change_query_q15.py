@@ -49,6 +49,8 @@ async def test_one_query_over_five_hundred_members_is_timed(store):  # noqa: F81
             rows = await D.read(conn, "NIFTY500")
             runs.append(time.perf_counter() - t)
         got = D.compare(rows, 3)
+        plan = "\n".join(r[0] for r in await conn.fetch("EXPLAIN (ANALYZE, VERBOSE, BUFFERS) " + D.SQL, "NIFTY500"))
+        sent = sum(len(json.dumps(r["bs"])) for r in rows)
         await conn.execute("DELETE FROM index_members WHERE index_code = 'NIFTY500'")
         await conn.execute("DELETE FROM snapshots WHERE symbol LIKE 'S%' AND section = 'financials'")
         await conn.execute("DELETE FROM company_classification WHERE symbol LIKE 'S%'")
@@ -57,5 +59,7 @@ async def test_one_query_over_five_hundred_members_is_timed(store):  # noqa: F81
     assert len(got["lenders"]) == 50 and len(got["moved"]) == 450 and all(m["change"] == -300.0 for m in got["moved"])
     size = len(body(1, "consolidated"))
     print(f"\ndebt-change query, {N} members, {size // 1000} KB a stored section (+{N // 2} standalone copies): "
-          + ", ".join(f"{x * 1000:.0f} ms" for x in runs))
+          + ", ".join(f"{x * 1000:.0f} ms" for x in runs) + f"; sent back {sent // 1000} KB in all")
+    assert "Index Only Scan using snapshots_pkey on public.snapshots x" in plan     # the statement chosen without reading a body
+    assert plan.count("loops=500") >= 3
     assert min(runs) < D.TIMEOUT_MS / 1000
