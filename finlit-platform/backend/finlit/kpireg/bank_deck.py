@@ -18,7 +18,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .deck_results import Spec, _p, labels, read_deck
 
-READER = "bank-deck-2"   # 2 (23 Dec): A14's head reader reads a head that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") and keeps
+READER = "bank-deck-3"   # 3 (26 Dec): RoE read from "RoE" / "RoAE" only; "roae?" had matched "ROA" and missed "ROE" (found live)
+#        bank-deck-2   # 2 (23 Dec): A14's head reader reads a head that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") and keeps
 #                         "(% of total deposits)" with its label, so the decks read by bank-deck-1 are read again
 _AHEAD = r"guidance|outlook|target|expect|aspir|going\s+forward"
 # a qualifier in brackets right after the label ("(%)", "(annualised, %)", "(% of total deposits)", "(incl. TWO)") is part of the label, so the
@@ -31,7 +32,7 @@ SPECS: Tuple[Spec, ...] = (
     Spec("pcr", _p(r"(?:provision(?:ing)?\s+coverage(?:\s+ratio)?|\bpcr\b)" + _Q), "%", 20.0, 100.0,
          skip=_p(r"\bexcl|excluding|without|w/o|" + _AHEAD)),
     Spec("credit_cost", _p(r"credit\s+costs?(?:\s+ratio)?" + _Q), "%", -2.0, 10.0, skip=_p(_AHEAD)),
-    Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\broae?\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
+    Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\bro(?:a)?e\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
 )
 LABELS = labels(SPECS)
 
