@@ -393,6 +393,160 @@ def test_a_joint_entry_s_one_word_part_counts_only_in_capitals():
     assert G.side_meanings(("call", "put")) == (None, None) and G.exact_entry("large") is None
 
 
+# ------------------------------------------------------------------------------------------------ wider shapes (the coordinator, 27 Dec 2026)
+@pytest.mark.parametrize("q,kind", [
+    ("What is a share, and what do I own when I buy one?", "what"),
+    ("What is the stock market, and how does a share price move?", "what"),
+    ("What is risk, and why does a higher return come with more risk?", "what"),
+    ("How do I buy my first share: demat, trading account and broker?", "how"),
+    ("Why should I diversify?", "why"),
+    ("What is the repo rate, and how does it reach my loan and FD rates?", "what"),
+    ("How do banks react when the RBI changes rates?", "how"),
+    ("How does an ETF keep its price close to its NAV (creation and redemption)?", "how"),
+    ("How do I file a complaint against a broker or company through SCORES?", "how"),
+    ("How do stocks, bonds and gold usually behave in a slowdown?", "how"),
+    ("How does a leveraged buyout create returns (debt, growth, multiple expansion)?", "how"),
+    ("How do banks make money?", "how"),
+    ("What do I own when I buy a share?", "what"),
+    ("How are IPO shares priced?", "how"),
+    ("How is the repo rate set?", "how"),
+])
+def test_a_general_question_in_any_plain_shape_is_taken(q, kind):
+    assert G.kind_of(q) == kind
+
+
+@pytest.mark.parametrize("q", [
+    "How does Reliance make money?", "How did my SIP do?", "Why should I buy HDFC Bank?", "How do I sell my shares today?",
+    "How is the market today?", "How are IT stocks doing?", "Why is TCS falling?", "How much tax do I owe on my shares?",
+    "How do banks look this quarter?", "Should I diversify into gold now?", "Why is Infosys rising today?", "How is HDFC Bank doing this quarter?",
+    "How are my mutual funds performing?", "How does Tata Motors earn money?", "Why are bank stocks falling?", "How do I exit my SIP?",
+    "Why should we hold cash now?", "How is Nifty looking?", "How are FIIs positioned this week?", "How did the market close today?",
+    "How does the Sensex look right now?", "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
+    "Why is this ETF trading at a 5% premium to its NAV?", "How is the People's Bank of China easing policy, and what tools does it use?",
+    "How do I calculate tax on selling shares I bought in 2015 (grandfathering)?",
+    "Reliance paise kaise kamata hai?", "Mera SIP kaisa chal raha hai?", "HDFC Bank kyun khareedna chahiye?", "Aaj market kaisa hai?",
+    "IT stocks kaise chal rahe hain abhi?", "TCS kyun gir raha hai?", "Mujhe kitna tax dena hoga mere shares par?",
+    "Kya abhi gold mein diversify karna chahiye?",
+])
+def test_a_company_a_holding_a_decision_or_a_day_s_move_is_never_general(q):
+    assert G.kind_of(q) is None
+
+
+def test_an_entry_s_own_short_form_comes_before_a_joint_entry_s_part():
+    a, b = G.side_meanings(("FII", "DII"))
+    assert a["term"].startswith("Foreign institutional investors") and b["term"].startswith("Domestic institutional investors")
+    assert G.side_meanings(("CPI", "WPI"))[0]["term"].startswith("CPI and WPI")          # no own entry: the joint one, as before
+
+
+# ------------------------------------------------------------------------------------------------ explainer pages' figures (the coordinator, 27 Dec 2026)
+def _kp(text, doc_id="K196", as_of="2026-12-20", heading="Gains on listed shares", section="Capital gains"):
+    return {"doc_id": doc_id, "doc": "Taxing your investments", "section": section, "heading": heading, "as_of": as_of, "text": text,
+            "cite": "FinLit Learn: Taxing your investments › Capital gains › Gains on listed shares · 20 Dec 2026", "link": "/learn/knowledge/x"}
+
+
+TAX = "Gains on listed shares held over a year are taxed at 12.5% on the part above ₹1.25 lakh in a year. Shorter holdings are taxed at 20%."
+
+
+def test_an_explainer_page_keeps_a_dated_part_that_carries_a_rate_and_drops_one_that_opens_with_it():
+    assert G._usable([_kp(TAX)]) == [_kp(TAX)]                                                    # K, dated: kept
+    assert G._usable([_kp(TAX, doc_id="B90")]) == [_kp(TAX, doc_id="B90")]                       # a concept doc: kept too
+    assert G._usable([_kp(TAX, as_of=None)]) == []                                                # undated: its figure cannot be shown
+    assert G._usable([_kp("12.5% is the rate on long-term gains from listed shares.")]) == []      # opens with the figure
+    assert G._usable([_kp("In 2024 the rate on long-term gains rose.")]) != []                  # a dated lead-in, not a figure as its first word
+    assert G._usable([_kp(TAX, doc_id="A12")]) == []                                              # any other page: as before
+    assert G._usable([_kp(TAX, doc_id="B24")]) == []                                              # an economy data page (B01-B41) too
+
+
+def test_a_kept_explainer_part_is_shown_beside_its_source_and_as_of_date():
+    p = G._usable([_kp(TAX)])[0]
+    assert G._cite(p).endswith("· 20 Dec 2026, finlitventures.com/learn/knowledge/x)")
+
+
+def test_the_on_topic_check_reads_a_part_s_faq_question_and_shows_it_with_the_part():
+    q = "How are capital gains on shares taxed?"
+    bare = _kp("Holdings sold after a year pay a lower rate than those sold sooner, on the part above a yearly exemption.",
+               heading="How are capital gains on shares taxed?")
+    got = G.on_topic(q, [bare])
+    assert got and got[0]["_head"] == "How are capital gains on shares taxed?"
+    assert G._shown(got[0], 20).startswith("How are capital gains on shares taxed: Holdings sold after a year")
+    off = _kp("Holdings sold after a year pay a lower rate than those sold sooner.", heading="Stamp duty on transfers")
+    assert G.on_topic(q, [off]) == []                                                            # a heading off the question lets nothing in
+    assert G.on_topic(q, [dict(bare, doc_id="B24")]) == []                                       # a data page's heading counts for nothing
+
+
+async def test_answer_never_replaces_with_a_reply_whose_shown_text_is_off_the_question(monkeypatch):
+    """CUR-18 on the 623 bank (27 Dec 2026): a part let in by its FAQ question was shown without it by the house shape and read as off the
+    question; the reply as shown is judged once more, and today's reply stays when it fails."""
+    monkeypatch.setattr(G, "learn_pages", lambda: PAGES)
+    q = "How does an iron condor work, and what is its maximum loss?"
+    assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is not None
+    monkeypatch.setattr(G, "shaped", lambda *a, **k: {"text": "- Taiwan's export orders rose in November. (FinLit Learn: Taiwan › Orders)"})
+    assert await G.answer(_GW([PIECE]), q, (), time.monotonic() + 5) is None
+
+
+# KC-PLAN's first sentences from the written Knowledge Centre documents (workspace task #796, 27 Dec 2026): figures later in the sentence
+KC_FIRST = [
+    "SEBI's 2026 Regulations define a unit as one undivided share in a scheme's assets, require a mutual fund to be",
+    "The Russell 2000, a US small cap index, takes companies ranked 1,001 to 3,000 by market value, while India's c",
+    "In November 2026 the ten largest schemes averaged 32.0 days and the five largest 42.0.",
+    "A size rule controls how a fund is labelled, not how far it can fall: from their 2024 highs the median drop was 18.5% in flexi cap funds",
+    "SEBI's February 2024 email named moderating inflows as one way to protect investors already in a scheme.",
+]
+
+
+@pytest.mark.parametrize("sentence", KC_FIRST)
+def test_a_knowledge_centre_sentence_whose_figure_comes_later_is_kept_dated(sentence):
+    assert not G._opens_with_figure(sentence)
+    assert G._usable([_kp(sentence)]) == [_kp(sentence)]
+    assert G._usable([_kp(sentence, doc_id="A12")]) == [] or not G._FIGURE.search(G._first_sentence(sentence))
+
+
+@pytest.mark.parametrize("sentence", ["12.5% is the rate on gains from listed shares held over a year.", "₹1.25 lakh of gains a year is exempt.",
+                                      "2024 changed the rates on capital gains."])
+def test_a_sentence_whose_first_word_is_a_figure_opens_with_it(sentence):
+    assert G._opens_with_figure(sentence) and G._usable([_kp(sentence)]) == []
+
+
+@pytest.mark.parametrize("q", [
+    "How is gold trading?", "How is the rupee against the dollar?", "How is the monsoon this season?", "How is inflation in India?",
+    "How are PSU banks valued?", "How are midcaps placed?", "How are defence orders growing?", "How is wipro margin so low?",
+    "How are NBFCs funded, and what happens when funding markets tighten?",
+    "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",
+])
+def test_how_is_or_are_takes_only_the_closing_verb_list_never_today_s_state(q):
+    assert G.kind_of(q) is None
+
+
+@pytest.mark.parametrize("q", ["how can i upgrade to platinum", "Why should I trust FinLit?", "What does a Platinum plan include?",
+                               "How do I cancel my subscription?"])
+def test_finlit_s_own_service_is_never_a_general_subject(q):
+    assert G.kind_of(q) is None
+
+
+async def test_the_last_guard_reads_hyphens_as_spaces_on_both_sides(monkeypatch):
+    """The coordinator (27 Dec 2026): the last guard compares the question and the reply with hyphens between words as spaces, so "price-return"
+    meets "Price return" (the grader itself is untouched). MKT-27 still scores 0 there: the grader counts price, return and total as generic
+    words (ontopic._GENERIC), so its question keeps no topic word; that is the grader's, not the hyphen's."""
+    seen = []
+    import finlit.ask.ontopic as O
+    monkeypatch.setattr(O, "on_topic", lambda q, t, *a, **k: seen.append((q, t)) or 1.0)
+    monkeypatch.setattr(G, "learn_pages", lambda: [])
+    got = await G.answer(_GW([]), "What is the difference between price-return and total-return indices?", (), time.monotonic() + 5)
+    assert got and seen and "price return and total return" in seen[-1][0] and "-return" not in seen[-1][0]
+    assert G._unhyphen("price-return and total-return") == "price return and total return" and G._unhyphen("a - b") == "a - b"
+
+
+def test_kc_plan_s_688_first_sentences_open_with_a_figure_exactly_where_flagged():
+    """KC-PLAN's every section lead and FAQ answer in the 29 written Knowledge Centre documents (workspace #796, updates 7312-7318, 27 Dec
+    2026), flagged O (opens with a figure), F (a figure later) or - (none): the rule drops exactly the O rows and keeps the rest, dated."""
+    from pathlib import Path
+    rows = [x.split("\t") for x in (Path(__file__).parent / "fixtures" / "kc_first_sentences_796.tsv").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 688
+    assert [r[:2] for r in rows if G._opens_with_figure(r[3])] == [r[:2] for r in rows if r[2] == "O"]
+    kept = [r for r in rows if G._usable([_kp(r[3], doc_id=r[0])])]
+    assert len(kept) == 685
+
+
 @pytest.mark.parametrize("fn", ["kind_of", "sides_of", "terms_in", "exact_entry"])
 def test_each_entrance_collapses_whitespace_and_reads_a_run_of_tabs_fast_and_the_same(fn):
     """CodeQL (27 Dec 2026) on sides_of: "define\\t" then many "\\t\\t". The patterns read single spaces and bounded subjects, and each entrance
@@ -414,3 +568,27 @@ async def test_answer_reads_a_run_of_tabs_fast(monkeypatch):
     t = time.monotonic()
     await G.answer(_GW([]), "define\t" + "\t\t" * 5000, (), time.monotonic() + 5)
     assert time.monotonic() - t < 2.0
+
+
+async def test_a_difference_the_grader_cannot_judge_stands_when_both_sides_names_stand_in_it(monkeypatch):
+    """MKT-27 (the coordinator, 27 Dec 2026): price, return and total are generic to the grader, so it keeps no word of its own and its 0 judges
+    nothing; the last guard then asks that both sides' Glossary names stand in the reply, and the correct table returns."""
+    monkeypatch.setattr(G, "learn_pages", lambda: [])
+    q = "What is the difference between price-return and total-return indices?"
+    assert G._grader_blind(q, G.sides_of(q))
+    got = await G.answer(_GW([]), q, (), time.monotonic() + 5)
+    assert got and got["text"].startswith("Price return: ") and "| Price return | Total return |" in got["text"]
+
+
+def test_the_grader_is_blind_only_when_its_own_words_are_the_difference_and_the_two_sides():
+    assert G._grader_blind("What is the difference between price return and total return?", ("price return", "total return"))
+    assert not G._grader_blind("What is the difference between price return and total return for gold mining stocks in Peru?",
+                               ("price return", "total return"))
+
+
+def test_a_reply_without_both_sides_names_is_not_kept_by_the_blind_rule():
+    q = "What is the difference between price return and total return?"
+    sides = ({"term": "Price return"}, {"term": "Total return"})
+    assert G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Total return: y.")
+    assert not G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Something else.")
+    assert not G._both_sides_stand(q, "what", ("price return", "total return"), sides, "Price return: x. Total return: y.")
