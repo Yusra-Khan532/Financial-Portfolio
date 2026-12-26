@@ -391,3 +391,26 @@ def test_two_sides_one_joint_entry_lists_are_held_by_it_and_given_once(a, b, ter
 
 def test_a_joint_entry_s_one_word_part_counts_only_in_capitals():
     assert G.side_meanings(("call", "put")) == (None, None) and G.exact_entry("large") is None
+
+
+@pytest.mark.parametrize("fn", ["kind_of", "sides_of", "terms_in", "exact_entry"])
+def test_each_entrance_collapses_whitespace_and_reads_a_run_of_tabs_fast_and_the_same(fn):
+    """CodeQL (27 Dec 2026) on sides_of: "define\\t" then many "\\t\\t". The patterns read single spaces and bounded subjects, and each entrance
+    collapses the text once: a long run of tabs is read fast and the same as a space."""
+    f = getattr(G, fn)
+    for q in ["define\t" + "\t\t" * 5000, "what is the difference between\t" + "\t\t" * 5000 + "x", "how does " + "\t\t" * 5000 + "work?"]:
+        t = time.monotonic()
+        f(q)
+        assert time.monotonic() - t < 1.0
+    tabbed, plain = "What is the difference between\t\tan FD\t\tand a\t\tdebt fund?", "What is the difference between an FD and a debt fund?"
+    norm = (lambda r: [x["term"] for x in r]) if fn == "terms_in" else (lambda r: r and r["term"]) if fn == "exact_entry" else (lambda r: r)
+    if fn == "exact_entry":
+        tabbed, plain = "fixed\t\t\tdeposit", "fixed deposit"
+    assert norm(f(tabbed)) == norm(f(plain))
+
+
+async def test_answer_reads_a_run_of_tabs_fast(monkeypatch):
+    monkeypatch.setattr(G, "learn_pages", lambda: [])
+    t = time.monotonic()
+    await G.answer(_GW([]), "define\t" + "\t\t" * 5000, (), time.monotonic() + 5)
+    assert time.monotonic() - t < 2.0
