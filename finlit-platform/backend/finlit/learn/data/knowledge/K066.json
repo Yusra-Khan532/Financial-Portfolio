@@ -4920,7 +4920,8 @@
    "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102 of 24 September 2019, paras 3.1 and 13.1; now MC para 9.3.4",
    "effective": "2019-09-24",
    "source": "s24",
-   "applies_to": "mutual fund schemes in general; fund of funds, schemes with exposure to exchange-traded commodity derivatives, schemes with at least 80% of assets overseas and schemes that cannot capture same-day values have their own timelines"
+   "applies_to": "mutual fund schemes in general; fund of funds, schemes with exposure to exchange-traded commodity derivatives, schemes with at least 80% of assets overseas and schemes that cannot capture same-day values have their own timelines",
+   "effective_basis": "issue"
   },
   {
    "id": "r7",
@@ -5068,7 +5069,8 @@
    "effective": "2018-06-05",
    "source": "s99",
    "applies_to": "asset management companies, for their mutual fund schemes; infrastructure debt fund schemes are left out",
-   "other_dates": "On the fund house's own website it began on 1 March 2018 for existing schemes; infrastructure debt fund schemes have been left out since 15 April 2019"
+   "other_dates": "On the fund house's own website it began on 1 March 2018 for existing schemes; infrastructure debt fund schemes have been left out since 15 April 2019",
+   "effective_basis": "issue"
   },
   {
    "id": "r23",
