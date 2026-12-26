@@ -237,6 +237,45 @@ def read_for(question: str) -> Optional[str]:
     return m.group("f").strip() if m else None
 
 
+# M9 Q5 (the coordinator, 26 Dec 2026): how a valuation ratio is read for a kind of company, from the Glossary entries that say it. Each kind
+# names the entries (by Glossary key) and the field holding the line; a kind no entry covers is said plainly, never "read the same way".
+READ_KINDS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[str, str, str], ...]], ...] = (
+    (re.compile(r"\b(?:banks?|lenders?|nbfcs?|finance compan(?:y|ies)|insurers?|insurance compan(?:y|ies)|asset[- ]heavy)\b", re.I),
+     "a bank, an insurer or an asset-heavy company",
+     (("pricetobookratiopb", "why", "Price-to-book (P/B) is read beside the P/E"), ("bookvalue", "why", "Book value"))),
+    (re.compile(r"\b(?:it compan(?:y|ies)|it services|software|technology compan(?:y|ies)|tech compan(?:y|ies)|it)\b", re.I),
+     "an IT company", (("pricetoearningsratiope", "", "the P/E is the usual reading, against the company's own history and its peers "
+                       "(how to read it, above)"),)),
+    (re.compile(r"\b(?:fast[- ]growing|high[- ]growth|growth compan(?:y|ies)|growth stocks?)\b", re.I),
+     "a fast-growing company", (("pegratio", "why", "The PEG ratio"),)),
+)
+_VALUATION_TERMS = ("pricetoearningsratiope", "pe", "peratio")
+
+
+def read_for_lines(t: Dict[str, Any], for_part: str) -> List[str]:
+    """The lines answering "how should I read it for <for_part>" from the Glossary entries that cover each kind of company named, each with its
+    entry; a part no held entry covers is said plainly. Pure over the data file: tested."""
+    idx = glossary_index()
+    own = {k for k, v in idx.items() if v.get("id") == t.get("id")}
+    out: List[str] = []
+    covered = False
+    if own & set(_VALUATION_TERMS) or "price-to-earnings" in str(t.get("term") or "").lower():
+        for rx, kind, refs in READ_KINDS:
+            if not rx.search(for_part):
+                continue
+            for key, field_, lead in refs:
+                e = idx.get(key) or {}
+                if not field_ and e:                      # the term's own entry: its reading, said once above, pointed to
+                    out.append(f"- For {kind}: {lead}. [{GLOSSARY_SOURCE}: {e.get('term')}]")
+                    covered = True
+                elif e.get(field_):
+                    out.append(f"- For {kind}: {lead}: {str(e[field_]).rstrip('.')}. [{GLOSSARY_SOURCE}: {e.get('term')}]")
+                    covered = True
+    if not covered:
+        out.append(f"- For {for_part}: FinLit's Glossary does not cover how the reading differs. [{GLOSSARY_SOURCE}: {t.get('term')}]")
+    return out
+
+
 def define_term(question: str) -> Optional[Dict[str, Any]]:
     q = _WHO_ASKS.sub("", " ".join((question or "").split()), count=1)
     bare = _no_brackets(q)                         # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
@@ -277,9 +316,8 @@ def define_card(t: Dict[str, Any], read_for_: Optional[str] = None) -> Dict[str,
         lines.append(f"- Why it matters: {t['why']} {src}")
     if t.get("how"):
         lines.append(f"- How to read it: {t['how']} {src}")
-    if read_for_:              # M9 Q5: the part asked "for" is said plainly, never answered from nothing
-        lines.append(f"- For {read_for_}: FinLit's Glossary entry does not say how the reading differs; it is read the same way, against the "
-                     f"company's own history and its industry. {src}")
+    for_lines = read_for_lines(t, read_for_) if read_for_ else []
+    lines += for_lines         # M9 Q5: the part asked "for", answered from the entries FinLit holds; said plainly where none covers it
     if t.get("formula"):
         lines.append(f"- Formula: {t['formula']} {src}")
     ex = t.get("example")
@@ -294,7 +332,7 @@ def define_card(t: Dict[str, Any], read_for_: Optional[str] = None) -> Dict[str,
     if answershape.enabled():
         from .service import DEFINE_ONLY
         term = str(t.get("term") or "")
-        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE), "",
+        card = shapedcards.shaped(card, shapedcards.define_parts(t, glossary_index(), GLOSSARY_SOURCE, [x[2:] for x in for_lines]), "",
                                   term if term.strip().lower() in DEFINE_ONLY else None)
     return card
 

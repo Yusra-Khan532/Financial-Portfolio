@@ -30,14 +30,35 @@ def test_who_asks_never_makes_another_question_a_definition(q):
     assert cards.define_term(q) is None
 
 
-def test_the_part_asked_for_is_said_never_answered():
+def test_the_part_asked_for_is_answered_from_the_entries_held():
     c = cards.glossary_card(Q5)
     lines = c["text"].splitlines()
     assert lines[0].startswith("Price-to-earnings ratio (P/E): Share price divided by earnings per share")
     assert any(l.startswith("- Formula: P/E = Share price ÷ EPS") for l in lines) and any(l.startswith("- Example: Share price: ₹600.") for l in lines)
-    note = next(l for l in lines if l.startswith("- For an Indian bank versus an IT company: "))
-    assert "does not say how the reading differs" in note
+    fors = [l for l in lines if l.startswith("- For ")]
+    assert fors[0].startswith("- For a bank, an insurer or an asset-heavy company: Price-to-book (P/B) is read beside the P/E: Most useful for banks, "
+                              "insurers and asset-heavy companies") and fors[0].endswith("[FinLit Glossary: Price-to-book ratio (P/B)]")
+    assert any(l.startswith("- For an IT company: the P/E is the usual reading, against the company's own history and its peers") for l in fors)
+    assert not any("the same way" in l or "does not cover" in l for l in fors)
     assert not any(l.startswith("- For ") for l in cards.glossary_card("What is P/E, and how should I interpret it?")["text"].splitlines())
+
+
+@pytest.mark.parametrize("q, kind", [("What is a P/E ratio and how should I read it for an insurer?", "- For a bank, an insurer or an asset-heavy company:"),
+                                     ("What is a P/E ratio and how should I read it for a fast-growing company?", "- For a fast-growing company: The PEG ratio:"),
+                                     ("What is a P/E ratio and how should I read it for an NBFC?", "- For a bank, an insurer or an asset-heavy company:")])
+def test_other_kinds_of_company_get_the_entry_that_covers_them(q, kind):
+    assert any(l.startswith(kind) for l in cards.glossary_card(q)["text"].splitlines())
+
+
+def test_a_kind_no_entry_covers_is_said_plainly():
+    lines = cards.glossary_card("What is a P/E ratio and how should I read it for a holding company?")["text"].splitlines()
+    assert "- For a holding company: FinLit's Glossary does not cover how the reading differs. [FinLit Glossary: Price-to-earnings ratio (P/E)]" in lines
+
+
+def test_with_the_switch_on_the_answer_to_the_part_asked_stays(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    c = cards.glossary_card(Q5)
+    assert "Price-to-book (P/B) is read beside the P/E" in c["text"] and "the P/E is the usual reading" in c["text"]
 
 
 class _Redis:
