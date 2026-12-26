@@ -3147,7 +3147,8 @@
    "rule": "Existing schemes had to comply with the 2026 categorisation provisions by August 26, 2026, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
    "instrument": "Master Circular for Mutual Funds dated March 20, 2026, para 3.8.9 and para 3.8.1 notes (e), (g) and (h) (the text in force); first set by Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of February 26, 2026, clauses 2.6.3.7, 2.6.3.8 and 2.6.7, since rescinded",
    "effective": "2026-08-26",
-   "source": "s1"
+   "source": "s1",
+   "applies_to": "existing schemes; existing sectoral and thematic schemes have longer to meet the portfolio overlap limit"
   },
   {
    "id": "r3",
@@ -3155,14 +3156,17 @@
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/228 of November 6, 2020, para 4; now Master Circular for Mutual Funds dated March 20, 2026, para 3.8.7",
    "effective": "2020-11-06",
    "source": "s72",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "schemes in each of SEBI's scheme categories, across mutual funds"
   },
   {
    "id": "r21",
    "rule": "Words that stress only the return may not be used in the name of any scheme; until then the bar covered credit risk funds alone. Existing schemes had until August 26, 2026.",
-   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of February 26, 2026, clause 2.6.5 and para 3; now Master Circular for Mutual Funds dated March 20, 2026, para 3.8.7 and para 3.8.9 (date for existing schemes)",
+   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of February 26, 2026, clause 2.6.5 and para 3; now Master Circular for Mutual Funds dated March 20, 2026, para 3.8.7 and para 3.8.9 (date for existing schemes); the October 2017 circular had it for credit risk funds only",
    "effective": "2026-02-26",
-   "source": "s3"
+   "source": "s3",
+   "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included"
   },
   {
    "id": "r4",
@@ -3170,7 +3174,8 @@
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, paras 7 and 8; now Master Circular for Mutual Funds dated March 20, 2026, para 3.9",
    "effective": "2017-10-06",
    "source": "s4",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "mutual funds, when they sort companies by size for their equity schemes"
   },
   {
    "id": "r5",
@@ -3178,22 +3183,25 @@
    "instrument": "Master Circular for Mutual Funds dated March 20, 2026, para 3.9.3 (first set by the October 6, 2017 circular, para 9)",
    "effective": "2017-10-06",
    "source": "s4",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "mutual funds whose portfolios need rebalancing after the AMFI size list is updated"
   },
   {
    "id": "r6",
-   "rule": "One scheme per category for each mutual fund, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds.",
+   "rule": "One scheme per category for each mutual fund, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.",
    "instrument": "Master Circular for Mutual Funds dated March 20, 2026, para 3.10.1 (first set by the October 6, 2017 circular)",
    "effective": "2017-10-06",
    "source": "s4",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes; Life Cycle Funds, a category added in 2026, have their own limit of six open for subscription at a time"
   },
   {
    "id": "r7",
    "rule": "In schemes other than index funds, ETFs and overnight funds, a passive breach of the asset allocation in the SID is corrected within 30 business days, extendable by the Investment Committee by up to 60 business days; after that the AMC cannot launch new schemes or charge exit load on the scheme.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; now Master Circular for Mutual Funds dated March 20, 2026, para 3.11",
    "effective": "2022-07-01",
-   "source": "s8"
+   "source": "s8",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds, for the main portfolio and not segregated portfolios"
   },
   {
    "id": "r8",
@@ -3201,21 +3209,24 @@
    "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92; now Master Circular for Mutual Funds dated March 20, 2026, para 3.11",
    "effective": "2025-06-26",
    "source": "s9",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "actively managed mutual fund schemes; overnight funds have no set rebalancing period"
   },
   {
    "id": "r9",
    "rule": "For growth and equity oriented schemes, the first tier benchmark from AMFI’s list reflects the category; the second tier is optional and reflects style. SEBI’s example for the Large Cap Fund category is the BSE 100 or NSE 100 index.",
    "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 2 to 5; now Master Circular for Mutual Funds dated March 20, 2026, para 7.22",
    "effective": "2021-12-01",
-   "source": "s6"
+   "source": "s6",
+   "applies_to": "growth and equity oriented schemes; sectoral and thematic schemes, index funds and ETFs have a single benchmark instead"
   },
   {
    "id": "r10",
    "rule": "Scheme performance is compared with the Total Return variant of the chosen index.",
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2018/04, paras 3 and 4; now Master Circular for Mutual Funds dated March 20, 2026, para 7.23",
    "effective": "2018-02-01",
-   "source": "s5"
+   "source": "s5",
+   "applies_to": "schemes of a mutual fund, compared with the index chosen as their benchmark"
   },
   {
    "id": "r11",
@@ -3223,49 +3234,58 @@
    "instrument": "Circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2025/6; now Master Circular for Mutual Funds dated March 20, 2026, para 6.10",
    "effective": "2025-04-17",
    "source": "s7",
-   "effective_basis": "count"
+   "effective_basis": "count",
+   "other_dates": "17 January 2025 is the date of the circular from which the three months are counted, not a second start",
+   "applies_to": "mutual funds and AMCs, for equity oriented schemes only"
   },
   {
    "id": "r12",
    "rule": "A scheme holds not more than 10% of NAV in the equity of any one company; index funds and sector or industry specific (now sector or thematic) schemes are outside this limit.",
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10; now Master Circular for Mutual Funds dated March 20, 2026, para 13.1 item 1, issued under the Sixth Schedule of the SEBI (Mutual Funds) Regulations, 2026",
    "effective": "1999-12-08",
-   "source": "s69"
+   "source": "s69",
+   "applies_to": "mutual fund schemes other than index funds, exchange traded funds and sector or industry specific schemes"
   },
   {
    "id": "r22",
    "rule": "Exchange traded funds are also outside the limit of 10% of NAV in the equity of any one company.",
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 10, proviso; now Master Circular for Mutual Funds dated March 20, 2026, para 13.1 item 1",
    "effective": "2021-03-05",
-   "source": "s69"
+   "source": "s69",
+   "applies_to": "exchange traded funds"
   },
   {
    "id": "r13",
    "rule": "All schemes of a mutual fund together hold not more than 10% of a company’s paid-up capital carrying voting rights.",
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule, clause 2; now Master Circular for Mutual Funds dated March 20, 2026, para 13.1 item 5, issued under the Sixth Schedule of the SEBI (Mutual Funds) Regulations, 2026",
    "effective": "1996-12-09",
-   "source": "s69"
+   "source": "s69",
+   "applies_to": "a mutual fund across all its schemes; stakes in an asset management or trustee company follow a separate regulation"
   },
   {
    "id": "r15",
    "rule": "Base expense ratio limits for open ended equity schemes run from 2.10% on the first ₹500 crore to 0.95% on assets above ₹50,000 crore; index funds and ETFs 0.90%. Brokerage, transaction cost and statutory levies are on top.",
    "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulations 66(7), 66(9), 66(10) and 67",
    "effective": "2026-04-01",
-   "source": "s2"
+   "source": "s2",
+   "applies_to": "open-ended equity oriented schemes, index funds and ETFs; close-ended schemes, funds of funds and performance-based expense ratios have other limits"
   },
   {
    "id": "r16",
    "rule": "Each scheme shows one of six risk levels on the Risk-o-meter, computed by SEBI’s method and reviewed monthly.",
    "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/197, paras 2 and 5; now Master Circular for Mutual Funds dated March 20, 2026, para 6.16 and Annexure 10",
    "effective": "2021-01-01",
-   "source": "s10"
+   "source": "s10",
+   "applies_to": "mutual fund schemes, both existing and launched on or after January 1, 2021"
   },
   {
    "id": "r17",
    "rule": "Mutual funds publish category-wise portfolio overlap every month on the AMC website. Existing schemes had until August 26, 2026.",
    "instrument": "Master Circular for Mutual Funds dated March 20, 2026, para 3.8.10 and Annexure 1A and para 3.8.9 (date for existing schemes); Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026 of February 26, 2026, clause 2.6.8 and para 3",
    "effective": "2026-02-26",
-   "source": "s3"
+   "source": "s3",
+   "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind"
   },
   {
    "id": "r18",
@@ -3273,21 +3293,24 @@
    "instrument": "Circular HO/47/17/12(8)2025-MRD-POD2, paras 4 to 11",
    "effective": "2026-05-05",
    "source": "s11",
-   "effective_basis": "issue"
+   "effective_basis": "issue",
+   "applies_to": "index providers of listed 'Significant Indices', other than those whose Significant Indices are all RBI-notified or RBI-authorised benchmarks"
   },
   {
    "id": "r19",
    "rule": "A scheme may borrow only for temporary liquidity needs such as redemptions, up to 20% of net assets and for not more than six months.",
    "instrument": "SEBI (Mutual Funds) Regulations, 1996, regulation 44(2); now SEBI (Mutual Funds) Regulations, 2026, regulation 42(1), from April 1, 2026",
    "effective": "1996-12-09",
-   "source": "s69"
+   "source": "s69",
+   "applies_to": "mutual funds borrowing for a scheme; equity oriented index funds and ETFs may also borrow to settle under-executed sell trades, within the same limits; intraday borrowing has its own provisions"
   },
   {
    "id": "r20",
    "rule": "Intraday borrowing by a mutual fund, including for redemptions, is to be repaid by the end of the day, anything carried overnight must be within regulation 42(1), and any cost of the intraday borrowing is borne by the AMC.",
    "instrument": "Circular HO/(92)2026-IMD-POD-2/I/16006/2026 of July 10, 2026, paras 2 and 3; regulation 42(2) of the SEBI (Mutual Funds) Regulations, 2026; in place of para 5.9.1 of the Master Circular for Mutual Funds dated March 20, 2026, and the circular of March 25, 2026 on when that para would start",
    "effective": "2026-09-01",
-   "source": "s67"
+   "source": "s67",
+   "applies_to": "mutual funds that avail intraday borrowings, and their AMCs"
   }
  ],
  "announced_changes": [
