@@ -45,7 +45,8 @@ opened) → Listed → the as-of line.
 * From 17 Dec, 09:57 IST, InvestorGain's `/gmp/<slug>/<id>/` page came without its data. Each such page counted as "skipped" and the job ended "ok", so for nine days no issue got a page and
   25 issues stayed "closed". Now each issue is read from `/ipo/<slug>/<id>/` (same id: no address moves). InvestorGain's subscription page is unchanged.
 * What a page no longer gives never blanks what we hold (`ipogmp.keep`), and the GMP log only grows. The IPO page has one GMP row a day, not every reading.
-* A run that reads 3 pages or more and stores none **fails**; one where more than half give nothing ends **partial** (Job health says why).
+* A run that reads 3 pages or more and stores none **fails**; one where more than half give nothing ends **partial** (Job health says why). An announced
+  issue with no price yet, or a withdrawn one, is counted apart (`noPrice`) and never makes a run partial or failed.
 * Issue size: the calendar shows the whole issue from the IPO record first. FinEdge's figure leaves out the anchor (and market maker) portion: Carlsberg India 2,570.96 against 3,672.80 crore.
   Conceptia Technologies was settled from its offer document: 26,01,600 shares, at Rs 81 = 21.07 crore (FinEdge: 15.11).
 * A GMP is shown with its own date: always on the IPO report before listing, on the calendar once it is more than two days old. It is never in the text sent to crawlers.

@@ -305,8 +305,18 @@ def keep(rec: Dict[str, Any], old: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
+def no_price_yet(detail: Optional[Dict[str, Any]], today: date) -> bool:
+    """A page that was read well but has nothing to store yet: the issue is announced and its price is not named (not open for bids), or it was withdrawn.
+    An issue that has opened must have a price, so a page without one is a page we cannot read."""
+    if not detail:
+        return False
+    opens = (detail.get("timetable") or {}).get("open")
+    return bool((detail.get("issue") or {}).get("withdrawn")) or not opens or date.fromisoformat(opens) > today
+
+
 def outcome(out: Dict[str, Any]) -> Dict[str, Any]:
-    """How the run ended, from its counts: failed when it read several pages and could store none, partial when more than half of them gave nothing."""
+    """How the run ended, from its counts: failed when it read several pages and could store none, partial when more than half of them gave nothing.
+    Issues still without a price (`noPrice`) are read well and count neither way, so a quiet week of announced or withdrawn issues ends ok."""
     empty = out["skipped"] + out["errors"]
     tried = out["stored"] + empty
     if tried >= MIN_READ and out["stored"] == 0:
@@ -336,7 +346,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
     import httpx
     from .iporecord import parse_detail
     from .iponse import Nse, ig_subscription_url, parse_ig_subscription
-    out = {"seen": 0, "read": 0, "stored": 0, "listed": 0, "withDetail": 0, "skipped": 0, "errors": 0, "nseAsked": 0, "nseBooks": 0, "nseErrors": 0}
+    out = {"seen": 0, "read": 0, "stored": 0, "listed": 0, "withDetail": 0, "noPrice": 0, "skipped": 0, "errors": 0, "nseAsked": 0, "nseBooks": 0, "nseErrors": 0}
     stop = time.monotonic() + max_minutes * 60
     own = http is None
     http = http or httpx.AsyncClient(timeout=40, headers={"User-Agent": UA}, follow_redirects=True)
@@ -365,7 +375,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
                     continue
                 rec = parse_page(res.text, p["id"], p["url"])
                 if rec is None:
-                    out["skipped"] += 1
+                    out["noPrice" if no_price_yet(parse_detail(res.text), datetime.now(IST).date()) else "skipped"] += 1
                 else:
                     try:
                         rec["detail"] = parse_detail(res.text)

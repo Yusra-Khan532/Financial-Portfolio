@@ -90,6 +90,20 @@ def test_the_grey_market_log_grows_and_is_never_replaced():
     assert len(ipogmp.join_history(got, [{"t": "2026-12-26T05:02:00.000Z", "gmp": 9.0}])) == 4
 
 
+NO_PRICE = {"issue_price": "", "issue_price_lower": "", "issue_price_upper": "", "max_price_to_display": ""}
+
+
+def test_an_issue_without_a_price_yet_is_not_an_unreadable_page():
+    def waits(**over):
+        page = ipo_page(**{**NO_PRICE, **over})
+        assert ipogmp.parse_page(page, 1, URL) is None
+        return ipogmp.no_price_yet(parse_detail(page), date(2026, 12, 26))
+    assert waits() and waits(issue_open_date="")                                                 # announced: opens later, or no dates yet
+    assert waits(issue_withdraw=1, issue_open_date="2026-12-01T00:00:00.000Z")                   # withdrawn
+    assert not waits(issue_open_date="2026-12-26T00:00:00.000Z")                                 # open for bids and no price: the page has changed
+    assert not ipogmp.no_price_yet(parse_detail(gmp_shell()), date(2026, 12, 26))                # the empty shell
+
+
 @pytest.mark.parametrize("stored,skipped,errors,want", [(30, 0, 0, "ok"), (0, 0, 0, "ok"), (0, 3, 0, "failed"), (0, 0, 30, "failed"), (0, 1, 0, "partial"),
                                                         (10, 11, 0, "partial"), (10, 5, 5, "ok")])
 def test_how_a_run_ends(stored, skipped, errors, want):
@@ -148,3 +162,13 @@ async def test_a_new_issue_gets_its_page_and_an_empty_run_fails_without_touching
         r = (await c.get("/api/ipos/record/1942")).json()
         assert (r["name"], r["openDate"], r["sector"], r["gmp"], len(r["gmpHistory"]), r["issueSizeCr"]) == ("Example 1942", "2026-12-28", "Cables - Electricals", 8.0, 2, 435.0)
         assert r["url"] == "https://www.investorgain.com/ipo/example-1942-ipo/1942/"
+
+
+@pytest.mark.integration
+async def test_a_quiet_week_of_announced_and_withdrawn_issues_ends_ok(app):  # noqa: F811
+    st = app.state.store
+    async with st.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp")
+    for _ in range(2):                                                                           # run after run
+        out = await _run(st, lambda i: ipo_page(**NO_PRICE, issue_withdraw=1) if i == 1942 else ipo_page(**{**NO_PRICE, "issue_open_date": ""}))
+        assert (out["status"], out["noPrice"], out["stored"], out["skipped"]) == ("ok", 3, 0, 0)
