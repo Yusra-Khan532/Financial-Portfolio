@@ -16,6 +16,12 @@ Copy sources, facts, rules and announced_changes from the pack into the document
 ## The 13 sections (keys and order fixed): summary, definition, how, types, metrics, india, global, cases, impact, risks, monitor, faq, sources
 - Each section: {"key","title","access" (as SECTIONS),"lead","body_html"}. The lead is ONE sentence (≤45 words) that answers with a
   fact and contains a figure where possible — never "This section explains...".
+- The summary's lead (the first thing a reader sees; the coordinator, 26 Dec 2026): its FIRST sentence answers the title's question in
+  plain words a beginner understands, with no figure, date or case ("An IPO is a company's first sale of its shares to the public, after
+  which they trade on an exchange."; "A large-cap fund must keep most of its money in India's 100 biggest listed companies." passes, and
+  SEBI's "at least 80%" goes in the second sentence). The key figure with its source comes in
+  the SECOND sentence; dates, rules and cases after. The summary lead may be two sentences (≤60 words together). Every other section's
+  lead keeps the one-sentence rule above.
 - body_html: <p>, <h3>, <ul>/<li>, <table class="kd-t"> inside <div class="kd-tw">, <details class="kd-dd"><summary>Q</summary><div><p>A</p></div></details> for FAQs.
 - Depth: total ≥ 5,000 words of prose (tables don't count), minimums per section in MIN_SECTION_WORDS. No padding: every sentence
   carries a fact, a mechanism or an example. Explain mechanisms step by step; define every term at first use.

@@ -15,6 +15,9 @@ You get only the finished document (JSON). Your job is to find every error.
    that does not match its fact; any case study detail not sourced; anything repeated from the linked FinLit pages (open them on
    https://finlitventures.com<path> if reachable, or read the overlap row given in your task); depth problems (a section thin for the
    topic).
+4a. The summary's lead: does its FIRST sentence answer the title's question in plain words a beginner understands, with no figure, date or
+   case, and the key figure come second? Quote the sentence and say pass or fail (the coordinator, 26 Dec 2026). If it fails, give the
+   reason (a figure first; a date first; answers another question; jargon a beginner would not know).
 5. Do NOT edit the document. Write your findings as JSON to the path given in your task:
    {"doc_id":..., "checked":"YYYY-MM-DD", "sources_reread": N, "calcs_recomputed": N,
     "findings": [{"id":"F1","severity":"error|fix|note","where":"section/fact id","what":"...","evidence":"url + what the page says","fix":"..."}],
