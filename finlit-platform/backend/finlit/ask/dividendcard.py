@@ -86,7 +86,9 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     basis = ((fin or {}).get("meta") or {}).get("statement") or ""
     got = [p for p in years if dps.get(p, 0) > 0]
     # Years FinLit cannot speak for (the coordinator, 26 Dec 2026): the exchange's dividend records start at listing while the statements go back
-    # further, so a year that ended before the listing date is "not held", not "none"; and a year with no declared dividend but cash dividends
+    # further, so a year that ended before the first trading day in FinLit's price history (the "Since listing" row of analytics/returns.py: the
+    # first day of the prices held, which for a move from BSE to NSE or a late start is not the listing itself, so the card never calls it that)
+    # is "not held", not "none"; and a year with no declared dividend but cash dividends
     # paid in it, where the year before had none either, is "not held" too (cash paid can include last year's final, but not when there was none).
     before = [p for p in years if listed and date(2000 + (_num(p) or 0), 3, 31) < listed and p not in got] if known else []
 
@@ -100,7 +102,7 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     who = f"{name} ({sym})"
     notes = ""
     if before:
-        notes += f"; the years before its listing in {listed.year} are not held"
+        notes += f"; the years before its first trading day in FinLit's price history ({listed.day} {listed:%B %Y}) are not held"
     if unrecorded:
         notes += (f"; {', '.join(unrecorded)} {'is' if len(unrecorded) == 1 else 'are'} not held (dividends were paid in cash, but no declared "
                   "dividend is in FinLit's record)")
@@ -155,7 +157,7 @@ def dividend_lines(name: str, sym: str, fin: Any, ratios: Any, events: Any, view
     lines.append(f"Source: FinLit company report, dividends, cash flow and profit and loss{f' · {basis}' if basis else ''}, {years[0]} to {(years + running)[-1]}")
     lines.append("- How the figures are worked out: the dividend per share is the dividend declared for each financial year, adjusted for later splits "
                  "and bonuses (a year with none in FinLit's record shows \"none\""
-                 + ("; a year before the company's listing, or one with cash dividends paid but no declared dividend in the record, shows "
+                 + ("; a year before that first trading day, or one with cash dividends paid but no declared dividend in the record, shows "
                     "\"not held\"" if gap else "")
                  + (f"; {running[0]} is not over, so it shows what was declared so far" if running else "") + "). The payout is the dividend declared "
                  "per share for the year ÷ that year's EPS. Dividends paid in the year are the cash paid out in the cash-flow statement, which can "

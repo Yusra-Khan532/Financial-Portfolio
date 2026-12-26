@@ -104,16 +104,19 @@ async def test_cash_paid_but_nothing_declared_is_never_no_dividend():
                      "held (dividends were paid in cash, but no declared dividend is in FinLit's record). [FinLit company report, dividends and cash flow]")
 
 
-async def test_years_before_listing_are_not_held_not_none():
+async def test_years_before_the_first_trading_day_held_are_not_held_not_none():
     ev = {"dividendsByFY": {"periods": ["FY24", "FY25", "FY26"], "dps": [2.0, 2.5, 3.0], "partial": [], "endedFY": "FY26"}}
     gw = _gw(ev=ev)
     gw.answers["/api/stocks/ITC"] = {"profile": {"name": "ITC Ltd"}, "returns": [{"period": "Since listing", "from": "2023-09-15", "price": 40.0}]}
     lines = (await D.dividend_card(gw, "What is ITC's dividend history?"))["text"].splitlines()
     assert lines[0] == ("ITC Ltd (ITC) declared ₹3.00 a share for FY26, against ₹2.00 for FY24; it declared one in each of the 3 financial years "
-                        "held; the years before its listing in 2023 are not held. [FinLit company report, dividends]")
+                        "held; the years before its first trading day in FinLit's price history (15 September 2023) are not held. "
+                        "[FinLit company report, dividends]")
+    assert "listing" not in lines[0]                                   # the price history's first day is not called the listing
     assert any(l.startswith("| FY22 | not held | not held | ₹13,000 Cr |") for l in lines)
     assert any(l.startswith("| FY23 | not held | not held |") for l in lines)
-    assert any('shows "not held"' in l for l in lines)
+    assert any('a year before that first trading day, or one with cash dividends paid but no declared dividend in the record, shows "not held"'
+               in l for l in lines)
 
 
 async def test_cash_paid_with_no_declared_dividend_that_year_or_the_one_before_is_not_held():
