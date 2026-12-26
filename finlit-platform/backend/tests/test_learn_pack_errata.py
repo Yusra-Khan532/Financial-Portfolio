@@ -17,6 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import learn_pack_errata as errata  # noqa: E402
 
 from finlit import mf_insights  # noqa: E402
+from finlit.learn import content, loader  # noqa: E402
+from test_integration import store  # noqa: E402,F401  (the database fixture)
+from test_learn_640 import _seed, pg  # noqa: E402
+
+OLD_LINE = "6e265f8f45d04e4407dd"         # B25's 10 Dec line as the pack v44 had it: "... a net outflow of ₹4,093 Cr."
+NEW_LINE = "28de56d74f6d5a64dbe3"         # the corrected line: "... a net outflow of ₹4,179 Cr."
 
 # AMFI's monthly report for November 2026 (portal.amfiindia.com/spages/amnov2026repo.xls, released 10 Dec 2026): the net inflow of each part as
 # mf_insights.parse_report reads it, in crore, and the Grand Total AMFI prints.
@@ -68,3 +74,32 @@ def test_a_correction_applies_once_and_refuses_what_it_cannot_find():
         errata.apply(['X1|quick\t{"t":"something else"}'], e)
     with pytest.raises(ValueError):
         errata.apply(['X1|quick\t{"t":"−₹4,093 Cr and −₹4,093 Cr"}'], e)
+
+
+def test_the_old_b25_line_is_retired_and_the_corrected_one_is_in_the_feed():
+    assert ("B25", OLD_LINE) in content.RETIRED_LINES
+    rows = [r for r in content.all_changes() if r["doc_id"] == "B25"]
+    assert not any("4,093" in r["text_html"] for r in rows)
+    new = [r for r in rows if r["line_key"] == NEW_LINE]
+    assert len(new) == 1 and "a net outflow of ₹4,179 Cr" in new[0]["text_html"] and new[0]["happened_on"].isoformat() == "2026-12-10"
+
+
+@pg
+async def test_a_sync_holds_the_old_b25_line_already_in_the_database(store):  # noqa: F811
+    """A live database written before this fix shows the old line (published, not held). The next sync holds it, never deletes it."""
+    from datetime import date
+    await _seed(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("""INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at)
+                              VALUES ('B25', $1, $2, 'release', 2, '{"doc": "B25"}'::jsonb, false, $3, now())
+                              ON CONFLICT (doc_id, line_key) DO UPDATE SET held = false""",
+                           date(2026, 12, 10), "Gold ETFs drew ₹9,077 Cr and liquid funds ₹23,945 Cr; the industry overall saw a net outflow of ₹4,093 Cr.",
+                           OLD_LINE)
+    got = await loader.sync(store.pool, force=True)
+    assert got["retired"] == 1
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT line_key, held, text_html FROM doc_change WHERE doc_id = 'B25'")
+    old = [r for r in rows if r["line_key"] == OLD_LINE]
+    assert len(old) == 1 and old[0]["held"]                                          # kept for the record, never shown
+    shown = [r["text_html"] for r in rows if not r["held"]]
+    assert any("a net outflow of ₹4,179 Cr" in t for t in shown) and not any("4,093" in t for t in shown)
