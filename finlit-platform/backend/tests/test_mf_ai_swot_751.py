@@ -140,9 +140,19 @@ def test_the_job_runs_after_the_night_s_fund_loads_with_a_worker_command_and_the
     assert S.MODEL_DEFAULT in CLAUDE_MODELS and CLAUDE_MODELS[S.MODEL_DEFAULT][0] == min(v[0] for v in CLAUDE_MODELS.values())
 
 
+@pytest.fixture
+def outside_on():
+    """The AI modes read as: the global switch on and mf_swot in outside mode (the model writes)."""
+    import time
+    from finlit import ai_modes
+    ai_modes._state.update(outside=True, modes={}, loaded=True, at=time.monotonic())
+    yield
+    ai_modes.reset()
+
+
 # ---------------------------------------------------------------------------------------------------- the job and the endpoint
 @needs_db
-async def test_the_job_writes_each_fund_once_and_the_page_only_reads(loaded):  # noqa: F811
+async def test_the_job_writes_each_fund_once_and_the_page_only_reads(loaded, outside_on):  # noqa: F811
     async with loaded.pool.acquire() as conn:
         await conn.execute("DELETE FROM mf_ai_swot")
         growth = {r["code"] for r in await conn.fetch("SELECT code FROM mf_schemes WHERE active AND option_class = 'Growth' AND nav IS NOT NULL AND r1y IS NOT NULL")}
@@ -152,7 +162,8 @@ async def test_the_job_writes_each_fund_once_and_the_page_only_reads(loaded):  #
     assert res["written"] >= len(growth) and res["failed"] == 0 and len(fake.calls) == res["written"]
     again = await S.run(loaded, "key", client=fake, env={})
     assert again["written"] == 0 and again["current"] == res["written"] and len(fake.calls) == res["written"]   # nothing new: no call
-    assert (await S.run(loaded, "", client=fake))["status"] == "not_configured"
+    nokey = await S.run(loaded, "", client=fake)       # no key: the rules' way, which keeps the model's card for the same data (OWN-AI, 24 Dec 2026)
+    assert nokey["model"] == S.RULES and nokey["written"] == 0 and nokey["current"] == res["written"] and len(fake.calls) == res["written"]
     capped = await S.run(loaded, "key", client=fake, env={"MF_SWOT_PER_DAY": "0"})
     assert capped["written"] == 0
 

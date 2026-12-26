@@ -34,6 +34,13 @@ describe("task #751 A1: the AI summary (SWOT) card", () => {
     expect(container.querySelector("section")!.className).toBe("block cb msw751");   // the company brief's card, used as it is
   });
 
+  it("shows the server's footer, so a card written by FinLit's rules says so", async () => {
+    S.answer = { ...FULL, footer: "Written by FinLit's rules from fund data. Information only, not investment advice." };
+    const { container } = draw();
+    await screen.findByRole("heading", { name: AI_SWOT_TITLE });
+    expect(container.querySelector(".msw751-foot")!.textContent).toBe("Written by FinLit's rules from fund data. Information only, not investment advice.");
+  });
+
   it("is not drawn at all (no empty box, no error text) without a summary, with a partial one, or when the load fails", async () => {
     for (const answer of [{ code: 1, unavailable: "No AI summary has been written for this fund yet." }, { ...FULL, threats: [] }]) {
       S.answer = answer;
