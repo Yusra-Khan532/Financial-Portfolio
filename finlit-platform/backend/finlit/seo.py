@@ -972,7 +972,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     meta, prof, quote_ = s.get("meta") or {}, s.get("profile") or {}, s.get("quote") or {}
     dq = s.get("dataQuality") or {}
-    out: Dict[str, Any] = {"legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
+    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
                            "basic": prof.get("subIndustry") or prof.get("sector"), "macro": prof.get("macroSector"), "website": prof.get("website"),
                            "statement": meta.get("statement") or dq.get("statement"), "built": str(meta.get("generatedAt") or "")[:10] or None,
                            "priceAsOf": dq.get("priceAsOf"), "fundamentalsAsOf": dq.get("fundamentalsAsOf"), "isBank": bool(dq.get("isBank"))}
@@ -1083,7 +1083,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     if "market_cap" in m:
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
-                   + ", the share price times the number of shares."))
+                   + (f". {f['capNote']}" if f.get("capNote") else ", the share price times the number of shares.")))
     if nxt:
         qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
     if od.get("mix", {}).get("promoters"):

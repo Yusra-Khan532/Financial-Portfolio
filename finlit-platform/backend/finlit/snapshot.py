@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import candles, coverage
+from . import candles, coverage, settled_shares
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -111,6 +111,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
     if quote_from:
         logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
+    # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
+    settled = settled_shares.covers(symbol)
+    if settled:
+        live, prof["marketCapCr"] = settled_shares.on_quote(live, symbol), None
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
@@ -147,12 +151,16 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if market_cap:
         prof["marketCapCr"] = live["marketCapCr"] = market_cap
         prof["marketCapSource"] = cap_source
+    if settled:
+        _, prof["marketCapSource"], prof["marketCapNote"] = settled_shares.value(symbol, live.get("price"))
     lender = statements.is_bank(pl_rows)
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
     growth_from_quarter = computed.pop("growth_basis", None) == "quarter"
     # FinEdge's own P/E, P/B, P/S and P/FCF (its daily price-ratio file, as sent) win; ours are only a labelled fallback for a ratio it sent none for.
     provider_val = ratios.price_ratio_latest(bundle.get("daily_price_ratios"))
     provider_asof = parse_date(provider_val.pop("asOf", None))
+    if settled:                       # the provider's own multiples rest on the share count that was set aside: FinLit works them out
+        provider_val = {k: None for k in provider_val}
     fallback_val, fallback_notes = _fallback_valuation(market_cap, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
     computed.update({k: v for k, v in fallback_val.items() if v is not None})
     dividends_fy = events.dividends_by_fiscal_year(actions)
@@ -189,6 +197,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
+    settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
+    if settled and not market_cap:
+        computed.update({k: None for k in settled_shares.MULTIPLES})
     _de_checks(ratio_view, bs, symbol, pl_q)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
     _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason
     ratio_view.pop("_pe_loss", None)
