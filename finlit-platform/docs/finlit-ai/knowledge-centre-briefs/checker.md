@@ -23,6 +23,7 @@ You get only the finished document (JSON). Your job is to find every error.
     and facts as well as the cases (the coordinator, through KC-2, 26 Dec 2026).
     Who did what? A firm's act is not its director's act: a director held liable for what the firm did is said to be held liable, not to
     have done it (KC-2's K074).
+    Check the writer's orders table line by line against the orders, and that every running matter has its pending/as-of line.
 4b. Synonyms: are there 4 to 8, in words a member would type (English and Hinglish), each about this page and none naming another page's
    topic? List any that fail. And does any section lead or FAQ answer open its first sentence with a figure, or lack the topic's own words?
    Quote each one.

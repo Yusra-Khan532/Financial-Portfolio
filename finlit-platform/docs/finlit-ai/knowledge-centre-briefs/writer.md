@@ -121,6 +121,11 @@ Reply with the audit's last lines (stats and PASS/FAIL), the word count, and the
   Earlier orders that a read order records are told as "the order of <date> records ...", with a line that they were not opened. Name no
   person who is not in an order that was read, and treat no allegation as proved. This holds in every section and the stored facts, not
   only the cases section (lead, risks, FAQ, facts).
+- **Orders table, filled in while writing (the coordinator, 26 Dec 2026, from K046 on):** before the checker, the writer hands over a
+  table of every order, ruling, penalty, settlement or judgment about a named firm or person the document tells: section or fact id, the
+  order and its date and stage, "read itself / through another / not read", and the page or paragraph it rests on. For every matter still
+  running, one line in the text says what is pending and as of which date, and that an order under appeal is not final. Three of the
+  first four finished documents checked for this failed.
 - **Run the guards with your document alone in place**, not only beside the others: K190's FAQ passed `test_learn_concepts.py` with six
   documents written and failed CI on its own pull request, because other documents' pieces had masked it.
 - **FAQ headings avoid the "What happens ... if" form**: they match the guard's "What happens to global markets if the yen carry trade
