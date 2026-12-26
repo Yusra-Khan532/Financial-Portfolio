@@ -125,3 +125,17 @@ async def test_roe_against_peers_only_when_the_table_holds_it():
         g.answers[f"/api/stocks/{sym}/ratios"] = r
     c = await V.value_card(g, q)
     assert c is not None and "ROE" in c["text"]
+
+
+# The coordinator's sweep (26 Dec 2026) over every card: "how is it calculated / the formula" is the Glossary's or the ratio answer's, never a
+# P/E history or a peers table; a reversed ranking ("lowest") declines as "least" already did; the same asks without either still read
+@pytest.mark.parametrize("q", ["How is ITC's P/E history calculated?", "How is TCS's P/E vs peers calculated?", "What is the formula for TCS's ROE vs peers?",
+                               "How is TCS's valuation versus peers worked out?", "TCS P/E vs peers, lowest first",
+                               "Is TCS's valuation the lowest in its history?", "Which peer of TCS has the smallest P/E?"])
+def test_a_calculation_or_a_reversed_ranking_is_not_these_cards(q):
+    assert V.asks_value(q) is None
+
+
+@pytest.mark.parametrize("q, kind", [("How has ITC's P/E history moved?", "pe_history"), ("How does TCS's P/E compare with peers?", "peers")])
+def test_the_same_asks_without_them_still_read(q, kind):
+    assert V.asks_value(q) == kind
