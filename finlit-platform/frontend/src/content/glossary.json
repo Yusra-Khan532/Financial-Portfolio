@@ -2904,7 +2904,6 @@
     "Cash from investing",
     "Net cash flow",
     "financing",
-    "investing",
     "net cash flow"
    ]
   },
@@ -3835,14 +3834,13 @@
    "topic": "Mutual funds, ETFs, bonds and derivatives",
    "meaning": "A debt security issued by a company to raise money, paying interest at a set rate and returning principal at maturity.",
    "why": "Corporate bonds diversify company funding and offer investors higher yields than government bonds for taking credit risk.",
-   "how": "Compare the yield with a G-Sec of similar maturity and check the credit rating. For example, a AA-rated 3-year bond yielding 8.5% against a 7% G-Sec pays 1.5% extra.",
+   "how": "Compare the yield with a G-Sec of similar maturity and check the credit rating. For example, a AA-rated 3-year bond yielding 8.5% against a 7% G-Sec pays 1.5% extra. See also: Debenture, the word Indian company law uses for a company's bonds.",
    "formula": "",
    "id": "corporate-bond",
    "letter": "C",
    "finlit": "",
    "aliases": [
-    "Company bond",
-    "Debenture"
+    "Company bond"
    ],
    "change": "new"
   },
@@ -4639,6 +4637,21 @@
    "aliases": [
     "Sourcing",
     "Deal origination"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Debenture",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A debenture is a loan to a company, written as a security that pays interest and is repaid on a set date. In India the Companies Act, 2013 (section 2(30)) counts a company's bonds as debentures, so the two words largely overlap.",
+   "why": "Companies issue debentures to borrow from investors instead of a bank; the investor is a lender, not an owner, and is paid before shareholders if the company is wound up.",
+   "how": "What sets one debenture apart from another is its terms: secured on the company's assets or unsecured, and convertible into shares or not. One that cannot become shares is a non-convertible debenture (NCD). See also: Corporate bond.",
+   "formula": "",
+   "id": "debenture",
+   "letter": "D",
+   "finlit": "",
+   "aliases": [
+    "Debentures"
    ],
    "change": "new"
   },
@@ -9980,6 +9993,21 @@
    "change": "new"
   },
   {
+   "term": "Investing",
+   "topic": "Market basics",
+   "meaning": "Investing is putting money into something, such as shares, bonds, mutual funds, gold or property, in the hope that it grows or pays an income over time, while accepting that its value can fall.",
+   "why": "Over long periods, money that is only saved can lose value to inflation; investing is how people try to make it grow faster than prices rise.",
+   "how": "Investing differs from saving in purpose: saving protects the amount put in, while investing takes on the risk of a loss for the chance of more growth. In a company's cash flow statement, 'investing activities' means something narrower: the cash a company spends on or receives from long-term assets and investments.",
+   "formula": "",
+   "id": "investing",
+   "letter": "I",
+   "finlit": "",
+   "aliases": [
+    "Investment"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Investing cash flow",
    "topic": "Efficiency and cash flow",
    "meaning": "The section of the cash flow statement showing cash spent on or received from long-term assets and investments, such as capital expenditure, acquisitions and sale of investments.",
@@ -12838,7 +12866,7 @@
    "topic": "Loans, tax and planning",
    "meaning": "NPS, the National Pension System, is a voluntary, market-linked retirement savings scheme regulated by PFRDA, in which contributions are invested in shares, corporate bonds and government securities until retirement.",
    "why": "It is one of the main ways people in India save for retirement, beside EPF and PPF.",
-   "how": "At exit, part of the amount is used to buy an annuity that pays a regular pension. Contribution limits, tax treatment and withdrawal rules change over time; PFRDA publishes the rules in force.",
+   "how": "At exit, part of the amount goes into an annuity that pays a regular pension. Contribution limits, tax treatment and withdrawal rules change over time; PFRDA publishes the rules in force.",
    "formula": "",
    "id": "nps",
    "letter": "N",
@@ -14626,6 +14654,21 @@
    "change": "new"
   },
   {
+   "term": "Profit",
+   "topic": "Profitability",
+   "meaning": "Profit is what is left of income after the costs of earning it are paid. A company reports several kinds, such as gross profit, operating profit and net profit, depending on which costs have been taken off.",
+   "why": "Profit shows whether a business earns more than it spends to run; over the years it is what a company can pay out as dividends or put back into the business.",
+   "how": "Profit is not the same as cash: income and costs count when they are earned or owed, not when the money moves, so a profitable company can still run short of cash. The profit and loss statement (P&L) sets out how a company's income becomes its profit.",
+   "formula": "",
+   "id": "profit",
+   "letter": "P",
+   "finlit": "",
+   "aliases": [
+    "Profits"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Profit after tax (PAT)",
    "topic": "Profitability",
    "meaning": "The profit left after deducting all expenses, interest, depreciation and taxes from revenue; the bottom line available to shareholders.",
@@ -14652,7 +14695,6 @@
    "finlit": "",
    "aliases": [
     "P&L",
-    "Profit",
     "Profit and loss statement",
     "loss statement"
    ]

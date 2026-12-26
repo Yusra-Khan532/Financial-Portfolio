@@ -28,7 +28,7 @@ def test_every_shown_key_has_a_complete_entry():
 
 
 def test_terms_complete_and_unique():
-    assert len(TERMS) == 1283         # 448 + the 812 new terms of the team's 1,000-term glossary (task #381) + Short selling (reported), 27 Nov 2026 + 12 the question bank asks for (task #843) + 2 and 20 (FinLit AI, 22 Dec 2026) + Target price (EST-11, 24 Dec 2026) + 8 for beginners' "difference between" pairs (Saving, Return, Cash flow, Equity fund, NPS, PPF, Spot price, Futures price; OWN-AI, 26 Dec 2026)
+    assert len(TERMS) == 1286         # 448 + the 812 new terms of the team's 1,000-term glossary (task #381) + Short selling (reported), 27 Nov 2026 + 12 the question bank asks for (task #843) + 2 and 20 (FinLit AI, 22 Dec 2026) + Target price (EST-11, 24 Dec 2026) + 8 for beginners' "difference between" pairs (Saving, Return, Cash flow, Equity fund, NPS, PPF, Spot price, Futures price; OWN-AI, 26 Dec 2026) + Profit, Investing, Debenture (the coordinator, 26 Dec 2026)
     for t in TERMS.values():
         assert t["meaning"] and t["why"] and t["how"] and t["topic"], t["term"]
 
