@@ -1238,6 +1238,19 @@
    ]
   },
   {
+   "term": "Bank",
+   "topic": "Banks and lenders",
+   "meaning": "A bank is a company licensed by the RBI to take deposits from the public, which it repays on demand or at the end of a fixed term, and to lend that money to people and businesses.",
+   "why": "Because a bank holds the public's savings, the RBI regulates it closely: it sets how much capital and cash a bank must keep and how it classifies loans that are not being repaid.",
+   "how": "A bank earns mainly from the gap between the interest it charges on loans and the interest it pays on deposits. See also: NBFC, a lender that cannot take ordinary savings deposits.",
+   "formula": "",
+   "id": "bank",
+   "letter": "B",
+   "finlit": "",
+   "aliases": [],
+   "change": "new"
+  },
+  {
    "term": "Bank guarantee",
    "topic": "Banks and lenders",
    "meaning": "A bank's promise to pay a third party a fixed amount if its customer fails to meet a contractual or financial obligation.",

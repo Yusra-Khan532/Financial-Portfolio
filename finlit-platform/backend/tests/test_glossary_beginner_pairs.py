@@ -1,6 +1,7 @@
 """Glossary entries for beginners' "difference between" pairs (OWN-AI's reachability list and the coordinator, 26 Dec 2026).
 
-Eleven new entries: Saving, Investing, Profit, Cash flow, Return, Equity fund, NPS, PPF, Debenture, Spot price, Futures price.
+Twelve new entries: Saving, Investing, Profit, Cash flow, Return, Equity fund, NPS, PPF, Debenture, Spot price, Futures price, and Bank
+(for "an NBFC and a bank"; the coordinator: "What is Bank Nifty?" and "HDFC Bank" must not open it).
 Three names were aliases of older entries ('Profit' on the P&L, 'investing' on the cash flow statement, 'Debenture' on
 Corporate bond) and move to the new entries, so a beginner who types "profit" gets what profit is. The coordinator's
 condition: every word that explains a statement row must still open what it opened before, which this file pins, as it
@@ -20,7 +21,7 @@ from finlit.learn.checks import CALLS
 ROOT = Path(__file__).resolve().parents[2]
 TERMS = json.loads((ROOT / "backend/finlit/normalize/glossary_data.json").read_text(encoding="utf-8"))["terms"]
 BY = {t["term"]: t for t in TERMS}
-NEW = ["Saving", "Investing", "Profit", "Cash flow", "Return", "Equity fund", "NPS", "PPF", "Debenture", "Spot price", "Futures price"]
+NEW = ["Saving", "Investing", "Profit", "Cash flow", "Return", "Equity fund", "NPS", "PPF", "Debenture", "Spot price", "Futures price", "Bank"]
 
 
 @pytest.mark.parametrize("word, opens", [
@@ -89,3 +90,15 @@ def test_nps_and_ppf_carry_no_rate_or_limit_and_name_who_sets_them():
 
 def test_returns_one_worked_line_is_marked_as_made_up():
     assert "(round, made-up numbers)" in BY["Return"]["how"]
+
+
+@pytest.mark.parametrize("question, opens", [
+    ("What is a bank?", "Bank"), ("What are banks?", "Bank"), ("bank kya hai", "Bank"), ("bank meaning", "Bank"),
+    # a name that holds the word keeps what it opened before Bank existed (measured 26 Dec 2026)
+    ("What is Bank Nifty?", "Sectoral index (Nifty Bank, Nifty IT and others)"), ("bank nifty kya hai", "Sectoral index (Nifty Bank, Nifty IT and others)"),
+    ("What is HDFC Bank?", None), ("HDFC Bank meaning", None), ("What is bank or lender?", "NBFC (non-banking financial company)"),
+    ("What is a small finance bank?", "Small finance bank"), ("What is a bank guarantee?", "Bank guarantee"), ("What is bank credit?", "Bank credit growth"),
+])
+def test_bank_opens_only_for_the_word_itself(question, opens):
+    t = cards.define_term(question)
+    assert (t and t["term"]) == opens, (question, t and t["term"])
