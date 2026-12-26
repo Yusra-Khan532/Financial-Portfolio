@@ -10,7 +10,7 @@ The source file (schema version 1):
   sources    [{id, publisher, document, section, url, published, read}]: every source with its publication date and the date it was read;
   facts      [{id, text, value, unit, source, locator, as_of}]: every figure, date, limit and rate the text may use, each with its source id;
   calcs      [{id, fn, args, key, result, places, pct, text}]: every worked example, computed by kcalc.<fn>; the text quotes `text`;
-  rules      [{id, rule, instrument, effective, source}]: the rules in force (circular number and effective date);
+  rules      [{id, rule, instrument, effective, source, effective_basis?, other_dates?}]: the rules in force (circular number and effective date);
   announced_changes [{id, change, stage, announced, expected, source}]: announced and not yet in force (stage: board decision, consultation
              paper, draft, Budget proposal, notified-not-effective ...), each with its date;
   questions  [{q, bank_ids}]: the questions the document answers, with the question bank ids (ask/qbank.json, ask/smoke.json) it answers;
@@ -243,6 +243,52 @@ RULE_BASIS = {  # effective_basis: how a rule's date was arrived at, shown in it
 }
 
 
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+_FULL_DATE = re.compile(r"\b(\d{1,2}) (" + "|".join(_MONTHS) + r"|" + "|".join(m[:3] for m in _MONTHS) + r")\.? (\d{4})\b|\b("
+                        + "|".join(_MONTHS) + r") (\d{1,2}), (\d{4})\b|\b(\d{4})-(\d{2})-(\d{2})\b")
+
+
+def rule_dates(text: str) -> Set[str]:
+    """The full dates (day, month and year) a rule's words name, as ISO: "1 July 2016", "1 Jul 2016", "July 1, 2016" or "2016-07-01"."""
+    out: Set[str] = set()
+    for m in _FULL_DATE.finditer(text):
+        try:
+            if m.group(1):
+                out.add(date(int(m.group(3)), [x[:3] for x in _MONTHS].index(m.group(2)[:3]) + 1, int(m.group(1))).isoformat())
+            elif m.group(4):
+                out.add(date(int(m.group(6)), _MONTHS.index(m.group(4)) + 1, int(m.group(5))).isoformat())
+            else:
+                out.add(date(int(m.group(7)), int(m.group(8)), int(m.group(9))).isoformat())
+        except ValueError:
+            continue
+    return out
+
+
+def _rule_words(text: str) -> Set[str]:
+    return set(re.findall(r"[a-z]{4,}", text.lower()))
+
+
+def rule_clashes(docs: Iterable[Dict[str, Any]], alike: float = 0.5) -> List[str]:
+    """One rule, two start dates, across K documents (the coordinator, 26 Dec 2026): two rules in different documents that state the same duty
+    (the same figures, and half their words alike) and both claim a date of their own (basis start, issue or count) must give the same date. A
+    "consolidated" date claims no start, so it never clashes; a rule that names its "other_dates" has been looked at and is left out."""
+    rows = []
+    for d in docs:
+        for r in d.get("rules") or []:
+            if r.get("effective_basis", "start") == "consolidated" or r.get("other_dates"):
+                continue
+            t = r.get("rule") or ""
+            rows.append((d.get("doc_id"), r.get("id"), r.get("effective"), set(re.findall(r"\d+(?:\.\d+)?", t)) - set(re.findall(r"\d{4}", t)),
+                         _rule_words(t)))
+    out = []
+    for i, (d1, i1, e1, n1, w1) in enumerate(rows):
+        for d2, i2, e2, n2, w2 in rows[i + 1:]:
+            if d1 != d2 and e1 != e2 and n1 == n2 and n1 and len(w1 & w2) >= alike * len(w1 | w2):
+                out.append(f"rule_clash: {d1} {i1} is dated {e1} and {d2} {i2} {e2} for what reads as one rule: one of them is wrong, or the two"
+                           f" are different duties and each says whom it covers")
+    return out
+
+
 def _rule_date(r: Dict[str, Any]) -> str:
     """A rule's date cell: the date, and after it how it was arrived at (RULE_BASIS). "start" (the default) is the day the rule took effect;
     "consolidated" the date of the consolidated text or master circular carrying a rule whose own start was not read; "issue" the date of a
@@ -450,7 +496,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
     section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
-    questions, aspects, reviewed, refresh, schema."""
+    questions, aspects, reviewed, refresh, schema, rule_date."""
     err: List[str] = []
     warn: List[str] = []
     today = today or date.today()
@@ -619,6 +665,17 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     for r in rules:
         if not r.get("instrument") or not _date_ok(r.get("effective")) or r.get("source") not in srcs:
             err.append(f"rules: {r.get('id')} needs its instrument, an ISO effective date and a listed source")
+        # the coordinator's three rule faults made visible (26 Dec 2026): a "consolidated" or "issue" date is the date of the text cited, so it is
+        # that source's own date; and a rule naming a second date is split, unless "other_dates" says the other date is a deadline or a condition
+        basis, eff = r.get("effective_basis", "start"), r.get("effective")
+        pub = (srcs.get(r.get("source")) or {}).get("published")
+        if basis in ("consolidated", "issue") and _date_ok(eff) and eff != pub:
+            err.append(f"rule_date: {r.get('id')} is dated {eff} as '{basis}', but its source {r.get('source')} is dated {pub}: a '{basis}' date is"
+                       f" the date of the text it cites; cite the text that prints {eff}, or date the rule {pub}")
+        other = sorted(rule_dates(r.get("rule") or "") - {eff})
+        if other and not str(r.get("other_dates") or "").strip():
+            err.append(f"rule_date: {r.get('id')} names {', '.join(other)} besides its date {eff}: a rule with two start dates is split in two;"
+                       f" if the other date is a deadline, a transition or a condition, say which in the rule's 'other_dates'")
         if r.get("effective_basis", "start") not in RULE_BASIS:
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
                        f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
