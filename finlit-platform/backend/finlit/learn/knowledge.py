@@ -117,12 +117,53 @@ NAMED = re.compile(r"\b(?:T\s?\+\s?\d|Tier[- ]\d|Category[- ](?:I{1,3}|\d)|Basel
 # ------------------------------------------------------------------------------------------------ the list
 @lru_cache(maxsize=1)
 def registry() -> Tuple[Dict[str, str], ...]:
-    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary."""
+    """The K document list (data/knowledge_docs.csv): doc_id, category_no, category, category_slug, slug, path, title, wave, bank_primary,
+    synonyms (';'-separated: the words members type for the page, 4 to 8 for a written document; see synonym_faults)."""
     if not LIST.exists():
         return ()
     with open(LIST, newline="", encoding="utf-8") as f:
         rows = tuple(dict(r) for r in csv.DictReader(f))
     return rows
+
+
+SYNONYMS_MIN, SYNONYMS_MAX, SYNONYM_PAGES_MAX = 4, 8, 2
+
+
+def _topic_names(name: str) -> List[str]:
+    """A page's name and its parts on either side of ':' or a dash, as FinLit AI's explanation path matches them."""
+    parts = [name] + [x for x in re.split(r"\s*:\s*|\s+[–—-]\s+", name) if x]
+    return [p.strip().casefold() for p in parts if p.strip()]
+
+
+def synonym_faults(docs: List[Dict[str, Any]]) -> List[str]:
+    """The synonyms column's rules over the whole doc list (tree.doc_list()): a written K document lists 4 to 8, each 1 to 60 characters; no
+    synonym of a K document is listed on 3 or more pages (FinLit AI ignores it then); and none names another page's topic (its name, or a part
+    of its name on either side of ':' or a dash). Returns the faults, empty when sound."""
+    out: List[str] = []
+    written = set(files())
+    pages: Dict[str, set] = {}
+    for d in docs:
+        for w in d.get("synonyms") or []:
+            pages.setdefault(w.casefold(), set()).add(d["doc_id"])
+    names: Dict[str, set] = {}
+    for d in docs:
+        for n in _topic_names(d.get("name") or ""):
+            names.setdefault(n, set()).add(d["doc_id"])
+    for d in docs:
+        if d.get("family") != "K":
+            continue
+        syn = d.get("synonyms") or []
+        if d["doc_id"] in written and not SYNONYMS_MIN <= len(syn) <= SYNONYMS_MAX:
+            out.append(f"{d['doc_id']}: {len(syn)} synonyms; a written document lists {SYNONYMS_MIN} to {SYNONYMS_MAX}")
+        for w in syn:
+            if not 0 < len(w) <= 60:
+                out.append(f"{d['doc_id']}: synonym {w!r} is not 1 to 60 characters")
+            if len(pages.get(w.casefold(), ())) > SYNONYM_PAGES_MAX:
+                out.append(f"{d['doc_id']}: synonym {w!r} is listed on {len(pages[w.casefold()])} pages ({', '.join(sorted(pages[w.casefold()]))}); FinLit AI ignores it")
+            other = names.get(w.casefold(), set()) - {d["doc_id"]}
+            if other:
+                out.append(f"{d['doc_id']}: synonym {w!r} names another page's topic ({', '.join(sorted(other))})")
+    return out
 
 
 def primaries(doc_id: str) -> List[str]:

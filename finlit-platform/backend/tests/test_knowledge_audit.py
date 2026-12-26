@@ -588,3 +588,28 @@ def test_a_figure_in_the_summarys_first_sentence_is_listed_for_the_checker():
     assert [w for w in run(d)[1] if w.startswith("lead_first")]
     summ["lead"] = "An IPO is a company's first sale of its shares to the public. India listed 366 companies through IPOs in 2025-26."
     assert not [w for w in run(d)[1] if w.startswith("lead_first")]
+
+
+def test_the_synonyms_column_is_sound_over_the_whole_doc_list():
+    """knowledge_docs.csv's synonyms (the words members type for a page, carried into tree.knowledge_docs for FinLit AI's explanation path):
+    a written document lists 4 to 8; none is on 3 or more pages; none names another page's topic (coordinator, 26 Dec 2026)."""
+    from finlit.learn import tree
+    docs = list(tree.doc_list())
+    k = {d["doc_id"]: d for d in docs if d["family"] == "K"}
+    assert len(k) == 199 and all(isinstance(d["synonyms"], list) for d in k.values())
+    assert knowledge.synonym_faults(docs) == []
+
+
+def test_a_synonym_on_three_pages_or_naming_another_topic_is_a_fault():
+    base = [{"doc_id": "K900", "family": "K", "name": "Share Buybacks", "synonyms": ["buyback", "shares wapas kharidna"]},
+            {"doc_id": "X1", "family": "B", "name": "Bond Prices: How Yields Move", "synonyms": ["buyback"]},
+            {"doc_id": "X2", "family": "B", "name": "Dividends", "synonyms": []}]
+    assert knowledge.synonym_faults(base) == []
+    three = [dict(d) for d in base]
+    three[2]["synonyms"] = ["buyback"]
+    assert any("listed on 3 pages" in f for f in knowledge.synonym_faults(three))
+    other = [dict(d) for d in base]
+    other[0]["synonyms"] = ["buyback", "bond prices"]          # a part of X1's name before ':'
+    assert any("names another page's topic (X1)" in f for f in knowledge.synonym_faults(other))
+    other[0]["synonyms"] = ["Dividends"]
+    assert any("(X2)" in f for f in knowledge.synonym_faults(other))
