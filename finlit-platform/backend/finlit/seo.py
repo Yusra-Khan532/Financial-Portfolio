@@ -1879,8 +1879,9 @@ def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     facts, own, used = etf_facts(r)
     ld = [_crumbs(base, [("ETFs", "/etfs"), (name, "/" + path)]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/{path}", "description": desc, **({"provider": {"@type": "Organization", "name": house}} if house else {})}]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
-                    _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title)
+    card = share_pictures.etf(sym, name, cat, house, r.get("isin"), _num(r.get("ter")), _day(r.get("ter_date")))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title, card=card)
 
 
 # Task #665 (part 8): the IPO page's own words, each a figure of THIS issue from the record its page reads (ipoapi.row), with its date. Never the grey
@@ -2035,8 +2036,9 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     year = str(r.get("openDate") or r.get("listingDate") or "")[:4]        # task #921 (PR D): its year's page, by the rule of ipoyears.years_of
     ld = [_crumbs(base, [("IPO", "/ipo")] + ([(f"IPO list {year}", f"/ipo/year/{year}")] if IPO_YEAR.match(year) else []) + [(f"{name} IPO", "/" + path)])]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
-                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title)
+    card = share_pictures.ipo(ig_id, name, r, *(_day(r.get(k)) for k in ("openDate", "closeDate", "listingDate")))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title, card=card)
 
 
 MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -2218,7 +2220,9 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
              "The full portfolio, its sectors and the year's changes are for Gold members.", "Describes public filings; not a recommendation. Information only, not investment advice."]
     ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{base}/{path}", "name": title, "mainEntity": {"@type": "Person", "name": name}}]
     own, used = superinvestor_names(name, f.get("names"), f.get("pricesAt"))
-    return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title)
+    card = share_pictures.investor(key, name, n if figures else None, f.get("asOf"))      # only what the page itself says
+    return Rendered(200, _head(base, path, title, desc, True, ld, "profile", share_pictures.address(card)),
+                    _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title, card=card)
 
 
 def timeline_moved(symbol: str) -> Rendered:
