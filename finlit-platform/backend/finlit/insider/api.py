@@ -11,7 +11,7 @@ filer wrote; FinLit works out nothing from a price. Describes what was disclosed
 from __future__ import annotations
 
 from datetime import date
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from fastapi import APIRouter, Path, Query, Request
 from fastapi.responses import JSONResponse
@@ -63,12 +63,42 @@ async def company(request: Request, symbol: str = Path(..., pattern=r"^[A-Za-z0-
     return JSONResponse(await for_symbol(request.app.state.store.pool, symbol.upper(), limit), headers=HEADERS)
 
 
+def _list(text: Optional[str], allowed: Sequence[str]) -> Optional[List[str]]:
+    """A comma list of known values, or None for no filter; an unknown value is refused (HTTP 400), never ignored. Pure: tested."""
+    if text is None or not text.strip():
+        return None
+    known = {a.lower(): a for a in allowed}
+    got = [w.strip() for w in text.split(",") if w.strip()]
+    bad = [w for w in got if w.lower() not in known]
+    if bad:
+        raise ValueError(", ".join(bad))
+    return list(dict.fromkeys(known[w.lower()] for w in got))
+
+
+# The filter (B3, 26 Dec 2026, for FinLit AI's pledge card, M9 Q16): applied in SQL before the LIMIT, so "the latest six promoter pledges" are
+# the latest six there are, not the ones that happen to be among the latest 200 trades of any kind.
+LATEST_SQL = (f"SELECT {COLS} FROM insider_trade t LEFT JOIN feed_items f ON f.id = t.feed_id "  # nosec B608: fixed column list
+              "WHERE ($1::boolean IS NULL OR t.promoter = $1) AND ($2::text[] IS NULL OR t.how = ANY($2::text[])) "
+              "AND ($3::text[] IS NULL OR t.mode IS NULL OR NOT (t.mode = ANY($3::text[]))) "
+              "ORDER BY t.filed DESC, t.id DESC LIMIT $4")
+
+
 @router.get("/api/insider")
-async def latest(request: Request, limit: int = Query(50, ge=1, le=200)) -> JSONResponse:
-    """Public. The latest insider and SAST trades across companies, and what the reader has read so far."""
+async def latest(request: Request, limit: int = Query(50, ge=1, le=200), promoter: Optional[bool] = Query(None),
+                 how: Optional[str] = Query(None, max_length=200), not_mode: Optional[str] = Query(None, max_length=200)) -> JSONResponse:
+    """Public. The latest insider and SAST trades across companies, and what the reader has read so far. Optional filters, applied before the
+    limit: promoter=1 (trades by the promoter and promoter group only), how=pledge,sale (the kinds, forms.HOWS) and not_mode=off market,inter-se
+    transfer (modes left out, forms.MODES). The answer is the same for every visitor; the query string is part of the cache key."""
+    from .forms import HOWS, MODES
     from .job import summary
+    try:
+        hows, modes = _list(how, HOWS), _list(not_mode, MODES)
+    except ValueError as e:
+        return JSONResponse({"error": f"unknown value: {e}"}, status_code=400)
     pool = request.app.state.store.pool
     async with pool.acquire() as conn:
-        rs = await conn.fetch(f"SELECT {COLS} FROM insider_trade t LEFT JOIN feed_items f ON f.id = t.feed_id "  # nosec B608: fixed column list
-                              "ORDER BY t.filed DESC, t.id DESC LIMIT $1", limit)
-    return JSONResponse({"rows": [row(dict(r)) for r in rs], "reader": await summary(pool), "note": NOTE}, headers=HEADERS)
+        rs = await conn.fetch(LATEST_SQL, promoter, hows, modes, limit)
+    out: Dict[str, Any] = {"rows": [row(dict(r)) for r in rs], "reader": await summary(pool), "note": NOTE}
+    if promoter is not None or hows or modes:
+        out["filter"] = {"promoter": promoter, "how": hows, "notMode": modes}
+    return JSONResponse(out, headers=HEADERS)

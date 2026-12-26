@@ -1545,6 +1545,12 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     p = faq_match(question, lib, levels)
     if p is not None:
         return passes_guard(faq_card(p, lib))
+    from .sectorcard import sector_ask, sector_card      # train-36 item 4 (M9 O2, Q7): two or more parts of one sector's doc
+    sa = sector_ask(question, lib)
+    if sa is not None:
+        got = passes_guard(await sector_card(conn, sa[0], sa[1], levels))
+        if got is not None:
+            return got
     s = section_ask(question, lib)
     if s is not None:
         return passes_guard(await section_card(conn, s[0], s[1], levels))
@@ -1840,10 +1846,42 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = passes_guard(regime_card(question))
     if card is None:
         card = await glossary_answer(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q16): what promoter pledges and sales tell, with the latest cases filed
+        try:
+            from .pledgecard import pledge_card
+            card = passes_guard(await pledge_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the pledge card was not read (%s)", type(e).__name__)
+            card = None
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
         card = await holders_card(gw, question)
+    if card is None:                          # B3 (26 Dec 2026, M9 Q6): how a sector's or an index's stocks moved over a period (ask/pricemoves.py)
+        try:
+            from .pricemoves import asks_price_moves, price_moves_card
+            if asks_price_moves(question):
+                async with store.pool.acquire() as conn:
+                    card = passes_guard(await price_moves_card(gw, conn, question))
+        except Exception as e:
+            log.warning("ask cards: the price moves card was not read (%s)", type(e).__name__)
+            card = None
+    if card is None:                          # B3 (26 Dec 2026, M9 Q11): a company's dividend record, per share by year (ask/dividendcard.py)
+        try:
+            from .dividendcard import dividend_card
+            card = passes_guard(await dividend_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the dividend card was not read (%s)", type(e).__name__)
+            card = None
+    if card is None:                          # B3 (26 Dec 2026, Q15): whose borrowings fell or rose the most across an index (ask/debtcard.py)
+        try:
+            from .debtcard import asks_debt_change, debt_card
+            if asks_debt_change(question):
+                async with store.pool.acquire() as conn:
+                    card = passes_guard(await debt_card(conn, question, gw))
+        except Exception as e:
+            log.warning("ask cards: the debt comparison card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:
         card = await live_card(gw, question, store, sector_ok)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
@@ -1854,6 +1892,13 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = None
     if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
         card = await versus_card(gw, question)
+    if card is None:                          # B3 (24 Dec 2026, M9 Q17): standalone against consolidated, side by side (ask/basiscard.py); before the
+        try:                                  # explainer, which would take "Explain the difference ..." for one basis's figures
+            from .basiscard import basis_card
+            card = passes_guard(await basis_card(gw, question, page_symbol))
+        except Exception as e:
+            log.warning("ask cards: the standalone and consolidated card was not read (%s)", type(e).__name__)
+            card = None
     if card is None:                          # B7 (25 Dec 2026, A2): a broad company ask, explained from FinLit's figures (ask/companyexplain.py; switch on)
         try:                                  # B3's review: a fault inside the explainer never sinks the chain (A1, each card in its own try)
             from .companyexplain import company_card
