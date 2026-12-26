@@ -4739,7 +4739,7 @@
    "rule": "Redemptions may be restricted only in circumstances leading to a systemic crisis, or an event that severely constricts market liquidity or the efficient functioning of markets; at most 10 working days in 90 calendar days, with ₹2 lakh always payable.",
    "instrument": "SEBI Master Circular for Mutual Funds, 20 March 2026, para 5.3; circular SEBI/HO/IMD/DF2/CIR/P/2016/57",
    "effective": "2016-05-31",
-   "effective_basis": "start",
+   "effective_basis": "issue",
    "source": "s9",
    "applies_to": "schemes launched on or after 31 May 2016"
   },
