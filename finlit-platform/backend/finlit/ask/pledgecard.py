@@ -19,12 +19,16 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from ..report_format import day_text
 from . import answershape as A
 from . import companies as C
+from . import phrase as F
 
 PLEDGE = re.compile(r"\bpledg\w*\b|\bencumb\w*\b", re.I)
 SELLING = re.compile(r"\bpromoters?(?:'s?)?\s+(?:selling|sales?|sold|stake sales?|share sales?)\b|\bpromoters?\s+(?:who\s+)?sell\w*\b", re.I)
 TELLS = re.compile(r"\b(?:tell\w*|mean\w*|matlab|show\w*|signal\w*|indicat\w*|watch\w*|read|explain\w*|examples?|cases?|why)\b", re.I)
 NOT_THIS = re.compile(r"\b(?:which|highest|top|list|screen|nifty|sensex|index|stocks where|companies where|how much|percentage|%|should|buy|sell (?:it|my)|"
                       r"will|forecast\w*|my portfolio|holdings?\s+i)\b", re.I)
+# The coordinator's ruling (26 Dec 2026): "promoter" is required; a personal, gold, margin or broker pledge is another thing.
+PROMOTER = re.compile(r"\bpromoters?\b|\bpromoter group\b", re.I)
+OTHER_PLEDGE = re.compile(r"\bgold\b|\bbrokers?\b|\bpersonal\b", re.I)      # a promoter's margin pledge is still a promoter pledge
 SIX = 6
 MOST_OF_ONE = 4
 KINDS = ("pledge", "pledge_release", "invocation")
@@ -44,6 +48,8 @@ def asks_pledges(question: str, page_symbol: Optional[str] = None) -> bool:
         return False
     if not (PLEDGE.search(q) or SELLING.search(q)) or not TELLS.search(q):
         return False
+    if not PROMOTER.search(q) or F.mine(q) or F.abroad(q) or F.fund(q) or OTHER_PLEDGE.search(q):
+        return False                         # the promoters' pledge only: not the member's own, a gold or broker pledge, a fund, another country
     if page_symbol and not re.search(r"\b(?:examples?|cases?|investors?)\b", q, re.I):
         return False                         # on a company's page, "what does the pledge show?" is about that company
     return True

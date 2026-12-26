@@ -186,3 +186,17 @@ def test_the_screen_follow_up_is_one_the_shareholding_screen_answers():
     assert got == {"index": "NIFTY500", "show": "pledge", "where": "pledge>5"}
     assert H.parse_where(got["where"]) == [{"holder": "pledge", "on": "change", "op": ">", "value": 5.0}]
     assert not P.asks_pledges(P.FOLLOW_SCREEN)                       # the follow-up goes to the screen, not back to this card
+
+
+# The whole-phrase probe (26 Dec 2026): "promoter" is required; the member's own, a gold, margin or fund pledge, and another country are not
+# this card.
+@pytest.mark.parametrize("q", ["What does my pledge of shares for a loan tell the bank?", "What does pledging gold for a loan mean? Examples?",
+                               "What does a mutual fund's pledge tell investors? Examples", "What does pledging shares for margin tell a broker? examples",
+                               "What does promoter pledging tell investors in US companies?", "What does a pledge release tell investors? Examples",
+                               "What does promoter pledging of gold tell investors? Examples"])
+def test_the_probes_wrong_takes_are_declined(q):
+    assert not P.asks_pledges(q)
+
+
+def test_a_promoters_margin_pledge_is_still_this_card():
+    assert P.asks_pledges("What does promoter pledging for a margin loan tell investors? Examples")
