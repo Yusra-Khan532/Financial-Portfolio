@@ -534,3 +534,14 @@ async def test_the_last_guard_reads_hyphens_as_spaces_on_both_sides(monkeypatch)
     got = await G.answer(_GW([]), "What is the difference between price-return and total-return indices?", (), time.monotonic() + 5)
     assert got and seen and "price return and total return" in seen[-1][0] and "-return" not in seen[-1][0]
     assert G._unhyphen("price-return and total-return") == "price return and total return" and G._unhyphen("a - b") == "a - b"
+
+
+def test_kc_plan_s_688_first_sentences_open_with_a_figure_exactly_where_flagged():
+    """KC-PLAN's every section lead and FAQ answer in the 29 written Knowledge Centre documents (workspace #796, updates 7312-7318, 27 Dec
+    2026), flagged O (opens with a figure), F (a figure later) or - (none): the rule drops exactly the O rows and keeps the rest, dated."""
+    from pathlib import Path
+    rows = [x.split("\t") for x in (Path(__file__).parent / "fixtures" / "kc_first_sentences_796.tsv").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 688
+    assert [r[:2] for r in rows if G._opens_with_figure(r[3])] == [r[:2] for r in rows if r[2] == "O"]
+    kept = [r for r in rows if G._usable([_kp(r[3], doc_id=r[0])])]
+    assert len(kept) == 685
